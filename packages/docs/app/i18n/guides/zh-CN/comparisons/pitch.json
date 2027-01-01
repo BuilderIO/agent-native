@@ -109,8 +109,8 @@
       "t": "Pitch 关于导入"
     },
     "alt:pitch:app:deckcraft.intro": {
-      "h": "2f4008edc8e8",
-      "t": "DeckCraft 是一款可免费使用的编辑器，适合处理现有 PowerPoint 演示文稿。Get 安装的版本**无法使用电脑上的字体**，因此请仔细检查公司模板。"
+      "h": "31b60f33d162",
+      "t": "DeckCraft 是一款可免费使用的编辑器，适合处理现有 PowerPoint 演示文稿。您在此处安装的版本**无法使用电脑上的字体**，因此请仔细检查公司模板。"
     },
     "alt:pitch:app:deckcraft.slides[0].alt": {
       "h": "781b4750a7c8",
@@ -369,16 +369,16 @@
       "t": "预期结果"
     },
     "alt:pitch:compat.table.row[0].c[0]": {
-      "h": "39256c69e213",
-      "t": "19 份通过了 12 份"
+      "h": "7a6dbcbc7cd8",
+      "t": "超过一半通过"
     },
     "alt:pitch:compat.table.row[0].c[1]": {
       "h": "938e12a6eafa",
       "t": "需要 Pitch 付费套餐"
     },
     "alt:pitch:compat.table.row[0].c[2]": {
-      "h": "360a38d759d6",
-      "t": "19 个 PowerPoint 文件中，**有 12 个在 DeckCraft 中以及返回 PowerPoint 后显示正常**，我们的修改也保留了。Pitch 仅在付费套餐中支持导出 PowerPoint（免费套餐导出带 Pitch 标识的 PDF），我们没有试过其导出文件。"
+      "h": "145d96313c61",
+      "t": "我们尝试的 PowerPoint 文件中，超过一半**在 DeckCraft 中以及返回 PowerPoint 后都显示正常**，我们的修改也完整保留。Pitch 仅在付费套餐中支持导出 PowerPoint（免费套餐导出带 Pitch 标识的 PDF），我们还没有试过。"
     },
     "alt:pitch:compat.table.row[1].c[0]": {
       "h": "38f12553b332",
@@ -469,8 +469,8 @@
       "t": "**需要实时编辑，或查看客户看过哪些幻灯片时，请继续使用 Pitch。**详细跟踪功能需要 Team 或更高方案；DeckCraft 不跟踪访问情况，我们也无法确认 Open Slide 是否支持这一点。\n\n**想免费编辑和发送 PowerPoint 文件，就选择 DeckCraft**；如果想用编程代理起草新演示文稿并发布到自己的网站，就**选择 Open Slide**。\n\n如果你最关心价格，可以先试试 Pitch 的免费方案。"
     },
     "cmp:pitch:method": {
-      "h": "4905b636acac",
-      "t": "DeckCraft 的图片展示的是 Mac 应用，而 Get 会安装网页版编辑器。Open Slide 的图片展示的是我们的 Agent-Native 版本。\n\n我们没有找到将 PowerPoint 文件导入 Open Slide 的方法，因此它的兼容性评分为零。\n\n我们将一份公开的 NASA PowerPoint 演示文稿导入 Pitch for Mac 2.158.0，并查看了封面和一张照片幻灯片。我们没有测试从 Pitch 导出的文件。Pitch 可以导出 PowerPoint 文件。我们在 Open Slide 的 2.6.0 源代码中没有找到 PowerPoint 导入功能。Open Slide 的其他功能信息来自其文档和 2.6.0 源代码。Pitch 的功能、限制和价格信息来自其帮助中心和定价页面。我们没有评估 AI 代理在这些应用中编写的幻灯片。DeckCraft 的功能信息来自其文档、0.20.0 版本代码，以及一项尚未完成的实时编辑功能变更。我们用其网页版测试了 19 个公开发布的 PowerPoint 文件，这些文件用于我们的 PowerPoint 指南：其中 12 个通过了检查，我们分别在 DeckCraft 网页版和 PowerPoint 中查看了示例幻灯片。我们还没有试过从 Pitch 导出的演示文稿。\n\n我们引用了 Hacker News、GitHub、Figma Forum 和 How-To Geek 上的评论。漏洞报告和支持请求不计入评分。"
+      "h": "010dc0086332",
+      "t": "DeckCraft 的图片展示的是 Mac 应用，而 Agent-Native 会安装网页版编辑器。Open Slide 的图片展示的是我们的 Agent-Native 版本。\n\n我们没有找到将 PowerPoint 文件导入 Open Slide 的方法，因此它的兼容性评分为零。\n\n我们将一份公开的 NASA PowerPoint 演示文稿导入 Pitch for Mac 2.158.0，并查看了封面和一张照片幻灯片。我们没有测试从 Pitch 导出的文件。Pitch 可以导出 PowerPoint 文件。我们在 Open Slide 的 2.6.0 源代码中没有找到 PowerPoint 导入功能。Open Slide 的其他功能信息来自其文档和 2.6.0 源代码。Pitch 的功能、限制和价格信息来自其帮助中心和定价页面。我们没有评估 AI 代理在这些应用中编写的幻灯片。DeckCraft 的功能信息来自其文档、0.20.0 版本代码，以及一项尚未完成的实时编辑功能变更。我们用其网页版测试了 19 个公开发布的 PowerPoint 文件，这些文件用于我们的 PowerPoint 指南：19 个中有 12 个通过了检查，我们分别在 DeckCraft 网页版和 PowerPoint 中查看了示例幻灯片。我们还没有试过从 Pitch 导出的演示文稿。\n\n我们引用了 Hacker News、GitHub、Figma Forum 和 How-To Geek 上的评论。漏洞报告和支持请求不计入评分。"
     },
     "cmp:pitch:row:live-editing.note": {
       "h": "6b847f021a11",

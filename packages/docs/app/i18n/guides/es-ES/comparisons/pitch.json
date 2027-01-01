@@ -109,8 +109,8 @@
       "t": "Pitch sobre importar"
     },
     "alt:pitch:app:deckcraft.intro": {
-      "h": "2f4008edc8e8",
-      "t": "DeckCraft es un editor gratuito para presentaciones de PowerPoint existentes. La versión que instala Get **no puede usar las fuentes de tu ordenador**, así que revisa bien las plantillas de empresa."
+      "h": "31b60f33d162",
+      "t": "DeckCraft es un editor gratuito para presentaciones de PowerPoint existentes. La versión que instalas aquí **no puede usar las fuentes de tu ordenador**, así que revisa bien las plantillas de empresa."
     },
     "alt:pitch:app:deckcraft.slides[0].alt": {
       "h": "781b4750a7c8",
@@ -369,16 +369,16 @@
       "t": "Qué esperar"
     },
     "alt:pitch:compat.table.row[0].c[0]": {
-      "h": "39256c69e213",
-      "t": "12 de 19 pasaron"
+      "h": "7a6dbcbc7cd8",
+      "t": "Más de la mitad aprobó"
     },
     "alt:pitch:compat.table.row[0].c[1]": {
       "h": "938e12a6eafa",
       "t": "Requiere un plan de pago de Pitch"
     },
     "alt:pitch:compat.table.row[0].c[2]": {
-      "h": "360a38d759d6",
-      "t": "De 19 archivos de PowerPoint, **12 se vieron bien en DeckCraft y de vuelta en PowerPoint**, con nuestro cambio intacto. Pitch exporta a PowerPoint solo en planes de pago (el gratuito exporta un PDF con la marca Pitch), y no hemos probado ninguno."
+      "h": "145d96313c61",
+      "t": "Más de la mitad de los archivos de PowerPoint que probamos **se vio bien en DeckCraft y de vuelta en PowerPoint**, con nuestro cambio intacto. Pitch exporta a PowerPoint solo en planes de pago (el gratuito exporta un PDF con la marca Pitch), y no hemos probado ninguno."
     },
     "alt:pitch:compat.table.row[1].c[0]": {
       "h": "38f12553b332",
@@ -469,8 +469,8 @@
       "t": "**Quédate con Pitch para editar en directo o ver qué diapositivas ha consultado un cliente.** El seguimiento detallado requiere Team o superior, mientras que DeckCraft no registra las visitas y no pudimos confirmar si Open Slide lo hace.\n\n**Elige DeckCraft para editar y enviar archivos de PowerPoint gratis**, o **elige Open Slide** para crear presentaciones nuevas con un agente de programación y publicarlas en tu propio sitio.\n\nSi lo que más te preocupa es el precio, prueba primero el plan gratuito de Pitch."
     },
     "cmp:pitch:method": {
-      "h": "4905b636acac",
-      "t": "Las imágenes de DeckCraft muestran la app para Mac, mientras que Get instala el editor web. La imagen de Open Slide muestra nuestra versión de Agent-Native.\n\nNo encontramos forma de importar archivos de PowerPoint en Open Slide, así que le dimos cero en Compatibilidad.\n\nImportamos una presentación pública de PowerPoint de la NASA en Pitch para Mac 2.158.0 y revisamos la portada y una diapositiva con foto. No probamos ningún archivo creado en Pitch. Pitch puede exportar archivos de PowerPoint. No encontramos ningún importador de PowerPoint en el código fuente de Open Slide 2.6.0. El resto de funciones de Open Slide se basan en su documentación y en el código fuente de la versión 2.6.0. Las funciones, limitaciones y precios de Pitch proceden de su centro de ayuda y su página de precios. No hemos evaluado las diapositivas que escribe un agente de IA en ninguna de estas apps. Las funciones de DeckCraft se basan en su documentación y el código de la versión 0.20.0, además de un cambio inacabado que añadiría la edición en directo. Probamos su edición web con 19 archivos de PowerPoint publicados para nuestra guía de PowerPoint: 12 superaron la prueba, tras revisar diapositivas de muestra tanto en la edición web de DeckCraft como de vuelta en PowerPoint. No hemos probado una presentación exportada desde Pitch.\n\nCitamos comentarios de Hacker News, GitHub, Figma Forum y How-To Geek. Los informes de errores y las solicitudes de asistencia no cuentan para la nota."
+      "h": "010dc0086332",
+      "t": "Las imágenes de DeckCraft muestran la app para Mac, mientras que Agent-Native instala el editor web. La imagen de Open Slide muestra nuestra versión de Agent-Native.\n\nNo encontramos forma de importar archivos de PowerPoint en Open Slide, así que le dimos cero en Compatibilidad.\n\nImportamos una presentación pública de PowerPoint de la NASA en Pitch para Mac 2.158.0 y revisamos la portada y una diapositiva con foto. No probamos ningún archivo creado en Pitch. Pitch puede exportar archivos de PowerPoint. No encontramos ningún importador de PowerPoint en el código fuente de Open Slide 2.6.0. El resto de funciones de Open Slide se basan en su documentación y en el código fuente de la versión 2.6.0. Las funciones, limitaciones y precios de Pitch proceden de su centro de ayuda y su página de precios. No hemos evaluado las diapositivas que escribe un agente de IA en ninguna de estas apps. Las funciones de DeckCraft se basan en su documentación y el código de la versión 0.20.0, además de un cambio inacabado que añadiría la edición en directo. Probamos su edición web con 19 archivos de PowerPoint publicados para nuestra guía de PowerPoint: 12 de 19 superaron la prueba, tras revisar diapositivas de muestra tanto en la edición web de DeckCraft como de vuelta en PowerPoint. No hemos probado una presentación exportada desde Pitch.\n\nCitamos comentarios de Hacker News, GitHub, Figma Forum y How-To Geek. Los informes de errores y las solicitudes de asistencia no cuentan para la nota."
     },
     "cmp:pitch:row:live-editing.note": {
       "h": "6b847f021a11",

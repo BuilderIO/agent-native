@@ -137,8 +137,8 @@
       "t": "在 DeckCraft 的 Northern Lights 簡報中預覽 Fade 轉場效果。"
     },
     "alt:powerpoint:app:deckcraft.rev.intro": {
-      "h": "a217481367ab",
-      "t": "DeckCraft 是免費中最接近 PowerPoint 視窗的，雖然 Get 安裝的網頁版無法使用你電腦的字型，這裡的圖片顯示的是 Mac 應用程式。"
+      "h": "5b5a89d24a82",
+      "t": "DeckCraft 是免費中最接近 PowerPoint 視窗的，雖然您在此安裝的版本無法使用你電腦的字型，這裡的圖片顯示的是 Mac 應用程式。"
     },
     "alt:powerpoint:app:deckcraft.rev.good[0]": {
       "h": "1cbe9dd3611c",
@@ -153,8 +153,8 @@
       "t": "**演出本身是弱點。**人們回報影片啟動不了、空白鍵停止前進投影片、私人備註在共用畫面可見。請在你要簡報的那台電腦上排練。"
     },
     "alt:powerpoint:app:deckcraft.rev.bad[1]": {
-      "h": "213488e6540e",
-      "t": "**文字和符號在網頁編輯器中可能移位。** 測試中，部分文字換到額外行，部分符號變成空方塊。"
+      "h": "e25f5c60e9ad",
+      "t": "**文字和符號在網頁編輯器中可能移位。** 在我們開啟的投影片中，部分文字換到額外行，部分符號變成空方塊。"
     },
     "alt:powerpoint:app:deckcraft.rev.q[0].text": {
       "h": "c7f7d2c68726",
@@ -261,8 +261,8 @@
       "t": "Carol M. Highsmith Archive, Library of Congress"
     },
     "alt:powerpoint:app:openslide.rev.intro": {
-      "h": "40a2e8bb4e55",
-      "t": "Open Slide 在你已用 Claude Code 或 Codex 工作時最合理，它的 AI 那一面需要終端機版，不是 Get 安裝的那一版。"
+      "h": "8d525c500837",
+      "t": "Open Slide 在你已用 Claude Code 或 Codex 工作時最合理，它的 AI 那一面需要終端機版，不是您在此安裝的版本。"
     },
     "alt:powerpoint:app:openslide.rev.good[0]": {
       "h": "310e9975be2b",
@@ -421,8 +421,8 @@
       "t": "你的 PowerPoint 簡報能開啟嗎？"
     },
     "alt:powerpoint:compat.body": {
-      "h": "6c11ab0398ab",
-      "t": "**Google Slides 與 DeckCraft 在相同的 19 份簡報中各自通過了 12 份。** 其中 8 份在兩款應用程式中都通過，4 份僅在 Google Slides 中通過，4 份僅在 DeckCraft 中通過。3 份在兩款應用程式中皆未通過。\n\n在 Google Slides 中，一張手繪圖表消失了，另一份簡報中過大的箭頭蓋住了文字。在 DeckCraft 中，部分符號變成了空方框。Open Slide 無法匯入 PowerPoint 簡報。"
+      "h": "20e71f6f9403",
+      "t": "**在我們試用的簡報上，Google Slides 與 DeckCraft 的表現不分軒輊。** 兩者各自都有超過一半的簡報顯示正確，不過它們出問題的投影片各不相同。\n\n在 Google Slides 中，一張手繪圖表消失了，另一份簡報中過大的箭頭蓋住了文字。在 DeckCraft 中，部分符號變成了空方框。Open Slide 無法匯入 PowerPoint 簡報。"
     },
     "alt:powerpoint:compat.evidence": {
       "h": "bbb33b2f76dc",
@@ -433,8 +433,8 @@
       "t": "**保留你的 PowerPoint 原本**，直到 DeckCraft 的副本已開啟並檢查完畢。"
     },
     "alt:powerpoint:compat.table.caption": {
-      "h": "dc3254b44903",
-      "t": "DeckCraft 的網頁編輯器無法使用我們嘗試的已安裝字體。在以命令列工具儲存的另一組 26 份簡報中，全部都保留了演講者備註，25 份保留了相同文字。"
+      "h": "11b8d8fae1a4",
+      "t": "DeckCraft 的網頁編輯器無法使用我們嘗試的已安裝字體。它的命令列工具在我們檢查的每份簡報中都保留了演講者備註，並在幾乎所有簡報中保留了文字。"
     },
     "alt:powerpoint:compat.table.col[0]": {
       "h": "7dbd312626e6",
@@ -449,16 +449,16 @@
       "t": "預期結果"
     },
     "alt:powerpoint:compat.table.row[0].c[0]": {
-      "h": "39256c69e213",
-      "t": "19 個中有 12 個通過"
+      "h": "7a6dbcbc7cd8",
+      "t": "超過一半通過"
     },
     "alt:powerpoint:compat.table.row[0].c[1]": {
       "h": "47a13a5b9272",
       "t": "可開啟，但有遺失"
     },
     "alt:powerpoint:compat.table.row[0].c[2]": {
-      "h": "2ad2f1bf7879",
-      "t": "七份簡報在 DeckCraft 的網頁編輯器中看起來不同。回到 PowerPoint 後，全部 19 份都保留了我們的編輯，18 份看起來正確。舊版 .ppt 檔案在 DeckCraft 中會**遺失動畫、聲音和影片**。"
+      "h": "7210ea2b9110",
+      "t": "超過三分之一的簡報在 DeckCraft 的網頁編輯器中看起來有所不同，不過幾乎每一份編輯後的副本回到 PowerPoint 後依然顯示正確。舊版 .ppt 檔案在 DeckCraft 中會**遺失動畫、聲音和影片**。"
     },
     "alt:powerpoint:compat.table.row[1].c[0]": {
       "h": "38f12553b332",
@@ -473,8 +473,8 @@
       "t": "那些演講重新開始，或留在 PowerPoint 或 DeckCraft。"
     },
     "alt:powerpoint:compat.table.row[2].c[0]": {
-      "h": "39256c69e213",
-      "t": "19 個中有 12 個通過"
+      "h": "7a6dbcbc7cd8",
+      "t": "超過一半通過"
     },
     "alt:powerpoint:compat.table.row[2].c[1]": {
       "h": "cdc09e2489fe",
@@ -537,8 +537,8 @@
       "t": "**若你倚賴視訊或複雜動畫，就繼續用 PowerPoint。** 偶爾演講時，先試免費網頁版。\n\n**你要在自己電腦上編輯既有簡報，就選 DeckCraft**，而且先排練一次，因為有些簡報遺失了符號或改變了版面。\n\n**共用草稿選 Google Slides**，新演講若你已經用程式碼代理、又不需要匯入舊簡報，就**選 Open Slide**。"
     },
     "cmp:powerpoint:method": {
-      "h": "da65a5e331c8",
-      "t": "Open Slide 的圖片展示的是我們的 Agent-Native 版本。Google Slides 的功能評級來自 Google 的說明頁面。我們以相同的 19 份簡報測試了 Google Slides 與 DeckCraft，每份簡報檢查五張投影片。它們必須在應用程式中顯示正常，且在我們修改一個字並儲存副本後，於 PowerPoint for Mac 16.118 中再次顯示正常。PowerPoint 必須能在沒有警告的情況下開啟該副本，投影片數量相同且修改內容保留到位。\n\n在兩款應用程式中，單純的項目符號變更皆不計為錯誤。在五份簡報中，Google Slides 將儲存副本裡的藍色或白色項目符號變成了黑色，在其中一個深色背景上難以看清。DeckCraft 在自身檢視中也會改變部分項目符號，包括將藍色箭頭變成小黑點。\n\nGoogle 的發行說明不一定會說更新何時到了每個人那裡，所以我們無法確認 Google Slides 完整一年的發行日期。\n\nPowerPoint 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。\n\n2026 年 12 月 23 日，我們在 PowerPoint for Mac 16.118 中嘗試了巨集、更改字型和列印講義。12 月 24 日，我們在那裡加了一張圖片和一個圖表。Google 與 PowerPoint 的比較確認人們可以在 SharePoint 或 OneDrive 上共同編輯簡報。我們沒有自己試那個。\n\n我們找不到把 PowerPoint 檔案匯入 Open Slide 的方法，所以相容性給它零分。\n\nHomebrew 在我們檢查的 12 個月中，每個月都列出了一款新的 PowerPoint for Mac 版本。\n\nAgent-Native 安裝的是 DeckCraft 網頁版 0.20.0。我們在 Chrome 中用 19 個已發表的 PowerPoint 檔案測試它：12 個通過。一個檔案通過的條件是：它在 DeckCraft 中看起來正確，PowerPoint 以我們的編輯在內開啟了 DeckCraft 儲存的副本，而且那個副本在 PowerPoint 中看起來正確。分步驟看，DeckCraft 中看起來正確的有 19 個中的 12 個，19 個全部在 PowerPoint 中以編輯在內開啟，副本在 PowerPoint 中看起來正確的有 19 個中的 18 個。每份失敗的簡報都在第一步失敗。最常見的瑕疵是文字換行到額外的行並與其他東西重疊，以及符號顯示成空方塊。單獨的字型不同不算瑕疵。網頁版即使字型已安裝，也會替換有些字型，例如 Arial，它重新掃描已安裝字型的按鈕在我們的測試中什麼都載不進來。我們沒有證明任何失敗是字型造成的。兩個 AI 模型各判了每份簡報五張簡報的圖片，不是每一張。意見不一致的地方由第三個模型決定。七份失敗簡報中有兩份，各只因一張以 2 比 1 決定的圖片而失敗。我們原本規劃 20 份簡報，但通過我們的圖片權利和隱私細節檢查的太少了。兩組合併時，8 份較早簡報的結果已經知道了，其中四份用的是較舊的編輯清單。有一份簡報在第二台 Mac 上執行。\n\n在較早的一項獨立檢查中，我們用 DeckCraft 0.20.0 的命令列工具儲存了 26 份 PowerPoint 簡報，並比較了它們儲存前後的內容。它沒有測試網頁版，所以不計入等級。這些簡報來自 NASA 和公開的 GitHub 專案，包括講座、會議演講和中文簡報。文字相符的有 25 份，註釋在 26 份中都相符，全部 1,108 個動畫都還在，不過五份簡報中有些在內部改變了。三份從 DeckCraft 視窗再次儲存的簡報，與工具的檔案完全一致。然後我們在 PowerPoint for Mac 中開啟全部 26 份，並仔細看了一份簡報的幾張簡報。24 份中我們也改了一個字，儲存，再重新開啟簡報。那在 23 份中成功了。在一份中文簡報中，PowerPoint 移除了它讀不了的內容。這些總數沒有算我們也跑過的其他四份簡報，因為我們不能分享那些檔案。我們在 Open Slide 的 2.6.0 原始碼中找不到 PowerPoint 匯入器。我們在 Chrome 中用 Agent-Native 版本試了一個檔案。我們還沒有評定 AI 代理寫的簡報。\n\n每個應用程式的使用者意見回饋來源都列在它的回報旁。我們也引用 GitHub 問題來說明問題，但它們不計入等級。價格是在每家開發者的網站上檢查的。"
+      "h": "87c4bd61ffb5",
+      "t": "Open Slide 的圖片展示的是我們的 Agent-Native 版本。Google Slides 的功能評級來自 Google 的說明頁面。我們以相同的 19 份簡報測試了 Google Slides 與 DeckCraft：各自在 19 份中通過了 12 份（8 份在兩款應用程式中都通過，4 份僅在 Google Slides 通過，4 份僅在 DeckCraft 通過，3 份在兩款應用程式中皆未通過）。我們每份簡報檢查五張投影片。它們必須在應用程式中顯示正常，且在我們修改一個字並儲存副本後，於 PowerPoint for Mac 16.118 中再次顯示正常。PowerPoint 必須能在沒有警告的情況下開啟該副本，投影片數量相同且修改內容保留到位。\n\n在兩款應用程式中，單純的項目符號變更皆不計為錯誤。在五份簡報中，Google Slides 將儲存副本裡的藍色或白色項目符號變成了黑色，在其中一個深色背景上難以看清。DeckCraft 在自身檢視中也會改變部分項目符號，包括將藍色箭頭變成小黑點。\n\nGoogle 的發行說明不一定會說更新何時到了每個人那裡，所以我們無法確認 Google Slides 完整一年的發行日期。\n\nPowerPoint 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。\n\n2026 年 12 月 23 日，我們在 PowerPoint for Mac 16.118 中嘗試了巨集、替換字型（在一份沒有備忘稿、圖表或群組圖形的六張投影片簡報上）以及將每頁三張的講義另存為 PDF（沒有用印表機印在紙上或嘗試其他版面）。12 月 24 日，我們在那裡加了一張圖片和一個圖表。Google 與 PowerPoint 的比較確認人們可以在 SharePoint 或 OneDrive 上共同編輯簡報。我們沒有自己試那個。\n\n我們找不到把 PowerPoint 檔案匯入 Open Slide 的方法，所以相容性給它零分。在另一項 Open Slide 2.6.0 檢查中，當我們前進一步時一個矩形淡入出現，匯出的 PPTX 保留了該矩形但沒有動畫時間資訊（我們沒有在 PowerPoint 中播放該檔案）。我們那份六張投影片的 Open Slide 匯出在 PowerPoint for Mac 中保留了全部演講者備註，表格被拆成可編輯的方框，圖表變成了圖片。\n\nHomebrew 在我們檢查的 12 個月中，每個月都列出了一款新的 PowerPoint for Mac 版本。\n\nAgent-Native 安裝的是 DeckCraft 網頁版 0.20.0。我們在 Chrome 中用 19 個已發表的 PowerPoint 檔案測試它：12 個通過。一個檔案通過的條件是：它在 DeckCraft 中看起來正確，PowerPoint 以我們的編輯在內開啟了 DeckCraft 儲存的副本，而且那個副本在 PowerPoint 中看起來正確。分步驟看，DeckCraft 中看起來正確的有 19 個中的 12 個，19 個全部在 PowerPoint 中以編輯在內開啟，副本在 PowerPoint 中看起來正確的有 19 個中的 18 個。每份失敗的簡報都在第一步失敗。最常見的瑕疵是文字換行到額外的行並與其他東西重疊，以及符號顯示成空方塊。單獨的字型不同不算瑕疵。網頁版即使字型已安裝，也會替換有些字型，例如 Arial，它重新掃描已安裝字型的按鈕在我們的測試中什麼都載不進來。我們沒有證明任何失敗是字型造成的。兩個 AI 模型各判了每份簡報五張簡報的圖片，不是每一張。意見不一致的地方由第三個模型決定。七份失敗簡報中有兩份，各只因一張以 2 比 1 決定的圖片而失敗。我們原本規劃 20 份簡報，但通過我們的圖片權利和隱私細節檢查的太少了。兩組合併時，8 份較早簡報的結果已經知道了，其中四份用的是較舊的編輯清單。有一份簡報在第二台 Mac 上執行。\n\n在較早的一項獨立檢查中，我們用 DeckCraft 0.20.0 的命令列工具儲存了 26 份 PowerPoint 簡報，並比較了它們儲存前後的內容。它沒有測試網頁版，所以不計入等級。這些簡報來自 NASA 和公開的 GitHub 專案，包括講座、會議演講和中文簡報。文字相符的有 25 份，註釋在 26 份中都相符，全部 1,108 個動畫都還在，不過五份簡報中有些在內部改變了。三份從 DeckCraft 視窗再次儲存的簡報，與工具的檔案完全一致。然後我們在 PowerPoint for Mac 中開啟全部 26 份，並仔細看了一份簡報的幾張簡報。24 份中我們也改了一個字，儲存，再重新開啟簡報。那在 23 份中成功了。在一份中文簡報中，PowerPoint 移除了它讀不了的內容。這些總數沒有算我們也跑過的其他四份簡報，因為我們不能分享那些檔案。我們在 Open Slide 的 2.6.0 原始碼中找不到 PowerPoint 匯入器。我們在 Chrome 中用 Agent-Native 版本試了一個檔案。我們還沒有評定 AI 代理寫的簡報。\n\n每個應用程式的使用者意見回饋來源都列在它的回報旁。我們也引用 GitHub 問題來說明問題，但它們不計入等級。價格是在每家開發者的網站上檢查的。"
     },
     "cmp:powerpoint:row:slide-layouts.note": {
       "h": "da2b700a8d64",
@@ -585,20 +585,20 @@
       "t": "有些效果在 DeckCraft 中看起來不同。請排練重要的那些。"
     },
     "cmp:powerpoint:row:print-handouts.note": {
-      "h": "0d0bd9749dd3",
-      "t": "DeckCraft 是透過 PDF 進行列印。選擇講義後，在開啟的 PDF 檢視器中排列每頁投影片並挑選印表機。Open Slide 本身無法做到這點，Print handouts 模組會新增附帶筆記空間的頁面，但僅限 Agent-Native 版本。在 Mac 版 PowerPoint 中，「檔案 > 列印」提供每頁 2、3、4、6 或 9 張投影片的講義格式。我們將每頁 3 張、旁附筆記線的講義另存為 PDF，並未實際印在紙上或測試其他版面。"
+      "h": "8e9fd10c40f5",
+      "t": "DeckCraft 是透過 PDF 進行列印。先選擇講義後，在開啟的 PDF 檢視器中排列每頁投影片並挑選印表機。Open Slide 本身無法做到這點，Print handouts 模組會新增附帶筆記空間的頁面，但僅限 Agent-Native 版本。在 Mac 版 PowerPoint 中，「檔案 > 列印」提供每頁 2、3、4、6 或 9 張投影片的講義格式，包括每頁三張、旁附筆記線的 PDF 講義。"
     },
     "cmp:powerpoint:row:live-editing.note": {
       "h": "2f58d9e33f9c",
       "t": "在 PowerPoint 中，將簡報儲存到 SharePoint 或 OneDrive 即可共同編輯。在 Google Slides 中，您可以即時看到隊友的修改。使用 DeckCraft 和 Open Slide 時，則要輪流編輯檔案。"
     },
     "cmp:powerpoint:row:font-replacement.note": {
-      "h": "600834089359",
-      "t": "DeckCraft 只會更換您指定的字型，因此每種字型都要重複操作。Open Slide 可在 Design 面板中更換字型。在 PowerPoint for Mac 中，我們用一個步驟就將測試用六張投影片簡報中的一種字型全部換成另一種。該簡報沒有備忘稿、圖表或群組圖形。在 Google Slides 中，更換佈景主題會改變字型。我們無法確認是否有方法一次替換整份簡報中的某一種字型。"
+      "h": "118ec447572d",
+      "t": "DeckCraft 只會更換您指定的字型，因此每種字型都要重複操作。Open Slide 可在 Design 面板中更換字型。在 PowerPoint for Mac 中，Replace Fonts 用一個步驟就替換了我們這份簡短簡報中的一種字型，不過該簡報沒有備忘稿、圖表或群組圖形。在 Google Slides 中，更換佈景主題會改變字型。我們無法確認是否有方法一次替換整份簡報中的某一種字型。"
     },
     "cmp:powerpoint:row:macro-decks.note": {
-      "h": "ea7f4eb814b6",
-      "t": "DeckCraft 和 Google Slides 不支援 PPTM 檔案。如果您有沒有巨集的 PPTX 副本，請改用該檔案。在 PowerPoint for Mac 中，我們自行撰寫的巨集經過一般警告提示後可以執行，儲存後也仍然保留。我們沒有測試在 Windows 上製作的巨集。"
+      "h": "cc6cc374ab1a",
+      "t": "DeckCraft 和 Google Slides 不支援 PPTM 檔案。如果您有沒有巨集的 PPTX 副本，請改用該檔案。在 PowerPoint for Mac 中，我們撰寫的一個簡單巨集在出現一般警告提示後成功執行，儲存後也仍然保留。我們還沒有測試 Windows 巨集。"
     },
     "cmp:powerpoint:fb[0].love": {
       "h": "330ca97871f9",
@@ -729,8 +729,8 @@
       "t": "Open Slide 能為我的團隊製作 PowerPoint 檔案嗎？"
     },
     "cmp:powerpoint:qa[3][1]": {
-      "h": "da5a78c9e7b1",
-      "t": "**你的團隊可以編輯文字和形狀。** 在 Mac 版 PowerPoint 中，六張投影片的匯出保留了全部演講者備註，但表格拆成了可編輯的方框，圖表則變成了圖片。\n\n**分享前請先檢查動畫。** 在另一頁投影片上，當我們在 Open Slide 2.6.0 中前進一步時，一個矩形淡入出現。匯出的 PPTX 保留了該矩形，但不含任何動畫時間資訊。我們沒有在 PowerPoint 中播放該檔案。"
+      "h": "a94129485e91",
+      "t": "**你的團隊可以編輯文字和形狀。** 在 Mac 版 PowerPoint 中，我們匯出的簡報保留了演講者備註，但表格被拆成了可編輯的方框，圖表則變成了圖片。\n\n**分享前請先檢查動畫。** 在我們的檢查中，淡入效果在 Open Slide 內正常顯示，但匯出的 PPTX 不含其動畫時間資訊。"
     },
     "cmp:powerpoint:qa[3][2]": {
       "h": "3cdca098e62c",
@@ -759,10 +759,6 @@
     "cmp:powerpoint:qa[5][2]": {
       "h": "4a5a757134ee",
       "t": "DeckCraft 的功能"
-    },
-    "cmp:powerpoint:speed[Open Slide]": {
-      "h": "ee0be74a2a30",
-      "t": "此速度等第來自 Open Slide 對 Pitch 和 DeckCraft 的計時，不是 PowerPoint。依更嚴格計算，接近 C。"
     },
     "cmp:powerpoint:add[2].scope": {
       "h": "bf9639f96283",

@@ -65,7 +65,7 @@
       "t": "**Sie können das Modell mitten im Chat wechseln.** Mit dem Befehl /model ändern Sie, welches Modell als Nächstes antwortet, ohne einen neuen Chat zu beginnen."
     },
     "rev:open-webui:v.good[1]": {
-      "h": "a004f43bdc6a",
+      "h": "f8f993aff9b2",
       "t": "**Sie können offline chatten.** Mit einem lokalen Modell bleiben Ihre Chats auf Ihrem Computer. Ein gehostetes Modell erhält weiterhin, was Sie ihm senden."
     },
     "rev:open-webui:v.good[2]": {
@@ -93,8 +93,8 @@
       "t": "Standard-Einrichtungsbildschirm"
     },
     "rev:open-webui:method[0][2]": {
-      "h": "d96279b468c7",
-      "t": " fordert die erste Person auf, ein Administratorkonto anzulegen. Wir legten eines auf einem Offline-Linux-Server an. Wir erstellten 10 Zwei-Nachrichten-Chats aus Rezeptdaten des OpenAI Cookbook und speicherten sie im conversations.json-Format von ChatGPT. Open WebUI 0.14.3 importierte unter Linux alle 10. Wir prüften die gespeicherten Titel, beide Nachrichten in jedem Chat, wer was sagte und die Reihenfolge. In einem separaten Test in Chromium unter Linux blendete die Dateiauswahl eine ZIP-Datei mit zwei erfundenen Chats aus. Wir entpackten conversations.json, importierten die Datei und öffneten beide Chats nach dem Neuladen. Anhänge oder das Zurückübertragen von Chats nach ChatGPT haben wir nicht getestet."
+      "h": "7b1afbb6838e",
+      "t": " fordert die erste Person auf, ein Administratorkonto anzulegen. Wir legten eines auf einem Offline-Linux-Server an. Wir erstellten 10 Zwei-Nachrichten-Chats aus Rezeptdaten des OpenAI Cookbook und speicherten sie im conversations.json-Format von ChatGPT. Open WebUI 0.14.3 importierte unter Linux 10 von 10 Beispielchats. Wir prüften die gespeicherten Titel, beide Nachrichten in jedem Chat, wer was sagte und die Reihenfolge. In einem separaten Test in Chromium unter Linux blendete die Dateiauswahl eine ZIP-Datei mit zwei erfundenen Chats aus. Wir entpackten conversations.json, importierten die Datei und öffneten beide Chats nach dem Neuladen. Anhänge oder das Zurückübertragen von Chats nach ChatGPT haben wir nicht getestet. Bei unserer Zitationsprüfung zum Gallery-Briefing platzierten sowohl die Antwort als auch Zeile 13 die Bank zwei Meter von der Südwand entfernt."
     },
     "rev:open-webui:method[1][0]": {
       "h": "024f5c7f08c3",
@@ -121,8 +121,8 @@
       "t": "Können Sie Ihren ChatGPT-Verlauf zu Open WebUI übertragen?"
     },
     "rev:open-webui:compat.body": {
-      "h": "63b3ad24c3fe",
-      "t": "**Bilder und angehängte Dateien separat speichern**, egal in welche Richtung; ein weiterer Open WebUI-Client kann einen Open WebUI-Export lesen."
+      "h": "e4e531a0314d",
+      "t": "**Bilder und angehängte Dateien separat speichern**, egal in welche Richtung. Eine weitere Kopie von Open WebUI kann einen Open-WebUI-Export einlesen."
     },
     "rev:open-webui:compat.evidence": {
       "h": "18a753992f16",
@@ -145,12 +145,12 @@
       "t": "Was Sie erwartet"
     },
     "rev:open-webui:compat.table.row[0].c[0]": {
-      "h": "7e136b111e9e",
-      "t": "10 von 10 Beispiel-Chats"
+      "h": "c9791640de5d",
+      "t": "Text kam durch"
     },
     "rev:open-webui:compat.table.row[0].c[1]": {
-      "h": "3ae98a566192",
-      "t": "Wir haben nur den Text in conversations.json geprüft."
+      "h": "4fa9961b87df",
+      "t": "Importiert Titel und Nachrichten aus conversations.json. Anhänge sind nicht enthalten."
     },
     "rev:open-webui:compat.table.row[1].c[0]": {
       "h": "e34d04022186",
@@ -265,8 +265,8 @@
       "t": "Ist Open WebUI privat?"
     },
     "rev:open-webui:qa[1][1]": {
-      "h": "4ecc6e40d2e3",
-      "t": "**Das hängt davon ab, wo Sie es ausführen.** Wenn Sie die App und ein lokales Modell auf Ihrem Computer nutzen, können Chats offline bleiben. Ein gehostetes Modell erhält, was Sie ihm senden, und der Administrator eines gemeinsam genutzten Servers kann Ihre Chats möglicherweise lesen."
+      "h": "ef09962e30d8",
+      "t": "**Das hängt davon ab, wo Sie es ausführen.** Wenn Sie die App und ein lokales Modell auf Ihrem Computer nutzen, können Chats offline bleiben. Ein gehostetes Modell erhält, was Sie ihm senden, und der Administrator eines gemeinsam genutzten Servers kann sie möglicherweise lesen."
     },
     "rev:open-webui:qa[1][2]": {
       "h": "0be522089fd6",
@@ -289,7 +289,7 @@
       "t": "Kann ich meinen ChatGPT-Tarif in Open WebUI nutzen?"
     },
     "rev:open-webui:qa[3][1]": {
-      "h": "6d54104f60a8",
+      "h": "78594c239d0b",
       "t": "**Für normale Chats nicht.** Die Modelle von OpenAI nutzen Sie über ein Entwicklerkonto und zahlen dafür separat von ChatGPT Plus. Ihr Abo funktioniert fürs Programmieren, sobald der Codex-Agent von OpenAI und das Add-on Open Terminal von Open WebUI eingerichtet sind."
     },
     "rev:open-webui:qa[3][2]": {
@@ -301,8 +301,8 @@
       "t": "Kann ich später wieder zu ChatGPT wechseln?"
     },
     "rev:open-webui:qa[4][1]": {
-      "h": "17f0a0f51862",
-      "t": "**Sie können Ihre Chats exportieren, aber ChatGPT kann sie nicht importieren.** Sie erhalten eine Datei mit allen Nachrichten, jedoch ohne Bilder oder Anhänge. Speichern Sie diese daher separat. Eine andere Open-WebUI-Installation kann die Datei einlesen."
+      "h": "782c67054a78",
+      "t": "**Sie können Ihre Chats exportieren, aber ChatGPT kann sie nicht importieren.** Sie erhalten eine Datei mit jeder Nachricht, jedoch ohne Bilder oder Anhänge, speichern Sie diese also separat. Eine andere Kopie von Open WebUI kann die Datei einlesen."
     },
     "rev:open-webui:qa[4][2]": {
       "h": "0184e73ee6ff",
@@ -549,7 +549,7 @@
       "t": "Hacker News, 2025"
     },
     "rev:open-webui:note:web-search": {
-      "h": "cc629f42bc8b",
+      "h": "22782b65d2c6",
       "t": "Ein Administrator von Open WebUI muss die Websuche aktivieren. Eine Suchoption benötigt keinen Schlüssel. ChatGPT durchsucht standardmäßig das Web."
     },
     "rev:open-webui:note:ask-about-picture": {
@@ -569,8 +569,8 @@
       "t": "In ChatGPT ist Live-Video während eines Gesprächs nur mit Plus möglich. Open WebUI kann Ihre Kamera als Standbilder mit einem Vision-Modell teilen."
     },
     "rev:open-webui:note:phone": {
-      "h": "7dfab90dd2bd",
-      "t": "Für ChatGPT gibt es Apps für iPhone und Android. Die Open-WebUI-Version, die Get installiert, lässt sich nur auf Ihrem Computer öffnen. Ein Smartphone-Browser kann sich mit einem separaten Server verbinden, den Sie betreiben."
+      "h": "a449c324733f",
+      "t": "Für ChatGPT gibt es Apps für iPhone und Android. Die Version von Open WebUI, die Sie hier installieren, lässt sich nur auf Ihrem Computer öffnen. Ein Smartphone-Browser kann sich mit einem separaten Server verbinden, den Sie betreiben."
     },
     "rev:open-webui:note:group-chats": {
       "h": "cb2c9d147ee5",
@@ -629,8 +629,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:open-webui:story:documents.b[2].t[0]": {
-      "h": "788726ec0b8d",
-      "t": "Wenn man eine Zitierung öffnet, erscheint die Quelle neben der Antwort. In unserem Gallery-Briefing geben sowohl die Antwort als auch Zeile 13 an, dass die Bank zwei Meter von der Südwand entfernt steht. Wie zuverlässig Textstellen in Dokumenten gefunden werden, haben wir noch nicht gemessen."
+      "h": "26a06afa397a",
+      "t": "Das Öffnen einer Zitierung zeigt die Quelle neben der Antwort an, sodass Sie sie selbst prüfen können. Wie zuverlässig Textstellen über große Dokumentbestände hinweg gefunden werden, haben wir nicht gemessen."
     },
     "rev:open-webui:win.alt": {
       "h": "f12fc7585d69",
@@ -645,20 +645,20 @@
       "t": "Was wird von ChatGPT übernommen?"
     },
     "rev:open-webui:story:bring-chats.b[0].t[0]": {
-      "h": "609e7a39a5ce",
-      "t": "**In allen zehn Beispielchats blieben der Titel und beide Nachrichten erhalten.** Die Reihenfolge stimmte, und es war klar, wer was gesagt hatte. Wir haben die Beispiele im Dateiformat von ChatGPT erstellt und unter Linux importiert."
+      "h": "13c85d0c50a0",
+      "t": "**Die Beispielchats, die wir im Dateiformat von ChatGPT erstellt haben, behielten ihre Titel, Sprecherbezeichnungen und Nachrichtenreihenfolge.**"
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
-      "h": "acb204847c7a",
-      "t": "Entpacken Sie den ChatGPT-Export und wählen Sie conversations.json unter Settings → Data Controls → Import Chats. Bei einer separaten Prüfung waren beide importierten Chats nach dem Neuladen der Seite noch da."
+      "h": "701b611f49fc",
+      "t": "Entpacken Sie den ChatGPT-Export und wählen Sie conversations.json unter Settings → Data Controls → Import Chats. Importierte Chats blieben nach einem Neuladen in unserer Seitenleiste."
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
       "h": "9d065c737d4d",
       "t": "Open WebUI zeigt “Successfully imported 3 chats.” über der Import-Schaltfläche"
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].detail": {
-      "h": "9c390b68ea2c",
-      "t": "ein separater Import von drei Chats"
+      "h": "c701624ee98e",
+      "t": "Importieren exportierter Chats"
     },
     "rev:open-webui:story:models-and-tools.b[1].img[0].alt": {
       "h": "3f394ed4f161",
@@ -715,22 +715,6 @@
     "rev:open-webui:story:documents.b[4].t[0]": {
       "h": "b60c13011543",
       "t": "**Die Suche kann in langen Dateien Textstellen verpassen.** Das Senden des gesamten Dokuments erfordert das Aktivieren von Dateien vorladen, und der gesamte Text muss weiterhin in den Speicher des Modells passen."
-    },
-    "rev:open-webui:story:models-and-tools.clip.alt": {
-      "h": "0f83bd1a4204",
-      "t": "Die Chat-Startseite von Open WebUI 0.14.3 zeigt die Modellauswahl llama3.2:3b, bei der die Eingabe von /model die Modellliste öffnet, die Auswahl von qwen2.5:7b die Auswahl im selben Chat aktualisiert und die erneute Auswahl von llama3.2:3b dann das ursprüngliche Modell wiederherstellt"
-    },
-    "rev:open-webui:story:bring-chats.clip.alt": {
-      "h": "0dca92dfbfa4",
-      "t": "Die Open-WebUI-Startseite, bei der der Pfad Settings, Data Controls, Import Chats drei synthetische ChatGPT-Gespräche importiert, Garden watering schedule öffnet und das Löschen der importierten Chats dann zur sauberen Startseite zurückkehrt"
-    },
-    "rev:open-webui:story:documents.clip.alt": {
-      "h": "1b42d9af5ef7",
-      "t": "Die Open-WebUI-Startseite, bei der das Anhängen der synthetischen Datei garden-handbook.md und das Tippen von When should I water the tomatoes? die gerenderte Dokumentvorschau neben dem Composer öffnet und das Entfernen der Datei und Leeren der Eingabe dann die saubere Startseite wiederherstellt"
-    },
-    "rev:open-webui:story:another-try.clip.alt": {
-      "h": "703199df5f40",
-      "t": "Die Open-WebUI-0.14.3-Startseite mit dem synthetischen Garden-Guide-Modell, bei der die Frage When should I water the tomatoes? eine erste Antwort erhält, Regenerate Suggest a change öffnet und Try Again eine zweite Antwort bei 2/2 mit Previous- und Next-Pfeilen erzeugt, der Wechsel zurück 1/2 zeigt und das Löschen des Chats dann zur sauberen Startseite zurückkehrt"
     },
     "rev:open-webui:story:extra-setup.clip.alt": {
       "h": "436d70387991",
