@@ -45,12 +45,12 @@
       "t": "Recursos"
     },
     "rev:marktext:tradeoff": {
-      "h": "aac119facfb1",
-      "t": "O MarkText oferece o modo de escrita do Typora gratuitamente e **pode abrir várias pastas em uma janela**. Nosso Mac aceitou o Typora, mas bloqueou o download não assinado do MarkText.\n\nO MarkText também às vezes altera texto ou espaçamento fora da parte que você editou."
+      "h": "d41fe95dd194",
+      "t": "O MarkText oferece o modo de escrita do Typora gratuitamente e **pode abrir várias pastas em uma janela**. O macOS aceita o Typora, enquanto o download do MarkText para Mac não é assinado e é bloqueado por padrão.\n\nO MarkText também às vezes altera texto ou espaçamento fora da parte que você editou."
     },
     "rev:marktext:takeaway": {
-      "h": "b62420080ab6",
-      "t": "**Experimente o MarkText para notas simples se você quer o modo de escrita do Typora gratuitamente.** Se você já usa o Typora em um Mac, ficaríamos com ele.\n\nNosso Mac aceitou o Typora, mas bloqueou o download não assinado do MarkText. Usamos o Linux para as verificações de edição.\n\n**Tabelas largas podem perder texto ao salvar em qualquer app.** Em um Mac, o Typora também perdeu células extras em linhas mais largas que seus títulos quando editamos a tabela e salvamos.\n\nEditar um parágrafo abaixo dela deixou as células em paz."
+      "h": "86cc0b92efaf",
+      "t": "**Experimente o MarkText para notas simples se você quer o modo de escrita do Typora gratuitamente.** Se você já usa o Typora em um Mac, continuaríamos com ele.\n\nO download do MarkText para Mac não é assinado, então o macOS o bloqueia por padrão. Verificamos a edição no Linux.\n\n**Tabelas largas podem perder texto ao salvar em qualquer app.** No Typora em um Mac, editar uma linha de tabela com mais células que cabeçalhos pode apagar as células extras ao salvar. Editar um parágrafo abaixo da tabela as deixou intactas."
     },
     "rev:marktext:desc": {
       "h": "f1130ff09f98",
@@ -73,16 +73,16 @@
       "t": "**Ele é gratuito e voltou a receber atualizações.** Depois de mais de quatro anos sem lançamentos, novas versões vêm sendo disponibilizadas desde maio de 2026. O Typora custa $14.99 uma única vez, antes dos impostos."
     },
     "rev:marktext:v.bad[0]": {
-      "h": "2e366df19122",
-      "t": "**Faça uma cópia antes de editar uma tabela com um | dentro de uma célula.** Salvar um arquivo perdeu cerca de 8.000 palavras em 212 linhas. Mudar para a visualização de código-fonte (Ctrl+E) antes de editar manteve o texto."
+      "h": "79ae40a212fe",
+      "t": "**Faça uma cópia antes de editar uma tabela com um | dentro de uma célula.** Salvar pode apagar o restante das linhas afetadas. Mudar primeiro para a visualização de código-fonte (Ctrl+E) manteve o texto intacto."
     },
     "rev:marktext:v.bad[1]": {
-      "h": "c3f4f7621293",
-      "t": "**Nosso Mac bloqueou o download.** Ele não é assinado, então você pode precisar permitir antes que ele abra."
+      "h": "7a8318abf047",
+      "t": "**O macOS bloqueia o download por padrão.** Ele não é assinado, então você precisa permitir antes que ele abra."
     },
     "rev:marktext:v.bad[2]": {
-      "h": "d3a4e210dac0",
-      "t": "**Linhas de tabela coladas e imagens exportadas podem quebrar.** Texto separado por tabulação colado em uma tabela colapsou linhas em uma única célula, e uma página web exportada apontou para uma imagem no nosso próprio computador."
+      "h": "0894671145da",
+      "t": "**Linhas de tabela coladas e imagens exportadas podem quebrar.** Texto separado por tabulação pode colapsar em uma única célula, e uma página web exportada pode apontar para uma imagem no seu próprio computador em vez de incorporá-la."
     },
     "rev:marktext:win.alt": {
       "h": "5b8c70b63fd4",
@@ -121,8 +121,8 @@
       "t": "Em um Mac separado, usamos o MarkText 0.24.0 com o Pandoc 3.15 para exportar um arquivo Markdown curto. Verificamos a estrutura do documento dentro do arquivo .docx quanto a estilos de título, texto do parágrafo e numeração de listas. Não verificamos o layout no Word. Em uma execução separada do MarkText 0.24.0 no Linux, movemos uma linha de tabela para cima e a arrastamos de volta, e não testamos arrastar colunas. Verificamos o texto do PDF no Linux. Para a verificação de layout, compilamos o MarkText 0.24.0 a partir do código-fonte porque o download oficial para Mac não abriu nenhuma janela. Inspecionamos 12 de 592 páginas. O livro não continha imagens, tabelas ou código. A verificação ortográfica não marcou nenhum dos nossos dois erros de ortografia, e não conseguimos descobrir o porquê, então teste-o no seu próprio computador antes de depender dele."
     },
     "rev:marktext:method[6][0]": {
-      "h": "bd7ed6060681",
-      "t": "Vimos o texto ausente nas tabelas duas vezes. O que dizemos sobre alterações não salvas que se perderam em versões anteriores vem de usuários e desenvolvedores. O restante vem dos guias do MarkText, do código, dos relatórios públicos de bugs e de comentários no Hacker News. Em dezembro de 2026, reabrimos as cópias salvas no Typora 1.14.18 em um Mac. Na versão de avaliação gratuita do Typora, testamos quatro arquivos pequenos com células extras em uma tabela. Digitar na tabela e salvar removeu essas células. Editar um parágrafo abaixo dela as preservou."
+      "h": "833937b28212",
+      "t": "Vimos o texto ausente nas tabelas duas vezes (um arquivo perdeu cerca de 8.000 palavras em 212 linhas e outro perdeu duas linhas). O MarkText tratou 8 dos 18 arquivos públicos de forma limpa no Linux, enquanto o Typora tratou 7 de 18 em um Mac. No Linux, colar duas linhas de texto separado por tabulação as colapsou em uma célula, e uma página web exportada apontou para um caminho de imagem local. O que dizemos sobre alterações não salvas que se perderam em versões anteriores vem de usuários e desenvolvedores. O restante vem dos guias do MarkText, do código, dos relatórios públicos de bugs e de comentários no Hacker News. Em dezembro de 2026, reabrimos as cópias salvas no Typora 1.14.18 em um Mac. Na versão de avaliação gratuita do Typora, testamos quatro arquivos pequenos com células extras em uma tabela. Digitar na tabela e salvar removeu essas células. Editar um parágrafo abaixo dela as preservou."
     },
     "rev:marktext:compat.heading": {
       "h": "7d7a1bc30658",
@@ -153,12 +153,12 @@
       "t": "O que esperar"
     },
     "rev:marktext:compat.table.row[0].c[0]": {
-      "h": "19a9fae66564",
-      "t": "8 de 18 passaram no Linux"
+      "h": "ce03194d808e",
+      "t": "Mais da metade teve problema"
     },
     "rev:marktext:compat.table.row[0].c[1]": {
-      "h": "23cb41491a55",
-      "t": "Não há nada para converter, mas o MarkText pode alterar texto fora da parte que você edita. O MarkText tratou oito dos 18 arquivos públicos corretamente no Linux. O Typora tratou sete em um Mac."
+      "h": "27a385206d20",
+      "t": "Não há nada para converter, mas o MarkText pode alterar texto fora da parte que você edita. Teste em cópias primeiro."
     },
     "rev:marktext:compat.table.row[1].c[0]": {
       "h": "b57afe773953",
@@ -213,8 +213,8 @@
       "t": "O MarkText pode salvar um PDF ou documento do Word?"
     },
     "rev:marktext:story:export-in-marktext.body": {
-      "h": "05afeccbba93",
-      "t": "**O MarkText pode exportar um livro longo como PDF, mas deixa de fora os números de página.** No Linux, o texto exportado correspondeu ao livro letra por letra. Em um Mac, usamos uma cópia construída a partir do código-fonte. As primeiras oito e as últimas quatro páginas de seu PDF de 592 páginas tiveram títulos e parágrafos limpos, sem texto cortado.\n\nEscolha o Typora se precisar de números de página. Ambos os editores precisam de um utilitário gratuito chamado Pandoc para arquivos do Word. No MarkText, ative Enable Pandoc conversion em Preferences → Images & export e escolha File → Convert with Pandoc → Word (.docx). Nosso arquivo do Word manteve os dois níveis de título, o parágrafo e os três itens da lista. Não testamos a exportação para Word no Typora."
+      "h": "551640a4aa8a",
+      "t": "**O MarkText pode exportar um livro longo como PDF, mas deixa de fora os números de página.** Escolha o Typora se precisar de números de página.\n\nAmbos os editores precisam de um utilitário gratuito chamado Pandoc para arquivos do Word. No MarkText, ative Enable Pandoc conversion em Preferences → Images & export e escolha File → Convert with Pandoc → Word (.docx). Não testamos a exportação para Word no Typora."
     },
     "rev:marktext:story:export-in-marktext.credit[0]": {
       "h": "5acbbc1e691b",
@@ -233,8 +233,8 @@
       "t": "Posso perder edições não salvas quando fecho o MarkText?"
     },
     "rev:marktext:story:files-in-marktext.body": {
-      "h": "673f14d59a15",
-      "t": "**Salve tudo antes de atualizar a partir da 0.23.** Versões até a 0.23 podiam fechar sem pedir para você salvar, então texto não salvo da versão antiga não voltará sozinho na nova.\n\nPessoas relataram perder edições inteiras dessa forma, uma pessoa duas vezes, embora o texto geralmente voltasse na próxima abertura do MarkText. Os desenvolvedores dizem que a versão 0.24 agora pergunta antes de fechar.\n\nNosso título não salvo voltou uma vez após um encerramento forçado, mas o salvamento automático fica desligado até você ligá-lo, e texto da versão antiga ainda pode estar em um arquivo que ele deixou no seu computador.\n\nAlterar uma linha pode mudar linhas em branco e espaçamento em outros lugares. Isso é um incômodo se você compartilha arquivos pelo Git, onde toda mudança é registrada.\n\n**Tabelas carregam um risco maior.** Um arquivo com um | dentro de uma célula pode perder os fins de suas linhas ao salvar: um perdeu cerca de 8.000 palavras em 212 linhas, outro perdeu duas linhas.\n\nO texto já tinha sumido quando o arquivo abriu, e salvar o removeu de vez. Editar primeiro na visualização de código-fonte (Ctrl+E) manteve o texto."
+      "h": "a922cf4fae85",
+      "t": "**Salve tudo antes de atualizar a partir da 0.23.** Versões até a 0.23 podiam fechar sem pedir para você salvar, então texto não salvo da versão antiga não voltará sozinho na nova.\n\nPessoas relataram perder edições inteiras dessa forma, uma pessoa duas vezes, embora o texto geralmente voltasse na próxima abertura do MarkText. Os desenvolvedores dizem que a versão 0.24 agora pergunta antes de fechar.\n\nO salvamento automático fica desligado até você ligá-lo. Uma edição não salva pode sobreviver a um encerramento forçado, e texto de uma versão antiga ainda pode estar em um arquivo que ele deixou no seu computador.\n\nAlterar uma linha pode mudar linhas em branco e espaçamento em outros lugares. Isso é um incômodo se você compartilha arquivos pelo Git, onde toda mudança é registrada.\n\n**Tabelas carregam um risco maior.** Um arquivo com um | dentro de uma célula pode perder os fins de suas linhas ao salvar. O texto desaparece quando o arquivo abre, e salvar o remove de vez. Mude para a visualização de código-fonte (Ctrl+E) antes de editar para manter o texto."
     },
     "rev:marktext:story:files-in-marktext.img[0].alt": {
       "h": "65f53d617b08",
@@ -281,8 +281,8 @@
       "t": "Posso abrir o MarkText em um Mac?"
     },
     "rev:marktext:qa[2][1]": {
-      "h": "fb223d4d8dac",
-      "t": "Nosso Mac bloqueou o download não assinado. Pudemos usar o MarkText no Linux e exportar um PDF em um Mac com uma cópia construída a partir do código-fonte."
+      "h": "fb19c63d46be",
+      "t": "O download oficial para Mac não é assinado, então o macOS o bloqueia por padrão. Você precisa permiti-lo nas configurações do macOS ou compilar a partir do código-fonte."
     },
     "rev:marktext:qa[2][2]": {
       "h": "5e5e2f6e0e2d",
@@ -361,8 +361,8 @@
       "t": "Os dois formatam seu texto enquanto você digita. Alguns símbolos continuam visíveis, e outros reaparecem quando você edita aquela parte da página."
     },
     "rev:marktext:note:tables": {
-      "h": "68b226094914",
-      "t": "O MarkText pode perder texto de linhas de tabela mais largas que os cabeçalhos. Quando colamos duas linhas de texto separado por tabulações, tudo foi parar em uma única célula."
+      "h": "8bba25f7daba",
+      "t": "O MarkText pode perder texto de linhas de tabela mais largas que seus cabeçalhos, e texto separado por tabulação colado pode colapsar em uma única célula."
     },
     "rev:marktext:note:export-word": {
       "h": "e7dc0856ed0e",

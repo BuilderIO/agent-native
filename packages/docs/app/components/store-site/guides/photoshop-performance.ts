@@ -2,7 +2,7 @@ import type { Trial } from "../store-fieldwork";
 import { photocraftCompositorPerformance } from "./photocraft-compositor-performance";
 
 const summary =
-  "**Photoshop opened the file and resized it soonest.** Compositor and Photoshop exported it in about the same time.";
+  "**On a recent Mac, Compositor comes closest to Photoshop.** It exports a big file just as quickly.";
 
 export const photoshopMacTrial: Trial = {
   platform: "mac",

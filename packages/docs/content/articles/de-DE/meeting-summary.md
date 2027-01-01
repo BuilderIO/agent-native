@@ -100,12 +100,12 @@ Aus sieben Zeilen werden zwei Entscheidungen, zwei Aufgaben und zwei offene Frag
 
 Eine Aufgabe wird erledigt, wenn eine benannte Person sie verantwortet und weiß, wann sie fällig ist. **Schreiben Sie jede als Aufgabe, Name und Termin**: „Termin 20. Mai mit dem Zahlungsanbieter bestätigen (Marcus, Freitag)“. Nennen Sie nie „wir“ oder „das Team“ als verantwortlich.
 
-Geht aus den Notizen nicht hervor, wer eine Aufgabe übernommen hat, fragen Sie vor dem Versand nach. Wurde kein Termin genannt, schreiben Sie „bis zum nächsten Sync“, statt das Feld leer zu lassen. Geben Sie auch jeder offenen Frage eine verantwortliche Person: die Teilnehmerin oder den Teilnehmer, der die Antwort einholt. Die Fernhill-Liste lautet jetzt:
+Geht aus den Notizen nicht hervor, wer eine Aufgabe übernommen hat, fragen Sie vor dem Versand nach. Wurde kein Termin vereinbart, schreiben Sie „Termin offen“ und fragen Sie die Person, die die Aufgabe übernommen hat. Geben Sie auch jeder offenen Frage eine verantwortliche Person: die Teilnehmerin oder den Teilnehmer, der die Antwort einholt. Die Fernhill-Liste lautet jetzt:
 
 - Termin 20. Mai mit dem Zahlungsanbieter bestätigen (Marcus, Freitag)
 - Finale Fotodateien für die Startseite an Marcus schicken (Dana, Mittwoch)
 - Wer schreibt die Launch-E-Mail? (Theo fragt bis Freitag Lena, die nicht beim Sync war)
-- Leiten alte Blog-Links auf die neue Website weiter? (Marcus prüft bis zum nächsten Sync)
+- Leiten alte Blog-Links auf die neue Website weiter? (Marcus, Termin offen)
 
 ### 4. Schreiben Sie einen Überblick in zwei Sätzen
 
@@ -163,8 +163,8 @@ Action items
 
 Open questions
 - Who writes the launch email? Theo asks Lena by Friday.
-- Do old blog links redirect to the new site? Marcus checks
-  by next sync.
+- Do old blog links redirect to the new site? Marcus, date to
+  confirm.
 
 Next sync: Tuesday, May 9
 ```
@@ -178,7 +178,7 @@ testing the new checkout.
 - @Marcus: confirm May 20 with the payments vendor, Fri
 - @Dana: send final photo files to Marcus, Wed
 - Open: launch email owner (@Theo asks Lena, Fri), old blog
-  links (@Marcus, next sync)
+  links (@Marcus, date to confirm)
 ```
 
 ## So schreiben Sie eine Meeting-Zusammenfassung mit Agent-Native Clips

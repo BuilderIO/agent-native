@@ -53,8 +53,8 @@
       "t": "DeckCraft es un editor gratuito y de código abierto para presentaciones que escribes tú, con pestañas, miniaturas y notas del presentador en los lugares habituales de PowerPoint. Los vídeos y las animaciones complejas requieren ensayos, y la versión web no puede usar las fuentes instaladas en tu ordenador."
     },
     "rev:deckcraft:v.intro": {
-      "h": "daf140be2341",
-      "t": "**DeckCraft** coloca las diapositivas y las notas del orador donde los usuarios de PowerPoint esperan encontrarlas. Ensaya antes de presentar, especialmente si la presentación usa fuentes personalizadas o animaciones."
+      "h": "0b8d147efba6",
+      "t": "¿Tu empresa tiene su propia fuente? **Eso decide qué DeckCraft necesitas.**"
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",
@@ -81,8 +81,8 @@
       "t": "**Se han informado cierres inesperados, vídeos que no se reproducen y notas del orador en la pantalla del público.**"
     },
     "rev:deckcraft:v.bad[3]": {
-      "h": "6b202edcf29b",
-      "t": "**Guarda el archivo tú mismo.** La versión que instala Agent-Native conserva una copia de los cambios sin guardar y la recupera tras una recarga o un cierre inesperado, marcada como “(Recovered)”. No actualiza tu archivo. La versión 0.20.0 de sus creadores perdió nuestros cambios sin guardar al recargarla. Comprobamos ambas en diciembre de 2026."
+      "h": "75d46da30983",
+      "t": "**Guarda el archivo tú mismo.** La versión que instala Agent-Native recupera los cambios sin guardar tras una recarga o un cierre inesperado sin actualizar el archivo en disco, mientras que la versión web de sus creadores puede perder los cambios sin guardar al recargar."
     },
     "rev:deckcraft:win.alt": {
       "h": "f24d973fbb98",
@@ -97,8 +97,8 @@
       "t": "Reordenando diapositivas sobre las fases de la Luna en el clasificador de diapositivas de DeckCraft."
     },
     "rev:deckcraft:method[0][0]": {
-      "h": "c6e1226f791d",
-      "t": "Nuestras notas sobre la ventana del presentador, la impresión de folletos, las opciones de PDF y el reemplazo de fuentes se refieren a la aplicación de Mac. Para la prueba web de DeckCraft 0.21.0, ejecutamos la aplicación web en local dentro de Chromium sin interfaz en un Mac. Ofrecimos HTML y texto sin formato con la misma redacción, primero en un cuadro de texto vacío y luego con el título seleccionado. El HTML incluía texto en negrita y cursiva, un enlace y dos viñetas. Comprobamos los resultados en pantalla, no en un archivo web guardado. En la aplicación de Mac, ofrecimos texto enriquecido además de HTML y texto sin formato, pegamos en un cuadro de texto vacío y comprobamos los archivos guardados. Tras hacer clic derecho y elegir Paste, cerramos la aplicación y volvimos a abrir la presentación. El vídeo muestra texto sin formato en el editor web. Los menús solo en inglés se refieren a DeckCraft 0.20."
+      "h": "3894cdc8702a",
+      "t": "Nuestras notas sobre la ventana del presentador, la impresión de folletos, las opciones de PDF y el reemplazo de fuentes se refieren a la aplicación de Mac. En diciembre de 2026 comprobamos la recuperación de cambios sin guardar en ambas versiones web: la versión de Agent-Native restaura los cambios sin guardar marcados como “(Recovered)” sin sobrescribir tu archivo, mientras que la 0.20.0 de sus creadores perdió los cambios sin guardar al recargar. Para la prueba web de DeckCraft 0.21.0, ejecutamos la aplicación web en local dentro de Chromium sin interfaz en un Mac. Ofrecimos HTML y texto sin formato con la misma redacción, primero en un cuadro de texto vacío y luego con el título seleccionado. El HTML incluía texto en negrita y cursiva, un enlace y dos viñetas. Comprobamos los resultados en pantalla, no en un archivo web guardado. En la aplicación de Mac, ofrecimos texto enriquecido además de HTML y texto sin formato, pegamos en un cuadro de texto vacío y comprobamos los archivos guardados. Tras hacer clic derecho y elegir Paste, cerramos la aplicación y volvimos a abrir la presentación. El vídeo muestra texto sin formato en el editor web. Los menús solo en inglés se refieren a DeckCraft 0.20."
     },
     "rev:deckcraft:method[1][0]": {
       "h": "8abc2355bd0b",
@@ -149,12 +149,12 @@
       "t": "Qué puedes esperar"
     },
     "rev:deckcraft:compat.table.row[0].c[0]": {
-      "h": "5481e0f8ba0f",
-      "t": "12 de 19 parecían correctas en ambas aplicaciones"
+      "h": "15ac943469aa",
+      "t": "Los cambios se guardan; la vista previa puede variar"
     },
     "rev:deckcraft:compat.table.row[0].c[1]": {
-      "h": "8f0ffaa2ecb7",
-      "t": "Las 19 presentaciones conservaron nuestra edición, y 18 se veían bien al volver a PowerPoint. Siete de 19 se veían diferentes en el propio editor web de DeckCraft."
+      "h": "79a7ad73ab0d",
+      "t": "Casi todas las presentaciones volvieron bien a PowerPoint, aunque más de un tercio se veía diferente dentro del editor web de DeckCraft."
     },
     "rev:deckcraft:compat.table.row[1].c[0]": {
       "h": "c0a3d0212a5c",
@@ -177,8 +177,8 @@
       "t": "¿Puedo confiar en DeckCraft para una presentación en directo?"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.body": {
-      "h": "e28bdbc07153",
-      "t": "**Una presentadora vio sus notas del orador en la pantalla del público.** DeckCraft abre las notas en una ventana separada, así que su ubicación importa al compartir pantalla.\n\nEncontrarás las transiciones de diapositivas en la misma pestaña que en PowerPoint, pero algunas se ven distintas en DeckCraft.\n\nDeckCraft enumera 64 efectos de animación y no admite vídeo WMV. Los usuarios informaron de un fallo en un MacBook Pro con Touch Bar y de un vídeo que no arrancaba en Linux."
+      "h": "1dbdc95e36ff",
+      "t": "**Una presentadora vio sus notas del orador en la pantalla del público.** DeckCraft abre las notas en una ventana separada, así que su ubicación importa al compartir pantalla.\n\nEncontrarás las transiciones de diapositivas en la misma pestaña que en PowerPoint, pero algunas se ven distintas en DeckCraft.\n\nDeckCraft enumera 64 efectos de animación y no admite vídeo WMV. Los usuarios también han informado de cierres inesperados en algunos Mac y de vídeos que no arrancan en Linux."
     },
     "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
       "h": "3b351f54d371",

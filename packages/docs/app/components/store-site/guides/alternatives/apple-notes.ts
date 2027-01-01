@@ -100,7 +100,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I bring my Apple Notes into AFFiNE?",
-            a: "**None of our notes came through both ways intact.** You can save notes one at a time as Markdown on a Mac.\n\nIn one case AFFiNE created no document at all.",
+            a: "**Don’t count on a clean move.** None of the notes we tried came through in one piece, and AFFiNE dropped one completely. You can export notes one at a time from Apple Notes on a Mac, so keep the originals.",
             sources: [
               [
                 "Apple’s guide",
@@ -232,8 +232,8 @@ export const appleNotesAlternatives: AlternativesGuide = {
           app: "AFFiNE",
           cells: [
             { status: "partial", text: "One note at a time" },
-            { status: "missing", text: "0 of 20 notes passed" },
-            "None of the 20 notes we tested came through intact, and **for one note AFFiNE created no document at all**.",
+            { status: "missing", text: "None came through intact" },
+            "**Don’t count on a clean move.** None of the notes we tried came through in one piece, and AFFiNE dropped one completely.",
           ],
         },
         {
@@ -256,7 +256,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
         },
       ],
     },
-    body: "**Our moved copies lost text, lists or pictures.** The originals in Apple Notes stay as they are.",
+    body: "**Exported copies can lose formatting, lists or pictures.** Your originals in Apple Notes stay untouched.",
     evidence: {
       label: "Memos on export and import",
       href: "https://usememos.com/docs/usage/export-import",

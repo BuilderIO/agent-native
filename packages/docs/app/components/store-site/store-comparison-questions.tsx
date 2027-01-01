@@ -290,7 +290,7 @@ const questions: Partial<Record<string, Question[]>> = {
   photocraft: [
     [
       "Can a developer export individual layers automatically?",
-      "PhotoCraft’s separate command-line app has an MCP server that lets an AI assistant inspect a document and export its layers. We checked the code without running the server.",
+      "PhotoCraft’s separate command-line app has an MCP server that lets an AI assistant inspect a document and export its layers. We haven’t tried it.",
       "MCP server code",
       "https://github.com/storytold/photocraft/blob/3d66f4ef4448acd3ff969884df052d4b8cacf2f7/crates/automation/tests/it/mcp.rs",
     ],
@@ -308,19 +308,19 @@ const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Can I change a mask after reopening a project?",
-      "**Yes, we reopened a saved project on the Mac and painted on the same mask.** Reopen the project if the canvas looks out of date.",
+      "**Yes.** Save the project, come back later and keep painting on the same mask. If the canvas looks out of date, reopen the project.",
       "See how the editors compare",
       "#interface",
     ],
     [
       "Can PhotoCraft remove a background?",
-      "In PhotoCraft’s Mac app, one click left much of the background around our owl. Drawing a box helped, but we still had to clean up the edges.",
+      "**Yes, but plan on cleaning up the edges by hand.** The version you install here can miss whole parts of the subject.",
       "Compare the cutouts",
       "#cutouts",
     ],
     [
       "Can I swap the picture inside a Smart Object?",
-      "**Yes, one swap on the Mac updated both copies in our poster and kept the mask and blur.** Keep Photoshop for warped pictures such as waving flags, because PhotoCraft can flatten the replacement without warning.",
+      "**Yes, in the Mac app.** The mask and blur can stay in place when you swap the picture. Keep Photoshop for warped ones, such as waving flags, because the new picture can come out flat without warning.",
       "See how the features compare",
       "#matrix",
     ],

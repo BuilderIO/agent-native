@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:indesign:lead": {
-      "h": "473be061b6c2",
-      "t": "舊的 InDesign 檔案還能把文字交出來。那**版面**呢？"
+      "h": "f5ec1ea8e88c",
+      "t": "不必為 InDesign 花錢，也能開啟一些舊的 InDesign 檔案。**版面**能保住多少？"
     },
     "alt:indesign:quickTake": {
-      "h": "9e8e3f6d7db9",
-      "t": "新建印刷排版專案首選 **Scribus**。\n想從舊版面搶救文字可試試 **DesignCraft**。\n當客戶要求交付可編輯的 .indd 檔案時，請繼續使用 **InDesign**。"
+      "h": "46bcd3f33486",
+      "t": "新印刷專案選 **Scribus**。\n拿舊 .indd 檔案的複本試試 **DesignCraft**，檢查有沒有遺失文字。\n客戶需要拿回可編輯的 .indd 檔案，就保留 **InDesign**。"
     },
     "alt:indesign:overview": {
       "h": "e7bc34872d30",
@@ -141,8 +141,8 @@
       "t": "**在整本書中重複使用版面。**Scribus 支援母版頁面、文字樣式、連結框架、合併儲存格的表格，以及目錄。"
     },
     "alt:indesign:app:scribus.rev.bad[0]": {
-      "h": "087326a7c173",
-      "t": "**Scribus 需要一份 IDML 副本。** 只有一個版面能順利開啟。其餘版面字體錯誤、出現紅色形狀或空白頁面。"
+      "h": "eb10b21e1cbb",
+      "t": "**先匯出 IDML。**Scribus 開不了 .indd 檔案。我們試的 IDML 版面幾乎個個都要修，或開啟後是空白。我們還看到字型錯誤，有形狀變成紅色。"
     },
     "alt:indesign:app:scribus.rev.bad[1]": {
       "h": "d81ff4dbe8a0",
@@ -233,24 +233,24 @@
       "t": "DesignCraft 0.22.0 顯示兩欄田野筆記版面，頁面旁開著段落樣式面板"
     },
     "alt:indesign:app:designcraft.rev.intro": {
-      "h": "64a5f4d65cf3",
-      "t": "如果您熟悉 InDesign，會認得文字框和段落樣式。在 Mac 上，DesignCraft 同時開啟了文字範本與附有圖片的小冊子。列印前請檢查字型。它在範本中替換了兩種字型，在小冊子中替換了六種字型。"
+      "h": "e6455a7575dc",
+      "t": "用慣 InDesign 的話，文字框和段落樣式你都會覺得眼熟。列印前檢查字型。DesignCraft 網頁版在我們開啟的文字範本和附圖小冊子裡都替換了字型。"
     },
     "alt:indesign:app:designcraft.rev.good[0]": {
-      "h": "e79a7c63fc75",
-      "t": "**你或許不必續訂 InDesign 就能救回舊的 .indd 版面。** 我們在 Linux 上編輯了一份傳單的標題，重新開啟 DesignCraft 複本時修改仍完好保留。"
+      "h": "a251720ece20",
+      "t": "**你或許不必續訂 InDesign 就能再用舊的 .indd 檔案。**在 Linux 上，我們的標題修改在 DesignCraft 複本裡保住了，但替換字型讓傳單文字溢出。"
     },
     "alt:indesign:app:designcraft.rev.good[1]": {
-      "h": "8adcbdcad88a",
-      "t": "**文字會在框架之間流動。**我們在一個框架中新增一行後，最後一行就移到了下一個框架。"
+      "h": "7d9dceb07613",
+      "t": "**把文字框連起來。**晚到的修改不必剪貼，就能流進下一欄。"
     },
     "alt:indesign:app:designcraft.rev.good[2]": {
       "h": "8f0fe247fdab",
       "t": "**您可以用同一份版面製作電子書。**我們的 EPUB 章節標題有連結，DesignCraft 也支援可編輯的 PowerPoint 投影片。"
     },
     "alt:indesign:app:designcraft.rev.bad[0]": {
-      "h": "375a2c3f8a02",
-      "t": "**請先安裝原始字型。**缺少字型讓我們的傳單少了三個標題。"
+      "h": "83b20af3416e",
+      "t": "**先安裝原始字型。**缺少字型時，我們的傳單遺失了標題。"
     },
     "alt:indesign:app:designcraft.rev.bad[1]": {
       "h": "042f97b48689",
@@ -289,8 +289,8 @@
       "t": "我的 InDesign 版面在 DesignCraft 會看起來一樣嗎？"
     },
     "alt:indesign:app:designcraft.rev.qa[0].a": {
-      "h": "c839af8b1cbf",
-      "t": "**即使使用原始字型，我們小冊中的大多數頁面外觀仍不同**，而且有三個文字框截斷文字。DesignCraft 也會無警示地捨棄尾註。"
+      "h": "41d1efff696c",
+      "t": "**即使裝好原始字型，也要檢查文字。**在我們的命令列測試中，小冊子大多數頁面外觀都不同，有些文字框還截斷了文字。DesignCraft 也會無警示地捨棄尾註。"
     },
     "alt:indesign:app:designcraft.rev.qa[0].sources[0]": {
       "h": "baaecab196d8",
@@ -313,8 +313,8 @@
       "t": "我能在 Linux 開啟舊的 InDesign 檔案嗎？"
     },
     "alt:indesign:app:designcraft.rev.qa[2].a": {
-      "h": "1ef9e96484cd",
-      "t": "**DesignCraft 可在 Linux 上開啟部分 InDesign 檔案。你可能需要取代字型並修復版面配置。** 在我們試用的那一份 .indd 傳單中，缺少了四種字型，且部分文字溢出了文字框。我們仍可編輯標題並儲存 DesignCraft 複本。"
+      "h": "333e2d4d23ce",
+      "t": "DesignCraft 在 Linux 上開啟了我們的 .indd 傳單，並以自有格式儲存了修改過的標題。重新使用版面配置前**檢查有沒有溢出**。我們遇到缺少字型，文字也溢出了文字框。你可能需要替換字型並修復版面配置。"
     },
     "alt:indesign:app:designcraft.rev.qa[2].sources[0]": {
       "h": "938c2f89ebe5",
@@ -333,8 +333,8 @@
       "t": "你的 InDesign 檔案打得開嗎？"
     },
     "alt:indesign:compat.body": {
-      "h": "8497c04be9e1",
-      "t": "**回傳的 IDML 檔案遺失首頁、文字框位置移位且換行改變**，部分文字也遺失斜體或段落間距。一個匯出檔案在重新開啟時讓 InDesign 當機，另外三個在遺失色彩描述檔後色彩偏移。\n\n在 DesignCraft 的 Links panel 中選擇圖片資料夾，可透過嵌入把遺失的圖片找回，但 EPS 圖稿仍缺失。即使已安裝原始字型，文字框仍會截斷文字，而且 DesignCraft 會無警示地捨棄尾註。"
+      "h": "f88a5314ef5a",
+      "t": "我們從 DesignCraft 以 IDML 回傳的有些檔案**遺失了首頁**。文字框移位、換行改變，部分文字也遺失斜體或段落間距。一個檔案每次開啟都讓 InDesign 當機，兩次都這樣。有些版面色彩偏移了，還遺失了色彩描述檔。我們無法判斷遺失描述檔是否是色彩偏移的原因。\n\n在 DesignCraft 的 Links panel 中選擇圖片資料夾，可透過嵌入把遺失的圖片找回，但 EPS 圖稿仍缺失。即使已安裝原始字型，文字框仍會截斷文字，而且 DesignCraft 會無警示地捨棄尾註。"
     },
     "alt:indesign:compat.evidence": {
       "h": "6e8cc8039d9e",
@@ -345,8 +345,8 @@
       "t": "**請保留原始的 InDesign 檔案。** Scribus 很難開啟 IDML 版面，在 DesignCraft 中編輯的大多數檔案在重新以 InDesign 開啟時都會改變。"
     },
     "alt:indesign:compat.table.caption": {
-      "h": "9c3a44249aa8",
-      "t": "DesignCraft 計算在 InDesign 中編輯並重新開啟的版面數量；Scribus 無法儲存 IDML，所以只計算開啟次數。"
+      "h": "318f995da847",
+      "t": "我們檢查了 DesignCraft 版面在修改後於 InDesign 中重新開啟的樣子。Scribus 無法匯出 IDML，所以只檢查匯入。"
     },
     "alt:indesign:compat.table.col[0]": {
       "h": "dd5442e4a641",
@@ -365,36 +365,36 @@
       "t": "預期情況"
     },
     "alt:indesign:compat.table.row[0].c[0]": {
-      "h": "dc72f6a841b2",
-      "t": "在 Mac 上開啟了兩份檔案，在 Linux 上開啟了一份檔案"
+      "h": "cb2606337cd1",
+      "t": "在網頁版和 Linux 版開啟了我們的範本"
     },
     "alt:indesign:compat.table.row[0].c[1]": {
-      "h": "ddbbad8277a7",
-      "t": "5 項通過，11 項失敗。通過的五項都沒有連結圖片，其中四項來自同一個專案。"
+      "h": "442fb2242a2a",
+      "t": "大多數在回傳 InDesign 的過程中改變了。"
     },
     "alt:indesign:compat.table.row[0].c[2]": {
-      "h": "845ae541bf4d",
-      "t": "僅限 IDML。9 個含連結圖片的版面全都失敗，但圖片不一定是造成問題的原因。"
+      "h": "b17bd4869561",
+      "t": "僅限 IDML。含連結圖片試過的版面沒有一個完整回傳，但圖片不一定是原因。"
     },
     "alt:indesign:compat.table.row[0].c[3]": {
-      "h": "21146d66989e",
-      "t": "以命令列工具開啟的全部四份 .indd 檔案都遺失了文字。即使已安裝字型，一份 28 頁的手冊裡仍有**三個文字框裁切了文字**。"
+      "h": "d5e63fa5f04b",
+      "t": "以命令列工具試過的每個 .indd 檔案都遺失了文字。即使已安裝原始字型，我們的手冊裡仍有**被截斷的文字**。"
     },
     "alt:indesign:compat.table.row[1].c[0]": {
       "h": "6f748bedd3b5",
       "t": "無法開啟 .indd"
     },
     "alt:indesign:compat.table.row[1].c[1]": {
-      "h": "973a1174e8af",
-      "t": "20 個裡有 1 個沒有錯誤開啟"
+      "h": "c7e7223dea6f",
+      "t": "幾乎個個都需要修復，或開啟後是空白"
     },
     "alt:indesign:compat.table.row[1].c[2]": {
       "h": "d5b342d3f2b9",
       "t": "只有它自己的 .sla 格式"
     },
     "alt:indesign:compat.table.row[1].c[3]": {
-      "h": "c076e9cc18f1",
-      "t": "20 個 IDML 版面中，**19 個需要修復或開啟後是空白的**。其中 15 個即使已安裝正確字型，仍使用了錯誤字型；4 個形狀變成紅色，另有 1 個開啟後是空白的。"
+      "h": "af4c37f84916",
+      "t": "Scribus 就算已安裝正確字型，也經常使用**錯誤字型**。有些形狀變成紅色，有一個版面開啟後是空白。"
     },
     "alt:indesign:cred[0].text": {
       "h": "43bb5e77333d",
@@ -405,7 +405,7 @@
       "t": "**InDesign 在美國的年繳方案每月 $22.99**，並提供 7 天免費試用。價格查詢日期：2026 年 12 月。"
     },
     "orig:indesign:guideLink": {
-      "h": "310f59afe455",
+      "h": "a24f6b158da3",
       "t": "比較免費的 InDesign 替代方案"
     },
     "orig:indesign:win.alt": {
@@ -437,8 +437,8 @@
       "t": "計時方式與每次執行結果"
     },
     "cmp:indesign:gridIntro": {
-      "h": "b418841741a2",
-      "t": "**InDesign 在長篇書籍、大型表格與團隊審查方面領先。** 三款軟體都能應付日常版面工作。\n\n在 Mac 上，Agent-Native 中的 DesignCraft 開啟了一頁文字與一份附有圖片的八頁小冊子。它在兩份檔案中都替換了缺少的字型。我們的修改在 DesignCraft 複本中得以保留，但無法儲存回 .indd。PDF/X 結果僅適用於命令列工具。"
+      "h": "22e4c19a648f",
+      "t": "三款應用程式都能處理日常頁面排版。在長篇書籍、大型表格與團隊審查方面，**InDesign 領先**。\n\n需要回傳可編輯的 .indd 檔案，就保留 InDesign。DesignCraft 網頁版在自有複本裡保住了我們的修改，也替換了缺少的字型。它無法儲存 .indd。我們的 DesignCraft PDF/X 結果僅涵蓋命令列工具。"
     },
     "cmp:indesign:takeaway": {
       "h": "13c4ed159197",
@@ -449,8 +449,8 @@
       "t": "InDesign 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。\n\n我們在命令列版 DesignCraft 0.23.0 中檢查了 .indd 匯入與 PDF/X。在另一項測試中，我們在 Linux 版 DesignCraft 0.23.0 中開啟了 OpenPreserve 的 Neddy 傳單。缺少四種字型。我們使用應用程式的控制項將一處標題中的「Neddy」改為「Proof」，儲存為 .designcraft 複本並重新開啟，修改仍在。使用替代字型時，應用程式在全部 28 個文字區塊都標示了溢位。在 Mac 上，我們在透過 Get 安裝的網頁版中開啟了 Kenneth Ormandy 的 proof.indd。該檔案有一頁文字且沒有圖片。DesignCraft 保留了頁面大小與文字，並標示了它所替換的兩種缺少字型。我們編輯了文字，儲存為 .designcraft 複本並在 DesignCraft 中重新開啟。修改仍在。一份八頁小冊子開啟時完整顯示了全部八頁與其圖片。第一頁與參考 PDF 一致。DesignCraft 替換了六種字型，且在我們儲存並重新開啟其專屬檔案後保留了我們的修改。我們的自動化作業階段既未產生 PDF 也未產生 IDML 檔案。我們並未嘗試手動匯出這些匯入的版面。在安裝了 Agent-Native Desktop 0.2.2508 的 Mac 上，我們透過 Get 安裝 DesignCraft、從檔案選擇器加入兩個章節，並重新開啟匯出的書籍 PDF，全部八頁皆完整顯示。匯出的 EPUB 內含的封面圖片與我們選取的檔案在位元組層級完全一致。我們也在該網頁版（0.22.0）中試用了串接文字框、樣式、資料合併與 EPUB。若只有開發商的桌面應用程式提供某項功能，則計為部分支援。\n\n我們使用 DesignCraft 0.23.0 的命令列工具開啟四份 InDesign 文件，頁數從 1 頁到 28 頁不等。四份都能開啟。對於 28 頁的小冊子，我們備妥原始字型和圖片，並將所有內容與 InDesign 製作的 PDF 比對。差異最大的是其中一頁的 6.8% 像素；一般頁面的差異約為 2% 到 3%。另外三個檔案開啟時沒有原始字型，四個檔案都遺失了部分文字。DesignCraft 使用的轉換器是以同一個公開資料集中的檔案開發，因此您自己的檔案可能會有更差的結果。我們使用 DesignCraft 的命令列工具和網頁版匯出 EPUB。我們尚未測試 PowerPoint 投影片匯出。\n\n功能評分中，完整支援計 1 分、部分支援計半分、不支援不計分。\n\n各應用程式的使用者回饋來源列於其報告中。產品至少要有 3 筆回饋才會獲得評級。我們不會把公開錯誤清單轉換成分數，因為使用者會在那裡回報問題。\n\n計算版面數量時，我們在 DesignCraft 0.22.0 網頁版開啟 InDesign 的 IDML 交換檔，在每份檔案中進行一項預先規劃的文字修改，再次儲存為 IDML。InDesign 透過指令碼開啟檔案，我們沒有手動開啟。我們以 InDesign 自行重新開啟的版本進行比對，因此不會把 InDesign 自身造成的變更算在 DesignCraft 頭上。16 個版面中有 5 個通過。我們原本選了 20 個，但有 4 個沒有結果。其中 3 個在 InDesign 自行重新開啟的版本中，有超過半頁被遮住，或超過一半的文字遭到截斷，因此無法公平比對。第 4 個檔案則因為不允許我們拍照而無法評估。我們在這 4 個檔案得出結果前就排除了它們。DesignCraft 的評級涵蓋 16 個版面。Scribus 的分數則以 20 個版面計算。11 個未通過的版面中，有一個是因為我們每次開啟 DesignCraft 儲存的檔案時，InDesign 都發生當機。\n\nScribus 的評估依據是其製作者提供的 1.6.7 版手冊和功能清單。圖片中的電子報是我們用 Linux 上的 1.6.3 版搭配指令碼製作的。\n\n我們也在 Linux 上的 Scribus 1.6.3（Debian 套件版本，非最新版本）中開啟了 InDesign 的 IDML 檔案。我們評估了 20 個版面，全都由其他人製作，且使用的字型都符合可見文字。我們一開始選了 20 個並進行測試，但其中 6 個需要 Linux 系統沒有的字型，因此予以排除。我們在 Scribus 開啟那 6 個替代檔案前就先選好了它們。我們將頁面、文字、字型、框架、圖片和顏色與 IDML 檔案本身比對，因為我們沒有 InDesign 產生的 PDF。與 DesignCraft 測試不同，這次只測試開啟檔案，因為 Scribus 無法儲存為 IDML。20 個版面中，1 個開啟後沒有錯誤，18 個有錯誤，1 個是空白檔。15 個版面的文字顯示為錯誤字型，即使正確字型已安裝也是如此。即使不計入字型問題，通過的版面數仍不足以取得高於 D 的評級。部分版面有文字遺失或遭到截斷，其中有些問題在 InDesign 中也可能發生。有 4 個版面的形狀變成紅色。有 3 個版面在列印時，母版頁面的文字疊在頁面上或消失了。這個 D 評的是開啟 InDesign 版面的表現，不代表您用 Scribus 製作的內容品質。\n\nScribus 1.6 一次只能搜尋並取代一個連結文字，因此無法在我們那本 112 頁的 Mac 書籍中取代 52 個獨立標籤。我們在另一項 Mac 測試中比較 Scribus 1.6.1 和 DesignCraft 0.22.0，測量開啟、輸出和儲存那本書的時間。"
     },
     "cmp:indesign:row:open-indd-files.note": {
-      "h": "fb9b59b2de6a",
-      "t": "在 Linux 上，DesignCraft 開啟了一份 .indd 傳單，並以自有格式保留我們的標題修改。它的命令列工具開啟了我們另外測試的全部四份 .indd 檔案，但每一份都遺失了文字，其中三份缺少原始字型。DesignCraft 也會在未警告下丟棄章節附註。Scribus 需要 IDML 複本，即便如此，多數版面仍需要修復或開啟為空白。"
+      "h": "58660a1beeed",
+      "t": "DesignCraft 在 Linux 上以自有格式保住了我們的標題修改，但替換字型讓傳單文字溢出了。它獨立的命令列工具在我們試過的每個 .indd 檔案裡都遺失了文字，連已安裝原始字型的也不例外。DesignCraft 也會在未警告下丟棄尾註。Scribus 需要 IDML 複本，即便如此多數版面仍需要修復或開啟為空白。"
     },
     "cmp:indesign:row:text-that-flows-from-frame-to-frame.note": {
       "h": "11622d77559e",
@@ -473,8 +473,8 @@
       "t": "InDesign 與 DesignCraft 會列出缺失字型、缺失圖片與放不下的文字，也能把一切集中到一個資料夾。Scribus 在你列印或匯出前警告缺失圖片與放不下的文字，也能把一切集中到一個資料夾。"
     },
     "cmp:indesign:row:pdf-x-files-for-printers.note": {
-      "h": "52770e03cc0d",
-      "t": "普通照片在 DesignCraft 的 PDF/X-4 中可通過，但版面中的 RGB 色彩或置入的 PDF 可能無法通過檢查。較舊的 PDF/X-1a 會自動轉換 RGB，不過一份公開回報描述其藍色漸層會出現灰色或棕色色帶。Scribus 可匯出 PDF/X-1a、PDF/X-3 和 PDF/X-4。"
+      "h": "62e152362f04",
+      "t": "我們只用命令列工具檢查了 DesignCraft 的 PDF/X 檔案。普通照片通過了它的 PDF/X-4 檢查，但版面中的 RGB 色彩或置入的 PDF 可能無法通過。PDF/X-1a 會自動轉換 RGB，不過有人回報藍色漸層出現了灰色或棕色色帶。Scribus 可匯出 PDF/X-1a、PDF/X-3 和 PDF/X-4。"
     },
     "cmp:indesign:row:spelling-and-hyphenation-in-many-languages.note": {
       "h": "19fd2266fcb5",
@@ -497,12 +497,12 @@
       "t": "在 DesignCraft 中，使用 File → Export EPUB → Choose 即可選取封面。我們的電子書保留了原始圖片。在 DesignCraft 網頁版中，將標題樣式設定為匯出為 h1、在該樣式開啟 Split Document，並以匯出標籤拆分書籍後，兩章都出現在電子書目錄中。若需要固定版面，DesignCraft 會把每一頁存成圖片，而非即時文字。Scribus 可匯出 PDF、PostScript 和 XPS，但不匯出 EPUB。"
     },
     "cmp:indesign:row:open-and-save-idml.note": {
-      "h": "1ca4d81f60b7",
-      "t": "IDML 是在兩者之間搬移版面的交換格式。DesignCraft 開發者表示來回一趟還沒在真實檔案證明，DesignCraft 開啟 IDML 檔案時會略去尾註。Scribus 匯入 IDML，無法存回 IDML。"
+      "h": "89616aefcbf0",
+      "t": "DesignCraft 能把可編輯的 IDML 檔案回傳給 InDesign，但我們試的大多數版面回傳時都改變了。DesignCraft 匯入時會默默捨棄尾註。Scribus 能匯入 IDML，但無法匯出。"
     },
     "cmp:indesign:row:contents-indexes-and-multi-file-books.note": {
-      "h": "91bb76939267",
-      "t": "在 DesignCraft 中，選擇 New Book、加入各個章節並使用 Update Numbering。我們的兩個章節分別排入同一份 PDF 的第 1–4 頁與第 5–8 頁。我們並未測試共用索引。Scribus 能建目錄，但穩定版資料表沒有索引。我們在它的資料表裡找不到多檔案書籍同步。"
+      "h": "c68ccb0764a7",
+      "t": "在 DesignCraft 中，選擇 New Book、加入各個章節並使用 Update Numbering。我們的 PDF 裡頁碼跨章節連續下去了。共用索引我們沒有測試。Scribus 能建目錄，但穩定版資料表裡既沒有索引，也沒有跨檔案同步章節的方法。"
     },
     "cmp:indesign:row:personalized-copies-from-a-spreadsheet.note": {
       "h": "ef9ff45b8f01",
@@ -557,8 +557,8 @@
       "t": "DesignCraft 能開啟我的 .indd 檔案嗎？"
     },
     "cmp:indesign:qa[0][1]": {
-      "h": "385cac4478e0",
-      "t": "可以。儲存 DesignCraft 複本以繼續編輯。在 Mac 上，兩份檔案重新開啟時都保留了我們的修改。Linux 應用程式開啟了一份傳單，儘管缺少四種字型。我們也以命令列工具測試了四份檔案。即使安裝了原始字型，部分文字仍不再符合文字框。章節附註會無預警消失。"
+      "h": "df3379110c1f",
+      "t": "**可以，一部分可以。取消訂閱前先拿複本試試。**DesignCraft 網頁版在自有檔案裡保住了我們的修改。在 Linux 上，我們的傳單缺少字型，文字也溢出了。獨立的命令列工具在我們試過的每個檔案裡都遺失了文字，連已安裝原始字型的小冊子也不例外。DesignCraft 也會無警示地捨棄尾註。"
     },
     "cmp:indesign:qa[0][2]": {
       "h": "6e8cc8039d9e",
@@ -581,8 +581,8 @@
       "t": "DesignCraft 能做付費印件嗎？"
     },
     "cmp:indesign:qa[2][1]": {
-      "h": "06fff777f6a1",
-      "t": "簡單傳單或小冊子，有印刷校樣把關，可以。開發者仍稱它是早期測試版本。"
+      "h": "945daac8a1a6",
+      "t": "簡單的傳單或小冊子，可以。先拿印刷校樣，因為 DesignCraft 仍處於 pre-alpha。PDF/X 我們只用命令列工具檢查過。RGB 色彩或置入的 PDF 可能無法通過它的 PDF/X-4 檢查，也有人回報使用 PDF/X-1a 時藍色漸層出現色帶問題。"
     },
     "cmp:indesign:qa[2][2]": {
       "h": "f7b8528380d0",

@@ -39,7 +39,7 @@ export const deckcraft: AppGuide = {
   originalLead: "/store-preview/guides/powerpoint/cover-powerpoint.webp",
   verdict: {
     intro:
-      "**DeckCraft** puts slides and speaker notes where PowerPoint users expect them. Rehearse before presenting, especially if the deck uses custom fonts or animations.",
+      "Does your company have its own font? **That decides which DeckCraft you need.**",
     good: [
       "**Everyday edits take little searching.** You can rewrite a heading on the slide and rearrange the talk in the slide sorter.",
       "**Your speaking notes are in reach.** They sit just below the slide as you write, so you can move a long explanation off the screen.",
@@ -49,7 +49,7 @@ export const deckcraft: AppGuide = {
       "**Company fonts can change.** The version you install here can’t use fonts on your computer. DeckCraft for Mac can.",
       "**Editing a chart with embedded data can remove its Excel workbook.** DeckCraft’s own tests found the embedded data gone after editing a chart.",
       "**Crashes, videos that won’t play and speaker notes on the audience screen have been reported.**",
-      "**Save your file yourself.** The version Agent-Native installs keeps a copy of unsaved changes and brings it back after a reload or crash, marked “(Recovered)”. It doesn’t update your file. The makers’ own 0.20.0 lost our unsaved changes when we reloaded it. We checked both in December 2026.",
+      "**Save your file yourself.** The version Agent-Native installs recovers unsaved changes after a reload or crash without updating your file on disk, while the makers’ web release can lose unsaved changes on reload.",
     ],
   },
   headline: "Will PowerPoint users feel at home?",
@@ -71,8 +71,8 @@ export const deckcraft: AppGuide = {
         {
           app: "PowerPoint file (.pptx)",
           cells: [
-            { status: "partial", text: "12 of 19 looked right in both apps" },
-            "All 19 decks kept our edit, and 18 looked right back in PowerPoint. Seven of 19 looked different in DeckCraft’s web editor itself.",
+            { status: "partial", text: "Edits save; preview can differ" },
+            "Almost all decks came back right in PowerPoint, though over a third looked different inside DeckCraft’s web editor.",
           ],
         },
         {
@@ -106,7 +106,7 @@ export const deckcraft: AppGuide = {
     "The GitHub issues quoted here describe problems people encountered. They don’t count toward the feedback grade.",
   method: [
     [
-      "Our notes on the presenter window, handout printing, PDF options and font replacement refer to the Mac app. For the DeckCraft 0.21.0 web test, we ran the web app locally in headless Chromium on a Mac. We offered HTML and plain text with the same wording, first in an empty text box and then with the title selected. The HTML included bold and italic text, a link and two bullet points. We checked the results on screen, not in a saved web file. In the Mac app, we offered rich text as well as HTML and plain text, pasted into an empty text box and checked the saved files. After right-click Paste, we closed the app and reopened the presentation. The video shows plain text in the web editor. The English-only menus refer to DeckCraft 0.20.",
+      "Our notes on the presenter window, handout printing, PDF options and font replacement refer to the Mac app. In December 2026 we checked unsaved-change recovery in both web builds: Agent-Native’s build restores unsaved edits marked “(Recovered)” without overwriting your file, while the makers’ own 0.20.0 lost unsaved changes on reload. For the DeckCraft 0.21.0 web test, we ran the web app locally in headless Chromium on a Mac. We offered HTML and plain text with the same wording, first in an empty text box and then with the title selected. The HTML included bold and italic text, a link and two bullet points. We checked the results on screen, not in a saved web file. In the Mac app, we offered rich text as well as HTML and plain text, pasted into an empty text box and checked the saved files. After right-click Paste, we closed the app and reopened the presentation. The video shows plain text in the web editor. The English-only menus refer to DeckCraft 0.20.",
     ],
     [
       "PowerPoint is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
@@ -131,7 +131,7 @@ export const deckcraft: AppGuide = {
       kind: "images",
       id: "presenting-with-deckcraft",
       heading: "Can I rely on DeckCraft for a live presentation?",
-      body: "**One presenter saw their speaker notes on the audience display.** DeckCraft opens notes in a separate window, so its placement matters when you share a screen.\n\nYou’ll find slide transitions on the same tab as in PowerPoint, but some look different in DeckCraft.\n\nDeckCraft lists 64 animation effects and doesn’t support WMV video. Users reported a crash on a MacBook Pro with a Touch Bar and a video that wouldn’t start on Linux.",
+      body: "**One presenter saw their speaker notes on the audience display.** DeckCraft opens notes in a separate window, so its placement matters when you share a screen.\n\nYou’ll find slide transitions on the same tab as in PowerPoint, but some look different in DeckCraft.\n\nDeckCraft lists 64 animation effects and doesn’t support WMV video. Users have also reported crashes on some Macs and videos failing to start on Linux.",
       images: [
         {
           label: "PowerPoint’s Transitions tab",

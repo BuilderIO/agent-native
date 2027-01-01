@@ -6,52 +6,52 @@
       "t": "一款免費助理聲稱已更新我們的試算表，**儲存的檔案卻不是這麼回事**。 哪些修改可以放心交給它？"
     },
     "alt:openai-skydive:quickTake": {
-      "h": "db2689d7e70a",
-      "t": "在 Mac 上選 **Freefall**，它最接近 Skydive 的體驗。\n如果每項任務都必須完成，且每週時數夠用，就繼續用 **Skydive**。\n至於 Linux 上的離線試算表編輯，目前這四款替代方案我們都還無法放心交付。"
+      "h": "f959d43be5db",
+      "t": "**Freefall**：適合用 Apple silicon Mac 的人。它最接近 Skydive，而且應用程式免費。\n**Skydive**：適合已經訂閱 ChatGPT Pro、用它填表單的人。\n**免費應用程式暫時都別選**：如果你要在 Linux 上離線編輯試算表。"
     },
     "alt:openai-skydive:overview": {
-      "h": "58a89d29370e",
-      "t": "Skydive 是 OpenAI 在 ChatGPT 桌面應用程式中的語音與畫面操作層。你可以說話或打字，它會在你觀看時點擊、輸入，並在應用程式之間移動，還會在你的畫面上標示圖畫與註記。**在 Mac 上，Skydive 在 2026 年 12 月 27 日完成的九次麵包店訂單表單嘗試全部成功。Freefall 完成了 9 次中的 8 次，Opensky 6 次，LocalDive 3 次，DeskDive 0 次。**我們要求每款應用程式各挑選一項訂單、勾選一個方塊，並儲存一則配送註記，共進行三次。我們只在應用程式恰好做了我們要求的事，且儲存的註記在重新載入後仍保留時，才算該任務成功。\n\n在 Linux 上，這四款應用程式使用本機模型時，沒有任何一款儲存了正確的試算表編輯。\n\nOpenAI 依方案與每週時數限制其使用量：在 Default 速度下，Pro 100 約每週 5 小時，Pro 200 約 10 小時，Pro 500 約 25 小時，並且與 ChatGPT 和 Codex 共用同一額度池。**如果該額度池就是問題所在，重點在於每款免費選項如何運用你自己的模型時間，而不是更長的可用時數。**"
+      "h": "cb387f31a0da",
+      "t": "Skydive 在 ChatGPT 應用程式裡替你操作電腦。**在 Mac 上，Freefall 是最接近 Skydive 的免費應用程式。** Opensky 取決於你用哪個 AI，LocalDive 和 DeskDive 都還不能放心依賴。\n\n無論選哪個，都打開它說已更改的檔案，自己核查。"
     },
     "alt:openai-skydive:orig.intro": {
-      "h": "c4d73b391bce",
-      "t": "Skydive 是 ChatGPT 在 Mac 和 Windows 上的電腦操作模式。你用語音或文字描述一項任務，看著它在你的畫面上完成。將於 2027 年 1 月 4 日停止運作的 AI 代理屬於 skydive.com，這是與 OpenAI 的 Skydive 不同的產品。"
+      "h": "57b093e3d3da",
+      "t": "Skydive 內建在 Mac 和 Windows 版的 ChatGPT 裡。用語音或文字告訴它你想要什麼，就能看著它做事。它和正在關閉的 skydive.com 沒有關係。"
     },
     "alt:openai-skydive:orig.rev.intro": {
       "h": "f75f1c538289",
       "t": "OpenAI 表示，Skydive **在你還沒說完時就開始第一步**，你也可以用語音、文字或滑鼠在任務中途改方向。"
     },
     "alt:openai-skydive:orig.rev.good[0]": {
-      "h": "495eac99df10",
-      "t": "**OpenAI 表示它絕不儲存你的畫面或麥克風音訊。** 影像、影片和麥克風音訊不會被保留；如果安全檢查標示出問題，OpenAI 可能會保留逐字稿、畫面的文字摘要，以及它行動的記錄。"
+      "h": "f73cfddcdb66",
+      "t": "**要填表單，我們會放心交給它。** 在 Mac 上，你打字說明要做什麼，它就能把簡單的表單填對。我們還沒試過語音。"
     },
     "alt:openai-skydive:orig.rev.good[1]": {
-      "h": "22cf1a7cacf7",
-      "t": "**OpenAI 表示你的滑鼠永遠贏。** OpenAI 表示，隨時移動滑鼠就能奪回控制權，而且在傳送訊息或永久刪除檔案這類動作之前，它會暫停等你檢視。"
+      "h": "8314e62f6524",
+      "t": "**你隨時都能停下它。** 用「停止」按鈕。移動滑鼠也能暫停 Skydive，但它可能會把指標拿回去。盯緊一點，它只暫停幾秒，就可能送出訊息或永久刪除檔案。"
     },
     "alt:openai-skydive:orig.rev.good[2]": {
-      "h": "025cd3c01bf4",
-      "t": "**OpenAI 自己的速度測試很快。** OpenAI 量測，在 Default 下回應速度比現有的電腦操作快 17 倍，在 Fastest 下快 26 倍，每個桌面任務約 2 分鐘，之前是 11 分鐘。"
+      "h": "8f02daa08fc9",
+      "t": "**OpenAI 能看到你的整個畫面，但表示不會儲存。** 你的聲音也一樣。如果安全檢查標出什麼，OpenAI 可能會保留逐字稿、畫面摘要和它做過的事的紀錄。"
     },
     "alt:openai-skydive:orig.rev.bad[0]": {
-      "h": "674ea18c0c79",
-      "t": "**需要高階 ChatGPT 方案。** 上市時僅限 EEA、UK 和 Switzerland 以外的 Pro 使用者，以及全球的 Business Premium 使用者，上面的時數會從你的 ChatGPT 和 Codex 額度中扣除。OpenAI 的定價頁面列出 Pro 每月 US$100 起，分為 US$100、US$200 和 US$500 三種等級（查核於 Dec 26, 2026）。"
+      "h": "e8ca6229a567",
+      "t": "**你需要 ChatGPT Pro 或 Business Premium。** Pro 每月 $100 起，但在 EEA、英國或瑞士不包含 Skydive。Business Premium 包含。"
     },
     "alt:openai-skydive:orig.rev.bad[1]": {
-      "h": "33016cc6d7c5",
-      "t": "**Fastest 很快燒掉一週的額度。** Pro 500 在 Fastest 速度下每週約 2.7 小時，Default 下是 25 小時。"
+      "h": "a1020b7e232b",
+      "t": "**你的使用時間有限。** 最便宜的 Pro 方案每週約 5 小時，前提還是你不用 ChatGPT 和 Codex 做任何別的事。"
     },
     "alt:openai-skydive:orig.rev.bad[2]": {
-      "h": "3be3c937eb99",
-      "t": "**僅限較新的系統。** CreatorManch 在 December 2026 的文章表示，Mac 版需要 macOS 26 或更新版本。OpenAI 的公告列出 Mac 和 Windows，Windows 於 Dec 18, 2026 加入，沒有 Linux 版本。"
+      "h": "41e5ca7823df",
+      "t": "**沒有 Linux 版。** 在 Mac 上，你需要 macOS 26 或更新版本。"
     },
     "alt:openai-skydive:orig.rev.qa[0].q": {
       "h": "9f39ac392f09",
       "t": "誰能使用 Skydive，費用是多少？"
     },
     "alt:openai-skydive:orig.rev.qa[0].a": {
-      "h": "3538e616ed50",
-      "t": "OpenAI 已向 EEA、UK 和 Switzerland 以外的 Pro 使用者，以及全球的 Business Premium 使用者推出。Skydive 沒有單獨價格：它取用你的 ChatGPT 和 Codex 使用上限，在 Default 速度下 Pro 100 約每週 5 小時、Pro 200 約 10 小時、Pro 500 約 25 小時。OpenAI 的定價頁面列出三種 Pro 等級每月 US$100、US$200 和 US$500（查核於 Dec 26, 2026）。Toolfolio 報導，Plus 有每週一小時的試用，直到 Jan 2, 2027。CreatorManch 表示 Mac 版需要 macOS 26 或更新版本。"
+      "h": "5c0b428119d8",
+      "t": "ChatGPT Pro 和 Business Premium 訂閱者。Pro 每月 $100 起，但在 EEA、英國或瑞士不包含 Skydive。Business Premium 包含。沒有單獨價格，但它消耗和 ChatGPT、Codex 相同的額度。在 Mac 上，你需要 macOS 26 或更新版本。"
     },
     "alt:openai-skydive:orig.rev.qa[0].sources[0]": {
       "h": "5c05ff120307",
@@ -62,10 +62,6 @@
       "t": "OpenAI 定價"
     },
     "alt:openai-skydive:orig.rev.qa[0].sources[2]": {
-      "h": "5f6e9fa89faf",
-      "t": "Toolfolio 論 Skydive 定價"
-    },
-    "alt:openai-skydive:orig.rev.qa[0].sources[3]": {
       "h": "38dbba666c88",
       "t": "CreatorManch 論適用於 Mac 的 Skydive"
     },
@@ -74,8 +70,8 @@
       "t": "我的畫面和聲音會怎麼處理？"
     },
     "alt:openai-skydive:orig.rev.qa[1].a": {
-      "h": "906a12afab12",
-      "t": "OpenAI 表示，在使用期間，它不會因為任何理由儲存你的畫面影像或影片，也不會儲存麥克風的音訊。如果安全檢查標示出問題，它可能會保留你輸入或說的話的逐字稿、畫面內容的文字摘要，以及 Skydive 行動的記錄。在 Mac 上設定時，需要授權螢幕錄製和輔助功能，如果你使用語音，還需要麥克風。"
+      "h": "6768f8138730",
+      "t": "OpenAI 表示不會儲存畫面影像或影片，也不會儲存麥克風音訊。如果安全檢查標出什麼，它可能會保留逐字稿、畫面摘要和 Skydive 做過的事的紀錄。在 Mac 上設定時需要螢幕錄製和輔助功能授權，如果使用語音還需要麥克風。"
     },
     "alt:openai-skydive:orig.rev.qa[1].sources[0]": {
       "h": "5c05ff120307",
@@ -90,60 +86,52 @@
       "t": "我如何停止它或奪回控制權？"
     },
     "alt:openai-skydive:orig.rev.qa[2].a": {
-      "h": "62cacb77b78c",
-      "t": "OpenAI 表示，你可以用畫面上的停止按鈕、按兩次 Escape 鍵，或用啟動它的同一個快捷鍵來停止。隨時移動滑鼠就能接手控制權，因為 Skydive 優先考慮你的輸入，而不是它自己的。"
+      "h": "2b69dfcd1b20",
+      "t": "OpenAI 表示，你可以用「停止」按鈕停下它，或在 Mac 上連按兩次 Escape。移動滑鼠可以暫停它，但有些操作可能還會繼續，你一停下滑鼠，它也可能把指標拿回去。"
     },
     "alt:openai-skydive:orig.rev.qa[2].sources[0]": {
       "h": "5c05ff120307",
       "t": "OpenAI, Meet Skydive"
     },
     "alt:openai-skydive:app:freefall.intro": {
-      "h": "e42681ef04fe",
-      "t": "Freefall 是免費的開源畫面代理，適用於 Mac、Windows 和 Linux，製作方描述它在 Mac 上有語音控制。我們的 Linux 版本沒有語音輸入。模型要自己準備：OpenAI、Anthropic、Gemini、OpenRouter、本機模型，或透過你已登入的 Codex 應用程式使用你的 ChatGPT 方案。"
+      "h": "b2e7c9b52b79",
+      "t": "Freefall 是一款免費應用程式，替你操作畫面。把你喜歡的任何 AI 帶進來，包括你已有的 ChatGPT 方案，透過 Codex 使用。"
     },
     "alt:openai-skydive:app:freefall.slides[0].alt": {
       "h": "6e012c3502d9",
       "t": "LibreOffice Calc 顯示 Harbor Bakery 訂單表，星期五可頌為 24，這是 Freefall 在 Linux 上第一次編輯嘗試之後的畫面"
     },
     "alt:openai-skydive:app:freefall.slides[0].caption": {
-      "h": "80216689a39b",
-      "t": "Freefall 在這次測試中以無頭模式執行，所以畫面沒有顯示它的視窗。數值維持 24。"
+      "h": "c1b54920edc8",
+      "t": "在 Linux 上，Freefall 拒絕編輯。"
     },
     "alt:openai-skydive:app:freefall.rev.intro": {
       "h": "fdd8bb49d5e9",
       "t": "Freefall 的製作方表示，它**在你還沒說完時就開始行動**，由快速的本機決策模型逐步判斷，所以大模型只負責規劃。"
     },
     "alt:openai-skydive:app:freefall.rev.good[0]": {
-      "h": "13356206a7d1",
-      "t": "**在 Mac 上它的表現幾乎追上 Skydive。**使用 Claude Sonnet 5 時，在我們的訂單表單上，九次嘗試僅失誤一次。"
+      "h": "916810574202",
+      "t": "**在 Mac 上它最接近 Skydive。** 我們搭配 Claude Sonnet 5 使用，它做對了大多數簡單的表單任務。"
     },
     "alt:openai-skydive:app:freefall.rev.good[1]": {
-      "h": "e5e441e87dce",
-      "t": "**Freefall 可搭配多種模型。** 製作方列出 OpenAI、Anthropic、Gemini、OpenRouter，以及 Ollama、LM Studio 和 vLLM 等本機伺服器，還有不需要 API 金鑰的 ChatGPT 方案路線。"
+      "h": "d7f53e61cb65",
+      "t": "**AI 由你選。** 可以用 OpenAI、Claude、Gemini，或你自己電腦上的模型。"
     },
     "alt:openai-skydive:app:freefall.rev.good[2]": {
-      "h": "0051e597c9ce",
-      "t": "**不需要金鑰、也不用網路就能試用。** 製作方的 Demo 模式是腳本式的，可離線執行，而且絕不按一下；它僅在 dry-run 和 Guide 模式中執行。"
-    },
-    "alt:openai-skydive:app:freefall.rev.good[3]": {
-      "h": "8c9ae553af7c",
-      "t": "**隱私模式會縮小擷取範圍。** 製作方表示，只會擷取和讀取你挑選的應用程式，視窗以外的部分會被遮罩，兩種模式下都絕不讀取密碼欄位值。沒有遙測。"
+      "h": "0af4f5fee142",
+      "t": "**它能看到什麼由你決定。** 在 Private 模式下，它的製作方表示它只看你選的應用程式，並隱藏密碼欄位。"
     },
     "alt:openai-skydive:app:freefall.rev.bad[0]": {
-      "h": "0e0904141cc1",
-      "t": "**Mac 版需要 Apple silicon。** 製作方表示，需要 macOS 14 或更新版本且為 Apple silicon，不支援 Intel Mac。Windows 和 Linux 版本是預覽版，Windows 安裝程式尚未簽署。"
+      "h": "1963595caf31",
+      "t": "**它可能會把同一內容存兩次。** 提交表單前先檢查有沒有重複的文字。"
     },
     "alt:openai-skydive:app:freefall.rev.bad[1]": {
-      "h": "e9eeece7a762",
-      "t": "**實際工作需要你付費或自行執行的模型。** 除了 Demo 和本機模型之外，你要為所選的供應商貼上 API 金鑰，你的畫面格子畫面和按住快捷鍵時的語音也會傳送給該供應商。"
+      "h": "754b4003a2a4",
+      "t": "**在 Mac 上，你需要 Apple silicon。** macOS 第一次會擋下它，所以你得去「系統設定」裡允許。Windows 和 Linux 版還是預覽版。我們試過的 Linux 版只接受輸入的請求，別指望它編輯試算表。"
     },
     "alt:openai-skydive:app:freefall.rev.bad[2]": {
-      "h": "e0437e533641",
-      "t": "**權限是附加在 Freefall 本身。** 製作方警告，授權給 Terminal 或你的編輯器對這個應用程式沒有用，重新建置後可能會無聲地失效。"
-    },
-    "alt:openai-skydive:app:freefall.rev.bad[3]": {
-      "h": "1746d885582d",
-      "t": "**在 Linux 上，我們的本機模型編輯從未成功。** Dec 26, 2026 在 LibreOffice Calc 中用本機視覺模型打字時，Freefall 拒絕了第一個指令，因為 Linux 背景模式只能作用於元素，沒有提供 drive 模式，所以星期五可頌維持 24。它被問到星期五可頌時還讀回 18（muffins），而且合成滑鼠移動和 Escape 鍵都沒有停下它的執行，不過停止訊號有。那是 Linux 預覽版加上本機模型、以指令列打字的情形，不是配託管模型的 Mac 應用程式。在顯示卡上，模型的第一個指令每次都被同樣拒絕，這對 Freefall 在 Mac 上的表現說明不了什麼。"
+      "h": "15b824647f3c",
+      "t": "**應用程式免費，但 AI 可能要錢。** 用 API 金鑰的話你按用量付費，那家公司會收到你的畫面影像和語音。"
     },
     "alt:openai-skydive:app:freefall.rev.q[0].text": {
       "h": "a37ae1958d46",
@@ -190,48 +178,44 @@
       "t": "Freefall README"
     },
     "alt:openai-skydive:app:opensky.intro": {
-      "h": "0157a66995c3",
-      "t": "Opensky 是免費的開源桌面代理，適用於 Mac、Windows 和 Linux。你可以用 ChatGPT 登入、使用自己的 API 金鑰，或讓所有東西都留在電腦上，在 Mac 和 Windows 上用它內建的模型，或用你自架的本機伺服器。"
+      "h": "abc95640cf43",
+      "t": "Opensky 是一款可以對話的免費桌面助理。可以用你的 ChatGPT 帳號、你自己的 API 金鑰，或你電腦上的模型。"
     },
     "alt:openai-skydive:app:opensky.slides[0].alt": {
       "h": "5c1c8c1ff0ea",
       "t": "LibreOffice Calc 上方有 Opensky 的 Thinking 列，訂單表沒有變動，星期五可頌仍是 24"
     },
     "alt:openai-skydive:app:opensky.slides[0].caption": {
-      "h": "6c4141138877",
-      "t": "Opensky 在我們的第一次 Linux 測試中顯示 Thinking。那次執行沒有儲存格變更。"
+      "h": "67bd4597fe4b",
+      "t": "在 Linux 上，Opensky 可能會停在 Thinking，什麼也不改。"
     },
     "alt:openai-skydive:app:opensky.rev.intro": {
       "h": "a0b66ac29c35",
       "t": "Opensky 的製作方表示，**在 Mac 和 Windows 上安裝後語音立刻可用**，語音預設會在你的電腦上轉成文字。"
     },
     "alt:openai-skydive:app:opensky.rev.good[0]": {
-      "h": "d9447c6656e1",
-      "t": "**在 Mac 和 Windows 上有不需帳號、也不需金鑰的隱私模式。** 製作方表示，設定時下載一次視覺模型（1.9 GB），之後斷網也能運作。其他東西不用裝。在 Linux 上，這個應用程式不提供該下載，會改要你用本機伺服器。"
+      "h": "a6e726e3df75",
+      "t": "**它不用帳號、不用網路也能做事。** 在 Mac 和 Windows 上，它的製作方表示你下載一次 1.9 GB 的模型就齊了。"
     },
     "alt:openai-skydive:app:opensky.rev.good[1]": {
-      "h": "bdf26c81885c",
-      "t": "**由你決定誰聽見你。** 在開口之前，設定會顯示誰會收到你的語音：Mac 和 Windows 預設在本機轉寫，或與你選的 AI 即時對話。"
+      "h": "df598e5a4c80",
+      "t": "**誰在聽你一清二楚。** 設定裡會在你開口前顯示你的語音是留在電腦上還是別的地方。"
     },
     "alt:openai-skydive:app:opensky.rev.good[2]": {
-      "h": "677ca39b53b7",
-      "t": "**有些指令完全不需要 AI。** 製作方列出 label 和 open 等內建指令，會在你的電腦上執行，任何模型設定好之前就能用。我們看到 label 指令在 Dec 26, 2026 於 Linux 上離線運作。"
+      "h": "4cfeb965b255",
+      "t": "**有些指令不需要 AI。** 它的製作方表示，模型還沒設定好之前你就能打開應用程式。"
     },
     "alt:openai-skydive:app:opensky.rev.bad[0]": {
-      "h": "3527574688a1",
-      "t": "**本機使用意味著大下載和較慢的回應。** 1.9 GB 模型是一次性從 Hugging Face 下載，製作方表示 Windows 上的隱私 AI 在處理器上執行，所以需要比 Mac 上更多的時間。"
+      "h": "bd23a0e5b8f2",
+      "t": "**先核查儲存的檔案，再信它的復原。** 在 Linux 上，Opensky 改錯了我們試算表的儲存格，然後說修好了。錯誤還在那裡。"
     },
     "alt:openai-skydive:app:opensky.rev.bad[1]": {
-      "h": "743994cc1d04",
-      "t": "**Linux 語音需要自己設定。** 在 Linux 上你要自己加 Whisper，或讓懂語音的 AI 聽你說話，而且桌面工具依 Linux 設定而異（X11、GNOME Wayland、Hyprland 等等）。"
+      "h": "1cb2507b882e",
+      "t": "**很大程度看你選的 AI。** 有的能點對，有的點不對。檢查你的工作儲存了沒，因為 Opensky 可能沒做完卻說做完了。"
     },
     "alt:openai-skydive:app:opensky.rev.bad[2]": {
-      "h": "1a5f62e839f0",
-      "t": "**更新檔案很大。** 製作方表示，Opensky 每天會在背景下載新版本約 130 到 190 MB，並在你退出時安裝。"
-    },
-    "alt:openai-skydive:app:opensky.rev.bad[3]": {
-      "h": "d2c1a336a49d",
-      "t": "**在 Linux 上，我們第一次測試時，每一步由模型驅動的操作都失敗了。**2026 年 12 月 26 日使用 Opensky 建議的本機 Qwen3-VL 2B 模型與 Whisper 語音時，Opensky 聽見了口述內容並顯示 Thinking，但它的模型回覆不是中斷本機伺服器呼叫，就是回傳無法使用的結果，而且沒有任何試算表儲存格被更改。前述內建的標籤指令確實有效。在另一張顯示卡上、使用其建議模型進行的第二輪測試中，Opensky 以語音正確讀回星期五的數量，按 Escape 也能停止執行（移動滑鼠則不行），但它點擊了錯誤的儲存格，輸入到星期一的鬆餅欄位（1830 最後就存放在那裡），稍後被要求復原時，還不實地聲稱已完成兩項實際上並不在已儲存試算表中的更改。我們也在 Mac 上使用託管模型另外測試了 Opensky。它使用 GPT-6.1 Terra 完成了 9 次嘗試中的 6 次，使用 Claude Sonnet 5 則是 0 次。"
+      "h": "ef979d477770",
+      "t": "**Linux 上更費事。** 模型和語音都得你自己設定。"
     },
     "alt:openai-skydive:app:opensky.rev.q[0].text": {
       "h": "575e2cf56872",
@@ -278,44 +262,40 @@
       "t": "Opensky README"
     },
     "alt:openai-skydive:app:deskdive.intro": {
-      "h": "01f10d6a35db",
-      "t": "DeskDive 是一款免費、開源的桌面控制工具，適用於 Linux、Mac 與 Windows。它能讓你已在使用的程式代理，或本機 Ollama 模型，透過 MCP 擁有桌面視野與操作能力。若要使用語音輸入，你需要連接一項語音服務。"
+      "h": "309c79799afe",
+      "t": "DeskDive 讓一個你已經在用的程式代理，例如 Claude Code 或 Codex，能看到並控制你的桌面。"
     },
     "alt:openai-skydive:app:deskdive.slides[0].alt": {
       "h": "ff9a1c3ea0a1",
       "t": "LibreOffice Calc 顯示 DeskDive 的 Ready 和 Stop 列，表上有一張寫著 Friday croissants 24 的標籤"
     },
     "alt:openai-skydive:app:deskdive.slides[0].caption": {
-      "h": "f5f89cdc8c04",
-      "t": "只有標示：DeskDive 只替儲存格貼了標籤，沒有按一下，也沒有改變它。"
+      "h": "6aab46a81470",
+      "t": "Guide 模式指著儲存格，但不碰它。"
     },
     "alt:openai-skydive:app:deskdive.rev.intro": {
       "h": "10e226d40188",
       "t": "DeskDive 的製作方主打**控制權留在你手上**：移動滑鼠或按鍵會暫停自動化，風險動作會在本機 Confirm 對話框等待。"
     },
     "alt:openai-skydive:app:deskdive.rev.good[0]": {
-      "h": "227acd61192b",
-      "t": "**可以接上你可能已有的代理。** 製作方列出透過 MCP 的 Claude Code、Codex、OpenCode、Cursor、Antigravity 和 GitHub Copilot CLI，或你自己電腦上的本機 Ollama 大腦。"
+      "h": "63f745aa0eb9",
+      "t": "**它能配合你已有的代理。** 它的製作方還列出 OpenCode、Cursor、Antigravity 和 GitHub Copilot。"
     },
     "alt:openai-skydive:app:deskdive.rev.good[1]": {
-      "h": "5b03e047dfb8",
-      "t": "**雲端花費可封頂到零。** 製作方文件描述可完全封鎖計費雲端呼叫，並讓決策步驟留在本機，所以本機執行在 loopback 上不會送出任何東西。"
+      "h": "9feec384e4be",
+      "t": "**帳單可以封頂到零。** 它的製作方表示你可以封鎖付費 AI 呼叫，用你自己電腦上的模型。"
     },
     "alt:openai-skydive:app:deskdive.rev.good[2]": {
-      "h": "cf069eb7b5b2",
-      "t": "**Guide 模式只會指。** 製作方表示，除非你切換模式，Guide 模式只會在畫面上標示目標，不會按一下，浮動 HUD 也會在截圖中隱藏。我們在 Dec 26, 2026 於 Linux 上看到標示部分有運作：DeskDive 在畫面上替星期五可頌的儲存格貼了標籤，沒有按一下，也沒有改變儲存格。"
+      "h": "60fb16c3c102",
+      "t": "**它能指給你看，不用動手點。** Guide 模式告訴你點哪裡，點擊留給你。"
     },
     "alt:openai-skydive:app:deskdive.rev.bad[0]": {
-      "h": "fc863493501e",
-      "t": "**語音功能需要額外設定。**你可以在電腦上執行 whisper.cpp 等語音服務，無需雲端金鑰，或連接雲端服務供應商。"
+      "h": "bac5490db519",
+      "t": "**它還沒準備好自己做事。** 它可能在 Mac 上拒絕操作，在 Linux 上卡住，用 Escape 也停不下來。它透過程式代理也許會更好，但我們還沒試過。"
     },
     "alt:openai-skydive:app:deskdive.rev.bad[1]": {
-      "h": "1118038d4e75",
-      "t": "**這是開發人員工具。** 設定是指把 DeskDive 註冊到代理 CLI，或用設定接線 MCP，不是打開應用程式開口說話。"
-    },
-    "alt:openai-skydive:app:deskdive.rev.bad[2]": {
-      "h": "f0d2b4c7697b",
-      "t": "**在我們的本機 Linux 測試中，沒有任何編輯發生。**2026 年 12 月 26 日，在 DeskDive 的本機 Ollama 大腦運作下，該機器第一輪沒有任何模型回應完成，因此每一步輸入都在執行前停住，工作表從未變更。在配備顯示卡的機器上，模型呼叫可以完成，但仍未產生答案或編輯，畫面停留在 Running，Escape 也無法停止執行。我們未測試語音、雲端服務供應商或已登入的程式代理。"
+      "h": "de5bd134cc3e",
+      "t": "**它是給開發者做的。** 用之前得先編輯設定，語音還需要一個單獨服務。"
     },
     "alt:openai-skydive:app:deskdive.rev.q[0].text": {
       "h": "2ae2a07d3852",
@@ -362,44 +342,44 @@
       "t": "DeskDive README"
     },
     "alt:openai-skydive:app:localdive.intro": {
-      "h": "5b16295fe4b6",
-      "t": "LocalDive 是免費的開源語音助理，適用於 Mac、Windows 和 Linux，它會傾聽、回答、用手指和按一下，用的模型透過 Ollama 在你自己的機器上執行。"
+      "h": "663d0b633b6e",
+      "t": "LocalDive 是一款免費語音助理，用 Ollama 在你自己的電腦上執行。"
     },
     "alt:openai-skydive:app:localdive.slides[0].alt": {
       "h": "dc5d91b57894",
       "t": "LibreOffice Calc 選取了星期五可頌的單位價格儲存格，數量仍是 24"
     },
     "alt:openai-skydive:app:localdive.slides[0].caption": {
-      "h": "aa134c3a33b4",
-      "t": "LocalDive 在這裡是從終端機執行的，所以畫面沒有顯示它的視窗。它選取了價格儲存格，不是數量。"
+      "h": "562a5c64a0b0",
+      "t": "LocalDive 選了價格，而不是數量。"
     },
     "alt:openai-skydive:app:localdive.rev.intro": {
       "h": "233e410461a1",
       "t": "你啟動一次然後開口說話。LocalDive 的製作方表示，它**在思考、回覆和工作時仍持續傾聽**，開口打斷它就會中斷。"
     },
     "alt:openai-skydive:app:localdive.rev.good[0]": {
-      "h": "4a4db6ec8a24",
-      "t": "**天生本機。** 用本機端點時，截圖、音訊和提示詞都留在你的電腦上。製作方表示沒有遙測，也不需要帳號。"
+      "h": "6a23e324e53f",
+      "t": "**什麼都不用離開你的電腦。** 保持用本機模型，你的語音、畫面和要求就都留在那裡。沒有帳號。"
     },
     "alt:openai-skydive:app:localdive.rev.good[1]": {
-      "h": "5d784b4049c4",
-      "t": "**專為打斷和修正而建。** 說「stop」取消一項任務，或在任務中下達新指令，它就會丟掉舊的。你也可以打字代替說話。"
+      "h": "92cc66cea1e1",
+      "t": "**它會挑一個適合你電腦的模型。** 下載前先由你核准。"
     },
     "alt:openai-skydive:app:localdive.rev.good[2]": {
-      "h": "d2374bdc99ab",
-      "t": "**設定檔配合你的機器。** 設定會檢查你的硬體，並在你核准後下載一份模型設定檔：配 8 GB RAM 的 CPU 用 tiny、16 GB 用 balanced、較大機器用 max，在 Apple silicon 上還有 LM Studio 和 MLX 版本。"
+      "h": "24aa32ec7ac0",
+      "t": "**你可以打斷它。** 它的製作方表示你可以說「停」，或中途改主意。"
     },
     "alt:openai-skydive:app:localdive.rev.bad[0]": {
-      "h": "ab5ff1ba911b",
-      "t": "**先裝好並餵養 Ollama。** 設定需要 Ollama 0.12.11 或更新版本，然後下載該設定檔的模型。第一次下載模型需要網路。"
+      "h": "09b897fc6961",
+      "t": "**它還沒到能依賴的程度。** 即使你輸入想要什麼，它也經常點錯東西。一位使用者說它什麼都沒改卻打出「done」。"
     },
     "alt:openai-skydive:app:localdive.rev.bad[1]": {
-      "h": "1b9fabb6a4f3",
-      "t": "**這個版本 Linux 只支援 X11。** 製作方表示 Wayland 有輸入和擷取的限制，所以 Linux 執行需要 X11 工作階段。"
+      "h": "166a058cce58",
+      "t": "**它也可能聽錯你。**"
     },
     "alt:openai-skydive:app:localdive.rev.bad[2]": {
-      "h": "1ec656fd2447",
-      "t": "**本機模型就是上限。** 動作選擇來自你設定檔中的本機決策模型，所以結果取決於你選的硬體設定檔。Dec 26, 2026 在 Linux（X11）上用自編試算表的打字請求，在 NVIDIA L4 卡上執行，tiny 最小設定檔和製作方推薦的 balanced 設定檔都只完成了 6 個步驟中的 0 個。它按了單位價格儲存格而不是數量，重試後存檔也沒有改變。我們無法在那些執行中示範打斷它、交還控制權或復原，但這不等於那些功能不存在。之後在顯示卡機器上測試了語音：它的語音管線離線執行，但兩句口頭請求都聽錯了，並以澄清問題取代行動，所以兩句口頭步驟也沒有通過。"
+      "h": "ac4d2950bedb",
+      "t": "**需要些設定。** 先裝 Ollama。在 Linux 上它還不支援 Wayland。"
     },
     "alt:openai-skydive:app:localdive.rev.q[0].text": {
       "h": "f7d57eb662b0",
@@ -478,180 +458,132 @@
       "t": "LocalDive 圖：我們 Dec 2026 的 Linux 測試，使用自編資料。"
     },
     "orig:openai-skydive:plans": {
-      "h": "b4a926900e0b",
-      "t": "Skydive 隨附於 ChatGPT Pro，有每月 US$100 起的三種等級，還有 Business Premium。它取用你的 ChatGPT 和 Codex 使用上限：在 Default 速度下 Pro 100 約每週 5 小時、Pro 200 約 10 小時、Pro 500 約 25 小時，在 Fastest 下約 2.7 小時。查核於 Dec 26, 2026。"
+      "h": "975694742112",
+      "t": "Skydive 隨附於 ChatGPT Pro，每月 $100 起，也隨附於 Business Premium。正常速度下，OpenAI 估算 $100 方案每週最多 5 小時、$200 方案 10 小時、$500 方案 25 小時。在最後一個方案上，用最快設定會減到 2.7 小時。ChatGPT 和 Codex 消耗同一額度。"
     },
     "orig:openai-skydive:guideLink": {
       "h": "33ca0556e243",
       "t": "查看 Skydive 替代品"
     },
-    "orig:openai-skydive:ch[0].fit": {
-      "h": "991da8feee13",
-      "t": "適合你，如果你想要一個免費畫面代理，能搭配你選的模型，包括本機模型"
-    },
-    "orig:openai-skydive:ch[0].free": {
-      "h": "f9421b9a9c8b",
-      "t": "免費，除了你的模型用量。製作方的 Demo 模式是腳本式的，從不行動。"
-    },
-    "orig:openai-skydive:ch[0].src": {
-      "h": "e63ff6e8c014",
-      "t": "Freefall README"
-    },
-    "orig:openai-skydive:ch[1].fit": {
-      "h": "a20c82794187",
-      "t": "適合你，如果你想要在 Mac 或 Windows 上用語音指令，且能完全在自己電腦上執行"
-    },
-    "orig:openai-skydive:ch[1].free": {
-      "h": "fadbd3f885b8",
-      "t": "免費。內建本機模型僅限 Mac 和 Windows；Linux 使用你自架的本機伺服器。"
-    },
-    "orig:openai-skydive:ch[1].src": {
-      "h": "04e1e968e9fd",
-      "t": "Opensky README"
-    },
-    "orig:openai-skydive:ch[2].fit": {
-      "h": "1fbd7a7ee2e3",
-      "t": "適合你，如果你已在使用程式代理，想給它桌面眼睛和手，並有本機確認閘門"
-    },
-    "orig:openai-skydive:ch[2].free": {
-      "h": "ffb0d769ccc7",
-      "t": "免費開源。雲端模型呼叫由你設定，可完全封鎖。"
-    },
-    "orig:openai-skydive:ch[2].src": {
-      "h": "f04647c15c9e",
-      "t": "DeskDive README"
-    },
-    "orig:openai-skydive:ch[3].fit": {
-      "h": "1d5c232adc52",
-      "t": "適合你，如果你想要語音助理持續傾聽，並透過 Ollama 在自己機器上執行模型"
-    },
-    "orig:openai-skydive:ch[3].free": {
-      "h": "75ff3ec64979",
-      "t": "免費開源。設定會下載配合你電腦大小的模型設定檔。"
-    },
-    "orig:openai-skydive:ch[3].src": {
-      "h": "754ef0246320",
-      "t": "LocalDive README"
-    },
     "cmp:openai-skydive:gridIntro": {
-      "h": "0b2887b99c8b",
-      "t": "Freefall、Opensky、DeskDive 和 LocalDive 在本頁介紹，不給等級。它們的欄位顯示我們的 Linux 測試和製作方文件支持什麼，不是排名。在 Mac 訂單表單測試中，Freefall 幾乎追上 Skydive。DeskDive 的標示是指引，不是編輯。"
+      "h": "f7ec5e8b8eac",
+      "t": "免費應用程式還沒有評級。打開某個功能，就能看到我們試了什麼、從製作方那裡拿了什麼。"
     },
     "cmp:openai-skydive:takeaway": {
-      "h": "0f5ce0cdac23",
-      "t": "**如果您依賴 Skydive 來填寫表單，請繼續使用它。**在 Mac 上，它在我們的麵包店訂單表單上完成了全部 9 次嘗試。Freefall 完成了 9 次中的 8 次，Opensky 6 次，LocalDive 3 次，DeskDive 0 次。如果您要轉換，請先嘗試 Freefall，並檢查每次儲存，因為它在一次嘗試中輸入了兩次配送註記。在另一項使用本機模型的 Linux 試算表測試中，四個替代方案都沒有正確進行要求的編輯。"
+      "h": "2725300ce249",
+      "t": "如果你用它填表單且已在付 Pro 的錢，就**繼續用 Skydive**。它是我們最信得過的。\n\n如果你有 Apple silicon 的 Mac 又不想每月花 $100，就**試 Freefall**。提交任何東西前，先看一遍它輸入的內容。\n\n無論選哪個，別只聽它一面之詞。打開它說已更改的檔案，編輯周圍的儲存格也一起核查。"
     },
     "cmp:openai-skydive:method": {
-      "h": "3f88c278df16",
-      "t": "2026 年 12 月 27 日，我們在每次嘗試前都重置同一張麵包店表單，並將三項任務各嘗試三次。我們檢查頁面收到的操作，並重新載入頁面以驗證儲存結果。Skydive 在 M5 Mac 上執行，其他應用程式則在 M4 Mac 上執行。若同一應用程式嘗試了兩種設定，我們列出較高的次數。其他 Mac 上的重複測試則分開計算。\n\nFreefall 在 Safari 中使用了 Claude Sonnet 5。Opensky 使用 GPT-6.1 Terra 取得 9 次中的 6 次，使用 Sonnet 5 則為 0 次，後者三次都選了星期二鬆餅而非星期三鬆餅。LocalDive 使用 Sonnet 5 選擇操作、Deixis-4B 定位目標時取得 9 次中的 3 次，只用 Sonnet 5 時則為 0 次。DeskDive 0.5.2 使用透過 OpenRouter 的 Sonnet 5 取得 0 次，使用 GPT-5 也取得 0 次，每次都回報拒絕了連續三批操作。以其文件記載的 OpenRouter 相容設定額外進行的一次 Sonnet 5 檢查，結果同樣是拒絕。我們無法確定原因，也沒有嘗試另一家服務商。\n\n2026 年 12 月 26 日，我們在租用的 Linux 機器上測試每款免費選項（某些步驟失敗後有重試，記錄中會註明每一次嘗試），使用同一張自製的 Harbor Bakery 試算表，並在 LibreOffice Calc 中使用其免金鑰的本機路線：Freefall 以本機視覺模型輸入文字，Opensky 使用其建議的本機模型與合成語音檔案，DeskDive 使用本機 Ollama 大腦與打字輸入的提示，LocalDive 則先以最小的 tiny 設定檔、再以建議的 balanced 設定檔在一張 NVIDIA L4 顯示卡上輸入文字（兩次皆為 6 步中的 0 步；點擊了錯誤的單價儲存格，即使重試，已儲存的試算表仍未更改）。所有執行都使用 Linux x86_64 版本：Freefall 0.3.2（Freefall-linux-x86_64.AppImage）、Opensky 0.9.18（Opensky-0.9.18-linux-x64.AppImage，廠商官方提供的 Linux AppImage）、DeskDive 0.5.2（deskdive-x86_64-unknown-linux-gnu.tar.gz），以及 LocalDive 0.3.0（localdive-0.3.0-py3-none-any.whl，tiny 與 balanced 設定檔）。實際操作步驟在斷網狀態下執行，失敗的步驟會停止並記錄，且未使用任何帳號、付費金鑰或真實麥克風。我們沒有在 Linux 試算表測試中執行 Skydive。其功能說明來自 OpenAI 的發表公告與定價頁面，閱讀日期為 2026 年 12 月 26 日。第一輪使用沒有顯示卡的小型本機模型，因此它能證明的範圍僅限於此，無法說明託管模型或 Mac 與 Windows 上的表現。LocalDive 的中斷、交還控制與復原步驟在兩輪測試中都無法示範。第二輪在配備 NVIDIA L4 顯示卡的租用 Linux 機器上執行，使用各應用程式建議或推薦的本機模型，並開啟輔助使用功能：Opensky 的合成語音讀回正確，按 Escape 能將其停止（滑鼠移動則不行），但它點擊了錯誤的儲存格，輸入到星期一的鬆餅欄位（1830 最後就存放在那裡），稍後被要求復原時，還不實地聲稱已完成兩項實際上並不在已儲存試算表中的更改；DeskDive 已完成的模型呼叫沒有產生回答，也沒有進行編輯，按 Escape 也無法停止它；Freefall 的模型在 Linux 背景模式下每次都在第一個指令就被拒絕，這對 Freefall 在 Mac 上的表現說明有限；LocalDive 的 balanced 設定檔仍挑選單價儲存格，其口述要求也被誤聽，並以澄清問題回覆而非採取行動。Linux 的結果涵蓋一張試算表與本機模型。Mac 測試使用的是不同的任務。我們沒有測試 Windows。"
+      "h": "bfbedb1baeff",
+      "t": "2026 年 12 月 27 日，我們每次嘗試前都重置同一張麵包店表單，並將三項任務各嘗試三次。我們檢查頁面收到的操作，並重新載入頁面以驗證儲存結果。Skydive 在 M5 Mac 上執行，其他應用程式則在 M4 Mac 上執行。若同一應用程式嘗試了兩種設定，我們列出較高的次數。其他 Mac 上的重複測試則分開計算。Skydive 完成 9 次中的 9 次，Freefall 8 次，Opensky 6 次，LocalDive 3 次，DeskDive 0 次。\n\n我們用 Default 速度、GPT-6 模型系列向 Skydive 輸入要求。從送出到完成動作，中央值是選擇訂單 0.85 秒，勾選核取方塊 0.77 秒，輸入並儲存備註 1.69 秒。由於 Mac 不同，我們不給速度打分。\n\nFreefall 在 Safari 中使用 Claude Sonnet 5。有一回它把備註存了兩次，另一次單獨檢查中文字重複留了下來。Opensky 用 GPT-6.1 Terra 取得 9 次中的 6 次，使用 Sonnet 5 則為 0 次，後者三次都選了 Tuesday Muffins 而非 Wednesday Muffins。LocalDive 使用 Sonnet 5 選擇操作、Deixis-4B 定位目標時取得 9 次中的 3 次，只用 Sonnet 5 時則為 0 次。DeskDive 0.5.2 用透過 OpenRouter 的 Sonnet 5 取得 9 次中的 0 次，用 GPT-5 也一樣。它回報每次都拒絕了連續三批操作。以其文件記載的 OpenRouter 相容設定額外檢查 Sonnet 5，結果同樣被拒。我們沒能弄清原因，也沒有嘗試另一家供應商。\n\n2026 年 12 月 26 日，我們在一台租來的 Linux 機器上測試每個免費選項（有些步驟失敗後重試，紀錄中註明每一次嘗試），用同一份虛構的 Harbor Bakery 試算表，在 LibreOffice Calc 裡走它免金鑰的本機路線：Freefall 用本機視覺模型輸入，Opensky 用它建議的本機模型和合成語音檔，DeskDive 用本機 Ollama 大腦和輸入的提示，LocalDive 先用它最小的 tiny 設定檔輸入，再用它推薦的 balanced 設定檔，在 NVIDIA L4 卡上輸入（兩次都是 6 步中 0 步；點錯了單價儲存格，儲存的試算表重試後也沒變）。所有執行都用 Linux x86_64 建置：Freefall 0.3.2（Freefall-linux-x86_64.AppImage）、Opensky 0.9.18（Opensky-0.9.18-linux-x64.AppImage，製作方的官方 Linux AppImage）、DeskDive 0.5.2（deskdive-x86_64-unknown-linux-gnu.tar.gz）、LocalDive 0.3.0（localdive-0.3.0-py3-none-any.whl，先 tiny 後 balanced 設定檔）。操作步驟在斷網下執行，失敗步驟停下並記錄，沒用帳號、付費金鑰或真實麥克風。我們沒有在 Linux 試算表測試中執行 Skydive。它的功能說明來自 OpenAI 的發布和定價頁面，2026 年 12 月 26 日讀取。那一輪裡，要求 croissants 時 Freefall 讀出的是 muffins，只有停止訊號才終結它的執行。第一輪用的是沒有顯示卡的小型本機模型，這限制了它對託管模型或 Mac 和 Windows 的證明力。LocalDive 的中斷、移交和復原步驟在兩輪中都無法示範。第二輪在一台配有 NVIDIA L4 顯示卡的租來 Linux 機器上，用每個應用程式建議或推薦的本機模型執行，並開啟輔助功能：Opensky 的合成語音回讀正確，Escape 能停住它（滑鼠不能），但它點錯儲存格，改成輸入進 Monday muffins（1830 最後存到了那裡），後來要求復原時又虛假聲稱完成了兩項不在儲存試算表中的更改；DeskDive 完成的模型呼叫沒有產生回答也沒有編輯，Escape 也停不住它；Freefall 的模型在 Linux 背景模式下每次都在第一條指令被拒，這對 Mac 上的 Freefall 說明不了太多；LocalDive 的 balanced 設定檔仍挑單價儲存格，它聽到的口頭要求也被誤聽，用澄清問題回答而不是動手。Linux 結果只涵蓋一張試算表和本機模型。Mac 測試用的是不同的任務。我們沒有測試 Windows。"
     },
     "cmp:openai-skydive:row:voice-and-text-control.note": {
-      "h": "886326d42d05",
-      "t": "OpenAI 說明其在 Mac 與 Windows 上提供語音輸入。我們在 Skydive 中使用打字要求，沒有測試語音輸入。DeskDive 需要額外的語音服務，該服務可以在本機執行。我們在 DeskDive 與 Freefall 中打字輸入，Freefall 的 Linux 版本沒有語音輸入。Opensky 在顯示卡上正確以語音讀回星期五的數量。LocalDive 在離線狀態下執行，但兩次要求都聽錯，並以提問回覆而非採取行動。"
+      "h": "87c552e04c5c",
+      "t": "Opensky 聽懂了我們說的話。LocalDive 聽錯了。DeskDive 需要單獨的語音服務，我們試過的 Freefall Linux 預覽版只接受輸入的請求。我們還沒試過和 Skydive 說話。"
     },
     "cmp:openai-skydive:row:starts-while-talking.note": {
-      "h": "5009ac815149",
-      "t": "OpenAI 表示 Skydive 常在你尚未說完時就開始動作。我們沒有測試那個時間點。Freefall 的命令列工具可以從部分轉錄內容開始執行。DeskDive 與 LocalDive 要等到最終轉錄內容完成才開始任務。Opensky 的程式碼會在你說話時顯示文字，但要等你停頓後才送出要求。我們的 Linux 測試使用打字要求或預先錄好的句子，因此無法呈現這一點。"
+      "h": "a5daabf4260d",
+      "t": "OpenAI 表示 Skydive 經常在你說完之前就開始，Freefall 的命令列工具也會這樣。其他幾個等你說完。我們自己還沒試過。"
     },
     "cmp:openai-skydive:row:spreadsheet-edit.note": {
-      "h": "f503841ab558",
-      "t": "我們在 Linux 上用本機模型要求每個免費應用程式改一張虛構試算表中的一個數字，結果沒有一個正確改到要求的儲存格。Opensky 改錯了儲存格，後來還宣稱已成功完成不在已存試算表中的變更。LocalDive 用 tiny 和 balanced 兩種模型都完成了 6 個打字步驟中的 0 個。Freefall 在 Linux 背景模式下不會編輯，DeskDive 從來沒有編輯過儲存格；它唯一看得見的成功是把儲存格標亮。"
+      "h": "cc7903a72819",
+      "t": "四個都沒把編輯做對。Opensky 改錯了儲存格，然後說它修好了。LocalDive 選錯儲存格，什麼也沒改。Freefall 拒絕進行這次編輯。DeskDive 只是指了指儲存格。"
     },
     "cmp:openai-skydive:row:stop-and-correct.note": {
-      "h": "d454ae5ac49a",
-      "t": "OpenAI 列出停止按鈕、連按兩次 Escape、啟動快捷鍵或移動滑鼠。我們沒有在 Skydive 中測試這些停止控制。DeskDive 文件記載有口述停止指令，LocalDive 列出 Stop 按鈕，但我們在 Linux 上兩者都無法示範停止。Escape 成功停止了 Opensky。停止訊號成功停止過 Freefall 一次。移動滑鼠無法停止 Opensky、Freefall 或 LocalDive，按 Escape 也無法停止 Freefall 或 LocalDive。"
+      "h": "62f0dd0cd764",
+      "t": "OpenAI 表示，你可以用「停止」按鈕停下 Skydive，或在 Mac 上連按兩次 Escape。移動滑鼠可以暫停它，但有些操作可能還會繼續。我們還沒試過這些。Escape 能停住 Opensky，但移動滑鼠可能停不住。在 Linux 上，對我們來說這兩種都沒停住 Freefall 或 LocalDive，Escape 也沒停住 DeskDive。"
     },
     "cmp:openai-skydive:row:offline-local.note": {
-      "h": "dab31facc5e2",
-      "t": "Skydive 在 ChatGPT 內執行，所以它的模型是 OpenAI 的。Freefall 的本機路線在我們的測試中停留在 loopback。Opensky 的內建指令離線執行，但它的模型步驟失敗了。DeskDive 的本機大腦停留在 loopback，沒有完成一個回合。LocalDive 的 tiny 和 balanced 設定檔在本機決策，並挑錯儲存格。"
+      "h": "3d1a579facda",
+      "t": "Skydive 用 OpenAI 的模型。Freefall、DeskDive 和 LocalDive 能用你電腦上的模型，Opensky 也能。在 Linux 上，沒一個用那種方式把試算表編輯做對。"
     },
     "cmp:openai-skydive:row:linux.note": {
-      "h": "e56955bf2a52",
-      "t": "OpenAI 先為 Mac 推出 Skydive，再於 Dec 18, 2026 為 Windows 推出，沒有列出 Linux 版本。四個免費選項在我們的測試中都在 Linux 上執行（Freefall 的 Linux 版本是預覽版，LocalDive 需要 X11）。"
+      "h": "215f68c19f55",
+      "t": "OpenAI 只把 Skydive 列為 Mac 和 Windows 適用。Freefall 的 Linux 版是預覽版，LocalDive 還不支援 Wayland。"
     },
     "cmp:openai-skydive:row:free-to-try.note": {
-      "h": "7fd0f770ad39",
-      "t": "Skydive 需要 ChatGPT Pro（每月 US$100 起，查核於 Dec 26, 2026）或 Business Premium。這裡的四個除了你自選的模型或 API 成本之外都是免費的；我們的測試用了不用金鑰的本機路線。"
+      "h": "1b39c8a7b721",
+      "t": "Skydive 需要 ChatGPT Pro（每月 $100 起）或 Business Premium。其他幾個都是免費的，你選的 AI 要付費的除外。"
     },
     "cmp:openai-skydive:fb[0].love": {
-      "h": "76c3d58bbbb5",
-      "t": "**開口說、看著、邊做邊修正。** OpenAI 描述語音和文字控制，畫面上有圖畫，並可隨時用滑鼠奪回控制權。"
+      "h": "9bc2cc3c80d0",
+      "t": "**你可以說話、看著它做、邊做邊修正。** 想讓它結束時，用「停止」按鈕。"
     },
     "cmp:openai-skydive:fb[0].miss": {
-      "h": "8d244de61e9b",
-      "t": "**需方案才能用，且有每週時數。** 它需要 ChatGPT Pro 或 Business Premium，時數會從你的 ChatGPT 和 Codex 額度中扣除。"
+      "h": "5a807c519441",
+      "t": "**貴，時間又有限。** ChatGPT 和 Codex 消耗同一額度。"
     },
     "cmp:openai-skydive:fb[0].take": {
-      "h": "c9f22371a019",
-      "t": "如果你已付費使用 Pro，想在 Mac 或 Windows 上用語音控制，並接受每週限制，那就繼續用 Skydive。"
+      "h": "71c68265f7e0",
+      "t": "如果你已在付 Pro 且用它填表單，就繼續用 Skydive。"
     },
     "cmp:openai-skydive:fb[1].love": {
-      "h": "71308af777d4",
-      "t": "**送出任何東西之前，同意畫面先指名服務。** 在我們的 Linux 測試中，Freefall 指名它會傳送到的託管服務，我們拒絕時什麼都沒送出，它的本機路線也停留在 loopback。"
+      "h": "c19187e3bf52",
+      "t": "**它會先問過你，再分享你的畫面。** Freefall 會點名每一家會收到這些內容的公司，在你同意之前什麼也不送。它會記住你的回答。"
     },
     "cmp:openai-skydive:fb[1].miss": {
-      "h": "dc8a7c08a853",
-      "t": "**它的 Linux 編輯被拒絕，讀回也錯了。** 那裡的背景模式只能作用於元素，星期五可頌維持 24，第一輪被問到可頌時，它讀回 18（muffins）。"
+      "h": "0ac0cf8e1f04",
+      "t": "**Linux 版還沒準備好。** 我們試過的預覽版只接受輸入的請求，還拒絕編輯我們的試算表。"
     },
     "cmp:openai-skydive:fb[1].take": {
-      "h": "2e5a0b7ee7b8",
-      "t": "如果你希望模型選擇很多，畫面上有簡單明確的同意頁，請選擇 Freefall，不過我們的 Linux 本機模型編輯在背景模式下被拒絕了。"
+      "h": "9a81c745b22a",
+      "t": "如果你有 Apple silicon 的 Mac，先試 Freefall。"
     },
     "cmp:openai-skydive:fb[2].love": {
-      "h": "a9e91cef3ffb",
-      "t": "**內建指令不需要任何模型也能運作。** label 指令在我們的 Linux 測試中離線執行，Whisper 轉寫了我們的合成語音檔。"
+      "h": "01090edf97cf",
+      "t": "**有些指令不用 AI 也能用。** 設定模型之前就能用它們。"
     },
     "cmp:openai-skydive:fb[2].miss": {
-      "h": "3c0cd9522a42",
-      "t": "**第一輪中，它建議的本機模型每個模型步驟都失敗了。** Qwen3-VL 2B 的回覆弄壞本機呼叫或回來無法使用，沒有任何試算表儲存格改變。在顯示卡上它用語音走得更遠，但仍沒有成功一次正確編輯。"
+      "h": "d9faf7dfd07d",
+      "t": "**它可能沒做完卻說做完了。** 檢查儲存的檔案。"
     },
     "cmp:openai-skydive:fb[2].take": {
-      "h": "777b3d02085f",
-      "t": "如果你想要 Mac 或 Windows 上的內建語音指令，或自己架設的本機路線，並接受約 130 到 190 MB 的更新下載，就選 Opensky。"
+      "h": "efbd9d04daba",
+      "t": "想不用帳號就和電腦說話，就試 Opensky，並檢查它做的工作。"
     },
     "cmp:openai-skydive:fb[3].love": {
-      "h": "13f8bb3e306c",
-      "t": "**Guide 模式只指不按。** DeskDive 透過本機 MCP 在畫面上替我們的星期五可頌儲存格貼標籤，沒有按一下，也沒有改變。"
+      "h": "953183e2dead",
+      "t": "**Guide 模式只指不點。**"
     },
     "cmp:openai-skydive:fb[3].miss": {
-      "h": "2d0ac6b2720f",
-      "t": "**第一輪中，本機大腦從未完成一個回合。** 每個打字步驟都在那台機器上行動前停下。在顯示卡上它的呼叫完成了，但仍沒有產出答案，也沒有編輯。"
+      "h": "434f246a84d2",
+      "t": "**它還沒準備好自己做事。** 它可能拒絕操作或卡住。"
     },
     "cmp:openai-skydive:fb[3].take": {
-      "h": "149da79cb576",
-      "t": "如果你已經在操控程式碼代理，並希望受治理的桌面操作，請選擇 DeskDive，不過我們的本機 Ollama 執行只產生了重點標示，沒有進行任何編輯。"
+      "h": "095dc7212820",
+      "t": "如果你已在用程式代理且不介意改設定，就試 DeskDive。"
     },
     "cmp:openai-skydive:fb[4].love": {
-      "h": "9d809f9f04a2",
-      "t": "**我們跑過的兩個設定檔全在本機決策。** 打字請求在租用的機器上定位並決策，不需要帳號，也沒有遙測。"
+      "h": "31fc67b2490f",
+      "t": "**你的語音和畫面可以留在你電腦上。** 沒有帳號。"
     },
     "cmp:openai-skydive:fb[4].miss": {
-      "h": "54a387d11084",
-      "t": "**點錯儲存格，卻回報完成。** 它選了單位價格儲存格而不是數量，並在沒有任何數值改變時聲稱工作完成。"
+      "h": "b3565757b0d1",
+      "t": "**它經常點錯東西。**"
     },
     "cmp:openai-skydive:fb[4].take": {
-      "h": "2527d357c4c7",
-      "t": "LocalDive 將語音與決策完全保留在本機，不過我們執行的兩種設定都點到了錯誤的儲存格，而且沒有改變任何內容。"
+      "h": "683998d66fea",
+      "t": "如果你需要它做對，就先等等 LocalDive。"
     },
     "cmp:openai-skydive:qa[0][0]": {
       "h": "9f39ac392f09",
       "t": "誰能使用 Skydive，費用是多少？"
     },
     "cmp:openai-skydive:qa[0][1]": {
-      "h": "12f0bb919b7e",
-      "t": "**Pro 和 Business Premium 使用者。** OpenAI 推出給 EEA、UK 和 Switzerland 以外的 Pro 使用者，以及全球的 Business Premium 使用者，取用 ChatGPT 和 Codex 上限：在 Default 速度下 Pro 100 約每週 5 小時、Pro 200 約 10 小時、Pro 500 約 25 小時。OpenAI 的定價頁面列出各等級每月 US$100、US$200 和 US$500，查核於 Dec 26, 2026。"
+      "h": "4a312bdac761",
+      "t": "**ChatGPT Pro 和 Business Premium 訂閱者。** Pro 每月 $100 起，但在 EEA、英國或瑞士不包含 Skydive。Business Premium 包含。ChatGPT 和 Codex 消耗同一額度，所以你用得越多，能得到的時間就越少。"
     },
     "cmp:openai-skydive:qa[0][2]": {
       "h": "70140138a433",
       "t": "OpenAI 定價"
     },
     "cmp:openai-skydive:qa[1][0]": {
-      "h": "3c1f5e3ab16c",
-      "t": "我們有測試 Skydive 本身嗎？"
+      "h": "c641ab3d229f",
+      "t": "免費應用程式能接近到什麼程度？"
     },
     "cmp:openai-skydive:qa[1][1]": {
-      "h": "93b1ab00b2a3",
-      "t": "**是的。Skydive 在 Mac 上完成了全部九次嘗試。**我們在 GPT-6 模型系列中使用 Default 速度。從按下傳送到執行要求的操作，選擇星期三鬆餅的中位數時間為 0.85 秒，勾選禮物包裝為 0.77 秒，輸入「Ring the bell」並儲存為 1.69 秒。每則已儲存的註記在重新載入後都保留下來。Freefall 在 Safari 中使用 Claude Sonnet 5。若我們為某款應用程式嘗試了兩種設定，則採計表現較好的一組。其他應用程式使用了不同的 Mac，因此我們比較完成嘗試的次數，不另評速度等級。"
+      "h": "44ac5a1a2ab1",
+      "t": "**在 Mac 上，Freefall 接近了。** 它能應付簡單表單，但提交前看一遍，因為它可能把同一內容存兩次。Opensky 取決於你選的 AI。LocalDive 和 DeskDive 都還沒準備好讓人依賴。"
     },
     "cmp:openai-skydive:qa[1][2]": {
       "h": "f25a85790271",
@@ -662,8 +594,8 @@
       "t": "使用 Skydive 時，我的畫面和聲音會怎麼處理？"
     },
     "cmp:openai-skydive:qa[2][1]": {
-      "h": "c856aecde2fc",
-      "t": "**OpenAI 表示畫面影像、影片和麥克風音訊不會儲存。** 如果安全檢查標示出問題，它可能會保留逐字稿、畫面的文字摘要，以及它行動的記錄。"
+      "h": "ec7277d437de",
+      "t": "**OpenAI 表示不會儲存影像、影片或聲音。** 如果安全檢查標出什麼，它可能會保留逐字稿、畫面摘要和 Skydive 做過的事的紀錄。"
     },
     "cmp:openai-skydive:qa[2][2]": {
       "h": "5c05ff120307",
@@ -674,8 +606,8 @@
       "t": "我不用帳號或付費金鑰能用免費選項嗎？"
     },
     "cmp:openai-skydive:qa[3][1]": {
-      "h": "7b7465c691ff",
-      "t": "**可以，用我們測試的本機路線。** 在我們 Dec 26, 2026 的 Linux 測試中，四個都不需要帳號、付費金鑰或真實麥克風；你自備本機模型，它的時間和品質決定接下來發生什麼。"
+      "h": "b6231f6e3320",
+      "t": "**可以，用你自己電腦上的模型就行。** 不過試算表方面先別指望。"
     },
     "cmp:openai-skydive:qa[3][2]": {
       "h": "841f17631711",
@@ -686,8 +618,8 @@
       "t": "它們可以用在哪些電腦上？"
     },
     "cmp:openai-skydive:qa[4][1]": {
-      "h": "d7fed6eebd32",
-      "t": "**四款免費選項都列出 Mac、Windows 與 Linux 版本**，我們在 Mac 與 Linux 上都進行過測試（Freefall 的 Windows 與 Linux 版本為預覽版，而 LocalDive 在 Linux 上需要 X11）。OpenAI 列出 Skydive 適用於 Mac 與 Windows，沒有 Linux 版本。"
+      "h": "fba10e7db7d9",
+      "t": "**免費的那些在 Mac、Windows 和 Linux 上都能跑。** 在 Mac 上，Freefall 需要 Apple silicon。它的 Windows 和 Linux 版是預覽版，LocalDive 在 Linux 上不支援 Wayland。Skydive 只適用於 Mac 和 Windows。Windows 上我們一個都沒試過。"
     },
     "cmp:openai-skydive:qa[4][2]": {
       "h": "cb25f812ba2f",
@@ -734,12 +666,8 @@
       "t": "在一個單獨的 Mac 演示中，虛構的 Maple Bakery 表單裡 Opensky 的內建命令顯示 Done，交付備註寫著 Ring the bell，頁面事件記錄了 save #1，且未連線任何 AI 模型"
     },
     "alt:openai-skydive:app:opensky.slides[1].caption": {
-      "h": "2e0d4b932bc4",
-      "t": "在一個單獨的 Mac 演示中，Opensky 的內建命令輸入了 ‘Ring the bell’ 並按下 Enter。該備註在重新載入後保留。沒有 AI 模型執行。"
-    },
-    "alt:openai-skydive:app:freefall.rev.good[4]": {
-      "h": "a0b38f8754c2",
-      "t": "**在 Linux 上，同意畫面如製作方所述運作。** 在我們 Dec 26, 2026 於租用的 Linux 機器上的測試中，Freefall 指名它會傳送到的託管服務，並在我們拒絕時什麼都沒送出。用本機模型時，它回報什麼都不會離開電腦，我們的網路檢查也證實了這點。那裡沒有測試語音：Linux 用戶端沒有語音輸入。"
+      "h": "6d9929070caf",
+      "t": "Opensky 在 Mac 上不用任何 AI 也能輸入並儲存一則備註。"
     }
   }
 }

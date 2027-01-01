@@ -100,12 +100,12 @@ Seven lines become two decisions, two action items and two open questions, and t
 
 An action item gets done when one named person owns it and knows when it's due. **Write each one as a task, a name and a date**: "Confirm the May 20 date with the payments vendor (Marcus, Friday)". Never use "we" or "the team" as the owner.
 
-If the notes don't say who took a task, ask before you send. If no date came up, write "by next sync" rather than leaving it blank. Give each open question an owner too: the attendee who will get the answer. The Fernhill list now reads:
+If the notes don't say who took a task, ask before you send. If nobody agreed on a date, write "date to confirm" and ask whoever owns the task. Give each open question an owner too: the attendee who will get the answer. The Fernhill list now reads:
 
 - Confirm the May 20 date with the payments vendor (Marcus, Friday)
 - Send the final homepage photo files to Marcus (Dana, Wednesday)
 - Who writes the launch email? (Theo asks Lena, who missed the sync, by Friday)
-- Do old blog links redirect to the new site? (Marcus checks by next sync)
+- Do old blog links redirect to the new site? (Marcus, date to confirm)
 
 ### 4. Write a two-sentence overview
 
@@ -163,8 +163,8 @@ Action items
 
 Open questions
 - Who writes the launch email? Theo asks Lena by Friday.
-- Do old blog links redirect to the new site? Marcus checks
-  by next sync.
+- Do old blog links redirect to the new site? Marcus, date to
+  confirm.
 
 Next sync: Tuesday, May 9
 ```
@@ -178,7 +178,7 @@ testing the new checkout.
 - @Marcus: confirm May 20 with the payments vendor, Fri
 - @Dana: send final photo files to Marcus, Wed
 - Open: launch email owner (@Theo asks Lena, Fri), old blog
-  links (@Marcus, next sync)
+  links (@Marcus, date to confirm)
 ```
 
 ## How to write a meeting summary with Agent-Native Clips
