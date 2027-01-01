@@ -49,15 +49,13 @@ describe("parseErrorStackFrames", () => {
         function: "doThing",
         filename: "https://app.example.com/assets/main.js",
         lineno: 12,
-        colno: 34,
       },
       {
         function: "handler",
         filename: "https://app.example.com/assets/main.js",
         lineno: 40,
-        colno: 1,
       },
-      { filename: "https://cdn.vector.co/pixel.js", lineno: 2, colno: 15 },
+      { filename: "https://cdn.vector.co/pixel.js", lineno: 2 },
     ]);
   });
 
@@ -80,7 +78,6 @@ describe("parseErrorStackFrames", () => {
         function: "runQuery",
         filename: "/var/task/_chunks/db.mjs",
         lineno: 10,
-        colno: 5,
       },
     ]);
     const gecko = "params: ada@example.com,x@y.z\nrun@https://a.test/b.js:1:2";
@@ -285,6 +282,26 @@ describe("classifyErrorNoise — browser", () => {
     };
 
     expect(reason(browser(minifiedEvent))).toBe("third-party-origin");
+    expect(
+      reason(
+        browser({
+          ...minifiedEvent,
+          stack: undefined,
+          frames: [
+            {
+              filename: "https://slides.agent-native.com/assets/m-mIBxH8yx.js",
+              lineno: 9,
+              colno: 254,
+            },
+            {
+              filename: "https://cdn.vector.co/pixel.js",
+              lineno: 2,
+              colno: 19645,
+            },
+          ],
+        }),
+      ),
+    ).toBe("third-party-origin");
     expect(
       reason(
         browser({

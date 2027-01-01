@@ -103,9 +103,12 @@ const VECTOR_NETWORK_HOST_RE =
 const VECTOR_PIXEL_FRAME_RE =
   /^https?:\/\/(?:[^/]+\.)?vector\.co\/pixel\.js(?:$|[?#])/i;
 const VECTOR_VISITOR_ID_FUNCTION_RE = /\bgetOrCreateVisitorId\b/i;
+// This anonymous frame is the visitor-ID callsite in the observed pixel build.
 const VECTOR_MINIFIED_VISITOR_ID_COLUMN = 19645;
 const VECTOR_MINIFIED_PIXEL_FRAME_RE =
   /^https:\/\/cdn\.vector\.co\/pixel\.js(?:$|[?#])/i;
+const VECTOR_MINIFIED_VISITOR_ID_FRAME_RE =
+  /^\s*@https:\/\/cdn\.vector\.co\/pixel\.js:2:19645\s*$/m;
 
 // Our own fetch/XHR patches (Sentry wrap, db-sync, session replay). They sit
 // between the failing native call and the code that issued it, so they are the
@@ -132,11 +135,7 @@ function parseLocation(loc: string): ErrorNoiseFrame {
   const trimmed = loc.trim();
   const withColumn = /^(.*?):(\d+):(\d+)$/.exec(trimmed);
   if (withColumn) {
-    return {
-      filename: withColumn[1],
-      lineno: Number(withColumn[2]),
-      colno: Number(withColumn[3]),
-    };
+    return { filename: withColumn[1], lineno: Number(withColumn[2]) };
   }
   const withLine = /^(.*?):(\d+)$/.exec(trimmed);
   if (withLine) {
@@ -569,7 +568,7 @@ const RULES: readonly NoiseRule[] = [
       (origin.firstParty === 0 ||
         (isNetworkFailure &&
           VECTOR_NETWORK_HOST_RE.test(value) &&
-          frames.some(
+          (frames.some(
             (frame) =>
               VECTOR_PIXEL_FRAME_RE.test(frame.filename ?? "") &&
               (VECTOR_VISITOR_ID_FUNCTION_RE.test(frame.function ?? "") ||
@@ -577,7 +576,8 @@ const RULES: readonly NoiseRule[] = [
                   VECTOR_MINIFIED_PIXEL_FRAME_RE.test(frame.filename ?? "") &&
                   frame.lineno === 2 &&
                   frame.colno === VECTOR_MINIFIED_VISITOR_ID_COLUMN)),
-          ))),
+          ) ||
+            VECTOR_MINIFIED_VISITOR_ID_FRAME_RE.test(signal.stack ?? "")))),
   },
   {
     reason: "amplitude-network",
