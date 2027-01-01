@@ -14,7 +14,7 @@ Adapted from [Foyer by @\_spacepi](https://github.com/git-pi-e/t3-foyer/tree/5b4
 
 [Original film by @\_spacepi](https://x.com/_spacepi/status/2138711609396941103), excerpted without audio with permission. The screenshot shows the installed mod.
 
-Photos from Wikimedia Commons: [Harbor](https://commons.wikimedia.org/wiki/File:Badebro_(Unsplash).jpg) by Pierre Rindsig, Valley by David Marcu, Coast by Salvatore Gerace, [Mist](https://commons.wikimedia.org/wiki/File:Misty_Mountains_(Unsplash_zR40wedS1aQ).jpg) by James Bloedel (all CC0), and Orbit by NASA Earth Observatory.
+Photos from Wikimedia Commons: [Harbor](<https://commons.wikimedia.org/wiki/File:Badebro_(Unsplash).jpg>) by Pierre Rindsig, Valley by David Marcu, Coast by Salvatore Gerace, [Mist](<https://commons.wikimedia.org/wiki/File:Misty_Mountains_(Unsplash_zR40wedS1aQ).jpg>) by James Bloedel (all CC0), and Orbit by NASA Earth Observatory.
 
 The icons in icons.ts and ../kernel/glyphs.ts are from Phosphor, https://phosphoricons.com
 
@@ -39,7 +39,6 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
 
 MIT License
 
