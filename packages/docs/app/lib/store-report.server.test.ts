@@ -285,7 +285,8 @@ it("keeps every guide complete, with its products, pictures and Markdown edition
   for (const [slug, key, name] of [
     ["miro", "trial", "Miro"],
     ["todoist", "trial", "Todoist"],
-    ["google-calendar", "add[0]", "Google Calendar"],
+    // oracle-change: The two calendar apps now carry different notes; the Markdown edition shows our app’s, whose grade this test sets.
+    ["google-calendar", "add[0]", "Agent-Native Calendar"],
   ] as const) {
     const data = guideData(slug);
     const trial = key === "trial" ? data?.trial : data?.additionalTrials?.[0];
