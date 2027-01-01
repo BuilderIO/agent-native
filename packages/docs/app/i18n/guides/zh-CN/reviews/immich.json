@@ -389,8 +389,8 @@
       "t": "未测试"
     },
     "rev:immich:note:automatic-phone-backup": {
-      "h": "552372244bef",
-      "t": "如需自动备份，请使用 Google Photos，或将 Immich 手机应用连接到标准 Immich 服务器。您的手机无法连接到 Get 安装的版本。"
+      "h": "c6ba5a5f9d43",
+      "t": "如需自动备份，请使用 Google Photos，或将 Immich 手机应用连接到标准 Immich 服务器。您的手机无法连接到您在这里安装的版本。"
     },
     "rev:immich:note:timeline": {
       "h": "41dbc0415520",

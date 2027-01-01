@@ -461,8 +461,8 @@
       "t": "Ambos importam modelos de malha para servir de ponto de partida."
     },
     "rev:solidcraft:note:3mf-printing": {
-      "h": "b78057adfb64",
-      "t": "O PrusaSlicer manteve as dimensões da placa 3MF do aplicativo web do SolidCraft. Seu furo permaneceu aberto em todas as 20 camadas."
+      "h": "5bb9c0ed6286",
+      "t": "Nossa placa manteve seu tamanho no PrusaSlicer, e o furo ficou aberto de uma ponta à outra."
     },
     "orig:solidworks:plans": {
       "h": "544ff8d54128",

@@ -389,8 +389,8 @@
       "t": "未測試"
     },
     "rev:immich:note:automatic-phone-backup": {
-      "h": "552372244bef",
-      "t": "若要自動備份，請使用 Google Photos，或將 Immich 手機應用程式連線到標準 Immich 伺服器。您的手機無法連線到透過 Get 安裝的版本。"
+      "h": "c6ba5a5f9d43",
+      "t": "若要自動備份，請使用 Google Photos，或將 Immich 手機應用程式連線到標準 Immich 伺服器。您的手機無法連線到您在這裡安裝的版本。"
     },
     "rev:immich:note:timeline": {
       "h": "41dbc0415520",

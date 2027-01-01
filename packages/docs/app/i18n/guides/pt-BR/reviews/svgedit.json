@@ -369,8 +369,8 @@
       "t": "**O SVG-Edit exporta um PDF plano.** Ele transforma sua arte em pixels, então uma gráfica não pode editar as formas como vetores."
     },
     "rev:svgedit:story:limits-and-print.b[1].t[0]": {
-      "h": "74a71e2ad69a",
-      "t": "Não há exportação em PDF/X nem pré-visualização de separação de tintas. Criar logotipos também tem limites. Você não pode combinar formas nem recortá-las umas das outras, traçar fotos para virar vetores, reutilizar estilos de texto ou manter várias pranchetas em um único arquivo. No Linux, o nosso navegador de teste também bloqueou a janela Salvar como do SVG-Edit."
+      "h": "72fcd28e06d8",
+      "t": "Não há exportação em PDF/X nem pré-visualização de separação de tintas. Criar logotipos também tem limites. Você não pode combinar formas nem recortá-las umas das outras, traçar fotos para virar vetor, reutilizar estilos de texto nem manter várias pranchetas em um só arquivo. No Linux, nosso navegador também bloqueou a janela Salvar como do SVG-Edit."
     },
     "rev:svgedit:qa[4][0]": {
       "h": "5b0066994991",

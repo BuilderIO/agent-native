@@ -389,8 +389,8 @@
       "t": "테스트하지 않음"
     },
     "rev:immich:note:automatic-phone-backup": {
-      "h": "552372244bef",
-      "t": "자동 백업을 사용하려면 Google Photos를 사용하거나 Immich 휴대폰 앱을 일반 Immich 서버에 연결하세요. 휴대폰은 Get에서 설치하는 버전에 연결할 수 없습니다."
+      "h": "c6ba5a5f9d43",
+      "t": "자동 백업을 사용하려면 Google Photos를 사용하거나 Immich 휴대폰 앱을 일반 Immich 서버에 연결하세요. 휴대폰은 이곳에서 설치하는 버전에 연결할 수 없습니다."
     },
     "rev:immich:note:timeline": {
       "h": "41dbc0415520",

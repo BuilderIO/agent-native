@@ -369,8 +369,8 @@
       "t": "**SVG-Edit exporte un PDF plat.** Il transforme votre œuvre en pixels, donc un imprimeur ne peut pas modifier les formes comme des vecteurs."
     },
     "rev:svgedit:story:limits-and-print.b[1].t[0]": {
-      "h": "74a71e2ad69a",
-      "t": "Il n’y a ni export PDF/X ni aperçu de la séparation des encres. La conception de logo a aussi ses limites. Vous ne pouvez ni combiner ni découper des formes les unes dans les autres, ni tracer des photos en vecteurs, ni réutiliser des styles de texte, ni conserver plusieurs plans de travail dans un seul fichier. Sur Linux, notre navigateur de test a aussi bloqué la fenêtre Enregistrer sous de SVG-Edit."
+      "h": "72fcd28e06d8",
+      "t": "Il n’y a ni export PDF/X ni aperçu de la séparation des encres. La conception de logo a aussi ses limites. Vous ne pouvez ni combiner ni découper des formes les unes dans les autres, ni tracer des photos en vecteurs, ni réutiliser des styles de texte, ni conserver plusieurs plans de travail dans un seul fichier. Sur Linux, notre navigateur a aussi bloqué la fenêtre Enregistrer sous de SVG-Edit."
     },
     "rev:svgedit:qa[4][0]": {
       "h": "5b0066994991",

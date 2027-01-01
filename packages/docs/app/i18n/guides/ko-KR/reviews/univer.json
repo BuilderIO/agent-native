@@ -513,8 +513,8 @@
       "t": "Excel에서는 인쇄 영역, 방향, 배율을 선택할 수 있습니다. Univer Sheets에서 인쇄하려면 유료 요금제가 필요합니다."
     },
     "rev:univer:note:csv": {
-      "h": "26692be9b6e5",
-      "t": "Excel은 CSV 파일을 편집 가능한 열로 엽니다. Univer Sheets의 Agent-Native 버전에서는 CSV를 여는 메뉴 명령을 찾지 못했습니다. Agent-Native 버전 1.6.3의 소스 코드로 로컬에서 빌드한 앱에서는 CSV 파일을 시트에 끌어다 놓아도 시트가 바뀌지 않았습니다."
+      "h": "f77397061d0b",
+      "t": "Excel은 CSV 파일을 편집 가능한 열로 엽니다. Univer Sheets의 Agent-Native 버전에서는 CSV를 여는 방법을 찾지 못했습니다. 파일을 시트에 끌어다 놓아도 아무 일도 일어나지 않았습니다."
     },
     "rev:univer:note:tables": {
       "h": "712d960bb28e",

@@ -389,8 +389,8 @@
       "t": "未検証"
     },
     "rev:immich:note:automatic-phone-backup": {
-      "h": "552372244bef",
-      "t": "自動バックアップには、Google Photos を使うか、Immich のスマートフォンアプリを標準の Immich サーバーに接続してください。Get からインストールされるバージョンにはスマートフォンから接続できません。"
+      "h": "c6ba5a5f9d43",
+      "t": "自動バックアップには、Google Photos を使うか、Immich のスマートフォンアプリを標準の Immich サーバーに接続してください。ここでインストールするバージョンにはスマートフォンから接続できません。"
     },
     "rev:immich:note:timeline": {
       "h": "41dbc0415520",

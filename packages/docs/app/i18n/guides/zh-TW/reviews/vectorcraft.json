@@ -61,8 +61,8 @@
       "t": "**VectorCraft** 能開啟 Illustrator 圖稿，但存回原格式時可能遺失客戶需要編輯的圖層。"
     },
     "rev:vectorcraft:v.good[0]": {
-      "h": "592ffd61a902",
-      "t": "**不必先把圖稿轉成 SVG。** 在我們使用的 .ai 檔案中，可以單獨移動一組圖形，其他部分維持原位。"
+      "h": "50f4cec66979",
+      "t": "**不必先把圖稿轉成 SVG。** VectorCraft 開啟了我們的 .ai 檔案，我們可以移動其中一部分而不影響其餘部分。"
     },
     "rev:vectorcraft:v.good[1]": {
       "h": "324fa3493a4c",

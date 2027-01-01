@@ -461,8 +461,8 @@
       "t": "Ambos permiten importar modelos de malla como punto de partida."
     },
     "rev:solidcraft:note:3mf-printing": {
-      "h": "b78057adfb64",
-      "t": "PrusaSlicer conservó las dimensiones de la placa 3MF de la aplicación web de SolidCraft. Su orificio permaneció abierto en las 20 capas."
+      "h": "5bb9c0ed6286",
+      "t": "Nuestra placa conservó su tamaño en PrusaSlicer, y el orificio permaneció abierto de principio a fin."
     },
     "orig:solidworks:plans": {
       "h": "544ff8d54128",

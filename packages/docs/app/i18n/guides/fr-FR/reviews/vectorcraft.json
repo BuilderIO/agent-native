@@ -61,8 +61,8 @@
       "t": "**VectorCraft** ouvre les dessins Illustrator, mais les réenregistrer dans ce format peut faire disparaître des calques que le client doit modifier."
     },
     "rev:vectorcraft:v.good[0]": {
-      "h": "592ffd61a902",
-      "t": "**Pas besoin de convertir le dessin en SVG.** Dans notre fichier .ai, nous avons pu déplacer un groupe de formes sans toucher au reste du dessin."
+      "h": "50f4cec66979",
+      "t": "**Pas besoin de convertir d’abord le dessin en SVG.** VectorCraft a ouvert notre fichier .ai, et nous avons pu déplacer une partie sans perturber le reste."
     },
     "rev:vectorcraft:v.good[1]": {
       "h": "324fa3493a4c",

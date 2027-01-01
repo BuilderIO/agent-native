@@ -61,8 +61,8 @@
       "t": "**VectorCraft** abre dibujos de Illustrator, pero al guardarlos de nuevo en ese formato puedes perder capas que el cliente necesita editar."
     },
     "rev:vectorcraft:v.good[0]": {
-      "h": "592ffd61a902",
-      "t": "**No hizo falta convertir el dibujo a SVG.** En nuestro archivo .ai pudimos cambiar de sitio un grupo de formas sin mover el resto del dibujo."
+      "h": "50f4cec66979",
+      "t": "**No hace falta convertir antes el dibujo a SVG.** VectorCraft abrió nuestro archivo .ai, y pudimos mover una parte sin perturbar el resto."
     },
     "rev:vectorcraft:v.good[1]": {
       "h": "324fa3493a4c",

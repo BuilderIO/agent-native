@@ -513,8 +513,8 @@
       "t": "Excel permet de choisir la zone, l’orientation et l’échelle. L’impression dans Univer Sheets nécessite un forfait payant."
     },
     "rev:univer:note:csv": {
-      "h": "26692be9b6e5",
-      "t": "Excel ouvre les fichiers CSV dans des colonnes modifiables. Nous n’avons trouvé aucune commande de menu pour ouvrir un fichier CSV dans la version d’Univer Sheets disponible dans Agent-Native. Dans une version compilée localement à partir du code source de la version 1.6.3 d’Agent-Native, la feuille est restée inchangée quand nous y avons déposé notre fichier CSV par glisser-déposer."
+      "h": "f77397061d0b",
+      "t": "Excel ouvre les fichiers CSV dans des colonnes modifiables. Nous n’avons trouvé aucun moyen d’en ouvrir un dans la version d’Univer Sheets disponible dans Agent-Native. Déposer le fichier sur la feuille n’a rien fait."
     },
     "rev:univer:note:tables": {
       "h": "712d960bb28e",

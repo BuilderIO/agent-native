@@ -461,8 +461,8 @@
       "t": "两款软件都可以导入网格模型作为设计起点。"
     },
     "rev:solidcraft:note:3mf-printing": {
-      "h": "b78057adfb64",
-      "t": "PrusaSlicer 保留了 SolidCraft 网页应用导出的 3MF 薄板尺寸。其孔在全部 20 层中都保持通畅。"
+      "h": "5bb9c0ed6286",
+      "t": "我们的薄板在 PrusaSlicer 中保持了原来的尺寸，孔也从头到尾保持畅通。"
     },
     "orig:solidworks:plans": {
       "h": "544ff8d54128",

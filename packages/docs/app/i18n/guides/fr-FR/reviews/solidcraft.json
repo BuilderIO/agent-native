@@ -461,8 +461,8 @@
       "t": "Les deux permettent d’importer des modèles maillés pour s’en servir de point de départ."
     },
     "rev:solidcraft:note:3mf-printing": {
-      "h": "b78057adfb64",
-      "t": "PrusaSlicer a conservé les dimensions de la plaque 3MF issue de l’application web de SolidCraft. Son trou est resté ouvert sur les 20 couches."
+      "h": "5bb9c0ed6286",
+      "t": "Notre plaque a conservé sa taille dans PrusaSlicer, et le trou est resté ouvert de part en part."
     },
     "orig:solidworks:plans": {
       "h": "544ff8d54128",

@@ -61,8 +61,8 @@
       "t": "**VectorCraft** öffnet Illustrator-Grafiken, doch beim Zurückspeichern können Ebenen verloren gehen, die dein Kunde bearbeiten muss."
     },
     "rev:vectorcraft:v.good[0]": {
-      "h": "592ffd61a902",
-      "t": "**Die Zeichnung musste nicht erst in SVG umgewandelt werden.** In unserer .ai-Datei ließ sich eine Gruppe von Formen unabhängig vom Rest der Zeichnung verschieben."
+      "h": "50f4cec66979",
+      "t": "**Die Zeichnung muss nicht erst in SVG umgewandelt werden.** VectorCraft öffnete unsere .ai-Datei, und wir konnten einen Teil verschieben, ohne den Rest zu stören."
     },
     "rev:vectorcraft:v.good[1]": {
       "h": "324fa3493a4c",

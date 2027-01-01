@@ -389,8 +389,8 @@
       "t": "No probado"
     },
     "rev:immich:note:automatic-phone-backup": {
-      "h": "552372244bef",
-      "t": "Para la copia de seguridad automática, usa Google Photos o conecta la aplicación para teléfono de Immich a un servidor estándar de Immich. Tu teléfono no puede conectarse a la versión que instala Get."
+      "h": "c6ba5a5f9d43",
+      "t": "Para la copia de seguridad automática, usa Google Photos o conecta la aplicación para teléfono de Immich a un servidor estándar de Immich. Tu teléfono no puede conectarse a la versión que instalas aquí."
     },
     "rev:immich:note:timeline": {
       "h": "41dbc0415520",

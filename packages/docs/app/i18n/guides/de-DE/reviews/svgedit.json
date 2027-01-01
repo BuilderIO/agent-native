@@ -369,8 +369,8 @@
       "t": "**SVG-Edit exportiert ein flaches PDF.** Es verwandelt Ihr Kunstwerk in Pixel, sodass eine Druckerei die Formen nicht als Vektoren bearbeiten kann."
     },
     "rev:svgedit:story:limits-and-print.b[1].t[0]": {
-      "h": "74a71e2ad69a",
-      "t": "Es gibt keinen PDF/X-Export und keine Vorschau der Farbseparation. Auch das Logo-Design hat Grenzen. Sie können Formen nicht miteinander kombinieren oder voneinander abschneiden, Fotos nicht in Vektoren umwandeln, Textstile nicht wiederverwenden und nicht mehrere Zeichenflächen in einer Datei behalten. Unter Linux blockierte unser Testbrowser außerdem das Dialogfeld Speichern unter von SVG-Edit."
+      "h": "72fcd28e06d8",
+      "t": "Es gibt keinen PDF/X-Export und keine Vorschau der Farbseparation. Auch das Logo-Design hat Grenzen. Sie können Formen nicht miteinander kombinieren oder voneinander abschneiden, Fotos nicht in Vektoren umwandeln, Textstile nicht wiederverwenden und nicht mehrere Zeichenflächen in einer Datei behalten. Unter Linux blockierte unser Browser außerdem das Dialogfeld Speichern unter von SVG-Edit."
     },
     "rev:svgedit:qa[4][0]": {
       "h": "5b0066994991",

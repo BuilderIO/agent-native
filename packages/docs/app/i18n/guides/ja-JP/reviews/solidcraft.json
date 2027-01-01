@@ -461,8 +461,8 @@
       "t": "どちらもメッシュモデルを読み込み、作業の出発点にできます。"
     },
     "rev:solidcraft:note:3mf-printing": {
-      "h": "b78057adfb64",
-      "t": "PrusaSlicer は SolidCraft の Web アプリから書き出した 3MF プレートの寸法を保ちました。穴は 20 層すべてで開いたままでした。"
+      "h": "5bb9c0ed6286",
+      "t": "私たちのプレートは PrusaSlicer でもサイズを保ち、穴は最後まで開いたままでした。"
     },
     "orig:solidworks:plans": {
       "h": "544ff8d54128",

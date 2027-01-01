@@ -261,8 +261,8 @@
       "t": "Peut-on se fier à un PDF pour un dessin à l’échelle ?"
     },
     "rev:qcad:story:scaled-sheets.body": {
-      "h": "39a73880ea33",
-      "t": "**Vérifiez les marges à l’échelle choisie.** Un grand plan peut déborder. Dans notre PDF au 1:50, l’écart sur une longueur de 13,6 m ne dépassait pas 0,1 mm. Mesurez de nouveau sur papier."
+      "h": "0243069ec83e",
+      "t": "**Vérifiez les marges à l’échelle choisie.** Un grand plan peut déborder de la page. L’échelle était juste dans notre PDF. Mesurez de nouveau sur papier."
     },
     "rev:qcad:story:scaled-sheets.img[0].alt": {
       "h": "7650d8ca33c2",

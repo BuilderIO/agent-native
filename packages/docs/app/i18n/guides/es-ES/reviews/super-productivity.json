@@ -165,8 +165,8 @@
       "t": "¿Es útil si cobras por horas?"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "5839c15cd9cb",
-      "t": "**El temporizador integrado muestra cuánto tiempo pasaste en cada tarea.** En la app web, nuestra tarea de prueba mostró 1m gastados frente a una estimación de 30m, mientras que Working today también marcaba 1m."
+      "h": "f1682b69e252",
+      "t": "**El temporizador integrado muestra cuánto tiempo pasaste en cada tarea.** Está junto a tu estimación, para que veas lo cerca que estás. También obtienes un total de hoy."
     },
     "rev:super-productivity:story:use-on-a-phone.heading": {
       "h": "0513e6033d1a",

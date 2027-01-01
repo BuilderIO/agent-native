@@ -461,8 +461,8 @@
       "t": "Beide können Netzmodelle als Ausgangspunkt importieren."
     },
     "rev:solidcraft:note:3mf-printing": {
-      "h": "b78057adfb64",
-      "t": "PrusaSlicer behielt die Abmessungen der 3MF-Platte aus der Web-App von SolidCraft bei. Ihr Loch blieb in allen 20 Schichten offen."
+      "h": "5bb9c0ed6286",
+      "t": "Unsere Platte behielt in PrusaSlicer ihre Größe, und das Loch blieb ganz durchgehend offen."
     },
     "orig:solidworks:plans": {
       "h": "544ff8d54128",

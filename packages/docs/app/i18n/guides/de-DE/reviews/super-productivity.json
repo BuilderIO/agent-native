@@ -165,8 +165,8 @@
       "t": "Ist die App nützlich, wenn du nach Stunden abrechnest?"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "5839c15cd9cb",
-      "t": "**Der eingebaute Timer zeigt, wie viel Zeit Sie für jede Aufgabe verbraucht haben.** In der Web-App zeigte unsere Testaufgabe 1m Verbrauch gegenüber einer Schätzung von 30m, während Heute gearbeitet ebenfalls 1m anzeigte."
+      "h": "f1682b69e252",
+      "t": "**Der eingebaute Timer zeigt, wie viel Zeit Sie für jede Aufgabe verbraucht haben.** Er sitzt neben Ihrer Schätzung, sodass Sie sehen können, wie nah Sie dran sind. Sie erhalten außerdem eine Summe für heute."
     },
     "rev:super-productivity:story:use-on-a-phone.heading": {
       "h": "0513e6033d1a",
