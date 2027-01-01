@@ -135,7 +135,7 @@ import { useStorePath } from "./store-site-flag";
 import { FeatureCard, Shelf, StoreScreenshot } from "./store-tiles";
 import { comparisonTrial } from "./store-trial-data";
 import { StoreTrial } from "./store-trials";
-import { visioLink } from "./task-pages";
+import { visioGuide } from "./task-pages";
 export type ComparisonMedia = Pick<
   AppGuide,
   "id" | "original" | "opensWithClip" | "window" | "slides" | "pairs"
@@ -246,12 +246,12 @@ function Hub({ page }: { page: Page }) {
       <div className="flex flex-col gap-4">
         <h1 className={title}>{page.title}</h1>
         <p className={intro}>{page.description}</p>
-        {page.locale === "en-US" && (
-          <div className={researchLinks}>
+        <div className={researchLinks}>
+          {page.locale === "en-US" && (
             <Link to={path(benchmarkIndex.path)}>{benchmarkIndex.title}</Link>
-            <Link to={path("/apps/alternatives/visio/")}>{visioLink}</Link>
-          </div>
-        )}
+          )}
+          <Link to={path(visioGuide.path)}>{t("store.howto.visio.link")}</Link>
+        </div>
       </div>
       <GuideCards list={featured} orders={page.orders} eager />
       {appGroups.map((group) => {

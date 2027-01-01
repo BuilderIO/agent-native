@@ -533,24 +533,24 @@
       "t": "월 열기, 월 이동, 이벤트 찾기"
     },
     "cmp:google-calendar:add[0].summary": {
-      "h": "5c44e29ea095",
-      "t": "Agent-Native Calendar는 로컬에서 실행되었습니다. Google Calendar의 시간에는 인터넷 연결 시간이 포함됩니다."
+      "h": "34f47b67c369",
+      "t": "**Google Calendar가 저희 앱인 Agent-Native Calendar보다 알고 있는 이벤트 다섯 개를 더 빨리 찾았습니다.** 한 달을 여는 속도는 둘 다 비슷했고, 월을 넘기는 속도는 Google이 조금 더 빨랐습니다. 저희 호스팅 앱이 받은 B는 결과를 본 뒤에 내린 결정에 따른 것입니다. 이미 표시된 이벤트의 강조 효과를 기다리지 않았기 때문입니다. 그 효과를 기다리면 두 앱 모두 A를 받습니다."
     },
     "cmp:google-calendar:add[0].method": {
-      "h": "fcf1764b3148",
-      "t": "같은 Mac에서 미리 불러온 5,000개의 가상 이벤트를 가지고 차례를 번갈아 가며 먼저 시작했습니다. 새 페이지를 열고 한 달 전체가 나타날 때까지 기다렸습니다. 2027년 6월부터 10월까지의 이동 5회와 별도로, 이미 아는 이벤트를 검색한 5회의 대기 시간을 합산했습니다. 동작 사이의 간격은 제외했습니다. Agent-Native Calendar의 로컬 버전을 테스트했으므로, 이 결과는 호스팅 버전의 속도를 말해 주지 않습니다.\n\n가져오기는 측정하지 않았습니다. Google Calendar는 5,000개 이벤트가 담긴 파일 한 개를 두 번 시도했지만 이벤트를 전혀 가져오지 못했습니다. 1,000개짜리 파일은 성공했습니다. 250개씩 20개 파일에 나눠 전체 세트를 불러왔습니다."
+      "h": "24f2769ed869",
+      "t": "동일한 MacBook(M2 Pro, 16 GB, macOS 26.5.2)에서 같은 창과 테스트 계정을 사용해 Chrome 159에서 Google Calendar와 저희 호스팅 Agent-Native Calendar를 실행했습니다. Agent-Native Calendar는 연결된 Google 캘린더를 표시했으므로 두 앱 모두 같은 가상의 이벤트를 읽었습니다. 시간을 측정한 달에 5,000개, 2026년 12월에 420개가 더 있었습니다. 테스트가 끝난 뒤 인터넷 속도를 측정하니 업로드 317 Mbps, 다운로드 438 Mbps였습니다. 5라운드를 진행하며 어느 앱을 먼저 실행할지 번갈아 바꿨습니다. 새 탭에 주소를 붙여 넣고 Return 키를 눌러 각 캘린더를 열었으며 2027년 5월이 표시될 때까지 시간을 쟀습니다. 6월부터 10월까지 월 이동 5회의 대기 시간을 각 클릭을 뗀 시점부터 합산했고, 별도로 검색 5회의 대기 시간을 합산했습니다. 매 라운드 같은 검색어를 사용했으므로 어느 앱이든 이전 답을 재사용했을 수 있습니다.\n\nGoogle의 검색 타이머는 검색어를 입력하고 1.5초 멈춘 뒤 Return 키를 누를 때 시작되었습니다. Agent-Native Calendar는 입력하는 대로 결과를 보여 주므로 마지막 키를 누를 때 타이머가 시작되었습니다. 각 대기 시간은 전체 결과가 표시될 때 끝났으며, 이미 읽을 수 있는 결과의 날짜 주위에 Google이 애니메이션으로 보여 주는 링처럼 이미 표시된 이벤트의 강조 효과는 기다리지 않았습니다. 미리 적어 둔 규칙에는 이 예외가 없었습니다. 두 앱의 결과를 본 뒤에 Thunderbird 테스트와 맞추기 위해 추가했습니다. 화면이 더 이상 바뀌지 않을 때까지 기다리면 Google의 검색 합계 가운데 값은 1.57초가 아니라 4.28초였고, 두 앱 모두 100점으로 A를 받습니다.\n\n30개 작업 모두 첫 시도에 정상 작동했습니다. 화면에서 앱을 알아볼 수는 있지만 점수나 앱 이름은 보지 않은 AI 판독기가 110개 대기 시간 전체의 엄격한 종료 시점에 동의했습니다. Google을 여는 작업 중 한 번은 Chrome이 페이지를 미리 불러와 두어 0.14초가 걸렸지만 가운데 시간은 바뀌지 않습니다. 12월 27일 테스트는 이벤트를 가져온 로컬 사본 Agent-Native Calendar의 시간을 잰 것이므로 그 시간들과 비교하지 마세요."
     },
     "cmp:google-calendar:add[0].gn[Google Calendar]": {
-      "h": "73a623512358",
-      "t": "같은 Mac에서 Google Calendar는 온라인으로, Agent-Native Calendar는 로컬로 실행했습니다. Agent-Native Calendar의 호스팅 버전은 테스트하지 않았습니다."
+      "h": "2fb1b1ac76c1",
+      "t": "저희가 Agent-Native Calendar를 만듭니다. 이번 테스트에는 Google 캘린더를 연결한 저희 호스팅 앱을 사용했습니다. B 등급은 이미 표시된 이벤트의 강조 효과를 제외한 데 따른 것으로, 결과를 본 뒤에 내린 결정입니다. 그 효과를 포함하면 이 앱과 Google Calendar 모두 A를 받습니다. 기본 표는 Google Calendar를 Thunderbird와 비교해 등급을 매깁니다. 이번 테스트에서 Google의 검색 타이머는 Return 키에서 시작했고, Agent-Native Calendar는 마지막 키에서 시작했습니다."
     },
     "cmp:google-calendar:add[0].scope": {
-      "h": "77bb340d2881",
-      "t": "작업당 세 라운드 · 2026년 12월 27일"
+      "h": "153c5d0c9487",
+      "t": "작업당 5라운드 · Mac 1대 · 2026년 12월 31일"
     },
     "cmp:google-calendar:add[0].gn[Agent-Native Calendar]": {
-      "h": "73a623512358",
-      "t": "같은 Mac에서 Google Calendar는 온라인으로, Agent-Native Calendar는 로컬로 실행했습니다. Agent-Native Calendar의 호스팅 버전은 테스트하지 않았습니다."
+      "h": "2fb1b1ac76c1",
+      "t": "저희가 Agent-Native Calendar를 만듭니다. 이번 테스트에는 Google 캘린더를 연결한 저희 호스팅 앱을 사용했습니다. B 등급은 이미 표시된 이벤트의 강조 효과를 제외한 데 따른 것으로, 결과를 본 뒤에 내린 결정입니다. 그 효과를 포함하면 이 앱과 Google Calendar 모두 A를 받습니다. 기본 표는 Google Calendar를 Thunderbird와 비교해 등급을 매깁니다. 이번 테스트에서 Google의 검색 타이머는 Return 키에서 시작했고, Agent-Native Calendar는 마지막 키에서 시작했습니다."
     },
     "cmp:google-calendar:trial.gn[Google Calendar]": {
       "h": "a558a95ac44e",

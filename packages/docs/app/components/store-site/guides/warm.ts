@@ -1,5 +1,6 @@
 // Gets a guide page ready before the visitor clicks. These routes have a
 // `clientLoader`, so the framework's own warmup leaves out their data.
+import { translatedTask, sitePathForLocale } from "../../docs-locale";
 import { downloadGuides } from "./load";
 
 const GUIDE = /^\/(?:([^/]+)\/)?apps\/(reviews|alternatives)\/[^/]+\/?$/;
@@ -14,7 +15,7 @@ let active = 0;
 /** The address React Router will ask for this page's data. */
 export function guideDataUrl(pathname: string) {
   const match = GUIDE.exec(pathname);
-  if (!match) return;
+  if (!match || translatedTask(sitePathForLocale(pathname))) return;
   const [, locale, section] = match;
   const route = `routes/${locale ? "$locale." : ""}apps.${section}.$slug`;
   const file = pathname.endsWith("/")

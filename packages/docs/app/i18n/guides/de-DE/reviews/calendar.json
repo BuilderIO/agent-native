@@ -469,8 +469,8 @@
       "t": "Die Wochenansicht von Agent-Native Calendar mit zwei Zeitzonen neben drei Terminen, Studio planning, Review new concepts und Design workshop"
     },
     "rev:calendar:perf": {
-      "h": "4c05a5453748",
-      "t": "**Agent-Native Calendar fand fünf bekannte Termine in etwa einem Drittel der Zeit, die Google Calendar brauchte.**"
+      "h": "4296c84ddf13",
+      "t": "**Google Calendar fand fünf bekannte Termine früher als Agent-Native Calendar, unsere eigene App.** Einen Monat zu öffnen dauerte bei beiden etwa gleich lang. Das B unserer App hängt davon ab, dass wir nicht auf Hervorhebungseffekte bei bereits angezeigten Terminen gewartet haben, was wir entschieden, nachdem wir die Ergebnisse gesehen hatten. Zählt man sie mit, erhalten beide ein A."
     },
     "rev:calendar:story:week-planning.b[0].t[0]": {
       "h": "6ea373b478fc",

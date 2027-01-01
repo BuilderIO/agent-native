@@ -2010,12 +2010,14 @@ it("grades local calendars separately from Google Calendar and Thunderbird mail"
   expect(originalScores.performance).toBeCloseTo(65.24, 2);
   expect(
     rows.find((row) => row.app === "Agent-Native Calendar")?.performance,
-  ).toBeCloseTo(100, 2);
+    // oracle-change: The December 31 hosted rerun replaces the local test; Google finds events sooner.
+  ).toBeCloseTo(76.29, 2);
   expect(
     rows.find((row) => row.app === "Thunderbird")?.performance,
     // oracle-change: Google Calendar now opens December sooner than Thunderbird.
   ).toBeCloseTo(94.19, 2);
-  expect(reviewReport(review).score.performance).toBeCloseTo(100, 2);
+  // oracle-change: Same hosted rerun.
+  expect(reviewReport(review).score.performance).toBeCloseTo(76.29, 2);
 });
 
 // oracle-change: One Mac test with a 240-bar score now grades all three apps. The 1,920-bar test is shown without grades.

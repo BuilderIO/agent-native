@@ -469,8 +469,8 @@
       "t": "عرض الأسبوع في Agent-Native Calendar مع منطقتين زمنيتين إلى جانب ثلاثة أحداث، Studio planning وReview new concepts وDesign workshop"
     },
     "rev:calendar:perf": {
-      "h": "4c05a5453748",
-      "t": "**عثر Agent-Native Calendar على خمسة أحداث معروفة في نحو ثلث الوقت الذي استغرقه Google Calendar.**"
+      "h": "4296c84ddf13",
+      "t": "**عثر Google Calendar على خمسة أحداث معروفة أسرع من Agent-Native Calendar، تطبيقنا الخاص.** استغرق فتح شهر الوقت نفسه تقريبًا في كليهما. ويعتمد تقييم B لتطبيقنا على عدم انتظار تأثيرات التمييز على الأحداث الظاهرة بالفعل، وهو قرار اتخذناه بعد رؤية النتائج. وباحتسابها، يحصل كلاهما على التقييم A."
     },
     "rev:calendar:story:week-planning.b[0].t[0]": {
       "h": "6ea373b478fc",

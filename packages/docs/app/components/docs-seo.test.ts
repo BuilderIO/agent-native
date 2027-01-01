@@ -109,7 +109,11 @@ describe("alternateLinksForPath", () => {
       "terms",
       "use-cases._index",
     ];
-    const sharedLinks = ["apps.guides.$slug", "apps.guides._index"];
+    const sharedLinks = [
+      "apps.alternatives.visio",
+      "apps.guides.$slug",
+      "apps.guides._index",
+    ];
     const decided = [...sharedLinks, ...ownLinks, ...notIndexed, ...english];
     const undecided = readdirSync(new URL("../routes", import.meta.url))
       .filter((file) => /^\$locale\..+\.tsx$/.test(file))

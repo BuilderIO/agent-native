@@ -533,24 +533,24 @@
       "t": "Ouverture d'un mois, navigation entre les mois et recherche d'événements"
     },
     "cmp:google-calendar:add[0].summary": {
-      "h": "5c44e29ea095",
-      "t": "Agent-Native Calendar fonctionnait en local. Les temps de Google Calendar incluent la connexion Internet."
+      "h": "34f47b67c369",
+      "t": "**Google Calendar a trouvé cinq événements connus plus vite qu’Agent-Native Calendar, notre propre application.** Les deux ont ouvert un mois à peu près aussi vite, et Google a parcouru les mois un peu plus vite. Le B de notre application hébergée repose sur un choix fait après avoir vu les résultats : nous n’avons pas attendu les effets de mise en évidence sur des événements déjà affichés. En les attendant, les deux applications obtiennent un A."
     },
     "cmp:google-calendar:add[0].method": {
-      "h": "fcf1764b3148",
-      "t": "Nous avons alterné l'ordre de passage sur un même Mac, avec les mêmes 5 000 événements fictifs déjà chargés. Nous avons ouvert une page vierge et attendu l'affichage complet du mois. Nous avons additionné les attentes pour cinq déplacements de juin à octobre 2027 et, séparément, cinq recherches d'événements connus. Nous avons exclu les délais entre les actions. Nous avons testé la version locale d'Agent-Native Calendar, donc ces résultats ne disent rien sur la vitesse de sa version hébergée.\n\nNous n'avons pas chronométré les importations. Google Calendar n'a importé aucun événement depuis un seul fichier de 5 000 événements en deux tentatives. Un fichier de 1 000 événements a fonctionné. Nous avons chargé l'ensemble complet en 20 fichiers de 250 événements chacun."
+      "h": "24f2769ed869",
+      "t": "Nous avons utilisé Google Calendar et notre application hébergée Agent-Native Calendar dans Chrome 159 sur le même MacBook (M2 Pro, 16 Go, macOS 26.5.2), avec la même fenêtre et le même compte de test. Agent-Native Calendar affichait le calendrier Google connecté, si bien que les deux lisaient les mêmes événements fictifs : 5 000 sur les mois chronométrés et 420 autres en décembre 2026. Nous avons mesuré la connexion après la session : 317 Mbps en envoi et 438 en réception. Nous avons effectué cinq séries en alternant l’application qui passait en premier. Nous avons ouvert chaque calendrier en appuyant sur Retour après avoir collé une adresse dans un nouvel onglet, et nous avons chronométré jusqu’à l’affichage de mai 2027. Nous avons additionné les attentes pour cinq changements de mois, de juin à octobre, à partir du relâchement de chaque clic, et séparément pour cinq recherches. Nous avons utilisé les mêmes mots de recherche à chaque série, si bien que l’une ou l’autre application a pu réutiliser des réponses précédentes.\n\nLe chronomètre de recherche de Google a démarré sur Retour, après avoir tapé les mots et fait une pause de 1,5 seconde. Agent-Native Calendar affiche les résultats pendant que vous tapez, donc son chronomètre a démarré à la dernière touche. Chaque attente s’est terminée dès que le résultat complet s’est affiché, sans attendre les effets de mise en évidence sur des événements déjà affichés, comme l’anneau que Google anime autour de la date d’un résultat déjà lisible. Notre règle écrite ne prévoyait pas cette exception. Nous l’avons ajoutée après avoir vu les résultats des deux applications, afin de correspondre à notre test de Thunderbird. En attendant que l’écran cesse de changer, la médiane du total de recherche de Google était de 4,28 secondes au lieu de 1,57, et les deux applications obtiennent 100, soit un A.\n\nLes 30 tâches ont fonctionné du premier coup. Un lecteur IA qui ne voyait ni scores ni noms d’applications, même si les applications restent reconnaissables à l’écran, a confirmé la fin stricte des 110 attentes. Une ouverture de Google a pris 0,14 seconde parce que Chrome avait chargé la page à l’avance ; cela ne change pas la médiane. Notre test du 27 décembre chronométrait une copie locale d’Agent-Native Calendar avec des événements importés, donc ne comparez pas ces temps."
     },
     "cmp:google-calendar:add[0].gn[Google Calendar]": {
-      "h": "73a623512358",
-      "t": "Sur le même Mac, Google Calendar fonctionnait en ligne et Agent-Native Calendar en local. Nous n’avons pas testé la version hébergée d’Agent-Native Calendar."
+      "h": "2fb1b1ac76c1",
+      "t": "Nous créons Agent-Native Calendar. Ce test utilisait notre application hébergée avec un calendrier Google connecté. Son B dépend du fait d’avoir exclu les effets de mise en évidence sur des événements déjà affichés, ce que nous avons décidé après avoir vu les résultats. En les comptant, notre application et Google Calendar obtiennent toutes les deux un A. Le tableau principal note Google Calendar par rapport à Thunderbird. Dans ce test, le chronomètre de recherche de Google a démarré sur Retour, tandis que celui d’Agent-Native Calendar a démarré à la dernière touche."
     },
     "cmp:google-calendar:add[0].scope": {
-      "h": "77bb340d2881",
-      "t": "Trois séries par tâche · 27 décembre 2026"
+      "h": "153c5d0c9487",
+      "t": "Cinq séries par tâche · Un Mac · 31 décembre 2026"
     },
     "cmp:google-calendar:add[0].gn[Agent-Native Calendar]": {
-      "h": "73a623512358",
-      "t": "Sur le même Mac, Google Calendar fonctionnait en ligne et Agent-Native Calendar en local. Nous n’avons pas testé la version hébergée d’Agent-Native Calendar."
+      "h": "2fb1b1ac76c1",
+      "t": "Nous créons Agent-Native Calendar. Ce test utilisait notre application hébergée avec un calendrier Google connecté. Son B dépend du fait d’avoir exclu les effets de mise en évidence sur des événements déjà affichés, ce que nous avons décidé après avoir vu les résultats. En les comptant, notre application et Google Calendar obtiennent toutes les deux un A. Le tableau principal note Google Calendar par rapport à Thunderbird. Dans ce test, le chronomètre de recherche de Google a démarré sur Retour, tandis que celui d’Agent-Native Calendar a démarré à la dernière touche."
     },
     "cmp:google-calendar:trial.gn[Google Calendar]": {
       "h": "a558a95ac44e",

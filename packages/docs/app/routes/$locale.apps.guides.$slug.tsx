@@ -57,7 +57,13 @@ export function loader({ params, request }: LoaderFunctionArgs) {
   const page = taskDirectory(params.locale).guides.find((g) =>
     g.path.endsWith(`/apps/guides/${params.slug}/`),
   );
-  if (!page || !key || key === "index" || !storeRequestEnabled(request))
+  if (
+    !page ||
+    !key ||
+    key === "index" ||
+    key === "visio" ||
+    !storeRequestEnabled(request)
+  )
     return data(null, { status: 404 });
   if (key === "openCodePi" || key === "t3OpenCode") {
     const report = localizedVersus(params.locale, key);
