@@ -57,8 +57,8 @@
       "t": "**VS Code (OSS)** ouvre vos projets existants dans Agent-Native. Vérifiez Open VSX avant de changer, car certaines extensions Microsoft sont absentes."
     },
     "rev:code-server:v.good[0]": {
-      "h": "c82533d7cc49",
-      "t": "**Vos paramètres et raccourcis VS Code sont repris.** code-server auto-hébergé conserve les paramètres copiés et les raccourcis personnalisés après un redémarrage (non vérifié dans Agent-Native)."
+      "h": "8a104a8d95b7",
+      "t": "**Vous pouvez importer vos paramètres VS Code.** Les nôtres fonctionnaient encore après un redémarrage dans code-server auto-hébergé. Nous n’avons pas essayé ce transfert dans la version que vous installez ici."
     },
     "rev:code-server:v.good[1]": {
       "h": "b706811ad377",
@@ -157,8 +157,8 @@
       "t": "Les réglages copiés ont fonctionné"
     },
     "rev:code-server:compat.table.row[1].c[1]": {
-      "h": "92e7abddc77a",
-      "t": "**Les paramètres et raccourcis copiés depuis VS Code sont repris dans code-server auto-hébergé.** Les onglets du navigateur peuvent encore intercepter certains raccourcis."
+      "h": "f3aad4bc9026",
+      "t": "**Vous pouvez importer vos paramètres VS Code.** Les nôtres fonctionnaient encore après un redémarrage dans code-server auto-hébergé. Nous n’avons pas essayé ce transfert dans la version que vous installez ici. Les onglets du navigateur peuvent encore intercepter certains raccourcis."
     },
     "rev:code-server:compat.table.row[2].c[0]": {
       "h": "cd9254f5aa7e",

@@ -569,8 +569,8 @@
       "t": "在 Cursor 和 Zed 中，你可以不指定檔案，直接詢問程式碼相關問題。代理程式會替你搜尋專案。在 VS Code (OSS) 中，這項搜尋功能由代理程式擴充功能提供。"
     },
     "cmp:cursor:row:extensions.note": {
-      "h": "84515ae86dc4",
-      "t": "Cursor 和 VS Code (OSS) 使用 Open VSX，規模大得多。Zed 有自己的目錄。在 Cursor 登出狀態下搜尋擴充功能可能會失敗或要求登入，但您仍可透過 ID 安裝 Open VSX 擴充功能（其中沒有 Live Share 與 Microsoft 的 C/C++ 工具）。"
+      "h": "fcc8b90f334a",
+      "t": "Cursor 和 VS Code (OSS) 使用 Open VSX，規模大得多。Zed 有自己的目錄。搜尋擴充功能前請先登入 Cursor。在登出狀態下搜尋可能無法運作。"
     },
     "cmp:cursor:row:panels.note": {
       "h": "6086cfadf3d9",
@@ -581,8 +581,8 @@
       "t": "你可以在三款編輯器中更改快速鍵。如果你自己託管 code-server，瀏覽器可能會攔截某些快速鍵。把它在 Chrome 中安裝為網頁應用程式，就能把快速鍵要回來。"
     },
     "cmp:cursor:row:models.note": {
-      "h": "07f23b24b06b",
-      "t": "Cursor 的免費方案僅限使用其自有模型；在新的個人方案中，Cursor 代理程式中的其他供應商需要每月 $30 的 Premium 方案外加使用量。在 Cursor 和 VS Code (OSS) 中取得建議的部分，免費的 Twinny 擴充功能支援 Mistral、DeepSeek 和 OpenRouter。Zed 也支援多家供應商。供應商可能按使用量收費。"
+      "h": "11f0aaec9d1b",
+      "t": "Cursor 的免費方案僅限使用其自有模型。在新的個人方案中，Cursor 代理程式中的其他供應商需要每月 $30 的 Premium 方案外加使用量。在 Cursor 和 VS Code (OSS) 中取得建議的部分，免費的 Twinny 擴充功能支援 Mistral、DeepSeek 和 OpenRouter。Zed 也支援多家供應商。供應商可能按使用量收費。"
     },
     "cmp:cursor:row:rules.note": {
       "h": "4bcaaa54fd4b",

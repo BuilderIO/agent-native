@@ -569,8 +569,8 @@
       "t": "En Cursor y Zed puedes preguntar sobre el código sin señalar un archivo. El agente busca en el proyecto por ti. En VS Code (OSS), esa búsqueda depende de una extensión de agente."
     },
     "cmp:cursor:row:extensions.note": {
-      "h": "84515ae86dc4",
-      "t": "Cursor y VS Code (OSS) usan Open VSX, que es mucho más grande. Zed tiene un catálogo propio. Buscar extensiones en Cursor sin iniciar sesión puede fallar o pedirte que inicies sesión, aunque aún puedes instalar extensiones de Open VSX por ID (Live Share y las herramientas C/C++ de Microsoft no están ahí)."
+      "h": "fcc8b90f334a",
+      "t": "Cursor y VS Code (OSS) usan Open VSX, que es mucho más grande. Zed tiene un catálogo propio. Inicia sesión en Cursor antes de buscar extensiones. Buscar sin sesión iniciada puede no funcionar."
     },
     "cmp:cursor:row:panels.note": {
       "h": "6086cfadf3d9",
@@ -581,8 +581,8 @@
       "t": "Puedes cambiar los atajos en los tres. Si alojas code-server tú mismo, tu navegador puede interceptar algunos atajos. Instalarlo como app web en Chrome te los devuelve."
     },
     "cmp:cursor:row:models.note": {
-      "h": "07f23b24b06b",
-      "t": "El plan gratuito de Cursor te limita a sus propios modelos; en los nuevos planes individuales, otros proveedores en el agente de Cursor requieren Premium a $30 al mes más el consumo. Para las sugerencias en Cursor y VS Code (OSS), la extensión gratuita Twinny es compatible con Mistral, DeepSeek y OpenRouter. Zed también es compatible con varios proveedores. Los proveedores pueden cobrar por su uso."
+      "h": "11f0aaec9d1b",
+      "t": "El plan gratuito de Cursor te limita a sus propios modelos. En los nuevos planes individuales, otros proveedores en el agente de Cursor requieren Premium a $30 al mes más el consumo. Para las sugerencias en Cursor y VS Code (OSS), la extensión gratuita Twinny es compatible con Mistral, DeepSeek y OpenRouter. Zed también es compatible con varios proveedores. Los proveedores pueden cobrar por su uso."
     },
     "cmp:cursor:row:rules.note": {
       "h": "4bcaaa54fd4b",

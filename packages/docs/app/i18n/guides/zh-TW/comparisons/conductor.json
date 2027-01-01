@@ -357,8 +357,8 @@
       "t": "需要一台持續開機的電腦"
     },
     "alt:conductor:compat.table.row[0].c[2]": {
-      "h": "f5b1652da02d",
-      "t": "**代理建立副本時不會執行設定指令碼**，除非該代理擁有完整存取權。您可以匯入近期的 Claude Code 與 Codex 對話；接續未完成的 Codex 對話前請先結束 Conductor。"
+      "h": "9b48e28af144",
+      "t": "**代理建立副本時不會執行設定指令碼**，除非該代理擁有完整存取權。您可以匯入近期的 Claude Code 與 Codex 對話。接續未完成的 Codex 對話前請先結束 Conductor。"
     },
     "alt:conductor:compat.table.row[1].c[0]": {
       "h": "2cf711ed52f1",
@@ -413,8 +413,8 @@
       "t": "**主要差異是 Conductor Cloud**。付費方案會在代管電腦上執行代理，並允許 Pro 使用者分享工作區（即時協作需要受邀才能加入 Team 方案）。\n\nT3 Code 和 Emdash 都不提供雲端電腦，因此都需要您自己的電腦保持開機。在自己的電腦上使用時，T3 Code 幾乎所有功能都免費提供，而 Emdash 則能像 Conductor 一樣自動建立獨立副本。"
     },
     "cmp:conductor:takeaway": {
-      "h": "7e1c70500456",
-      "t": "**如果您使用 Windows 或 Linux、帶著 Android 手機，或需要在一項任務中處理多個儲存庫，請改用 T3 Code。**\n\n**如果您希望延續在 Conductor 中的工作方式，請改用 Emdash。** 每項任務都會取得自己的專案副本，變更和提取請求集中在同一個視窗中。它在 Mac、Windows 和 Linux 上都能免費使用。\n\n如果想在單一代理程式中切換模型並保留相同的 MCP 工具，可以**試試 OpenCode**。請使用 Add project 開啟現有的本機資料夾，因為 OpenCode Desktop 沒有內建複製命令。\n\n**如果您希望代理在雲端執行而不必自己維護伺服器，或 Conductor 從任務到合併提取請求的流程已符合您的需求，請繼續使用 Conductor。**"
+      "h": "4044f0f6667b",
+      "t": "**如果您使用 Windows 或 Linux、帶著 Android 手機，或需要在一項任務中處理多個儲存庫，請改用 T3 Code。**\n\n**如果您希望延續在 Conductor 中的工作方式，請改用 Emdash。** 每項任務都會取得自己的專案副本，變更和提取請求集中在同一個視窗中。它在 Mac、Windows 和 Linux 上都能免費使用。\n\n如果想在單一代理程式中切換模型並保留相同的 MCP 工具，可以**試試 OpenCode**。我們在 OpenCode Desktop 中找不到複製儲存庫的方法，因此請先複製儲存庫，再選擇 Add project。\n\n**如果您希望代理在雲端執行而不必自己維護伺服器，或 Conductor 從任務到合併提取請求的流程已符合您的需求，請繼續使用 Conductor。**"
     },
     "cmp:conductor:method": {
       "h": "818ee2a44244",

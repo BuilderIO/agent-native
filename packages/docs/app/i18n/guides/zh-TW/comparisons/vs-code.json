@@ -141,8 +141,8 @@
       "t": "**您也可以修改應用程式本身。**模組能做到比擴充功能更多的事。例如，有個模組會把已開啟的檔案移到可搜尋的側邊欄。"
     },
     "alt:vs-code:app:code-server.rev.good[2]": {
-      "h": "c82533d7cc49",
-      "t": "**您的 VS Code 設定與快捷鍵會保留下來。**自架的 code-server 在重新啟動後仍會保留複製過來的設定與自訂快捷鍵（未在 Agent-Native 中驗證）。"
+      "h": "8a104a8d95b7",
+      "t": "**您可以匯入自己的 VS Code 設定。**我們的設定在自架的 code-server 重新啟動後依然有效。我們尚未在此處安裝的版本中嘗試此移轉。"
     },
     "alt:vs-code:app:code-server.rev.bad[0]": {
       "h": "c0bf775158c0",
@@ -513,8 +513,8 @@
       "t": "來自 Open VSX"
     },
     "alt:vs-code:compat.table.row[0].c[2]": {
-      "h": "da73f32e977a",
-      "t": "**複製的 VS Code 設定與快捷鍵會在自架的 code-server 中沿用。**Python 和 Jupyter 可在 Open VSX 中找到。"
+      "h": "1a06041b15a2",
+      "t": "**您可以匯入自己的 VS Code 設定。**我們的設定在自架的 code-server 重新啟動後依然有效。我們尚未在此處安裝的版本中嘗試此移轉。Python 與 Jupyter 可在 Open VSX 中找到。"
     },
     "alt:vs-code:compat.table.row[1].c[0]": {
       "h": "9d1eca48679d",
@@ -749,8 +749,8 @@
       "t": "VS Code、VS Code (OSS) 和 Zed 都能讓您選取兩個檔案並檢視差異。在 Cursor 中，請使用內建的 Compare Active File With… 命令。"
     },
     "cmp:vs-code:row:extensions.note": {
-      "h": "e8fb3c9573eb",
-      "t": "VS Code 的擴充功能市集規模遠大於其他產品。VS Code (OSS) 與 Cursor 都使用 Open VSX，Zed 則有自己的市集。在 Cursor 登出狀態下搜尋擴充功能可能會失敗或要求登入，但您仍可透過 ID 安裝 Open VSX 擴充功能（其中沒有 Live Share 與 Microsoft 的 C/C++ 工具）。"
+      "h": "28e9b24f54d9",
+      "t": "VS Code 的擴充功能市集規模遠大於其他產品。VS Code (OSS) 與 Cursor 都使用 Open VSX，Zed 則有自己的市集。搜尋擴充功能前請先登入 Cursor。在登出狀態下搜尋可能無法運作。"
     },
     "cmp:vs-code:row:panels.note": {
       "h": "d005645f757f",
@@ -761,8 +761,8 @@
       "t": "您可以修改 VS Code、VS Code (OSS)、Zed 和 Cursor 的快速鍵。如果您自行架設 code-server，瀏覽器可能會攔截部分快速鍵。在 Chrome 中將它安裝為網頁應用程式即可恢復這些快速鍵。"
     },
     "cmp:vs-code:row:models.note": {
-      "h": "7d43c0bb2f84",
-      "t": "VS Code 和 Zed 都能切換模型。如需在 VS Code (OSS) 中取得建議，免費的 Twinny 擴充功能支援 Mistral、DeepSeek 和 OpenRouter。Cursor 的免費方案僅限使用其自有模型；在新個人方案中，若要在代理中使用其他公司的模型，需要訂閱每月 $30 以上的方案，另計用量費用。服務商可能會收取使用費。"
+      "h": "9743079c14bc",
+      "t": "VS Code 和 Zed 都能切換模型。如需在 VS Code (OSS) 中取得建議，免費的 Twinny 擴充功能支援 Mistral、DeepSeek 和 OpenRouter。Cursor 的免費方案僅限使用其自有模型。在新個人方案中，若要在代理中使用其他公司的模型，需要訂閱每月 $30 以上的方案，另計用量費用。服務商可能會收取使用費。"
     },
     "cmp:vs-code:row:agents.note": {
       "h": "06150becbaa7",

@@ -569,8 +569,8 @@
       "t": "在 Cursor 和 Zed 中，你可以不指定文件，直接询问代码相关问题。智能体会为你搜索整个项目。在 VS Code (OSS) 中，搜索功能来自智能体扩展。"
     },
     "cmp:cursor:row:extensions.note": {
-      "h": "84515ae86dc4",
-      "t": "Cursor 和 VS Code (OSS) 使用 Open VSX，它的规模大得多。Zed 有自己的目录。在 Cursor 未登录状态下搜索扩展可能会失败或要求登录，不过你仍可通过 ID 安装 Open VSX 扩展（Live Share 和 Microsoft 的 C/C++ 工具不在其中）。"
+      "h": "fcc8b90f334a",
+      "t": "Cursor 和 VS Code (OSS) 使用 Open VSX，它的规模大得多。Zed 有自己的目录。查找扩展前请先登录 Cursor。未登录状态下搜索可能无法使用。"
     },
     "cmp:cursor:row:panels.note": {
       "h": "6086cfadf3d9",
@@ -581,8 +581,8 @@
       "t": "三者都可改快捷键。如果你自己托管 code-server，你的浏览器可能拦截一些快捷键。把它装为 Chrome 网页应用就能拿回来。"
     },
     "cmp:cursor:row:models.note": {
-      "h": "07f23b24b06b",
-      "t": "Cursor 的免费套餐限制你只能使用其自有模型；在新个人套餐上，要在 Cursor 代理中使用其他服务商，需要每月 $30 的 Premium 套餐外加用量费用。在 Cursor 和 VS Code (OSS) 中获取建议，免费的 Twinny 扩展支持 Mistral、DeepSeek 和 OpenRouter。Zed 也支持多家服务商。服务商可能会按使用量收费。"
+      "h": "11f0aaec9d1b",
+      "t": "Cursor 的免费套餐限制你只能使用其自有模型。在新个人套餐上，要在 Cursor 代理中使用其他服务商，需要每月 $30 的 Premium 套餐外加用量费用。在 Cursor 和 VS Code (OSS) 中获取建议，免费的 Twinny 扩展支持 Mistral、DeepSeek 和 OpenRouter。Zed 也支持多家服务商。服务商可能会按使用量收费。"
     },
     "cmp:cursor:row:rules.note": {
       "h": "4bcaaa54fd4b",

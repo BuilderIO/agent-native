@@ -25,8 +25,8 @@
       "t": "何時值得切換到 T3 Code？"
     },
     "rev:t3:body": {
-      "h": "c186b6b2358b",
-      "t": "**如果你已經在 ChatGPT 應用程式中編輯本機檔案，可以繼續這樣做。**當你想為一次實驗保留獨立複本，並希望能從對話中復原變更而不影響該 worktree 先前的編輯時，可以試試 T3 Code。"
+      "h": "16e8bed03a2a",
+      "t": "**如果你已經在 ChatGPT 應用程式中編輯本機檔案，可以繼續這樣做。**當你想為一次實驗保留獨立複本時，可以試試 T3 Code。如果不滿意結果，你可以直接從對話中復原變更，並保留你先前已做好的編輯。"
     },
     "rev:t3:result": {
       "h": "4b25f5888781",
@@ -109,8 +109,8 @@
       "t": "切換到 T3 Code 後會有什麼改變？"
     },
     "rev:t3:compat.body": {
-      "h": "89a43e99028b",
-      "t": "**相容性評等衡量的是在 T3 Code 的 Files 編輯器中儲存的手動編輯**，而非對話匯入。\n\n**請檢查匯入討論串中的前幾則訊息。**T3 Code 可能會將 Conductor 的隱藏指示顯示為您自己的訊息和討論串標題，且您必須先結束 Conductor，才能繼續已匯入的 Codex 對話。"
+      "h": "188fba937414",
+      "t": "**小幅編輯能乾淨地儲存。**這就是相容性評等涵蓋的內容，不包括匯入對話。\n\n**請檢查匯入討論串中的前幾則訊息。**T3 Code 可能會將 Conductor 的隱藏指示顯示為您自己的訊息和討論串標題，且您必須先結束 Conductor，才能繼續已匯入的 Codex 對話。"
     },
     "rev:t3:compat.evidence": {
       "h": "20949017b7d1",
@@ -173,8 +173,8 @@
       "t": "T3 Code 的 checkout 選擇器已在訊息框下方開啟，顯示 Current checkout 與 New worktree。"
     },
     "rev:t3:story:copies.b[3].t[0]": {
-      "h": "7fbd491c97ad",
-      "t": "**要復原變更，請在原始訊息上選擇 Edit from here，接著選擇 Revert files too。**這會回復代理程式的修改，同時保留該訊息之前所做的未提交變更。只有擁有獨立 worktree 的對話才能復原檔案變更；在 Current checkout 中，Revert files too 處於停用狀態。"
+      "h": "20180b034ef4",
+      "t": "**要復原變更，請在原始訊息上選擇 Edit from here，接著選擇 Revert files too。**這會回復代理程式的修改，同時保留該訊息之前所做的未提交變更。只有擁有獨立 worktree 的對話才能復原檔案變更。在 Current checkout 中，Revert files too 處於停用狀態。"
     },
     "rev:t3:story:copies.credit[0]": {
       "h": "949b2bad4e06",
@@ -209,8 +209,8 @@
       "t": "可以把一個請求送給多個模型嗎？"
     },
     "rev:t3:story:several-models.b[0].t[0]": {
-      "h": "80dccd49b32c",
-      "t": "**在 Git 專案中，按住 Shift 點擊選擇器中的多個模型。**選取超過一個模型時會自動切換至 New worktree，讓每個模型各自取得專案複本並在自己的討論串中回覆。我們已驗證選擇器選取步驟，未送出提示詞。"
+      "h": "39ff79981c32",
+      "t": "**在 Git 專案中，按住 Shift 點擊選擇器中的多個模型。**選取超過一個模型時會自動切換至 New worktree。T3 Code 的指南指出每個模型都會取得專案的獨立複本並擁有各自的對話。"
     },
     "rev:t3:story:several-models.credit[0]": {
       "h": "949b2bad4e06",
@@ -577,8 +577,8 @@
       "t": "**若要匯入本機的 Claude Code、Codex 與 Pi 對話，請開啟 Settings → Projects → Import projects and their threads。** T3 Code 會尋找過去 30 天內有活動的工作階段。它會保留第一則提示詞與最近的訊息，總計最多 200 則。若要包含 Pi 的對話，請先啟用 Pi。OpenCode 的對話不會匯入。附件需重新傳送，若需要工具輸出結果也請重新執行該工具。"
     },
     "rev:t3:story:switching.b[3].t[0]": {
-      "h": "6e3cfa5a9f3f",
-      "t": "**在瀏覽器中未登入使用 ChatGPT？請向它索取可貼進編輯器的程式碼。**ChatGPT 預設會請您上傳檔案，而且登出狀態的瀏覽器對話在重新啟動後重新開啟會變為空白，因此請複製所有想保留的程式碼或筆記。"
+      "h": "6c13a3841fec",
+      "t": "**在瀏覽器中未登入使用 ChatGPT？請向它索取可貼進編輯器的程式碼。**ChatGPT 可能會請您上傳檔案。請複製所有想保留的內容，因為登出狀態的對話重新開啟時可能會變成空白。"
     },
     "rev:t3:story:switching.b[4].t[0]": {
       "h": "73dffbd570e5",
@@ -593,8 +593,8 @@
       "t": "我可以在 T3 Code 中保留我的 MCP 伺服器與技能嗎？"
     },
     "rev:t3:story:tools.b[0].t[0]": {
-      "h": "8bb7003666bd",
-      "t": "**先在新對話中試用你現有的 skills 與工具。**Claude Code 和 Codex 在 T3 中無需匯入即可各自讀取原本的使用者與專案設定，且即使 MCP 伺服器無法連線，專案 skill 依然可以運作。如果找不到某個 Codex 專案工具，請確認你是否在 Codex 中信任了該資料夾。\n\n**如果想在 Claude Code 與 Codex 之間共用 MCP 工具，請將它新增到 T3 Code。**僅在 Claude Code 中設定的工具對 Codex 不可見，而在 T3 中新增的工具則可同時供兩個代理程式使用。\n\n**開啟 Settings → Tools → Found in your agents。**T3 Code 會列出它在 Claude Code 與 Codex 中找到的 MCP 伺服器。選擇 Add 即可在不更改原始設定的情況下複製連線。你可能需要重新登入或輸入金鑰。"
+      "h": "a0fcfd8b9e4d",
+      "t": "**先在新對話中試用你現有的 skills 與工具。**Claude Code 和 Codex 在 T3 中無需匯入即可各自讀取原本的使用者與專案設定。如果找不到某個 Codex 專案工具，請確認你是否在 Codex 中信任了該資料夾。\n\n**如果想在 Claude Code 與 Codex 之間共用 MCP 工具，請將它新增到 T3 Code。**僅在 Claude Code 中設定的工具對 Codex 不可見，而在 T3 中新增的工具則可同時供兩個代理程式使用。\n\n**開啟 Settings → Tools → Found in your agents。**T3 Code 會列出它在 Claude Code 與 Codex 中找到的 MCP 伺服器。選擇 Add 即可在不更改原始設定的情況下複製連線。你可能需要重新登入或輸入金鑰。"
     },
     "rev:t3:story:tools.b[1].t[0]": {
       "h": "0ca648c8c0b8",
@@ -669,24 +669,24 @@
       "t": "預期狀況"
     },
     "rev:t3:compat.table.row[0].c[2]": {
-      "h": "f72a3916c1c9",
-      "t": "新的 Claude Code 對話不需要複製，就能直接沿用原有的 skills 和 MCP 工具。桌面版對話轉移未經檢查。"
+      "h": "58a5e031772f",
+      "t": "新的 Claude Code 對話不需要複製，就能直接沿用原有的 skills 和 MCP 工具。我們尚未嘗試搬移桌面版對話。"
     },
     "rev:t3:compat.table.row[1].c[2]": {
-      "h": "ff9ffc8b08d6",
-      "t": "編輯較早的訊息不會復原檔案變更，且 Last Turn 未能顯示差異。"
+      "h": "1846e03eb43f",
+      "t": "編輯較早的訊息不會復原檔案變更，且 Last Turn 可能不會顯示變更內容。"
     },
     "rev:t3:compat.table.row[2].c[2]": {
-      "h": "21b759111db1",
-      "t": "變更會直接套用到你的資料夾，且沒有針對單則回覆的內建檔案還原控制項。"
+      "h": "f64c98d967e2",
+      "t": "變更會直接套用到你的資料夾。我們找不到從單則回覆還原檔案的方法。"
     },
     "rev:t3:compat.table.row[3].c[2]": {
-      "h": "28ec6ea27142",
-      "t": "登出狀態的瀏覽器對話在重新啟動後重新開啟會變為空白，因此關閉前請先複製保留重要內容。"
+      "h": "abe8daba9aa4",
+      "t": "請複製所有想保留的內容，因為登出狀態的瀏覽器對話重新開啟時可能會變成空白。"
     },
     "rev:t3:compat.table.row[4].c[2]": {
-      "h": "22a3a6cbe053",
-      "t": "可在 T3 中與其他代理程式一同執行；未經檢查在對話途中切換代理程式的情況。"
+      "h": "c6ca2cb1ed44",
+      "t": "可在 T3 中與其他代理程式一同執行。我們尚未嘗試在對話途中切換代理程式。"
     },
     "rev:t3:compat.table.caption": {
       "h": "748931babe9b",
@@ -733,16 +733,16 @@
       "t": "在 T3 中選擇 New worktree。繼續執行匯入的 Codex 對話前，請先結束 Conductor。"
     },
     "rev:t3:compat.table.row[5].c[2]": {
-      "h": "1b30e6def64e",
-      "t": "匯入的 Codex 對話會保留提示詞、回覆、模型、資料夾與分支；執行中的指令、中斷狀態以及思考強度設定不會一併轉移。"
+      "h": "e678f41ba641",
+      "t": "您的訊息、模型、資料夾與分支都會轉移過來。仍在執行中的指令則不會。"
     },
     "rev:t3:method[1][5]": {
       "h": "23222a6b36a8",
       "t": "CSV 復原檢查"
     },
     "rev:t3:method[1][8]": {
-      "h": "4a08bba5c6de",
-      "t": "\n\n我們在速度測試中使用了免費的 Conductor 帳戶。12 月 27 日，我們也在全新的設定檔中測試了 T3 Code 的紀錄匯入。匯入的 Codex 對話記住了切換前的一個暗號詞。我們沒有測試來自 Conductor 的 Claude Code 對話，也沒有測試整個工作區的轉移。12 月 29 日，我們在 T3 Code 0.1.18 中搭配 OpenCode 2.7.0 和 Pi 1.12.0 檢查了檔案復原和權限規則。\n\n在復原測試中，我們使用封裝版 T3 Code 0.1.16 伺服器與其在 Chromium 中的介面，搭配 GPT-6.3 Astra Medium。我們在第一個檢查點前先將「Free delivery by Friday」寫入 worktree。在代理程式重新設計卡片後，還原檔案與全部五個原始檔案逐位元組相符，包含該筆未提交的變更。我們在 ChatGPT 應用程式（26.1218.51550）的兩種模式中使用了該專案的獨立複本。在搭配 Astra Medium 的 Codex 工作區中，Uncommitted 將先前的編輯與重新設計一併顯示出來。我們取消了 Edit message 而未重新送出。在搭配 6.2 Sol Medium 的 ChatGPT 模式中，我們沒有要求模型復原該編輯。我們在兩種模式中皆未驗證檔案還原。\n\n在另一項任務中，T3 Code 與 ChatGPT 應用程式的 Codex 工作區皆安裝了同一個套件，並在未要求我們核准任何步驟的情況下通過全部三項測試。T3 使用 Full access。Codex 使用 Approve for me 並在遇到網路錯誤時自動重試。兩者產出完全相同的套件檔與 lockfile。在 ChatGPT 模式中，安裝因網路查詢失敗而中止，資料夾保持不變，儘管回覆回報三項測試通過。Claude Desktop 的 Code 分頁在兩項任務開始前便觸及帳號的每週上限。我們未對這些檢查評分或計時。\n\n在工具檢查中，我們使用了 T3 Code 0.1.16 的本機伺服器、Claude Code 2.1.358 與 Codex CLI 0.180.0。我們透過腳本回覆要求兩個用戶端呼叫同一個真實的唯讀 MCP 工具，兩者都回傳了 $37.52。在個別的 OpenCode 1.19.6 工作階段中，兩個即時模型共用了同一個 OpenCode 註冊項目。我們未在進行中的對話內切換代理程式。\n\n針對已儲存的編輯測試，我們在 Ubuntu 24.04 的 Chromium 中使用 T3 Code 0.1.18，並檢查了十個公開 npm 專案中的全部 74 個檔案。我們在未使用 AI 代理的情況下手動在每個 package.json 描述開頭加上「Example 」，每個專案都僅保留該筆編輯。\n\n針對另外的 ChatGPT 範例，我們使用了未登入的瀏覽器和一個 Git 範例專案。我們將答案貼到 greeting.js 並檢查了 diff。只有該檔案發生變更。無論是具名還是空白的問候語，在重新啟動前後皆能正常運作。我們沒有在 T3 Code、Claude Code 或 Codex 中執行這項編輯。這些工具的說明來自所連結的指南。"
+      "h": "2a8b304051cd",
+      "t": "\n\n我們在速度測試中使用了免費的 Conductor 帳戶。12 月 27 日，我們也在全新的設定檔中測試了 T3 Code 的紀錄匯入。匯入的 Codex 對話記住了切換前的一個暗號詞。我們沒有測試來自 Conductor 的 Claude Code 對話，也沒有測試整個工作區的轉移。12 月 29 日，我們在 T3 Code 0.1.18 中搭配 OpenCode 2.7.0 和 Pi 1.12.0 檢查了檔案復原和權限規則。\n\n在復原測試中，我們使用封裝版 T3 Code 0.1.16 伺服器與其在 Chromium 中的介面，搭配 GPT-6.3 Astra Medium。我們在第一個檢查點前先將「Free delivery by Friday」寫入 worktree。在代理程式重新設計卡片後，還原檔案與全部五個原始檔案逐位元組相符，包含該筆未提交的變更。我們在 ChatGPT 應用程式（26.1218.51550）的兩種模式中使用了該專案的獨立複本。在搭配 Astra Medium 的 Codex 工作區中，Uncommitted 將先前的編輯與重新設計一併顯示出來。我們取消了 Edit message 而未重新送出。在搭配 6.2 Sol Medium 的 ChatGPT 模式中，我們沒有要求模型復原該編輯。我們在兩種模式中皆未驗證檔案還原。\n\n在另一項任務中，T3 Code 與 ChatGPT 應用程式的 Codex 工作區皆安裝了同一個套件，並在未要求我們核准任何步驟的情況下通過全部三項測試。T3 使用 Full access。Codex 使用 Approve for me 並在遇到網路錯誤時自動重試。兩者產出完全相同的套件檔與 lockfile。在 ChatGPT 模式中，安裝因網路查詢失敗而中止，資料夾保持不變，儘管回覆回報三項測試通過。Claude Desktop 的 Code 分頁在兩項任務開始前便觸及帳號的每週上限。我們未對這些檢查評分或計時。\n\n在工具檢查中，我們使用了 T3 Code 0.1.16 的本機伺服器、Claude Code 2.1.358 與 Codex CLI 0.180.0。我們透過腳本回覆要求兩個用戶端呼叫同一個真實的唯讀 MCP 工具，兩者都回傳了 $37.52。在個別的 OpenCode 1.19.6 工作階段中，兩個即時模型共用了同一個 OpenCode 註冊項目。我們未在進行中的對話內切換代理程式。\n\n針對已儲存的編輯測試，我們在 Ubuntu 24.04 的 Chromium 中使用 T3 Code 0.1.18，並檢查了十個公開 npm 專案中的全部 74 個檔案。我們在未使用 AI 代理的情況下手動在每個 package.json 描述開頭加上「Example 」，每個專案都僅保留該筆編輯。針對多模型選取，我們在選擇器中按住 Shift 點選了兩個模型並確認已選取 New worktree，未送出提示詞。即使對應的 MCP 伺服器無法連線，我們的專案 skill 依然可以正常運作。\n\n針對另外的 ChatGPT 範例，我們使用了未登入的瀏覽器和一個 Git 範例專案。我們將答案貼到 greeting.js 並檢查了 diff。只有該檔案發生變更。無論是具名還是空白的問候語，在重新啟動前後皆能正常運作。我們沒有在 T3 Code、Claude Code 或 Codex 中執行這項編輯。這些工具的說明來自所連結的指南。"
     },
     "rev:t3:story:copies.credit[4]": {
       "h": "d03502c43d74",

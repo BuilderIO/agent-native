@@ -569,8 +569,8 @@
       "t": "Cursor와 Zed에서는 파일을 지정하지 않고도 코드에 관해 질문할 수 있습니다. 에이전트가 프로젝트에서 관련 내용을 찾아줍니다. VS Code (OSS)에서는 에이전트 확장 프로그램이 검색을 담당합니다."
     },
     "cmp:cursor:row:extensions.note": {
-      "h": "84515ae86dc4",
-      "t": "Cursor와 VS Code (OSS)는 훨씬 더 큰 Open VSX를 사용합니다. Zed에는 자체 카탈로그가 있습니다. Cursor에서 로그아웃 상태로 확장 프로그램을 검색하면 실패하거나 로그인을 요구할 수 있지만, ID로 Open VSX 확장 프로그램을 설치하는 것은 여전히 가능합니다(Live Share와 Microsoft의 C/C++ 도구는 없습니다)."
+      "h": "fcc8b90f334a",
+      "t": "Cursor와 VS Code (OSS)는 훨씬 더 큰 Open VSX를 사용합니다. Zed에는 자체 카탈로그가 있습니다. 확장 프로그램을 찾기 전에 먼저 Cursor에 로그인하세요. 로그아웃 상태에서는 검색이 작동하지 않을 수 있습니다."
     },
     "cmp:cursor:row:panels.note": {
       "h": "6086cfadf3d9",
@@ -581,8 +581,8 @@
       "t": "셋 모두에서 단축키를 바꿀 수 있습니다. code-server를 직접 호스팅한다면 브라우저가 일부 단축키를 가로챌 수 있습니다. Chrome 웹 앱으로 설치하면 되돌려 줍니다."
     },
     "cmp:cursor:row:models.note": {
-      "h": "07f23b24b06b",
-      "t": "Cursor 무료 요금제는 자체 모델만 사용할 수 있으며, 새 개인 요금제에서는 Cursor 에이전트에서 다른 제공업체를 사용하려면 월 $30 Premium 요금제와 사용량 요금이 필요합니다. Cursor와 VS Code (OSS)의 제안에는 무료 Twinny 확장 프로그램이 Mistral, DeepSeek, OpenRouter를 지원합니다. Zed도 여러 제공업체를 지원합니다. 제공업체는 사용 요금을 부과할 수 있습니다."
+      "h": "11f0aaec9d1b",
+      "t": "Cursor 무료 요금제는 자체 모델로 제한됩니다. 새 개인 요금제에서는 Cursor 에이전트에서 다른 제공업체를 사용하려면 월 $30 Premium 요금제와 사용량 요금이 필요합니다. Cursor와 VS Code (OSS)의 제안에는 무료 Twinny 확장 프로그램이 Mistral, DeepSeek, OpenRouter를 지원합니다. Zed도 여러 제공업체를 지원합니다. 제공업체는 사용 요금을 부과할 수 있습니다."
     },
     "cmp:cursor:row:rules.note": {
       "h": "4bcaaa54fd4b",

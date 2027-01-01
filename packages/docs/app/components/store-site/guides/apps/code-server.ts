@@ -26,7 +26,7 @@ export const codeServer: AppGuide = {
     intro:
       "**VS Code (OSS)** opens your existing projects in Agent-Native. Check Open VSX before switching, since some Microsoft extensions are missing.",
     good: [
-      "**Your VS Code settings and shortcuts carry over.** Self-hosted code-server keeps copied settings and custom shortcuts across restarts (not verified inside Agent-Native).",
+      "**You can bring your VS Code settings.** Ours still worked after a restart in self-hosted code-server. We haven’t tried the move in the version you install here.",
       "**You can share one setup across devices.** If you host code-server yourself, you can reach your tools from another laptop or an iPad with a keyboard.",
       "**You can change the editor itself.** Coder, which makes code-server, publishes its source, so you can adapt it and host your own copy.",
     ],
@@ -329,7 +329,7 @@ export const codeServer: AppGuide = {
               text: "Copied settings worked",
               source: "https://coder.com/docs/code-server/FAQ",
             },
-            "**Copied VS Code settings and shortcuts carry over in self-hosted code-server.** Browser tabs can still intercept some shortcuts.",
+            "**You can bring your VS Code settings.** Ours still worked after a restart in self-hosted code-server. We haven’t tried the move in the version you install here. Browser tabs can still intercept some shortcuts.",
           ],
         },
         {

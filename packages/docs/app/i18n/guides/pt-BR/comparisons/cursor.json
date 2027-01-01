@@ -569,8 +569,8 @@
       "t": "No Cursor e no Zed, você pode perguntar sobre o código sem indicar um arquivo. O agente pesquisa o projeto para você. No VS Code (OSS), essa busca é feita por uma extensão de agente."
     },
     "cmp:cursor:row:extensions.note": {
-      "h": "84515ae86dc4",
-      "t": "Cursor e VS Code (OSS) usam o Open VSX, que é bem maior. O Zed tem um catálogo próprio. A busca de extensões sem login no Cursor pode falhar ou pedir login, embora ainda seja possível instalar extensões do Open VSX pelo ID (o Live Share e as ferramentas C/C++ da Microsoft não estão lá)."
+      "h": "fcc8b90f334a",
+      "t": "Cursor e VS Code (OSS) usam o Open VSX, que é bem maior. O Zed tem um catálogo próprio. Faça login no Cursor antes de procurar extensões. A busca sem login pode não funcionar."
     },
     "cmp:cursor:row:panels.note": {
       "h": "6086cfadf3d9",
@@ -581,8 +581,8 @@
       "t": "Você pode mudar os atalhos nos três. Se você hospeda o code-server, seu navegador pode interceptar alguns atalhos. Instalá-lo como web app no Chrome os devolve."
     },
     "cmp:cursor:row:models.note": {
-      "h": "07f23b24b06b",
-      "t": "O plano gratuito do Cursor limita você aos próprios modelos dele; nos novos planos individuais, outros provedores no agente do Cursor exigem o Premium a $30 por mês mais o uso. Para sugestões no Cursor e no VS Code (OSS), a extensão gratuita Twinny é compatível com Mistral, DeepSeek e OpenRouter. O Zed também oferece suporte a vários provedores. Os provedores podem cobrar pelo uso."
+      "h": "11f0aaec9d1b",
+      "t": "O plano gratuito do Cursor limita você aos próprios modelos dele. Nos novos planos individuais, outros provedores no agente do Cursor exigem o Premium a $30 por mês mais o uso. Para sugestões no Cursor e no VS Code (OSS), a extensão gratuita Twinny é compatível com Mistral, DeepSeek e OpenRouter. O Zed também oferece suporte a vários provedores. Os provedores podem cobrar pelo uso."
     },
     "cmp:cursor:row:rules.note": {
       "h": "4bcaaa54fd4b",

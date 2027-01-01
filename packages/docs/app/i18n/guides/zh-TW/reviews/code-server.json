@@ -57,8 +57,8 @@
       "t": "**VS Code (OSS)** 能在 Agent-Native 中開啟你既有的專案。切換前請先確認 Open VSX，因為缺少部分 Microsoft 擴充功能。"
     },
     "rev:code-server:v.good[0]": {
-      "h": "c82533d7cc49",
-      "t": "**您的 VS Code 設定與快捷鍵會保留下來。**自架的 code-server 在重新啟動後仍會保留複製過來的設定與自訂快捷鍵（未在 Agent-Native 中驗證）。"
+      "h": "8a104a8d95b7",
+      "t": "**您可以匯入自己的 VS Code 設定。**我們的設定在自架的 code-server 重新啟動後依然有效。我們尚未在此處安裝的版本中嘗試此移轉。"
     },
     "rev:code-server:v.good[1]": {
       "h": "b706811ad377",
@@ -157,8 +157,8 @@
       "t": "複製的設定生效"
     },
     "rev:code-server:compat.table.row[1].c[1]": {
-      "h": "92e7abddc77a",
-      "t": "**複製的 VS Code 設定與快捷鍵會在自架的 code-server 中沿用。**瀏覽器分頁仍可能攔截部分快捷鍵。"
+      "h": "f3aad4bc9026",
+      "t": "**您可以匯入自己的 VS Code 設定。**我們的設定在自架的 code-server 重新啟動後依然有效。我們尚未在此處安裝的版本中嘗試此移轉。瀏覽器分頁仍可能攔截部分快捷鍵。"
     },
     "rev:code-server:compat.table.row[2].c[0]": {
       "h": "cd9254f5aa7e",

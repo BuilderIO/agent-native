@@ -141,8 +141,8 @@
       "t": "**앱 자체를 원하는 대로 바꿀 수 있습니다.** 모드는 확장 프로그램보다 더 많은 것을 바꿀 수 있습니다. 예를 들어 열린 파일을 검색 가능한 사이드바로 옮기는 모드도 있습니다."
     },
     "alt:vs-code:app:code-server.rev.good[2]": {
-      "h": "c82533d7cc49",
-      "t": "**VS Code 설정과 단축키가 그대로 이어집니다.** 자체 호스팅 code-server는 재시작 후에도 복사한 설정과 사용자 지정 단축키를 유지합니다(Agent-Native 내부에서는 확인하지 않음)."
+      "h": "8a104a8d95b7",
+      "t": "**VS Code 설정을 그대로 가져올 수 있습니다.** 자체 호스팅 code-server에서 재시작한 뒤에도 저희 설정은 계속 작동했습니다. 여기서 설치하는 버전에서는 이 이전을 시도하지 않았습니다."
     },
     "alt:vs-code:app:code-server.rev.bad[0]": {
       "h": "c0bf775158c0",
@@ -513,8 +513,8 @@
       "t": "Open VSX에서 제공"
     },
     "alt:vs-code:compat.table.row[0].c[2]": {
-      "h": "da73f32e977a",
-      "t": "**자체 호스팅 code-server에서는 복사한 VS Code 설정과 단축키가 그대로 이어집니다.** Python과 Jupyter는 Open VSX에 있습니다."
+      "h": "1a06041b15a2",
+      "t": "**VS Code 설정을 그대로 가져올 수 있습니다.** 자체 호스팅 code-server에서 재시작한 뒤에도 저희 설정은 계속 작동했습니다. 여기서 설치하는 버전에서는 이 이전을 시도하지 않았습니다. Python과 Jupyter는 Open VSX에 있습니다."
     },
     "alt:vs-code:compat.table.row[1].c[0]": {
       "h": "9d1eca48679d",
@@ -749,8 +749,8 @@
       "t": "VS Code, VS Code (OSS), Zed에서는 파일 두 개를 선택해 차이점을 확인할 수 있습니다. Cursor에서는 기본 제공되는 Compare Active File With… 명령을 사용하세요."
     },
     "cmp:vs-code:row:extensions.note": {
-      "h": "e8fb3c9573eb",
-      "t": "VS Code의 확장 프로그램 카탈로그가 가장 큽니다. VS Code (OSS)와 Cursor는 모두 Open VSX를 사용하며, Zed에는 자체 카탈로그가 있습니다. Cursor에서 로그아웃 상태로 확장 프로그램을 검색하면 실패하거나 로그인을 요구할 수 있지만, ID로 Open VSX 확장 프로그램을 설치하는 것은 여전히 가능합니다(Live Share와 Microsoft의 C/C++ 도구는 없습니다)."
+      "h": "28e9b24f54d9",
+      "t": "VS Code의 확장 프로그램 카탈로그가 가장 큽니다. VS Code (OSS)와 Cursor는 모두 Open VSX를 사용하며, Zed에는 자체 카탈로그가 있습니다. 확장 프로그램을 찾기 전에 먼저 Cursor에 로그인하세요. 로그아웃 상태에서는 검색이 작동하지 않을 수 있습니다."
     },
     "cmp:vs-code:row:panels.note": {
       "h": "d005645f757f",
@@ -761,8 +761,8 @@
       "t": "VS Code, VS Code (OSS), Zed, Cursor에서는 단축키를 바꿀 수 있습니다. code-server를 직접 호스팅하면 브라우저가 일부 단축키를 가로챌 수 있습니다. Chrome에서 웹 앱으로 설치하면 단축키를 사용할 수 있습니다."
     },
     "cmp:vs-code:row:models.note": {
-      "h": "7d43c0bb2f84",
-      "t": "VS Code와 Zed에서는 모델을 전환할 수 있습니다. VS Code (OSS)에서 제안 기능을 사용하려면 무료 Twinny 확장 프로그램으로 Mistral, DeepSeek, OpenRouter를 지원합니다. Cursor 무료 요금제는 자체 모델만 사용할 수 있으며, 새 개인 요금제에서는 에이전트에서 타사 모델을 사용하려면 월 $30 이상의 요금제와 사용량 요금이 필요합니다. 제공업체에 따라 사용료가 부과될 수 있습니다."
+      "h": "9743079c14bc",
+      "t": "VS Code와 Zed에서는 모델을 전환할 수 있습니다. VS Code (OSS)에서 제안 기능을 사용하려면 무료 Twinny 확장 프로그램으로 Mistral, DeepSeek, OpenRouter를 지원합니다. Cursor 무료 요금제는 자체 모델로 제한됩니다. 새 개인 요금제에서는 에이전트에서 타사 모델을 사용하려면 월 $30 이상의 요금제와 사용량 요금이 필요합니다. 제공업체에 따라 사용료가 부과될 수 있습니다."
     },
     "cmp:vs-code:row:agents.note": {
       "h": "06150becbaa7",

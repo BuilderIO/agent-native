@@ -141,8 +141,8 @@
       "t": "**アプリ自体を変更できます。**Mod では拡張機能より幅広いカスタマイズができます。たとえば、開いているファイルを検索できるサイドバーにまとめる Mod があります。"
     },
     "alt:vs-code:app:code-server.rev.good[2]": {
-      "h": "c82533d7cc49",
-      "t": "**VS Code の設定やショートカットを引き継げます。** セルフホストの code-server では、コピーした設定やカスタムショートカットが再起動後も維持されます（Agent-Native 内では未検証）。"
+      "h": "8a104a8d95b7",
+      "t": "**VS Code の設定を持ち込めます。** セルフホストの code-server では、再起動後も私たちの設定がそのまま動作しました。ここでインストールするバージョンではこの移行を試していません。"
     },
     "alt:vs-code:app:code-server.rev.bad[0]": {
       "h": "c0bf775158c0",
@@ -513,8 +513,8 @@
       "t": "Open VSX から"
     },
     "alt:vs-code:compat.table.row[0].c[2]": {
-      "h": "da73f32e977a",
-      "t": "**セルフホストの code-server では、コピーした VS Code の設定やショートカットを引き継げます。** Python と Jupyter は Open VSX にあります。"
+      "h": "1a06041b15a2",
+      "t": "**VS Code の設定を持ち込めます。** セルフホストの code-server では、再起動後も私たちの設定がそのまま動作しました。ここでインストールするバージョンではこの移行を試していません。Python と Jupyter は Open VSX にあります。"
     },
     "alt:vs-code:compat.table.row[1].c[0]": {
       "h": "9d1eca48679d",
@@ -749,8 +749,8 @@
       "t": "VS Code、VS Code (OSS)、Zed では、2 つのファイルを選んで違いを確認できます。Cursor では組み込みの Compare Active File With… コマンドを使います。"
     },
     "cmp:vs-code:row:extensions.note": {
-      "h": "e8fb3c9573eb",
-      "t": "VS Code にはほかを大きく上回る拡張機能カタログがあります。VS Code (OSS) と Cursor はどちらも Open VSX を使い、Zed には独自のカタログがあります。Cursor でサインアウトしたまま拡張機能を検索すると失敗したりサインインを求められたりすることがありますが、ID を指定すれば Open VSX の拡張機能をインストールできます（Live Share と Microsoft の C/C++ ツールはありません）。"
+      "h": "28e9b24f54d9",
+      "t": "VS Code にはほかを大きく上回る拡張機能カタログがあります。VS Code (OSS) と Cursor はどちらも Open VSX を使い、Zed には独自のカタログがあります。拡張機能を検索する前に Cursor にサインインしてください。サインアウトした状態での検索は動作しない場合があります。"
     },
     "cmp:vs-code:row:panels.note": {
       "h": "d005645f757f",
@@ -761,8 +761,8 @@
       "t": "VS Code、VS Code (OSS)、Zed、Cursor ではショートカットを変更できます。code-server を自分でホストする場合、ブラウザーが一部のショートカットを横取りすることがあります。Chrome でウェブアプリとしてインストールすると、ショートカットを使えるようになります。"
     },
     "cmp:vs-code:row:models.note": {
-      "h": "7d43c0bb2f84",
-      "t": "VS Code と Zed ではモデルを切り替えられます。VS Code (OSS) で候補を表示するには、無料の Twinny 拡張機能を使うと Mistral、DeepSeek、OpenRouter に対応できます。Cursor の無料プランは自社モデルのみに制限されており、新しい個人向けプランでは、エージェントで他社のモデルを使うには月額 $30 以上のプランと利用料が必要です。プロバイダーによっては利用料がかかります。"
+      "h": "9743079c14bc",
+      "t": "VS Code と Zed ではモデルを切り替えられます。VS Code (OSS) で候補を表示するには、無料の Twinny 拡張機能を使うと Mistral、DeepSeek、OpenRouter に対応できます。Cursor の無料プランは自社モデルのみに制限されています。新しい個人向けプランでは、エージェントで他社のモデルを使うには月額 $30 以上のプランと利用料が必要です。プロバイダーによっては利用料がかかります。"
     },
     "cmp:vs-code:row:agents.note": {
       "h": "06150becbaa7",

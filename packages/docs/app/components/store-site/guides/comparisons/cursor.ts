@@ -166,7 +166,7 @@ export const cursor: GuideData = {
         id: "extensions",
         name: "Extension catalog",
         values: ["verified", "verified", "verified"],
-        note: "Cursor and VS Code (OSS) use Open VSX, which is much bigger. Zed has a catalog of its own. Signed-out extension search in Cursor can fail or ask you to sign in, though you can still install Open VSX extensions by ID (Live Share and Microsoft’s C/C++ tools aren’t there).",
+        note: "Cursor and VS Code (OSS) use Open VSX, which is much bigger. Zed has a catalog of its own. Sign in to Cursor before you look for extensions. Searching while signed out may not work.",
         sources: [
           "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/vs-code-cursor/README.md#merge-conflicts-and-extensions",
           "https://coder.com/docs/code-server/FAQ",
@@ -200,7 +200,7 @@ export const cursor: GuideData = {
         name: "Choice of AI models",
         values: ["partial", "verified", "verified"],
         tested: [0],
-        note: "Cursor’s free plan limits you to its own models; on new individual plans, other providers in Cursor’s agent require Premium at $30 a month plus usage. For suggestions in Cursor and VS Code (OSS), the free Twinny extension supports Mistral, DeepSeek and OpenRouter. Zed also supports multiple providers. Providers may charge for use.",
+        note: "Cursor’s free plan limits you to its own models. On new individual plans, other providers in Cursor’s agent require Premium at $30 a month plus usage. For suggestions in Cursor and VS Code (OSS), the free Twinny extension supports Mistral, DeepSeek and OpenRouter. Zed also supports multiple providers. Providers may charge for use.",
         sources: [
           "https://docs.grok.com/build/agents-window/models-and-pricing",
           "https://docs.twinny.dev/providers/hosted-apis/",

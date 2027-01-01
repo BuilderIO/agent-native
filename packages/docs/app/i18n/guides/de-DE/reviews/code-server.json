@@ -57,8 +57,8 @@
       "t": "**VS Code (OSS)** öffnet deine bestehenden Projekte in Agent-Native. Prüfe Open VSX vor dem Wechsel, da einige Microsoft-Erweiterungen fehlen."
     },
     "rev:code-server:v.good[0]": {
-      "h": "c82533d7cc49",
-      "t": "**Ihre VS-Code-Einstellungen und -Tastenkürzel werden übernommen.** Selbst gehosteter code-server behält kopierte Einstellungen und eigene Tastenkürzel über Neustarts hinweg bei (in Agent-Native nicht verifiziert)."
+      "h": "8a104a8d95b7",
+      "t": "**Sie können Ihre VS-Code-Einstellungen mitbringen.** Unsere funktionierten auch nach einem Neustart in selbst gehostetem code-server weiter. In der Version, die Sie hier installieren, haben wir den Umzug nicht getestet."
     },
     "rev:code-server:v.good[1]": {
       "h": "b706811ad377",
@@ -157,8 +157,8 @@
       "t": "Kopierte Einstellungen funktionierten"
     },
     "rev:code-server:compat.table.row[1].c[1]": {
-      "h": "92e7abddc77a",
-      "t": "**Kopierte VS-Code-Einstellungen und -Tastenkürzel werden in selbst gehostetem code-server übernommen.** Browser-Tabs können dennoch manche Tastenkürzel abfangen."
+      "h": "f3aad4bc9026",
+      "t": "**Sie können Ihre VS-Code-Einstellungen mitbringen.** Unsere funktionierten auch nach einem Neustart in selbst gehostetem code-server weiter. In der Version, die Sie hier installieren, haben wir den Umzug nicht getestet. Browser-Tabs können dennoch manche Tastenkürzel abfangen."
     },
     "rev:code-server:compat.table.row[2].c[0]": {
       "h": "cd9254f5aa7e",

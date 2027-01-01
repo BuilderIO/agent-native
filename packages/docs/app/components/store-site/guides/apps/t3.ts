@@ -59,7 +59,7 @@ export const t3: AppGuide = {
   originalLead: "/store-preview/guides/conductor/conductor-workspace.webp",
   hideOriginalGallery: true,
   headline: "When is T3 Code worth switching to?",
-  body: "**If you already edit local files in the ChatGPT app, you can keep doing that.** Try T3 Code when you want a separate copy for an experiment you can undo from the chat without touching earlier edits in that worktree.",
+  body: "**If you already edit local files in the ChatGPT app, you can keep doing that.** Try T3 Code when you want a separate copy for an experiment. If you don’t like the result, you can undo it from the chat and keep the edits you’d already made.",
   result:
     "**Already using Claude Code on desktop, Codex or OpenCode?** Keep your current app if one agent handles the job. Try T3 Code when you want to see which agent needs an answer without checking three windows.",
   snag: "Commit and pull request buttons can be turned on in Settings if you don’t see them.",
@@ -121,7 +121,7 @@ export const t3: AppGuide = {
         },
         {
           text: [
-            "**To undo a change, choose Edit from here on your original message, then Revert files too.** That rolls back the agent’s edits while keeping uncommitted changes made before that message. File undo only works in chats with their own worktree; in Current checkout, Revert files too is disabled.",
+            "**To undo a change, choose Edit from here on your original message, then Revert files too.** That rolls back the agent’s edits while keeping uncommitted changes made before that message. File undo only works in chats with their own worktree. In Current checkout, Revert files too is disabled.",
           ],
         },
         {
@@ -167,7 +167,7 @@ export const t3: AppGuide = {
       blocks: [
         {
           text: [
-            "**In a Git project, Shift-click several models in the picker.** Picking more than one switches to New worktree automatically so each model gets its own copy of the project and replies in its own thread. We verified the picker selection without sending a prompt.",
+            "**In a Git project, Shift-click several models in the picker.** Picking more than one switches to New worktree automatically. T3 Code’s guide says each model gets its own copy of the project and its own chat.",
           ],
         },
         {
@@ -220,7 +220,7 @@ export const t3: AppGuide = {
         },
         {
           text: [
-            "**Using ChatGPT signed out in a browser? Ask for code you can paste into your editor.** ChatGPT prompts you to upload a file by default, and signed-out browser chats reopen empty after a restart, so copy any code or notes you want to keep.",
+            "**Using ChatGPT signed out in a browser? Ask for code you can paste into your editor.** ChatGPT may ask you to upload the file. Copy anything you want to keep, because a signed-out chat can come back empty.",
           ],
         },
         {
@@ -247,7 +247,7 @@ export const t3: AppGuide = {
       blocks: [
         {
           text: [
-            "**Try your existing skills and tools in a new thread first.** Claude Code and Codex each read their own user and project settings inside T3 without an import, and project skills still run even if an MCP server is down. If a Codex project tool is missing, check whether you trust that folder in Codex.\n\n**To share an MCP tool between Claude Code and Codex, add it to T3 Code.** Tools configured only in Claude Code aren’t visible to Codex, whereas tools added in T3 work across both agents.\n\n**Open Settings → Tools → Found in your agents.** T3 Code lists MCP servers it finds in Claude Code and Codex. Choose Add to copy a connection without changing the original settings. You may need to sign in again or enter a key.",
+            "**Try your existing skills and tools in a new thread first.** Claude Code and Codex each read their own user and project settings inside T3 without an import. If a Codex project tool is missing, check whether you trust that folder in Codex.\n\n**To share an MCP tool between Claude Code and Codex, add it to T3 Code.** Tools configured only in Claude Code aren’t visible to Codex, whereas tools added in T3 work across both agents.\n\n**Open Settings → Tools → Found in your agents.** T3 Code lists MCP servers it finds in Claude Code and Codex. Choose Add to copy a connection without changing the original settings. You may need to sign in again or enter a key.",
           ],
         },
         {
@@ -436,7 +436,7 @@ export const t3: AppGuide = {
           cells: [
             "You can already review changes and give a session its own worktree.",
             "Open the same folder and choose Claude Code. Look for recent local sessions in the importer.",
-            "New Claude Code threads pick up existing skills and MCP tools without copying them. Desktop chat transfer wasn’t checked.",
+            "New Claude Code threads pick up existing skills and MCP tools without copying them. We haven’t tried moving a desktop chat.",
           ],
         },
         {
@@ -444,7 +444,7 @@ export const t3: AppGuide = {
           cells: [
             "Review uncommitted changes in the same app as your chats.",
             "Import a recent local thread to work alongside Claude Code. Resend attachments and check the instructions.",
-            "Editing an earlier message doesn’t roll back file edits, and Last Turn didn’t show the diff.",
+            "Editing an earlier message doesn’t roll back file edits, and Last Turn may not show what changed.",
           ],
         },
         {
@@ -452,7 +452,7 @@ export const t3: AppGuide = {
           cells: [
             "Link a project to a folder and edit files directly.",
             "Choose New worktree to try a change you can undo from the chat.",
-            "Edits apply directly to your folder with no built-in file restore control per reply.",
+            "Edits apply directly to your folder. We couldn’t find a way to restore files from a reply.",
           ],
         },
         {
@@ -460,7 +460,7 @@ export const t3: AppGuide = {
           cells: [
             "Ask for a short fix and choose where to paste it.",
             "Choose an agent to edit files directly. Paste any decisions you need from the chat.",
-            "Signed-out browser chats reopen empty after a restart, so copy any decisions before closing.",
+            "Copy anything you want to keep, because a signed-out browser chat can reopen empty.",
           ],
         },
         {
@@ -468,7 +468,7 @@ export const t3: AppGuide = {
           cells: [
             "You can change models and keep your tools in OpenCode.",
             "Sign in to OpenCode and enable it in Settings → Providers to see its work alongside other agents.",
-            "Runs inside T3 alongside other agents; switching agents mid-chat wasn’t checked.",
+            "Runs inside T3 alongside other agents. We haven’t tried switching agents mid-chat.",
           ],
         },
         {
@@ -476,14 +476,14 @@ export const t3: AppGuide = {
           cells: [
             "Each task gets its own project copy automatically.",
             "Choose New worktree in T3. Quit Conductor before continuing an imported Codex chat.",
-            "Imported Codex chats keep prompts, replies, model, folder and branch; running commands, interrupted status and effort settings stay behind.",
+            "Your messages, model, folder and branch should come across. A command that’s still running won’t.",
           ],
         },
       ],
       caption:
         "We haven’t timed the same desktop job in Claude Code, Codex or ChatGPT against T3 Code. The speed grade compares T3 Code with Conductor and Emdash on cloning, reopening and displaying a large file.",
     },
-    body: "**The compatibility grade measures hand edits saved in T3 Code’s Files editor**, not chat imports.\n\n**Check the first messages in an imported Conductor thread.** T3 Code can surface Conductor’s hidden instructions as your own messages and thread title, and you must quit Conductor before continuing an imported Codex chat.",
+    body: "**Small edits save cleanly.** That’s what the compatibility grade covers. It doesn’t cover importing chats.\n\n**Check the first messages in an imported Conductor thread.** T3 Code can surface Conductor’s hidden instructions as your own messages and thread title, and you must quit Conductor before continuing an imported Codex chat.",
     evidence: {
       label: "What T3 Code can import",
       href: "https://github.com/pingdotgg/t3code/blob/v0.1.18/docs/user/welcome-page.md",
@@ -518,7 +518,7 @@ export const t3: AppGuide = {
         text: "Undo and permission checks",
         href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/t3-code-vs-opencode/README.md",
       },
-      "\n\nWe used a free Conductor account for the speed test. On December 27, we also tried T3 Code’s history import in a fresh profile. The imported Codex chat remembered a code word from before the switch. We didn’t test Claude Code chats from Conductor or the transfer of a whole workspace. On December 29, we checked file undo and permission rules in T3 Code 0.1.18 with OpenCode 2.7.0 and Pi 1.12.0.\n\nFor the undo test, we used the packaged T3 Code 0.1.16 server and its interface in Chromium with GPT-6.3 Astra Medium. We put “Free delivery by Friday” in the worktree before the first checkpoint. After the agent restyled the card, restoring files matched all five original files byte for byte, including that uncommitted change. We used separate copies of that project in two modes of the ChatGPT app (26.1218.51550). In the Codex workspace with Astra Medium, Uncommitted showed the earlier edit alongside the redesign. We canceled Edit message without resending. In ChatGPT mode with 6.2 Sol Medium, we didn’t ask the model to reverse the edit. We didn’t verify file restoration in either mode.\n\nIn a separate task, T3 Code and the ChatGPT app’s Codex workspace both installed the same package and passed all three tests without asking us to approve a step. T3 used Full access. Codex used Approve for me and retried a network error. Both produced identical package files and lockfiles. In ChatGPT mode, the install failed on a network lookup and the folder stayed unchanged, even though the reply reported three passing tests. Claude Desktop’s Code tab hit the account’s weekly limit before either task started. We didn’t score or time these checks.\n\nFor the tool check, we used T3 Code 0.1.16’s local server, Claude Code 2.1.358 and Codex CLI 0.180.0. Scripted replies asked both clients to call a real read-only MCP tool. Both returned $37.52. In separate OpenCode 1.19.6 sessions, two live models used one OpenCode registration. We didn’t switch agents within a running chat.\n\nFor the saved edits, we used T3 Code 0.1.18 in Chromium on Ubuntu 24.04 and checked all 74 files across ten published npm projects. We added “Example ” at the start of each package.json description by hand without an AI agent, and every project kept only that edit.\n\nFor the separate ChatGPT example, we used a signed-out browser and a sample Git project. We pasted the answer into greeting.js and checked the diff. Only that file changed. Both the named and empty greetings worked before and after restarting. We didn’t run this edit in T3 Code, Claude Code or Codex. The instructions for those tools come from the linked guides.",
+      "\n\nWe used a free Conductor account for the speed test. On December 27, we also tried T3 Code’s history import in a fresh profile. The imported Codex chat remembered a code word from before the switch. We didn’t test Claude Code chats from Conductor or the transfer of a whole workspace. On December 29, we checked file undo and permission rules in T3 Code 0.1.18 with OpenCode 2.7.0 and Pi 1.12.0.\n\nFor the undo test, we used the packaged T3 Code 0.1.16 server and its interface in Chromium with GPT-6.3 Astra Medium. We put “Free delivery by Friday” in the worktree before the first checkpoint. After the agent restyled the card, restoring files matched all five original files byte for byte, including that uncommitted change. We used separate copies of that project in two modes of the ChatGPT app (26.1218.51550). In the Codex workspace with Astra Medium, Uncommitted showed the earlier edit alongside the redesign. We canceled Edit message without resending. In ChatGPT mode with 6.2 Sol Medium, we didn’t ask the model to reverse the edit. We didn’t verify file restoration in either mode.\n\nIn a separate task, T3 Code and the ChatGPT app’s Codex workspace both installed the same package and passed all three tests without asking us to approve a step. T3 used Full access. Codex used Approve for me and retried a network error. Both produced identical package files and lockfiles. In ChatGPT mode, the install failed on a network lookup and the folder stayed unchanged, even though the reply reported three passing tests. Claude Desktop’s Code tab hit the account’s weekly limit before either task started. We didn’t score or time these checks.\n\nFor the tool check, we used T3 Code 0.1.16’s local server, Claude Code 2.1.358 and Codex CLI 0.180.0. Scripted replies asked both clients to call a real read-only MCP tool. Both returned $37.52. In separate OpenCode 1.19.6 sessions, two live models used one OpenCode registration. We didn’t switch agents within a running chat.\n\nFor the saved edits, we used T3 Code 0.1.18 in Chromium on Ubuntu 24.04 and checked all 74 files across ten published npm projects. We added “Example ” at the start of each package.json description by hand without an AI agent, and every project kept only that edit. For multi-model selection, we Shift-clicked two models in the picker and confirmed New worktree was selected, without sending a prompt. Our project skill worked even when its MCP server was unavailable.\n\nFor the separate ChatGPT example, we used a signed-out browser and a sample Git project. We pasted the answer into greeting.js and checked the diff. Only that file changed. Both the named and empty greetings worked before and after restarting. We didn’t run this edit in T3 Code, Claude Code or Codex. The instructions for those tools come from the linked guides.",
     ],
     [
       "We compared the apps that manage the work. We didn’t grade the code written by the agents you connect.",

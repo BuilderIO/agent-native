@@ -57,8 +57,8 @@
       "t": "**VS Code (OSS)** 可以在 Agent-Native 中打开你的现有项目。切换前请先检查 Open VSX，因为缺少部分 Microsoft 扩展。"
     },
     "rev:code-server:v.good[0]": {
-      "h": "c82533d7cc49",
-      "t": "**你的 VS Code 设置和快捷键可以迁移过来。**自托管的 code-server 在重启后仍会保留复制过来的设置和自定义快捷键（未在 Agent-Native 内验证）。"
+      "h": "8a104a8d95b7",
+      "t": "**你可以迁移自己的 VS Code 设置。**我们的设置在自托管的 code-server 重启后依然有效。我们还没有在此处安装的版本中尝试此迁移。"
     },
     "rev:code-server:v.good[1]": {
       "h": "b706811ad377",
@@ -157,8 +157,8 @@
       "t": "复制的设置生效"
     },
     "rev:code-server:compat.table.row[1].c[1]": {
-      "h": "92e7abddc77a",
-      "t": "**复制的 VS Code 设置和快捷键可在自托管的 code-server 中延续生效。**浏览器标签页仍可能拦截部分快捷键。"
+      "h": "f3aad4bc9026",
+      "t": "**你可以迁移自己的 VS Code 设置。**我们的设置在自托管的 code-server 重启后依然有效。我们还没有在此处安装的版本中尝试此迁移。浏览器标签页仍可能拦截部分快捷键。"
     },
     "rev:code-server:compat.table.row[2].c[0]": {
       "h": "cd9254f5aa7e",

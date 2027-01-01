@@ -143,7 +143,7 @@ export const vsCode: GuideData = {
         id: "extensions",
         name: "Extension catalog",
         values: ["verified", "verified", "verified", "verified"],
-        note: "VS Code has by far the biggest catalog. VS Code (OSS) and Cursor both use Open VSX, and Zed has a catalog of its own. Signed-out extension search in Cursor can fail or ask you to sign in, though you can still install Open VSX extensions by ID (Live Share and Microsoft’s C/C++ tools aren’t there).",
+        note: "VS Code has by far the biggest catalog. VS Code (OSS) and Cursor both use Open VSX, and Zed has a catalog of its own. Sign in to Cursor before you look for extensions. Searching while signed out may not work.",
         sources: [
           "https://code.visualstudio.com/docs/configure/extensions/extension-marketplace",
           "https://coder.com/docs/code-server/FAQ",
@@ -180,7 +180,7 @@ export const vsCode: GuideData = {
         name: "Choice of AI models",
         values: ["verified", "verified", "verified", "partial"],
         tested: [3],
-        note: "VS Code and Zed let you switch models. For suggestions in VS Code (OSS), the free Twinny extension supports Mistral, DeepSeek and OpenRouter. Cursor’s free plan limits you to its own models; other companies’ models in its agent need a $30 monthly plan or higher on new individual plans, plus usage. Providers may charge for use.",
+        note: "VS Code and Zed let you switch models. For suggestions in VS Code (OSS), the free Twinny extension supports Mistral, DeepSeek and OpenRouter. Cursor’s free plan limits you to its own models. Other companies’ models in its agent need a $30 monthly plan or higher on new individual plans, plus usage. Providers may charge for use.",
         sources: [
           "https://code.visualstudio.com/docs/agent-customization/language-models",
           "https://docs.twinny.dev/providers/hosted-apis/",

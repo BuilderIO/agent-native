@@ -357,8 +357,8 @@
       "t": "Necesita un equipo que permanezca encendido"
     },
     "alt:conductor:compat.table.row[0].c[2]": {
-      "h": "f5b1652da02d",
-      "t": "**Los scripts de configuración se omiten cuando un agente crea la copia**, salvo que ese agente tenga Full access. Se pueden importar conversaciones recientes de Claude Code y Codex; cierra Conductor antes de continuar un chat de Codex sin terminar."
+      "h": "9b48e28af144",
+      "t": "**Los scripts de configuración se omiten cuando un agente crea la copia**, salvo que ese agente tenga Full access. Se pueden importar conversaciones recientes de Claude Code y Codex. Cierra primero Conductor antes de continuar un chat de Codex sin terminar."
     },
     "alt:conductor:compat.table.row[1].c[0]": {
       "h": "2cf711ed52f1",
@@ -413,8 +413,8 @@
       "t": "**La principal pérdida es Conductor Cloud**, que ejecuta agentes en un ordenador alojado en los planes de pago y permite a los usuarios Pro compartir espacios de trabajo (el trabajo en equipo en directo requiere un plan Team solo por invitación).\n\nNi T3 Code ni Emdash alojan ordenadores en la nube, así que ambas necesitan una máquina propia que permanezca encendida. En tu propia máquina, T3 Code ofrece casi todo gratis y Emdash iguala las copias separadas automáticas de Conductor."
     },
     "cmp:conductor:takeaway": {
-      "h": "7e1c70500456",
-      "t": "**Cámbiate a T3 Code** si usas Windows o Linux, tienes un móvil Android o necesitas varios repositorios en una misma tarea.\n\n**Cámbiate a Emdash** si quieres seguir trabajando de una forma parecida a como lo haces en Conductor. Cada tarea tiene su propia copia del proyecto, con los cambios y la solicitud de incorporación de cambios en una sola ventana. Es gratis en Mac, Windows y Linux.\n\n**Prueba OpenCode** si quieres cambiar de modelo dentro de un mismo agente manteniendo las mismas herramientas MCP. Abre una carpeta local existente con Add project, ya que OpenCode Desktop no tiene un comando integrado para clonar.\n\n**Quédate con Conductor** si quieres que los agentes trabajen en la nube sin tener que ocuparte de un servidor, o si ya te resulta cómodo su proceso desde la tarea hasta la solicitud de incorporación de cambios fusionada."
+      "h": "4044f0f6667b",
+      "t": "**Cámbiate a T3 Code** si usas Windows o Linux, tienes un móvil Android o necesitas varios repositorios en una misma tarea.\n\n**Cámbiate a Emdash** si quieres seguir trabajando de una forma parecida a como lo haces en Conductor. Cada tarea tiene su propia copia del proyecto, con los cambios y la solicitud de incorporación de cambios en una sola ventana. Es gratis en Mac, Windows y Linux.\n\n**Prueba OpenCode** si quieres cambiar de modelo dentro de un mismo agente manteniendo las mismas herramientas MCP. No encontramos ninguna forma de clonar un repositorio en OpenCode Desktop, así que clónalo primero y luego elige Add project.\n\n**Quédate con Conductor** si quieres que los agentes trabajen en la nube sin tener que ocuparte de un servidor, o si ya te resulta cómodo su proceso desde la tarea hasta la solicitud de incorporación de cambios fusionada."
     },
     "cmp:conductor:method": {
       "h": "818ee2a44244",

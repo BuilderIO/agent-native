@@ -569,8 +569,8 @@
       "t": "Cursor と Zed では、ファイルを指定せずにコードについて質問できます。エージェントがプロジェクト内を検索します。VS Code (OSS) では、検索はエージェント拡張機能が行います。"
     },
     "cmp:cursor:row:extensions.note": {
-      "h": "84515ae86dc4",
-      "t": "Cursor と VS Code (OSS) は Open VSX を使います。それははるかに大きいです。Zed には独自のカタログがあります。Cursor でサインアウトしたまま拡張機能を検索すると失敗したりサインインを求められたりすることがありますが、ID を指定すれば Open VSX の拡張機能をインストールできます（Live Share と Microsoft の C/C++ ツールはありません）。"
+      "h": "fcc8b90f334a",
+      "t": "Cursor と VS Code (OSS) は Open VSX を使います。それははるかに大きいです。Zed には独自のカタログがあります。拡張機能を検索する前に Cursor にサインインしてください。サインアウトした状態での検索は動作しない場合があります。"
     },
     "cmp:cursor:row:panels.note": {
       "h": "6086cfadf3d9",
@@ -581,8 +581,8 @@
       "t": "3つすべてでショートカットを変更できます。code-server を自分でホストする場合、ブラウザーが一部のショートカットを横取りする場合があります。Chrome にウェブアプリとしてインストールすると取り戻せます。"
     },
     "cmp:cursor:row:models.note": {
-      "h": "07f23b24b06b",
-      "t": "Cursor の無料プランは自社モデルのみに制限されており、新しい個人プランでは、Cursor のエージェントでの他のプロバイダーには月額 $30 の Premium と使用量が必要です。Cursor と VS Code (OSS) での提案については、無料の Twinny 拡張機能が Mistral、DeepSeek、OpenRouter に対応します。Zed も複数のプロバイダーに対応します。プロバイダーは使用に料金を取る場合があります。"
+      "h": "11f0aaec9d1b",
+      "t": "Cursor の無料プランは自社モデルのみに制限されています。新しい個人プランでは、Cursor のエージェントでの他のプロバイダーには月額 $30 の Premium と使用量が必要です。Cursor と VS Code (OSS) での提案については、無料の Twinny 拡張機能が Mistral、DeepSeek、OpenRouter に対応します。Zed も複数のプロバイダーに対応します。プロバイダーは使用に料金を取る場合があります。"
     },
     "cmp:cursor:row:rules.note": {
       "h": "4bcaaa54fd4b",

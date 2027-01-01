@@ -357,8 +357,8 @@
       "t": "需要一台持续运行的电脑"
     },
     "alt:conductor:compat.table.row[0].c[2]": {
-      "h": "f5b1652da02d",
-      "t": "**代理创建副本时会跳过设置脚本**，除非该代理拥有 Full access。近期的 Claude Code 和 Codex 对话可以导入；继续未完成的 Codex 对话前请先退出 Conductor。"
+      "h": "9b48e28af144",
+      "t": "**代理创建副本时会跳过设置脚本**，除非该代理拥有 Full access。近期的 Claude Code 和 Codex 对话可以导入。继续未完成的 Codex 对话前请先退出 Conductor。"
     },
     "alt:conductor:compat.table.row[1].c[0]": {
       "h": "2cf711ed52f1",
@@ -413,8 +413,8 @@
       "t": "**主要缺少的是 Conductor Cloud**。它会在付费套餐中让代理在托管电脑上运行，并允许 Pro 用户共享工作区（实时协作需要仅限受邀用户加入的 Team 套餐）。\n\nT3 Code 和 Emdash 都不提供托管云电脑，因此两者都需要你自己的电脑持续开机。在自己的电脑上使用时，T3 Code 几乎所有功能都免费提供，Emdash 则能自动创建相互独立的项目副本，与 Conductor 类似。"
     },
     "cmp:conductor:takeaway": {
-      "h": "7e1c70500456",
-      "t": "如果您使用 Windows 或 Linux、携带 Android 手机，或需要在一项任务中处理多个代码仓库，**请切换到 T3 Code**。\n\n如果您希望延续在 Conductor 中的大部分工作方式，**请切换到 Emdash**。每项任务都会获得一份独立的项目副本，修改内容和拉取请求都显示在同一个窗口中。它可在 Mac、Windows 和 Linux 上免费使用。\n\n如果想在单个智能体中切换模型并保留相同的 MCP 工具，可以**试试 OpenCode**。对于现有本地文件夹，请使用 Add project 打开，因为 OpenCode Desktop 没有内置克隆命令。\n\n如果您希望智能体在云端运行，无需维护服务器，或者 Conductor 从任务到合并拉取请求的流程已经符合您的需求，**请继续使用 Conductor**。"
+      "h": "4044f0f6667b",
+      "t": "如果您使用 Windows 或 Linux、携带 Android 手机，或需要在一项任务中处理多个代码仓库，**请切换到 T3 Code**。\n\n如果您希望延续在 Conductor 中的大部分工作方式，**请切换到 Emdash**。每项任务都会获得一份独立的项目副本，修改内容和拉取请求都显示在同一个窗口中。它可在 Mac、Windows 和 Linux 上免费使用。\n\n如果想在单个智能体中切换模型并保留相同的 MCP 工具，可以**试试 OpenCode**。我们在 OpenCode Desktop 中没有找到克隆仓库的方法，因此请先克隆仓库，再选择 Add project。\n\n如果您希望智能体在云端运行，无需维护服务器，或者 Conductor 从任务到合并拉取请求的流程已经符合您的需求，**请继续使用 Conductor**。"
     },
     "cmp:conductor:method": {
       "h": "818ee2a44244",

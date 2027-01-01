@@ -141,8 +141,8 @@
       "t": "**Vous pouvez modifier l’application elle-même.** Les mods peuvent aller plus loin que les extensions. L’un d’eux déplace, par exemple, vos fichiers ouverts dans une barre latérale consultable."
     },
     "alt:vs-code:app:code-server.rev.good[2]": {
-      "h": "c82533d7cc49",
-      "t": "**Vos paramètres et raccourcis VS Code sont repris.** code-server auto-hébergé conserve les paramètres copiés et les raccourcis personnalisés après un redémarrage (non vérifié dans Agent-Native)."
+      "h": "8a104a8d95b7",
+      "t": "**Vous pouvez importer vos paramètres VS Code.** Les nôtres fonctionnaient encore après un redémarrage dans code-server auto-hébergé. Nous n’avons pas essayé ce transfert dans la version que vous installez ici."
     },
     "alt:vs-code:app:code-server.rev.bad[0]": {
       "h": "c0bf775158c0",
@@ -513,8 +513,8 @@
       "t": "Depuis Open VSX"
     },
     "alt:vs-code:compat.table.row[0].c[2]": {
-      "h": "da73f32e977a",
-      "t": "**Les paramètres et raccourcis copiés depuis VS Code sont repris dans code-server auto-hébergé.** Python et Jupyter sont dans Open VSX."
+      "h": "1a06041b15a2",
+      "t": "**Vous pouvez importer vos paramètres VS Code.** Les nôtres fonctionnaient encore après un redémarrage dans code-server auto-hébergé. Nous n’avons pas essayé ce transfert dans la version que vous installez ici. Python et Jupyter sont dans Open VSX."
     },
     "alt:vs-code:compat.table.row[1].c[0]": {
       "h": "9d1eca48679d",
@@ -749,8 +749,8 @@
       "t": "VS Code, VS Code (OSS) et Zed vous permettent de choisir deux fichiers pour voir leurs différences. Dans Cursor, utilisez la commande intégrée Compare Active File With…."
     },
     "cmp:vs-code:row:extensions.note": {
-      "h": "e8fb3c9573eb",
-      "t": "VS Code possède de loin le plus grand catalogue. VS Code (OSS) et Cursor utilisent tous deux Open VSX, et Zed a son propre catalogue. La recherche d’extensions sans connexion dans Cursor peut échouer ou demander une connexion, mais vous pouvez toujours installer des extensions Open VSX par identifiant (Live Share et les outils C/C++ de Microsoft n’y figurent pas)."
+      "h": "28e9b24f54d9",
+      "t": "VS Code possède de loin le plus grand catalogue. VS Code (OSS) et Cursor utilisent tous deux Open VSX, et Zed a son propre catalogue. Connectez-vous à Cursor avant de rechercher des extensions. La recherche hors connexion peut ne pas fonctionner."
     },
     "cmp:vs-code:row:panels.note": {
       "h": "d005645f757f",
@@ -761,8 +761,8 @@
       "t": "Vous pouvez modifier les raccourcis dans VS Code, VS Code (OSS), Zed et Cursor. Si vous hébergez vous-même code-server, votre navigateur peut intercepter certains raccourcis. L’installer comme application web dans Chrome vous permet de les récupérer."
     },
     "cmp:vs-code:row:models.note": {
-      "h": "7d43c0bb2f84",
-      "t": "VS Code et Zed vous permettent de changer de modèle. Pour les suggestions dans VS Code (OSS), l’extension gratuite Twinny prend en charge Mistral, DeepSeek et OpenRouter. Le forfait gratuit de Cursor vous limite à ses propres modèles ; utiliser les modèles d’autres entreprises dans son agent nécessite un forfait mensuel de $30 ou plus sur les nouveaux forfaits individuels, ainsi que des frais d’utilisation. Les fournisseurs peuvent facturer l’utilisation."
+      "h": "9743079c14bc",
+      "t": "VS Code et Zed vous permettent de changer de modèle. Pour les suggestions dans VS Code (OSS), l’extension gratuite Twinny prend en charge Mistral, DeepSeek et OpenRouter. Le forfait gratuit de Cursor vous limite à ses propres modèles. Utiliser les modèles d’autres entreprises dans son agent nécessite un forfait mensuel de $30 ou plus sur les nouveaux forfaits individuels, ainsi que des frais d’utilisation. Les fournisseurs peuvent facturer l’utilisation."
     },
     "cmp:vs-code:row:agents.note": {
       "h": "06150becbaa7",

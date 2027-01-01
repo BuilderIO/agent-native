@@ -57,8 +57,8 @@
       "t": "**VS Code (OSS)** abre tus proyectos existentes en Agent-Native. Comprueba Open VSX antes de cambiarte, ya que faltan algunas extensiones de Microsoft."
     },
     "rev:code-server:v.good[0]": {
-      "h": "c82533d7cc49",
-      "t": "**Tus ajustes y atajos de VS Code se transfieren.** code-server autoalojado conserva los ajustes copiados y los atajos personalizados entre reinicios (no verificado dentro de Agent-Native)."
+      "h": "8a104a8d95b7",
+      "t": "**Puedes traer tus ajustes de VS Code.** Los nuestros siguieron funcionando tras un reinicio en code-server autoalojado. No hemos probado el traslado en la versión que instalas aquí."
     },
     "rev:code-server:v.good[1]": {
       "h": "b706811ad377",
@@ -157,8 +157,8 @@
       "t": "Los ajustes copiados funcionaron"
     },
     "rev:code-server:compat.table.row[1].c[1]": {
-      "h": "92e7abddc77a",
-      "t": "**Los ajustes y atajos copiados de VS Code se transfieren en code-server autoalojado.** Las pestañas del navegador aún pueden interceptar algunos atajos."
+      "h": "f3aad4bc9026",
+      "t": "**Puedes traer tus ajustes de VS Code.** Los nuestros siguieron funcionando tras un reinicio en code-server autoalojado. No hemos probado el traslado en la versión que instalas aquí. Las pestañas del navegador aún pueden interceptar algunos atajos."
     },
     "rev:code-server:compat.table.row[2].c[0]": {
       "h": "cd9254f5aa7e",

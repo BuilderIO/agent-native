@@ -569,8 +569,8 @@
       "t": "In Cursor und Zed können Sie Fragen zum Code stellen, ohne eine Datei anzugeben. Der Agent durchsucht das Projekt für Sie. In VS Code (OSS) übernimmt diese Suche eine Agent-Erweiterung."
     },
     "cmp:cursor:row:extensions.note": {
-      "h": "84515ae86dc4",
-      "t": "Cursor und VS Code (OSS) nutzen Open VSX, das deutlich größer ist. Zed hat einen eigenen Katalog. Die Erweiterungssuche in Cursor ohne Anmeldung kann fehlschlagen oder zur Anmeldung auffordern, Sie können Open-VSX-Erweiterungen jedoch weiterhin über die ID installieren (Live Share und Microsofts C/C++-Tools sind dort nicht vorhanden)."
+      "h": "fcc8b90f334a",
+      "t": "Cursor und VS Code (OSS) nutzen Open VSX, das deutlich größer ist. Zed hat einen eigenen Katalog. Melden Sie sich bei Cursor an, bevor Sie nach Erweiterungen suchen. Im abgemeldeten Zustand funktioniert die Suche unter Umständen nicht."
     },
     "cmp:cursor:row:panels.note": {
       "h": "6086cfadf3d9",
@@ -581,8 +581,8 @@
       "t": "Sie können die Tastaturkürzel in allen drei ändern. Wenn Sie code-server selbst hosten, fängt Ihr Browser vielleicht manche Kürzel ab. Die Installation als Web-App in Chrome gibt sie Ihnen zurück."
     },
     "cmp:cursor:row:models.note": {
-      "h": "07f23b24b06b",
-      "t": "Cursors kostenloser Tarif beschränkt Sie auf seine eigenen Modelle; bei neuen Einzeltarifen erfordern andere Anbieter im Cursor-Agenten Premium für $30 pro Monat plus Nutzung. Für Vorschläge in Cursor und VS Code (OSS) unterstützt die kostenlose Twinny-Erweiterung Mistral, DeepSeek und OpenRouter. Zed unterstützt auch mehrere Anbieter. Anbieter können die Nutzung berechnen."
+      "h": "11f0aaec9d1b",
+      "t": "Cursors kostenloser Tarif beschränkt Sie auf seine eigenen Modelle. Bei neuen Einzeltarifen erfordern andere Anbieter im Cursor-Agenten Premium für $30 pro Monat plus Nutzung. Für Vorschläge in Cursor und VS Code (OSS) unterstützt die kostenlose Twinny-Erweiterung Mistral, DeepSeek und OpenRouter. Zed unterstützt auch mehrere Anbieter. Anbieter können die Nutzung berechnen."
     },
     "cmp:cursor:row:rules.note": {
       "h": "4bcaaa54fd4b",

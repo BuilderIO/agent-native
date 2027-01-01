@@ -113,7 +113,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
         good: [
           "**You can work from a tablet if you host code-server yourself.** One developer used an iPad and keyboard on a long bus commute.",
           "**The app itself is yours to change.** Mods can go further than extensions. One moves your open files into a searchable sidebar, for example.",
-          "**Your VS Code settings and shortcuts carry over.** Self-hosted code-server keeps copied settings and custom shortcuts across restarts (not verified inside Agent-Native).",
+          "**You can bring your VS Code settings.** Ours still worked after a restart in self-hosted code-server. We haven’t tried the move in the version you install here.",
         ],
         bad: [
           "**Remote access takes setup.** If you host code-server yourself, you need to keep that computer on and control who can connect.",
@@ -393,7 +393,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Copyable" },
             { status: "partial", text: "From Open VSX" },
-            "**Copied VS Code settings and shortcuts carry over in self-hosted code-server.** Python and Jupyter are in Open VSX.",
+            "**You can bring your VS Code settings.** Ours still worked after a restart in self-hosted code-server. We haven’t tried the move in the version you install here. Python and Jupyter are in Open VSX.",
           ],
         },
         {

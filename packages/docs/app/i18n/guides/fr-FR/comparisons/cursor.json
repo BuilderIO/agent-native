@@ -569,8 +569,8 @@
       "t": "Dans Cursor et Zed, vous pouvez poser des questions sur le code sans indiquer de fichier. L’agent recherche dans le projet pour vous. Dans VS Code (OSS), cette recherche est assurée par une extension d’agent."
     },
     "cmp:cursor:row:extensions.note": {
-      "h": "84515ae86dc4",
-      "t": "Cursor et VS Code (OSS) utilisent Open VSX, qui est beaucoup plus grand. Zed a son propre catalogue. La recherche d’extensions sans connexion dans Cursor peut échouer ou demander une connexion, mais vous pouvez toujours installer des extensions Open VSX par identifiant (Live Share et les outils C/C++ de Microsoft n’y figurent pas)."
+      "h": "fcc8b90f334a",
+      "t": "Cursor et VS Code (OSS) utilisent Open VSX, qui est beaucoup plus grand. Zed a son propre catalogue. Connectez-vous à Cursor avant de rechercher des extensions. La recherche hors connexion peut ne pas fonctionner."
     },
     "cmp:cursor:row:panels.note": {
       "h": "6086cfadf3d9",
@@ -581,8 +581,8 @@
       "t": "Vous pouvez modifier les raccourcis dans les trois. Si vous hébergez vous-même code-server, votre navigateur peut intercepter certains raccourcis. L'installer en tant qu'application Web dans Chrome les rend."
     },
     "cmp:cursor:row:models.note": {
-      "h": "07f23b24b06b",
-      "t": "Le forfait gratuit de Cursor vous limite à ses propres modèles ; sur les nouveaux forfaits individuels, les autres fournisseurs dans l’agent de Cursor exigent Premium à $30 par mois plus l’utilisation. Pour les suggestions dans Cursor et VS Code (OSS), l’extension gratuite Twinny prend en charge Mistral, DeepSeek et OpenRouter. Zed prend également en charge plusieurs fournisseurs. Les fournisseurs peuvent facturer l’utilisation."
+      "h": "11f0aaec9d1b",
+      "t": "Le forfait gratuit de Cursor vous limite à ses propres modèles. Sur les nouveaux forfaits individuels, les autres fournisseurs dans l’agent de Cursor exigent Premium à $30 par mois plus l’utilisation. Pour les suggestions dans Cursor et VS Code (OSS), l’extension gratuite Twinny prend en charge Mistral, DeepSeek et OpenRouter. Zed prend également en charge plusieurs fournisseurs. Les fournisseurs peuvent facturer l’utilisation."
     },
     "cmp:cursor:row:rules.note": {
       "h": "4bcaaa54fd4b",

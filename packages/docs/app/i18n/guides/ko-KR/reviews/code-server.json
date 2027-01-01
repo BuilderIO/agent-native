@@ -57,8 +57,8 @@
       "t": "**VS Code (OSS)**는 기존 프로젝트를 Agent-Native에서 열어줍니다. 일부 Microsoft 확장 프로그램이 없을 수 있으므로 전환하기 전에 Open VSX를 확인하세요."
     },
     "rev:code-server:v.good[0]": {
-      "h": "c82533d7cc49",
-      "t": "**VS Code 설정과 단축키가 그대로 이어집니다.** 자체 호스팅 code-server는 재시작 후에도 복사한 설정과 사용자 지정 단축키를 유지합니다(Agent-Native 내부에서는 확인하지 않음)."
+      "h": "8a104a8d95b7",
+      "t": "**VS Code 설정을 그대로 가져올 수 있습니다.** 자체 호스팅 code-server에서 재시작한 뒤에도 저희 설정은 계속 작동했습니다. 여기서 설치하는 버전에서는 이 이전을 시도하지 않았습니다."
     },
     "rev:code-server:v.good[1]": {
       "h": "b706811ad377",
@@ -157,8 +157,8 @@
       "t": "복사한 설정이 작동함"
     },
     "rev:code-server:compat.table.row[1].c[1]": {
-      "h": "92e7abddc77a",
-      "t": "**자체 호스팅 code-server에서는 복사한 VS Code 설정과 단축키가 그대로 이어집니다.** 다만 브라우저 탭이 일부 단축키를 가로챌 수 있습니다."
+      "h": "f3aad4bc9026",
+      "t": "**VS Code 설정을 그대로 가져올 수 있습니다.** 자체 호스팅 code-server에서 재시작한 뒤에도 저희 설정은 계속 작동했습니다. 여기서 설치하는 버전에서는 이 이전을 시도하지 않았습니다. 브라우저 탭이 일부 단축키를 가로챌 수 있습니다."
     },
     "rev:code-server:compat.table.row[2].c[0]": {
       "h": "cd9254f5aa7e",

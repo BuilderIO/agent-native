@@ -357,8 +357,8 @@
       "t": "Benötigt einen eingeschalteten Rechner"
     },
     "alt:conductor:compat.table.row[0].c[2]": {
-      "h": "f5b1652da02d",
-      "t": "**Einrichtungsskripte werden übersprungen, wenn ein Agent die Kopie erstellt**, außer der Agent hat Full access. Neuere Unterhaltungen mit Claude Code und Codex lassen sich importieren; beenden Sie Conductor zuerst, bevor Sie einen unvollendeten Codex-Chat fortsetzen."
+      "h": "9b48e28af144",
+      "t": "**Einrichtungsskripte werden übersprungen, wenn ein Agent die Kopie erstellt**, außer der Agent hat Full access. Neuere Unterhaltungen mit Claude Code und Codex lassen sich importieren. Beenden Sie Conductor zuerst, bevor Sie einen unvollendeten Codex-Chat fortsetzen."
     },
     "alt:conductor:compat.table.row[1].c[0]": {
       "h": "2cf711ed52f1",
@@ -413,8 +413,8 @@
       "t": "**Am meisten fehlt Conductor Cloud**. Der Dienst führt Agents in kostenpflichtigen Tarifen auf einem gehosteten Computer aus und ermöglicht Pro-Nutzern, Arbeitsbereiche zu teilen. Live-Zusammenarbeit erfordert einen Team-Tarif, für den eine Einladung nötig ist.\n\nWeder T3 Code noch Emdash hostet Cloud-Computer. Beide benötigen daher einen eigenen Computer, der eingeschaltet bleibt. Auf Ihrem eigenen Computer deckt T3 Code fast alles kostenlos ab, und Emdash bietet wie Conductor automatische separate Projektkopien."
     },
     "cmp:conductor:takeaway": {
-      "h": "7e1c70500456",
-      "t": "**Wechseln Sie zu T3 Code**, wenn Sie Windows oder Linux nutzen, ein Android-Smartphone haben oder mehrere Repositories in einer Aufgabe brauchen.\n\n**Wechseln Sie zu Emdash**, wenn Sie möglichst ähnlich wie in Conductor weiterarbeiten möchten. Jede Aufgabe erhält eine eigene Projektkopie, und Änderungen sowie Pull Request sind in einem Fenster zu sehen. Die App ist kostenlos auf Mac, Windows und Linux.\n\n**Probiere OpenCode**, wenn du innerhalb eines einzigen Agenten zwischen Modellen wechseln und dabei dieselben MCP-Tools behalten willst. Öffne einen bestehenden lokalen Ordner mit Add project, da OpenCode Desktop keinen integrierten Klon-Befehl hat.\n\n**Bleiben Sie bei Conductor**, wenn Ihre Agenten in der Cloud laufen sollen, ohne dass Sie einen Server betreuen müssen, oder wenn Ihnen der Weg von der Aufgabe bis zum zusammengeführten Pull Request bereits zusagt."
+      "h": "4044f0f6667b",
+      "t": "**Wechseln Sie zu T3 Code**, wenn Sie Windows oder Linux nutzen, ein Android-Smartphone haben oder mehrere Repositories in einer Aufgabe brauchen.\n\n**Wechseln Sie zu Emdash**, wenn Sie möglichst ähnlich wie in Conductor weiterarbeiten möchten. Jede Aufgabe erhält eine eigene Projektkopie, und Änderungen sowie Pull Request sind in einem Fenster zu sehen. Die App ist kostenlos auf Mac, Windows und Linux.\n\n**Probiere OpenCode**, wenn du innerhalb eines einzigen Agenten zwischen Modellen wechseln und dabei dieselben MCP-Tools behalten willst. Wir fanden in OpenCode Desktop keine Möglichkeit, ein Repository zu klonen, klone es also zuerst und wähle dann Add project.\n\n**Bleiben Sie bei Conductor**, wenn Ihre Agenten in der Cloud laufen sollen, ohne dass Sie einen Server betreuen müssen, oder wenn Ihnen der Weg von der Aufgabe bis zum zusammengeführten Pull Request bereits zusagt."
     },
     "cmp:conductor:method": {
       "h": "818ee2a44244",
