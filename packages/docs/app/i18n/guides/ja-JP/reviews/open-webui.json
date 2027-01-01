@@ -65,8 +65,8 @@
       "t": "**チャットの途中でモデルを切り替えられます。** /model コマンドを使うと、新しいスレッドを始めずに、次の回答をするモデルを変更できます。"
     },
     "rev:open-webui:v.good[1]": {
-      "h": "a004f43bdc6a",
-      "t": "**オフラインでチャットできます。** ローカルモデルならチャットはパソコンに保存されます。ホスト型モデルには、送信した内容が届きます。"
+      "h": "f8f993aff9b2",
+      "t": "**オフラインでチャットできます。** ローカルモデルを使えばチャットはパソコンに保存されます。ホスト型モデルには、送信した内容が引き続き届きます。"
     },
     "rev:open-webui:v.good[2]": {
       "h": "eb93c04330e0",
@@ -93,8 +93,8 @@
       "t": "初期設定画面"
     },
     "rev:open-webui:method[0][2]": {
-      "h": "d96279b468c7",
-      "t": "では、最初の利用者に管理者アカウントの作成を求めます。私たちはオフラインの Linux サーバー上で作成しました。OpenAI Cookbook のレシピデータから 2 メッセージ構成のチャットを 10 件作成し、ChatGPT の conversations.json 形式で保存しました。Open WebUI 0.14.3 は Linux 上で 10 件すべてを読み込みました。保存されたタイトル、各チャットの 2 件のメッセージ、発言者、順序を確認しました。Linux の Chromium で行った別のテストでは、ファイル選択画面で架空のチャット 2 件を含む ZIP が非表示になりました。conversations.json を展開して読み込み、再読み込み後に両方のチャットを開きました。添付ファイルや ChatGPT へチャットを戻す操作はテストしていません。"
+      "h": "7b1afbb6838e",
+      "t": "では、最初の利用者に管理者アカウントの作成を求めます。私たちはオフラインの Linux サーバー上で作成しました。OpenAI Cookbook のレシピデータから 2 メッセージ構成のチャットを 10 件作成し、ChatGPT の conversations.json 形式で保存しました。Open WebUI 0.14.3 は Linux 上でサンプルチャット 10 件中 10 件を読み込みました。保存されたタイトル、各チャットの 2 件のメッセージ、発言者、順序を確認しました。Linux の Chromium で行った別のテストでは、ファイル選択画面で架空のチャット 2 件を含む ZIP が非表示になりました。conversations.json を展開して読み込み、再読み込み後に両方のチャットを開きました。添付ファイルや ChatGPT へチャットを戻す操作はテストしていません。ギャラリーのブリーフ引用チェックでは、回答と 13 行目のどちらもベンチを南壁から 2 メートルの位置に配置していました。"
     },
     "rev:open-webui:method[1][0]": {
       "h": "024f5c7f08c3",
@@ -121,7 +121,7 @@
       "t": "ChatGPT の履歴を Open WebUI に移せる？"
     },
     "rev:open-webui:compat.body": {
-      "h": "63b3ad24c3fe",
+      "h": "e4e531a0314d",
       "t": "どちらの方法でも、**画像と添付ファイルは別々に保存**してください。Open WebUI のエクスポートは、別の Open WebUI でも読み込めます。"
     },
     "rev:open-webui:compat.evidence": {
@@ -145,12 +145,12 @@
       "t": "知っておきたいこと"
     },
     "rev:open-webui:compat.table.row[0].c[0]": {
-      "h": "7e136b111e9e",
-      "t": "サンプルチャット10件中10件"
+      "h": "c9791640de5d",
+      "t": "テキストは引き継がれた"
     },
     "rev:open-webui:compat.table.row[0].c[1]": {
-      "h": "3ae98a566192",
-      "t": "確認したのは conversations.json のテキストだけです。"
+      "h": "4fa9961b87df",
+      "t": "conversations.json からタイトルとメッセージを取り込みます。添付ファイルは含まれません。"
     },
     "rev:open-webui:compat.table.row[1].c[0]": {
       "h": "e34d04022186",
@@ -265,7 +265,7 @@
       "t": "Open WebUIはプライベートに使えますか？"
     },
     "rev:open-webui:qa[1][1]": {
-      "h": "4ecc6e40d2e3",
+      "h": "ef09962e30d8",
       "t": "**どこで動かすかによって異なります。** アプリとローカルモデルを自分のパソコンで使えば、チャットをオフラインに保てます。ホスト型モデルには送信した内容が届き、共有サーバーの管理者がチャットを読める場合があります。"
     },
     "rev:open-webui:qa[1][2]": {
@@ -289,8 +289,8 @@
       "t": "ChatGPTのプランをOpen WebUIで使えますか？"
     },
     "rev:open-webui:qa[3][1]": {
-      "h": "6d54104f60a8",
-      "t": "**通常のチャットには使えません。** OpenAIのモデルを使うには開発者アカウントが必要で、料金はChatGPT Plusとは別にかかります。OpenAIのCodexエージェントとOpen WebUIのOpen Terminalアドオンを設定すれば、コーディングにはChatGPTのプランを使えます。"
+      "h": "78594c239d0b",
+      "t": "**通常のチャットには使えません。** OpenAI のモデルは開発者アカウント経由で動作し、料金は ChatGPT Plus とは別に請求されます。OpenAI の Codex エージェントと Open WebUI の Open Terminal アドオンを設定すれば、コーディングにはお使いのプランを利用できます。"
     },
     "rev:open-webui:qa[3][2]": {
       "h": "a5897d39b135",
@@ -301,8 +301,8 @@
       "t": "後からChatGPTに戻せますか？"
     },
     "rev:open-webui:qa[4][1]": {
-      "h": "17f0a0f51862",
-      "t": "**チャットはエクスポートできますが、ChatGPTにはインポートできません。** すべてのメッセージを含むファイルを取得できますが、画像や添付ファイルは含まれないため、別に保存してください。Open WebUIの別のインスタンスなら、そのファイルを読み込めます。"
+      "h": "782c67054a78",
+      "t": "**チャットは書き出せますが、ChatGPT にはインポートできません。** すべてのメッセージを含むファイルが得られますが、画像や添付ファイルは含まれないため別に保存してください。Open WebUI の別のコピーならそのファイルを読み込めます。"
     },
     "rev:open-webui:qa[4][2]": {
       "h": "0184e73ee6ff",
@@ -549,8 +549,8 @@
       "t": "Hacker News、2025 年"
     },
     "rev:open-webui:note:web-search": {
-      "h": "cc629f42bc8b",
-      "t": "Open WebUI では管理者がウェブ検索を有効にする必要があります。検索方法のひとつはキー不要です。ChatGPT ではウェブ検索がデフォルトで有効です。"
+      "h": "22782b65d2c6",
+      "t": "Open WebUI では管理者がウェブ検索を有効にする必要があります。検索オプションのひとつはキー不要です。ChatGPT ではウェブ検索がデフォルトで有効です。"
     },
     "rev:open-webui:note:ask-about-picture": {
       "h": "9ca5754a73a4",
@@ -569,8 +569,8 @@
       "t": "ChatGPT で会話中にライブ動画を使うには Plus が必要です。Open WebUI では、ビジョンモデルとカメラを共有し、静止画を送れます。"
     },
     "rev:open-webui:note:phone": {
-      "h": "7dfab90dd2bd",
-      "t": "ChatGPT には iPhone と Android のアプリがあります。Get でインストールされる Open WebUI のバージョンは、コンピューター上でのみ開きます。スマートフォンのブラウザーからは、自身で実行している別のサーバーに接続できます。"
+      "h": "a449c324733f",
+      "t": "ChatGPT には iPhone と Android のアプリがあります。ここでインストールする Open WebUI のバージョンは、コンピューター上でのみ開きます。スマートフォンのブラウザーからは、自身で実行している別のサーバーに接続できます。"
     },
     "rev:open-webui:note:group-chats": {
       "h": "cb2c9d147ee5",
@@ -629,8 +629,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:open-webui:story:documents.b[2].t[0]": {
-      "h": "788726ec0b8d",
-      "t": "引用を開くと、回答の横にソースが表示されます。ギャラリーのブリーフでは、回答も 13 行目も、ベンチは南壁から 2 メートルの位置にあると述べています。文書を横断して該当箇所をどれだけ確実に見つけられるかは、まだ測定していません。"
+      "h": "26a06afa397a",
+      "t": "引用を開くと回答の横にソースが表示されるため、ご自身で確認できます。大規模な文書群から該当箇所をどれだけ確実に探し出せるかは、まだ測定していません。"
     },
     "rev:open-webui:win.alt": {
       "h": "f12fc7585d69",
@@ -645,20 +645,20 @@
       "t": "ChatGPT からは何を引き継げますか？"
     },
     "rev:open-webui:story:bring-chats.b[0].t[0]": {
-      "h": "609e7a39a5ce",
-      "t": "**サンプルのチャット 10 件すべてで、タイトル、2 件のメッセージ、誰が何を言ったかが保持されていました。** メッセージの順序もそのままでした。ChatGPT のファイル形式でサンプルを作成し、Linux でインポートしました。"
+      "h": "13c85d0c50a0",
+      "t": "**ChatGPT のファイル形式で作成したサンプルチャットでは、タイトル、話者ラベル、メッセージ順序が保持されました。**"
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
-      "h": "acb204847c7a",
-      "t": "ChatGPT のエクスポートを解凍し、Settings → Data Controls → Import Chats から conversations.json を選びます。別のテストでは、ページを再読み込みしても、取り込んだチャットは2件とも残っていました。"
+      "h": "701b611f49fc",
+      "t": "ChatGPT のエクスポートを解凍し、Settings → Data Controls → Import Chats から conversations.json を選びます。ページを再読み込みした後も、取り込んだチャットはサイドバーに残っていました。"
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
       "h": "9d065c737d4d",
       "t": "Open WebUI では、インポートボタンの上に「Successfully imported 3 chats.」と表示されます"
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].detail": {
-      "h": "9c390b68ea2c",
-      "t": "3 件のチャットを別途インポートしたもの"
+      "h": "c701624ee98e",
+      "t": "エクスポートしたチャットをインポートする様子"
     },
     "rev:open-webui:story:models-and-tools.b[1].img[0].alt": {
       "h": "3f394ed4f161",
@@ -715,22 +715,6 @@
     "rev:open-webui:story:documents.b[4].t[0]": {
       "h": "b60c13011543",
       "t": "**検索では長いファイルの箇所を見逃すことがあります。** ドキュメント全体を送るには「ファイルをプリロード」を有効にする必要があり、テキスト全体がモデルのメモリに収まる必要があります。"
-    },
-    "rev:open-webui:story:models-and-tools.clip.alt": {
-      "h": "0f83bd1a4204",
-      "t": "Open WebUI 0.14.3 のチャットホームに llama3.2:3b モデルセレクターが表示され、/model と入力するとモデルリストが開き、qwen2.5:7b を選択すると同じチャットでセレクターが更新され、llama3.2:3b を再選択すると元のモデルに戻ります"
-    },
-    "rev:open-webui:story:bring-chats.clip.alt": {
-      "h": "0dca92dfbfa4",
-      "t": "Settings、Data Controls、Import Chats の経路で合成 ChatGPT 会話3件をインポートし、Garden watering schedule を開き、インポートしたチャットを削除するとクリーンなホームに戻る Open WebUI ホーム"
-    },
-    "rev:open-webui:story:documents.clip.alt": {
-      "h": "1b42d9af5ef7",
-      "t": "合成ファイル garden-handbook.md を添付し When should I water the tomatoes? と入力するとコンポーザーの横にレンダリングされたドキュメントプレビューペインが開き、ファイルを削除して入力をクリアするとクリーンなホームに戻る Open WebUI ホーム"
-    },
-    "rev:open-webui:story:another-try.clip.alt": {
-      "h": "703199df5f40",
-      "t": "合成 Garden Guide モデルを表示する Open WebUI 0.14.3 ホームで、When should I water the tomatoes? と尋ねると最初の回答が得られ、Regenerate で Suggest a change が開き、Try Again で Previous と Next の矢印付き 2/2 の2つ目の回答が生成され、戻ると 1/2 が表示され、チャットを削除するとクリーンなホームに戻ります"
     },
     "rev:open-webui:story:extra-setup.clip.alt": {
       "h": "436d70387991",

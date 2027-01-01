@@ -53,8 +53,8 @@
       "t": "NoteCraft erhält bei Funktionen die Note C. In Agent-Native schlug der Export unseres Notizbuchs über Send Page fehl, und der App fehlen Audioaufnahmen und Abschnittssperren.\n\nFehlerberichte zählen wir nicht zum Nutzer-Feedback, weil sie meist eingereicht werden, wenn etwas nicht funktioniert."
     },
     "rev:notecraft:desc": {
-      "h": "738a37003861",
-      "t": "Die Desktop-App von NoteCraft speichert Notizen in gewöhnlichen Ordnern. Wir haben fünf OneNote-Notizbücher übertragen und geprüft, was mit Bildern, Handschrift und Seitendaten passiert."
+      "h": "712aa68185f2",
+      "t": "Die Desktop-App von NoteCraft speichert Notizen in gewöhnlichen Ordnern. Sehen Sie, was einen Umzug von OneNote übersteht und wo Stiftmarkierungen und Exporte noch scheitern."
     },
     "rev:notecraft:v.intro": {
       "h": "416b308123db",
@@ -109,8 +109,8 @@
       "t": "In einem separaten Test haben wir den Text geprüft, den der Kommandozeilen-Importer von NoteCraft 0.0.44 unter Linux aus neun .one-Abschnitten und einem .onepkg-Notizbuchpaket in veröffentlichten Testsammlungen extrahiert hat. Alle zehn haben bestanden. Wir haben keine Kopien zurück an OneNote gesendet."
     },
     "rev:notecraft:method[1][0]": {
-      "h": "7b83a35117ec",
-      "t": "In einem separaten Mac-Test enthielten zwei der fünf Kursnotizbücher jeweils mehr als 1.000 Bilder. Wir haben die Stiftplatzierung auf zwei Seiten in einem Notizbuch geprüft."
+      "h": "c845e52ddd17",
+      "t": "In einem separaten Mac-Test wandelte der separate Importer 5 von 5 Kursnotizbüchern um und meldete fehlende Bilder oder Dateien in zwei von fünf Notizbüchern (zwei enthielten jeweils mehr als 1.000 Bilder). Wir prüften die Stiftplatzierung auf zwei Seiten in einem Notizbuch. Mit separat eingerichteter Texterkennung fand NoteCraft 0.0.44 ein Wort, das nur in einem Bild vorkam, nachdem es drei frühere Versionen des Bildes falsch gelesen hatte. In NoteCraft 0.0.42 in Agent-Native auf einem Mac stürzte Ink to Text beide Male ab."
     },
     "rev:notecraft:method[2][0]": {
       "h": "7d879367e397",
@@ -153,12 +153,12 @@
       "t": "Was Sie erwarten können"
     },
     "rev:notecraft:compat.table.row[0].c[0]": {
-      "h": "96d6b0cfe8ea",
-      "t": "5 von 5 konvertiert"
+      "h": "edda5b02946e",
+      "t": "Konvertiert, Medien prüfen"
     },
     "rev:notecraft:compat.table.row[0].c[1]": {
-      "h": "22cc498983e2",
-      "t": "Der Mac-Importer von NoteCraft markierte **fehlende Bilder oder Dateien** in zwei von fünf Notizbüchern, und Stiftstriche können etwa zwei Zeilen zu hoch sitzen."
+      "h": "fb4a7230d9f1",
+      "t": "Der Mac-Importer wandelte jedes von uns getestete Notizbuch um, meldete aber **fehlende Bilder oder Dateien** in einigen. Stiftstriche können etwa zwei Zeilen zu hoch sitzen."
     },
     "rev:notecraft:compat.table.row[1].c[0]": {
       "h": "12698ce1ea5c",
@@ -181,8 +181,8 @@
       "t": "Kann ich Notizen neben Bilder setzen?"
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.body": {
-      "h": "0a380ec20a6b",
-      "t": "**Sie können eine Beschriftung verschieben, ohne das Bild zu verschieben.** Das lässt Platz für eine Unterschrift unter einem Druck und einen Kommentar neben einem anderen.\n\nGetippte Notizen blieben dort, wo wir sie platzierten, selbst nach einem Neustart."
+      "h": "e8c7ff29ce4e",
+      "t": "**Sie können eine Beschriftung verschieben, ohne das Bild zu verschieben.** Das lässt Platz für eine Unterschrift unter einem Druck und einen Kommentar neben einem anderen.\n\nGetippte Notizen blieben nach einem Neustart dort, wo wir sie platzierten."
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.img[0].alt": {
       "h": "9659fad838c5",
@@ -217,8 +217,8 @@
       "t": "Kann ich seitenübergreifend suchen, ohne meine Stelle zu verlieren?"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "c5bef7f7d638",
-      "t": "**Suchergebnisse bleiben neben der offenen Seite.** Du kannst zwischen Treffern wechseln, ohne von vorn zu beginnen.\n\nNoteCraft 0.0.42 in Agent-Native konnte Text in unserem Bild nicht lesen, weil die Dateien fehlten, die seine Texterkennung benötigt.\n\nMit separat eingerichteter Texterkennung fand NoteCraft 0.0.44 die richtige Notiz über ein Wort, das nur in einem Bild vorkam. Es las drei frühere Versionen des Bildes falsch, sodass ein fehlendes Ergebnis eine Übereinstimmung nicht ausschließt."
+      "h": "6d7a05126f75",
+      "t": "**Suchergebnisse bleiben neben der offenen Seite.** Du kannst zwischen Treffern wechseln, ohne von vorn zu beginnen.\n\nDie Version in Agent-Native kann keinen Text in Bildern durchsuchen, weil die Dateien der Texterkennung fehlen.\n\nIn NoteCrafts eigener Desktop-App mit separat eingerichteter Texterkennung kann die Bildsuche Wörter in einem Bild finden, sie aber übersehen, wenn der Text schwer lesbar ist. Ein fehlendes Ergebnis schließt eine Übereinstimmung nicht aus."
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",
@@ -285,20 +285,20 @@
       "t": "NoteCraft unter „Apps & Mods“"
     },
     "rev:notecraft:note:open-onenote": {
-      "h": "2777e8814981",
-      "t": "NoteCraft 0.0.42 in Agent-Native konnte auf unseren Macs keine Dateien importieren. Die Dateiauswahl öffnete sich nie. Das separate Mac-Importwerkzeug von NoteCraft wandelte alle fünf Notizbücher um, markierte aber in zweien fehlende Bilder oder Dateien. Stiftstriche können etwa zwei Zeilen zu hoch sitzen."
+      "h": "9cf4e48d3edd",
+      "t": "NoteCraft in Agent-Native konnte keine Dateien importieren, weil sich die Dateiauswahl nie öffnete. Das separate Mac-Importwerkzeug von NoteCraft wandelte jedes von uns getestete Notizbuch um, meldete aber in einigen fehlende Bilder oder Dateien. Stiftstriche können etwa zwei Zeilen zu hoch sitzen."
     },
     "rev:notecraft:note:take-out": {
       "h": "858e34721f50",
       "t": "Für den Webexport von OneNote ist ein persönliches OneDrive-Notizbuch erforderlich. Die eigene Desktop-App von NoteCraft speichert Seiten in Ordnern, aber Send Page konnte in Agent-Native kein Notizbuch exportieren."
     },
     "rev:notecraft:note:ink-to-text": {
-      "h": "a8ab3934e71a",
-      "t": "Die Auswahl von „Ink to Text“ brachte NoteCraft 0.0.42 in Agent-Native auf einem Mac beide Male zum Absturz. Unsere gespeicherten Stiftstriche blieben erhalten, wurden aber nicht in Text umgewandelt."
+      "h": "43ed59b774f0",
+      "t": "Die Auswahl von „Ink to Text“ brachte NoteCraft in Agent-Native auf einem Mac bei jedem Versuch zum Absturz. Gespeicherte Stiftstriche blieben erhalten, wurden aber nicht in Text umgewandelt."
     },
     "rev:notecraft:note:search-pictures": {
-      "h": "9392d298ef7a",
-      "t": "NoteCraft 0.0.42 in Agent-Native konnte keinen Text in unserem Bild lesen, weil die Dateien fehlten, die sein Textleser benötigt."
+      "h": "6aec8f68026a",
+      "t": "NoteCraft in Agent-Native kann keinen Text in Bildern lesen, weil die Dateien für die Texterkennung fehlen."
     },
     "rev:notecraft:note:password": {
       "h": "f142642f7060",
@@ -389,8 +389,8 @@
       "t": "**Behalten Sie das ursprüngliche Notizbuch.** Der separate Importer von NoteCraft wandelt OneNote-Abschnitte um, aber wir haben keinen Weg gefunden, ein bearbeitbares Notizbuch zurückzusenden."
     },
     "rev:notecraft:note:history": {
-      "h": "a71b92c3a1a8",
-      "t": "In NoteCraft 0.0.42 in Agent-Native überlebten unsere Änderungen einen Neustart, aber Page Versions listete nur die aktuelle Seite auf. Wir konnten keine frühere Kopie wiederherstellen."
+      "h": "58368d93e65e",
+      "t": "In Agent-Native überlebten Änderungen einen Neustart, aber Page Versions listete nur die aktuelle Seite auf, sodass wir keine frühere Kopie wiederherstellen konnten."
     },
     "rev:notecraft:slides[3].alt": {
       "h": "0c262936e6f7",
