@@ -57,8 +57,8 @@
       "t": "Univer Sheets integra una hoja de cálculo gratuita en tu aplicación web, con fórmulas, ordenación, filtros, comentarios y reglas de color. Los archivos de Excel, los gráficos y la edición en tiempo real son funciones de pago, desde $99 al mes."
     },
     "rev:univer:v.intro": {
-      "h": "72287ed53945",
-      "t": "**Univer Sheets** te permite incluir una hoja de cálculo interactiva en tu sitio web de forma gratuita. Las descargas de Excel y los gráficos tienen un coste adicional."
+      "h": "f01844d950c1",
+      "t": "Pon un presupuesto en tu sitio web con **Univer Sheets** y los clientes podrán cambiar las cantidades y ver el total. Esa parte es gratis. ¿Cuánto costará dejar que lo descarguen como archivo de Excel?"
     },
     "rev:univer:v.good[0]": {
       "h": "0b20bb5c386a",
@@ -149,8 +149,8 @@
       "t": "Se pegó en celdas separadas"
     },
     "rev:univer:compat.table.row[1].c[1]": {
-      "h": "e5652ab291dc",
-      "t": "Pegamos una pequeña lista inventada y cada valor quedó en su propia celda."
+      "h": "439779846c7f",
+      "t": "Para una lista pequeña, puedes pegar los valores en la hoja gratuita sin importar el libro."
     },
     "rev:univer:compat.table.row[2].c[0]": {
       "h": "91bfd82ecb8b",

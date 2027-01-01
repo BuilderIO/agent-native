@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:midjourney:lead": {
-      "h": "bf276a71269c",
-      "t": "ComfyUI 的 PNG 能**带回造出它的步骤**。 去掉工作流数据，就只剩图片。"
+      "h": "2274b6c2488d",
+      "t": "你可以把最喜欢的 Midjourney 提示词拿到免费图片生成器里试试。**同样的文字**会给出同样的画面吗？"
     },
     "alt:midjourney:quickTake": {
       "h": "f8a07cc8f51a",
@@ -453,8 +453,8 @@
       "t": "PNG 可附带流程配方"
     },
     "alt:midjourney:compat.table.row[1].c[2]": {
-      "h": "82aee576c241",
-      "t": "将在 ComfyUI 中生成的 PNG 拖回画布即可重新打开其步骤。**运行这些步骤仍需要相应的模型和插件。**"
+      "h": "a1ffbf985cf8",
+      "t": "将在 ComfyUI 中生成的 PNG 拖回画布即可重新打开其步骤。如果工作流数据已被去掉，你只能得到图片。**运行这些步骤仍需要相应的模型和插件。**"
     },
     "alt:midjourney:cred[0].text": {
       "h": "7a88fc80f62f",
@@ -533,8 +533,8 @@
       "t": "计时方法和每次运行记录"
     },
     "cmp:midjourney:gridIntro": {
-      "h": "04535f86e43a",
-      "t": "**Midjourney 无需在本地设置。**这三款应用都能根据文字生成图片，也能编辑图片的局部。\n\nInvokeAI 让您更容易在自己的电脑上开始使用，ComfyUI 则可以让您将同一套步骤用于另一张图片。"
+      "h": "143f6c25dc54",
+      "t": "**Midjourney 无需在本地设置。**这三款应用都能根据文字生成图片，也能编辑图片的局部。\n\nInvokeAI 让您更容易在自己的电脑上开始使用，ComfyUI 则可以让您将同一套步骤用于另一张图片。\n\n**更换之前，先试一个你熟悉的提示词。** 同样的文字可能会生成不同的图片。在一次使用影棚照片提示词的盲评中，AI 评审更常在 Midjourney 的图片里看到影棚效果，更常在使用 SDXL Base 的 InvokeAI 图片里看到柔和的窗光。"
     },
     "cmp:midjourney:takeaway": {
       "h": "2455f13f59b9",

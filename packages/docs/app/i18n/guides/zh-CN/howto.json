@@ -1,4 +1,11 @@
 {
+  "groups": {
+    "agents": "AI 编程",
+    "editors": "终端和代码编辑器",
+    "files": "PDF、照片和设计文件",
+    "diagrams": "图表和笔记",
+    "media": "音频和视频"
+  },
   "editPsd": {
     "title": "如何在没有 Photoshop 的情况下打开 PSD 文件",
     "description": "在 Mac 上或浏览器中查看 PSD 文件。要修改文字，请在 PhotoCraft 中找到可编辑的图层，替换文字，再保存一份保留图层的副本。",
@@ -94,7 +101,7 @@
     "exportAlt": "重新打开的 SVG 中可以看到红色的太阳、两侧山坡和白色留边",
     "exportCaption": "在这个 SVG 中，白色背景是一个独立的形状。",
     "edges": "选择 @exportsvg。在 SVG Options 中点击 @ok，换个文件名保存。在浏览器中打开文件。如果边缘缺了一部分，请将整个设计放进画板内，再次导出。放大查看直线边缘。描摹可能会留下细小的凹凸，画板上的空白也会保留在 SVG 中。",
-    "verify": "要确认形状可以编辑，请用文本编辑器打开 SVG。@finished 包含三条路径，没有嵌入图像。你可以用 @original 试着做同样的修改。",
+    "verify": "用文本编辑器打开 SVG，搜索 <path 找到可编辑的轮廓。搜索 <image 看看文件里是否也包含图片。@finished 有三条路径，没有内嵌图片。你可以在 @original 上试同样的修改。",
     "detailed": "VectorCraft 如何处理细节丰富的图像",
     "alternatives": "比较 Illustrator 的替代工具",
     "finished": "完成后的 SVG",
@@ -102,7 +109,7 @@
   },
   "vsSnippets": {
     "title": "如何在 VS Code 中创建和使用代码片段",
-    "description": "将重复输入的代码保存为片段。输入 rcmp 即可插入 React 组件，按 Tab 填写需要变化的部分。输入名称时，其他位置的名称会同步更新。",
+    "description": "把重复的代码存成片段。输入 rcmp，按回车，就能得到整个 React 组件。给它起一次名，名字会在所有地方更新。",
     "create": "1. 创建项目代码片段",
     "fileCaption": "为当前打开的项目创建代码片段文件。",
     "project": "在 Visual Studio Code 中打开一个已有的 React 和 TypeScript 项目。项目需要包含 React、类型定义和 JSX 配置。",
@@ -118,7 +125,7 @@
     "expand": "在源代码文件夹中新建一个 TSX 文件，例如 `PriceCard.tsx`。输入 `rcmp`，选择 **React TypeScript Component** 并按 `Enter`。如果没有出现建议，请按 `Ctrl+Space`。",
     "example": "例如，输入 `PriceCard`，按 `Tab`，输入 `heading`，再按 `Tab` 并输入 `article`。检查结束标签是否也随之更改。",
     "finish": "如果出现标签建议，请按 `Escape` 关闭，然后按 `Tab` 移到标题下方。在那里输入 `<p>Starter plan</p>` 并保存。",
-    "troubleshooting": "如果找不到 `rcmp`，请检查语言模式是否为 `TypeScript React`，并确认打开的是包含该片段的项目。",
+    "troubleshooting": "如果缺少 `rcmp`，请检查语言模式是否为 `TypeScript React`，并确认打开的是包含该片段的项目。如果建议里还是没有，删掉前缀，从命令面板运行 **Insert Snippet**。选择 **React TypeScript Component**。",
     "adapt": "要制作自己的片段，请设置简短的 `prefix`，将常用代码行放在 `body` 中。给重复的值分配相同的编号，这样只需输入一次。",
     "syntax": "VS Code 代码片段语法",
     "compare": "比较 VS Code 替代工具",
@@ -148,7 +155,7 @@
       "caption": "Budget 是第 4 页，只有这一页的缩略图应高亮显示。",
       "text1": "在 PdfCraft 中点击 **+ Open…**，选择 PDF。",
       "text2": "点击左侧的 **Organize pages**，选中要删除的页面。如果还有其他缩略图高亮显示，请点击取消选中。",
-      "text3": "在练习文件中，确认只有 **Budget** 带勾和蓝色边框，**Pages selected** 显示 4。"
+      "text3": "在练习文件中，只有 **Budget** 应该带勾和蓝色边框。**Pages selected** 下面的 4 是页码。你只删一页。"
     },
     "step2": {
       "heading": "2. 删除所选页面",
@@ -198,7 +205,7 @@
     "step5": {
       "heading": "5. 检查保存的答案",
       "caption": "在“预览”中检查四个答案和三个复选框。",
-      "text1": "在 Mac 上打开“预览”，按 **Command+O**，选择已保存的副本并点击 **Open**。",
+      "text1": "在 PDF 阅读器里重新打开保存的副本。在 Mac 上打开预览，按 **Command+O**，选择保存的副本并点击 **Open**。",
       "text2": "逐项读完答案，核对日期和每个勾号。如有遗漏，发送前请回到 PdfCraft 补全。"
     },
     "preview": "在 Mac 上，你可以在“预览”中填写表单。先选择 **文件 → 复制**，这样能留一份空白副本，再点击某个字段并输入。如果无法输入，请点击 **显示表单填充工具栏** 并添加文本框。完成后保存副本。",
@@ -338,7 +345,7 @@
     "testWhy": "针对单个文件的命令能快速验证修改，也不会卡在监听模式。",
     "rootTarget": "根目录的 CLAUDE.md",
     "rootRole": "每次会话都要用到的仓库通用命令、入口和易错点。",
-    "localRole": "由 Git 忽略的个人沙盒网址、测试数据或本机特有的注意事项。",
+    "localRole": "在把个人沙盒 URL、测试数据或本机怪癖存进去之前，先把 CLAUDE.local.md 加到 .gitignore。",
     "rulesRole": "在前置元数据中用 paths: 指定目录或 glob 匹配规则（也可用子目录的 CLAUDE.md），按需加载。",
     "skillsRole": "多步骤工作流和参考手册，按需加载或用 /<name> 调用。",
     "hooksTarget": "钩子（.claude/settings.json）或 CI",
@@ -346,7 +353,7 @@
     "license": "@license 许可证",
     "lead": "把 Claude 无法从代码中推断出的命令、特殊约定和易错点写进简短的 @file。省去目录介绍、代码检查规则和为旧模型写的全大写警告。",
     "start": "从项目专用指令开始",
-    "template": "把 @file 起始模板复制到仓库根目录，再替换成自己的命令和路径。",
+    "template": "更想从头手动开始？把 @file 起始模板复制到仓库根目录，换成你自己的命令和路径。如果已经有草稿，只复制你需要的行。",
     "tests": "**准确的命令：** 快速测试单个文件的方法，以及监听模式的注意事项。",
     "exemplar": "**示范文件与旧目录：** 指出一个可参考的文件和一个应跳过的冻结目录，并说明*原因*。",
     "hidden": "**隐藏的陷阱：** 零停机迁移规则和本地模拟服务的前提条件。",
@@ -366,7 +373,7 @@
     "share": "多个工具共用一份 AGENTS.md",
     "automatic": "从 Claude Code v2.1.277 起，如果工作目录及其所有上级目录都没有 @file、@project 或 @personal，Claude 就会直接读取 @agents 和 @nested。",
     "openCodeMods": "@opencode 也会读取同一个 @agents 文件。通过 Agent-Native，你可以让自己的智能体定制 OpenCode，或试试 @reviewmod 和 @bookmarks 等社区模组。",
-    "warning": "在默认设置 @either 下，添加 @personal 会阻止加载 @agents。要同时加载两者，请打开 @config，将 @setting 设为 @both，或在 @file 中导入 @include。",
+    "warning": "在默认设置 @either 下，添加 @personal 会阻止加载 @agents。打开 @config，把 @setting 设为 @both 就能同时加载两者。你也可以从 @file 导入 @include。设置缺失时就用这个导入。",
     "verify": "**确认加载：** 在项目根目录启动 @claude，输入 @context 并查看 @files。",
     "missing": "**缺少文件：** 检查 @pwd，核对 @file 或 @project 的拼写，运行 @memorycommand 查看完整路径。",
     "scoped": "**限定范围的文件：** 子目录中的文件和 @paths 规则要等 Claude 打开匹配文件后才会出现。",
@@ -386,6 +393,7 @@
   },
   "rawExport": {
     "title": "如何将 RAW 照片转换为原尺寸 JPEG",
+    "photos": "RAW 照片已经在 Mac 的“照片”应用里了？那就不需要别的工具。选中照片，选择**文件 → 导出 → 导出3张照片…**，其中的 3 会显示为你选中的张数。把**照片种类**设为 **JPEG**。如果看不到**大小**，点按“照片种类”旁边的箭头，然后选择**全尺寸**。不要选**导出未修改的原片**，那样得到的还是 RAW 文件。",
     "description": "LightCraft 是一款免费开源的照片编辑器，可以将多张 RAW 照片批量导出为 JPEG，并保留原始尺寸。",
     "step1": {
       "heading": "1. 导入 RAW 文件",
@@ -506,8 +514,8 @@
     "defineCaption": "一个工作区可以注册多个 Webhook 端点。",
     "connect": "2. 连接相关的表",
     "relationship": "为每对相关的表写一行关系语句。例如要记录重试，每次尝试各占一行，并关联到相应的端点。",
-    "append": "在 @code 最后一个右花括号下方添加以下代码。每次尝试的 @id 不同，@eid 不变。在最后一对花括号中加入 @retry，看看图中是否多了一行。",
-    "download": "下载完整的 Mermaid 源文件",
+    "append": "在 @code 最后一个右花括号下方添加下一个区块。同一端点的重试共用一个 @eid，但每次尝试都有自己的 @id。在最后一对花括号里新建一行加入 @retry，在预览中找新的那一行。",
+    "download": "添加 retry_number 前先下载三表示例",
     "connectCaption": "第三个表自动出现在端点表下方。",
     "preview": "3. 在 Markdown 中预览图表",
     "fences": "在支持 Mermaid 的 Markdown 编辑器中，在图表上下各写一行，分别是 @begin 和 @end。预览时两行之间的文本就会显示为图表。",
@@ -529,7 +537,7 @@
     "lead": "从昨天结束的地方继续。设置好记录决策、待解问题和下次实验的模板，以后只需一个命令就能打开今天的笔记。",
     "choose": "1. 选择可重复使用的笔记",
     "question": "保留仓库中每日模板的原有内容，在 @questions 下添加一个问题，例如“还有什么阻碍发布？”",
-    "create": "如果还没有模板，可以新建一篇记录决策、问题和实验的笔记，或将 @md 以新名称保存到模板文件夹。已关联模板可跳到第 4 步。",
+    "create": "还没有模板？如果没有模板文件夹，就在你的保险库里建一个。在该文件夹中，为决策、问题和实验新建一篇笔记，或把 @md 以空闲名称保存。每日模板已连接的话，跳到第 4 步。",
     "yaml": "在笔记源文件的属性区用双引号括住日期占位符，这样填入日期之前 YAML 也有效。",
     "folder": "2. 选择模板文件夹",
     "plugins": "在 @plugins 中启用内置的 @templates 和 @daily。在 @folder 中选择原有文件夹。",
@@ -565,7 +573,7 @@
     "source": "打开 @editor，把左侧 @code 中的示例替换为你的代码或下面的结账示例。不要加 Markdown 反引号。预览显示在右侧。",
     "arrows": "在 @arrow 中，Customer 向 Store 发送消息，冒号后是箭头标签。从上到下看四个箭头，虚线箭头表示回复。",
     "previewCaption": "Customer、Store 和 Payment 各有一条竖线。",
-    "edit": "2. 编辑图表并观察预览",
+    "edit": "2. 编辑一条消息或显示两种结果",
     "rename": "编辑消息，观察预览变化。试试将 @submit 改为 @place。完成后可直接跳到第 3 步。",
     "branch": "要显示两种结果，请用下方代码替换最后两条回复。@alt 表示第一种情况，@else 表示另一种。两种情况会被框在一起。若图表消失，请检查末尾的 @endword。",
     "editCaption": "付款成功时商店发送收据，否则要求换卡。",
@@ -573,7 +581,7 @@
     "save": "打开左下角的 @actions，点击 @svg，选择文件夹并点击 @save。另存文本以便后续编辑。",
     "exportCaption": "在 Actions 中选择 SVG 并保存图表。",
     "verify": "检查保存的图表",
-    "check": "在浏览器中打开 SVG。如果标签显示不全，请放大窗口或缩小页面。检查示例中的三个参与者。消息 3 和 4 表示批准，5 和 6 表示拒绝。每次结账只发生其中一种情况。",
+    "check": "在浏览器中打开 SVG。如果标签被截断，放大窗口或缩小页面。确认三个参与者都可见。原始结账流程有四个箭头。如果两种结果都加了，找六个。消息 3–4 表示批准，5–6 表示拒绝。每次结账只会出现其中一组。",
     "verifyCaption": "保存的图表包含六个箭头和两种付款结果。",
     "download": "下载完整示例",
     "syntax": "Mermaid 时序图语法"
@@ -589,7 +597,7 @@
     "upload": "在 drawDB 空白图表中选择 @importsql，再选择 @upload。点击上传区域，选择架构文件（示例为 @example），点击 @import。缩小视图并拖动表头，分开各表以显示连线。",
     "loadCaption": "示例有三个表和两组关系。",
     "trace": "2. 追踪外键",
-    "follow": "点击从 @customerid 到 @customer 的线查看下单人。然后从 @orderid 找到 @order。@single 表示一个订单，@multiple 表示可包含多项明细。",
+    "follow": "点击从 @customerid 到 @customer 的线，看看哪些列把每笔订单和客户连起来。然后从 @orderid 跟到 @order。@single 表示一笔订单，@multiple 表示可以有很多明细。",
     "missing": "缺少连线？检查 @orders 和 @items 中的 @foreign 子句。仅凭列名无法定义关系。",
     "traceCaption": "选中的线变为蓝色。",
     "share": "3. 保存并分享图表",

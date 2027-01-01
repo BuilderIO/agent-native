@@ -28,20 +28,22 @@ export default function Page() {
         src={media + "/B01-1"}
         caption="In slug-kit, the second folder is slug-kit-fix and the branch is fix/collapse-hyphens."
       >
-        <p>Run these commands at your repository root:</p>
+        <p>
+          Run these commands at your repository root. The practice project uses{" "}
+          <code>main</code>. In your own repo, choose an unused branch name and
+          folder and replace <code>main</code> with your base branch.
+        </p>
+        <p>
+          Use <code>HEAD</code> to include all commits on your current branch,
+          or run <code>git fetch</code> first and use a remote branch such as{" "}
+          <code>origin/release</code> for an independent fix.
+        </p>
         <TaskCode name="init" />
         <p>
           Look for both paths in the list. <code>-b</code> creates{" "}
           <code>fix/collapse-hyphens</code> in a second folder,{" "}
-          <code>../slug-kit-fix</code>. Choose unused names and use them
-          throughout. Staged changes, edits and untracked files stay in the
-          original folder.
-        </p>
-        <p>
-          The example starts from <code>main</code>. Replace it with your base
-          branch. Use <code>HEAD</code> to include all commits on your current
-          branch, or run <code>git fetch</code> first and use a remote branch
-          such as <code>origin/release</code> for an independent fix.
+          <code>../slug-kit-fix</code>. Use your chosen names throughout. Staged
+          changes, edits and untracked files stay in the original folder.
         </p>
       </TaskStep>
       <TaskStep

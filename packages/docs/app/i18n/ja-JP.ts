@@ -1866,7 +1866,7 @@ const jaJP = {
       "何度も繰り返す仕事を選ぶか、{{articles}}でテンプレートや使い方を探してください。",
     articles: "記事",
     articlesIntro:
-      "AI エージェントと進める、繰り返し発生する仕事のためのガイドと解説。",
+      "AI コーディングツールでの実験と、毎週行う会議・レポート・スライド作成を段階的に助けるガイドです。",
     articleCount_other: "{{count}} 件の記事",
     copyPage: "ページをコピー",
     enlargeImage: "画像を拡大",

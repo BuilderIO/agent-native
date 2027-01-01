@@ -1859,7 +1859,8 @@ const enUS = {
     useCasesIntro:
       "Pick the job you do again and again, or browse the {{articles}} for templates and how-tos.",
     articles: "Articles",
-    articlesIntro: "Guides and explainers for recurring work with AI agents.",
+    articlesIntro:
+      "Experiments with AI coding tools, and step-by-step help with the meetings, reports and decks you do every week.",
     articleCount_one: "{{count}} article",
     articleCount_other: "{{count}} articles",
     copyPage: "Copy page",

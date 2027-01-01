@@ -23,7 +23,7 @@ export const univer: AppGuide = {
     "**Put a spreadsheet inside your own app** for free, even if you sell it. Budget for a paid plan if customers need Excel files, charts, PivotTables or live editing.",
   verdict: {
     intro:
-      "**Univer Sheets** lets you put an interactive spreadsheet on your website for free. Excel downloads and charts cost extra.",
+      "Put a quote on your website with **Univer Sheets** and customers can change the quantities and watch the total. That part is free. What will it cost to let them download it as an Excel file?",
     good: [
       "**It works inside your own page.** Developers can embed a spreadsheet in a web page and choose where to save the data.",
       "**The core is free, even in a product you sell.** That covers formulas, sorting, filtering, comments and color rules.",
@@ -231,7 +231,7 @@ export const univer: AppGuide = {
           app: "Small list, cells copied by hand",
           cells: [
             { status: "verified", text: "Pasted into separate cells" },
-            "We pasted a small made-up list, and each value landed in its own cell.",
+            "For a small list, you can paste the values into the free sheet without importing the workbook.",
           ],
         },
         {

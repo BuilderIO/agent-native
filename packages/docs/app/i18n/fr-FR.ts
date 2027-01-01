@@ -1920,7 +1920,7 @@ const frFR = {
       "Choisissez le travail que vous faites encore et encore, ou parcourez les {{articles}} pour trouver des modèles et des tutoriels.",
     articles: "Articles",
     articlesIntro:
-      "Des guides et des explications pour le travail récurrent avec des agents IA.",
+      "Des expériences avec des outils de codage IA, et une aide pas à pas pour les réunions, rapports et présentations que vous faites chaque semaine.",
     articleCount_one: "{{count}} article",
     articleCount_many: "{{count}} d’articles",
     articleCount_other: "{{count}} articles",

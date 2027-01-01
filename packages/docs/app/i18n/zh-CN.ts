@@ -1717,7 +1717,8 @@ const zhCN = {
     useCasesIntro:
       "选择你反复执行的工作，或浏览{{articles}}，查找模板和操作指南。",
     articles: "文章",
-    articlesIntro: "借助 AI 智能体完成重复性工作的指南和讲解。",
+    articlesIntro:
+      "AI 编程工具实验，以及每周要做的会议、报告和演示文稿的分步帮助。",
     articleCount_other: "{{count}} 篇文章",
     copyPage: "复制页面",
     enlargeImage: "放大图片",

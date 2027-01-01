@@ -33,8 +33,9 @@ export default function Page() {
         <p>
           Ghostty shaders add smooth cursor trails, soft syntax glow, ambient
           color, or retro CRT scanlines straight to your terminal without
-          changing your theme. Watch eight shaders in motion below, then copy
-          one config line to turn any of them on.
+          changing your theme. See how eight of them change the same terminal,
+          then pick one to try. You’ll save its file and add one line to your
+          config.
         </p>
         <p className="text-base text-[var(--b-text-secondary)]">
           For the cleanest contrast under glow and CRT effects, pair them with a

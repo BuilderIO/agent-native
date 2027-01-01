@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:midjourney:lead": {
-      "h": "bf276a71269c",
-      "t": "Un PNG de ComfyUI puede **recuperar los pasos** que lo crearon. Si quitas los datos del flujo de trabajo, obtienes solo la imagen."
+      "h": "2274b6c2488d",
+      "t": "Puedes llevar tu prompt favorito de Midjourney a un generador de imágenes gratis. ¿Te darán **las mismas palabras** el mismo aspecto?"
     },
     "alt:midjourney:quickTake": {
       "h": "f8a07cc8f51a",
@@ -453,8 +453,8 @@
       "t": "El PNG puede llevar su receta"
     },
     "alt:midjourney:compat.table.row[1].c[2]": {
-      "h": "82aee576c241",
-      "t": "Arrastra un PNG creado en ComfyUI de vuelta al lienzo para volver a abrir sus pasos. **Necesitarás los modelos y complementos para ejecutar esos pasos.**"
+      "h": "a1ffbf985cf8",
+      "t": "Arrastra un PNG creado en ComfyUI de vuelta al lienzo para volver a abrir sus pasos. Si se quitaron los datos del flujo de trabajo, solo obtendrás la imagen. **Necesitarás los modelos y complementos para ejecutar esos pasos.**"
     },
     "alt:midjourney:cred[0].text": {
       "h": "7a88fc80f62f",
@@ -533,8 +533,8 @@
       "t": "Cómo medimos el tiempo y cada ejecución"
     },
     "cmp:midjourney:gridIntro": {
-      "h": "04535f86e43a",
-      "t": "**Midjourney no requiere configuración local.** Las tres aplicaciones crean imágenes a partir de palabras y permiten editar partes de ellas.\n\nInvokeAI ofrece una forma más sencilla de empezar en tu propio ordenador, mientras que ComfyUI te permite reutilizar los mismos pasos para otra imagen."
+      "h": "143f6c25dc54",
+      "t": "**Midjourney no requiere configuración local.** Las tres aplicaciones crean imágenes a partir de palabras y permiten editar partes de ellas.\n\nInvokeAI ofrece una forma más sencilla de empezar en tu propio ordenador, mientras que ComfyUI te permite reutilizar los mismos pasos para otra imagen.\n\n**Prueba un prompt que conozcas bien antes de cambiar.** Las mismas palabras pueden darte una imagen distinta. En una comparación a ciegas con un prompt de foto de estudio, un juez de IA vio más a menudo el aspecto de estudio en Midjourney y la luz suave de ventana en InvokeAI con SDXL Base."
     },
     "cmp:midjourney:takeaway": {
       "h": "2455f13f59b9",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:midjourney:lead": {
-      "h": "bf276a71269c",
-      "t": "Um PNG do ComfyUI pode **trazer de volta as etapas** que o criaram. Remova os dados do fluxo de trabalho e fica só a imagem."
+      "h": "2274b6c2488d",
+      "t": "Você pode levar seu prompt favorito do Midjourney para um gerador de imagens gratuito. **As mesmas palavras** vão dar o mesmo visual?"
     },
     "alt:midjourney:quickTake": {
       "h": "f8a07cc8f51a",
@@ -453,8 +453,8 @@
       "t": "O PNG pode carregar sua receita"
     },
     "alt:midjourney:compat.table.row[1].c[2]": {
-      "h": "82aee576c241",
-      "t": "Arraste um PNG feito no ComfyUI de volta para a tela para reabrir suas etapas. **Você precisará dos modelos e complementos para executar essas etapas.**"
+      "h": "a1ffbf985cf8",
+      "t": "Arraste um PNG feito no ComfyUI de volta para a tela para reabrir suas etapas. Se os dados do fluxo de trabalho foram removidos, você vai receber só a imagem. **Você precisará dos modelos e complementos para executar essas etapas.**"
     },
     "alt:midjourney:cred[0].text": {
       "h": "7a88fc80f62f",
@@ -533,8 +533,8 @@
       "t": "Como cronometramos e cada execução"
     },
     "cmp:midjourney:gridIntro": {
-      "h": "04535f86e43a",
-      "t": "**O Midjourney não exige configuração local.** Os três aplicativos criam imagens a partir de palavras e editam partes delas.\n\nO InvokeAI facilita o começo no seu computador, enquanto o ComfyUI permite reutilizar as mesmas etapas em outra imagem."
+      "h": "143f6c25dc54",
+      "t": "**O Midjourney não exige configuração local.** Os três aplicativos criam imagens a partir de palavras e editam partes delas.\n\nO InvokeAI facilita o começo no seu computador, enquanto o ComfyUI permite reutilizar as mesmas etapas em outra imagem.\n\n**Experimente um prompt que você conhece bem antes de trocar.** As mesmas palavras podem gerar uma imagem diferente. Em uma comparação às cegas com um prompt de foto de estúdio, um juiz de IA viu mais vezes o visual de estúdio no Midjourney e a luz suave de janela no InvokeAI com SDXL Base."
     },
     "cmp:midjourney:takeaway": {
       "h": "2455f13f59b9",

@@ -1,4 +1,11 @@
 {
+  "groups": {
+    "agents": "KI-Coding",
+    "editors": "Terminals und Code-Editoren",
+    "files": "PDFs, Fotos und Designdateien",
+    "diagrams": "Diagramme und Notizen",
+    "media": "Audio und Video"
+  },
   "editPsd": {
     "title": "So öffnest du eine PSD-Datei ohne Photoshop",
     "description": "Sieh dir eine PSD-Datei auf dem Mac oder im Browser an. Um Text zu ändern, suche die Textebene in PhotoCraft, ersetze den Text und speichere eine Kopie mit Ebenen.",
@@ -94,7 +101,7 @@
     "exportAlt": "Erneut geöffnete SVG-Datei mit roter Sonne, beiden Berghängen und weißem Rand",
     "exportCaption": "Der weiße Hintergrund ist in dieser SVG-Datei eine eigene Form.",
     "edges": "Wähle @exportsvg. Klicke in SVG Options auf @ok und speichere die Datei unter einem neuen Namen. Öffne sie im Browser. Fehlt ein Rand, passe das gesamte Motiv in die Zeichenfläche ein und exportiere es erneut. Zoome an gerade Kanten heran. Beim Nachzeichnen können kleine Unebenheiten entstehen. Leere Bereiche der Zeichenfläche bleiben in der SVG-Datei erhalten.",
-    "verify": "Öffne die SVG-Datei in einem Texteditor und prüfe, ob die Formen bearbeitbar sind. Die @finished enthält drei Pfade und kein eingebettetes Bild. Probiere dieselbe Änderung mit der @original aus.",
+    "verify": "Öffne die SVG in einem Texteditor und suche nach <path, um die bearbeitbaren Umrisse zu finden. Suche nach <image, um zu sehen, ob die Datei auch ein Bild enthält. Die @finished hat drei Pfade und kein eingebettetes Bild. Du kannst dieselbe Änderung mit der @original ausprobieren.",
     "detailed": "Wie VectorCraft detailreiche Bilder verarbeitet",
     "alternatives": "Alternativen zu Illustrator vergleichen",
     "finished": "fertige SVG-Datei",
@@ -102,7 +109,7 @@
   },
   "vsSnippets": {
     "title": "So erstellst und verwendest du Snippets in VS Code",
-    "description": "Speichere häufig verwendeten Code als Snippet. Tippe rcmp, um eine React-Komponente einzufügen. Mit Tab springst du zu den Stellen, die du ändern kannst. Beim Tippen wird der Name überall aktualisiert.",
+    "description": "Speichere wiederkehrenden Code als Snippet. Tippe rcmp, drücke Enter, und du erhältst eine ganze React-Komponente. Nenne sie einmal, und der Name wird überall aktualisiert.",
     "create": "1. Ein Snippet für das Projekt erstellen",
     "fileCaption": "Lege eine Snippet-Datei für das geöffnete Projekt an.",
     "project": "Öffne in Visual Studio Code ein bestehendes Projekt mit React und TypeScript. React, die Typdefinitionen und die JSX-Einstellungen kommen aus dem Projekt.",
@@ -118,7 +125,7 @@
     "expand": "Erstelle im Quellordner eine TSX-Datei, etwa `PriceCard.tsx`. Tippe `rcmp`, wähle **React TypeScript Component** und drücke `Enter`. Wenn keine Vorschläge erscheinen, drücke `Ctrl+Space`.",
     "example": "Gib zum Beispiel `PriceCard` ein, drücke `Tab`, gib `heading` ein, drücke erneut `Tab` und gib `article` ein. Prüfe, ob sich auch das schließende Tag geändert hat.",
     "finish": "Schließe einen Tag-Vorschlag mit `Escape`, damit du mit `Tab` unter die Überschrift gelangst. Gib dort `<p>Starter plan</p>` ein und speichere die Datei.",
-    "troubleshooting": "Falls `rcmp` fehlt, prüfe, ob der Sprachmodus `TypeScript React` aktiv ist und du das Projekt mit dem Snippet geöffnet hast.",
+    "troubleshooting": "Falls `rcmp` fehlt, prüfe, ob der Sprachmodus `TypeScript React` ist und du das Projekt mit dem Snippet geöffnet hast. Wenn Vorschläge es weiterhin auslassen, lösche das Präfix und führe **Insert Snippet** aus der Befehlspalette aus. Wähle **React TypeScript Component**.",
     "adapt": "Wähle für dein eigenes Snippet ein kurzes `prefix` und trage die häufig verwendeten Zeilen in `body` ein. Gib wiederkehrenden Werten dieselbe Nummer, damit du sie nur einmal eingeben musst.",
     "syntax": "Snippet-Syntax in VS Code",
     "compare": "Alternativen zu VS Code vergleichen",
@@ -148,7 +155,7 @@
       "caption": "Budget ist Seite 4. Nur diese Miniatur sollte markiert sein.",
       "text1": "Klicke in PdfCraft auf **+ Open…** und wähle deine PDF-Datei aus.",
       "text2": "Klicke links auf **Organize pages**. Wähle die zu löschende Seite aus. Klicke auf weitere markierte Miniaturen, um deren Auswahl aufzuheben.",
-      "text3": "In der Übungsdatei sollte nur **Budget** ein Häkchen und einen blauen Rahmen haben. Unter **Pages selected** sollte 4 stehen."
+      "text3": "In der Übungsdatei sollte nur **Budget** ein Häkchen und einen blauen Rahmen haben. Die 4 unter **Pages selected** ist die Seitenzahl. Du löschst nur eine Seite."
     },
     "step2": {
       "heading": "2. Ausgewählte Seite löschen",
@@ -198,7 +205,7 @@
     "step5": {
       "heading": "5. Gespeicherte Antworten prüfen",
       "caption": "Prüfe in der Vorschau alle vier Antworten und drei Kästchen.",
-      "text1": "Öffne die Vorschau auf deinem Mac, drücke **Command+O** und wähle die Kopie aus. Klicke auf **Open**.",
+      "text1": "Öffne die gespeicherte Kopie erneut in deinem PDF-Reader. Öffne auf einem Mac die Vorschau, drücke **Command+O**, wähle die gespeicherte Kopie aus und klicke auf **Open**.",
       "text2": "Lies alle Antworten bis zum Ende und prüfe Datum und Häkchen. Ergänze fehlende Angaben vor dem Versenden in PdfCraft."
     },
     "preview": "Auf einem Mac kannst du ein Formular in der Vorschau ausfüllen. Wähle **Ablage → Duplizieren**, damit du eine leere Kopie behältst, dann klicke in ein Feld und tippe. Wenn du nicht tippen kannst, klicke auf **Werkzeugleiste zum Ausfüllen von Formularen einblenden** und füge ein Textfeld hinzu. Speichere die Kopie, wenn du fertig bist.",
@@ -338,7 +345,7 @@
     "testWhy": "Dateibezogene Befehle prüfen Änderungen schnell, ohne im Watch-Modus hängen zu bleiben.",
     "rootTarget": "CLAUDE.md im Stammverzeichnis",
     "rootRole": "Repo-weite Befehle, Einstiegspunkte und Fallstricke für jede Sitzung.",
-    "localRole": "Persönliche Sandbox-URLs, Testdaten oder Rechnereigenheiten, die Git ignoriert.",
+    "localRole": "Füge CLAUDE.local.md zu .gitignore hinzu, bevor du dort persönliche Sandbox-URLs, Testdaten oder Rechnereigenheiten speicherst.",
     "rulesRole": "Regeln für Ordner oder Glob-Muster mit paths: im Frontmatter (oder CLAUDE.md im Unterordner). Laden bei Bedarf.",
     "skillsRole": "Mehrstufige Abläufe und Anleitungen zum Nachschlagen. Laden bei Bedarf oder per /<name>.",
     "hooksTarget": "Hooks (.claude/settings.json) oder CI",
@@ -346,7 +353,7 @@
     "license": "@license-Lizenz",
     "lead": "Halte in einer kurzen @file Befehle, ungewöhnliche Konventionen und Fallstricke fest, die Claude aus dem Code nicht ableiten kann. Lass Ordnerübersichten, Linter-Regeln und Warnungen in Großbuchstaben für ältere Modelle weg.",
     "start": "Beginne mit projektspezifischen Anweisungen",
-    "template": "Kopiere die @file-Vorlage in dein Repo-Root und ersetze die Befehle und Pfade durch deine eigenen.",
+    "template": "Lieber von Hand beginnen? Kopiere die @file-Vorlage in dein Repo-Root und ersetze sie durch deine eigenen Befehle und Pfade. Wenn du bereits einen Entwurf hast, kopiere nur die Zeilen, die du brauchst.",
     "tests": "**Genaue Befehle:** schneller Test einer einzelnen Datei samt Warnung vor dem Watch-Modus.",
     "exemplar": "**Vorbild und Altbestand:** eine Datei als Muster und ein eingefrorener Ordner zum Überspringen, jeweils mit *Begründung*.",
     "hidden": "**Versteckte Fallen:** Regeln für Migrationen ohne Ausfallzeit und Voraussetzungen für lokale Mocks.",
@@ -366,7 +373,7 @@
     "share": "Eine AGENTS.md für mehrere Tools",
     "automatic": "Ab Claude Code v2.1.277 liest Claude @agents und @nested direkt, wenn weder im Arbeitsverzeichnis noch in übergeordneten Ordnern @file, @project oder @personal vorhanden ist.",
     "openCodeMods": "@opencode liest dieselbe @agents-Datei. Mit Agent-Native kannst du OpenCode mit deinem eigenen Agenten anpassen oder Community-Mods wie @reviewmod und @bookmarks ausprobieren.",
-    "warning": "Mit der Standardeinstellung @either verhindert @personal das Laden von @agents. Öffne @config und setze @setting auf @both, um beide zu laden, oder importiere @include in @file.",
+    "warning": "Das Hinzufügen von @personal unterdrückt mit der Standardeinstellung @either das Laden von @agents. Öffne @config und setze @setting auf @both, um beide zu laden. Du kannst @include auch aus @file importieren. Verwende diesen Import, wenn die Einstellung fehlt.",
     "verify": "**Laden prüfen:** Starte @claude im Projektstamm, gib @context ein und prüfe @files.",
     "missing": "**Datei fehlt:** Prüfe @pwd und die Schreibweise von @file oder @project. Mit @memorycommand siehst du die vollständigen Pfade.",
     "scoped": "**Begrenzter Geltungsbereich:** Dateien in Unterordnern und Regeln mit @paths erscheinen erst, wenn Claude eine passende Datei öffnet.",
@@ -386,6 +393,7 @@
   },
   "rawExport": {
     "title": "RAW-Fotos in JPEGs in Originalgröße umwandeln",
+    "photos": "Liegen deine RAW-Fotos schon in der Fotos-App auf deinem Mac? Mehr brauchst du nicht. Markiere sie und wähle **Ablage → Exportieren → 3 Fotos exportieren …**. Statt 3 steht dort deine Anzahl. Setze **Fotoart** auf **JPEG**. Siehst du **Größe** nicht, klicke auf den Pfeil neben „Fotoart“. Wähle dann **Originalgröße**. Nimm nicht **Unbearbeitetes Original exportieren**, sonst bekommst du wieder die RAW-Datei.",
     "description": "LightCraft ist ein kostenloses, quelloffenes Bildbearbeitungsprogramm. Du kannst mehrere RAW-Fotos auf einmal als JPEGs in Originalgröße exportieren.",
     "step1": {
       "heading": "1. RAW-Dateien importieren",
@@ -506,8 +514,8 @@
     "defineCaption": "Ein Arbeitsbereich kann mehrere Webhook-Endpunkte registrieren.",
     "connect": "2. Tabellen verknüpfen",
     "relationship": "Schreibe für jedes Paar zusammengehöriger Tabellen eine Beziehungszeile. Lege für jeden Zustellversuch eine eigene Tabellenzeile an und verknüpfe sie mit dem Endpunkt.",
-    "append": "Füge den Block unter der letzten Klammer in @code ein. Jeder Versuch erhält eine neue @id bei gleicher @eid. Ergänze @retry im letzten Klammerpaar und prüfe die neue Zeile.",
-    "download": "Vollständigen Mermaid-Quelltext herunterladen",
+    "append": "Füge den nächsten Block unter der letzten Klammer in @code ein. Wiederholungen für denselben Endpunkt teilen sich einen @eid, aber jeder Versuch bekommt seine eigene @id. Füge @retry in einer neuen Zeile innerhalb der letzten Klammern ein und suche in der Vorschau nach der neuen Zeile.",
+    "download": "Lade das Beispiel mit den drei Tabellen herunter, bevor du retry_number hinzufügst",
     "connectCaption": "Die dritte Tabelle erscheint automatisch unter dem Endpunkt.",
     "preview": "3. Diagramm in Markdown anzeigen",
     "fences": "In einem Markdown-Editor mit Mermaid-Unterstützung schreibst du @begin und @end jeweils in eine eigene Zeile vor und nach dem Diagramm. So erkennt die Vorschau den Diagrammcode.",
@@ -529,7 +537,7 @@
     "lead": "Mach dort weiter, wo du gestern aufgehört hast. Lege eine Vorlage für Entscheidungen, offene Fragen und den nächsten Versuch an. Ein Befehl öffnet die heutige Notiz.",
     "choose": "1. Notiz als Vorlage wählen",
     "question": "Behalte die Abschnitte deiner Tagesvorlage bei und ergänze unter @questions eine Frage wie „Was blockiert die Veröffentlichung?“",
-    "create": "Noch keine Vorlage? Erstelle eine Notiz für Entscheidungen, Fragen und Versuche oder speichere @md unter einem freien Namen im Vorlagenordner. Ist die Vorlage schon verknüpft, gehe zu Schritt 4.",
+    "create": "Noch keine Vorlage? Wenn du keinen Vorlagenordner hast, erstelle einen in deinem Vault. Erstelle in diesem Ordner eine Notiz für Entscheidungen, Fragen und Experimente oder speichere @md unter einem freien Namen. Ist deine Tagesvorlage schon verknüpft, gehe zu Schritt 4.",
     "yaml": "Setze den Datumsplatzhalter im Eigenschaftenblock des Quelltexts in doppelte Anführungszeichen. So bleibt das YAML vor dem Einsetzen des Datums gültig.",
     "folder": "2. Vorlagenordner wählen",
     "plugins": "Aktiviere unter @plugins die integrierten Erweiterungen @templates und @daily. Wähle unter @folder deinen bisherigen Ordner.",
@@ -565,7 +573,7 @@
     "source": "Öffne @editor. Ersetze den Beispieltext links unter @code durch deinen Code oder das Kaufbeispiel unten. Lass die Markdown-Backticks weg. Rechts siehst du die Vorschau.",
     "arrows": "Bei @arrow sendet Customer eine Nachricht an Store. Der Text nach dem Doppelpunkt beschriftet den Pfeil. Lies die vier Pfeile von oben nach unten. Gestrichelte Pfeile zeigen hier die Antworten.",
     "previewCaption": "Customer, Store und Payment haben je eine senkrechte Linie.",
-    "edit": "2. Diagramm bearbeiten und Vorschau beobachten",
+    "edit": "2. Bearbeite eine Nachricht oder zeige zwei Ergebnisse",
     "rename": "Ändere eine Nachricht und beobachte die Vorschau. Ersetze zum Beispiel @submit durch @place. Wenn du fertig bist, gehe zu Schritt 3.",
     "branch": "Ersetze für zwei mögliche Ausgänge die letzten beiden Antworten durch diesen Block. @alt leitet den ersten Fall ein, @else den zweiten. Ein Rahmen umfasst beide. Verschwindet die Grafik, prüfe das abschließende @endword.",
     "editCaption": "Bei erfolgreicher Zahlung schickt der Shop einen Beleg, sonst bittet er um eine andere Karte.",
@@ -573,7 +581,7 @@
     "save": "Öffne unten links @actions, klicke auf @svg, wähle einen Ordner und klicke auf @save. Bewahre den Text für spätere Änderungen separat auf.",
     "exportCaption": "Wähle unter Actions die Option SVG und speichere das Diagramm.",
     "verify": "Gespeichertes Diagramm prüfen",
-    "check": "Öffne die SVG im Browser. Fehlen Teile der Beschriftung, vergrößere das Fenster oder zoome heraus. Prüfe im Beispiel alle drei Beteiligten. Die Nachrichten 3–4 zeigen die Genehmigung, 5–6 die Ablehnung. Pro Kauf tritt nur ein Fall ein.",
+    "check": "Öffne die SVG im Browser. Werden Beschriftungen abgeschnitten, vergrößere das Fenster oder zoome heraus. Prüfe, ob alle drei Beteiligten sichtbar sind. Der ursprüngliche Ablauf hat vier Pfeile. Hast du beide Ergebnisse hinzugefügt, suche nach sechs. Nachrichten 3–4 zeigen die Genehmigung, 5–6 eine Ablehnung. Pro Kauf tritt nur ein Paar auf.",
     "verifyCaption": "Das gespeicherte Diagramm zeigt sechs Pfeile und beide möglichen Ergebnisse der Zahlung.",
     "download": "Vollständiges Beispiel herunterladen",
     "syntax": "Syntax für Mermaid-Sequenzdiagramme"
@@ -589,7 +597,7 @@
     "upload": "Wähle im leeren drawDB-Diagramm @importsql und dann @upload. Klicke in den Uploadbereich, wähle die Schemadatei (hier @example) und klicke auf @import. Zoome heraus und ziehe die Tabellen an den Kopfzeilen auseinander, bis die Linien sichtbar sind.",
     "loadCaption": "Das Beispiel zeigt drei Tabellen und zwei Beziehungen.",
     "trace": "2. Fremdschlüssel nachverfolgen",
-    "follow": "Klicke auf die Linie von @customerid zu @customer, um den Besteller zu finden. Folge dann @orderid zu @order. @single steht für eine Bestellung, @multiple für mehrere mögliche Positionen.",
+    "follow": "Klicke auf die Linie von @customerid zu @customer, um zu sehen, welche Spalten jede Bestellung mit einem Kunden verknüpfen. Folge dann @orderid zu @order. @single bedeutet eine Bestellung, und @multiple bedeutet, dass es viele Positionen haben kann.",
     "missing": "Fehlt eine Linie? Prüfe die @foreign-Klauseln in @orders und @items. Ein Spaltenname allein definiert keine Beziehung.",
     "traceCaption": "Die gewählte Linie wird blau.",
     "share": "3. Diagramm speichern und teilen",

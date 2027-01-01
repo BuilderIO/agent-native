@@ -57,8 +57,8 @@
       "t": "Univer Sheets intègre gratuitement un tableur à votre application web, avec des formules, le tri, des filtres, des commentaires et des règles de couleur. Les fichiers Excel, les graphiques et la modification en direct sont des fonctionnalités payantes, à partir de $99 par mois."
     },
     "rev:univer:v.intro": {
-      "h": "72287ed53945",
-      "t": "**Univer Sheets** vous permet d’intégrer gratuitement une feuille de calcul interactive sur votre site web. Les téléchargements au format Excel et les graphiques coûtent plus cher."
+      "h": "f01844d950c1",
+      "t": "Mettez un devis sur votre site web avec **Univer Sheets** et vos clients pourront modifier les quantités et suivre le total. Cette partie est gratuite. Combien coûtera le téléchargement en fichier Excel ?"
     },
     "rev:univer:v.good[0]": {
       "h": "0b20bb5c386a",
@@ -149,8 +149,8 @@
       "t": "Collé dans des cellules distinctes"
     },
     "rev:univer:compat.table.row[1].c[1]": {
-      "h": "e5652ab291dc",
-      "t": "Nous avons collé une petite liste fictive, et chaque valeur est arrivée dans sa propre cellule."
+      "h": "439779846c7f",
+      "t": "Pour une petite liste, vous pouvez coller les valeurs dans la feuille gratuite sans importer le classeur."
     },
     "rev:univer:compat.table.row[2].c[0]": {
       "h": "91bfd82ecb8b",
