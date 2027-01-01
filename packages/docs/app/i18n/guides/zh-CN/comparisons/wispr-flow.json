@@ -41,10 +41,6 @@
       "h": "38ebd288a398",
       "t": "**免费套餐会用完。** Free 包含每周听写额度。Pro 每月 $15，或按年计费时每月 $12。"
     },
-    "alt:wispr-flow:orig.rev.bad[3]": {
-      "h": "38ebd288a398",
-      "t": "**免费套餐会用完。** Free 包含每周听写额度。Pro 每月 $15，或按年计费时每月 $12。"
-    },
     "alt:wispr-flow:orig.rev.q[0].text": {
       "h": "48b75e55df3d",
       "t": "Wispr Flow 的听写好得惊人"
@@ -52,14 +48,6 @@
     "alt:wispr-flow:orig.rev.q[0].source": {
       "h": "e7b2676ccd6f",
       "t": "Hacker News，2025 年 8 月"
-    },
-    "alt:wispr-flow:orig.rev.q[1].text": {
-      "h": "9a1d3f83b703",
-      "t": "有明显的退步：Word Error Rate 从 9.0% 升到 11.2%（越低越好）"
-    },
-    "alt:wispr-flow:orig.rev.q[1].source": {
-      "h": "fe5688bdd224",
-      "t": "竞品针对一位朗读合成提示词说话者的测试，Hacker News，2026 年 6 月"
     },
     "alt:wispr-flow:orig.rev.qa[0].q": {
       "h": "335c8cae951c",
@@ -122,32 +110,32 @@
       "t": "空白文档顶部有 Hex 的黑色悬浮波形条，录于 Linux 上听写时。"
     },
     "alt:wispr-flow:app:hex.rev.intro": {
-      "h": "2ecd6c6a7ce1",
-      "t": "**Hex 在 Linux 上听写时去除了我们的语气词，但每次都把名字写错。** 通过虚拟麦克风播放合成语音时，Hex 在空白文档和未发送消息草稿的光标处粘贴，把口述的更正逐字转录而不是应用它，保留了 $1,240 发票，并完整带来了 26 秒的一段文字。它的清理默认开启，输出也可以经过你选择的步骤运行。"
+      "h": "6a31e344957d",
+      "t": "**Hex 默认会去除语气词，但你仍需检查人名和口述更正。**它能直接粘贴到光标处且不覆盖剪贴板，会把口述的美元金额格式化为数字，并允许你添加自定义清理步骤 - 但它会逐字打出你的口述更正，而不会应用修改。"
     },
     "alt:wispr-flow:app:hex.rev.good[0]": {
-      "h": "23badfe4c4b3",
-      "t": "**它在两个目标中都粘贴到了你的光标处。** 在我们的 Linux 测试中，文字落入空白文档和未发送消息草稿，松开快捷键时一次粘贴，之后你的剪贴板保持了原有内容。"
+      "h": "a9e5fbd18786",
+      "t": "**直接粘贴到光标处，且不清除剪贴板。**松开快捷键时，文字会一次性粘贴进文档和草稿中，并完整保留你之前的剪贴板内容。"
     },
     "alt:wispr-flow:app:hex.rev.good[1]": {
-      "h": "49236500dcdf",
-      "t": "**它去除了语气词。** “Um”和“you know”没有进入文档，口述更正被逐字转录而不是应用，“one thousand two hundred forty dollars”变成了 $1,240。"
+      "h": "db43a71d7c20",
+      "t": "**去除语气词并格式化数字。**默认会移除“um”和“you know”，并将口述的美元金额转为数字格式。"
     },
     "alt:wispr-flow:app:hex.rev.good[2]": {
-      "h": "11be9a401163",
-      "t": "**断网保持一致，且可重复粘贴。** 断网后，同一段文字在 Linux 上逐字相同地输出。Ctrl+Alt+V 会再次粘贴上一次听写，每按一次复制一份。"
+      "h": "357b749273db",
+      "t": "**支持离线使用与一键重贴。**下载好语音模型后，离线听写的表现与联网时一致，按下 Ctrl+Alt+V 即可再次粘贴上一次听写内容。"
     },
     "alt:wispr-flow:app:hex.rev.bad[0]": {
-      "h": "fa618a373102",
-      "t": "**即使将名字添加到词汇表后也要进行检查。** Hex 在 Linux 上仍把 Priya 听成“Prior”，在 Mac 上把 Rodolfo 写成了 Rudolfo。"
+      "h": "13d1e294ef83",
+      "t": "**即使将名字添加到词汇表后也要检查。**在 Linux 或 Mac 上，自定义词汇表条目都未能稳定纠正生僻人名。"
     },
     "alt:wispr-flow:app:hex.rev.bad[1]": {
-      "h": "b11a0f9c4450",
-      "t": "**在我们的测试中，Hex 打出了“new paragraph”。**若要将这些文字转换为分段，请在 Labs 中启用 Spoken formatting。"
+      "h": "bedf73e196e4",
+      "t": "**“New paragraph”不会立即生效。**除非你在 Labs 中开启 Spoken formatting，否则 Hex 会直接打出这些词。"
     },
     "alt:wispr-flow:app:hex.rev.bad[2]": {
-      "h": "a7c8e4f0db64",
-      "t": "**在我们的 Mac 上，Hex 第一次打开时自动下载了约 733 MB 的语音模型文件。**"
+      "h": "81030c79593c",
+      "t": "**首次启动需下载较大文件。**Hex 在首次启动时会先下载约 733 MB 的语音模型文件，然后才能开始听写。"
     },
     "alt:wispr-flow:app:hex.rev.bad[3]": {
       "h": "d9cbac461c9b",
@@ -182,8 +170,8 @@
       "t": "Hex 能离线工作吗？"
     },
     "alt:wispr-flow:app:hex.rev.qa[1].a": {
-      "h": "8211f4939be4",
-      "t": "**可以。** 在联网时下载语音模型即可。之后 Hex 就可以在你的电脑上进行转录。我们已经在 Linux 上验证了离线听写，并在 Mac 上验证了离线文件转录。"
+      "h": "848053ab975e",
+      "t": "**可以。**在联网时下载好语音模型，Hex 之后就能在没有网络连接的情况下在你的电脑上本地转录。"
     },
     "alt:wispr-flow:app:hex.rev.qa[1].sources[0]": {
       "h": "426df2a93f3e",
@@ -214,24 +202,24 @@
       "t": "**Handy 是简洁的离线之选。** 按下快捷键、说话，Handy 就把转录粘贴到你的文本框里。其制造方表示没有任何内容发送到云端。"
     },
     "alt:wispr-flow:app:handy.rev.good[0]": {
-      "h": "c45891cb21d0",
-      "t": "**它离线粘贴到你的光标处。** 在我们的 Linux 测试中，Handy 在空白文档和未发送草稿中投送文字，断网时同样工作。其制造方描述了在 Windows、Mac 和 Linux 上，在你自己的电脑上进行简洁、以隐私为重点的转录。"
+      "h": "81200fe3121a",
+      "t": "**可离线粘贴到光标处。**适用于 Windows、Mac 和 Linux 上的各类文档与草稿，不向云端发送任何数据。"
     },
     "alt:wispr-flow:app:handy.rev.good[1]": {
-      "h": "55eccab8487b",
-      "t": "**对于英语，优先尝试 Parakeet Unified English。** 在同样的三段朗读中，Handy 使用它时的出错次数少于 Whisper Base。Wispr Flow 未参与此次对比。"
+      "h": "968f006697fe",
+      "t": "**对于英语，优先尝试 Parakeet Unified English。**它的出错次数少于 Whisper Base（Wispr Flow 未参与同一次测试对比）。"
     },
     "alt:wispr-flow:app:handy.rev.bad[0]": {
-      "h": "1bb07c8eed85",
-      "t": "**在 Linux 上，标点不稳定，且 Handy 听错了 Priya。** 同一段录音每次尝试标点都不同，每次都缺少句末句号，把 Priya Nair 加入自定义词也没有纠正名字。"
+      "h": "59ed20619ec1",
+      "t": "**在 Linux 上标点可能不稳定，自定义词也不一定能纠正人名。**句末句号可能会丢失，生僻名字仍可能需要手动修改。"
     },
     "alt:wispr-flow:app:handy.rev.bad[1]": {
-      "h": "c24a0f2c89b7",
-      "t": "**“You know”保留了。** 我们的测试中 Handy 去除了“um”，但“you know”保留了，口述的新段落指令被打成文字。"
+      "h": "a7038e8c9d47",
+      "t": "**“You know”会保留下来。**Handy 会去除“um”，但会保留“you know”这类口头语，并把“new paragraph”直接打成字面文字。"
     },
     "alt:wispr-flow:app:handy.rev.bad[2]": {
-      "h": "049691b97018",
-      "t": "**没有手机应用。** Handy 是 Windows、Mac 和 Linux 的桌面应用。我们在 Linux 的 Handy 0.10.3 中没有找到再次粘贴上一次听写的快捷键；它的历史记录保留最近五次听写及复制按钮。"
+      "h": "6891b455e4ec",
+      "t": "**没有手机应用，也没有重贴快捷键。**Handy 仅提供桌面版；如需重新粘贴，请从历史记录面板的最近五条中复制。"
     },
     "alt:wispr-flow:app:handy.rev.q[0].text": {
       "h": "f416652bf47c",
@@ -266,8 +254,8 @@
       "t": "Handy 能离线工作吗？"
     },
     "alt:wispr-flow:app:handy.rev.qa[1].a": {
-      "h": "808c5ca50732",
-      "t": "**可以。** 先下载语音模型即可。之后 Handy 就可以在没有网络连接的情况下打出你所说的话。我们已经在 Linux 上验证了离线听写，并在 Mac 上验证了离线文件转录。"
+      "h": "2d61f569f669",
+      "t": "**可以。**先下载语音模型，Handy 之后就能在没有网络连接的情况下打出你所说的话。"
     },
     "alt:wispr-flow:app:handy.rev.qa[1].sources[0]": {
       "h": "19563184253d",
@@ -306,20 +294,20 @@
       "t": "**OpenWhispr 是功能丰富的选择。** 其制造方列出了音频从不离开设备的本地语音模型、可用你自己 API 密钥的可选云处理、AI 清理，以及就地编辑高亮文字的语音助手。"
     },
     "alt:wispr-flow:app:openwhispr.rev.good[0]": {
-      "h": "10c0a2d73dc4",
-      "t": "**转录在哪运行由你选。** Parakeet 和 Whisper 等本地模型把音频保留在你的设备上。在我们的 Linux 测试的设备上路径中，OpenWhispr 在两个目标的光标处粘贴，离线同样工作。云处理是可选的，通过你连接的提供商进行。"
+      "h": "eea5cb62b19e",
+      "t": "**转录在哪运行由你选。**Parakeet 和 Whisper 等本地模型会把音频保留在你的设备上并支持离线工作；也可以通过你连接的提供商选择云端处理。"
     },
     "alt:wispr-flow:app:openwhispr.rev.good[1]": {
-      "h": "2d3b720c652c",
-      "t": "**开启清理时，它能清理和翻译。** OpenWhispr 记录了清理环节、自定义词典，以及用一种语言听写、用另一种语言粘贴的快捷键。清理默认关闭；我们测试时是关闭的。"
+      "h": "094076e7fe94",
+      "t": "**支持可选的清理与翻译功能。**OpenWhispr 包含清理环节、自定义词典，以及用一种语言听写并用另一种语言粘贴的快捷键。清理功能默认关闭，需要你手动开启。"
     },
     "alt:wispr-flow:app:openwhispr.rev.bad[0]": {
-      "h": "569393a07052",
-      "t": "**默认模型用不了它的词典。** OpenWhispr 制造方表示 Ribbon 1 不能用你的词典进行听写，所以添加的词没有改变我们的结果。Priya 这个名字每次都写错。"
+      "h": "fd041429b9b7",
+      "t": "**默认模型无法使用它的词典。**OpenWhispr 开发方表示 Ribbon 1 在听写时不能使用自定义词语，因此请仔细核对人名或改用其他模型。"
     },
     "alt:wispr-flow:app:openwhispr.rev.bad[1]": {
-      "h": "2aa23a856344",
-      "t": "**不开启清理，语气词就保留。** 在我们的测试中“um”和“you know”保留了，一句话在错误位置断开，$1,240 前少了空格。"
+      "h": "a0132e2a3ced",
+      "t": "**不开启清理时，语气词和粗糙的空格问题会保留。**默认状态下，语气词会留下来，句子可能会在错误的位置断开，货币金额前的空格也可能丢失。"
     },
     "alt:wispr-flow:app:openwhispr.rev.bad[2]": {
       "h": "1433ded88ff6",
@@ -354,8 +342,8 @@
       "t": "OpenWhispr 能离线工作吗？"
     },
     "alt:wispr-flow:app:openwhispr.rev.qa[1].a": {
-      "h": "d104eba48fbd",
-      "t": "**可以。** 选择一个本地模型并在离线前下载好即可。我们在断网的 Linux 上进行了向文档和电子邮件草稿的听写测试。云端转录需要网络连接和账户。"
+      "h": "c48c556da44a",
+      "t": "**可以。**选择一个本地模型并在离线前下载好即可。云端转录需要网络连接和账户。"
     },
     "alt:wispr-flow:app:openwhispr.rev.qa[1].sources[0]": {
       "h": "504474788075",
@@ -430,40 +418,40 @@
       "t": "**若要免费、完全离线的听写且别无他求，改用 Handy**。\n\n**若要可控清理步骤且去除语气词的本地听写，改用 Hex**。\n\n**若要清理、翻译和助手（本地模型或你连接的提供商），改用 OpenWhispr**。\n\n**谁应留在 Wispr Flow？** 如果你在手机和电脑上均进行听写，且精致的格式化值得支付月费，请留下。若想在 iPhone 上进行离线听写，请先尝试 OpenWhispr。如果你不希望自己的听写被用于改进其模型，请在 Settings > Data and Privacy 中关闭其模型训练选项。"
     },
     "cmp:wispr-flow:method": {
-      "h": "3c2d84522c96",
-      "t": "12 月 28 日，我们在 Mac 上通过虚拟麦克风播放了三段 LibriSpeech 朗读。Handy 0.10.3 和 Hex 3.9.1 使用了同一个 Parakeet Unified English 0.6B Q8_0 模型。在 528 个词中，Handy 出了 6 处错误，Hex 出了 11 处。使用 Whisper Base 时，Handy 出了 37 处错误。我们统计了替换、插入和删除错误。这些朗读不能说明这些应用处理对话的表现如何。需要联网的 Wispr Flow 在另一台 Mac 上处理了同样的朗读。把名字加入词典前有 14 处错误，加入后有 15 处。我们不把它的等待时间与 Handy 或 Hex 作比较。我们没有在这些录音上运行 OpenWhispr。在断网情况下，我们直接测试了这些文件，Handy 出了 7 处错误，Hex 出了 11 处。我们无法在这台 Mac 上验证离线实时听写。在人名核对中，Handy 在没有自定义条目的情况下八次全部正确。尽管有拟音提示，Hex 依然三次把 Rodolfo 写成了 Rudolfo。\n\n2026 年 12 月 26 日在 GitHub 上核查的版本：Hex 3.9.1（2026 年 12 月 19 日），MIT，约 12,000 个星标；Handy 0.10.3（2026 年 12 月 7 日），MIT，约 44,000 个星标；OpenWhispr 1.12.8（2026 年 12 月 24 日），MIT，约 14,000 个星标。Wispr Flow 的价格和套餐限制来自其定价页面，2026 年 12 月 26 日核查：Free 有每周听写额度，Pro 每月 $15 或按年计费每月 $12。云转录、模型训练默认和上下文处理来自 Wispr 自己的数据控制页面和帮助中心，2026 年 12 月 26 日核查。表格中没有说明我们测试过的内容，答案来自制造方自己的页面。在 Linux 上，Hex 3.9.1 通过虚拟麦克风把我们自编的段落（由合成语音朗读）听写进空白文档和未发送消息草稿。Hex 在 Ubuntu 24.04 上从其官方 Linux .deb 包测试。语气词被去除，口述更正被逐字转录而不是应用，$1,240 被保留，口述的新段落指令仍是文字，Priya 这个名字每次都写错。断网后同一段文字逐字相同，Ctrl+Alt+V 再次粘贴了上一次听写。在 2026 年 12 月 26 日同一台 Mac 上用同样自编段落进行单独文件测试时，Hex 正确保留了 Priya，语气词也保留了，结果正好相反。两次测试用了不同的声音、操作系统和输入方式，所以结果不能直接比较。在 Linux 上，Handy 0.10.3（其官方 .deb 包，按原样启动，未加 sandbox 开关）通过虚拟麦克风听写了同样的段落。它去除了“um”但保留了“you know”，同一录音每次尝试标点都不同且缺少句末句号，即使把 Priya Nair 加入自定义词，Priya 这个名字每次都写错，口述的新段落指令仍是文字。断网后结果与其联网尝试一样。我们没有在 Handy 中找到再次粘贴上一次听写的快捷键。OpenWhispr 1.12.8 在 Linux 上（其官方 .deb 包；我们未传 sandbox 开关，应用自己启动一个关掉 sandbox 的窗口）按原样在其设备上路径上、无账户且清理关闭的情况下听写了同样的段落。语气词保留了，Priya 这个名字每次都写错，一句话在错误位置断开，美元金额前少了空格。它的词典无法引导默认 Ribbon 1 模型，制造方在其词典页面上说明了这一点。断网后逐字相同。我们在 OpenWhispr 的 Shortcuts 页面上没有找到再次粘贴上一次听写的快捷键。它的云路径需要账户，没有测试。另外，在 2026 年 12 月 26 日租用的 Mac 上，Hex 3.9.1 的命令行工具离线转录了另一段虚构录音，保留了 Tuesday at 10、Maya 的 Friday 预算、April 15 发布计划和 $500 总额，并重新格式化了数字和日期。其下载检查（制造方校验和、签名和公证）通过了。那不是我们段落的同一录音，也不是对其窗口或实时听写的测试。用户引言位于替代方案页上各应用的评测中。它们来自 Hacker News 评论和 GitHub issue，由人们描述自己的使用或测试，2026 年 12 月 26 日核查。我们没有找到合适的 Hex 负面评论，也没有找到 OpenWhispr 的第一手好评。这些个人经历并不显示问题或收益有多常见。我们能读到的 Wispr 页面上没有说明 Wispr Flow 的截图捕获，所以我们对此不作主张。"
+      "h": "35d8ee83764a",
+      "t": "12 月 28 日，我们在 Mac 上通过虚拟麦克风播放了三段 LibriSpeech 朗读。Handy 0.10.3 和 Hex 3.9.1 使用了同一个 Parakeet Unified English 0.6B Q8_0 模型。在 528 个词中，Handy 出了 6 处错误，Hex 出了 11 处。使用 Whisper Base 时，Handy 出了 37 处错误。我们统计了替换、插入和删除错误。这些朗读不能说明这些应用处理对话的表现如何。需要联网的 Wispr Flow 在另一台 Mac 上处理了同样的朗读。把名字加入词典前有 14 处错误，加入后有 15 处。我们不把它的等待时间与 Handy 或 Hex 作比较。我们没有在这些录音上测试 OpenWhispr。在断网情况下，我们直接测试了这些文件，Handy 出了 7 处错误，Hex 出了 11 处。我们无法在这台 Mac 上验证离线实时听写。在人名核对中，Handy 和 Wispr Flow 在添加自定义条目之前和之后都八次全部正确，而 Hex 两次都只对了八次中的五次，并且尽管有拟音提示，依然三次把 Rodolfo 写成了 Rudolfo。在我们的 Mac 上，Hex 首次打开时自动下载了约 733 MB 的语音模型文件。在带 Ribbon 的 OpenWhispr 1.12.8 中，导入一段 10.7 秒的片段只导出了一条覆盖前 3 秒的 SRT 字幕。\n\n2026 年 12 月 26 日在 GitHub 上核查的版本：Hex 3.9.1（2026 年 12 月 19 日），MIT，约 12,000 个星标；Handy 0.10.3（2026 年 12 月 7 日），MIT，约 44,000 个星标；OpenWhispr 1.12.8（2026 年 12 月 24 日），MIT，约 14,000 个星标。Wispr Flow 的价格和套餐限制来自其定价页面，2026 年 12 月 26 日核查：Free 有每周听写额度，Pro 每月 $15 或按年计费每月 $12。云转录、模型训练默认和上下文处理来自 Wispr 自己的数据控制页面和帮助中心，2026 年 12 月 26 日核查。表格中没有说明我们测试过的内容，答案来自制造方自己的页面。在 Linux 上，Hex 3.9.1 通过虚拟麦克风把我们自编的段落（由合成语音朗读）听写进空白文档和未发送消息草稿。Hex 在 Ubuntu 24.04 上从其官方 Linux .deb 包测试。语气词被去除，口述更正被逐字转录而不是应用，$1,240 被保留，口述的新段落指令仍是文字，Priya 这个名字每次都写错。断网后同一段文字逐字相同，Ctrl+Alt+V 再次粘贴了上一次听写。在 2026 年 12 月 26 日同一台 Mac 上用同样自编段落进行单独文件测试时，Hex 正确保留了 Priya，语气词也保留了，结果正好相反。两次测试用了不同的声音、操作系统和输入方式，所以结果不能直接比较。在 Linux 上，Handy 0.10.3（其官方 .deb 包，按原样启动，未加 sandbox 开关）通过虚拟麦克风听写了同样的段落。它去除了“um”但保留了“you know”，同一录音每次尝试标点都不同且缺少句末句号，即使把 Priya Nair 加入自定义词，Priya 这个名字每次都写错，口述的新段落指令仍是文字。断网后结果与其联网尝试一样。我们没有在 Handy 中找到再次粘贴上一次听写的快捷键。OpenWhispr 1.12.8 在 Linux 上（其官方 .deb 包；我们未传 sandbox 开关，应用自己启动一个关掉 sandbox 的窗口）按原样在其设备上路径上、无账户且清理关闭的情况下听写了同样的段落。语气词保留了，Priya 这个名字每次都写错，一句话在错误位置断开，美元金额前少了空格。它的词典无法引导默认 Ribbon 1 模型，制造方在其词典页面上说明了这一点。断网后逐字相同。我们在 OpenWhispr 的 Shortcuts 页面上没有找到再次粘贴上一次听写的快捷键。它的云路径需要账户，没有测试。另外，在 2026 年 12 月 26 日租用的 Mac 上，Hex 3.9.1 的命令行工具离线转录了另一段虚构录音，保留了 Tuesday at 10、Maya 的 Friday 预算、April 15 发布计划和 $500 总额，并重新格式化了数字和日期。其下载检查（制造方校验和、签名和公证）通过了。那不是我们段落的同一录音，也不是对其窗口或实时听写的测试。用户引言位于替代方案页上各应用的评测中。它们来自 Hacker News 评论和 GitHub issue，由人们描述自己的使用或测试，2026 年 12 月 26 日核查。我们没有找到合适的 Hex 负面评论，也没有找到 OpenWhispr 的第一手好评。这些个人经历并不显示问题或收益有多常见。我们能读到的 Wispr 页面上没有说明 Wispr Flow 的截图捕获，所以我们对此不作主张。"
     },
     "cmp:wispr-flow:row:dictation-anywhere.note": {
-      "h": "64d7b48e7bfc",
-      "t": "Wispr Flow 列出了在任何应用中听写。Hex 粘贴到你所在的任何应用，Handy 粘贴到任何文本框，OpenWhispr 粘贴到你的光标处。在我们的 Linux 测试中，三款都在空白文档和未发送草稿的光标处粘贴。"
+      "h": "b817e440a645",
+      "t": "Wispr Flow 列出了在任何应用中听写。Hex、Handy 和 OpenWhispr 都能在文档和草稿中直接粘贴到你的光标处。"
     },
     "cmp:wispr-flow:row:offline.note": {
-      "h": "792074b42335",
-      "t": "Wispr Flow 始终在云端转录。Hex 第一次运行时下载模型，之后在本机转录。Handy 完全离线工作。OpenWhispr 的本地模型把音频保留在你的设备上，云模式可选。在我们的 Linux 测试中，每款免费应用离线都输出了与联网时相同的段落。"
+      "h": "91450cf81fa8",
+      "t": "Wispr Flow 始终在云端转录。下载语音模型后，Hex、Handy 和 OpenWhispr 都能在本地离线转录（OpenWhispr 还提供可选的云模式）。"
     },
     "cmp:wispr-flow:row:cleanup.note": {
-      "h": "059eb6bc1316",
-      "t": "Wispr Flow 根据你文字周围的应用和文本框格式化。Hex 在 Linux 上听写时去除了“um”和“you know”，把“one thousand two hundred forty dollars”变成 $1,240，但它打出了“new paragraph”字样。Hex 3.9.1 在 Labs 中有一个 Spoken formatting 开关，默认关闭。在 Mac 文件测试中同样的语气词保留了。Handy 在我们的 Linux 测试中去除了“um”但保留了“you know”；它同一录音每次尝试标点都不同且缺少句末句号。OpenWhispr 清理默认关闭，所以我们的 Linux 测试中“um”和“you know”保留了；它的标点是有的，但一句话在错误位置断开。"
+      "h": "c30d87906d9c",
+      "t": "Wispr Flow 会结合你文字所在的应用和文本框来整理格式。Hex 在 Linux 听写时会去除“um”和“you know”并格式化美元金额，但“new paragraph”仍会照字面打出，除非在 Labs 中启用 Spoken formatting（且在 Mac 文件转录中保留了语气词）。Handy 会去除“um”但保留“you know”，且在 Linux 上标点不稳定。OpenWhispr 会保留语气词，直到你开启清理功能。"
     },
     "cmp:wispr-flow:row:vocabulary.note": {
-      "h": "c15ac43a7b22",
-      "t": "Wispr Flow 可以自动把你改过的词加入词典。在三段录音中，Wispr Flow 和 Handy 在添加名字前后都把 8 处名字全部拼对了，所以这些录音无法证明它们的词表有帮助。只有 Hex 有需要改正的名字。它两次都只对了 8 处中的 5 处，因此它的词汇表没有改正这些名字。在 Linux 上，添加 Priya Nair 后，Hex 和 Handy 都没能改对这个名字。OpenWhispr 有词典，但开发方表示默认的 Ribbon 1 模型在听写时无法使用它，所以添加词语没有改变我们的结果。"
+      "h": "abc923076998",
+      "t": "Wispr Flow 可以自动把你改过的词加入词典。Handy 在 Mac 上无需自定义条目就能准确拼写人名，不过在 Linux 上，自定义词未能稳定纠正 Hex 或 Handy 中的生僻人名，且 Hex 的词汇表在 Mac 上也未能修正拼错的人名。OpenWhispr 的默认 Ribbon 1 模型在听写时无法使用其词典。"
     },
     "cmp:wispr-flow:row:translate.note": {
       "h": "e113eafb39a5",
       "t": "OpenWhispr 有一个翻译快捷键。使用 Wispr Flow Pro 时，在口述完成后选中文字，让 Command Mode 翻译它。Handy 只能用兼容的模型翻译成英文。Hex 在 Mac 上把翻译功能留给了开发版本。"
     },
     "cmp:wispr-flow:row:repaste.note": {
-      "h": "e493b1787337",
-      "t": "Wispr Flow 列出了适用于 Mac 和 Windows 的“粘贴上一段转录稿”快捷键。在我们的 Linux 测试中，在 Hex 中每按一次 Ctrl+Alt+V 就会粘贴一份副本。我们在 Handy 或 OpenWhispr 中没有找到等效的快捷键。在这两个应用里，请从历史记录中复制口述内容，然后自己粘贴。"
+      "h": "a5f65a757512",
+      "t": "Wispr Flow 列出了适用于 Mac 和 Windows 的“粘贴上一段转录稿”快捷键，Hex 在 Linux 上使用 Ctrl+Alt+V。Handy 和 OpenWhispr 没有等效快捷键 - 请从历史记录中复制并手动粘贴。"
     },
     "cmp:wispr-flow:row:phones.note": {
       "h": "fb5b37c5107a",
       "t": "Wispr Flow 运行在 iPhone 和 Android 上。OpenWhispr 提供 iPhone 和 iPad 应用。Hex 和 Handy 运行在 Mac、Windows 和 Linux 上。"
     },
     "cmp:wispr-flow:row:open-source.note": {
-      "h": "221a3ca6370f",
-      "t": "Hex 3.9.1（2026 年 12 月 19 日）、Handy 0.10.3（2026 年 12 月 7 日）和 OpenWhispr 1.12.8（2026 年 12 月 24 日）在 GitHub 上采用 MIT 许可证，我们在 2026 年 12 月 26 日核查时分别约有 12,000、44,000 和 14,000 个星标。Wispr Flow 是托管产品。"
+      "h": "3169e961c02d",
+      "t": "Hex、Handy 和 OpenWhispr 在 GitHub 上采用 MIT 许可证。Wispr Flow 是托管产品。"
     },
     "cmp:wispr-flow:fb[0].love": {
       "h": "dd4987a7636f",
@@ -478,40 +466,40 @@
       "t": "如果你主要想要处处精致的听写（含手机），并接受云端和月费，就选 Wispr Flow。"
     },
     "cmp:wispr-flow:fb[1].love": {
-      "h": "12d6544574b1",
-      "t": "**它粘贴到光标处并去除了我们的语气词。** 在我们的 Linux 测试中，Hex 在空白文档和未发送草稿中投送文字，去除了“um”和“you know”，离线同样工作。"
+      "h": "48f1e968115e",
+      "t": "**粘贴到光标处并去除语气词**，且下载好模型后即可离线工作。"
     },
     "cmp:wispr-flow:fb[1].miss": {
-      "h": "f90cc6374207",
-      "t": "**发送前检查人名。** Hex 在 Linux 上听错了 Priya，在 Mac 上即使有拟音提示也拼错了 Rodolfo。"
+      "h": "cc38163fdc0d",
+      "t": "**发送前检查人名。**即使将生僻人名添加到词汇表后，仍然可能拼写出错。"
     },
     "cmp:wispr-flow:fb[1].take": {
-      "h": "d5cb569f5a9d",
-      "t": "如果你想要可以控制清理步骤的本地听写，请选择 Hex。在我们的 Linux 测试中，它每次都把名字弄错了，而且没有手机应用。"
+      "h": "626955fb540d",
+      "t": "如果你想要可自行控制清理步骤的本地听写，请选择 Hex。请仔细核对人名，并注意它没有手机应用。"
     },
     "cmp:wispr-flow:fb[2].love": {
-      "h": "6dd8fff67268",
-      "t": "**Handy 在 Mac 上无需自定义词列表即可正确拼写名字。** 在我们的 Linux 测试中，Handy 在空白文档和未发送草稿中投送文字，去除了“um”，离线同样工作。"
+      "h": "8442b1f42e54",
+      "t": "**简单、完全离线的听写**，在 Mac 上无需自定义词表也能准确处理人名。"
     },
     "cmp:wispr-flow:fb[2].miss": {
-      "h": "87d05aad1da0",
-      "t": "**在 Linux 上，它的标点不稳定，并且写错了一个名字。** 同一录音每次尝试标点都不同，缺少句末句号，“you know”保留了，把 Priya Nair 加入自定义词也没有改变什么。"
+      "h": "3c7829547125",
+      "t": "**在 Linux 上标点可能不稳定**，句末句号可能会丢失，且“you know”会保留下来。"
     },
     "cmp:wispr-flow:fb[2].take": {
-      "h": "e67cf1d304f4",
-      "t": "如果你想要免费、完全离线的听写，并且不需要清理步骤，请选择 Handy。在我们的 Linux 测试中，它的标点符号每次尝试都不一样，而且把名字弄错了。"
+      "h": "64e6368f553d",
+      "t": "如果你想要免费、完全离线的听写，且不需要清理步骤，请选择 Handy。在 Linux 上请校对标点和生僻人名。"
     },
     "cmp:wispr-flow:fb[3].love": {
-      "h": "0eca3c1ce00d",
-      "t": "**它离线粘贴到光标处，且说话时文字实时出现。** 在我们的 Linux 测试中，OpenWhispr 在其设备上路径中，在空白文档和未发送草稿中投送文字，离线同样工作。"
+      "h": "c5f21f819a95",
+      "t": "**支持离线听写且说话时实时显示文字**，还提供可选的云端模型和 iPhone 应用。"
     },
     "cmp:wispr-flow:fb[3].miss": {
-      "h": "a5c4f77e6dbc",
-      "t": "**清理默认关闭，其词典也无法指导默认模型。** 在我们的测试中，填充词留了下来，名字每次都弄错，口头格式化的内容也保留成了文字。当我们用 Ribbon 导入一段 10.7 秒的片段时，OpenWhispr 1.12.8 只导出了一条 SRT 字幕，而且只覆盖了最初三秒的内容。"
+      "h": "e5c20be1d735",
+      "t": "**清理默认关闭，且 Ribbon 1 会忽略你的词典。**请检查人名和语气词，并留意导出的 SRT 字幕可能被截断。"
     },
     "cmp:wispr-flow:fb[3].take": {
-      "h": "e3fceb6407d1",
-      "t": "如果你想要清理、翻译和助手功能，并使用本地模型或你自己的提供商密钥，请选择 OpenWhispr。在你开启之前，清理功能处于关闭状态，而且在我们的测试中，它每次都把名字弄错了。"
+      "h": "e0a93ae3cf23",
+      "t": "如果你想要本地运行或使用自有提供商密钥的清理、翻译和助手功能，请选择 OpenWhispr。如果看重自定义人名，请开启清理功能并换掉 Ribbon 1。"
     },
     "cmp:wispr-flow:qa[0][0]": {
       "h": "335c8cae951c",
@@ -574,8 +562,8 @@
       "t": "适用于 iPhone 和 iPad 的 OpenWhispr"
     },
     "alt:wispr-flow:app:openwhispr.rev.bad[3]": {
-      "h": "00f7e70704ae",
-      "t": "**导出的字幕可能只覆盖音频的一部分。** 当我们用 Ribbon 导入一段 10.7 秒的片段时，OpenWhispr 1.12.8 只导出了一条 SRT 字幕，而且只覆盖了最初三秒的内容。"
+      "h": "69d921ccf30e",
+      "t": "**导出的 SRT 字幕可能会提前截断。**使用 Ribbon 时，导入音频后导出的字幕可能只覆盖开头的几秒钟。"
     },
     "cmp:wispr-flow:trial.scope": {
       "h": "d02537193391",
@@ -586,12 +574,12 @@
       "t": "从停止听写到看到文字的时间"
     },
     "cmp:wispr-flow:trial.summary": {
-      "h": "d88594be4deb",
-      "t": "我们检查了 Hex、Handy 和 OpenWhispr 的功能并测量了听写速度，但尚未评估版本发布记录和统计用户反馈，因此没有给出综合评分。Wispr Flow 的用时来自另一次测试。在三次花园描述测试中，OpenWhispr 都把“overlooking the water”写成了“overlooking theoking the water”。"
+      "h": "9a3c304f2d21",
+      "t": "**Handy 返回文字速度最快，其次是 Hex，OpenWhispr 在较长段落上最慢。**Wispr Flow 未在同一轮测试中计时，这几款免费应用也尚未给出综合评分。使用 OpenWhispr 听写较长内容时，请注意可能出现重复或错乱词语。"
     },
     "cmp:wispr-flow:trial.method": {
-      "h": "2f7d6b75c00a",
-      "t": "我们在同一台 Mac 上以 48 kHz 的采样率，通过虚拟麦克风播放了相同的三个合成英语录音。Handy 0.10.3 和 Hex 3.9.1 使用了 Parakeet Unified English。OpenWhispr 1.12.8 使用了 Ribbon 1，并关闭了清理功能。我们在释放停止键时开始计时，在第一个于空白文本字段中显示最终文本的屏幕帧处停止计时。我们还检查了前一帧。Handy、Hex 和 OpenWhispr 各有一次排名第一。我们后来在同一台 M4 Mac mini 上使用相同的录音测试了 Wispr Flow 1.6.1959。测试期间 Mac 一直保持联网。核对词语时，我们忽略了标点符号、大小写、空格，以及以数字形式写出的数字。每段录音我们使用三次计时中的中间值。这三段录音的时长分别为 2.822 秒、64.364 秒和 66.365 秒。录音时间不计入计时。"
+      "h": "00b364f20a3e",
+      "t": "我们在同一台 Mac 上以 48 kHz 的采样率，通过虚拟麦克风播放了相同的三个合成英语录音。Handy 0.10.3 和 Hex 3.9.1 使用了 Parakeet Unified English。OpenWhispr 1.12.8 使用了 Ribbon 1，并关闭了清理功能。我们在释放停止键时开始计时，在第一个于空白文本字段中显示最终文本的屏幕帧处停止计时。我们还检查了前一帧。Handy、Hex 和 OpenWhispr 各有一次排名第一。我们后来在同一台 M4 Mac mini 上使用相同的录音测试了 Wispr Flow 1.6.1959。测试期间 Mac 一直保持联网。核对词语时，我们忽略了标点符号、大小写、空格，以及以数字形式写出的数字。每段录音我们使用三次计时中的中间值。这三段录音的时长分别为 2.822 秒、64.364 秒和 66.365 秒。录音时间不计入计时。在三次花园描述测试中，OpenWhispr 都把“overlooking the water”写成了“overlooking theoking the water”。我们尚未评估版本发布记录，也未统计用户反馈，因此没有给出综合评分。"
     }
   }
 }

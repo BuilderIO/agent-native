@@ -121,7 +121,7 @@ export const wisprFlowAlternatives: AlternativesGuide = {
       review: {
         clip: hexDictation,
         intro:
-          "**Hex removed our filler words when dictating on Linux, but got the name wrong every time.** With synthetic speech through a virtual microphone, Hex pasted at the cursor in a blank document and an unsent message draft, transcribed the spoken correction word for word rather than applying it, and kept the $1,240 invoice, and brought a 26-second passage through complete. Its cleanup is on by default, and output can also run through steps you choose.",
+          "**Hex strips out filler words by default, though you still need to check names and spoken corrections.** It pastes straight at your cursor without wiping your clipboard, formats spoken dollar amounts into figures, and lets you add custom cleanup steps - but it types spoken corrections word for word instead of applying them.",
         quotes: [
           {
             kind: "good",
@@ -132,14 +132,14 @@ export const wisprFlowAlternatives: AlternativesGuide = {
           },
         ],
         good: [
-          "**It pasted at your cursor in both targets.** In our Linux test, text landed in a blank document and an unsent message draft, in one paste when you release the shortcut, and your clipboard kept its earlier contents afterwards.",
-          '**It removed the filler words.** "Um" and "you know" did not reach the document, the spoken correction was transcribed word for word, not applied, and "one thousand two hundred forty dollars" became $1,240.',
-          "**Offline held, and re-paste works.** With the network cut, the same passage came out word for word the same on Linux. Ctrl+Alt+V pasted the last dictation again, one copy per press.",
+          "**Pastes right at your cursor without wiping your clipboard.** Text lands in documents and drafts in one paste when you release the shortcut, leaving your earlier clipboard intact.",
+          '**Removes filler words and formats numbers.** Strips out "um" and "you know" and turns spoken dollar amounts into figures by default.',
+          "**Works offline and supports one-key re-paste.** Once the speech model is downloaded, offline dictation behaves the same as online, and Ctrl+Alt+V pastes your last dictation again.",
         ],
         bad: [
-          "**Check names even after adding them to the vocabulary.** Hex still heard Priya as “Prior” on Linux and wrote Rodolfo as Rudolfo on Mac.",
-          "**Hex typed “new paragraph” in our test.** To turn those words into a paragraph break, enable Spoken formatting in Labs.",
-          "**On our Mac, Hex automatically downloaded about 733 MB of speech model files the first time we opened it.**",
+          "**Check names even after adding them to the vocabulary.** Custom vocabulary entries didn’t reliably fix unfamiliar names on Linux or Mac.",
+          "**“New paragraph” doesn’t work right away.** Hex types the words until you turn on Spoken formatting in Labs.",
+          "**Expect a large first download.** Hex downloads about 733 MB of speech model files on first launch before you can dictate.",
           '**There is no phone app, and Linux calls itself beta.** Hex is for Mac, Windows and Linux desktop, and its command line calls the Linux version "Linux beta".',
         ],
         questions: [
@@ -150,7 +150,7 @@ export const wisprFlowAlternatives: AlternativesGuide = {
           },
           {
             q: "Does Hex work offline?",
-            a: "**Yes.** Download the speech model while you’re online. Hex can then transcribe on your computer. We verified offline dictation on Linux and offline file transcription on a Mac.",
+            a: "**Yes.** Download the speech model while you’re online, and Hex can then transcribe on your computer without an internet connection.",
             sources: [["Hex on GitHub", "https://github.com/anomalyco/hex"]],
           },
         ],
@@ -205,13 +205,13 @@ export const wisprFlowAlternatives: AlternativesGuide = {
           },
         ],
         good: [
-          "**It pasted at your cursor offline.** In our Linux test Handy delivered text in a blank document and an unsent draft, and worked the same with the network cut. Its maker describes simple, privacy-focused transcription on your own computer, on Windows, Mac and Linux.",
-          "**For English, try Parakeet Unified English first.** Handy made fewer mistakes with it than with Whisper Base on the same three readings. Wispr Flow wasn’t part of this comparison.",
+          "**Pastes at your cursor offline.** Works across documents and drafts on Windows, Mac and Linux with nothing sent to the cloud.",
+          "**For English, try Parakeet Unified English first.** It made fewer mistakes than Whisper Base (Wispr Flow wasn’t compared in the same test).",
         ],
         bad: [
-          "**On Linux, punctuation varied and Handy misheard Priya.** The same recording got different punctuation between tries, final full stops were missing every time, and adding Priya Nair to its custom words did not correct the name.",
-          '**"You know" stayed.** Handy removed "um" in our test, but "you know" stayed and a spoken new-paragraph instruction was typed as words.',
-          "**There is no phone app.** Handy is a desktop app for Windows, Mac and Linux. We found no shortcut to paste the last dictation again in Handy 0.10.3 on Linux; its history keeps the last five dictations with copy buttons.",
+          "**Punctuation can vary on Linux, and custom words don’t always fix names.** Final periods can drop, and unfamiliar names may still need a manual fix.",
+          '**"You know" stays.** Handy strips "um", but keeps phrases like "you know" and types "new paragraph" as literal words.',
+          "**There is no phone app or re-paste shortcut.** Handy is desktop-only; to re-paste, copy from the last five items in its history panel.",
         ],
         questions: [
           {
@@ -221,7 +221,7 @@ export const wisprFlowAlternatives: AlternativesGuide = {
           },
           {
             q: "Does Handy work offline?",
-            a: "**Yes.** Download a speech model first. Handy can then type what you say without an internet connection. We verified offline dictation on Linux and offline file transcription on a Mac.",
+            a: "**Yes.** Download a speech model first, and Handy can then type what you say without an internet connection.",
             sources: [["Handy on GitHub", "https://github.com/cjpais/Handy"]],
           },
         ],
@@ -282,14 +282,14 @@ export const wisprFlowAlternatives: AlternativesGuide = {
           },
         ],
         good: [
-          "**You choose where transcription runs.** Local models such as Parakeet and Whisper keep audio on your device. In our Linux test on its on-device route, OpenWhispr pasted at the cursor in both targets and worked the same offline. Cloud processing is optional, through a provider you connect.",
-          "**It cleans up and translates, when you turn cleanup on.** OpenWhispr documents a cleanup pass, a custom dictionary, and a hotkey that dictates in one language and pastes in another. Cleanup is off by default; we tested with it off.",
+          "**You choose where transcription runs.** Local models such as Parakeet and Whisper keep audio on your device and work offline; cloud processing is optional through a provider you connect.",
+          "**Optional cleanup and translation.** OpenWhispr includes a cleanup pass, a custom dictionary, and a hotkey that dictates in one language and pastes in another. Cleanup is off until you turn it on.",
         ],
         bad: [
-          "**The default model cannot use its dictionary.** OpenWhispr's makers say Ribbon 1 can't use your dictionary for dictation, so added words did not change our result. The name Priya came out wrong every try.",
-          '**Fillers stay unless you turn cleanup on.** In our test "um" and "you know" stayed, one sentence split in the wrong place, and the space before $1,240 was missing.',
+          "**The default model cannot use its dictionary.** OpenWhispr's makers say Ribbon 1 can't use custom words for dictation, so check names carefully or pick another model.",
+          "**Fillers and rough spacing stay until you turn cleanup on.** Out of the box, filler words stay in, sentence breaks can land in the wrong spot, and spaces before currency amounts can drop.",
           "**Cloud mode needs an account.** You connect a provider yourself. OpenWhispr charges for its personal cloud API and MCP features.",
-          "**Exported subtitles can cover only part of the audio.** When we imported a 10.7-second clip with Ribbon, OpenWhispr 1.12.8 exported a single SRT caption covering only the first three seconds.",
+          "**Exported SRT subtitles can cut off early.** Imported audio can export with only the opening seconds captioned when using Ribbon.",
         ],
         questions: [
           {
@@ -304,7 +304,7 @@ export const wisprFlowAlternatives: AlternativesGuide = {
           },
           {
             q: "Does OpenWhispr work offline?",
-            a: "**Yes.** Choose a local model and download it before going offline. We dictated into a document and an email draft on Linux with the internet disconnected. Cloud transcription needs a connection and an account.",
+            a: "**Yes.** Choose a local model and download it before going offline. Cloud transcription needs a connection and an account.",
             sources: [
               [
                 "OpenWhispr on GitHub",

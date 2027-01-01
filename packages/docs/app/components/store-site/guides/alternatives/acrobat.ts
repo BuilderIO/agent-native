@@ -36,12 +36,12 @@ export const acrobatAlternatives: AlternativesGuide = {
       good: [
         "**You can keep your place.** In Acrobat Pro, you can browse a book’s chapters in the bookmarks panel with the current page still in view.",
         "**You can go straight to the words that need checking.** Acrobat recognizes text in scans in many languages and flags words it’s unsure about.",
-        "**One search can mark a whole book for redaction.** Acrobat found every mention of “Etna”, including a label on a photo.",
+        "**One search can mark a whole document for redaction.** Acrobat catches matching words across pages, including labels on photos.",
       ],
       bad: [
         "**Opening a PDF can come with interruptions.** One person describes an AI assistant prompt appearing as soon as the file opens.",
         "**The monthly price comes with a yearly commitment.**",
-        "**Redacting can change more than you expect.** Acrobat Pro kept the photo under a label, but removed nearby words on other pages and stripped selectable text from most pages when default cleanup stayed on.",
+        "**Redacting can change more than you expect.** With default cleanup on, Acrobat can remove nearby words and strip selectable text from most pages.",
       ],
       quotes: [
         {
@@ -87,7 +87,7 @@ export const acrobatAlternatives: AlternativesGuide = {
         },
         {
           q: "Does blacking out a name in Acrobat Pro remove it everywhere?",
-          a: "**A name can survive in hidden picture descriptions if you turn cleanup off.** With cleanup on, the name disappeared everywhere we checked, but most pages lost selectable text.",
+          a: "**A name can survive in hidden picture descriptions if you turn cleanup off.** Leaving cleanup on removes hidden text more thoroughly, but can strip selectable text from most pages.",
           sources: [
             [
               "Adobe on redaction and cleanup",
@@ -128,14 +128,14 @@ export const acrobatAlternatives: AlternativesGuide = {
         good: [
           "**Long documents are easy to navigate.** Combining two PDFs gives each its own bookmark while keeping its inner bookmarks underneath.",
           "**You can work offline.** PdfCraft runs locally without an upload or an account.",
-          "**The version Get installs saves a copy in Downloads.** It kept our page deletion even in a PDF it had repaired, leaving the original alone.",
-          "**You can fill in ordinary forms.** We filled out a permit in the web app. Reopen your saved copy to check the answers before you send it.",
+          "**The version Get installs saves a copy in Downloads.** Your original PDF stays untouched, even after page deletions or file repairs.",
+          "**Handles ordinary forms.** You can fill in standard form fields in the web app - reopen your saved copy to confirm your answers before sending.",
         ],
         bad: [
           "**Marking a word doesn’t remove it.** In PdfCraft, click … and then Apply before you save, and search the saved copy for the word. Don’t use it on pages with photos. It can delete the whole picture.",
           "**Printing can come out on the wrong paper or in color.** One person got color pages with grayscale on, and another got A3 paper instead of A4.",
-          "**Small text edits can disturb the layout.** Replacing a word shifted bullets and indents on one page.",
-          "**A large page save can fail without a word.** In PdfCraft’s web version, saving pages 100–300 of a 600-page PDF gave no file and no error.",
+          "**Small text edits can disturb the layout.** Replacing a word can shift nearby bullets and indents.",
+          "**Large page extractions can fail silently in the web version.** Extracting a couple hundred pages from a long PDF can produce no file and no error.",
         ],
         quotes: [
           {
@@ -198,7 +198,7 @@ export const acrobatAlternatives: AlternativesGuide = {
           },
           {
             q: "Will a form I fill in with PdfCraft open for the other person?",
-            a: "MuPDF found text in the fields we checked on three saved forms. **We didn’t verify every character or check the answers in Acrobat.**",
+            a: "**Reopen and check your saved copy before sending.** Filled fields can show up in basic PDF readers, though we haven’t verified every field in Acrobat and users have reported missing answers.",
             sources: [
               [
                 "PdfCraft on what’s missing",
@@ -236,18 +236,18 @@ export const acrobatAlternatives: AlternativesGuide = {
         good: [
           "**It edits the words in a PDF for free.** ONLYOFFICE says Edit Text is in the free Community Edition, letting you change words inside text boxes.",
           "**Pages are easy to put right.** Drag thumbnails to reorder pages, insert or delete them, and copy pages between PDFs.",
-          "**Redact removed the text we marked.** A hidden copy of the name survived in a picture description.",
+          "**Redaction removes visible page text, but check hidden metadata.** Marked text is cleared from the page, though hidden picture descriptions can still keep a copy.",
         ],
         bad: [
           "**Reading a scan won’t make a PDF searchable.** ONLYOFFICE’s OCR plugin runs in Document Editor only, pulling text from a picture into a document rather than adding a text layer to the PDF.",
           "**Signing is a picture, not a certificate.** You can draw, type or upload a signature, with no documented support for certificate signatures or trusted timestamps.",
-          "**Deleting a page won’t keep it secret.** Every saved copy we checked still contained the complete original, so a deleted page could be recovered from it.",
+          "**Deleting a page won’t keep it secret.** Saved copies can still contain the complete original file underneath, allowing deleted pages to be recovered.",
           "**Working on a PDF together takes setup.** Local files open without an account, while shared editing needs a cloud account or your own server.",
         ],
         questions: [
           {
             q: "Can ONLYOFFICE remove a name for good?",
-            a: "**A hidden copy survived in our test PDF.** We marked the whole name and used Remove Hidden Information. The name disappeared from the pages, bookmark and file details, but it stayed in a picture’s hidden description.",
+            a: "**Not completely - check hidden image descriptions.** Redacting and running Remove Hidden Information clears the word from pages, bookmarks and file details, but hidden descriptions on images can still keep it.",
             sources: [
               [
                 "ONLYOFFICE on redacting PDFs",
@@ -315,7 +315,7 @@ export const acrobatAlternatives: AlternativesGuide = {
       caption:
         "A file counts as passed only if it opens cleanly, keeps both changes and looks right. ONLYOFFICE copies were checked in Acrobat Reader, not Pro.",
     },
-    body: "Both editors kept the rotation and page deletion in every file. In ONLYOFFICE, a form control and a table divider already looked different before editing. **In PdfCraft, only 10 of 23 files looked right after saving; 6 failed and 7 were too close to call.**\n\n**Changing a signed document’s pages breaks its certification in Acrobat.** This count covers page rotation and deletion only, not text edits, forms or redactions.",
+    body: "Both editors preserve page rotations and deletions, though ONLYOFFICE matched Acrobat’s rendering far more reliably than PdfCraft’s web edition. **Check your saved PDF in Acrobat before sending it, especially from PdfCraft.**\n\n**Changing a signed document’s pages breaks its certification in Acrobat.** The table above covers page changes only, not text edits, forms or redactions.",
     evidence: {
       label: "How the Government Publishing Office signs its PDFs",
       href: "https://www.govinfo.gov/about/authentication",

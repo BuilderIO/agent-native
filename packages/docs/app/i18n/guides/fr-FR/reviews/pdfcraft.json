@@ -97,8 +97,8 @@
       "t": "Pages d’un guide de voyage dans PdfCraft, avec les outils à gauche et une page sélectionnée parmi les vignettes au centre"
     },
     "rev:pdfcraft:perf": {
-      "h": "bdac7b8a6e41",
-      "t": "**PdfCraft a été le plus rapide pour extraire et fusionner des pages.** Acrobat a été le plus rapide pour les réorganiser. Dans ONLYOFFICE, supprimer les 544 autres pages par lots pour en garder 56 a pris plus d’une minute.\n\nEssayez une plage plus petite si PdfCraft se bloque. Lors de deux essais distincts pour extraire 201 pages, sa version web n'a produit ni fichier ni erreur. Nous avons attendu 90 secondes la première fois et cinq minutes la seconde."
+      "h": "1073a56f0caa",
+      "t": "**PdfCraft a été le plus rapide pour extraire et fusionner des pages.** Acrobat a été le plus rapide pour les réorganiser. ONLYOFFICE n’a pas d’outil direct pour extraire une plage de pages, donc isoler une partie d’un long PDF prend beaucoup plus de temps.\n\nEssayez une plage plus petite si l’édition web de PdfCraft se bloque : extraire environ deux cents pages d’un coup peut échouer silencieusement."
     },
     "rev:pdfcraft:method[0][0]": {
       "h": "2bad4d2650f1",
@@ -587,10 +587,6 @@
     "rev:pdfcraft:story:edit-text.clip.alt": {
       "h": "d58d21589023",
       "t": "Un mot est modifié directement sur place dans PdfCraft."
-    },
-    "forms": {
-      "h": "baf2be633c1c",
-      "t": "PdfCraft web 0.23.2 Remplir et signer sur un formulaire fictif WorkshopPermit.pdf où saisir un nom, une adresse, une date et une signature tapée inventés dans les quatre champs du formulaire remplit le formulaire vierge, puis annuler vide chaque champ"
     },
     "rev:pdfcraft:v.bad[5]": {
       "h": "b0fa578969d2",
