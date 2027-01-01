@@ -100,12 +100,12 @@ Siete líneas se convierten en dos decisiones, dos tareas y dos preguntas abiert
 
 Una tarea se hace cuando una persona concreta se encarga de ella y sabe cuándo vence. **Escribe cada una como una tarea, un nombre y una fecha**: «Confirmar la fecha del 20 de mayo con el proveedor de pagos (Marcus, viernes)». Nunca pongas «nosotros» o «el equipo» como responsable.
 
-Si las notas no dicen quién se quedó una tarea, pregúntalo antes de enviar. Si no salió ninguna fecha, escribe «para la próxima reunión» en lugar de dejarlo en blanco. Da también un responsable a cada pregunta abierta: el asistente que conseguirá la respuesta. La lista de Fernhill queda así:
+Si las notas no dicen quién se quedó una tarea, pregúntalo antes de enviar. Si nadie acordó una fecha, escribe «fecha por confirmar» y pregunta a quien se encarga de la tarea. Da también un responsable a cada pregunta abierta: el asistente que conseguirá la respuesta. La lista de Fernhill queda así:
 
 - Confirmar la fecha del 20 de mayo con el proveedor de pagos (Marcus, viernes)
 - Enviar a Marcus los archivos finales de las fotos de la página de inicio (Dana, miércoles)
 - ¿Quién escribe el correo del lanzamiento? (Theo se lo pregunta a Lena, que no estuvo en la reunión, antes del viernes)
-- ¿Los enlaces antiguos del blog redirigen a la nueva web? (Marcus lo comprueba para la próxima reunión)
+- ¿Los enlaces antiguos del blog redirigen a la nueva web? (Marcus, fecha por confirmar)
 
 ### 4. Escribe una visión general de dos frases
 
@@ -163,8 +163,8 @@ Action items
 
 Open questions
 - Who writes the launch email? Theo asks Lena by Friday.
-- Do old blog links redirect to the new site? Marcus checks
-  by next sync.
+- Do old blog links redirect to the new site? Marcus, date to
+  confirm.
 
 Next sync: Tuesday, May 9
 ```
@@ -178,7 +178,7 @@ testing the new checkout.
 - @Marcus: confirm May 20 with the payments vendor, Fri
 - @Dana: send final photo files to Marcus, Wed
 - Open: launch email owner (@Theo asks Lena, Fri), old blog
-  links (@Marcus, next sync)
+  links (@Marcus, date to confirm)
 ```
 
 ## Cómo escribir el resumen de una reunión con Agent-Native Clips

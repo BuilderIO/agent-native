@@ -271,7 +271,7 @@ it("serves every grade panel, highlight and answer in the page", async () => {
   const counted = development("PhotoCraft");
   assert.isDefined(counted);
   expect(panels[names.indexOf("PhotoCraft Development")]?.textContent).toMatch(
-    /^Changes landed in all \d+ weeks since it started/,
+    /^The code has changed every week since it started\./,
   );
   expect(
     [...(section?.querySelectorAll("a") ?? [])].find((link) =>

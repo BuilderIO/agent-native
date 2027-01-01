@@ -1440,8 +1440,7 @@ export const photocraftRemovingObjects: StudyClip = {
   width: 1280,
   height: 800,
   alt: "PhotoCraft’s healing tool left streaks across the life buoy. The clip then returns to the original.",
-  caption:
-    "PhotoCraft’s healing tool left streaks across the life buoy. The clip then returns to the original.",
+  caption: "Look for streaks where the object used to be.",
 };
 
 export const designcraftPrintPdf: StudyClip = {

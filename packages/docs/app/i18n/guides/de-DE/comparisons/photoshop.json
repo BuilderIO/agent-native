@@ -133,32 +133,32 @@
       "t": "**Photoshop-Nutzer erkennen die Bedienfelder und Tastenkürzel wieder.** PhotoCraft läuft offline auf Mac, Windows und Linux, ganz ohne Konto oder Abo."
     },
     "alt:photoshop:app:photocraft.rev.good[0]": {
-      "h": "d1fd0585de0d",
-      "t": "**Ein Teammitglied kann in Photoshop weiterarbeiten.** Der neue Stadtname auf dem Poster blieb in der PSD bearbeitbar und behielt Schriftart, Größe und Abstand bei."
+      "h": "e9a7341a1bca",
+      "t": "**Ein Teammitglied kann in Photoshop weiterarbeiten.** Einfacher Text bleibt bearbeitbar, wenn Sie die PSD zurückschicken."
     },
     "alt:photoshop:app:photocraft.rev.good[1]": {
-      "h": "ec282e19a838",
-      "t": "**Überblenden Sie zwei Fotos, ohne eines davon freizustellen.** Im Modus „Screen“ scheint der Leuchtturm mit der Küste durch das Bergfoto, bis Sie wieder zu „Normal“ wechseln."
+      "h": "c1c64344a1b3",
+      "t": "**Überblenden Sie zwei Fotos, ohne eines davon freizustellen.** „Screen“ lässt eines durch das andere scheinen, und Sie können jederzeit wieder zu „Normal“ wechseln."
     },
     "alt:photoshop:app:photocraft.rev.good[2]": {
-      "h": "a90e99b3fe5e",
-      "t": "**Du kannst Masken und Kurven weiter bearbeiten.** In der Version, die du hier installierst, konnten wir nach dem erneuten Öffnen der PSD weiterhin auf der Maske malen und den Punkt auf der Kurve verschieben."
+      "h": "1cd7ac5cb990",
+      "t": "**Sie können Masken und Kurven weiter bearbeiten.** Speichern Sie, kommen Sie später zurück und machen Sie dort weiter, wo Sie aufgehört haben."
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
-      "h": "049a888c4169",
-      "t": "**Sehr große PSDs können das Speicherlimit der Web-App überschreiten.** Die Web-Version 0.24.6 von PhotoCraft öffnete unsere 604-MB-Datei, lehnte aber unsere 708-MB-Datei ab. Am 30. Dezember 2026 öffnete Version 0.25.0 die größere Datei, ebenso die Version, die unser Store installiert: 0.24.6 mit unseren Änderungen für große Dateien."
+      "h": "a86fe870f2cf",
+      "t": "**Wenn sich eine sehr große PSD nicht öffnen lässt, aktualisieren Sie PhotoCraft.** Älteren Versionen kann der Speicher ausgehen."
     },
     "alt:photoshop:app:photocraft.rev.bad[1]": {
-      "h": "564d5af29c83",
-      "t": "**Nutzer melden Abstürze und langsame Menüs.** Eine Person wartete Sekunden, bis sich Menüs öffneten."
+      "h": "a86f61a4b676",
+      "t": "**Nutzer melden Abstürze und langsame Menüs.** Arbeiten Sie an einer Kopie."
     },
     "alt:photoshop:app:photocraft.rev.bad[2]": {
-      "h": "e6a11a6da05d",
-      "t": "**Schnelle Kurven können in der Mac-App kantig wirken.** Ein kleiner harter Pinsel hinterließ Ecken in engen Schleifen. Ein schneller Strich mit der Maus in der Web-Edition sah glatt aus."
+      "h": "38f811459ad2",
+      "t": "**Der Pinsel ist eingeschränkt.** In der Version, die Sie hier installieren, ändert seine Größe oder Härte möglicherweise nichts. In der Mac-App können schnelle, enge Schleifen Ecken bekommen."
     },
     "alt:photoshop:app:photocraft.rev.bad[3]": {
-      "h": "a2f1520a5e0c",
-      "t": "**Rechnen Sie damit, feine Kanten von Hand fertigzustellen.** PhotoCraft ließ viel vom Hintergrund um die Federn unserer Eule stehen, wo Photoshop eine saubere Freistellung machte."
+      "h": "75b4a1ef9dfa",
+      "t": "**Rechnen Sie damit, feine Kanten von Hand fertigzustellen.** Photoshop erstellt eine viel sauberere Freistellung."
     },
     "alt:photoshop:app:photocraft.rev.q[0].text": {
       "h": "0d2117d7eff4",
@@ -665,8 +665,8 @@
       "t": "GIMP und PhotoCraft unter Linux"
     },
     "cmp:photoshop:add[0].summary": {
-      "h": "f00a279812d7",
-      "t": "**GIMP war unter Linux bei allen drei Aufgaben schneller als PhotoCraft.** Die größte Ersparnis kam beim Schreiben einer PSD mit Ebenen, was ungefähr halb so lange dauerte wie in PhotoCraft.\n\nBeide bewahrten das Bild in PNG und PSD. Die Ebenen waren einfache Bilder, sodass wir nicht sagen können, ob Text oder Effekte bearbeitbar blieben."
+      "h": "881350688c5a",
+      "t": "**Auf Linux ist GIMP schneller als PhotoCraft.** Am deutlichsten merken Sie das, wenn Sie eine große Datei mit Ebenen speichern."
     },
     "cmp:photoshop:add[0].method": {
       "h": "e227e061788d",
@@ -745,8 +745,8 @@
       "t": "GIMP mit geöffnetem Dialog für Farbton-Sättigung in geteilter Vorschau über dem Saturn-Poster, links eine violette Farbtonverschiebung gegenüber den Originalfarben rechts, mit ausgewählter Saturn-Ebene im Ebenenbereich"
     },
     "cmp:photoshop:add[1].summary": {
-      "h": "edaa59d81054",
-      "t": "**Photoshop öffnete die Datei und verkleinerte sie am schnellsten.** Compositor und Photoshop exportierten sie etwa gleich schnell."
+      "h": "00b9c85c9893",
+      "t": "**Auf einem neueren Mac kommt Compositor Photoshop am nächsten.** Eine große Datei exportiert es genauso schnell."
     },
     "cmp:photoshop:add[1].method": {
       "h": "9519edb4ee27",

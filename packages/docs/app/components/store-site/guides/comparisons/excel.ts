@@ -353,7 +353,7 @@ export const excel: GuideData = {
       scope:
         "GridCraft’s Mac app, Excel and LibreOffice Calc · December 22, 2026",
       summary:
-        "**Sorting a large workbook was much quicker in GridCraft’s Mac app and Calc than in Excel.** For recalculating and filtering, Calc led Excel and Excel beat GridCraft.\n\nExcel saved the workbook and refreshed a PivotTable fastest. This earlier test isn’t part of the speed grades.",
+        "**If you sort big tables a lot, Calc and GridCraft’s Mac app are much quicker than Excel.** Calc was also the quickest to recalculate and filter, with Excel ahead of GridCraft.\n\nExcel was the quickest to save and to refresh a PivotTable.",
       method:
         "December 22, 2026 · M4 Max, macOS 27.2 · Excel 16.118, GridCraft’s Mac app 0.20.0 and LibreOffice 26.8.3. The workbook has 120,000 rows and about 600,000 formulas. Scripts gave every command in the Mac apps. The times leave out how long a command takes to reach each app. On these five jobs, Calc scored 77.0, a B, Excel 58.4, a C, and GridCraft’s Mac app 29.0, a D. We replaced this test in the grades on December 28. GenOffice Sheets 0.15.893 could filter this file, but couldn’t recalculate or sort it. We checked the front app before and after each step, not in between.",
       source:
@@ -373,7 +373,7 @@ export const excel: GuideData = {
       metric: "Opening, searching and saving on a Mac",
       scope: "Three rounds on one Mac, December 30, 2026",
       summary:
-        "**On a Mac, Calc opened the file faster than GenOffice Sheets and finished Find faster**, in all three rounds. Saving a copy was a tie.\n\nThe grades here compare only these two apps on these three jobs. The speed grades in the table come from a different test, where four apps opened, pasted and saved. On the Excel test workbook, GenOffice failed to recalculate, sort or refresh a PivotTable.",
+        "**Don’t choose between these two on speed alone.** Calc opened a big file sooner here, and GenOffice Sheets did in our four-app test on another Mac with a different file. GenOffice Sheets can also leave an old total on screen, so check your totals before you switch.\n\nCalc was quicker to find something too. Saving a copy took about the same time.",
       detailNotes: {
         "GenOffice Sheets":
           "GenOffice Sheets 0.15.893 earned a C and LibreOffice Calc 26.8.4.1 earned an A. Calc’s A is against GenOffice Sheets only, while its speed grade in the table is against Excel, GridCraft and GenOffice Sheets. We left out formulas and PivotTables because on December 22 GenOffice didn’t recalculate the Excel workbook and refused to sort it or refresh its PivotTable.",
@@ -431,7 +431,7 @@ export const excel: GuideData = {
       metric: "Opening, pasting and saving on a Mac",
       scope: "Not graded · Three rounds on one Mac · December 27, 2026",
       summary:
-        "**Not graded.** GenOffice Sheets opened the Excel workbook in less than half the time GridCraft’s Mac app took. GridCraft’s Mac app opened the CSV, pasted 20,001 rows and saved a copy sooner.\n\nWe don’t grade this test because it used GridCraft’s Mac app, not the edition Get gives you.",
+        "**GenOffice Sheets opened a big workbook much sooner, but GridCraft’s Mac app was quicker at the rest.** That was opening a CSV, pasting a large table and saving a copy.\n\nGet gives you GridCraft’s web edition, not this Mac app, so expect different speeds.",
       method:
         "GenOffice Sheets opened the Excel workbook in 1.9 seconds, against 4.0 for GridCraft’s Mac app. We alternated which app went first, using fresh copies in GenOffice Sheets 0.15.893 and GridCraft 0.20.0. We timed each launch until we could read the last row. For the paste, we checked the last cell of the pasted data. We used the Save As dialog in GenOffice and the save command in GridCraft, then checked both copies and sampled their cells. We kept the first three measurements from an interrupted round and repeated only the missing save for that app. We used the middle time for each job.",
       source:
@@ -496,7 +496,7 @@ export const excel: GuideData = {
       scope:
         "Not graded · GridCraft’s Mac app, Excel and LibreOffice Calc · December 22, 2026",
       summary:
-        "**Not graded.** When starting from a closed app, Excel opened the workbook about a second and a half sooner than GridCraft’s Mac app.",
+        "**From a closed app, Excel gets you into a big workbook sooner.** It was about a second and a half ahead of GridCraft’s Mac app.",
       method:
         "We also timed starting each app and opening the workbook, but those times don’t count toward the grade, because each app opened at its own window size. For the other five jobs, all windows were the same size.",
       source:

@@ -100,12 +100,12 @@ Sete linhas viram duas decisões, dois itens de ação e duas perguntas em abert
 
 Um item de ação acontece quando uma pessoa com nome é dona dele e sabe o prazo. **Escreva cada um como tarefa, nome e data**: "Confirmar a data de 20 de maio com o fornecedor de pagamentos (Marcus, sexta)". Nunca use "nós" ou "a equipe" como responsável.
 
-Se as notas não dizem quem ficou com uma tarefa, pergunte antes de enviar. Se nenhuma data foi mencionada, escreva "até a próxima reunião" em vez de deixar em branco. Dê um responsável também a cada pergunta em aberto: o participante que vai buscar a resposta. A lista da Fernhill fica assim:
+Se as notas não dizem quem ficou com uma tarefa, pergunte antes de enviar. Se ninguém combinou uma data, escreva "data a confirmar" e pergunte a quem ficou com a tarefa. Dê um responsável também a cada pergunta em aberto: o participante que vai buscar a resposta. A lista da Fernhill fica assim:
 
 - Confirmar a data de 20 de maio com o fornecedor de pagamentos (Marcus, sexta)
 - Enviar os arquivos finais das fotos da home para o Marcus (Dana, quarta)
 - Quem escreve o e-mail de lançamento? (Theo pergunta à Lena, que faltou, até sexta)
-- Os links antigos do blog redirecionam para o novo site? (Marcus verifica até a próxima reunião)
+- Os links antigos do blog redirecionam para o novo site? (Marcus, data a confirmar)
 
 ### 4. Escreva uma visão geral de duas frases
 
@@ -163,8 +163,8 @@ Action items
 
 Open questions
 - Who writes the launch email? Theo asks Lena by Friday.
-- Do old blog links redirect to the new site? Marcus checks
-  by next sync.
+- Do old blog links redirect to the new site? Marcus, date to
+  confirm.
 
 Next sync: Tuesday, May 9
 ```
@@ -178,7 +178,7 @@ testing the new checkout.
 - @Marcus: confirm May 20 with the payments vendor, Fri
 - @Dana: send final photo files to Marcus, Wed
 - Open: launch email owner (@Theo asks Lena, Fri), old blog
-  links (@Marcus, next sync)
+  links (@Marcus, date to confirm)
 ```
 
 ## Como escrever um resumo de reunião com o Agent-Native Clips

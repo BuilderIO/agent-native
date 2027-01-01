@@ -423,10 +423,11 @@ it("keeps the local dictation grades and excludes the later Wispr Flow result", 
 
 it("reports bakery task completions separately from the Linux spreadsheet test", async () => {
   const { html } = await comparisonPage("openai-skydive");
+  // oracle-change: The counts moved from the verdict into How we tested.
   expect(html).toContain(
-    "Freefall finished 8 of 9, Opensky 6, LocalDive 3 and DeskDive 0",
+    "Skydive finished 9 of 9, Freefall 8, Opensky 6, LocalDive 3 and DeskDive 0",
   );
-  expect(html).toContain("Skydive finished all nine attempts");
+  expect(html).toContain("None of the four got the edit right");
   expect(html).toContain("skydive-bakery/README.md");
   expect(html).not.toContain("We haven’t run Skydive");
 });

@@ -1436,6 +1436,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
     desktopEditors || hasPrimary || hasGuideTimings(extra);
   const english = isRich(page);
   // Only the workflow layout renders extra trials as separate fragment targets.
+  const ungradedMethod = guideData(guide.slug)?.method;
   const scores = (page.scores ?? []).map((row) => {
     if (
       row.performanceHref ||
@@ -2020,6 +2021,31 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
               ))}
         </HowWeGrade>
       )}
+      {/* A page without grades still says how its results were measured. */}
+      {scores.length === 0 && page.locale === "en-US" && ungradedMethod && (
+        <section
+          id="how-we-tested"
+          className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-10 md:pt-12"
+        >
+          <details className="group">
+            <summary className="flex cursor-pointer list-none items-center gap-2 text-lg leading-snug [&::-webkit-details-marker]:hidden">
+              {article.tested}
+              <IconChevronDown
+                size={18}
+                aria-hidden
+                className="shrink-0 group-open:rotate-180"
+              />
+            </summary>
+            <div className="mt-5 grid gap-4 text-[var(--b-text-secondary)]">
+              {ungradedMethod.split("\n\n").map((paragraph) => (
+                <p key={paragraph} className="m-0 max-w-[68ch] leading-relaxed">
+                  <Highlights text={paragraph} />
+                </p>
+              ))}
+            </div>
+          </details>
+        </section>
+      )}
       <Credits items={words?.credits} />
       <Link
         className={link + " self-start underline!"}
@@ -2083,5 +2109,6 @@ const article = {
   workspace: " interface",
   sourceCode: "Source code", // i18n-ignore: English editorial edition.
   related: "Related links",
+  tested: "How we tested", // i18n-ignore: The method is published in English only.
   verdict: "Should you switch?",
 };

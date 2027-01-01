@@ -35,7 +35,7 @@ const frFR = {
       "wispr-flow":
         "Hex a collé au curseur et supprimé les mots de remplissage dans notre test Linux, et a continué hors ligne. Handy est une dictée hors ligne simple et OpenWhispr ajoute le nettoyage et la traduction. Quel que soit ton choix, dis le même nom et la même phrase dans chaque app et vérifie les noms écrits, même ceux que tu as ajoutés au vocabulaire.",
       "openai-skydive":
-        "Freefall, Opensky, DeskDive et LocalDive fonctionnent en local avec les modèles de votre choix. Lors de nos tests sous Linux, aucun n’a modifié notre cellule de test : lancez donc une petite tâche vous-même avant de vous y fier.",
+        "Sur Mac, Freefall se rapproche le plus de Skydive gratuitement. Opensky, DeskDive et LocalDive demandent plus de vérification. Quelle que soit celle que vous essayez, commencez par quelque chose de petit et ouvrez le fichier pour vous assurer qu’il est juste.",
       tldraw:
         "Pour esquisser une idée à plusieurs, Excalidraw propose une session en temps réel chiffrée de bout en bout. Si vous préférez répartir vos schémas sur plusieurs pages d’un même fichier, choisissez tldraw.",
       "google-docs":
@@ -5202,14 +5202,14 @@ const frFR = {
   },
   gradePreview: {
     takeaway: {
-      weekAll:
-        "Des changements sont arrivés pendant chacune des {{total}} semaines, en général environ {{usual}} par semaine.",
-      weekNew:
-        "Des changements sont arrivés pendant chacune des {{total}} semaines depuis ses débuts, en général environ {{usual}} par semaine.",
-      weekSome:
-        "Des changements sont arrivés pendant {{busy}} semaines sur {{total}}, en général environ {{usual}} à chaque fois.",
+      weekAll: "Le code change chaque semaine.",
+      weekNew: "Le code a changé chaque semaine depuis ses débuts.",
+      weekAlmost: "Le code change presque chaque semaine.",
+      weekMost: "Le code change la plupart des semaines.",
+      weekHalf: "Le code change environ une semaine sur deux.",
+      weekRare: "Le code ne change que de temps en temps.",
       weekFew:
-        "Semaines avec des changements : seulement {{busy}} sur {{total}}.",
+        "Le code n’a changé que pendant {{busy}} semaines sur {{total}}.",
       weekNone: "Aucun changement compté pendant ces {{total}} semaines.",
       monthAll:
         "Des améliorations sont arrivées chaque mois, en général environ {{usual}} par mois.",
@@ -5414,7 +5414,7 @@ const frFR = {
     gradeLabel:
       "PhotoCraft a réussi 17 des 22 fichiers éligibles à la comparaison. Compositor en a réussi neuf. Cinq de ces neuf fichiers sont revenus moins modifiables : un réglage de couleur a été supprimé, ou des objets dynamiques, des formes ou des calques de remplissage ont été convertis en simples pixels. Ces {{total}} petits fichiers exemples ne comptent pas pour la note.",
     soloGrade:
-      "Ces {{total}} petits fichiers d’exemple ne comptent pas dans la note. Lors de notre test initial, un réglage Teinte/Saturation avait rendu grises les zones vertes. Le vert est revenu dans Agent-Native Desktop 0.2.2541, même si les couleurs à gauche différaient encore.",
+      "Ces {{total}} petits fichiers d’exemple ne comptent pas dans la note. Les modifications de teinte et de saturation peuvent toujours sembler différentes dans Photoshop.",
     soloHandoff:
       "Les 26 fichiers PSD de PhotoCraft se sont tous rouverts dans Photoshop avec leurs calques. La seule modification était un calque vide, donc ces résultats ne couvrent pas les modifications de masques, de texte ou de filtres.",
     handoff: "Comparaison des deux applications Mac",
@@ -5464,7 +5464,7 @@ const frFR = {
     switchOr: "{{a}} ou {{b}}",
     switchBring: "Ce que vous importez",
     switchLead:
-      "**Certains designs PSD perdent de la texture, de la brillance ou de l’ombrage dans un autre éditeur.** Ni PhotoCraft ni Compositor ne reproduit tous les effets de Photoshop.",
+      "**Vérifiez d’abord les ombres, la texture et la brillance.** Ni PhotoCraft ni Compositor ne reproduit tous les effets de Photoshop.",
     switchRowTemplates: "Modèles Photoshop",
     switchLookedRight: "{{passed}} sur {{total}} s’affichaient correctement",
     switchRowLayer: "Déplacer ou masquer un calque dedans",
@@ -5474,10 +5474,10 @@ const frFR = {
     switchOpenedSmall: "A ouvert notre petit fichier de test",
     switchDidntOpen: "Ne s’est pas ouvert",
     switchNoteWebSamples:
-      "**Dans l’édition web de PhotoCraft (0.24.6), 12 des 22 petits échantillons PSD correspondaient exactement aux couleurs de Photoshop.** Cinq autres étaient à moins de huit niveaux par canal de couleur (17 sur 22 dans cette plage), en excluant trois fichiers 32 bits et un fichier au recadrage différent ; ces échantillons sont distincts des modèles. ",
+      "**La plupart des couleurs correspondent ou s’en approchent.** Quelques-uns de nos petits fichiers d’exemple semblaient nettement différents, alors vérifiez toute couleur que vous ne pouvez pas vous permettre de rater. ",
     switchNoteResultsLink: "Résultats",
     switchNoteBackInPs:
-      "**Un fichier peut paraître différent dans PhotoCraft et pourtant s’afficher correctement de retour dans Photoshop.** Les 23 échantillons 8 bits correspondaient tous exactement aux originaux de retour dans Photoshop. Nous avons seulement ajouté un calque vide dans l’édition web. Les 26 fichiers se sont tous rouverts avec ce calque, les mêmes dimensions, la même profondeur de couleur et les mêmes types de calques. ",
+      "**Un fichier peut sembler différent dans PhotoCraft et pourtant s’afficher correctement de retour dans Photoshop.** Vérifiez vos propres retouches là-bas avant de renvoyer un fichier. ",
     switchNoteBackInPsLink: "Fichiers de retour dans Photoshop",
     photoshopVerdict:
       "**Choisissez PhotoCraft pour retrouver des calques et des raccourcis familiers.** Vous pouvez renvoyer un PSD avec calques pour révision, mais vérifiez-le d’abord dans Photoshop.\n\nChoisissez Compositor pour des retouches rapides sur Mac si vous préférez un espace de travail plus simple et livrez généralement une image finale. Optez pour GIMP pour les filtres et les scripts.\n\nGardez Photoshop lorsqu’un client a besoin que chaque élément d’un PSD reste modifiable ou que votre équipe dépend de modules externes, d’actions ou de maquettes réutilisables avec objets dynamiques.",
