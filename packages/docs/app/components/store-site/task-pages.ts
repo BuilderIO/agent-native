@@ -137,7 +137,7 @@ export const codexGuide = {
   path: "/apps/guides/opencode-vs-codex/",
   title: "OpenCode vs Codex: which coding agent should you use?",
   description:
-    "Compare OpenCode’s model choice across providers and local runtimes with Codex’s OpenAI integration, default sandbox and hosted cloud tasks.",
+    "ChatGPT Plus and Pro work in both. See which one protects your files, undoes a bad edit, keeps working with your laptop closed and costs less to run.",
 };
 export const openCodeClaudeGuide = {
   path: "/apps/guides/opencode-vs-claude-code/",
