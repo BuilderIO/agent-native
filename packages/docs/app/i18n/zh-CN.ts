@@ -4652,7 +4652,7 @@ const zhCN = {
     separateTests:
       "{{shared}} 出现在两项对比中。它的评分来自与 {{other}} 的测试。{{extra}} 的评分来自与 {{shared}} 对比的单独测试。",
     timedVersion:
-      "{{app}} 的时间对应 {{timed}}。我们没有为 {{checked}} 计时，这正是本页大多数内容所涵盖的版本。",
+      "{{app}} 的时间是针对 {{timed}} 的。我们还没有测 {{checked}}，也就是本页大部分内容所覆盖的版本。",
     timedMacDocs:
       "我们在 Mac 上对 {{app}} {{timed}} 进行了测速。本页其余检查大多来自其 {{checked}} 版本文档。",
     lightroomClassicTimed:
@@ -5010,7 +5010,7 @@ const zhCN = {
     omegaOriginal: "原图",
     omegaPhotoCraftMac: "PhotoCraft Mac 版",
     templateMethod:
-      "这些模板是两个设计网站上的免费 Photoshop 文件。应用是 PhotoCraft 网页版 0.24.6 和 Compositor 1.9.5。我们对比了每个模板在应用中和 Photoshop 中的外观。然后在应用中做一处编辑，保存为 PSD，再与在 Photoshop 中直接做同样编辑的结果对比。脚本检查每处编辑是否保留。两位 AI 评审在不知道图片出自哪款应用的情况下对比画面。意见不一致时，由第三位裁定。我们原计划 20 个模板，但只有 19 个通过检查。有一次下载超过了我们通常的 100 MB 上限。其他文件退出后，我们把上限提高到 250 MB，把它包含进来。在 PhotoCraft 中不合格的模板主要问题是：打开文件时纹理、光泽或明暗缺失或变平（3 个）。这 3 个文件保存的副本在 Photoshop 中都显示正常。在 Compositor 中不合格的模板主要问题是：纹理、光线或明暗缺失或变平（7 个），以及颜色明显不同（2 个）。",
+      "这些模板是来自两个设计网站的免费 Photoshop 文件。所用应用是 PhotoCraft 网页版 0.24.6 和 Compositor 1.9.5。我们比较了每个模板在应用里和在 Photoshop 里的样子。然后在应用里做一处编辑，保存为 PSD，再与在 Photoshop 里做同样编辑的结果比较。脚本检查了每处编辑都在。两位 AI 评审在不知道是哪个应用做出的情况下比较图片。意见不一致时，由第三位决定。我们原计划用 20 个模板，但只有 19 个通过了检查。有个下载超过了我们通常的 100 MB 上限。其他文件退出后，我们把上限提高到 250 MB，把它包括进来。在 PhotoCraft 里失败的模板的主要问题：打开文件时纹理、光泽或阴影缺失或变平（3 个）。这三个里，保存的副本在 Photoshop 里看起来都对。在 Compositor 里失败的模板的主要问题：纹理、光线或阴影缺失或变平（7 个），以及颜色明显不同（2 个）。",
     gradeLabel:
       "在 22 个符合对比条件的文件中，PhotoCraft 通过了 17 个，Compositor 通过了 9 个。这 9 个文件中有 5 个重新打开后可编辑性下降：颜色调整被丢弃，或智能对象、形状和填充图层变成了普通像素。这 {{total}} 个小型示例文件不计入评分。",
     soloGrade:

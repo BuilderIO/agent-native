@@ -4669,7 +4669,7 @@ const messages = {
     separateTests:
       "{{shared}} 出現在兩項比較中。它的評分來自與 {{other}} 的測試。{{extra}} 的評分來自與 {{shared}} 比較的獨立測試。",
     timedVersion:
-      "{{app}} 的時間對應 {{timed}}。我們尚未為 {{checked}} 計時，這正是本頁多數檢查所用的版本。",
+      "{{app}} 的時間是針對 {{timed}} 的。我們還沒有測 {{checked}}，也就是本頁大部分內容所涵蓋的版本。",
     timedMacDocs:
       "我們在 Mac 上對 {{app}} {{timed}} 進行了測速。本頁其餘檢查大多來自其 {{checked}} 版本文件。",
     lightroomClassicTimed:
@@ -5030,7 +5030,7 @@ const messages = {
     omegaOriginal: "原圖",
     omegaPhotoCraftMac: "PhotoCraft Mac 版",
     templateMethod:
-      "這些範本是兩個設計網站的免費 Photoshop 檔案。應用程式是 PhotoCraft 網頁版 0.24.6 與 Compositor 1.9.5。我們比較了每個範本在應用程式與 Photoshop 中的外觀。接著在應用程式中做一項編輯、儲存為 PSD，再與在 Photoshop 中直接做相同編輯的結果比較。我們透過指令碼確認每一項編輯都有保留。兩位 AI 審查者在不曉得圖片出自哪個應用程式的情況下進行比對，意見分歧時由第三位裁定。我們原定測試 20 個範本，但只有 19 個通過檢查。有一次下載超過了我們通常的 100 MB 上限。其他檔案退出後，我們將上限提高到 250 MB，把它包含進來。在 PhotoCraft 中未通過的範本主要問題是：開啟檔案時紋理、光澤或陰影遺失或變平（3 個）。這 3 個檔案儲存的副本在 Photoshop 中都看起來正確。在 Compositor 中未通過的範本主要問題是：紋理、光線或陰影遺失或變平（7 個），以及顏色明顯不同（2 個）。",
+      "這些範本是來自兩個設計網站的免費 Photoshop 檔案。所用應用程式是 PhotoCraft 網頁版 0.24.6 和 Compositor 1.9.5。我們比較了每個範本在應用程式裡和在 Photoshop 裡的樣子。然後在應用程式裡做一處編輯，存成 PSD，再與在 Photoshop 裡做同樣編輯的結果比較。指令碼檢查了每處編輯都在。兩位 AI 審查者在不知道是哪個應用程式做出的情況下比較圖片。意見不一致時，由第三位決定。我們原先計畫用 20 個範本，但只有 19 個通過我們的檢查。有一個下載超過了我們通常的 100 MB 上限。其他檔案被淘汰後，我們把上限提高到 250 MB，把它納入。在 PhotoCraft 失敗的範本的主要問題：開啟檔案時質感、光澤或陰影遺失或變平（3 個）。這三個裡，存下的副本在 Photoshop 看起來都正確。在 Compositor 失敗的範本的主要問題：質感、光線或陰影遺失或變平（7 個），以及顏色明顯不同（2 個）。",
     gradeLabel:
       "在 22 個符合比較條件的檔案中，PhotoCraft 通過了 17 個，Compositor 通過了 9 個。其中 5 個在存回後可編輯性降低：色彩調整被移除，或智慧型物件、形狀與填色圖層變成了一般像素。這 {{total}} 個小型範例檔案不計入評分。",
     soloGrade:
