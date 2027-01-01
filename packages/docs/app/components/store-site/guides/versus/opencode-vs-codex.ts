@@ -213,7 +213,7 @@ export const openCodeVsCodex: VersusGuide = {
         intro:
           "Codex is OpenAI’s own coding agent. With an eligible ChatGPT plan, you can use it in the terminal, the desktop app, your editor and the cloud.",
         good: [
-          "**It starts in a sandbox.** Codex can edit your project. By default, its commands need approval to change files anywhere else or go online.",
+          "**It starts in a sandbox.** Codex can edit your project. By default, its commands need approval to go online or change files outside the folders you allow.",
           "**It can work while your laptop sleeps.** Hand a job to Codex Cloud and review it later.",
         ],
         bad: [
@@ -270,7 +270,7 @@ export const openCodeVsCodex: VersusGuide = {
         id: "undo",
         name: "Undo edits in Git repos",
         values: ["verified", "partial"],
-        note: `OpenCode’s CLI [/undo and /redo](${ocSnapshots}) revert message file edits via Git snapshots (Git required; skips ignored files and new files over 2 MB; does not reverse shell side effects). Codex’s [ChatGPT desktop review pane](${codexCodeReview}) supports Revert all, file or hunk for Git projects, while Codex CLI Esc-Esc only edits and forks chat.`,
+        note: `OpenCode’s CLI [/undo and /redo](${ocSnapshots}) revert message file edits via Git snapshots (Git required; skips ignored files and untracked files over 2 MiB; does not reverse shell side effects). Codex’s [ChatGPT desktop review pane](${codexCodeReview}) supports Revert all, file or hunk for Git projects, while Codex CLI Esc-Esc only edits and forks chat.`,
         sources: [ocSnapshots, codexCodeReview],
       },
       {
@@ -369,12 +369,12 @@ export const openCodeVsCodex: VersusGuide = {
           text: [
             "**Codex starts in a sandbox.** It can edit files in your project. By default, its commands ",
             { text: "need approval", href: codexSandbox },
-            " to change files anywhere else or go online.",
+            " to go online or change files outside the folders you allow.",
           ],
         },
         {
           text: [
-            "OpenCode starts open. It runs most commands without asking and can change files outside your project. It does stop before reading .env files, where passwords often live. You can ",
+            "OpenCode starts open. It runs most commands without asking and can change files outside your project. It asks before it opens a .env file, where passwords often live, but a command it runs can still read one. You can ",
             { text: "add rules", href: ocPermissions },
             " to make it ask more often.",
           ],
@@ -477,7 +477,7 @@ export const openCodeVsCodex: VersusGuide = {
     },
   ],
   prices:
-    "**Both apps are free, and so are local models.** ChatGPT Plus ($20 a month) and Pro work in either one.\n\nCodex also takes ChatGPT Business, and you can buy credits when you hit a limit. Without a paid plan, you’re limited to GPT-6 Luna in the desktop app, and that’s still rolling out.\n\nOpenCode has some free hosted models, Go plans from $10 a month, and takes other companies’ API keys.",
+    "**Both apps are free, and so are local models.** ChatGPT Plus ($20 a month) and Pro work in either one.\n\nCodex also takes ChatGPT Business, and you can buy credits when you hit a limit. The free ChatGPT plan only gets GPT-6 Luna in the desktop app, and that’s still rolling out. You can also pay as you go with an API key.\n\nOpenCode has some free hosted models, Go plans from $10 a month, and takes other companies’ API keys.",
   method: [
     [desktopClipMethod],
     [cliClipMethod],
