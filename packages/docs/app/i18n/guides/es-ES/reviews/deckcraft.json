@@ -153,8 +153,8 @@
       "t": "Los cambios se guardan; la vista previa puede variar"
     },
     "rev:deckcraft:compat.table.row[0].c[1]": {
-      "h": "de0e1eb0486f",
-      "t": "Por lo general, los cambios vuelven intactos a PowerPoint, aunque las diapositivas pueden verse distintas dentro del editor web de DeckCraft."
+      "h": "79a7ad73ab0d",
+      "t": "Casi todas las presentaciones volvieron bien a PowerPoint, aunque más de un tercio se veía diferente dentro del editor web de DeckCraft."
     },
     "rev:deckcraft:compat.table.row[1].c[0]": {
       "h": "c0a3d0212a5c",

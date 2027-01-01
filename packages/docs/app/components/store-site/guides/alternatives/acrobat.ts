@@ -315,7 +315,7 @@ export const acrobatAlternatives: AlternativesGuide = {
       caption:
         "A file counts as passed only if it opens cleanly, keeps both changes and looks right. ONLYOFFICE copies were checked in Acrobat Reader, not Pro.",
     },
-    body: "Both editors preserve page rotations and deletions, though ONLYOFFICE matched Acrobat’s rendering far more reliably than PdfCraft’s web edition. **Check your saved PDF in Acrobat before sending it, especially from PdfCraft.**\n\n**Changing a signed document’s pages breaks its certification in Acrobat.** The table above covers page changes only, not text edits, forms or redactions.",
+    body: "Both editors keep page rotations and deletions, though fewer than half of the saved files from PdfCraft’s web edition looked right back in Acrobat. ONLYOFFICE matched far more often. **Check your saved PDF in Acrobat before sending it, especially from PdfCraft.**\n\n**Changing a signed document’s pages breaks its certification in Acrobat.** The table above covers page changes only, not text edits, forms or redactions.",
     evidence: {
       label: "How the Government Publishing Office signs its PDFs",
       href: "https://www.govinfo.gov/about/authentication",

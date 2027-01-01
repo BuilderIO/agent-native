@@ -329,8 +329,8 @@
       "t": "¿Se verá bien un PDF en Acrobat?"
     },
     "alt:acrobat:compat.body": {
-      "h": "7b36a598960e",
-      "t": "Ambos editores conservan la rotación y la eliminación de páginas, aunque ONLYOFFICE coincidió con el renderizado de Acrobat de forma mucho más fiable que la edición web de PdfCraft. **Comprueba tu PDF guardado en Acrobat antes de enviarlo, especialmente si viene de PdfCraft.**\n\n**Cambiar las páginas de un documento firmado rompe su certificación en Acrobat.** La tabla de arriba cubre solo los cambios de página, no las ediciones de texto, los formularios ni la censura de datos."
+      "h": "cbb5d9d13de8",
+      "t": "Ambos editores conservan la rotación y la eliminación de páginas, aunque menos de la mitad de los archivos guardados desde la edición web de PdfCraft se veían bien al volver a abrirlos en Acrobat. ONLYOFFICE coincidió con mucha más frecuencia. **Comprueba tu PDF guardado en Acrobat antes de enviarlo, especialmente si viene de PdfCraft.**\n\n**Cambiar las páginas de un documento firmado rompe su certificación en Acrobat.** La tabla de arriba cubre solo los cambios de página, no las ediciones de texto, los formularios ni la censura de datos."
     },
     "alt:acrobat:compat.evidence": {
       "h": "9fdb26421f37",

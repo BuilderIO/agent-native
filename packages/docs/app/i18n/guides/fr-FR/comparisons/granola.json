@@ -10,8 +10,8 @@
       "t": "Essayez **Meetily** pour les actions à suivre et relisez le récapitulatif avant de l’envoyer.\nUtilisez **Yogurt** pour importer vos notes Granola. Essayez d’abord sur une copie, car nous n’avons pas testé un vrai export.\nChoisissez **Anarlog** pour modifier la transcription vous-même."
     },
     "alt:granola:overview": {
-      "h": "1542dd2e5de2",
-      "t": "Commencez par Meetily si les actions à suivre comptent le plus. **Il a suivi le rythme quand les plans ont changé**, même si ses résumés ont aussi ajouté des détails que personne n’avait dits.\n\nYogurt a obtenu le meilleur score pour les fonctionnalités, mais ses résumés peuvent confondre une personne ou une date. Restez sur Granola si vous prenez des notes sur votre téléphone."
+      "h": "885ccd658c15",
+      "t": "Commencez par Meetily si les actions à suivre comptent le plus. **Il a suivi le rythme quand les plans ont changé**, même si ses résumés ont aussi ajouté des détails que personne n’avait dits.\n\nYogurt a obtenu le meilleur score pour les fonctionnalités, mais sa section Next steps peut omettre des tâches entières ou confondre qui doit faire quoi et pour quand. Restez sur Granola si vous prenez des notes sur votre téléphone."
     },
     "alt:granola:orig.intro": {
       "h": "718bf460b8b1",
@@ -110,8 +110,8 @@
       "t": "**Il recherche aussi dans vos propres notes.** Vous pouvez retrouver des réunions passées grâce à des mots de l’appel ou des notes que vous avez tapées."
     },
     "alt:granola:app:yogurt.rev.bad[0]": {
-      "h": "1e86aa9f2c76",
-      "t": "**Les résumés peuvent confondre des personnes ou des dates.** Vérifiez les responsables des tâches, les échéances et les jours de la semaine avant de partager."
+      "h": "c40d4d437f1e",
+      "t": "**Les résumés omettent souvent des tâches ou confondent des personnes et des dates.** Vérifiez les responsables des tâches, les échéances et les jours de la semaine avant de partager."
     },
     "alt:granola:app:yogurt.rev.bad[1]": {
       "h": "9368cc57f4f3",
@@ -214,12 +214,12 @@
       "t": "**Il enregistre le plus de types de fichiers.** Exportez en PDF, texte, Markdown ou Org, avec vos notes, le résumé, la transcription ou les trois."
     },
     "alt:granola:app:anarlog.rev.bad[0]": {
-      "h": "e686da1eee7f",
-      "t": "**Les transcriptions peuvent mal entendre des noms et des dates.** Corrigez d’abord toute date erronée dans la transcription, sinon le résumé répétera l’erreur."
+      "h": "92accb664316",
+      "t": "**La plupart des transcriptions ont fait une erreur sur un nom ou une date.** Corrigez d’abord toute date erronée dans la transcription, sinon le résumé répétera l’erreur."
     },
     "alt:granola:app:anarlog.rev.bad[1]": {
-      "h": "f8a5415f8861",
-      "t": "**La qualité du résumé dépend du modèle que vous configurez.** Avec Llama 3.2, celui que son guide suggère, les résumés oubliaient souvent des actions à suivre."
+      "h": "c866f969fe69",
+      "t": "**La qualité du résumé dépend du modèle que vous configurez.** Avec Llama 3.2, celui que son guide suggère, aucun des résumés n’était prêt à être envoyé."
     },
     "alt:granola:app:anarlog.rev.bad[2]": {
       "h": "fa745d01836c",

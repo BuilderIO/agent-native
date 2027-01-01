@@ -153,8 +153,8 @@
       "t": "التعديلات تُحفظ؛ المعاينة قد تختلف"
     },
     "rev:deckcraft:compat.table.row[0].c[1]": {
-      "h": "de0e1eb0486f",
-      "t": "تعود التعديلات سليمة عمومًا في PowerPoint، غير أن الشرائح قد تبدو مختلفة داخل محرر ويب DeckCraft."
+      "h": "79a7ad73ab0d",
+      "t": "عادت جميع العروض تقريبًا سليمة في PowerPoint، غير أن أكثر من ثلثها بدا مختلفًا داخل محرر ويب DeckCraft."
     },
     "rev:deckcraft:compat.table.row[1].c[0]": {
       "h": "c0a3d0212a5c",

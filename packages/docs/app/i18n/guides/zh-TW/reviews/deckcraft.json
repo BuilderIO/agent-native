@@ -153,8 +153,8 @@
       "t": "編輯可儲存；預覽可能不同"
     },
     "rev:deckcraft:compat.table.row[0].c[1]": {
-      "h": "de0e1eb0486f",
-      "t": "回到 PowerPoint 時，編輯內容通常能完整保留，不過投影片在 DeckCraft 的網頁編輯器內外觀可能會有所不同。"
+      "h": "79a7ad73ab0d",
+      "t": "幾乎所有簡報回到 PowerPoint 時外觀都正確，不過有超過三分之一在 DeckCraft 的網頁編輯器內看起來不同。"
     },
     "rev:deckcraft:compat.table.row[1].c[0]": {
       "h": "c0a3d0212a5c",

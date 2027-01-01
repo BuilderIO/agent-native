@@ -10,8 +10,8 @@
       "t": "Prueba **Meetily** para sacar acciones pendientes y revisa el resumen antes de enviarlo.\nUsa **Yogurt** para traerte tus notas de Granola. Prueba antes con una copia, porque no hemos probado una exportación real.\nElige **Anarlog** para editar tú mismo la transcripción."
     },
     "alt:granola:overview": {
-      "h": "1542dd2e5de2",
-      "t": "Empieza por Meetily si lo más importante son las acciones pendientes. **Siguió el ritmo cuando cambiaron los planes**, aunque sus resúmenes también añadieron detalles que nadie dijo.\n\nYogurt obtuvo la mejor puntuación en funciones, pero sus resúmenes pueden confundir a una persona o una fecha. Quédate con Granola si tomas notas en el teléfono."
+      "h": "885ccd658c15",
+      "t": "Empieza por Meetily si lo más importante son las acciones pendientes. **Siguió el ritmo cuando cambiaron los planes**, aunque sus resúmenes también añadieron detalles que nadie dijo.\n\nYogurt obtuvo la mejor puntuación en funciones, pero su sección Next steps puede omitir asignaciones enteras o confundir quién debe hacer qué y para cuándo. Quédate con Granola si tomas notas en el teléfono."
     },
     "alt:granola:orig.intro": {
       "h": "718bf460b8b1",
@@ -110,8 +110,8 @@
       "t": "**También busca en tus propias notas.** Puedes encontrar reuniones pasadas por palabras de la llamada o de las notas que escribiste."
     },
     "alt:granola:app:yogurt.rev.bad[0]": {
-      "h": "1e86aa9f2c76",
-      "t": "**Los resúmenes pueden confundir personas o fechas.** Comprueba los responsables de las tareas, las fechas límite y los días de la semana antes de compartir."
+      "h": "c40d4d437f1e",
+      "t": "**Los resúmenes suelen omitir asignaciones o confundir personas y fechas.** Comprueba los responsables de las tareas, las fechas límite y los días de la semana antes de compartir."
     },
     "alt:granola:app:yogurt.rev.bad[1]": {
       "h": "9368cc57f4f3",
@@ -214,12 +214,12 @@
       "t": "**Guarda la mayor cantidad de tipos de archivo.** Exporta a PDF, texto, Markdown u Org, con tus notas, el resumen, la transcripción o los tres."
     },
     "alt:granola:app:anarlog.rev.bad[0]": {
-      "h": "e686da1eee7f",
-      "t": "**Las transcripciones pueden entender mal nombres y fechas.** Corrige primero cualquier fecha errónea en la transcripción, o el resumen repetirá el fallo."
+      "h": "92accb664316",
+      "t": "**La mayoría de las transcripciones se equivocaron en un nombre o una fecha.** Corrige primero cualquier fecha errónea en la transcripción, o el resumen repetirá el fallo."
     },
     "alt:granola:app:anarlog.rev.bad[1]": {
-      "h": "f8a5415f8861",
-      "t": "**La calidad del resumen depende del modelo que configures.** Con Llama 3.2, el modelo que sugiere su guía, los resúmenes solían omitir acciones pendientes."
+      "h": "c866f969fe69",
+      "t": "**La calidad del resumen depende del modelo que configures.** Con Llama 3.2, el modelo que sugiere su guía, ninguno de los resúmenes estaba listo para enviar."
     },
     "alt:granola:app:anarlog.rev.bad[2]": {
       "h": "fa745d01836c",

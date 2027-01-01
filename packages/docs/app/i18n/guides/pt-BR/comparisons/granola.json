@@ -10,8 +10,8 @@
       "t": "Experimente o **Meetily** para itens de ação e confira o resumo antes de enviá-lo.\nUse o **Yogurt** para trazer suas notas do Granola. Teste primeiro em uma cópia, pois ainda não testamos uma exportação real.\nEscolha o **Anarlog** para editar a transcrição por conta própria."
     },
     "alt:granola:overview": {
-      "h": "1542dd2e5de2",
-      "t": "Comece pelo Meetily se os itens de ação forem o mais importante. **Ele acompanhou quando os planos mudaram**, embora seus resumos também tenham acrescentado detalhes que ninguém disse.\n\nO Yogurt teve a maior pontuação em recursos, mas seus resumos podem confundir uma pessoa ou data. Fique com o Granola se você faz anotações no celular."
+      "h": "885ccd658c15",
+      "t": "Comece pelo Meetily se os itens de ação forem o mais importante. **Ele acompanhou quando os planos mudaram**, embora seus resumos também tenham acrescentado detalhes que ninguém disse.\n\nO Yogurt teve a maior pontuação em recursos, mas a seção Next steps pode deixar tarefas inteiras de fora ou confundir quem deve fazer o quê até quando. Fique com o Granola se você faz anotações no celular."
     },
     "alt:granola:orig.intro": {
       "h": "718bf460b8b1",
@@ -110,8 +110,8 @@
       "t": "**Ele também busca nas suas próprias anotações.** Você pode encontrar reuniões passadas por palavras da chamada ou das notas que digitou."
     },
     "alt:granola:app:yogurt.rev.bad[0]": {
-      "h": "1e86aa9f2c76",
-      "t": "**Os resumos podem misturar pessoas ou datas.** Confira os responsáveis pelas tarefas, os prazos e os dias da semana antes de compartilhar."
+      "h": "c40d4d437f1e",
+      "t": "**Os resumos costumam deixar tarefas de fora ou misturar pessoas e datas.** Confira os responsáveis pelas tarefas, os prazos e os dias da semana antes de compartilhar."
     },
     "alt:granola:app:yogurt.rev.bad[1]": {
       "h": "9368cc57f4f3",
@@ -214,12 +214,12 @@
       "t": "**Ele salva os tipos de arquivo mais variados.** Exporte para PDF, texto, Markdown ou Org, com as suas anotações, o resumo, a transcrição ou os três."
     },
     "alt:granola:app:anarlog.rev.bad[0]": {
-      "h": "e686da1eee7f",
-      "t": "**As transcrições podem ouvir nomes e datas errado.** Corrija qualquer data errada na transcrição primeiro, ou o resumo vai repetir o erro."
+      "h": "92accb664316",
+      "t": "**A maioria das transcrições errou um nome ou uma data.** Corrija qualquer data errada na transcrição primeiro, ou o resumo vai repetir o erro."
     },
     "alt:granola:app:anarlog.rev.bad[1]": {
-      "h": "f8a5415f8861",
-      "t": "**A qualidade do resumo depende do modelo que você configura.** Com o Llama 3.2, modelo sugerido no guia dele, os resumos costumavam perder itens de ação."
+      "h": "c866f969fe69",
+      "t": "**A qualidade do resumo depende do modelo que você configura.** Com o Llama 3.2, modelo sugerido no guia dele, nenhum dos resumos estava pronto para enviar."
     },
     "alt:granola:app:anarlog.rev.bad[2]": {
       "h": "fa745d01836c",

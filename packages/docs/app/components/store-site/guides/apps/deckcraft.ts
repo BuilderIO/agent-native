@@ -72,7 +72,7 @@ export const deckcraft: AppGuide = {
           app: "PowerPoint file (.pptx)",
           cells: [
             { status: "partial", text: "Edits save; preview can differ" },
-            "Edits generally come back intact in PowerPoint, though slides can look different inside DeckCraft’s web editor.",
+            "Almost all decks came back right in PowerPoint, though over a third looked different inside DeckCraft’s web editor.",
           ],
         },
         {

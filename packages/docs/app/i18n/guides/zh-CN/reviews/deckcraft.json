@@ -153,8 +153,8 @@
       "t": "编辑可保存；预览可能不同"
     },
     "rev:deckcraft:compat.table.row[0].c[1]": {
-      "h": "de0e1eb0486f",
-      "t": "在 PowerPoint 中重新打开时，编辑内容通常能完整保留，不过幻灯片在 DeckCraft 网页编辑器内部看起来可能会有所不同。"
+      "h": "79a7ad73ab0d",
+      "t": "几乎所有演示文稿在 PowerPoint 中重新打开时都表现正常，不过有超过三分之一在 DeckCraft 的网页编辑器内部看起来有所不同。"
     },
     "rev:deckcraft:compat.table.row[1].c[0]": {
       "h": "c0a3d0212a5c",

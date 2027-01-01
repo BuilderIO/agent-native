@@ -574,8 +574,8 @@
       "t": "Délai entre l'arrêt de la dictée et l'affichage du texte"
     },
     "cmp:wispr-flow:trial.summary": {
-      "h": "fae99cbf403a",
-      "t": "**Avec Handy, vous attendrez le moins.** Avec OpenWhispr, relisez les dictées plus longues, car il peut déformer une phrase."
+      "h": "2006dfc72aea",
+      "t": "**Avec Handy, vous attendrez le moins.** Avec OpenWhispr, relisez les dictées plus longues, car il peut déformer une phrase. Les temps de Wispr Flow proviennent d’une autre séance et ne sont donc pas comparés directement."
     },
     "cmp:wispr-flow:trial.method": {
       "h": "00b364f20a3e",

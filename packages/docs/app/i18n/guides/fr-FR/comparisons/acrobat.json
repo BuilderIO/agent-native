@@ -329,8 +329,8 @@
       "t": "Un PDF gardera-t-il son apparence dans Acrobat ?"
     },
     "alt:acrobat:compat.body": {
-      "h": "7b36a598960e",
-      "t": "Les deux éditeurs conservent les rotations et les suppressions de pages, mais ONLYOFFICE a reproduit le rendu d’Acrobat de façon bien plus fiable que l’édition web de PdfCraft. **Vérifiez votre PDF enregistré dans Acrobat avant de l’envoyer, surtout depuis PdfCraft.**\n\n**Modifier les pages d’un document signé rompt sa certification dans Acrobat.** Le tableau ci-dessus couvre uniquement les changements de page, pas les modifications de texte, les formulaires ni le caviardage."
+      "h": "cbb5d9d13de8",
+      "t": "Les deux éditeurs conservent les rotations et les suppressions de pages, mais moins de la moitié des fichiers enregistrés depuis l’édition web de PdfCraft s’affichaient correctement de retour dans Acrobat. ONLYOFFICE correspondait bien plus souvent. **Vérifiez votre PDF enregistré dans Acrobat avant de l’envoyer, surtout depuis PdfCraft.**\n\n**Modifier les pages d’un document signé rompt sa certification dans Acrobat.** Le tableau ci-dessus couvre uniquement les changements de page, pas les modifications de texte, les formulaires ni le caviardage."
     },
     "alt:acrobat:compat.evidence": {
       "h": "9fdb26421f37",

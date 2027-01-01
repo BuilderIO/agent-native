@@ -153,8 +153,8 @@
       "t": "Änderungen bleiben; Vorschau kann abweichen"
     },
     "rev:deckcraft:compat.table.row[0].c[1]": {
-      "h": "de0e1eb0486f",
-      "t": "Bearbeitungen kommen in PowerPoint in der Regel intakt zurück, allerdings können Folien im Web-Editor von DeckCraft anders aussehen."
+      "h": "79a7ad73ab0d",
+      "t": "Fast alle Decks kamen in PowerPoint richtig zurück, allerdings sah über ein Drittel im Web-Editor von DeckCraft anders aus."
     },
     "rev:deckcraft:compat.table.row[1].c[0]": {
       "h": "c0a3d0212a5c",

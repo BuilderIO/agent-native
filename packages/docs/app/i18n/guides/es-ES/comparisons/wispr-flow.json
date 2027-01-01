@@ -574,8 +574,8 @@
       "t": "Tiempo desde que detienes el dictado hasta que ves el texto"
     },
     "cmp:wispr-flow:trial.summary": {
-      "h": "fae99cbf403a",
-      "t": "**Con Handy esperarás menos.** Con OpenWhispr, vuelve a leer los dictados más largos, porque puede distorsionar una frase."
+      "h": "2006dfc72aea",
+      "t": "**Con Handy esperarás menos.** Con OpenWhispr, vuelve a leer los dictados más largos, porque puede distorsionar una frase. Los tiempos de Wispr Flow proceden de otra sesión, así que no se comparan directamente."
     },
     "cmp:wispr-flow:trial.method": {
       "h": "00b364f20a3e",

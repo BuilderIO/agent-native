@@ -329,8 +329,8 @@
       "t": "PDF 在 Acrobat 中看起來還會正常嗎？"
     },
     "alt:acrobat:compat.body": {
-      "h": "7b36a598960e",
-      "t": "兩款編輯器都能保留頁面旋轉與刪除，不過 ONLYOFFICE 與 Acrobat 算繪結果的吻合度遠比 PdfCraft 網頁版可靠。**傳送前請先在 Acrobat 中檢查儲存的 PDF，尤其是來自 PdfCraft 的檔案。**\n\n**更改已簽署文件的頁面會破壞其在 Acrobat 中的認證。**上表僅涵蓋頁面變更，不含文字編輯、表單或塗銷。"
+      "h": "cbb5d9d13de8",
+      "t": "兩款編輯器都會保留頁面旋轉與刪除，不過 PdfCraft 網頁版儲存的檔案中，只有不到一半回到 Acrobat 中外觀正確。ONLYOFFICE 相符的情況多得多。**傳送前請先在 Acrobat 中檢查儲存的 PDF，尤其是來自 PdfCraft 的檔案。**\n\n**更改已簽署文件的頁面會破壞其在 Acrobat 中的認證。**上表僅涵蓋頁面變更，不含文字編輯、表單或塗銷。"
     },
     "alt:acrobat:compat.evidence": {
       "h": "9fdb26421f37",

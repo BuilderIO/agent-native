@@ -574,8 +574,8 @@
       "t": "받아쓰기를 중지한 시점부터 텍스트가 보이는 순간까지의 시간"
     },
     "cmp:wispr-flow:trial.summary": {
-      "h": "fae99cbf403a",
-      "t": "**대기 시간은 Handy가 가장 짧습니다.** OpenWhispr는 구절을 뭉개거나 왜곡할 수 있으므로 긴 받아쓰기 결과는 다시 읽어 보세요."
+      "h": "2006dfc72aea",
+      "t": "**대기 시간은 Handy가 가장 짧습니다.** OpenWhispr는 구절을 뭉개거나 왜곡할 수 있으므로 긴 받아쓰기 결과는 다시 읽어 보세요. Wispr Flow의 시간은 별도 세션에서 측정한 것이므로 직접 비교하지 않습니다."
     },
     "cmp:wispr-flow:trial.method": {
       "h": "00b364f20a3e",

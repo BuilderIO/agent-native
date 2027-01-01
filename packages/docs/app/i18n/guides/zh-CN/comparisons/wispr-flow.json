@@ -574,8 +574,8 @@
       "t": "从停止听写到看到文字的时间"
     },
     "cmp:wispr-flow:trial.summary": {
-      "h": "fae99cbf403a",
-      "t": "**使用 Handy 的等待时间最短。**使用 OpenWhispr 听写较长内容时请回读核对，因为它可能会把短语听乱。"
+      "h": "2006dfc72aea",
+      "t": "**使用 Handy 的等待时间最短。**使用 OpenWhispr 听写较长内容时请回读核对，因为它可能会把短语听乱。Wispr Flow 的用时来自另一次测试，因此未作直接比较。"
     },
     "cmp:wispr-flow:trial.method": {
       "h": "00b364f20a3e",

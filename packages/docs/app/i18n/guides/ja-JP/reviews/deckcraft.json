@@ -153,8 +153,8 @@
       "t": "編集は保存されるがプレビューが異なる場合あり"
     },
     "rev:deckcraft:compat.table.row[0].c[1]": {
-      "h": "de0e1eb0486f",
-      "t": "編集内容は通常 PowerPoint でそのまま正しく再現されますが、DeckCraft のウェブエディター内ではスライドの見た目が異なることがあります。"
+      "h": "79a7ad73ab0d",
+      "t": "ほぼすべてのデッキが PowerPoint で元どおり正しく表示されましたが、DeckCraft のウェブエディター内では 3 分の 1 以上が異なる見た目になりました。"
     },
     "rev:deckcraft:compat.table.row[1].c[0]": {
       "h": "c0a3d0212a5c",

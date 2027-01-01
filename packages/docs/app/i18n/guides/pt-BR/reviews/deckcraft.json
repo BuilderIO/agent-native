@@ -153,8 +153,8 @@
       "t": "Edições são salvas; pré-visualização pode diferir"
     },
     "rev:deckcraft:compat.table.row[0].c[1]": {
-      "h": "de0e1eb0486f",
-      "t": "As edições geralmente voltam intactas no PowerPoint, embora os slides possam parecer diferentes dentro do editor web do DeckCraft."
+      "h": "79a7ad73ab0d",
+      "t": "Quase todos os decks voltaram certos no PowerPoint, embora mais de um terço tenha parecido diferente dentro do editor web do DeckCraft."
     },
     "rev:deckcraft:compat.table.row[1].c[0]": {
       "h": "c0a3d0212a5c",

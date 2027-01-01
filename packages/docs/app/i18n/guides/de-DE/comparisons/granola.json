@@ -10,8 +10,8 @@
       "t": "Probiere **Meetily** für Aufgabenpunkte und prüfe die Zusammenfassung vor dem Versenden.\nNutze **Yogurt**, um deine Granola-Notizen mitzunehmen. Teste zuerst eine Kopie, weil wir keinen echten Export getestet haben.\nWähle **Anarlog**, um das Transkript selbst zu bearbeiten."
     },
     "alt:granola:overview": {
-      "h": "1542dd2e5de2",
-      "t": "Beginne mit Meetily, wenn Aufgabenpunkte am wichtigsten sind. **Es hielt auch bei Planänderungen Schritt**, obwohl seine Zusammenfassungen auch Details hinzufügten, die niemand gesagt hatte.\n\nBei den Funktionen schnitt Yogurt am besten ab, aber seine Zusammenfassungen können eine Person oder ein Datum verwechseln. Bleib bei Granola, wenn du Notizen auf deinem Handy machst."
+      "h": "885ccd658c15",
+      "t": "Beginne mit Meetily, wenn Aufgabenpunkte am wichtigsten sind. **Es hielt auch bei Planänderungen Schritt**, obwohl seine Zusammenfassungen auch Details hinzufügten, die niemand gesagt hatte.\n\nBei den Funktionen schnitt Yogurt am besten ab, aber seine Next steps können ganze Aufgaben auslassen oder verwechseln, wer was bis wann erledigen muss. Bleib bei Granola, wenn du Notizen auf deinem Handy machst."
     },
     "alt:granola:orig.intro": {
       "h": "718bf460b8b1",
@@ -110,8 +110,8 @@
       "t": "**Es durchsucht auch Ihre eigenen Notizen.** Sie finden frühere Besprechungen über Wörter aus dem Gespräch oder aus Ihren eingetippten Notizen."
     },
     "alt:granola:app:yogurt.rev.bad[0]": {
-      "h": "1e86aa9f2c76",
-      "t": "**Zusammenfassungen können Personen oder Daten verwechseln.** Prüfen Sie Aufgabeninhaber, Fristen und Wochentage vor dem Teilen."
+      "h": "c40d4d437f1e",
+      "t": "**Zusammenfassungen lassen oft Aufgaben aus oder verwechseln Personen und Daten.** Prüfen Sie Aufgabeninhaber, Fristen und Wochentage vor dem Teilen."
     },
     "alt:granola:app:yogurt.rev.bad[1]": {
       "h": "9368cc57f4f3",
@@ -214,12 +214,12 @@
       "t": "**Es speichert die meisten Dateitypen.** Exportieren Sie als PDF, Text, Markdown oder Org, mit Ihren Notizen, der Zusammenfassung, dem Transkript oder allen dreien."
     },
     "alt:granola:app:anarlog.rev.bad[0]": {
-      "h": "e686da1eee7f",
-      "t": "**Transkripte können Namen und Daten falsch verstehen.** Korrigieren Sie jedes falsche Datum zuerst im Transkript, sonst wiederholt die Zusammenfassung den Fehler."
+      "h": "92accb664316",
+      "t": "**Die meisten Transkripte gaben einen Namen oder ein Datum falsch wieder.** Korrigieren Sie jedes falsche Datum zuerst im Transkript, sonst wiederholt die Zusammenfassung den Fehler."
     },
     "alt:granola:app:anarlog.rev.bad[1]": {
-      "h": "f8a5415f8861",
-      "t": "**Die Qualität der Zusammenfassung hängt vom eingerichteten Modell ab.** Mit Llama 3.2, dem in der Anleitung empfohlenen Modell, fehlten in Zusammenfassungen oft Aufgabenpunkte."
+      "h": "c866f969fe69",
+      "t": "**Die Qualität der Zusammenfassung hängt vom eingerichteten Modell ab.** Mit Llama 3.2, dem in der Anleitung empfohlenen Modell, war keine der Zusammenfassungen versandfertig."
     },
     "alt:granola:app:anarlog.rev.bad[2]": {
       "h": "fa745d01836c",

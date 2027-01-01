@@ -574,8 +574,8 @@
       "t": "Tempo entre parar o ditado e ver o texto"
     },
     "cmp:wispr-flow:trial.summary": {
-      "h": "fae99cbf403a",
-      "t": "**Você espera menos com o Handy.** Com o OpenWhispr, releia ditados mais longos, porque ele pode distorcer uma frase."
+      "h": "2006dfc72aea",
+      "t": "**Você espera menos com o Handy.** Com o OpenWhispr, releia ditados mais longos, porque ele pode distorcer uma frase. Os tempos do Wispr Flow vêm de uma sessão separada, portanto não são comparados diretamente."
     },
     "cmp:wispr-flow:trial.method": {
       "h": "00b364f20a3e",

@@ -153,8 +153,8 @@
       "t": "Modifications enregistrées ; l’aperçu peut différer"
     },
     "rev:deckcraft:compat.table.row[0].c[1]": {
-      "h": "de0e1eb0486f",
-      "t": "Les modifications reviennent généralement intactes dans PowerPoint, même si les diapositives peuvent paraître différentes dans l’éditeur web de DeckCraft."
+      "h": "79a7ad73ab0d",
+      "t": "Presque toutes les présentations sont revenues correctement dans PowerPoint, mais plus d’un tiers paraissaient différentes dans l’éditeur web de DeckCraft."
     },
     "rev:deckcraft:compat.table.row[1].c[0]": {
       "h": "c0a3d0212a5c",

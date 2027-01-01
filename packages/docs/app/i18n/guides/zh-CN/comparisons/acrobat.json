@@ -329,8 +329,8 @@
       "t": "PDF 在 Acrobat 中显示还会正常吗？"
     },
     "alt:acrobat:compat.body": {
-      "h": "7b36a598960e",
-      "t": "两款编辑器都能保留页面旋转和删除，不过 ONLYOFFICE 与 Acrobat 渲染效果的一致性远比 PdfCraft 网页版可靠。**发送前请先在 Acrobat 中检查保存的 PDF，尤其是从 PdfCraft 保存的文件。**\n\n**更改已签名文档的页面会破坏它在 Acrobat 中的认证。**上表仅涵盖页面变更，不包括文字编辑、表单或涂黑。"
+      "h": "cbb5d9d13de8",
+      "t": "两款编辑器都会保留页面旋转和删除，不过 PdfCraft 网页版保存的文件中，只有不到一半回到 Acrobat 里看起来正常。ONLYOFFICE 匹配的情况多得多。**发送前请先在 Acrobat 中检查保存的 PDF，尤其是从 PdfCraft 保存的文件。**\n\n**更改已签名文档的页面会破坏它在 Acrobat 中的认证。**上表仅涵盖页面变更，不包括文字编辑、表单或涂黑。"
     },
     "alt:acrobat:compat.evidence": {
       "h": "9fdb26421f37",

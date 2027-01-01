@@ -329,8 +329,8 @@
       "t": "O PDF vai continuar com a aparência correta no Acrobat?"
     },
     "alt:acrobat:compat.body": {
-      "h": "7b36a598960e",
-      "t": "Ambos os editores preservam rotações e exclusões de páginas, embora o ONLYOFFICE tenha reproduzido a renderização do Acrobat de forma bem mais confiável do que a edição web do PdfCraft. **Confira seu PDF salvo no Acrobat antes de enviá-lo, especialmente se vier do PdfCraft.**\n\n**Mudar as páginas de um documento assinado quebra sua certificação no Acrobat.** A tabela acima cobre apenas alterações de página, não edições de texto, formulários ou tarjamentos."
+      "h": "cbb5d9d13de8",
+      "t": "Ambos os editores mantêm rotações e exclusões de páginas, embora menos da metade dos arquivos salvos pela edição web do PdfCraft tenha ficado certa de volta no Acrobat. O ONLYOFFICE manteve a aparência com muito mais frequência. **Confira seu PDF salvo no Acrobat antes de enviá-lo, especialmente se vier do PdfCraft.**\n\n**Mudar as páginas de um documento assinado quebra sua certificação no Acrobat.** A tabela acima cobre apenas alterações de página, não edições de texto, formulários ou tarjamentos."
     },
     "alt:acrobat:compat.evidence": {
       "h": "9fdb26421f37",

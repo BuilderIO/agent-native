@@ -153,8 +153,8 @@
       "t": "편집은 저장되나 미리보기는 다를 수 있음"
     },
     "rev:deckcraft:compat.table.row[0].c[1]": {
-      "h": "de0e1eb0486f",
-      "t": "편집 내용은 대체로 PowerPoint에서 온전하게 다시 열리지만, DeckCraft 웹 편집기 안에서는 슬라이드가 다르게 보일 수 있습니다."
+      "h": "79a7ad73ab0d",
+      "t": "거의 모든 덱이 PowerPoint에서 제대로 다시 열렸지만, 3분의 1 이상은 DeckCraft 웹 편집기 안에서 다르게 보였습니다."
     },
     "rev:deckcraft:compat.table.row[1].c[0]": {
       "h": "c0a3d0212a5c",

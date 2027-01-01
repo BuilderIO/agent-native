@@ -574,12 +574,12 @@
       "t": "Zeit vom Beenden des Diktats bis zum Erscheinen des Textes"
     },
     "cmp:wispr-flow:trial.summary": {
-      "h": "fae99cbf403a",
-      "t": "**Bei Handy warten Sie am kürzesten.** Lesen Sie bei OpenWhispr längere Diktate noch einmal gegen, weil es eine Wendung entstellen kann."
+      "h": "2006dfc72aea",
+      "t": "**Bei Handy warten Sie am kürzesten.** Lesen Sie bei OpenWhispr längere Diktate noch einmal gegen, weil es eine Wendung entstellen kann. Die Zeiten für Wispr Flow stammen aus einer anderen Sitzung und werden daher nicht direkt verglichen."
     },
     "cmp:wispr-flow:trial.method": {
       "h": "00b364f20a3e",
-      "t": "Wir spielten dieselben drei synthetischen englischen Aufnahmen über ein virtuelles Mikrofon auf einem Mac mit 48 kHz ab. Handy 0.10.3 und Hex 3.9.1 verwendeten Parakeet Unified English. OpenWhispr 1.12.8 verwendete Ribbon 1 mit deaktivierter Bereinigung. Wir starteten die Uhr, als wir die Stopptaste losließen, und stoppten sie bei dem ersten Bildschirmbild, das den endgültigen Text in einem leeren Textfeld zeigte. Wir prüften auch das vorhergehende Bild. Handy, Hex und OpenWhispr waren jeweils einmal zuerst an der Reihe. Wir testeten Wispr Flow 1.6.1959 später auf demselben M4 Mac mini mit denselben Aufnahmen. Der Mac war durchgehend online. Beim Prüfen der Wörter ignorierten wir Zeichensetzung, Groß- und Kleinschreibung, Leerzeichen und als Ziffern geschriebene Zahlen. Wir verwendeten den mittleren von drei Werten pro Aufnahme. Die Aufnahmen dauerten 2.822, 64.364 und 66.365 Sekunden. Die Aufnahmezeit ist nicht enthalten. In allen drei Gartentests schrieb OpenWhispr „overlooking theoking the water“ statt „overlooking the water“. Wir haben die Versionshistorien noch nicht bewertet und keine Nutzerberichte für eine Gesamtnote ausgezählt."
+      "t": "Wir spielten dieselben drei synthetischen englischen Aufnahmen über ein virtuelles Mikrofon auf einem Mac mit 48 kHz ab. Handy 0.10.3 und Hex 3.9.1 verwendeten Parakeet Unified English. OpenWhispr 1.12.8 verwendete Ribbon 1 mit deaktivierter Bereinigung. Wir starteten die Uhr, als wir die Stopptaste losließen, und stoppten sie bei dem ersten Bildschirmbild, das den endgültigen Text in einem leeren Textfeld zeigte. Wir prüften auch das vorhergehende Bild. Handy, Hex und OpenWhispr waren jeweils einmal zuerst an der Reihe. Wir testeten Wispr Flow 1.6.1959 später auf demselben M4 Mac mini mit denselben Aufnahmen. Der Mac war durchgehend online. Beim Prüfen der Wörter ignorierten wir Zeichensetzung, Groß- und Kleinschreibung, Leerzeichen und als Ziffern geschriebene Zahlen. Wir verwendeten den mittleren von drei Werten pro Aufnahme. Die Aufnahmen dauerten 2.822, 64.364 und 66.365 Sekunden. Die Aufnahmezeit ist nicht enthalten. In allen drei Gartentests schrieb OpenWhispr „overlooking theoking the water“ statt „overlooking the water“. Für eine Gesamtnote fehlen noch die Bewertung der Versionshistorie und die Auswertung der Nutzerberichte."
     }
   }
 }

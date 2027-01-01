@@ -11,7 +11,7 @@ export const granolaAlternatives: AlternativesGuide = {
   quickTake:
     "Try **Meetily** for action items, and check the recap before sending it.\nUse **Yogurt** to bring over your Granola notes. Try a copy first, because we haven’t tested a real export.\nChoose **Anarlog** to edit the transcript yourself.",
   overview:
-    "Start with Meetily if action items matter most. **It kept up when plans changed**, though its summaries also added details nobody said.\n\nYogurt scored highest for features, but its summaries can mix up a person or date. Stay with Granola if you take notes on your phone.",
+    "Start with Meetily if action items matter most. **It kept up when plans changed**, though its summaries also added details nobody said.\n\nYogurt scored highest for features, but its Next steps can leave out entire assignments or mix up who owes what by when. Stay with Granola if you take notes on your phone.",
   original: {
     intro:
       "Granola turns a call and your own rough notes into a tidy summary, **without a bot joining the meeting**.",
@@ -107,7 +107,7 @@ export const granolaAlternatives: AlternativesGuide = {
           "**It searches your own notes too.** You can find past meetings by words from the call or from notes you typed.",
         ],
         bad: [
-          "**Summaries can mix up people or dates.** Check task owners, deadlines and days of the week before sharing.",
+          "**Summaries often leave out assignments or mix up people and dates.** Check task owners, deadlines and days of the week before sharing.",
           "**It’s very new.** The project went public in November 2026 and gets frequent updates.",
           "**Check task owners on uploaded recordings too.** A misattributed line in the transcript can assign someone’s task to the wrong person.",
           "**Your own notes may stay out of the first summary.** Yogurt saves what you type during a call, but you may need to regenerate the summary to include it.",
@@ -186,8 +186,8 @@ export const granolaAlternatives: AlternativesGuide = {
           "**It saves the most file types.** Export to PDF, text, Markdown or Org, with your notes, the summary, the transcript or all three.",
         ],
         bad: [
-          "**Transcripts can mishear names and dates.** Fix any wrong date in the transcript first, or the summary will repeat it.",
-          "**Summary quality depends on the model you set up.** With Llama 3.2, the model its guide suggests, summaries often missed action items.",
+          "**Most transcripts got a name or date wrong.** Fix any wrong date in the transcript first, or the summary will repeat it.",
+          "**Summary quality depends on the model you set up.** With Llama 3.2, the model its guide suggests, none of the summaries were ready to send.",
           "**Larger local models need extra setup on Linux.** Raising Ollama’s context limit improved task tracking with Qwen 3.5 4B, though summaries still added details nobody said.",
           "**Get installs a Mac build that blocks local model servers.** It can’t connect to Ollama or LM Studio for local summaries, and Apple Speech requires a separate download.",
           "**Search may only find titles.** Words inside your notes and transcripts may not turn up in search.",

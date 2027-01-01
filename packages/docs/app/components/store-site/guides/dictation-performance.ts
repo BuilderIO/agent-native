@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**You’ll wait the least with Handy.** With OpenWhispr, read longer dictations back, because it can garble a phrase.";
+  "**You’ll wait the least with Handy.** With OpenWhispr, read longer dictations back, because it can garble a phrase. Wispr Flow’s times come from a separate session, so they aren’t compared directly.";
 export const dictationTrial: Trial = {
   summary,
   fullGroup: true,

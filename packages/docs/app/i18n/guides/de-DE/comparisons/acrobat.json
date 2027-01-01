@@ -329,8 +329,8 @@
       "t": "Sieht ein PDF in Acrobat weiterhin richtig aus?"
     },
     "alt:acrobat:compat.body": {
-      "h": "7b36a598960e",
-      "t": "Beide Editoren erhalten Seitendrehungen und -löschungen, wobei ONLYOFFICE die Darstellung von Acrobat deutlich zuverlässiger traf als die Web-Edition von PdfCraft. **Prüfen Sie Ihre gespeicherte PDF in Acrobat, bevor Sie sie versenden, insbesondere aus PdfCraft.**\n\n**Seiten eines signierten Dokuments zu ändern bricht seine Zertifizierung in Acrobat.** Die obige Tabelle deckt nur Seitenänderungen ab, nicht Textbearbeitungen, Formulare oder Schwärzungen."
+      "h": "cbb5d9d13de8",
+      "t": "Beide Editoren erhalten Seitendrehungen und -löschungen, wobei weniger als die Hälfte der aus der Web-Edition von PdfCraft gespeicherten Dateien in Acrobat wieder richtig aussah. ONLYOFFICE traf die Darstellung deutlich häufiger. **Prüfen Sie Ihre gespeicherte PDF in Acrobat, bevor Sie sie versenden, insbesondere aus PdfCraft.**\n\n**Seiten eines signierten Dokuments zu ändern bricht seine Zertifizierung in Acrobat.** Die obige Tabelle deckt nur Seitenänderungen ab, nicht Textbearbeitungen, Formulare oder Schwärzungen."
     },
     "alt:acrobat:compat.evidence": {
       "h": "9fdb26421f37",
