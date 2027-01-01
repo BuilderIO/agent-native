@@ -8,7 +8,7 @@ export const superhumanAlternatives: AlternativesGuide = {
       text: "Agent-Native Mail pictures: shown with our Priority Inbox and Unanswered questions mods.",
     },
     {
-      text: "Thunderbird clip: our recording of an invented Orders folder - no real messages.",
+      text: "Thunderbird clip: our recording of an invented Orders folder, with no real messages.",
     },
   ],
   lead: "What are you paying for with Superhuman? **A keyboard-driven inbox**, while Gmail or Microsoft 365 still holds your mail.",
@@ -194,7 +194,7 @@ export const superhumanAlternatives: AlternativesGuide = {
           },
           {
             q: "Can you cut off its access to your Gmail later?",
-            a: "**Yes, but that alone doesn’t erase anything.** Open your Google Account, find it in linked apps and remove access to stop it reading your mail; stored data stays until you ask for deletion, as the privacy policy describes.",
+            a: "**Yes, but that alone doesn’t erase anything.** Open your Google Account, find it in linked apps and remove access to stop it reading your mail. Stored data stays until you ask for deletion, as the privacy policy describes.",
             sources: [
               [
                 "Google’s help page",

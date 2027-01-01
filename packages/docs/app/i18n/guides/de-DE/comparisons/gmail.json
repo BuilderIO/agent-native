@@ -213,8 +213,8 @@
       "t": "Kann ich den Zugriff später von meinem Gmail trennen?"
     },
     "alt:gmail:app:mail.rev.qa[1].a": {
-      "h": "d6aab5ce2ed0",
-      "t": "Ja. Öffnen Sie Ihr Google-Konto, suchen Sie Agent-Native Mail unter den verknüpften Apps und entfernen Sie den Zugriff, damit die App Ihre E-Mails nicht mehr lesen kann. Bitten Sie außerdem darum, gespeicherte Daten zu löschen, wie in der Datenschutzerklärung beschrieben."
+      "h": "b686e5b1210c",
+      "t": "Ja. Öffnen Sie Ihr Google-Konto, suchen Sie die App unter den verknüpften Apps und entziehen Sie ihr den Zugriff, damit sie Ihre E-Mails nicht mehr lesen kann. Bitten Sie außerdem darum, gespeicherte Daten zu löschen, wie in der Datenschutzerklärung beschrieben."
     },
     "alt:gmail:app:mail.rev.qa[1].sources[0]": {
       "h": "8eef8af50958",
@@ -473,8 +473,8 @@
       "t": "Thunderbird mit einem erfundenen Orders-Ordner. Order steht bereits im Quick Filter und 24 Nachrichten sind ausgewählt. Tag 1 Important färbt die ausgewählten Zeilen rot, dann entfernt Remove All Tags alle Tags aus der Auswahl und stellt die blauen Zeilen wieder her."
     },
     "alt:gmail:cred[1].text": {
-      "h": "661dff04b06f",
-      "t": "Thunderbird-Clip: unsere Aufnahme eines erfundenen Orders-Ordners - keine echten Nachrichten."
+      "h": "8fd1db98330d",
+      "t": "Thunderbird-Clip: unsere Aufnahme eines erfundenen Orders-Ordners, ohne echte Nachrichten."
     },
     "orig:gmail:win.alt": {
       "h": "83f46bae0478",

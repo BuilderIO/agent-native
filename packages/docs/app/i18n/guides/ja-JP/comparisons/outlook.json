@@ -9,8 +9,8 @@
       "t": "会議管理やクイックステップを使うなら**Outlook**を継続してください。\n複数アカウントの管理には**Thunderbird**を使用してください。\nIT部門のアクセス承認と送信テストが済んだら、馴染みのある画面の**MailCraft**を試してみてください。"
     },
     "alt:outlook:overview": {
-      "h": "14a1bc71fb17",
-      "t": "Thunderbird と MailCraft はどちらも、月額料金なしでメールとカレンダーをまとめて使えますが、出発点は正反対です。Thunderbird では Gmail、Outlook.com、Microsoft 365 の仕事用アカウントのメールをひとつの一覧にまとめられ、Google カレンダーも表示できます。\n\nMailCraft は昔ながらの Outlook のレイアウトを再現しています。Agent-Native 内のバージョンではテスト用の .pst アーカイブが拒否されました。"
+      "h": "0916b8af936b",
+      "t": "Thunderbird と MailCraft はどちらも、月額料金なしでメールとカレンダーをまとめて使えますが、出発点は正反対です。Thunderbird では Gmail、Outlook.com、Microsoft 365 の仕事用アカウントのメールをひとつの一覧にまとめられ、Google カレンダーも表示できます。\n\nMailCraft は昔ながらの Outlook のレイアウトを再現しています。ここでインストールするバージョンでは、サンプルの .pst アーカイブが拒否されました。"
     },
     "alt:outlook:orig.intro": {
       "h": "5aa73f64427a",
@@ -145,8 +145,8 @@
       "t": "Microsoft 365 向け Thunderbird のアカウント設定"
     },
     "alt:outlook:app:mailcraft.intro": {
-      "h": "d6cc6cbf9cca",
-      "t": "MailCraftは無料のオープンソースのメールとカレンダーアプリです。クラシックなOutlookレイアウトはApps & Modsで試せます。Macでは、「Get」でMac editionが構築されます。\n\n自分のメールボックスを接続するには、MailCraftからデスクトップアプリをダウンロードして自分で確認してください。Mac editionで実際のアカウントはテストしていません。"
+      "h": "cc9fcfc0b93d",
+      "t": "MailCraft は無料のオープンソースのメールとカレンダーアプリです。クラシックな Outlook レイアウトは Apps & Mods で試せます。Mac では、インストーラーが Mac 版をビルドします。\n\n自分のメールボックスを接続するには、MailCraft からデスクトップアプリをダウンロードして自分で確認してください。Mac 版で実際のアカウントはテストしていません。"
     },
     "alt:outlook:app:mailcraft.slides[0].alt": {
       "h": "8fab026ebd3d",
@@ -157,8 +157,8 @@
       "t": "古い Outlook ファイルの内容がどこに行くかの選択肢がある MailCraft のインポートウィンドウ"
     },
     "alt:outlook:app:mailcraft.slides[1].caption": {
-      "h": "776d60c2a241",
-      "t": "読み込みウィンドウで合成した .pst ファイルが拒否されました。"
+      "h": "c1985f7b5895",
+      "t": "読み込みウィンドウでサンプルの .pst ファイルが拒否されました。"
     },
     "alt:outlook:app:mailcraft.slides[2].alt": {
       "h": "574a3d03d394",
@@ -192,17 +192,13 @@
       "h": "6f341c10bade",
       "t": "**新しい Outlook からの脱出です。** クラシックなレイアウトを保持し、無料で、Windows、Mac、Linux で動作します。"
     },
-    "alt:outlook:app:mailcraft.rev.good[2]": {
-      "h": "6f341c10bade",
-      "t": "**新しい Outlook からの脱出です。** クラシックなレイアウトを保持し、無料で、Windows、Mac、Linux で動作します。"
-    },
     "alt:outlook:app:mailcraft.rev.bad[0]": {
       "h": "c8847e4ad9b6",
       "t": "**新しいアプリです。** MailCraft は 2026 年 10 月に初めて公開されました。"
     },
     "alt:outlook:app:mailcraft.rev.bad[1]": {
-      "h": "44fcf9429045",
-      "t": "**元の Outlook アーカイブは残しておいてください。** Agent-Native の MailCraft 0.19.0 は、Mac でテスト用の .pst ファイルを拒否しました。別のコマンドラインツールは、以前のテストでメールを読み込めました。"
+      "h": "7097346468f6",
+      "t": "**元の Outlook アーカイブは残しておいてください。** ここでインストールする MailCraft のバージョンは、Mac でサンプルの .pst ファイルを拒否しましたが、別のコマンドラインツールは以前の確認でメールを読み込めました。"
     },
     "alt:outlook:app:mailcraft.rev.bad[2]": {
       "h": "d99ad76daa3e",
@@ -257,7 +253,7 @@
       "t": "MailCraft はデスクの外でどのくらい機能しますか？"
     },
     "alt:outlook:app:mailcraft.rev.qa[1].a": {
-      "h": "62b1c239351c",
+      "h": "eb5702ee4fa8",
       "t": "**Outlook ほど便利には使えません。** Android アプリは Microsoft アカウント専用で、iPhone 用はありません。iPhone では標準の「メール」アプリを使うことになります。パソコンでは、MailCraft の実行中にしか会議通知が表示されません（設定でバックグラウンド実行を続けられます）。会議を見逃せない場合は、スマートフォンのカレンダー通知も有効にしておきましょう。"
     },
     "alt:outlook:app:mailcraft.rev.qa[1].sources[0]": {
@@ -289,8 +285,8 @@
       "t": "**Thunderbird には Windows 上の Outlook が必要です。Agent-Native を通じてインストールした MailCraft ではこちらの .pst が拒否されました。**"
     },
     "alt:outlook:compat.table.caption": {
-      "h": "0705d829823d",
-      "t": "Agent-Native を通じてインストールした MailCraft 0.19.0 では、Mac 上で合成した .pst が拒否されました。以前のテストでは、別のコマンドラインツールがメールをインポートしました。"
+      "h": "5a6101c14413",
+      "t": "Agent-Native を通じてインストールした MailCraft は Mac 上でサンプルの .pst を拒否しましたが、別のコマンドラインツールは以前の確認でメールをインポートしました。"
     },
     "alt:outlook:compat.table.col[0]": {
       "h": "8afea86dc948",
@@ -333,8 +329,8 @@
       "t": "Outlook の画像: サンプルの受信トレイからメールアドレスとアバターを削除しています。"
     },
     "alt:outlook:cred[1].text": {
-      "h": "0f2cf04c5929",
-      "t": "MailCraft の画像: 読み込みウィンドウでテスト用 .pst が拒否されました。"
+      "h": "da27e1c86732",
+      "t": "MailCraft の画像: 読み込みウィンドウでサンプルの .pst が拒否されました。"
     },
     "orig:outlook:win.alt": {
       "h": "22cbbb62a7c9",
@@ -409,8 +405,8 @@
       "t": "Mac の Outlook では、指定した時刻にメッセージを受信トレイへ戻せます。MailCraft にはまだスヌーズボタンはありませんが、メッセージにリマインダーを設定できます。Thunderbird では、メッセージのスヌーズ機能は見つかりませんでした。アーカイブするか、未読のままにできます。"
     },
     "cmp:outlook:row:send-later.note": {
-      "h": "8b78d209106a",
-      "t": "Outlook for MacではこれをSchedule Sendと呼びます。MailCraftは、期日が来るまでメッセージをあなたのコンピューターに保持します。その時点でアプリが閉じている場合、メッセージは遅れて送信され、次にMailCraftを開いたときに出ていきます。ThunderbirdのSend Laterは、今すぐ送信するのではなく、後で送信するためにメッセージを保存します。ここbrowser editionでは、時刻を指定するオプションは見つかりませんでした。"
+      "h": "3ac3d1b79b7a",
+      "t": "Outlook for Mac ではこれを Schedule Send と呼びます。MailCraft は、期日が来るまでメッセージをあなたのコンピューターに保持します。その時点でアプリが閉じている場合、メッセージは遅れて送信され、次に MailCraft を開いたときに出ていきます。Thunderbird の Send Later は、今すぐ送信するのではなく、後で送信するためにメッセージを保存します。Thunderbird のデスクトップアプリでは、時刻を指定するオプションは見つかりませんでした。"
     },
     "cmp:outlook:row:other-mail.note": {
       "h": "cdab5eab1b26",
@@ -433,8 +429,8 @@
       "t": "Outlook for Mac は証明書を使った S/MIME に対応しています。MailCraft のデスクトップアプリではメールに署名して暗号化できますが、暗号化されたメッセージに添付されたファイルは、まだ開くことも保存することもできません。Thunderbird でもメールに署名して暗号化できます。最初に自分の鍵または証明書を設定してください。"
     },
     "cmp:outlook:row:pst.note": {
-      "h": "ba2e8252570d",
-      "t": "Outlook for Mac は Windows の .pst アーカイブをインポートできます。Agent-Native を通じてインストールした MailCraft 0.19.0 では、Mac 上で合成した .pst が拒否されました。以前のテストでは、別のコマンドラインツールがメールをインポートしました。Thunderbird には同じ Windows PC 上に Outlook が必要です。"
+      "h": "fd730be4cb84",
+      "t": "Outlook for Mac は Windows の .pst アーカイブをインポートできます。Agent-Native を通じてインストールした MailCraft は Mac 上でサンプルの .pst を拒否しましたが、別のコマンドラインツールは以前の確認でメールをインポートしました。Thunderbird には同じ Windows PC 上に Outlook が必要です。"
     },
     "cmp:outlook:row:m365.note": {
       "h": "0a52dcf350be",
@@ -561,8 +557,8 @@
       "t": "MailCraft の Agent-Native 版は自分のメールで使えますか？"
     },
     "cmp:outlook:qa[3][1]": {
-      "h": "4108cf6a0478",
-      "t": "**サンプルのメールを開き、このコンピューターに保存したメールを読むことができます。** ローカルの.emlファイルや.mboxファイルをインポートして、ここで読むことができます。ライブの受信トレイへの接続、メールの送受信、.pstファイルを開くことはできません。Macでは、代わりにGetでMac editionが構築されます。Mac editionで実際のアカウントはテストしていないので、ライブアカウントについては無料のデスクトップアプリを自分で確認してください。"
+      "h": "759f518a075b",
+      "t": "**サンプルのメールを開き、このコンピューターに保存したメールを読むことができます。** ローカルの .eml ファイルや .mbox ファイルをインポートして、ここで読むことができます。ライブの受信トレイへの接続、メールの送受信、.pst ファイルを開くことはできません。Mac では、代わりにインストーラーが Mac 版をビルドします。実際のアカウントはテストしていないので、ライブアカウントについては無料のデスクトップアプリを自分で確認してください。"
     },
     "cmp:outlook:qa[3][2]": {
       "h": "b41f2610de6c",

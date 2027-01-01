@@ -1,3 +1,10 @@
+## 0.21.2
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- 2ba6541: Link Custom keys to API settings and keep the composer surface opaque.
+
 ## 0.21.1
 
 ### Patch Changes

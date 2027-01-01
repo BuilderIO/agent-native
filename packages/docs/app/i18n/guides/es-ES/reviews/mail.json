@@ -21,8 +21,8 @@
       "t": "¿Qué aspecto tiene Agent-Native Mail?"
     },
     "rev:mail:body": {
-      "h": "9795728350d2",
-      "t": "**Se siente como un Gmail más tranquilo: una línea por conversación, tus etiquetas de Gmail actuales y pestañas personalizadas que creas con Add Split.**\n\nRedactamos el programa del taller en la aplicación web y lo dejamos sin enviar. Los grupos High, Medium y Low en la imagen inicial proceden del mod Priority Inbox. El cuadro de respuesta en la segunda imagen de la galería procede de Docked Compose."
+      "h": "f101750a4525",
+      "t": "**Se siente como un Gmail más tranquilo: una línea por conversación, tus etiquetas de Gmail actuales y pestañas personalizadas que creas con Add Split.**\n\nLos grupos High, Medium y Low en la imagen inicial proceden del mod opcional Priority Inbox. El cuadro de respuesta en la segunda imagen de la galería procede del mod opcional Docked Compose."
     },
     "rev:mail:result": {
       "h": "a4b2bc9a882e",
@@ -89,8 +89,8 @@
       "t": "Confirmamos actualizaciones de Gmail en la web en cinco meses. Los anuncios de Google no nos indican cuándo terminó cada despliegue."
     },
     "rev:mail:method[1][0]": {
-      "h": "7df7e4428b8a",
-      "t": "El 30 de diciembre de 2026 revisamos la ficha del producto, las capturas y la app alojada. Los enlaces de fuentes sobre nuestra propia app abren la app alojada, que pide iniciar sesión, o una captura de ella del 30 de diciembre de 2026. No probamos los mods que aparecen en las imágenes."
+      "h": "b11a0cfbd8b4",
+      "t": "El 30 de diciembre de 2026 revisamos la ficha del producto, las capturas y la app alojada. Los enlaces de fuentes sobre nuestra propia app abren la app alojada, que pide iniciar sesión, o una captura de ella del 30 de diciembre de 2026. Redactamos un borrador sin enviar del programa del taller en la aplicación web, y una búsqueda por asunto encontró la conversación correcta en el único buzón que conectamos. Con Agent-Native Mail ya abierto, leímos sin conexión el correo descargado y marcamos un mensaje como hecho, y el cambio se sincronizó al volver a conectarnos. No probamos los mods que aparecen en las imágenes."
     },
     "rev:mail:method[2][0]": {
       "h": "ab74ace2eaf3",
@@ -173,8 +173,8 @@
       "t": "¿A qué puede acceder Agent-Native Mail y qué puede guardar?"
     },
     "rev:mail:qa[1][1]": {
-      "h": "cd26036de0f7",
-      "t": "**Nuestra política de privacidad dice que nuestra app Mail puede leer tus mensajes y adjuntos, enviar el correo que escribas y cambiar etiquetas y ajustes de Gmail como los filtros.** No especifica a qué edición se refiere; los datos no se venden, no se usan para anuncios ni para entrenar modelos generales de IA, y Mail también busca tus contactos.\n\nLos datos de Google pueden compartirse con empresas que ayudan a gestionar el servicio, y la información eliminada puede permanecer en copias de seguridad durante un tiempo."
+      "h": "ea852f1b95c9",
+      "t": "**Nuestra política de privacidad dice que nuestra app Mail puede leer tus mensajes y adjuntos, enviar el correo que escribas y cambiar etiquetas y ajustes de Gmail como los filtros.** No especifica a qué edición se refiere. Los datos no se venden, no se usan para anuncios ni para entrenar modelos generales de IA, y Mail también busca tus contactos.\n\nLos datos de Google pueden compartirse con empresas que ayudan a gestionar el servicio, y la información eliminada puede permanecer en copias de seguridad durante un tiempo."
     },
     "rev:mail:qa[1][2]": {
       "h": "3b497187f026",
@@ -349,8 +349,8 @@
       "t": "Agent-Native Mail envía más tarde a la hora que elijas."
     },
     "rev:mail:note:offline": {
-      "h": "8c09f0e8b95f",
-      "t": "Gmail funciona sin conexión en Chrome una vez que lo activas. Con Agent-Native Mail ya abierto, leímos sin conexión el correo descargado y marcamos un mensaje como hecho, y el cambio se sincronizó al volver a conectarnos. Sin conexión no se abría desde cero."
+      "h": "7b5f9d9b1634",
+      "t": "Gmail funciona sin conexión en Chrome una vez que lo activas. Agent-Native Mail no se abre desde cero sin conexión, aunque una pestaña que ya tenías abierta puede leer el correo descargado y sincronizar los cambios al volver a conectarte."
     },
     "rev:mail:note:summaries": {
       "h": "09e19c9fac61",
@@ -373,16 +373,16 @@
       "t": "Nuestra página de Mail dice que puedes seguir usando tu cuenta de Gmail."
     },
     "rev:mail:v.good[2]": {
-      "h": "eea49f399ec1",
-      "t": "**Una sola búsqueda cubre tus bandejas de entrada conectadas.** Vimos resultados de ambas cuentas en un servidor de pruebas local."
+      "h": "31d3f0cca474",
+      "t": "**Busca con filtros de Gmail y guarda búsquedas.** Filtra la cuenta que estás viendo con operadores como from: e is:unread, y guarda las búsquedas que repites."
     },
     "rev:mail:story:multi-account-search.heading": {
       "h": "087204d8109b",
       "t": "¿Puedo buscar varias cuentas de Gmail a la vez?"
     },
     "rev:mail:story:multi-account-search.body": {
-      "h": "92833a60da46",
-      "t": "**No en una sola búsqueda.** Mail busca en la cuenta que estás viendo, y cambias de cuenta para buscar en otra. Puedes acotar los resultados con filtros de Gmail como from: e is:unread.\n\nUna búsqueda por asunto encontró la conversación correcta en el único buzón que conectamos."
+      "h": "e7b008d72a35",
+      "t": "**No en una sola búsqueda.** Mail busca en la cuenta que estás viendo, y cambias de cuenta para buscar en otra. Puedes acotar los resultados con filtros de Gmail como from: e is:unread."
     },
     "rev:mail:story:keyboard-triage.heading": {
       "h": "fc40a42d19cd",
@@ -427,6 +427,14 @@
     "orig:gmail:perf.scope": {
       "h": "93b186a58030",
       "t": "Mediana de cinco rondas por tarea · Mac · 27 de diciembre de 2026"
+    },
+    "rev:mail:compat.table.row[3].c[0]": {
+      "h": "74e8477e28e0",
+      "t": "No compatible"
+    },
+    "rev:mail:compat.table.row[3].c[1]": {
+      "h": "aed7094006c0",
+      "t": "**Agent-Native Mail no puede abrir archivos de correo guardados.** En su lugar funciona a partir de una cuenta de Gmail conectada. No encontramos forma de abrir archivos .eml o .mbox como mensajes."
     }
   }
 }

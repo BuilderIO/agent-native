@@ -13,8 +13,8 @@
       "t": "Eine kostenlose Alternative zu Microsoft Outlook für E-Mails und Kalender"
     },
     "rev:mailcraft:reason": {
-      "h": "27c5e2c559e2",
-      "t": "MailCraft verbindet das dreispaltige Layout des klassischen Outlook mit schneller lokaler Suche, Posteingangsregeln und Kalenderansichten. Die Version, die Agent-Native installiert, hat unser .pst-Testarchiv abgelehnt. **Ihr Arbeitgeber kann die Anmeldung sperren.** Anmeldung, Senden und Besprechungseinladungen sind mit einem echten Arbeitskonto noch nicht geprüft."
+      "h": "baef8c3fe87f",
+      "t": "MailCraft verbindet das klassische dreispaltige Outlook-Layout mit schneller lokaler Suche, Posteingangsregeln und Kalenderansichten. Die Version, die Sie hier installieren, hat unser .pst-Beispielarchiv abgelehnt. **Ihr Arbeitgeber blockiert möglicherweise die Anmeldung.** Anmeldung, Versand und Besprechungseinladungen sind mit einem aktiven geschäftlichen Konto noch nicht verifiziert."
     },
     "rev:mailcraft:headline": {
       "h": "509f56ca98fc",
@@ -61,16 +61,16 @@
       "t": "**Vertrauter Arbeitsbereich des klassischen Outlook.** Ordner, Nachrichtenliste und Lesebereich sitzen nebeneinander, du kannst die Multifunktionsleiste auf eine Zeile verkleinern, und Calendar, Contacts und Tasks leben im selben Fenster."
     },
     "rev:mailcraft:v.good[1]": {
-      "h": "49c6470d8aa1",
-      "t": "**Schnelle lokale Suche.** Die Desktop-App von MailCraft hat unter Linux 100.000 erfundene Nachrichten in unter einer Sekunde sortiert und durchsucht."
+      "h": "ecf8d560aae6",
+      "t": "**Schnelle lokale Suche.** Unter Linux hat die Desktop-App von MailCraft einen großen lokalen Ordner in unter einer Sekunde sortiert und durchsucht."
     },
     "rev:mailcraft:v.good[2]": {
       "h": "3d023cdf4ca2",
       "t": "**Meeting-Planung für Microsoft 365-Arbeitskonten.** Die Desktop-App prüft die freien Zeiten von Kollegen, sendet Einladungen mit Teams-Links, verfolgt Antworten und schlägt eine andere Zeit vor, obwohl du keinen Raum buchen kannst."
     },
     "rev:mailcraft:v.bad[0]": {
-      "h": "eecec752a817",
-      "t": "**Außerhalb des Mac öffnet Get ein Browser-Postfach ohne Live-Mail.** Auf einem Mac baut es die Mac-App, in der wir noch kein Live-Konto getestet haben."
+      "h": "1e09217f0240",
+      "t": "**Außerhalb des Mac öffnet die Version, die Sie hier installieren, ein Browser-Postfach ohne Live-E-Mails.** Auf einem Mac baut sie die Mac-App, in der wir kein echtes Konto getestet haben."
     },
     "rev:mailcraft:v.bad[1]": {
       "h": "c8847e4ad9b6",
@@ -141,16 +141,16 @@
       "t": "Lokale Kopie (Limit 32 MB)"
     },
     "rev:mailcraft:compat.table.row[1].c[1]": {
-      "h": "c233e53c4f40",
-      "t": "Bestehende Browser-Nutzer behalten ihr Browser-Postfach und seine Mods unverändert. Nachdem du offene Entwürfe gespeichert und die Mac-Edition beendet hast, kopiert **Bring my mail** dein gespeichertes Browser-Postfach (einschließlich gespeicherter Entwürfe) in die Mac-Edition, bis zu 32 MB pro Postfach; frühere native Kopien bleiben umschaltbar."
+      "h": "48ffaa6a2d0d",
+      "t": "Bestehende Browser-Nutzer behalten ihr Browser-Postfach und ihre Mods unverändert. Nachdem du offene Entwürfe gespeichert und die Mac-Edition beendet hast, kopiert **Bring my mail** dein gespeichertes Browser-Postfach (einschließlich gespeicherter Entwürfe) in die Mac-Edition, bis zu 32 MB pro Postfach. Frühere native Kopien bleiben umschaltbar."
     },
     "rev:mailcraft:compat.table.row[2].c[0]": {
       "h": "3f304f2501a5",
       "t": "Import hat unsere Datei abgelehnt"
     },
     "rev:mailcraft:compat.table.row[2].c[1]": {
-      "h": "e4b60d20bd3f",
-      "t": "Das über Agent-Native installierte MailCraft 0.19.0 hat unsere synthetische .pst auf einem Mac abgelehnt. Das separate Befehlszeilenwerkzeug hat in einem früheren Test E-Mails importiert. MailCraft kann nicht wieder als .pst speichern."
+      "h": "c051611ed376",
+      "t": "Das über Agent-Native installierte MailCraft hat unsere .pst-Beispieldatei auf einem Mac abgelehnt, während das separate Befehlszeilentool in einer früheren Prüfung E-Mails importiert hat. MailCraft kann keine .pst-Datei wieder exportieren."
     },
     "rev:mailcraft:compat.table.row[3].c[0]": {
       "h": "7b6532014ad5",
@@ -165,8 +165,8 @@
       "t": "Kann ich ein altes Outlook-Archiv in MailCraft öffnen?"
     },
     "rev:mailcraft:story:old-mail.body": {
-      "h": "97e63d7d0440",
-      "t": "**Behalten Sie Outlook für Ihr Archiv.** Das über Agent-Native installierte MailCraft 0.19.0 hat unsere synthetische .pst auf einem Mac abgelehnt. Das separate Befehlszeilenwerkzeug hat in einem früheren Test E-Mails importiert. Agent-Native installiert dieses Werkzeug nicht. Laut MailCraft kann die App keine .ost-Dateien öffnen und keine neue .pst speichern."
+      "h": "afb3778a50bc",
+      "t": "**Behalten Sie Outlook für Ihr Archiv.** Das über Agent-Native installierte MailCraft hat unsere .pst-Beispieldatei auf einem Mac abgelehnt, während das separate Befehlszeilentool in einer früheren Prüfung E-Mails importiert hat. Agent-Native installiert dieses Tool nicht. Laut MailCraft kann es keine .ost-Dateien öffnen und keine neue .pst-Datei speichern."
     },
     "rev:mailcraft:story:old-mail.img[0].alt": {
       "h": "7e23141b292b",
@@ -181,8 +181,8 @@
       "t": "**Verwende ein Microsoft 365-Arbeitskonto für Einladungen und Teams-Links.** Laut MailCraft kann seine Desktop-App prüfen, wann Kollegen frei sind, und ihre Antworten verfolgen."
     },
     "rev:mailcraft:story:meetings.b[1].t[0]": {
-      "h": "3ab64d87151d",
-      "t": "Wir konnten die Besprechungsdetails ausfüllen und Teilnehmende hinzufügen, ohne uns anzumelden. Wir haben den Entwurf geschlossen, ohne ihn zu senden. MailCraft gibt an, dass vor dem Senden von Aktualisierungen oder Absagen um Bestätigung gebeten wird."
+      "h": "fd1b671be470",
+      "t": "Sie können Besprechungsdetails ausfüllen und Teilnehmer in einem lokalen Entwurf hinzufügen, allerdings haben wir keine Live-Einladung versendet. Laut MailCraft fragt die App nach, bevor sie Aktualisierungen oder Absagen sendet."
     },
     "rev:mailcraft:story:meetings.b[3].t[0]": {
       "h": "2b04bf7c8179",
@@ -193,8 +193,8 @@
       "t": "Ist MailCraft wirklich kostenlos?"
     },
     "rev:mailcraft:qa[0][1]": {
-      "h": "0eaa32169dd4",
-      "t": "**Ja, die App ist für alle kostenlos und steht unter öffentlichem MIT- und Apache-2.0-Code, den Sie verwenden oder ändern können.** MailCraft for Business bietet kostenpflichtige Bereitstellung, Support und Funktionen. Für Ihr Postfach zahlen Sie weiterhin, falls Sie das heute tun."
+      "h": "679d2819bee8",
+      "t": "**Ja, die App ist für alle kostenlos, unter öffentlichem MIT- und Apache 2.0-Code, den Sie nutzen oder ändern können.** MailCraft for Business ergänzt kostenpflichtige Bereitstellung, Support und Funktionen. Für Ihr Postfach zahlen Sie weiterhin, falls Sie derzeit dafür bezahlen."
     },
     "rev:mailcraft:qa[0][2]": {
       "h": "4e48f7272230",
@@ -229,8 +229,8 @@
       "t": "Gibt es eine MailCraft-App für mein Smartphone?"
     },
     "rev:mailcraft:qa[3][1]": {
-      "h": "e993e775728d",
-      "t": "**Nur für Android und nur mit Microsoft-Konten.** Verwenden Sie auf dem iPhone oder mit Gmail weiterhin Ihre vorhandene Mail-App. Gelesene und gelöschte Nachrichten sollten dank des gemeinsamen Postfachs weiterhin übereinstimmen."
+      "h": "5d565c0ca277",
+      "t": "**Nur für Android und nur mit Microsoft-Konten.** Auf dem iPhone oder mit Gmail verwenden Sie am besten weiter Ihre bisherige Mail-App. Gelesene und gelöschte Nachrichten sollten über das gemeinsame Postfach dennoch synchron bleiben."
     },
     "rev:mailcraft:qa[3][2]": {
       "h": "176d1e0b20f8",
@@ -253,8 +253,8 @@
       "t": "Funktionieren Outlook-Add-ins in MailCraft?"
     },
     "rev:mailcraft:qa[5][1]": {
-      "h": "594c84663a4b",
-      "t": "**Nein.** Wenn Ihr Unternehmen auf ein Add-in angewiesen ist, etwa eine Schaltfläche zum Melden verdächtiger E-Mails, kann allein das ein Grund sein, bei Outlook zu bleiben. Ein IT-Manager nannte es als Grund für den Verzicht auf einen Wechsel."
+      "h": "37ba201f94cf",
+      "t": "**Nein.** Wenn Ihr Unternehmen auf ein Add-in angewiesen ist, etwa eine Schaltfläche zum Melden verdächtiger E-Mails, kann das allein schon ein Grund sein, bei Outlook zu bleiben. Ein IT-Manager nannte genau das als Grund gegen einen Wechsel."
     },
     "rev:mailcraft:qa[5][2]": {
       "h": "8be2055b2fd8",
@@ -397,8 +397,8 @@
       "t": "Outlook für Mac unterstützt S/MIME mit einem Zertifikat. Die Desktop-App von MailCraft kann E-Mails signieren und verschlüsseln. Dateien, die an eine verschlüsselte Nachricht angehängt sind, können Sie derzeit jedoch noch nicht öffnen oder speichern."
     },
     "rev:mailcraft:note:pst": {
-      "h": "4025631b3002",
-      "t": "Outlook für Mac bietet einen Importbefehl für Windows-.pst-Archive. Das über Agent-Native installierte MailCraft 0.19.0 hat unsere synthetische .pst auf einem Mac abgelehnt. Das separate Befehlszeilenwerkzeug hat in einem früheren Test E-Mails importiert."
+      "h": "70902f0e1d04",
+      "t": "Outlook für Mac bietet einen Importbefehl für Windows-.pst-Archive. Das über Agent-Native installierte MailCraft hat unsere .pst-Beispieldatei auf einem Mac abgelehnt, während das separate Befehlszeilentool in einer früheren Prüfung E-Mails importiert hat."
     },
     "rev:mailcraft:note:m365": {
       "h": "3ced2d55aa3e",
@@ -465,8 +465,12 @@
       "t": "Reduzierte Multifunktionsleiste"
     },
     "rev:mailcraft:v.bad[4]": {
-      "h": "6663c1cbe7c0",
-      "t": "**Still, wenn geschlossen, mit begrenzter Handy-Abdeckung.** Erinnerungen und Benachrichtigungen über neue Mail erscheinen nur, solange MailCraft läuft (eine Einstellung hält die App im Hintergrund am Laufen), geplante Mail geht verspätet raus, wenn die App nicht läuft, und es gibt keine iPhone-App; Android akzeptiert nur Microsoft-Konten."
+      "h": "8bf2c6e7e9e5",
+      "t": "**Still im geschlossenen Zustand, mit begrenzter Smartphone-Abdeckung.** Erinnerungen und Benachrichtigungen über neue E-Mails erscheinen nur, solange MailCraft läuft (eine Einstellung hält die App im Hintergrund aktiv). Geplante E-Mails gehen verspätet heraus, wenn sie nicht läuft, und es gibt keine iPhone-App. Android unterstützt nur Microsoft-Konten."
+    },
+    "rev:mailcraft:method[0][0]": {
+      "h": "df1ded7c3ec2",
+      "t": "In einem separaten Test unter Linux mit 100.000 erfundenen Nachrichten öffnete die Desktop-App von MailCraft den Ordner, sortierte und fand E-Mails in jeweils einer halben Sekunde oder weniger."
     }
   }
 }

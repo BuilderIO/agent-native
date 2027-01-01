@@ -153,8 +153,8 @@
       "t": "差分ビューアー付きデスクトップアプリ"
     },
     "vs:opencode-vs-pi.grid.rows[1].note": {
-      "h": "e685bb33445a",
-      "t": "OpenCodeはReviewパネルを内蔵したクロスプラットフォームのデスクトップアプリを提供しています。Pi CLIはターミナルで動作し、Earendil公式の[pi-review-loop拡張機能](https://github.com/earendil-works/pi-review-loop)を使うと、/diff-review で差分レビュー用のネイティブウィンドウが開きます。差分ペインを備えた[Pi Roam](https://pi.dev/roam)も、macOS用デスクトップアプリとブラウザアプリのアルファ版として提供されています。"
+      "h": "cf60b7894353",
+      "t": "OpenCode は Review パネルを内蔵したクロスプラットフォームのデスクトップアプリを提供しています。Pi CLI はターミナルで動作し、Earendil 公式の [pi-review-loop 拡張機能](https://github.com/earendil-works/pi-review-loop) を使うと、/diff-review で差分レビュー用のネイティブウィンドウが開きます。差分ペインを備えた [Pi Roam](https://pi.dev/roam) も、macOS 用デスクトップアプリとブラウザアプリのアルファ版として提供されています。"
     },
     "vs:opencode-vs-pi.grid.rows[2].name": {
       "h": "9e1112824591",

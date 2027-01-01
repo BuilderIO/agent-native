@@ -213,8 +213,8 @@
       "t": "我以后能切断它对我的 Gmail 的访问权限吗？"
     },
     "alt:gmail:app:mail.rev.qa[1].a": {
-      "h": "d6aab5ce2ed0",
-      "t": "可以。打开你的 Google 账号，在关联的应用中找到它并移除访问权限，这样它就无法再读取你的邮件了。你也可以按照隐私政策所述，要求删除已存储的数据。"
+      "h": "b686e5b1210c",
+      "t": "可以。打开你的 Google 账号，在关联的应用中找到它并移除访问权限，这样它就无法再读取你的邮件了。也可以按照隐私政策所述，要求删除已存储的数据。"
     },
     "alt:gmail:app:mail.rev.qa[1].sources[0]": {
       "h": "8eef8af50958",
@@ -473,7 +473,7 @@
       "t": "Thunderbird 中有一个虚构的 Orders 文件夹。Order 已经在 Quick Filter 中，并选中了 24 封邮件。Tag 1 Important 把选中行变成红色，随后 Remove All Tags 会清除选区上的所有标签，并恢复蓝色行。"
     },
     "alt:gmail:cred[1].text": {
-      "h": "661dff04b06f",
+      "h": "8fd1db98330d",
       "t": "Thunderbird 片段：这是我们录制的一个虚构 Orders 文件夹，没有真实邮件。"
     },
     "orig:gmail:win.alt": {

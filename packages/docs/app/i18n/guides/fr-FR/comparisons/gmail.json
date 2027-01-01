@@ -213,7 +213,7 @@
       "t": "Puis-je couper son accès à mon Gmail plus tard ?"
     },
     "alt:gmail:app:mail.rev.qa[1].a": {
-      "h": "d6aab5ce2ed0",
+      "h": "b686e5b1210c",
       "t": "Oui. Ouvrez votre compte Google, recherchez l’application dans les applications associées et révoquez son accès pour l’empêcher de lire vos e-mails. Demandez aussi la suppression des données stockées, comme indiqué dans la politique de confidentialité."
     },
     "alt:gmail:app:mail.rev.qa[1].sources[0]": {
@@ -473,8 +473,8 @@
       "t": "Thunderbird avec un dossier Orders fictif. Order est déjà dans Quick Filter et 24 messages sont sélectionnés. Tag 1 Important passe les lignes sélectionnées au rouge, puis Remove All Tags supprime toutes les étiquettes de la sélection et rétablit les lignes bleues."
     },
     "alt:gmail:cred[1].text": {
-      "h": "661dff04b06f",
-      "t": "Clip Thunderbird : notre enregistrement d’un dossier Orders fictif - aucun vrai message."
+      "h": "8fd1db98330d",
+      "t": "Clip Thunderbird : notre enregistrement d’un dossier Orders fictif, sans aucun vrai message."
     },
     "orig:gmail:win.alt": {
       "h": "83f46bae0478",
