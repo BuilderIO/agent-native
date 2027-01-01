@@ -88,6 +88,12 @@ export const vsCodeThemesGuide = {
   description:
     "Preview the VS Code themes people use most on the same code and Git diff, pick a dark and light pair, then install it and switch automatically with your system.",
 };
+export const claudeCodeDesignSkillsGuide = {
+  path: "/apps/guides/claude-code-design-skills/",
+  title: "Best Claude Code Design Skills",
+  description:
+    "Compare Anthropic’s official frontend-design plugin, Impeccable, and UI UX Pro Max against vanilla Claude Code on the same failed-payment billing dashboard at desktop and 390px phone widths.",
+};
 export const ghosttyShadersGuide = {
   path: "/apps/guides/ghostty-shaders/",
   title: "The best Ghostty shaders and how to use them",
@@ -199,6 +205,7 @@ export const taskGuides = [
   pdfEditGuide,
   ghosttyThemesGuide,
   vsCodeThemesGuide,
+  claudeCodeDesignSkillsGuide,
   ghosttyShadersGuide,
   ghosttyIterm2Guide,
   zedVsCodeGuide,
