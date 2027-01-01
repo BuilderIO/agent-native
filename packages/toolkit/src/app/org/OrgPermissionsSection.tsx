@@ -393,6 +393,12 @@ export function OrgPermissionsSection() {
           {data.bindings.map((binding) => {
             const Icon = principalIcon(binding.principalType);
             const appLabel = appLabels.get(binding.appId) ?? binding.appId;
+            const principalDisplay =
+              binding.principalType === "org"
+                ? t("agentChat.orgPermissions.allOrgMembers", {
+                    defaultValue: "All organization members",
+                  })
+                : binding.principalLabel;
             const showCount =
               binding.affectedMemberCount > 1 ||
               binding.principalType === "org" ||
@@ -412,7 +418,7 @@ export function OrgPermissionsSection() {
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="truncate text-sm font-medium text-foreground">
-                        {binding.principalLabel}
+                        {principalDisplay}
                       </span>
                       {showCount ? (
                         <span className="rounded-md bg-muted px-1.5 py-0.5 text-xs text-muted-foreground">
@@ -440,7 +446,7 @@ export function OrgPermissionsSection() {
                     disabled={revoke.isPending}
                     aria-label={t("agentChat.orgPermissions.revokeFor", {
                       role: binding.roleLabel,
-                      principal: binding.principalLabel,
+                      principal: principalDisplay,
                       app: appLabel,
                       defaultValue:
                         "Revoke {{role}} from {{principal}} on {{app}}",
