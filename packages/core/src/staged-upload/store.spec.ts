@@ -16,6 +16,7 @@ import {
   type PrivateBlobHandle,
   type PrivateBlobProvider,
 } from "../private-blob/index.js";
+import { AppSecretDecryptionError } from "../secrets/errors.js";
 import { runWithRequestContext } from "../server/request-context.js";
 import { isStagedUploadHandle } from "./protocol.js";
 import { stagedUploadChunks, stagedUploads } from "./schema.js";
@@ -338,6 +339,37 @@ describe("staged uploads", () => {
         }),
       ),
     ).toBe("storage_unavailable");
+  });
+
+  it("fails start with storage_unavailable naming a storage key it can't decrypt", async () => {
+    unregisterPrivateBlobProvider("memory");
+    const unreadable = new AppSecretDecryptionError({
+      key: "S3_SECRET_ACCESS_KEY",
+    });
+    registerPrivateBlobProvider({
+      ...provider,
+      id: "s3",
+      isConfigured: () => false,
+      isConfiguredForRequest: async () => {
+        throw unreadable;
+      },
+    });
+    const store = await load();
+    const error = await store
+      .startStagedUpload(OWNER, {
+        byteLength: 1000,
+        sha256: sha256(bytes(1000)),
+        mimeType: "image/png",
+        purpose: "design-export",
+      })
+      .catch((caught: unknown) => caught);
+    unregisterPrivateBlobProvider("s3");
+    expect(error).toBeInstanceOf(store.StagedUploadError);
+    expect(error).toMatchObject({
+      kind: "storage_unavailable",
+      message: unreadable.message,
+      cause: unreadable,
+    });
   });
 
   it("deletes an owner's uploads and their blobs on request", async () => {

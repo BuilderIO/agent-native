@@ -6195,7 +6195,12 @@ async function resolvePersonalProviderOAuthAccess(options: {
               resolveSecret(`${prefix}_CLIENT_SECRET`),
             ]);
             if (!clientId || !clientSecret) {
-              throw oauthClientMissing(prefix, label);
+              throw oauthClientMissing(prefix, label, [
+                [
+                  [`${prefix}_CLIENT_ID`, clientId],
+                  [`${prefix}_CLIENT_SECRET`, clientSecret],
+                ],
+              ]);
             }
             const { response, data } = await fetchBoundedOAuthRefreshJson<{
               ok?: boolean;
@@ -6489,7 +6494,12 @@ async function refreshFigmaOAuthToken(
     resolveSecret("FIGMA_CLIENT_SECRET"),
   ]);
   if (!clientId || !clientSecret) {
-    throw oauthClientMissing("FIGMA", "Figma");
+    throw oauthClientMissing("FIGMA", "Figma", [
+      [
+        ["FIGMA_CLIENT_ID", clientId],
+        ["FIGMA_CLIENT_SECRET", clientSecret],
+      ],
+    ]);
   }
   const { response, data } = await fetchBoundedOAuthRefreshJson<{
     access_token?: string;
@@ -6544,7 +6554,12 @@ async function refreshNotionOAuthToken(
     resolveSecret("NOTION_CLIENT_SECRET"),
   ]);
   if (!clientId || !clientSecret) {
-    throw oauthClientMissing("NOTION", "Notion");
+    throw oauthClientMissing("NOTION", "Notion", [
+      [
+        ["NOTION_CLIENT_ID", clientId],
+        ["NOTION_CLIENT_SECRET", clientSecret],
+      ],
+    ]);
   }
   const { response, data } = await fetchBoundedOAuthRefreshJson<{
     access_token?: string;
@@ -6600,7 +6615,12 @@ async function refreshZoomOAuthToken(
     resolveSecret("ZOOM_CLIENT_SECRET"),
   ]);
   if (!clientId || !clientSecret) {
-    throw oauthClientMissing("ZOOM", "Zoom");
+    throw oauthClientMissing("ZOOM", "Zoom", [
+      [
+        ["ZOOM_CLIENT_ID", clientId],
+        ["ZOOM_CLIENT_SECRET", clientSecret],
+      ],
+    ]);
   }
   const { response, data } = await fetchBoundedOAuthRefreshJson<{
     access_token?: string;
@@ -6650,10 +6670,10 @@ async function refreshGitHubOAuthToken(
   },
   refreshToken: string,
 ): Promise<string> {
-  const credentials = await resolveOAuthClientCredentialCandidates("GITHUB");
-  if (!credentials.length) {
-    throw oauthClientMissing("GITHUB", "GitHub");
-  }
+  const credentials = await resolveOAuthClientCredentialCandidates(
+    "GITHUB",
+    "GitHub",
+  );
 
   let response: Response | null = null;
   let data: {
@@ -6760,10 +6780,10 @@ async function refreshHubSpotOAuthToken(
   },
   refreshToken: string,
 ): Promise<string> {
-  const credentials = await resolveOAuthClientCredentialCandidates("HUBSPOT");
-  if (!credentials.length) {
-    throw oauthClientMissing("HUBSPOT", "HubSpot");
-  }
+  const credentials = await resolveOAuthClientCredentialCandidates(
+    "HUBSPOT",
+    "HubSpot",
+  );
 
   let response: Response | null = null;
   let data: {
@@ -6828,11 +6848,10 @@ async function refreshSalesforceOAuthToken(
   },
   refreshToken: string,
 ): Promise<string> {
-  const credentials =
-    await resolveOAuthClientCredentialCandidates("SALESFORCE");
-  if (!credentials.length) {
-    throw oauthClientMissing("SALESFORCE", "Salesforce");
-  }
+  const credentials = await resolveOAuthClientCredentialCandidates(
+    "SALESFORCE",
+    "Salesforce",
+  );
 
   let response: Response | null = null;
   let data: {
@@ -6921,10 +6940,10 @@ async function refreshJiraOAuthToken(
   },
   refreshToken: string,
 ): Promise<string> {
-  const credentials = await resolveOAuthClientCredentialCandidates("JIRA");
-  if (!credentials.length) {
-    throw oauthClientMissing("JIRA", "Jira");
-  }
+  const credentials = await resolveOAuthClientCredentialCandidates(
+    "JIRA",
+    "Jira",
+  );
 
   let response: Response | null = null;
   let data: {
@@ -6987,10 +7006,10 @@ async function refreshSentryOAuthToken(
   },
   refreshToken: string,
 ): Promise<string> {
-  const credentials = await resolveOAuthClientCredentialCandidates("SENTRY");
-  if (!credentials.length) {
-    throw oauthClientMissing("SENTRY", "Sentry");
-  }
+  const credentials = await resolveOAuthClientCredentialCandidates(
+    "SENTRY",
+    "Sentry",
+  );
 
   let response: Response | null = null;
   let data: {
@@ -7129,7 +7148,12 @@ async function refreshGoogleOAuthToken(
     ...resolveGoogleProviderCredentialCandidates(),
   ]);
   if (!credentialCandidates.length) {
-    throw oauthClientMissing("GOOGLE", "Google");
+    throw oauthClientMissing("GOOGLE", "Google", [
+      [
+        ["GOOGLE_CLIENT_ID", scopedClientId],
+        ["GOOGLE_CLIENT_SECRET", scopedClientSecret],
+      ],
+    ]);
   }
 
   let data: {
@@ -7244,6 +7268,7 @@ function dedupeGoogleOAuthCredentials(
 
 async function resolveOAuthClientCredentialCandidates(
   provider: string,
+  label: string,
 ): Promise<Array<{ clientId: string; clientSecret: string }>> {
   const [clientId, clientSecret, integrationClientId, integrationClientSecret] =
     await Promise.all([
@@ -7260,6 +7285,16 @@ async function resolveOAuthClientCredentialCandidates(
   ].filter((value): value is { clientId: string; clientSecret: string } =>
     Boolean(value),
   );
+  const pairs: Array<[SavedOAuthClientKey, SavedOAuthClientKey]> = [
+    [
+      [`${provider}_CLIENT_ID`, clientId],
+      [`${provider}_CLIENT_SECRET`, clientSecret],
+    ],
+    [
+      [`${provider}_INTEGRATION_CLIENT_ID`, integrationClientId],
+      [`${provider}_INTEGRATION_CLIENT_SECRET`, integrationClientSecret],
+    ],
+  ];
   if (provider === "SALESFORCE") {
     const [consumerKey, consumerSecret] = await Promise.all([
       resolveSecret("SALESFORCE_CONSUMER_KEY"),
@@ -7268,7 +7303,12 @@ async function resolveOAuthClientCredentialCandidates(
     if (consumerKey && consumerSecret) {
       candidates.push({ clientId: consumerKey, clientSecret: consumerSecret });
     }
+    pairs.push([
+      ["SALESFORCE_CONSUMER_KEY", consumerKey],
+      ["SALESFORCE_CONSUMER_SECRET", consumerSecret],
+    ]);
   }
+  if (!candidates.length) throw oauthClientMissing(provider, label, pairs);
   const seen = new Set<string>();
   return candidates.filter((candidate) => {
     if (seen.has(candidate.clientId)) return false;
@@ -8247,16 +8287,24 @@ const KEY_METHOD_BY_AUTH_TYPE: Record<string, CredentialMethod | undefined> = {
   "oauth-bearer-or-basic": "basic",
 };
 
+type SavedOAuthClientKey = [key: string, value: string | null | undefined];
+
+/** Names a key only when exactly one ID/secret pair is half saved. */
 function oauthClientMissing(
   prefix: string,
   label: string,
+  pairs: Array<[SavedOAuthClientKey, SavedOAuthClientKey]>,
 ): CredentialUnavailableError {
+  const halfSaved = pairs.filter(([id, secret]) => !id[1] !== !secret[1]);
+  const onlyHalfSaved: (typeof pairs)[number] | undefined =
+    halfSaved.length === 1 ? halfSaved[0] : undefined;
+  const key = onlyHalfSaved?.find(([, value]) => !value)?.[0];
   return new CredentialUnavailableError("missing", {
     provider: prefix.toLowerCase(),
     providerLabel: label,
     method: "oauth-client",
     secretScope: "org",
-    key: `${prefix}_CLIENT_ID`,
+    ...(key ? { key } : {}),
   });
 }
 
