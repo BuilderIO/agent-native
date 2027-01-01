@@ -121,6 +121,20 @@ describe("scanIdentityColumnsRegistered", () => {
     ]);
   });
 
+  it("does not let schema-qualified tables inherit public framework exemptions", () => {
+    const root = makeRepo(`
+      const appSchema = defineAppSchema("app_crm");
+      export const members = appSchema.table("org_members", {
+        email: text("email"),
+      });
+    `);
+    expect(scanIdentityColumnsRegistered({ root }).findings).toEqual([
+      expect.objectContaining({
+        message: expect.stringContaining("app_crm.org_members.email"),
+      }),
+    ]);
+  });
+
   it("keeps scanning declarations after nested SQL type parentheses", () => {
     const root = makeRepo("");
     fs.writeFileSync(
@@ -149,5 +163,26 @@ describe("scanIdentityColumnsRegistered", () => {
         message: expect.stringContaining("sessions.owner_email"),
       }),
     ]);
+  });
+
+  it("scans appSchema.table(...) and schema-qualified CREATE/ALTER TABLE statements", () => {
+    const root = makeRepo(
+      `export const members = appSchema.table("custom_members", {
+        email: text("email"),
+      });`,
+      `CREATE TABLE app_crm.custom_memberships (
+        principal_id TEXT NOT NULL
+      );`,
+    );
+    fs.writeFileSync(
+      path.join(root, "packages/core/src/org/schema-migrations.ts"),
+      `ALTER TABLE app_crm.custom_memberships ADD COLUMN invited_by TEXT NOT NULL;`,
+    );
+    const messages = scanIdentityColumnsRegistered({ root })
+      .findings.map((finding) => finding.message)
+      .join("\n");
+    expect(messages).toContain("custom_members.email");
+    expect(messages).toContain("custom_memberships.principal_id");
+    expect(messages).toContain("custom_memberships.invited_by");
   });
 });

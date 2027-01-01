@@ -12,6 +12,7 @@ const IDENTITY_COLUMN =
   /^(?:email|[a-z0-9]+_email|[a-z0-9_]*scope_id|updated_by|invited_by|created_by|owner|principal_id|session_id|user_id)$/i;
 
 interface ColumnUse {
+  schema?: string;
   table: string;
   column: string;
   offset: number;
@@ -27,7 +28,11 @@ export function scanIdentityColumnsRegistered({
   if (!fs.existsSync(sourceRoot)) return { name, findings: [] };
 
   const registered = new Set(
-    IDENTITY_REKEY_COLUMNS.map(({ table, column }) => `${table}.${column}`),
+    IDENTITY_REKEY_COLUMNS.map(({ schema, table, column }) =>
+      schema && schema !== "public"
+        ? `${schema}.${table}.${column}`
+        : `${table}.${column}`,
+    ),
   );
   const findings: GuardFinding[] = [];
   for (const file of walk(sourceRoot)) {
@@ -41,17 +46,20 @@ export function scanIdentityColumnsRegistered({
     const contents = fs.readFileSync(file, "utf8");
     for (const use of schemaColumns(contents)) {
       if (!IDENTITY_COLUMN.test(use.column)) continue;
-      const identity = `${use.table}.${use.column}`;
+      const isPublic = !use.schema || use.schema === "public";
+      const identity = isPublic
+        ? `${use.table}.${use.column}`
+        : `${use.schema}.${use.table}.${use.column}`;
       if (
         registered.has(identity) ||
-        IDENTITY_REKEY_IGNORED_COLUMNS.has(identity)
+        (isPublic && IDENTITY_REKEY_IGNORED_COLUMNS.has(identity))
       )
         continue;
       const line = contents.slice(0, use.offset).split("\n").length;
       findings.push({
         file: relPosix(root, file),
         line,
-        message: `${use.table}.${use.column} looks identity-bearing but is not in identity/rekey.ts. Register it in IDENTITY_REKEY_COLUMNS with a safe mode, or add it to IDENTITY_REKEY_IGNORED_COLUMNS with a reason. A source pragma is not enough: offboarding and email change check the same registry at runtime.`,
+        message: `${identity} looks identity-bearing but is not in identity/rekey.ts. Register it in IDENTITY_REKEY_COLUMNS with a safe mode, or add it to IDENTITY_REKEY_IGNORED_COLUMNS with a reason. A source pragma is not enough: offboarding and email change check the same registry at runtime.`,
       });
     }
   }
@@ -60,9 +68,20 @@ export function scanIdentityColumnsRegistered({
 
 function schemaColumns(contents: string): ColumnUse[] {
   const uses: ColumnUse[] = [];
-  const tablePattern = /\b(?:pg)?table\s*\(\s*["']([^"']+)["']\s*,\s*\{/gi;
+  const declaredSchemas = new Map<string, string>();
+  const schemaDeclPattern =
+    /\bconst\s+([A-Za-z_$][\w$]*)\s*=\s*(?:defineAppSchema|pgSchema)\s*\(\s*["']([^"']+)["']\s*\)/g;
+  for (const match of contents.matchAll(schemaDeclPattern)) {
+    if (match[1] && match[2]) declaredSchemas.set(match[1], match[2]);
+  }
+  const tablePattern =
+    /(?:([A-Za-z_$][\w$]*)\.)?(?:pg)?table\s*\(\s*["']([^"']+)["']\s*,\s*\{/gi;
   for (const match of contents.matchAll(tablePattern)) {
-    const table = match[1];
+    const builder = match[1];
+    const schema = builder
+      ? (declaredSchemas.get(builder) ?? builder)
+      : undefined;
+    const table = match[2];
     const bodyStart = (match.index ?? 0) + match[0].length;
     const bodyEnd = matchingBrace(contents, bodyStart - 1);
     if (bodyEnd < 0) continue;
@@ -71,6 +90,7 @@ function schemaColumns(contents: string): ColumnUse[] {
       /\b([A-Za-z_$][\w$]*)\s*:\s*[A-Za-z_$][\w$]*\s*\(\s*["']([^"']+)["']/g;
     for (const column of body.matchAll(columnPattern)) {
       uses.push({
+        ...(schema ? { schema } : {}),
         table,
         column: column[2],
         offset: bodyStart + (column.index ?? 0),
@@ -79,9 +99,10 @@ function schemaColumns(contents: string): ColumnUse[] {
   }
 
   const createTable =
-    /CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?(?:public\.)?["`]?([a-z_][\w]*)["`]?\s*\(/gi;
+    /CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?(?:["`]?([a-z_][\w]*)["`]?\.)?["`]?([a-z_][\w]*)["`]?\s*\(/gi;
   for (const match of contents.matchAll(createTable)) {
-    const table = match[1];
+    const schema = match[1];
+    const table = match[2];
     const bodyStart = (match.index ?? 0) + match[0].length;
     const bodyEnd = matchingParenthesis(contents, bodyStart - 1);
     if (bodyEnd < 0) continue;
@@ -90,6 +111,7 @@ function schemaColumns(contents: string): ColumnUse[] {
       /^\s*["`]?([a-z_][\w]*)["`]?(?:\s+)(?:TEXT|VARCHAR|CHAR|BIGINT|INTEGER|INT|BOOLEAN|JSONB?|UUID)\b/gim;
     for (const column of body.matchAll(declaration)) {
       uses.push({
+        ...(schema ? { schema } : {}),
         table,
         column: column[1],
         offset: bodyStart + (column.index ?? 0),
@@ -98,11 +120,16 @@ function schemaColumns(contents: string): ColumnUse[] {
   }
 
   const addedColumn =
-    /ALTER\s+TABLE\s+(?:ONLY\s+)?(?:public\.)?["`]?([a-z_][\w]*)["`]?\s+ADD\s+COLUMN\s+(?:IF\s+NOT\s+EXISTS\s+)?["`]?([a-z_][\w]*)["`]?(?:\s+)(?:TEXT|VARCHAR|CHAR|BIGINT|INTEGER|INT|BOOLEAN|JSONB?|UUID)\b/gi;
+    /ALTER\s+TABLE\s+(?:ONLY\s+)?(?:["`]?([a-z_][\w]*)["`]?\.)?["`]?([a-z_][\w]*)["`]?\s+ADD\s+COLUMN\s+(?:IF\s+NOT\s+EXISTS\s+)?["`]?([a-z_][\w]*)["`]?(?:\s+)(?:TEXT|VARCHAR|CHAR|BIGINT|INTEGER|INT|BOOLEAN|JSONB?|UUID)\b/gi;
   for (const match of contents.matchAll(addedColumn)) {
+    const schema = match[1];
+    const table = match[2];
+    const column = match[3];
+    if (!table || !column) continue;
     uses.push({
-      table: match[1],
-      column: match[2],
+      ...(schema ? { schema } : {}),
+      table,
+      column,
       offset: match.index ?? 0,
     });
   }

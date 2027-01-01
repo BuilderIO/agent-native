@@ -1,3 +1,8 @@
+export {
+  detectAppDatabaseSchema,
+  scanDatabaseSchema,
+  scanWorkspaceDatabaseSchemas,
+} from "./database-schema.js";
 export { scanDbToolScoping } from "./db-tool-scoping.js";
 export type { DbToolScopingOptions } from "./db-tool-scoping.js";
 export { scanExplicitCollabAccess } from "./explicit-collab-access.js";

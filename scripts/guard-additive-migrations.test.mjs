@@ -90,3 +90,38 @@ test("retains duplicate-version detection within each independent migration arra
     [],
   );
 });
+
+void test("catches destructive DDL separated by SQL block comments", () => {
+  const file = "templates/example/server/db/drop-schema-migrations.ts";
+  const findings = scanMigrationSource(
+    file,
+    "export const change = { version: 1, sql: `DROP/* note */SCHEMA app_crm;` };",
+  );
+  assert.equal(findings.length, 1);
+  assert.match(findings[0].message, /DROP SCHEMA/);
+});
+
+void test("handles E-string backslash escapes and blocks ALTER TABLE ... SET SCHEMA", () => {
+  const file = "templates/example/server/db/set-schema-migrations.ts";
+  const escapedFindings = scanMigrationSource(
+    file,
+    "export const change = { version: 1, sql: `SELECT E'\\'/*'; DROP TABLE app_crm.deals;` };",
+  );
+  assert.equal(escapedFindings.length, 1);
+  assert.match(escapedFindings[0].message, /DROP TABLE/);
+
+  const moveFindings = scanMigrationSource(
+    file,
+    "export const change = { version: 2, sql: `ALTER TABLE public.deals SET SCHEMA app_crm;` };",
+  );
+  assert.equal(moveFindings.length, 1);
+  assert.match(moveFindings[0].message, /SET SCHEMA/);
+
+  assert.deepEqual(
+    scanMigrationSource(
+      file,
+      "export const change = { version: 3, sql: `CREATE TABLE x (id INT); SET SCHEMA 'app_crm';` };",
+    ),
+    [],
+  );
+});

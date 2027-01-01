@@ -25,9 +25,9 @@
  * idempotent .sql files under a template's supabase/migrations directory.
  * It fails on:
  *
- *   - Destructive DDL: DROP TABLE, DROP COLUMN, DROP INDEX (IF EXISTS is
- *     only accepted for indexes — Postgres' own safe-drop escape hatch),
- *     TRUNCATE, ALTER COLUMN ... TYPE, RENAME TO, RENAME COLUMN, and
+ *   - Destructive DDL: DROP TABLE, DROP SCHEMA, DROP COLUMN, DROP INDEX (IF
+ *     EXISTS is only accepted for indexes — Postgres' own safe-drop escape
+ *     hatch), TRUNCATE, ALTER COLUMN ... TYPE, RENAME TO, RENAME COLUMN, and
  *     DELETE FROM without a WHERE clause.
  *   - Two migration entries in the same array declaring the same
  *     `version` number — the exact parallel-branch collision above.
@@ -234,6 +234,7 @@ function splitStatements(sql) {
   let stmtStart = 0;
   let i = 0;
   let inSingle = false;
+  let inEscapeSingle = false;
   while (i < sql.length) {
     const ch = sql[i];
     const next = sql[i + 1];
@@ -241,14 +242,48 @@ function splitStatements(sql) {
       while (i < sql.length && sql[i] !== "\n") i++;
       continue;
     }
+    if (!inSingle && ch === "/" && next === "*") {
+      let depth = 1;
+      i += 2;
+      while (i < sql.length && depth > 0) {
+        if (sql.startsWith("/*", i)) {
+          depth++;
+          i += 2;
+        } else if (sql.startsWith("*/", i)) {
+          depth--;
+          i += 2;
+        } else {
+          i++;
+        }
+      }
+      buf += " ";
+      continue;
+    }
+    if (inSingle && inEscapeSingle && ch === "\\") {
+      buf += ch + (next ?? "");
+      i += 2;
+      continue;
+    }
     if (ch === "'") {
+      if (!inSingle) {
+        const prev = sql[i - 1] ?? "";
+        const beforePrev = sql[i - 2] ?? "";
+        inEscapeSingle =
+          (prev === "e" || prev === "E") &&
+          !/[\w$\u0080-\uFFFF]/.test(beforePrev);
+        inSingle = true;
+        buf += ch;
+        i++;
+        continue;
+      }
       buf += ch;
-      if (inSingle && next === "'") {
+      if (next === "'") {
         buf += next;
         i += 2;
         continue;
       }
-      inSingle = !inSingle;
+      inSingle = false;
+      inEscapeSingle = false;
       i++;
       continue;
     }
@@ -268,6 +303,7 @@ function splitStatements(sql) {
 
 const DESTRUCTIVE_CHECKS = [
   { name: "DROP TABLE", re: /\bDROP\s+TABLE\b/i },
+  { name: "DROP SCHEMA", re: /\bDROP\s+SCHEMA\b/i },
   { name: "DROP COLUMN", re: /\bDROP\s+COLUMN\b/i },
   {
     name: "DROP INDEX without IF EXISTS",
@@ -280,6 +316,10 @@ const DESTRUCTIVE_CHECKS = [
   },
   { name: "RENAME TO", re: /\bRENAME\s+TO\b/i },
   { name: "RENAME COLUMN", re: /\bRENAME\s+COLUMN\b/i },
+  {
+    name: "ALTER ... SET SCHEMA",
+    re: /\bALTER\s+(?:TABLE|INDEX|SEQUENCE|VIEW|MATERIALIZED\s+VIEW|TYPE|FUNCTION|PROCEDURE)\b[\s\S]*?\bSET\s+SCHEMA\b/i,
+  },
 ];
 
 function destructiveMatches(statementText) {

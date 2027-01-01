@@ -1,8 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import { minimatch } from "minimatch";
+
 import { nativeManifestSchema } from "../app-config/schema.js";
 import {
+  scanDatabaseSchema,
   scanDbToolScoping,
   scanDrizzlePush,
   scanEmptyMigrations,
@@ -15,6 +18,7 @@ import {
   scanServerPluginDefaultExport,
   scanUnscopedCredentials,
   scanUnscopedQueries,
+  scanWorkspaceDatabaseSchemas,
   parseTestEnvKeys,
 } from "../guards/index.js";
 import type { GuardFinding, GuardResult } from "../guards/index.js";
@@ -26,6 +30,7 @@ import {
   scanDeprecatedImports,
   type MigrationManifest,
 } from "../package-lifecycle/index.js";
+import { readAgentNativeJsonConfig } from "../vite/agent-native-config-loader.js";
 import { formatBytes, scanCleanTargets } from "./clean.js";
 import {
   loadActiveMigrationDependencies,
@@ -51,6 +56,7 @@ function resolveRemovedExportMigrationGuide(guide?: string): string {
 }
 
 export type GuardName =
+  | "database-schema"
   | "no-drizzle-push"
   | "no-empty-migrations"
   | "no-unscoped-credentials"
@@ -68,6 +74,7 @@ export type GuardName =
   | "native-manifest";
 
 export const ALL_GUARD_NAMES: GuardName[] = [
+  "database-schema",
   "no-drizzle-push",
   "no-empty-migrations",
   "no-unscoped-credentials",
@@ -199,6 +206,8 @@ function runGuard(
             })),
       };
     }
+    case "database-schema":
+      return scanDatabaseSchema({ root });
     case "no-drizzle-push":
       return scanDrizzlePush({ root });
     case "no-empty-migrations":
@@ -391,8 +400,7 @@ interface WorkspaceDoctorRoots {
 
 function workspaceDoctorRoots(root: string): WorkspaceDoctorRoots | null {
   const packagePath = path.join(root, "package.json");
-  const appsDir = path.join(root, "apps");
-  if (!fs.existsSync(packagePath) || !fs.existsSync(appsDir)) return null;
+  if (!fs.existsSync(packagePath)) return null;
 
   try {
     const packageJson = JSON.parse(fs.readFileSync(packagePath, "utf-8"));
@@ -405,9 +413,25 @@ function workspaceDoctorRoots(root: string): WorkspaceDoctorRoots | null {
     );
   }
 
+  const workspaceConfig = readAgentNativeJsonConfig(root).deployment?.workspace;
+  const resolvedRoot = path.resolve(root);
+  const appsDir = path.resolve(root, workspaceConfig?.appsDirectory ?? "apps");
+  if (!fs.existsSync(appsDir)) return null;
+  const include = workspaceConfig?.appInclude;
+  const isWorkspaceRoot = appsDir === resolvedRoot;
+
   const appRoots = fs
     .readdirSync(appsDir, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
+    .filter((entry) => {
+      if (!entry.isDirectory()) return false;
+      if (entry.name.startsWith(".") || entry.name === "node_modules") {
+        return false;
+      }
+      if (isWorkspaceRoot && entry.name === "packages") return false;
+      return (
+        !include || include.some((pattern) => minimatch(entry.name, pattern))
+      );
+    })
     .map((entry) => path.join(appsDir, entry.name))
     .filter((appRoot) => fs.existsSync(path.join(appRoot, "package.json")))
     .sort();
@@ -433,6 +457,7 @@ function prefixWorkspaceFindings(
 
 function runWorkspaceDoctorScan(
   root: string,
+  appRoots: string[],
   scanRoots: string[],
   only?: string[],
 ): DoctorReport {
@@ -444,12 +469,33 @@ function runWorkspaceDoctorScan(
   const guardsRun = Array.from(
     new Set(reports.flatMap(({ report }) => report.guardsRun)),
   );
+  const findings = reports.flatMap(({ scanRoot, report }) =>
+    prefixWorkspaceFindings(report.findings, root, scanRoot),
+  );
+  if (
+    (!only || only.length === 0 || only.includes("database-schema")) &&
+    !readDoctorConfig(root).disabledGuards.includes("database-schema")
+  ) {
+    const enabledAppRoots = appRoots.filter(
+      (appRoot) =>
+        !readDoctorConfig(appRoot).disabledGuards.includes("database-schema"),
+    );
+    for (const conflict of scanWorkspaceDatabaseSchemas(
+      root,
+      enabledAppRoots,
+    )) {
+      findings.push({
+        guard: "database-schema",
+        file: conflict.file,
+        line: conflict.line,
+        message: conflict.message,
+      });
+    }
+  }
 
   return {
-    ok: reports.every(({ report }) => report.ok),
-    findings: reports.flatMap(({ scanRoot, report }) =>
-      prefixWorkspaceFindings(report.findings, root, scanRoot),
-    ),
+    ok: findings.length === 0,
+    findings,
     warnings: reports.flatMap(({ scanRoot, report }) =>
       prefixWorkspaceFindings(report.warnings, root, scanRoot),
     ),
@@ -692,7 +738,12 @@ export async function runDoctor(
   const report =
     workspaceRoots === null
       ? runDoctorScan({ root, only: opts.only })
-      : runWorkspaceDoctorScan(root, workspaceRoots.scanRoots, opts.only);
+      : runWorkspaceDoctorScan(
+          root,
+          workspaceRoots.appRoots,
+          workspaceRoots.scanRoots,
+          opts.only,
+        );
   const disk = checkDisk(root, { measureReclaimable: Boolean(opts.disk) });
 
   if (opts.json) {
@@ -756,7 +807,11 @@ export async function runDoctorBuildHook(
   const report =
     workspaceRoots === null
       ? runDoctorScan({ root })
-      : runWorkspaceDoctorScan(root, workspaceRoots.scanRoots);
+      : runWorkspaceDoctorScan(
+          root,
+          workspaceRoots.appRoots,
+          workspaceRoots.scanRoots,
+        );
 
   if (report.findings.length > 0) {
     io.err(

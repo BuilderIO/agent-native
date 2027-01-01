@@ -1471,3 +1471,99 @@ describe("native manifest validation", () => {
     );
   });
 });
+
+describe("workspace database schema uniqueness", () => {
+  it("fails when two workspace apps claim the same dedicated schema", async () => {
+    const root = makeTempAppRoot({
+      "package.json": JSON.stringify({
+        name: "workspace",
+        "agent-native": { workspaceCore: "packages/shared" },
+      }),
+      "apps/alpha/package.json": JSON.stringify({ name: "alpha" }),
+      "apps/alpha/server/db/schema.ts":
+        'import { defineAppSchema } from "@agent-native/core/db/schema";\nexport const appSchema = defineAppSchema("app_shared");\n',
+      "apps/beta/package.json": JSON.stringify({ name: "beta" }),
+      "apps/beta/server/db/schema.ts":
+        'import { defineAppSchema } from "@agent-native/core/db/schema";\nexport const appSchema = defineAppSchema("app_shared");\n',
+    });
+    const { io, out } = captureIo();
+    const code = await runDoctor(["--cwd", root, "--json"], io);
+    expect(code).toBe(1);
+    const parsed = JSON.parse(out.join(""));
+    expect(parsed.ok).toBe(false);
+    expect(parsed.findings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          guard: "database-schema",
+          message: expect.stringContaining(
+            'Duplicate PostgreSQL schema "app_shared"',
+          ),
+        }),
+      ]),
+    );
+  });
+
+  it("respects doctor.disabledGuards for workspace duplicate schema checks", async () => {
+    const root = makeTempAppRoot({
+      "package.json": JSON.stringify({
+        name: "workspace",
+        "agent-native": { workspaceCore: "packages/shared" },
+      }),
+      "agent-native.json": JSON.stringify({
+        doctor: { disabledGuards: ["database-schema"] },
+      }),
+      "apps/alpha/package.json": JSON.stringify({ name: "alpha" }),
+      "apps/alpha/server/db/schema.ts":
+        'import { defineAppSchema } from "@agent-native/core/db/schema";\nexport const appSchema = defineAppSchema("app_shared");\n',
+      "apps/alpha/server/plugins/config.ts":
+        "export default defineAppConfig({ database: { schema: appSchema.schemaName } });\n",
+      "apps/beta/package.json": JSON.stringify({ name: "beta" }),
+      "apps/beta/server/db/schema.ts":
+        'import { defineAppSchema } from "@agent-native/core/db/schema";\nexport const appSchema = defineAppSchema("app_shared");\n',
+      "apps/beta/server/plugins/config.ts":
+        "export default defineAppConfig({ database: { schema: appSchema.schemaName } });\n",
+    });
+    const { io, out } = captureIo();
+    const code = await runDoctor(["--cwd", root, "--json"], io);
+    expect(code).toBe(0);
+    const parsed = JSON.parse(out.join(""));
+    expect(parsed.findings).toEqual([]);
+  });
+
+  it("discovers sibling apps from deployment.workspace.appsDirectory", async () => {
+    const root = makeTempAppRoot({
+      "package.json": JSON.stringify({
+        name: "workspace",
+        "agent-native": { workspaceCore: "packages/shared" },
+      }),
+      "agent-native.json": JSON.stringify({
+        deployment: {
+          workspace: { appsDirectory: "services", appInclude: ["svc-*"] },
+        },
+      }),
+      "services/svc-alpha/package.json": JSON.stringify({ name: "svc-alpha" }),
+      "services/svc-alpha/server/db/schema.ts":
+        'import { defineAppSchema } from "@agent-native/core/db/schema";\nexport const appSchema = defineAppSchema("app_shared");\n',
+      "services/svc-beta/package.json": JSON.stringify({ name: "svc-beta" }),
+      "services/svc-beta/server/db/schema.ts":
+        'import { defineAppSchema } from "@agent-native/core/db/schema";\nexport const appSchema = defineAppSchema("app_shared");\n',
+      "services/ignored/package.json": JSON.stringify({ name: "ignored" }),
+      "services/ignored/server/db/schema.ts":
+        'import { defineAppSchema } from "@agent-native/core/db/schema";\nexport const appSchema = defineAppSchema("app_shared");\n',
+    });
+    const { io, out } = captureIo();
+    const code = await runDoctor(["--cwd", root, "--json"], io);
+    expect(code).toBe(1);
+    const parsed = JSON.parse(out.join(""));
+    const duplicateMessages = parsed.findings
+      .filter((f: { message: string }) =>
+        f.message.includes('Duplicate PostgreSQL schema "app_shared"'),
+      )
+      .map((f: { file: string }) => f.file)
+      .sort();
+    expect(duplicateMessages).toEqual([
+      "services/svc-alpha/server/db/schema.ts",
+      "services/svc-beta/server/db/schema.ts",
+    ]);
+  });
+});
