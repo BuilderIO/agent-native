@@ -81,8 +81,8 @@
       "t": "Una semana laboral sintética en Agent-Native Calendar con bloques de eventos de colores y tres bloques de enfoque sugeridos en la parte inferior, del mod opcional Focus Blocks"
     },
     "rev:calendar:method[0][0]": {
-      "h": "99d7ae618f08",
-      "t": "Nuestras descripciones de Agent-Native Calendar proceden de su ficha, de imágenes publicadas de horarios sintéticos y de la app alojada, revisada el 30 de diciembre de 2026, aparte de las pruebas con seis archivos de calendario (cuatro con eventos recurrentes rechazados, dos sin eventos recurrentes aceptados) y 12 archivos ICS distintos a través del lector de importación (cuatro de Mozilla, ocho de la biblioteca icalendar; tres duplicados exactos contados una sola vez; 21 eventos conservaron sus títulos; guardar en una cuenta no se probó). Usamos un enlace de reserva recurrente en una copia local de desarrollo con un calendario sintético y sin correo saliente. Un invitado sin sesión iniciada vio 14 de 16 huecos en un día con dos conflictos. Dos intentos en ese día fueron rechazados por estar ocupados. Una reserva en otro día tuvo éxito. En el sitio alojado, otro invitado sin sesión iniciada vio la disponibilidad correcta. El envío de las 9:30 no mostró confirmación ni error, la hora siguió disponible y no apareció ningún evento en el calendario del anfitrión. No hemos comprobado la sincronización de vuelta, los feeds externos ni los mods en directo."
+      "h": "2cec9773ab43",
+      "t": "Nuestras descripciones de Agent-Native Calendar proceden de su ficha, de imágenes publicadas de horarios sintéticos y de la app alojada, revisada el 30 y el 31 de diciembre de 2026, aparte de las pruebas con seis archivos de calendario (cuatro con eventos recurrentes rechazados, dos sin eventos recurrentes aceptados) y 12 archivos ICS distintos a través del lector de importación (cuatro de Mozilla, ocho de la biblioteca icalendar; tres duplicados exactos contados una sola vez; 21 eventos conservaron sus títulos; guardar en una cuenta no se probó). Usamos un enlace de reserva recurrente en una copia local de desarrollo con un calendario sintético y sin correo saliente. Un invitado sin sesión iniciada vio 14 de 16 huecos en un día con dos conflictos. Dos intentos en ese día fueron rechazados por estar ocupados. Una reserva en otro día tuvo éxito. En el sitio alojado, otro invitado sin sesión iniciada vio la disponibilidad correcta. El envío de las 9:30 no mostró confirmación ni error, la hora siguió disponible y no apareció ningún evento en el calendario del anfitrión. El 31 de diciembre, la app alojada mostró eventos de un calendario de prueba de Google conectado. No hemos comprobado la sincronización de vuelta, los feeds externos ni los mods en directo."
     },
     "rev:calendar:method[1][0]": {
       "h": "e4452dace800",
@@ -273,12 +273,12 @@
       "t": "Qué puedes esperar"
     },
     "rev:calendar:compat.table.row[0].c[0]": {
-      "h": "1f5be3d26862",
-      "t": "Sincronización con Google en el código, no probada en vivo"
+      "h": "cf7a282a9d10",
+      "t": "Mostró eventos de Google; sincronización bidireccional sin probar"
     },
     "rev:calendar:compat.table.row[0].c[1]": {
-      "h": "6ef9ec443649",
-      "t": "Tus eventos permanecen en Google Calendar, así que **no tienes que mover nada**. No hemos probado en directo la sincronización bidireccional."
+      "h": "c8d7da1593ac",
+      "t": "Tus eventos permanecen en Google Calendar, así que **no tienes que mover nada**. La app alojada mostró eventos de un calendario de prueba de Google conectado. No hemos probado en directo la sincronización bidireccional."
     },
     "rev:calendar:compat.table.row[1].c[0]": {
       "h": "fb701d270fa6",
@@ -429,8 +429,8 @@
       "t": ", y su agente puede añadir "
     },
     "rev:calendar:story:bookings.b[3].t[0]": {
-      "h": "8326a85995c0",
-      "t": "**En el sitio alojado, un invitado envió el formulario pero no apareció ningún evento.** El hueco siguió disponible. No hubo confirmación ni error, así que no sabemos por qué.\n\nEn una copia local, un invitado reservó a las 10 a. m. y la reunión apareció en el calendario. El siguiente visitante ya no veía ese hueco. Otros dos horarios aparecían como disponibles, pero al intentar reservarlos el invitado recibió el aviso de que estaban ocupados.\n\nAgent-Native Calendar no cobra pagos. No hemos comprobado los correos de recordatorio ni la sincronización en directo con Google."
+      "h": "b27a605cf13b",
+      "t": "**En el sitio alojado, un invitado envió el formulario pero no apareció ningún evento.** El hueco siguió disponible. No hubo confirmación ni error, así que no sabemos por qué.\n\nEn una copia local, un invitado reservó a las 10 a. m. y la reunión apareció en el calendario. El siguiente visitante ya no veía ese hueco. Otros dos horarios aparecían como disponibles, pero al intentar reservarlos el invitado recibió el aviso de que estaban ocupados.\n\nAgent-Native Calendar no cobra pagos. No hemos comprobado los correos de recordatorio ni la sincronización bidireccional con Google."
     },
     "rev:calendar:story:planning-limits.heading": {
       "h": "bcaca1b6ccd8",

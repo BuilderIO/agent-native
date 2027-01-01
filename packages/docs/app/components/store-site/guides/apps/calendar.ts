@@ -66,9 +66,9 @@ export const calendar: AppGuide = {
           cells: [
             {
               status: "unknown",
-              text: "Google sync in the code, untested live",
+              text: "Showed Google events; two-way sync untested",
             },
-            "Your events stay in Google Calendar, so **nothing has to move**. We haven’t tested two-way sync live.",
+            "Your events stay in Google Calendar, so **nothing has to move**. The hosted app showed events from a connected Google test calendar. We haven’t tested two-way sync live.",
           ],
         },
         {
@@ -226,7 +226,7 @@ export const calendar: AppGuide = {
         },
         {
           text: [
-            "**On the hosted site, a guest submitted the form but no event appeared.** The slot stayed available. There was no confirmation or error, so we don’t know why.\n\nIn a local copy, a guest booked 10 a.m. and the meeting appeared on the calendar. The next visitor no longer saw that slot. Two other times showed as available but came back as taken when the guest tried to book.\n\nAgent-Native Calendar doesn’t collect payments. We haven’t checked reminder emails or live Google sync.",
+            "**On the hosted site, a guest submitted the form but no event appeared.** The slot stayed available. There was no confirmation or error, so we don’t know why.\n\nIn a local copy, a guest booked 10 a.m. and the meeting appeared on the calendar. The next visitor no longer saw that slot. Two other times showed as available but came back as taken when the guest tried to book.\n\nAgent-Native Calendar doesn’t collect payments. We haven’t checked reminder emails or two-way Google sync.",
           ],
         },
         {
@@ -324,7 +324,7 @@ export const calendar: AppGuide = {
   ],
   method: [
     [
-      "Our descriptions of Agent-Native Calendar come from its listing, published pictures of synthetic schedules and the hosted app, checked on December 30, 2026, apart from testing six calendar files (four with repeating events rejected, two without repeating events accepted) and 12 distinct ICS files through the Import reader (four from Mozilla, eight from the icalendar library; three exact duplicates counted once; 21 events kept their titles; saving to an account wasn’t tested). We used a recurring booking link on a local development copy with a synthetic calendar and no outbound email. A signed-out guest saw 14 of 16 slots on a day with two conflicts. Two attempts on that day were rejected as taken. A booking on another day succeeded. On the hosted site, a separate signed-out guest saw the correct availability. The 9:30 submission showed no confirmation or error, the time remained available and there was no event on the host calendar. We haven’t checked sync-back, external feeds or mods live.",
+      "Our descriptions of Agent-Native Calendar come from its listing, published pictures of synthetic schedules and the hosted app, checked on December 30 and 31, 2026, apart from testing six calendar files (four with repeating events rejected, two without repeating events accepted) and 12 distinct ICS files through the Import reader (four from Mozilla, eight from the icalendar library; three exact duplicates counted once; 21 events kept their titles; saving to an account wasn’t tested). We used a recurring booking link on a local development copy with a synthetic calendar and no outbound email. A signed-out guest saw 14 of 16 slots on a day with two conflicts. Two attempts on that day were rejected as taken. A booking on another day succeeded. On the hosted site, a separate signed-out guest saw the correct availability. The 9:30 submission showed no confirmation or error, the time remained available and there was no event on the host calendar. On December 31, the hosted app showed events from a connected Google test calendar. We haven’t checked sync-back, external feeds or mods live.",
     ],
     [
       "Google Calendar is a trademark of Google LLC. This review isn’t endorsed by or affiliated with Google in any way.",

@@ -81,8 +81,8 @@
       "t": "Eine synthetische Arbeitswoche in Agent-Native Calendar mit farbigen Terminblöcken und drei vorgeschlagenen Fokusblöcken am unteren Rand vom optionalen Focus Blocks-Mod"
     },
     "rev:calendar:method[0][0]": {
-      "h": "99d7ae618f08",
-      "t": "Unsere Beschreibungen von Agent-Native Calendar stammen aus seinem Eintrag, veröffentlichten Bildern synthetischer Zeitpläne und der gehosteten App, die wir am 30. Dezember 2026 geprüft haben, abgesehen von Tests mit sechs Kalenderdateien (vier mit sich wiederholenden Terminen wurden abgelehnt, zwei ohne sich wiederholende Termine wurden angenommen) und 12 verschiedenen ICS-Dateien über den Import-Reader (vier von Mozilla, acht aus der Bibliothek icalendar; drei exakte Duplikate wurden einmal gezählt; 21 Termine behielten ihre Titel; das Speichern in einem Konto wurde nicht getestet). Wir haben einen Link für wiederkehrende Buchungen in einer lokalen Entwicklungskopie mit einem synthetischen Kalender und ohne ausgehende E-Mails verwendet. Ein nicht angemeldeter Gast sah 14 von 16 Zeitfenstern an einem Tag mit zwei Konflikten. Zwei Versuche an diesem Tag wurden als belegt abgelehnt. Eine Buchung an einem anderen Tag war erfolgreich. Auf der gehosteten Website sah ein weiterer nicht angemeldeter Gast die korrekte Verfügbarkeit. Die Buchung für 9:30 Uhr zeigte weder eine Bestätigung noch eine Fehlermeldung, die Zeit blieb verfügbar und im Kalender des Gastgebers erschien kein Termin. Sync-back, externe Feeds oder Mods live haben wir nicht geprüft."
+      "h": "2cec9773ab43",
+      "t": "Unsere Beschreibungen von Agent-Native Calendar stammen aus seinem Eintrag, veröffentlichten Bildern synthetischer Zeitpläne und der gehosteten App, die wir am 30. und 31. Dezember 2026 geprüft haben, abgesehen von Tests mit sechs Kalenderdateien (vier mit sich wiederholenden Terminen wurden abgelehnt, zwei ohne sich wiederholende Termine wurden angenommen) und 12 verschiedenen ICS-Dateien über den Import-Reader (vier von Mozilla, acht aus der Bibliothek icalendar; drei exakte Duplikate wurden einmal gezählt; 21 Termine behielten ihre Titel; das Speichern in einem Konto wurde nicht getestet). Wir haben einen Link für wiederkehrende Buchungen in einer lokalen Entwicklungskopie mit einem synthetischen Kalender und ohne ausgehende E-Mails verwendet. Ein nicht angemeldeter Gast sah 14 von 16 Zeitfenstern an einem Tag mit zwei Konflikten. Zwei Versuche an diesem Tag wurden als belegt abgelehnt. Eine Buchung an einem anderen Tag war erfolgreich. Auf der gehosteten Website sah ein weiterer nicht angemeldeter Gast die korrekte Verfügbarkeit. Die Buchung für 9:30 Uhr zeigte weder eine Bestätigung noch eine Fehlermeldung, die Zeit blieb verfügbar und im Kalender des Gastgebers erschien kein Termin. Am 31. Dezember zeigte die gehostete App Termine aus einem verbundenen Google-Testkalender. Sync-back, externe Feeds oder Mods live haben wir nicht geprüft."
     },
     "rev:calendar:method[1][0]": {
       "h": "e4452dace800",
@@ -273,12 +273,12 @@
       "t": "Was Sie erwartet"
     },
     "rev:calendar:compat.table.row[0].c[0]": {
-      "h": "1f5be3d26862",
-      "t": "Google-Synchronisierung im Code, live nicht getestet"
+      "h": "cf7a282a9d10",
+      "t": "Google-Termine angezeigt; Zwei-Wege-Sync ungetestet"
     },
     "rev:calendar:compat.table.row[0].c[1]": {
-      "h": "6ef9ec443649",
-      "t": "Ihre Ereignisse bleiben in Google Calendar, **Sie müssen also nichts übertragen**. Wir haben die Synchronisierung in beide Richtungen nicht live getestet."
+      "h": "c8d7da1593ac",
+      "t": "Ihre Ereignisse bleiben in Google Calendar, **Sie müssen also nichts übertragen**. Die gehostete App zeigte Termine aus einem verbundenen Google-Testkalender. Wir haben die Synchronisierung in beide Richtungen nicht live getestet."
     },
     "rev:calendar:compat.table.row[1].c[0]": {
       "h": "fb701d270fa6",
@@ -429,8 +429,8 @@
       "t": ", und sein Agent kann "
     },
     "rev:calendar:story:bookings.b[3].t[0]": {
-      "h": "8326a85995c0",
-      "t": "**Auf der gehosteten Website schickte ein Gast das Formular ab, aber es erschien kein Termin.** Das Zeitfenster blieb verfügbar. Es gab weder eine Bestätigung noch eine Fehlermeldung, daher wissen wir nicht, warum.\n\nIn einer lokalen Kopie buchte ein Gast 10 Uhr und das Meeting erschien im Kalender. Der nächste Besucher sah dieses Zeitfenster nicht mehr. Zwei andere Zeiten wurden als verfügbar angezeigt, kamen aber als belegt zurück, als der Gast versuchte zu buchen.\n\nAgent-Native Calendar nimmt keine Zahlungen entgegen. Erinnerungs-E-Mails oder den Live-Sync mit Google haben wir nicht geprüft."
+      "h": "b27a605cf13b",
+      "t": "**Auf der gehosteten Website schickte ein Gast das Formular ab, aber es erschien kein Termin.** Das Zeitfenster blieb verfügbar. Es gab weder eine Bestätigung noch eine Fehlermeldung, daher wissen wir nicht, warum.\n\nIn einer lokalen Kopie buchte ein Gast 10 Uhr und das Meeting erschien im Kalender. Der nächste Besucher sah dieses Zeitfenster nicht mehr. Zwei andere Zeiten wurden als verfügbar angezeigt, kamen aber als belegt zurück, als der Gast versuchte zu buchen.\n\nAgent-Native Calendar nimmt keine Zahlungen entgegen. Erinnerungs-E-Mails oder die Synchronisierung mit Google in beide Richtungen haben wir nicht geprüft."
     },
     "rev:calendar:story:planning-limits.heading": {
       "h": "bcaca1b6ccd8",

@@ -81,8 +81,8 @@
       "t": "Une semaine de travail synthétique dans Agent-Native Calendar avec des blocs d'événements colorés et trois blocs de concentration suggérés en bas, provenant du mod optionnel Focus Blocks"
     },
     "rev:calendar:method[0][0]": {
-      "h": "99d7ae618f08",
-      "t": "Nos descriptions d’Agent-Native Calendar proviennent de sa fiche, de photos publiées d’emplois du temps synthétiques et de l’application hébergée, vérifiée le 30 décembre 2026, outre les tests de six fichiers de calendrier (quatre avec des événements récurrents rejetés, deux sans événements récurrents acceptés) et de 12 fichiers ICS distincts via le lecteur d’importation (quatre de Mozilla, huit de la bibliothèque icalendar ; trois doublons exacts comptés une seule fois ; 21 événements ont conservé leurs titres ; l’enregistrement dans un compte n’a pas été testé). Nous avons utilisé un lien de réservation récurrente sur une copie de développement locale avec un calendrier synthétique et sans e-mail sortant. Un invité non connecté a vu 14 des 16 créneaux d’une journée avec deux conflits. Deux tentatives ce jour-là ont été rejetées comme déjà pris. Une réservation un autre jour a réussi. Sur le site hébergé, un autre invité non connecté a vu les bonnes disponibilités. La soumission de 9 h 30 n’a affiché ni confirmation ni erreur, le créneau est resté disponible et aucun événement n’est apparu dans le calendrier de l’hôte. Nous n’avons pas vérifié la resynchronisation, les flux externes ni les mods en conditions réelles."
+      "h": "2cec9773ab43",
+      "t": "Nos descriptions d’Agent-Native Calendar proviennent de sa fiche, de photos publiées d’emplois du temps synthétiques et de l’application hébergée, vérifiée les 30 et 31 décembre 2026, outre les tests de six fichiers de calendrier (quatre avec des événements récurrents rejetés, deux sans événements récurrents acceptés) et de 12 fichiers ICS distincts via le lecteur d’importation (quatre de Mozilla, huit de la bibliothèque icalendar ; trois doublons exacts comptés une seule fois ; 21 événements ont conservé leurs titres ; l’enregistrement dans un compte n’a pas été testé). Nous avons utilisé un lien de réservation récurrente sur une copie de développement locale avec un calendrier synthétique et sans e-mail sortant. Un invité non connecté a vu 14 des 16 créneaux d’une journée avec deux conflits. Deux tentatives ce jour-là ont été rejetées comme déjà pris. Une réservation un autre jour a réussi. Sur le site hébergé, un autre invité non connecté a vu les bonnes disponibilités. La soumission de 9 h 30 n’a affiché ni confirmation ni erreur, le créneau est resté disponible et aucun événement n’est apparu dans le calendrier de l’hôte. Le 31 décembre, l’application hébergée a affiché les événements d’un agenda Google de test connecté. Nous n’avons pas vérifié la resynchronisation, les flux externes ni les mods en conditions réelles."
     },
     "rev:calendar:method[1][0]": {
       "h": "e4452dace800",
@@ -273,12 +273,12 @@
       "t": "À quoi s’attendre"
     },
     "rev:calendar:compat.table.row[0].c[0]": {
-      "h": "1f5be3d26862",
-      "t": "Synchronisation Google présente dans le code, non testée en direct"
+      "h": "cf7a282a9d10",
+      "t": "Événements Google affichés ; synchro bidirectionnelle non testée"
     },
     "rev:calendar:compat.table.row[0].c[1]": {
-      "h": "6ef9ec443649",
-      "t": "Vos événements restent dans Google Calendar, donc **rien ne doit être déplacé**. Nous n’avons pas testé en conditions réelles la synchronisation dans les deux sens."
+      "h": "c8d7da1593ac",
+      "t": "Vos événements restent dans Google Calendar, donc **rien ne doit être déplacé**. L’application hébergée a affiché les événements d’un agenda Google de test connecté. Nous n’avons pas testé en conditions réelles la synchronisation dans les deux sens."
     },
     "rev:calendar:compat.table.row[1].c[0]": {
       "h": "fb701d270fa6",
@@ -429,8 +429,8 @@
       "t": ", et son agent peut ajouter "
     },
     "rev:calendar:story:bookings.b[3].t[0]": {
-      "h": "8326a85995c0",
-      "t": "**Sur le site hébergé, un invité a envoyé le formulaire mais aucun événement n’est apparu.** Le créneau est resté disponible. Il n’y a eu ni confirmation ni erreur, nous ne savons donc pas pourquoi.\n\nDans une copie locale, un invité a réservé à 10 h et la réunion est apparue dans le calendrier. Le visiteur suivant ne voyait plus ce créneau. Deux autres horaires semblaient disponibles, mais ont été refusés comme déjà pris lorsque l’invité a essayé de réserver.\n\nAgent-Native Calendar ne collecte pas de paiements. Nous n’avons pas vérifié les e-mails de rappel ni la synchronisation Google en conditions réelles."
+      "h": "b27a605cf13b",
+      "t": "**Sur le site hébergé, un invité a envoyé le formulaire mais aucun événement n’est apparu.** Le créneau est resté disponible. Il n’y a eu ni confirmation ni erreur, nous ne savons donc pas pourquoi.\n\nDans une copie locale, un invité a réservé à 10 h et la réunion est apparue dans le calendrier. Le visiteur suivant ne voyait plus ce créneau. Deux autres horaires semblaient disponibles, mais ont été refusés comme déjà pris lorsque l’invité a essayé de réserver.\n\nAgent-Native Calendar ne collecte pas de paiements. Nous n’avons pas vérifié les e-mails de rappel ni la synchronisation Google dans les deux sens."
     },
     "rev:calendar:story:planning-limits.heading": {
       "h": "bcaca1b6ccd8",
