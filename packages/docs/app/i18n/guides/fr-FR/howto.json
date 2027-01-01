@@ -393,7 +393,7 @@
   },
   "rawExport": {
     "title": "Comment convertir des photos RAW en JPEG en taille réelle",
-    "photos": "Des photos RAW déjà dans l’app Photos sur votre Mac ? Vous n’avez besoin de rien d’autre. Sélectionnez-les et choisissez **Fichier → Exporter → Exporter les photos…**. Réglez **Type de photo** sur **JPEG**, cliquez sur la flèche à côté et réglez **Taille** sur **100 %**. Évitez **Exporter l’original non modifié**, qui vous redonne le fichier RAW.",
+    "photos": "Vos photos RAW sont déjà dans l’app Photos de votre Mac ? Vous n’avez besoin de rien d’autre. Sélectionnez-les et choisissez **Fichier → Exporter → Exporter 3 photos…**, avec votre propre nombre à la place de 3. Réglez **Type de photo** sur **JPEG**. Si vous ne voyez pas **Taille**, cliquez sur la flèche à côté de « Type de photo ». Choisissez ensuite **100 %**. Évitez **Exporter l’original non modifié**, qui vous redonne le fichier RAW.",
     "description": "LightCraft est un éditeur de photos libre et gratuit. Il permet d’exporter un lot de photos RAW au format JPEG en conservant leurs dimensions d’origine.",
     "step1": {
       "heading": "1. Importez les fichiers RAW",

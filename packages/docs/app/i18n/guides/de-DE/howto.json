@@ -393,7 +393,7 @@
   },
   "rawExport": {
     "title": "RAW-Fotos in JPEGs in Originalgröße umwandeln",
-    "photos": "Liegen deine RAW-Fotos schon in der Fotos-App auf deinem Mac? Du brauchst sonst nichts. Wähle sie aus und wähle **Ablage → Exportieren → Fotos exportieren …**. Setze **Fotoart** auf **JPEG**, klicke auf den Pfeil daneben und setze **Größe** auf **Originalgröße**. Nimm nicht **Unbearbeitetes Original exportieren**, das dir die RAW-Datei erneut liefert.",
+    "photos": "Liegen deine RAW-Fotos schon in der Fotos-App auf deinem Mac? Mehr brauchst du nicht. Markiere sie und wähle **Ablage → Exportieren → 3 Fotos exportieren …**. Statt 3 steht dort deine Anzahl. Setze **Fotoart** auf **JPEG**. Siehst du **Größe** nicht, klicke auf den Pfeil neben „Fotoart“. Wähle dann **Originalgröße**. Nimm nicht **Unbearbeitetes Original exportieren**, sonst bekommst du wieder die RAW-Datei.",
     "description": "LightCraft ist ein kostenloses, quelloffenes Bildbearbeitungsprogramm. Du kannst mehrere RAW-Fotos auf einmal als JPEGs in Originalgröße exportieren.",
     "step1": {
       "heading": "1. RAW-Dateien importieren",

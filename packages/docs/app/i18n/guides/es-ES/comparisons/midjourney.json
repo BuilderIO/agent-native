@@ -533,8 +533,8 @@
       "t": "Cómo medimos el tiempo y cada ejecución"
     },
     "cmp:midjourney:gridIntro": {
-      "h": "c273cbcfd128",
-      "t": "**Midjourney no requiere configuración local.** Las tres aplicaciones crean imágenes a partir de palabras y permiten editar partes de ellas.\n\nInvokeAI ofrece una forma más sencilla de empezar en tu propio ordenador, mientras que ComfyUI te permite reutilizar los mismos pasos para otra imagen.\n\n**Prueba un prompt que conozcas bien antes de cambiar.** Las mismas palabras pueden darte una imagen distinta. Con un prompt de foto de estudio, Midjourney acertó más a menudo con el aspecto de estudio, e InvokeAI con SDXL Base acertó más a menudo con la iluminación."
+      "h": "143f6c25dc54",
+      "t": "**Midjourney no requiere configuración local.** Las tres aplicaciones crean imágenes a partir de palabras y permiten editar partes de ellas.\n\nInvokeAI ofrece una forma más sencilla de empezar en tu propio ordenador, mientras que ComfyUI te permite reutilizar los mismos pasos para otra imagen.\n\n**Prueba un prompt que conozcas bien antes de cambiar.** Las mismas palabras pueden darte una imagen distinta. En una comparación a ciegas con un prompt de foto de estudio, un juez de IA vio más a menudo el aspecto de estudio en Midjourney y la luz suave de ventana en InvokeAI con SDXL Base."
     },
     "cmp:midjourney:takeaway": {
       "h": "2455f13f59b9",

@@ -393,7 +393,7 @@
   },
   "rawExport": {
     "title": "How to convert RAW photos to full-size JPEGs",
-    "photos": "RAW photos already in the Photos app on your Mac? You don’t need anything else. Select them and choose **File → Export → Export Photos…**. Set **Photo Kind** to **JPEG**, click the arrow beside it and set **Size** to **Full Size**. Skip **Export Unmodified Original**, which gives you the RAW file again.",
+    "photos": "RAW photos already in the Photos app on your Mac? You don’t need anything else. Select them and choose **File → Export → Export 3 Photos…**, with your own count in place of 3. Set **Photo Kind** to **JPEG**. If you don’t see **Size**, click the arrow beside Photo Kind. Then choose **Full Size**. Skip **Export Unmodified Original**, which gives you the RAW file again.",
     "description": "LightCraft is a free, open-source photo editor. It can export a whole batch of RAW photos as JPEGs at their original dimensions.",
     "step1": {
       "heading": "1. Import the RAW files",
