@@ -45,8 +45,8 @@
       "t": "**迁移前先确认谁需要访问。**Notion 免费版允许添加 ten 位访客，而 AppFlowy 免费云计划仅供 one 人使用。\n\nAppFlowy 另有免费的服务器，最多允许添加 three 位访客，但无法与桌面或移动应用配合使用。"
     },
     "rev:appflowy:takeaway": {
-      "h": "8851923c4c61",
-      "t": "**如果你主要独自工作，并想把页面、画板和日历留在自己电脑上，可以选 AppFlowy。** 你可以不注册账户、离线开始使用。\n\n导入的 CSV 日期在美国太平洋时间下提前了一天，本地图片需要完整文件路径，我们的 12 个页面没有一个在回 Notion 时保留格式。\n\n如果你的团队已经在共享数据库并逐页设置权限，就继续用 Notion。"
+      "h": "95a5b105b93d",
+      "t": "**如果你主要独自工作，并想把页面、看板和日历留在自己电脑上，可以选 AppFlowy。**你可以不注册账户、离线开始使用。\n\n导入的 CSV 日期在美国太平洋时间下可能会提前一天，本地图片需要完整文件路径，而且我们导回 Notion 的页面没有一个保留住格式。\n\n如果你的团队已经在共享数据库并逐页设置权限，就继续用 Notion。"
     },
     "rev:appflowy:desc": {
       "h": "22dc58eb7f39",
@@ -73,12 +73,12 @@
       "t": "**您可以将页面保存为 PDF、HTML 或 Markdown，也可以将表格保存为 CSV。** Export Markdown 模组可一次保存整个文件夹中的页面，但附件、聊天记录和数据库请另存副本。"
     },
     "rev:appflowy:v.bad[0]": {
-      "h": "3669e29ee2a6",
-      "t": "**导入后请检查日期和图片。**CSV 日期可能会提前一天，与 Markdown 页面放在一起的图片要在我们给出每个文件的完整路径后才能加载。"
+      "h": "c97728e62eec",
+      "t": "**导入后请检查日期和图片。**CSV 日期可能会提前一天，存放在 Markdown 页面旁的图片如果不给出每个文件的完整路径，可能会无法加载。"
     },
     "rev:appflowy:v.bad[1]": {
-      "h": "5f270d62c014",
-      "t": "**页面回到 Notion 时丢失了格式。** 我们的 12 个页面编辑都保留了，但标题、引用和表格变成了带可见格式标记的纯文本。"
+      "h": "bcc04483a836",
+      "t": "**页面回到 Notion 时丢失了格式。**我们导出的页面没有一个在 Notion 中保留住排版，标题、引用和表格都变成了带可见格式标记的纯文本。"
     },
     "rev:appflowy:v.bad[2]": {
       "h": "2aafd90388e2",
@@ -89,8 +89,8 @@
       "t": "**重要内容需要另存一份。**2026 年 6 月，一位 Linux 用户称更新后 AppFlowy“彻底崩了”，重新安装也没能解决。请导出任何无法替代的页面。"
     },
     "rev:appflowy:v.bad[4]": {
-      "h": "552a245f81ca",
-      "t": "**长页面可能根本导入不了。** AppFlowy 可能拒绝一篇很长的 Markdown 页面：一份 1.4 MB 的指南收到“The request is not valid.”这条反馈。把它拆成三个小文件后就能导入了。"
+      "h": "5d1fecf915ff",
+      "t": "**长页面可能根本导入不了。**AppFlowy 拒绝了我们那个略大于 1 MB 的 Markdown 文件，并提示“This request isn’t valid.”。如果导入失败，请将长文件拆分成较小文件。"
     },
     "rev:appflowy:win.alt": {
       "h": "6d5ed1a7534c",
@@ -113,16 +113,16 @@
       "t": "**AppFlowy 导出和重新打开超长页面最快，AFFiNE 导入最快。** Notion 导入它所花的时间长得多。对于没有空行的长文件，它还会在 100,000 个字符处截断，但仍显示导入已完成。"
     },
     "rev:appflowy:method[0][0]": {
-      "h": "850ed7693d39",
-      "t": "AppFlowy 在 2026 年 9 月发布的 0.14.5 版本中加入了公式。它导出的 Markdown 几乎没有空行，我们的 12 个页面导回 Notion 后都显示不正常。"
+      "h": "99b7d117d0c8",
+      "t": "AppFlowy 在 2026 年 9 月发布的 0.14.5 版本中加入了公式。它导出的 Markdown 几乎没有空行，而且我们的 12 个页面（12 个中有 0 个）导回 Notion 后都显示不正常。"
     },
     "rev:appflowy:method[1][0]": {
-      "h": "cb1b755fa889",
-      "t": "功能核验中，我们在 2026 年 12 月于未登录的 Mac 上使用了 AppFlowy 0.15.3，导入了两份自制的 Notion 格式 Markdown 页面和三份 CSV 文件，创建了看板和日历，并导出了页面与数据表。此项核验未登录 Notion 或 AppFlowy 云端。关于 Notion 功能以及 AppFlowy 的云端导入与共享，我们参考了官方指南、定价页和更新说明。我们在 Mac 版 AppFlowy 0.16.0 的本地工作区单独测试了公式。我们退出并重新打开了应用三次。每次公式依然能将数量与单价相乘。在另一次意外退出期间，我们丢失了一处编辑。在 0.16.0 的另一个本地工作区中，我们向 Orders 添加了 Relation 并开启 Two-way relation，AppFlowy 在 Products 中自动添加了反向关联到 Orders 的列；我们在重命名产品并重启应用后核验了双向关联。2026 年 12 月 25 日，未登录的 Mac 上 AppFlowy 0.15.3 和 0.16.0 均拒绝了 1.4 MB 的 Markdown 文件，而拆成三份后两个版本都接受了。"
+      "h": "064f3746007b",
+      "t": "功能核验中，我们在 2026 年 12 月于未登录的 Mac 上使用了 AppFlowy 0.15.3，导入了两份自制的 Notion 格式 Markdown 页面和三份 CSV 文件。在美国太平洋时间下，我们导入的 CSV 文件中 3 月 4 日变成了 3 月 3 日，本地图片一直停在“Loading image…”，直到给出完整文件路径后才加载。我们创建了看板和日历，并导出了页面与数据表。此项核验未登录 Notion 或 AppFlowy 云端。关于 Notion 功能以及 AppFlowy 的云端导入与共享，我们参考了官方指南、定价页和更新说明。我们在 Mac 版 AppFlowy 0.16.0 的本地工作区单独测试了公式。我们退出并重新打开了应用三次。每次公式依然能将数量与单价相乘。在另一次意外退出期间，我们丢失了一处编辑。在 0.16.0 的另一个本地工作区中，我们向 Orders 添加了 Relation 并开启 Two-way relation，AppFlowy 在 Products 中自动添加了反向关联到 Orders 的列，我们在重命名产品并重启应用后核验了双向关联。2026 年 12 月 25 日，未登录的 Mac 上 AppFlowy 0.15.3 和 0.16.0 均拒绝了 1.4 MB 的 Markdown 文件，而拆成三份后两个版本都接受了。"
     },
     "rev:appflowy:method[2][0]": {
-      "h": "7df4036ac844",
-      "t": "评定兼容性时，我们从一份公开的 Notion Blendle 员工手册导出文件中，一次选取了十个 Markdown 页面。我们在一台离线 Mac 上使用 AppFlowy 0.15.3 的 Text & Markdown 导入这些页面。我们检查了每个标题，并将每个页面的开头和结尾与原文进行比较。我们没有导入 ZIP 文件或整个工作空间。标题中包含文件 ID。我们没有评估版式、链接、图片或数据库。"
+      "h": "ea896e205d67",
+      "t": "评定兼容性时，我们从一份公开的 Notion Blendle 员工手册导出文件中，一次选取了十个 Markdown 页面。我们在一台离线 Mac 上使用 AppFlowy 0.15.3 的 Text & Markdown 导入这些页面。我们检查了每个标题，并将每个页面的开头和结尾与原文进行比较，全部十个页面（10 个中有 10 个）在开头和结尾都显示了预期的文字。我们没有导入 ZIP 文件或整个工作空间。标题中包含文件 ID。我们没有评估版式、链接、图片或数据库。"
     },
     "rev:appflowy:method[3][0]": {
       "h": "5319b0d46613",
@@ -137,8 +137,8 @@
       "t": "可以将 Notion 页面导入 AppFlowy 吗？"
     },
     "rev:appflowy:compat.body": {
-      "h": "960924884ebf",
-      "t": "**要留一份本地副本，从 Notion 导出 Markdown 和 CSV**，解压下载内容，再分别导入页面和表格。提前一天的日期即使再次导出表格也还是错的。"
+      "h": "c12eddc4d35a",
+      "t": "**要留一份本地副本，从 Notion 导出 Markdown 和 CSV**，解压下载内容，再分别导入页面和表格。我们只试过 ZIP 导出，尚未尝试整个工作区的云端导入。提前一天的日期即使再次导出表格也还是错的。"
     },
     "rev:appflowy:compat.evidence": {
       "h": "f4d8162b1f86",
@@ -153,8 +153,8 @@
       "t": "**日期、图片和格式是迁移时最容易出问题的地方。** 日期可能提前一天，图片需要完整路径，导出页面在 Notion 中会丢失格式。"
     },
     "rev:appflowy:compat.table.caption": {
-      "h": "3b99a1e3d32c",
-      "t": "我们在 Mac 上使用 AppFlowy 0.15.3，未登录账号。导回 Notion 的 12 个页面都不含图片。兼容性评分评估的是从公开的 Notion 员工手册导出文件中打开另外十个页面的情况。十个页面的开头和结尾都显示了预期的文字。"
+      "h": "133b7d2d2715",
+      "t": "兼容性评级涵盖在 AppFlowy 中打开 Notion 导出的 Markdown 文件，不包括将页面导回 Notion。"
     },
     "rev:appflowy:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -165,28 +165,28 @@
       "t": "需要注意"
     },
     "rev:appflowy:compat.table.row[0].c[0]": {
-      "h": "5b2d84732cc7",
-      "t": "可以打开；图片缺失"
+      "h": "97c9f8c13fca",
+      "t": "可以打开，图片缺失"
     },
     "rev:appflowy:compat.table.row[0].c[1]": {
-      "h": "f674c56b5bdf",
-      "t": "**给每张图片写上完整文件路径。** 在你这么做之前，本地图片可能一直停在“Loading image…”（我们的就是这样）。"
+      "h": "6a7e504b5ab2",
+      "t": "**给每张图片写上完整文件路径。**在此之前，本地图片可能会一直停留在“Loading image…”。"
     },
     "rev:appflowy:compat.table.row[1].c[0]": {
-      "h": "763601539b0d",
-      "t": "可以导入；日期偏移"
+      "h": "05ae1f80942f",
+      "t": "可以导入，日期偏移"
     },
     "rev:appflowy:compat.table.row[1].c[1]": {
-      "h": "b9bdb08ccd58",
-      "t": "导入的日期在美国太平洋时间下可能提前一天：**在我们的文件里，3 月 4 日变成了 3 月 3 日**。公式会以结果形式到达，所以你得重新搭建。"
+      "h": "622462a21aa7",
+      "t": "导入的日期在美国太平洋时间下可能会提前一天。公式会以结果形式导入，所以你需要重新建立公式。"
     },
     "rev:appflowy:compat.table.row[2].c[0]": {
-      "h": "b5a84181bc9d",
-      "t": "12 项中有 0 项看起来正确"
+      "h": "7d4bef9e35a1",
+      "t": "没有保留排版"
     },
     "rev:appflowy:compat.table.row[2].c[1]": {
-      "h": "ac7ae4c7c0e7",
-      "t": "12 个页面编辑都保留了，但 Notion 用 ##、> 和 | 代替了小标题、引用和表格。"
+      "h": "6a17b43240a0",
+      "t": "每个页面都保留了文字编辑，但 Notion 用 ##、> 和 | 代替了小标题、引用和表格。"
     },
     "rev:appflowy:compat.table.row[3].c[0]": {
       "h": "c24028fb4c66",
@@ -201,8 +201,8 @@
       "t": "导入笔记时，AppFlowy 会保留我的日期和图片吗？"
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.body": {
-      "h": "5bbd36bb367c",
-      "t": "电脑设为美国太平洋时间时，**导入的 CSV 里的日期往回退了一天。**再导出表格，错误的日期也保留着。\n\nAppFlowy 在一张存放在 Markdown 页面旁的图片位置显示了“Loading image…”。我们的图片需要完整文件路径才能加载。"
+      "h": "d9a7446755a4",
+      "t": "在美国太平洋时间下，**导入的 CSV 日期可能会提前一天。**在我们的导入测试中，3 月 4 日变成了 3 月 3 日，再次导出表格时错误的日期也保留了下来。\n\n存放在 Markdown 页面旁的本地图片可能会一直卡在“Loading image…”，直到你为每张图片写上完整文件路径。"
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.img[0].alt": {
       "h": "4bddff653c4e",
@@ -217,8 +217,8 @@
       "t": "把页面迁回 Notion 时，哪些内容会变？"
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.body": {
-      "h": "e65699befebf",
-      "t": "**12 页全部保留了我们的编辑，但没有一页保留格式。**把 Markdown ZIP 导入 Notion 时，有些小标题成了带 ## 前缀的普通文字。\n\n我们没有试过分别导入解包后的文件。要一份可读的副本，请把页面另存为 PDF 或 HTML，把表格存为 PDF 或 CSV。\n\nMarkdown 导出会把图片放进附带文件夹。Export Markdown mod 把工作区存为嵌套文件夹，但跳过了附件、聊天和数据库。"
+      "h": "3aa8c259f67c",
+      "t": "**我们的页面返回 Notion 时保留了文字编辑，但没有一个保留住格式。**将 AppFlowy 的 Markdown ZIP 导入 Notion 可能会把小标题、引用和表格变成带有可见标记的纯文本。\n\n要保存可读副本，请将页面存为 PDF 或 HTML，将表格存为 PDF 或 CSV。Markdown 导出会把图片放进附带文件夹。Export Markdown mod 会将工作区存为嵌套文件夹，但会跳过附件、聊天和数据库。"
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.img[0].alt": {
       "h": "6cdcc6f19fa2",
@@ -273,8 +273,8 @@
       "t": "AppFlowy 不联网也能用吗？"
     },
     "rev:appflowy:qa[2][1]": {
-      "h": "7c1d68b466aa",
-      "t": "可以。本地页面无需账号即可离线使用；只有同步或分享时才需要联网。"
+      "h": "70e3fcab4e1f",
+      "t": "可以。本地页面无需账号即可离线使用。只有同步或分享时才需要联网。"
     },
     "rev:appflowy:qa[2][2]": {
       "h": "756d2ce7a72c",
@@ -297,8 +297,8 @@
       "t": "AppFlowy 有公式和关联表格吗？"
     },
     "rev:appflowy:qa[4][1]": {
-      "h": "a843bb5039a0",
-      "t": "支持。在重新打开 AppFlowy 后修改数量，订单总额依然能够更新。在另一个工作区，关联的订单立即显示了新的商品名称。重启后，双向关联依然有效。"
+      "h": "d757eb1eb751",
+      "t": "支持。在本地工作区中，我们的公式在重启后依然会重新计算，数据表双向关联也保持同步。"
     },
     "rev:appflowy:qa[4][2]": {
       "h": "cc83c343eeb3",
@@ -433,8 +433,8 @@
       "t": "未测试"
     },
     "rev:appflowy:note:format-pages": {
-      "h": "9972eb490b37",
-      "t": "两者都支持标题、列表、复选框和图片。我们测试的 Notion 页面包含这四种内容。"
+      "h": "b6464530e06a",
+      "t": "两者都支持标题、列表、复选框和图片。"
     },
     "rev:appflowy:slides[3].alt": {
       "h": "6e6ad6bb7bc1",

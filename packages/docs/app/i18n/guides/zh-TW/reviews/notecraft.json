@@ -50,11 +50,11 @@
     },
     "rev:notecraft:feedback": {
       "h": "8f336d9b5598",
-      "t": "NoteCraft 的功能評分是 C。在 Agent-Native 中，「Send Page」無法匯出筆記本，而且應用程式沒有錄音和分區鎖定功能。\n\n我們不把錯誤回報計入使用者回饋，因為通常是出了問題，人們才會回報。"
+      "t": "NoteCraft 的功能評分是 C。在 Agent-Native 中，Send Page 無法匯出我們的筆記本，而且應用程式沒有錄音與分區鎖定功能。\n\n我們不把錯誤回報計入使用者回饋，因為通常是出了問題，人們才會回報。"
     },
     "rev:notecraft:desc": {
-      "h": "738a37003861",
-      "t": "NoteCraft 桌面版會將筆記儲存在一般資料夾中。我們嘗試搬移五本 OneNote 筆記本，並檢查圖片、手寫內容和頁面日期的狀況。"
+      "h": "712aa68185f2",
+      "t": "NoteCraft 桌面版會將筆記儲存在一般資料夾中。了解從 OneNote 移轉時哪些內容能保留下來，以及筆跡與匯出在哪些地方仍會出問題。"
     },
     "rev:notecraft:v.intro": {
       "h": "416b308123db",
@@ -109,8 +109,8 @@
       "t": "在另一項獨立測試中，我們在 Linux 上檢查了 NoteCraft 0.0.44 命令列匯入工具從公開測試集中擷取的 9 個 .one 節區與 1 個 .onepkg 筆記本封裝檔的文字內容，10 個檔案全數通過。我們並未將複本匯回 OneNote。"
     },
     "rev:notecraft:method[1][0]": {
-      "h": "7b83a35117ec",
-      "t": "在另一項 Mac 檢查中，5 本課程筆記本中有 2 本各包含超過 1,000 張圖片。我們在其中 1 本筆記本的兩頁中檢查了畫筆落點。"
+      "h": "c845e52ddd17",
+      "t": "在另一項獨立的 Mac 檢查中，獨立匯入工具轉換了 5 本課程筆記本中的 5 本，並在 5 本中的 2 本標記遺失圖片或檔案（其中兩本各自包含超過 1,000 張圖片）。我們檢查了其中一本筆記本兩頁的畫筆落點。另行設定好文字讀取器後，NoteCraft 0.0.44 在誤讀了該圖片的三個較早版本後，找到了僅出現在圖片中的一個字詞。在 Mac 上的 Agent-Native 版 NoteCraft 0.0.42 中，Ink to Text 兩次皆發生當機。"
     },
     "rev:notecraft:method[2][0]": {
       "h": "7d879367e397",
@@ -153,12 +153,12 @@
       "t": "注意事項"
     },
     "rev:notecraft:compat.table.row[0].c[0]": {
-      "h": "96d6b0cfe8ea",
-      "t": "5 本中有 5 本成功轉換"
+      "h": "edda5b02946e",
+      "t": "已轉換，請檢查媒體檔案"
     },
     "rev:notecraft:compat.table.row[0].c[1]": {
-      "h": "22cc498983e2",
-      "t": "Mac 匯入器在五本筆記本中的兩本標記了**遺失的圖片或檔案**，鋼筆筆跡可能高出約兩行。"
+      "h": "fb4a7230d9f1",
+      "t": "Mac 匯入工具轉換了我們嘗試的每一本筆記本，不過在部分筆記本中標記了**遺失的圖片或檔案**。筆跡可能會高出約兩行。"
     },
     "rev:notecraft:compat.table.row[1].c[0]": {
       "h": "12698ce1ea5c",
@@ -181,8 +181,8 @@
       "t": "我可以在圖片旁邊加上筆記嗎？"
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.body": {
-      "h": "0a380ec20a6b",
-      "t": "**你可以移動標籤，而不移動圖片。** 這為一張照片下方的說明和另一張旁邊的註解留出了空間。\n\n輸入的筆記留在我們放置的位置，即使重新啟動後也一樣。"
+      "h": "e8c7ff29ce4e",
+      "t": "**你可以移動標籤，而不移動圖片。**這為一張版畫下方的圖說和另一張旁邊的註解留出了空間。\n\n重新啟動後，輸入的筆記仍留在我們放置的位置。"
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.img[0].alt": {
       "h": "9659fad838c5",
@@ -217,8 +217,8 @@
       "t": "我能跨頁面搜尋，同時不遺失目前位置嗎？"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "c5bef7f7d638",
-      "t": "**搜尋結果會保留在開啟頁面的旁邊。**你可以來回查看符合項目，而不必重新開始。\n\nAgent-Native 中的 NoteCraft 0.0.42 無法讀取我們圖片中的文字，因為缺少文字讀取器所需的檔案。\n\n另行設定好文字讀取器後，NoteCraft 0.0.44 只憑一張圖片中出現過的詞語就找到了正確的筆記。它誤讀了該圖片的三個早期版本，因此沒有結果並不代表沒有符合項目。"
+      "h": "6d7a05126f75",
+      "t": "**搜尋結果會保留在開啟頁面的旁邊。**你可以來回查看符合項目，而不必重新開始。\n\nAgent-Native 中的版本無法搜尋圖片內的文字，因為缺少文字讀取器所需的檔案。\n\n在另行設定好文字讀取器的 NoteCraft 原廠桌面應用程式中，圖片搜尋能找到影像裡的字詞，不過當文字較難辨識時仍可能遺漏。沒有結果並不代表沒有符合項目。"
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",
@@ -285,20 +285,20 @@
       "t": "「應用程式與模組」中的 NoteCraft"
     },
     "rev:notecraft:note:open-onenote": {
-      "h": "2777e8814981",
-      "t": "在我們的 Mac 上，Agent-Native 中的 NoteCraft 0.0.42 無法匯入檔案，檔案選擇器始終沒有開啟。NoteCraft 獨立的 Mac 匯入工具轉換了全部五本筆記本，但標記了其中兩本遺失的圖片或檔案。鋼筆筆跡可能高出約兩行。"
+      "h": "9cf4e48d3edd",
+      "t": "Agent-Native 中的 NoteCraft 無法匯入檔案，因為檔案選擇器始終沒有開啟。NoteCraft 獨立的 Mac 匯入工具轉換了我們嘗試的每一本筆記本，但在部分筆記本中標記了遺失的圖片或檔案。筆跡可能會高出約兩行。"
     },
     "rev:notecraft:note:take-out": {
       "h": "858e34721f50",
       "t": "OneNote 網頁版匯出需要使用個人 OneDrive 筆記本。NoteCraft 自家的桌面應用程式會將頁面存放在資料夾中，但在 Agent-Native 中，「Send Page」無法匯出筆記本。"
     },
     "rev:notecraft:note:ink-to-text": {
-      "h": "a8ab3934e71a",
-      "t": "在 Mac 上，兩次選擇「Ink to Text」都導致 Agent-Native 中的 NoteCraft 0.0.42 當機。我們已儲存的筆畫保留了下來，但並沒有轉換成文字。"
+      "h": "43ed59b774f0",
+      "t": "在 Mac 上每次嘗試選擇「Ink to Text」都導致 Agent-Native 中的 NoteCraft 當機。已儲存的筆畫保留了下來，但並沒有轉換成文字。"
     },
     "rev:notecraft:note:search-pictures": {
-      "h": "9392d298ef7a",
-      "t": "Agent-Native 中的 NoteCraft 0.0.42 無法讀取圖片中的文字，因為它的文字辨識器所需的檔案遺失。"
+      "h": "6aec8f68026a",
+      "t": "Agent-Native 中的 NoteCraft 無法讀取圖片中的文字，因為文字辨識器所需的檔案遺失。"
     },
     "rev:notecraft:note:password": {
       "h": "f142642f7060",
@@ -389,8 +389,8 @@
       "t": "**保留原始筆記本。** NoteCraft 的獨立匯入工具可轉換 OneNote 章節，但我們找不到將可編輯筆記本送回去的方法。"
     },
     "rev:notecraft:note:history": {
-      "h": "a71b92c3a1a8",
-      "t": "在 Agent-Native 的 NoteCraft 0.0.42 中，我們的編輯在重新啟動後仍保留下來，但 Page Versions 只列出目前的頁面，我們無法還原較早的副本。"
+      "h": "58368d93e65e",
+      "t": "在 Agent-Native 中，編輯在重新啟動後仍保留下來，但 Page Versions 只列出目前的頁面，因此我們無法還原較早的副本。"
     },
     "rev:notecraft:slides[3].alt": {
       "h": "0c262936e6f7",
