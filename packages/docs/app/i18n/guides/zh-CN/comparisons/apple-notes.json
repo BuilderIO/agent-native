@@ -113,8 +113,8 @@
       "t": "能把 Apple Notes 带进 AFFiNE 吗？"
     },
     "alt:apple-notes:app:affine.rev.qa[0].a": {
-      "h": "f5189992bf28",
-      "t": "**我们的笔记没有能双向完整通过的。** 在 Mac 上，你可以逐条把笔记另存为 Markdown。\n\n在一种情况下，AFFiNE 没有创建任何文档。"
+      "h": "481d78c2acd4",
+      "t": "**如果通过 Markdown 迁移笔记，请做好修复格式的准备。**在 Mac 上你可以从 Apple 备忘录逐条导出笔记，但导入后的笔记可能会丢失格式，AFFiNE 偶尔还可能跳过某个文件而不创建文档。"
     },
     "alt:apple-notes:app:affine.rev.qa[0].sources[0]": {
       "h": "416bf2a34dfe",
@@ -269,8 +269,8 @@
       "t": "能把 Apple Notes 带走吗？"
     },
     "alt:apple-notes:compat.body": {
-      "h": "da89ac314d3c",
-      "t": "**我们迁移的副本丢失了文本、列表或图片。** Apple 备忘录中的原文件保持不变。"
+      "h": "887da5f81542",
+      "t": "**导出的副本可能会丢失格式、列表或图片。**Apple 备忘录中的原文件保持不变。"
     },
     "alt:apple-notes:compat.evidence": {
       "h": "5153565476aa",
@@ -297,12 +297,12 @@
       "t": "一次一条"
     },
     "alt:apple-notes:compat.table.row[0].c[1]": {
-      "h": "6e1eb5dfc81b",
-      "t": "20 条笔记通过 0 条"
+      "h": "916b0b95d864",
+      "t": "导入时格式损坏"
     },
     "alt:apple-notes:compat.table.row[0].c[2]": {
-      "h": "57132f2fea2a",
-      "t": "我们测试的 20 条笔记没有一条完整导入，**其中一条在 AFFiNE 中甚至没有创建文档**。"
+      "h": "d3817db0b28e",
+      "t": "导入的笔记可能会丢失格式或把词连在一起，**AFFiNE 偶尔还可能完全无法创建文档**。"
     },
     "alt:apple-notes:compat.table.row[1].c[0]": {
       "h": "4674a8b5827f",

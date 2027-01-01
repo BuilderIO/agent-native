@@ -164,7 +164,7 @@
   "typora": {
     "label": "Markdown files that passed",
     "total": 20,
-    "note": "Graded on 20 public Markdown files from open-source projects. One is only a short footnote sample. Typora itself got 7 right out of the 18 we counted for it.",
+    "note": "Graded on 20 public Markdown files from open-source projects. Even Typora didn’t render every file cleanly.",
     "passed": {
       "StackEdit": 11,
       "MarkText": 8,
@@ -176,9 +176,9 @@
       "Typora": 18
     },
     "notes": {
-      "MarkText": "8 of 18 Markdown files from open-source projects passed in MarkText on Linux. Typora itself got 7 of these 18 right.",
-      "Zettlr": "4 of 20 Markdown files passed in Zettlr 4.11.1. They had to display correctly before and after a heading edit and keep the rest of the file intact when reopened in Typora.",
-      "Typora": "7 of 18 Markdown files from open-source projects displayed correctly in its free trial on a Mac and kept our heading edit."
+      "MarkText": "Checked on Linux. Even Typora didn’t render every file in the set cleanly.",
+      "Zettlr": "Files had to display cleanly before and after a heading edit and keep the rest of the text intact when reopened in Typora.",
+      "Typora": "Checked on a Mac in Typora’s free trial after a small heading edit."
     }
   },
   "premiere-pro": {

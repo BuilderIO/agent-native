@@ -767,7 +767,11 @@
     "Made with an older version.": "أُنشئت باستخدام إصدار أقدم.",
     "Only some paid plans have the video calls.": "تتوفر مكالمات الفيديو في بعض الخطط المدفوعة فقط.",
     "The bars don’t start at zero.": "لا تبدأ الأعمدة من الصفر.",
-    "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide.": "إصدار Ultimate المدفوع. Sibelius علامة تجارية لـ Avid، التي لا علاقة لها بهذا الدليل."
+    "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide.": "إصدار Ultimate المدفوع. Sibelius علامة تجارية لـ Avid، التي لا علاقة لها بهذا الدليل.",
+    "Graded on 20 public Markdown files from open-source projects. Even Typora didn’t render every file cleanly.": "تم التقييم على 20 ملف Markdown عامًا من مشاريع مفتوحة المصدر. وحتى Typora لم يعرض كل ملف بسلاسة.",
+    "Checked on Linux. Even Typora didn’t render every file in the set cleanly.": "تم الفحص على Linux. وحتى Typora لم يعرض كل ملف في المجموعة بسلاسة.",
+    "Files had to display cleanly before and after a heading edit and keep the rest of the text intact when reopened in Typora.": "كان لا بد أن تظهر الملفات بسلاسة قبل تعديل عنوان وبعده وأن تحافظ على بقية النص سليمة عند إعادة فتحها في Typora.",
+    "Checked on a Mac in Typora’s free trial after a small heading edit.": "تم الفحص على جهاز Mac في النسخة التجريبية المجانية من Typora بعد تعديل صغير لعنوان."
   },
   "de-DE": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "Fügen Sie Live Intro VST2- oder VST3-Instrumente und -Effekte hinzu oder nutzen Sie Audio Units auf dem Mac.",
@@ -1537,7 +1541,11 @@
     "Made with an older version.": "Erstellt mit einer älteren Version.",
     "Only some paid plans have the video calls.": "Nur manche kostenpflichtigen Pläne haben die Videoanrufe.",
     "The bars don’t start at zero.": "Die Balken beginnen nicht bei null.",
-    "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide.": "Die kostenpflichtige Ultimate-Version. Sibelius ist eine Marke von Avid. Avid hat nichts mit diesem Ratgeber zu tun."
+    "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide.": "Die kostenpflichtige Ultimate-Version. Sibelius ist eine Marke von Avid. Avid hat nichts mit diesem Ratgeber zu tun.",
+    "Graded on 20 public Markdown files from open-source projects. Even Typora didn’t render every file cleanly.": "Bewertet anhand von 20 öffentlichen Markdown-Dateien aus Open-Source-Projekten. Selbst Typora stellte nicht jede Datei sauber dar.",
+    "Checked on Linux. Even Typora didn’t render every file in the set cleanly.": "Geprüft unter Linux. Selbst Typora stellte nicht jede Datei im Satz sauber dar.",
+    "Files had to display cleanly before and after a heading edit and keep the rest of the text intact when reopened in Typora.": "Dateien mussten vor und nach der Bearbeitung einer Überschrift sauber angezeigt werden und den Rest des Textes beim erneuten Öffnen in Typora intakt lassen.",
+    "Checked on a Mac in Typora’s free trial after a small heading edit.": "Geprüft auf einem Mac in der kostenlosen Testversion von Typora nach einer kleinen Überschriftenänderung."
   },
   "es-ES": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "Añade instrumentos y efectos VST2 o VST3 a Live Intro, o usa Audio Units en Mac.",
@@ -2307,7 +2315,11 @@
     "Made with an older version.": "Creada con una versión anterior.",
     "Only some paid plans have the video calls.": "Solo algunos planes de pago incluyen las videollamadas.",
     "The bars don’t start at zero.": "Las barras no empiezan en cero.",
-    "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide.": "La edición de pago Ultimate. Sibelius es una marca comercial de Avid, que no tiene relación con esta guía."
+    "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide.": "La edición de pago Ultimate. Sibelius es una marca comercial de Avid, que no tiene relación con esta guía.",
+    "Graded on 20 public Markdown files from open-source projects. Even Typora didn’t render every file cleanly.": "Evaluado con 20 archivos Markdown públicos de proyectos de código abierto. Ni siquiera Typora mostró todos los archivos con total limpieza.",
+    "Checked on Linux. Even Typora didn’t render every file in the set cleanly.": "Comprobado en Linux. Ni siquiera Typora mostró con total limpieza todos los archivos del conjunto.",
+    "Files had to display cleanly before and after a heading edit and keep the rest of the text intact when reopened in Typora.": "Los archivos tenían que mostrarse con limpieza antes y después de editar un encabezado y mantener intacto el resto del texto al volver a abrirlos en Typora.",
+    "Checked on a Mac in Typora’s free trial after a small heading edit.": "Comprobado en un Mac en la prueba gratuita de Typora tras una pequeña edición de encabezado."
   },
   "fr-FR": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "Ajoutez des instruments et des effets VST2 ou VST3 à Live Intro, ou utilisez des Audio Units sur Mac.",
@@ -3077,7 +3089,11 @@
     "Made with an older version.": "Créée avec une ancienne version.",
     "Only some paid plans have the video calls.": "Les appels vidéo sont disponibles uniquement avec certains forfaits payants.",
     "The bars don’t start at zero.": "Les barres ne commencent pas à zéro.",
-    "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide.": "L’édition payante Ultimate. Sibelius est une marque commerciale d’Avid, qui n’a aucun lien avec ce guide."
+    "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide.": "L’édition payante Ultimate. Sibelius est une marque commerciale d’Avid, qui n’a aucun lien avec ce guide.",
+    "Graded on 20 public Markdown files from open-source projects. Even Typora didn’t render every file cleanly.": "Noté sur 20 fichiers Markdown publics issus de projets open source. Même Typora n’a pas affiché tous les fichiers proprement.",
+    "Checked on Linux. Even Typora didn’t render every file in the set cleanly.": "Vérifié sous Linux. Même Typora n’a pas affiché proprement tous les fichiers du lot.",
+    "Files had to display cleanly before and after a heading edit and keep the rest of the text intact when reopened in Typora.": "Les fichiers devaient s’afficher proprement avant et après la modification d’un titre et conserver le reste du texte intact lors de la réouverture dans Typora.",
+    "Checked on a Mac in Typora’s free trial after a small heading edit.": "Vérifié sur un Mac dans la version d’essai gratuite de Typora après une petite modification de titre."
   },
   "hi-IN": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "Live Intro में VST2 या VST3 इंस्ट्रूमेंट्स और इफेक्ट्स जोड़ें, या Mac पर Audio Units का उपयोग करें।",
@@ -3847,7 +3863,11 @@
     "Made with an older version.": "पुराने वर्शन से बनाया गया।",
     "Only some paid plans have the video calls.": "वीडियो कॉल केवल कुछ सशुल्क योजनाओं में उपलब्ध हैं।",
     "The bars don’t start at zero.": "बार शून्य से शुरू नहीं होते।",
-    "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide.": "पेड Ultimate एडिशन। Sibelius, Avid का ट्रेडमार्क है। Avid का इस गाइड से कोई संबंध नहीं है।"
+    "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide.": "पेड Ultimate एडिशन। Sibelius, Avid का ट्रेडमार्क है। Avid का इस गाइड से कोई संबंध नहीं है।",
+    "Graded on 20 public Markdown files from open-source projects. Even Typora didn’t render every file cleanly.": "ओपन-सोर्स प्रोजेक्ट्स की 20 सार्वजनिक Markdown फ़ाइलों पर ग्रेड दिया गया। Typora ने भी हर फ़ाइल को साफ़ तरीके से रेंडर नहीं किया।",
+    "Checked on Linux. Even Typora didn’t render every file in the set cleanly.": "Linux पर जाँचा गया। Typora ने भी सेट की हर फ़ाइल को साफ़ तरीके से रेंडर नहीं किया।",
+    "Files had to display cleanly before and after a heading edit and keep the rest of the text intact when reopened in Typora.": "शीर्षक संपादन से पहले और बाद में फ़ाइलों का साफ़ दिखना और Typora में दोबारा खोलने पर बाकी टेक्स्ट का सुरक्षित रहना ज़रूरी था।",
+    "Checked on a Mac in Typora’s free trial after a small heading edit.": "शीर्षक में छोटे संपादन के बाद Mac पर Typora के मुफ़्त ट्रायल में जाँचा गया।"
   },
   "ja-JP": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "Live IntroにVST2またはVST3のインストゥルメントやエフェクトを追加するか、MacでAudio Unitsを使用します。",
@@ -4617,7 +4637,11 @@
     "Made with an older version.": "以前のバージョンで作成。",
     "Only some paid plans have the video calls.": "ビデオ通話は一部の有料プランでのみ利用できます。",
     "The bars don’t start at zero.": "棒グラフの棒はゼロから始まっていません。",
-    "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide.": "有料版のUltimateです。SibeliusはAvidの商標です。このガイドはAvidとは関係ありません。"
+    "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide.": "有料版のUltimateです。SibeliusはAvidの商標です。このガイドはAvidとは関係ありません。",
+    "Graded on 20 public Markdown files from open-source projects. Even Typora didn’t render every file cleanly.": "オープンソースプロジェクトの公開 Markdown ファイル 20 件で評価しました。Typora でもすべてのファイルがきれいに描画されたわけではありません。",
+    "Checked on Linux. Even Typora didn’t render every file in the set cleanly.": "Linux で確認しました。Typora でもセット内のすべてのファイルがきれいに描画されたわけではありません。",
+    "Files had to display cleanly before and after a heading edit and keep the rest of the text intact when reopened in Typora.": "見出しの編集前後でファイルがきれいに表示され、Typora で再度開いたときに残りのテキストがそのまま保たれることが条件でした。",
+    "Checked on a Mac in Typora’s free trial after a small heading edit.": "小さな見出しの編集後、Mac の Typora 無料トライアル版で確認しました。"
   },
   "ko-KR": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "Live Intro에 VST2 또는 VST3 악기 및 이펙트를 추가하거나 Mac에서 Audio Units를 사용하세요.",
@@ -5387,7 +5411,11 @@
     "Made with an older version.": "더 오래된 버전으로 만들었어요.",
     "Only some paid plans have the video calls.": "영상 통화는 일부 유료 요금제에만 있어요.",
     "The bars don’t start at zero.": "막대가 0에서 시작하지 않습니다.",
-    "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide.": "유료 Ultimate 에디션입니다. Sibelius는 Avid의 상표이며, Avid는 이 가이드와 관련이 없습니다."
+    "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide.": "유료 Ultimate 에디션입니다. Sibelius는 Avid의 상표이며, Avid는 이 가이드와 관련이 없습니다.",
+    "Graded on 20 public Markdown files from open-source projects. Even Typora didn’t render every file cleanly.": "오픈소스 프로젝트의 공개 Markdown 파일 20개로 평가했습니다. Typora조차 모든 파일을 깔끔하게 렌더링하지는 못했습니다.",
+    "Checked on Linux. Even Typora didn’t render every file in the set cleanly.": "Linux에서 확인했습니다. Typora조차 이 세트 안의 모든 파일을 깔끔하게 렌더링하지는 못했습니다.",
+    "Files had to display cleanly before and after a heading edit and keep the rest of the text intact when reopened in Typora.": "파일은 제목 편집 전후로 깔끔하게 표시되어야 했고, Typora에서 다시 열었을 때 나머지 텍스트가 손상되지 않고 유지되어야 했습니다.",
+    "Checked on a Mac in Typora’s free trial after a small heading edit.": "작은 제목 편집 후 Mac의 Typora 무료 체험판에서 확인했습니다."
   },
   "pt-BR": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "Adicione instrumentos e efeitos VST2 ou VST3 ao Live Intro, ou use Audio Units no Mac.",
@@ -6157,7 +6185,11 @@
     "Made with an older version.": "Criada com uma versão anterior.",
     "Only some paid plans have the video calls.": "As videochamadas estão disponíveis apenas em alguns planos pagos.",
     "The bars don’t start at zero.": "As barras não começam do zero.",
-    "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide.": "A edição paga Ultimate. Sibelius é uma marca registrada da Avid, que não tem ligação com este guia."
+    "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide.": "A edição paga Ultimate. Sibelius é uma marca registrada da Avid, que não tem ligação com este guia.",
+    "Graded on 20 public Markdown files from open-source projects. Even Typora didn’t render every file cleanly.": "Avaliado em 20 arquivos Markdown públicos de projetos de código aberto. Nem mesmo o Typora renderizou todos os arquivos de forma limpa.",
+    "Checked on Linux. Even Typora didn’t render every file in the set cleanly.": "Verificado no Linux. Nem mesmo o Typora renderizou de forma limpa todos os arquivos do conjunto.",
+    "Files had to display cleanly before and after a heading edit and keep the rest of the text intact when reopened in Typora.": "Os arquivos precisavam ser exibidos de forma limpa antes e depois da edição de um título e manter o restante do texto intacto ao serem reabertos no Typora.",
+    "Checked on a Mac in Typora’s free trial after a small heading edit.": "Verificado em um Mac na avaliação gratuita do Typora após uma pequena edição de título."
   },
   "zh-CN": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "为 Live Intro 添加 VST2 或 VST3 乐器及效果器，或在 Mac 上使用 Audio Units。",
@@ -6927,7 +6959,11 @@
     "Made with an older version.": "使用旧版本制作。",
     "Only some paid plans have the video calls.": "只有部分付费套餐支持视频通话。",
     "The bars don’t start at zero.": "柱形图没有从零开始。",
-    "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide.": "付费版 Ultimate。Sibelius 是 Avid 的商标，Avid 与本指南没有关联。"
+    "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide.": "付费版 Ultimate。Sibelius 是 Avid 的商标，Avid 与本指南没有关联。",
+    "Graded on 20 public Markdown files from open-source projects. Even Typora didn’t render every file cleanly.": "基于来自开源项目的 20 个公开 Markdown 文件评分。就连 Typora 也没有把每个文件都渲染得完全无误。",
+    "Checked on Linux. Even Typora didn’t render every file in the set cleanly.": "在 Linux 上检查。就连 Typora 也没有把这组文件中的每一个都渲染得完全无误。",
+    "Files had to display cleanly before and after a heading edit and keep the rest of the text intact when reopened in Typora.": "文件必须在编辑标题前后都清晰显示，并且在 Typora 中重新打开时保持其余文本完整无缺。",
+    "Checked on a Mac in Typora’s free trial after a small heading edit.": "在 Mac 上的 Typora 免费试用版中于小幅修改标题后进行检查。"
   },
   "zh-TW": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "在 Live Intro 中新增 VST2 或 VST3 樂器與效果器，或在 Mac 上使用 Audio Units。",
@@ -7697,6 +7733,10 @@
     "Made with an older version.": "以舊版製作。",
     "Only some paid plans have the video calls.": "只有部分付費方案提供視訊通話。",
     "The bars don’t start at zero.": "長條圖沒有從零開始。",
-    "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide.": "付費版 Ultimate。Sibelius 是 Avid 的商標，Avid 與本指南沒有關聯。"
+    "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide.": "付費版 Ultimate。Sibelius 是 Avid 的商標，Avid 與本指南沒有關聯。",
+    "Graded on 20 public Markdown files from open-source projects. Even Typora didn’t render every file cleanly.": "依據來自開源專案的 20 個公開 Markdown 檔案評分。就連 Typora 也沒有把每個檔案都算繪得毫無瑕疵。",
+    "Checked on Linux. Even Typora didn’t render every file in the set cleanly.": "在 Linux 上檢查。就連 Typora 也沒有把這組檔案中的每一個都算繪得毫無瑕疵。",
+    "Files had to display cleanly before and after a heading edit and keep the rest of the text intact when reopened in Typora.": "檔案必須在編輯標題前後都正常顯示，且在 Typora 中重新開啟時保持其餘文字完整無缺。",
+    "Checked on a Mac in Typora’s free trial after a small heading edit.": "在 Mac 上的 Typora 免費試用版中於小幅編輯標題後進行檢查。"
   }
 }

@@ -21,9 +21,9 @@ export const marktext: AppGuide = {
       "**It costs nothing, and it is being updated again.** After more than four years without a release, new versions have been coming since May 2026; Typora costs $14.99 once, before tax.",
     ],
     bad: [
-      "**Make a copy before editing a table with a | inside a cell.** Saving one file lost about 8,000 words across 212 rows. Switching to source view (Ctrl+E) before editing kept the text.",
-      "**Our Mac blocked the download.** It’s unsigned, so you may have to allow it before it opens.",
-      "**Pasted table rows and exported pictures can break.** Tab-separated text pasted into a table collapsed rows into a single cell, and an exported web page linked to a picture on our own computer.",
+      "**Make a copy before editing a table with a | inside a cell.** Saving can erase the rest of the affected rows. Switching to source view (Ctrl+E) first kept the text intact.",
+      "**macOS blocks the download by default.** It’s unsigned, so you have to allow it before it opens.",
+      "**Pasted table rows and exported pictures can break.** Tab-separated text can collapse into a single cell, and an exported web page can link to a picture on your own computer instead of embedding it.",
     ],
   },
   edition: "Tested December 2026 on Linux, with speed timed on a Mac",
@@ -57,7 +57,7 @@ export const marktext: AppGuide = {
   snag: "If you share those files through Git, check what changed before you send them on. MarkText can rewrite spacing outside the paragraph you edited.",
   comparison: "Features",
   tradeoff:
-    "MarkText gives you Typora’s way of writing for free and **can open several folders in one window**. Our Mac accepted Typora but blocked the unsigned MarkText download.\n\nMarkText also sometimes changes text or spacing outside the part you edited.",
+    "MarkText gives you Typora’s way of writing for free and **can open several folders in one window**. macOS accepts Typora, while MarkText’s Mac download is unsigned and blocked by default.\n\nMarkText also sometimes changes text or spacing outside the part you edited.",
   compatibility: {
     heading: "Can MarkText open my Typora files?",
     table: {
@@ -69,8 +69,8 @@ export const marktext: AppGuide = {
         {
           app: "Markdown files (shared with Typora)",
           cells: [
-            { status: "partial", text: "8 of 18 passed on Linux" },
-            "There’s nothing to convert, but MarkText can change text outside the part you edit. MarkText handled eight of the 18 public files correctly on Linux. Typora handled seven on a Mac.",
+            { status: "partial", text: "Some files changed on save" },
+            "There’s nothing to convert, but MarkText can change text outside the part you edit. Try it on copies first.",
           ],
         },
         {
@@ -96,7 +96,7 @@ export const marktext: AppGuide = {
     },
   },
   takeaway:
-    "**Try MarkText for simple notes if you want Typora’s way of writing for free.** If you already use Typora on a Mac, we’d stay with it.\n\nOur Mac accepted Typora but blocked the unsigned MarkText download. We used Linux for the editing checks.\n\n**Wide tables can lose text on save in either app.** On a Mac, Typora also lost extra cells in rows wider than their headings when we edited the table and saved.\n\nEditing a paragraph below it left the cells alone.",
+    "**Try MarkText for simple notes if you want Typora’s way of writing for free.** If you already use Typora on a Mac, we’d stay with it.\n\nMarkText’s Mac download is unsigned, so macOS blocks it by default. We checked editing on Linux.\n\n**Wide tables can lose text on save in either app.** In Typora on a Mac, editing a table row with more cells than headings can erase the extra cells when you save. Editing a paragraph below the table left them alone.",
   original: "typora",
   studies: {},
   stories: [
@@ -150,7 +150,7 @@ export const marktext: AppGuide = {
       kind: "images",
       id: "export-in-marktext",
       heading: "Can MarkText save a PDF or a Word document?",
-      body: "**MarkText can export a long book as a PDF, but it leaves out page numbers.** On Linux, the exported text matched the book letter for letter. On a Mac, we used a copy built from source. The first eight and last four pages of its 592-page PDF had clean headings and paragraphs, with no text cut off.\n\nChoose Typora if you need page numbers. Both editors need a free helper called Pandoc for Word files. In MarkText, turn on Enable Pandoc conversion under Preferences → Images & export, then choose File → Convert with Pandoc → Word (.docx). Our Word file kept both heading levels, the paragraph and the three bullet points. We haven’t tested Word export in Typora.",
+      body: "**MarkText can export a long book as a PDF, but it leaves out page numbers.** Choose Typora if you need page numbers.\n\nBoth editors need a free helper called Pandoc for Word files. In MarkText, turn on Enable Pandoc conversion under Preferences → Images & export, then choose File → Convert with Pandoc → Word (.docx). Our Word export kept headings, paragraphs and bullet points. We haven’t tested Word export in Typora.",
       images: [],
       credit: [
         {
@@ -172,7 +172,7 @@ export const marktext: AppGuide = {
       kind: "images",
       id: "files-in-marktext",
       heading: "Can I lose unsaved edits when I close MarkText?",
-      body: "**Save everything before you update from 0.23.** Versions up to 0.23 could close without asking you to save, so unsaved text from the old version will not come back by itself in the new one.\n\nPeople have reported losing whole edits that way, one person twice, even though the text usually came back the next time MarkText opened. The developers say version 0.24 now asks before closing.\n\nOur unsaved heading came back once after a forced quit, but auto save is off until you turn it on, and text from the old version may still sit in a file it left on your computer.\n\nChanging one line can alter blank lines and spacing elsewhere. That is a nuisance if you share files through Git, where every change is recorded.\n\n**Tables carry a bigger risk.** A file with a | inside a cell can lose the ends of its rows on save: one lost about 8,000 words across 212 rows, another lost two rows.\n\nThe text was already gone when the file opened, and saving removed it for good. Editing in source view (Ctrl+E) first kept the text.",
+      body: "**Save everything before you update from 0.23.** Versions up to 0.23 could close without asking you to save, so unsaved text from the old version will not come back by itself in the new one.\n\nPeople have reported losing whole edits that way, one person twice, even though the text usually came back the next time MarkText opened. The developers say version 0.24 now asks before closing.\n\nAuto save is off until you turn it on. An unsaved edit can survive a forced quit, and text from an older version may still sit in a file it left on your computer.\n\nChanging one line can alter blank lines and spacing elsewhere. That is a nuisance if you share files through Git, where every change is recorded.\n\n**Tables carry a bigger risk.** A file with a | inside a cell can lose the ends of its rows on save. The text disappears when the file opens, and saving removes it for good. Switch to source view (Ctrl+E) before editing to keep the text.",
       images: [
         {
           label:
@@ -217,7 +217,7 @@ export const marktext: AppGuide = {
       "On a separate Mac, we used MarkText 0.24.0 with Pandoc 3.15 to export a short Markdown file. We checked the document structure inside the .docx file for heading styles, paragraph text and list numbering. We didn’t check the layout in Word. In a separate MarkText 0.24.0 Linux run, we moved one table row up and dragged it back, and we did not test dragging columns. We checked the text of the Linux PDF. For the layout check, we built MarkText 0.24.0 from source because the official Mac download opened no window. We inspected 12 of 592 pages. The book contained no pictures, tables or code. The spelling check marked neither of our two misspellings, and we couldn’t find out why, so try it on your own computer before you rely on it.",
     ],
     [
-      "We saw the missing table text ourselves, twice. What we say about unsaved edits lost in earlier versions comes from its users and its developers. The rest comes from MarkText’s guides, its code, its public bug reports and what people wrote on Hacker News. We reopened the saved copies in Typora 1.14.18 on a Mac in December 2026. In Typora’s free trial, we tried four small files with extra cells in a table. Typing in the table and saving removed those cells. Editing a paragraph below it left them alone.",
+      "We saw the missing table text ourselves, twice (one file lost about 8,000 words across 212 rows and another lost two rows). MarkText handled 8 of the 18 public files cleanly on Linux, while Typora handled 7 of 18 on a Mac. On Linux, pasting two rows of tab-separated text collapsed them into one cell, and an exported web page linked to a local image path. What we say about unsaved edits lost in earlier versions comes from its users and its developers. The rest comes from MarkText’s guides, its code, its public bug reports and what people wrote on Hacker News. We reopened the saved copies in Typora 1.14.18 on a Mac in December 2026. In Typora’s free trial, we tried four small files with extra cells in a table. Typing in the table and saving removed those cells. Editing a paragraph below it left them alone.",
     ],
   ],
   questions: [
@@ -235,7 +235,7 @@ export const marktext: AppGuide = {
     ],
     [
       "Can I open MarkText on a Mac?",
-      "Our Mac blocked the unsigned download. We could use MarkText on Linux and export a PDF on a Mac with a copy built from source.",
+      "The official Mac download is unsigned, so macOS blocks it by default. You have to allow it in macOS settings or build from source.",
       "MarkText 0.24.0 release notes",
       "https://github.com/marktext/marktext/releases/tag/v0.24.0",
     ],
@@ -286,7 +286,7 @@ export const marktext: AppGuide = {
     "format-in-place":
       "Both format your writing as you type. Some symbols stay visible, and others come back when you edit that part of the page.",
     tables:
-      "MarkText can lose text from table rows wider than their headings. When we pasted two rows of tab-separated text, everything landed in one cell.",
+      "MarkText can lose text from table rows wider than their headings, and pasted tab-separated text can collapse into one cell.",
     "export-word":
       "Both need a free helper called Pandoc. In MarkText, you also switch on its menu in the settings.",
     "export-pdf":

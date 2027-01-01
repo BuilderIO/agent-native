@@ -113,8 +113,8 @@
       "t": "Kann ich meine Apple Notes nach AFFiNE bringen?"
     },
     "alt:apple-notes:app:affine.rev.qa[0].a": {
-      "h": "f5189992bf28",
-      "t": "**Keine unserer Notizen kam in beide Richtungen intakt an.** Du kannst Notizen auf einem Mac einzeln als Markdown speichern.\n\nIn einem Fall hat AFFiNE gar kein Dokument erstellt."
+      "h": "481d78c2acd4",
+      "t": "**Rechne mit Formatierungskorrekturen, wenn du Notizen über Markdown überträgst.** Du kannst Notizen auf einem Mac einzeln aus Apple Notes exportieren, allerdings können importierte Notizen ihre Formatierung verlieren, und AFFiNE überspringt gelegentlich eine Datei, ohne ein Dokument anzulegen."
     },
     "alt:apple-notes:app:affine.rev.qa[0].sources[0]": {
       "h": "416bf2a34dfe",
@@ -269,8 +269,8 @@
       "t": "Können Sie Ihre Apple Notes mitnehmen?"
     },
     "alt:apple-notes:compat.body": {
-      "h": "da89ac314d3c",
-      "t": "**Unsere verschobenen Kopien verloren Text, Listen oder Bilder.** Die Originale in Apple Notes bleiben, wie sie sind."
+      "h": "887da5f81542",
+      "t": "**Exportierte Kopien können Formatierung, Listen oder Bilder verlieren.** Deine Originale in Apple Notes bleiben unberührt."
     },
     "alt:apple-notes:compat.evidence": {
       "h": "5153565476aa",
@@ -297,12 +297,12 @@
       "t": "Eine Notiz nach der anderen"
     },
     "alt:apple-notes:compat.table.row[0].c[1]": {
-      "h": "6e1eb5dfc81b",
-      "t": "0 von 20 Notizen bestanden"
+      "h": "916b0b95d864",
+      "t": "Formatierung beim Import beschädigt"
     },
     "alt:apple-notes:compat.table.row[0].c[2]": {
-      "h": "57132f2fea2a",
-      "t": "Keine der 20 getesteten Notizen wurde vollständig übernommen, und **bei einer Notiz erstellte AFFiNE überhaupt kein Dokument**."
+      "h": "d3817db0b28e",
+      "t": "Importierte Notizen können ihre Formatierung verlieren oder Wörter zusammenschreiben, und **AFFiNE erstellt gelegentlich überhaupt kein Dokument**."
     },
     "alt:apple-notes:compat.table.row[1].c[0]": {
       "h": "4674a8b5827f",

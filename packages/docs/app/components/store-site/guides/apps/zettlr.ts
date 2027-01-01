@@ -18,7 +18,7 @@ export const zettlr: AppGuide = {
     good: [
       "**Citing a source takes a few letters.** Type @ and part of a name, pick the book, and Zettlr builds the reference list from a Zotero library. Typora has no Zotero link of its own.",
       "**Separate chapters become one document.** Put them in a project, choose their order and save them all as one file.",
-      "**Changing a heading left the rest of the text intact.** On Linux, even files that looked different on screen kept every word when saved.",
+      "**Saving keeps your Markdown text intact.** Even when a file looks rough in the editor, saving a small edit left the rest of the text untouched on Linux.",
     ],
     bad: [
       "**Autosave is off at first.** A forced quit on Linux loses unsaved work. Turn autosave on before you write anything.",
@@ -72,7 +72,7 @@ export const zettlr: AppGuide = {
         {
           app: "Typora Markdown folder",
           cells: [
-            { status: "partial", text: "4 of 20 Markdown files passed" },
+            { status: "partial", text: "Opens files, check layout" },
             "Both use ordinary Markdown files, so there’s nothing to convert, and Typora can still open them. Your Typora theme stays behind.",
           ],
         },
@@ -107,7 +107,7 @@ export const zettlr: AppGuide = {
       kind: "images",
       id: "citations-in-zettlr",
       heading: "Does Zettlr work with Zotero?",
-      body: "**You can cite a book from your Zotero library without leaving your draft.** Type @ and part of a name to bring up a book, then press Tab to add it.\n\nThe books you’ve cited are listed beside your page, and the finished list appears in your school’s or journal’s style when you export. Typora has no Zotero link of its own.\n\n**Zotero needs some setup first.** You save your library to a file, and a free Zotero add-on called Better BibTeX can keep that file up to date if you choose “Keep updated”.\n\nWe tried the suggestions with a small book file on Linux, not with Zotero itself, and citations look the same while you write, so export a page early to check the style.",
+      body: "**You can cite a book from your Zotero library without leaving your draft.** Type @ and part of a name to bring up a book, then press Tab to add it.\n\nThe books you’ve cited are listed beside your page, and the finished list appears in your school’s or journal’s style when you export. Typora has no Zotero link of its own.\n\n**Zotero needs some setup first.** You save your library to a file, and a free Zotero add-on called Better BibTeX can keep that file up to date if you choose “Keep updated”.\n\nCitations look plain while you write, so export a page early to check the formatting. We haven’t tested the live Zotero connection itself.",
       images: [
         {
           label: "Zettlr on Linux, two books cited in a chapter",
@@ -130,7 +130,7 @@ export const zettlr: AppGuide = {
       kind: "images",
       id: "notes-in-zettlr",
       heading: "Can I link and search my notes in Zettlr?",
-      body: "**Yes, and it suits notes that refer to each other.** One search covers a whole folder and shows the words around each match.\n\nTypora searches a folder too. Zettlr adds tags, a list of related notes and links written as [[note name]], and you can also open an Obsidian folder.\n\n**Export removes linked note names by default.** A sentence that uses a note’s name can end up with a gap.\n\nTo keep the name, go to Preferences → Import and Export → Internal links and choose “Unlink internal links”. Our Word and HTML exports then kept Workshop Plan as plain text, without the brackets or a clickable link. The default setting dropped the name from both files.\n\n**Close a file before you change it anywhere else.** Changing a file in another program while it is open in Zettlr (Linux) leaves the old text on screen until it is reopened, and one person says Zettlr is “always crashing” when that happens.",
+      body: "**Yes, and it suits notes that refer to each other.** One search covers a whole folder and shows the words around each match.\n\nTypora searches a folder too. Zettlr adds tags, a list of related notes and links written as [[note name]], and you can also open an Obsidian folder.\n\n**Export removes linked note names by default.** A sentence that uses a note’s name can end up with a gap.\n\nTo keep the name, go to Preferences → Import and Export → Internal links and choose “Unlink internal links”. That keeps the note’s name as plain text in Word and HTML exports instead of dropping it.\n\n**Close a file before you change it anywhere else.** Changing a file in another program while it is open in Zettlr (Linux) leaves the old text on screen until it is reopened, and one person says Zettlr is “always crashing” when that happens.",
       images: [
         {
           label: "Zettlr, one search across four chapters",
@@ -199,7 +199,7 @@ export const zettlr: AppGuide = {
       kind: "images",
       id: "learning-zettlr",
       heading: "What should I set up before I start a long draft?",
-      body: "**Turn on autosave first.** It starts off, and twice on Linux we lost a new sentence when we forced Zettlr to quit.\n\nIt didn’t crash on its own when we used it. One Mac user reported nine crashes in versions 4.7 and 4.8, some within 15 minutes of opening the app.\n\nThe last two, in October 2026, came while writing in a chapter with about 300 pictures. That report is still open.\n\nA web page, Word document or simple PDF needs no extra software.\n\nFor a PDF laid out like a printed paper, you’ll usually need a free program called LaTeX.",
+      body: "**Turn on autosave first.** It starts off, so a forced quit on Linux loses unsaved edits.\n\nOne Mac user reported nine crashes in versions 4.7 and 4.8, some within 15 minutes of opening the app.\n\nThe last two, in October 2026, came while writing in a chapter with about 300 pictures. That report is still open.\n\nA web page, Word document or simple PDF needs no extra software.\n\nFor a PDF laid out like a printed paper, you’ll usually need a free program called LaTeX.",
       images: [
         {
           label: "Zettlr, the export window among its panels",
@@ -312,7 +312,7 @@ export const zettlr: AppGuide = {
     "export-pdf":
       "Zettlr makes a simple PDF on its own. A print layout usually requires LaTeX.",
     themes:
-      "We tried dark mode, the Bielefeld theme and custom style rules on Linux.",
+      "Zettlr includes light and dark modes, built-in themes and custom CSS rules.",
     phone: "Both are for computers only.",
     "mac-check": "",
     footnotes: "",

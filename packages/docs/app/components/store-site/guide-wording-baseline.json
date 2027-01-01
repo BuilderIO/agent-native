@@ -3,7 +3,6 @@
   "/apps/alternatives/acrobat/ In PdfCraft, only 10 of 23 files looked right after saving; 6 failed and 7 were too close to call.",
   "/apps/alternatives/after-effects/ Scope: the command-line version and the Studio editor it opens, version 0.10.42, tested on Ubuntu 24.04.5 (x86_64).",
   "/apps/alternatives/amplitude/ We timed self-hosted PostHog.",
-  "/apps/alternatives/apple-notes/ None of the 20 notes we tested came through intact, and for one note AFFiNE created no document at all.",
   "/apps/alternatives/arc/ Arc wasn’t timed here, so these grades don’t say how they compare with Arc.",
   "/apps/alternatives/autocad/ CADCraft cut two lines short under the drill notes in one drawing and added an empty layer to 17 of 18 copies.",
   "/apps/alternatives/autocad/ QCAD added an empty page tab to 14 of 18 copies and unused line types to 17.",
@@ -53,7 +52,6 @@
   "/apps/alternatives/solidworks/ Tested with built-in importers only, without the add-on that requires the paid CAD Exchanger app.",
   "/apps/alternatives/substance-3d-designer/ Only 4 of 12 Designer projects returned from MaterialCraft looking right.",
   "/apps/alternatives/substance-3d-painter/ We verified each download against its published size and checksum, then tried the same 12 files in each app on Ubuntu 24.04.",
-  "/apps/alternatives/typora/ Typora itself got 7 right out of the 18 we counted for it.",
   "/apps/alternatives/vs-code/ Cursor: We opened each of the 10 npm project folders directly in Cursor (Grok Build 3.36.4) on a Mac without signing in.",
   "/apps/alternatives/vs-code/ We opened each of the 10 npm project folders directly in Cursor (Grok Build 3.36.4) on a Mac without signing in.",
   "/apps/alternatives/wispr-flow/ Cleanup is off by default; we tested with it off.",
@@ -79,7 +77,6 @@
   "/apps/reviews/librecad/ We measured the PDF only, not a paper print.",
   "/apps/reviews/librecad/ We tested LibreCAD 2.2.1.6 on Linux (Debian 13.7).",
   "/apps/reviews/lightcraft/ Graded on 10 published RAW photos from Canon, Fujifilm, Nikon and Sony cameras on Ubuntu 24.04.",
-  "/apps/reviews/marktext/ Typora itself got 7 right out of the 18 we counted for it.",
   "/apps/reviews/onlyoffice/ Only 4 of 12 looked right in both apps.",
   "/apps/reviews/open-webui/ 10 of 10 sample chats",
   "/apps/reviews/pdfcraft/ Rotating and deleting pages kept both changes in all 23 files we tested, though some pages looked different.",
@@ -89,12 +86,10 @@
   "/apps/reviews/shotcut/ If your Mac is stuck on macOS 11, get version 24.11.17 instead.",
   "/apps/reviews/shotcut/ Premiere Pro’s speed grade comes from a separate test with FilmCraft, Kdenlive and Shotcut.",
   "/apps/reviews/solidcraft/ Native parts (.sldprt) didn’t open (0 of 10), and SolidCraft has no documented support for native assemblies (.sldasm).",
-  "/apps/reviews/stackedit/ Typora itself got 7 right out of the 18 we counted for it.",
   "/apps/reviews/t3/ We used its Files editor in Chromium on Ubuntu 24.04 to add  at the start of each package description.",
   "/apps/reviews/texturecraft/ TextureCraft’s roadmap for version 0.6.1 says it has no reader for Painter’s .spp files.",
   "/apps/reviews/texturecraft/ We verified each download against its published size and checksum, then tried the same 12 files in each app on Ubuntu 24.04.",
   "/apps/reviews/wordcraft/ Only 4 of 12 looked right in both apps.",
   "/apps/reviews/zen/ Arc wasn’t timed here, so these grades don’t say how they compare with Arc.",
-  "/apps/reviews/zen/ Arc wasn’t timed here, so these grades don’t say how they compare with Arc.",
-  "/apps/reviews/zettlr/ Typora itself got 7 right out of the 18 we counted for it."
+  "/apps/reviews/zen/ Arc wasn’t timed here, so these grades don’t say how they compare with Arc."
 ]

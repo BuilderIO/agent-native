@@ -69,8 +69,8 @@
       "t": "**Capítulos separados viram um só documento.** Coloque-os em um projeto, escolha a ordem e salve todos em um único arquivo."
     },
     "rev:zettlr:v.good[2]": {
-      "h": "96ac5a027d8f",
-      "t": "**Alterar um título deixou o resto do texto intacto.** No Linux, até arquivos que pareciam diferentes na tela mantiveram cada palavra ao serem salvos."
+      "h": "22c118ae26b0",
+      "t": "**Salvar mantém seu texto Markdown intacto.** Mesmo quando um arquivo parece desajustado no editor, salvar uma pequena edição deixou o restante do texto intocado no Linux."
     },
     "rev:zettlr:v.bad[0]": {
       "h": "feda4e11a620",
@@ -153,8 +153,8 @@
       "t": "O que esperar"
     },
     "rev:zettlr:compat.table.row[0].c[0]": {
-      "h": "08e798487e90",
-      "t": "4 de 20 arquivos Markdown passaram"
+      "h": "cfb33cb5c303",
+      "t": "Abre arquivos, confira o layout"
     },
     "rev:zettlr:compat.table.row[0].c[1]": {
       "h": "aa7024c67cc9",
@@ -181,8 +181,8 @@
       "t": "O Zettlr funciona com o Zotero?"
     },
     "rev:zettlr:story:citations-in-zettlr.body": {
-      "h": "71621f741cee",
-      "t": "**Você pode citar um livro da sua biblioteca Zotero sem sair do rascunho.** Digite @ e parte de um nome para abrir um livro, depois pressione Tab para adicioná-lo.\n\nOs livros que você citou são listados ao lado da sua página, e a lista final aparece no estilo da sua escola ou revista quando você exporta. O Typora não tem um link próprio com o Zotero.\n\n**O Zotero precisa de alguma configuração antes.** Você salva sua biblioteca em um arquivo, e um complemento gratuito do Zotero chamado Better BibTeX pode manter esse arquivo atualizado se você escolher “Manter atualizado”.\n\nTestamos as sugestões com um pequeno arquivo de livros no Linux, não com o Zotero em si, e as citações parecem iguais enquanto você escreve, então exporte uma página cedo para conferir o estilo."
+      "h": "08a42761a840",
+      "t": "**Você pode citar um livro da sua biblioteca Zotero sem sair do rascunho.** Digite @ e parte de um nome para abrir um livro, depois pressione Tab para adicioná-lo.\n\nOs livros que você citou são listados ao lado da sua página, e a lista final aparece no estilo da sua escola ou revista quando você exporta. O Typora não tem um link próprio com o Zotero.\n\n**O Zotero precisa de alguma configuração antes.** Você salva sua biblioteca em um arquivo, e um complemento gratuito do Zotero chamado Better BibTeX pode manter esse arquivo atualizado se você escolher “Manter atualizado”.\n\nAs citações parecem simples enquanto você escreve, então exporte uma página cedo para conferir a formatação. Não testamos a conexão ao vivo com o Zotero em si."
     },
     "rev:zettlr:story:citations-in-zettlr.img[0].alt": {
       "h": "26a94bbb8bcd",
@@ -201,8 +201,8 @@
       "t": "Posso vincular e pesquisar minhas notas no Zettlr?"
     },
     "rev:zettlr:story:notes-in-zettlr.body": {
-      "h": "3eff8468918d",
-      "t": "**Sim, e ele é adequado para notas que se referem umas às outras.** Uma busca cobre uma pasta inteira e mostra as palavras ao redor de cada correspondência.\n\nO Typora também busca em uma pasta. O Zettlr adiciona tags, uma lista de notas relacionadas e links escritos como [[note name]], e você também pode abrir uma pasta do Obsidian.\n\n**A exportação remove os nomes de notas vinculadas por padrão.** Uma frase que usa o nome de uma nota pode ficar com uma lacuna.\n\nPara manter o nome, vá em Preferences → Import and Export → Internal links e escolha “Unlink internal links”. Nossas exportações em Word e HTML mantiveram Workshop Plan como texto simples, sem os colchetes nem um link clicável. A configuração padrão removeu o nome dos dois arquivos.\n\n**Feche um arquivo antes de alterá-lo em outro lugar.** Alterar um arquivo em outro programa enquanto ele está aberto no Zettlr (Linux) deixa o texto antigo na tela até ser reaberto, e uma pessoa diz que o Zettlr está “sempre travando” quando isso acontece."
+      "h": "68b4752ccd30",
+      "t": "**Sim, e ele é adequado para notas que se referem umas às outras.** Uma busca cobre uma pasta inteira e mostra as palavras ao redor de cada correspondência.\n\nO Typora também busca em uma pasta. O Zettlr adiciona tags, uma lista de notas relacionadas e links escritos como [[note name]], e você também pode abrir uma pasta do Obsidian.\n\n**A exportação remove os nomes de notas vinculadas por padrão.** Uma frase que usa o nome de uma nota pode ficar com uma lacuna.\n\nPara manter o nome, vá em Preferences → Import and Export → Internal links e escolha “Unlink internal links”. Isso mantém o nome da nota como texto simples nas exportações em Word e HTML em vez de removê-lo.\n\n**Feche um arquivo antes de alterá-lo em outro lugar.** Alterar um arquivo em outro programa enquanto ele está aberto no Zettlr (Linux) deixa o texto antigo na tela até ser reaberto, e uma pessoa diz que o Zettlr está “sempre travando” quando isso acontece."
     },
     "rev:zettlr:story:notes-in-zettlr.img[0].alt": {
       "h": "82f38e67c792",
@@ -261,8 +261,8 @@
       "t": "O que devo configurar antes de começar um texto longo?"
     },
     "rev:zettlr:story:learning-zettlr.body": {
-      "h": "fcc1e5216650",
-      "t": "**Ative o salvamento automático primeiro.** Ele começa desativado, e duas vezes no Linux perdemos uma frase nova quando forçamos o Zettlr a sair.\n\nEle não travou sozinho quando o usamos. Um usuário de Mac relatou nove travamentos nas versões 4.7 e 4.8, alguns dentro de 15 minutos após abrir o app.\n\nOs dois últimos, em outubro de 2026, ocorreram enquanto escrevia em um capítulo com cerca de 300 imagens. Esse relato ainda está aberto.\n\nUma página web, um documento do Word ou um PDF simples não precisa de nenhum software extra.\n\nPara um PDF formatado como um artigo impresso, você geralmente precisará de um programa gratuito chamado LaTeX."
+      "h": "025cf0e8c08c",
+      "t": "**Ative o salvamento automático primeiro.** Ele começa desativado, então um encerramento forçado no Linux perde edições não salvas.\n\nUm usuário de Mac relatou nove travamentos nas versões 4.7 e 4.8, alguns dentro de 15 minutos após abrir o app.\n\nOs dois últimos, em outubro de 2026, ocorreram enquanto escrevia em um capítulo com cerca de 300 imagens. Esse relato ainda está aberto.\n\nUma página web, um documento do Word ou um PDF simples não precisa de nenhum software extra.\n\nPara um PDF formatado como um artigo impresso, você geralmente precisará de um programa gratuito chamado LaTeX."
     },
     "rev:zettlr:story:learning-zettlr.img[0].alt": {
       "h": "73aebc2b5b4d",
@@ -405,8 +405,8 @@
       "t": "O Zettlr cria um PDF simples por conta própria. Um layout de impressão geralmente exige LaTeX."
     },
     "rev:zettlr:note:themes": {
-      "h": "3e4e2084e841",
-      "t": "Testamos o modo escuro, o tema Bielefeld e regras de estilo personalizadas no Linux."
+      "h": "a1e9a9f838bf",
+      "t": "O Zettlr inclui modos claro e escuro, temas integrados e regras CSS personalizadas."
     },
     "rev:zettlr:note:phone": {
       "h": "948c037d1eb0",

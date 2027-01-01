@@ -113,8 +113,8 @@
       "t": "Posso levar meu Apple Notes para o AFFiNE?"
     },
     "alt:apple-notes:app:affine.rev.qa[0].a": {
-      "h": "f5189992bf28",
-      "t": "**Nenhuma das nossas notas passou intacta nos dois sentidos.** Você pode salvar notas uma a uma como Markdown em um Mac.\n\nEm um caso, o AFFiNE não criou documento algum."
+      "h": "481d78c2acd4",
+      "t": "**Espere ter que corrigir a formatação se mover notas via Markdown.** Você pode exportar notas uma a uma do Apple Notes em um Mac, embora as notas importadas possam perder a formatação e o AFFiNE ocasionalmente possa pular um arquivo sem criar um documento."
     },
     "alt:apple-notes:app:affine.rev.qa[0].sources[0]": {
       "h": "416bf2a34dfe",
@@ -269,8 +269,8 @@
       "t": "Você pode levar seu Apple Notes com você?"
     },
     "alt:apple-notes:compat.body": {
-      "h": "da89ac314d3c",
-      "t": "**Nossas cópias movidas perderam texto, listas ou imagens.** Os originais no Apple Notes permanecem como estão."
+      "h": "887da5f81542",
+      "t": "**Cópias exportadas podem perder formatação, listas ou imagens.** Seus originais no Apple Notes permanecem intactos."
     },
     "alt:apple-notes:compat.evidence": {
       "h": "5153565476aa",
@@ -297,12 +297,12 @@
       "t": "Uma nota de cada vez"
     },
     "alt:apple-notes:compat.table.row[0].c[1]": {
-      "h": "6e1eb5dfc81b",
-      "t": "0 de 20 notas passaram"
+      "h": "916b0b95d864",
+      "t": "Formatação quebrou na importação"
     },
     "alt:apple-notes:compat.table.row[0].c[2]": {
-      "h": "57132f2fea2a",
-      "t": "Nenhuma das 20 notas que testamos foi importada intacta e, **para uma nota, o AFFiNE não criou documento algum**."
+      "h": "d3817db0b28e",
+      "t": "As notas importadas podem perder a formatação ou juntar palavras e **o AFFiNE ocasionalmente pode falhar em criar qualquer documento**."
     },
     "alt:apple-notes:compat.table.row[1].c[0]": {
       "h": "4674a8b5827f",

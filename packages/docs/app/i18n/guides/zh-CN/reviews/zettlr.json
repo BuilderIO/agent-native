@@ -69,8 +69,8 @@
       "t": "**分开的章节可以合并成一份文档。**将它们放进一个项目，选好顺序，然后保存为一个文件。"
     },
     "rev:zettlr:v.good[2]": {
-      "h": "96ac5a027d8f",
-      "t": "**更改标题后，其余文字保持完整。** 在 Linux 上，即使屏幕上看起来不同的文件，保存时也保留了每个词。"
+      "h": "22c118ae26b0",
+      "t": "**保存时可完整保留你的 Markdown 文字。**即使文件在编辑器里看起来不够规整，在 Linux 上保存小幅修改后，其余文字仍保持原样。"
     },
     "rev:zettlr:v.bad[0]": {
       "h": "feda4e11a620",
@@ -153,8 +153,8 @@
       "t": "使用预期"
     },
     "rev:zettlr:compat.table.row[0].c[0]": {
-      "h": "08e798487e90",
-      "t": "20 个 Markdown 文件中有 4 个通过"
+      "h": "cfb33cb5c303",
+      "t": "可打开文件，需检查排版"
     },
     "rev:zettlr:compat.table.row[0].c[1]": {
       "h": "aa7024c67cc9",
@@ -181,8 +181,8 @@
       "t": "Zettlr 能和 Zotero 配合使用吗？"
     },
     "rev:zettlr:story:citations-in-zettlr.body": {
-      "h": "71621f741cee",
-      "t": "**你不用离开草稿就能引用 Zotero 库里的书。**输入 @ 和名字的一部分调出这本书，再按 Tab 把它加上。\n\n引用过的书列在页面旁边，导出时成品列表会用你学校或期刊的样式。Typora 没有自己的 Zotero 链接。\n\n**Zotero 需要先做些设置。**你把库存成文件，如果选择“Keep updated”，一个名叫 Better BibTeX 的免费 Zotero 附加组件可以保持该文件最新。\n\n我们在 Linux 上用一个小书目文件试了建议，并没有真用 Zotero 试，写作时引用看起来都一样，所以尽早导出一页来检查样式。"
+      "h": "08a42761a840",
+      "t": "**你不用离开草稿就能引用 Zotero 库里的书。**输入 @ 和名字的一部分调出这本书，再按 Tab 把它加上。\n\n引用过的书列在页面旁边，导出时成品列表会用你学校或期刊的样式。Typora 没有自己的 Zotero 链接。\n\n**Zotero 需要先做些设置。**你把库存成文件，如果选择“Keep updated”，一个名叫 Better BibTeX 的免费 Zotero 附加组件可以保持该文件最新。\n\n写作时引文显示为纯文本样式，所以请尽早导出一页来检查格式。我们尚未测试实时 Zotero 连接本身。"
     },
     "rev:zettlr:story:citations-in-zettlr.img[0].alt": {
       "h": "26a94bbb8bcd",
@@ -201,8 +201,8 @@
       "t": "我能在 Zettlr 中关联和搜索笔记吗？"
     },
     "rev:zettlr:story:notes-in-zettlr.body": {
-      "h": "3eff8468918d",
-      "t": "**可以，而且很适合相互引用的笔记。** 一次搜索就能覆盖整个文件夹，并显示每个匹配处周围的文字。\n\nTypora 也能搜索文件夹。Zettlr 还增加了标签、相关笔记列表和写成 [[note name]] 的链接，你也可以打开 Obsidian 文件夹。\n\n**导出默认会移除已链接的笔记名称。** 句子里使用笔记名称的地方可能会留下空白。\n\n若要保留名称，请前往 Preferences → Import and Export → Internal links 并选择“Unlink internal links”。这样我们的 Word 和 HTML 导出文件就会以纯文本保留 Workshop Plan，不带方括号，也不是可点击链接。默认设置会从两份文件中删掉该名称。\n\n**请先关闭文件，再在其他地方修改它。** 在另一个程序中修改文件时，如果它还开在 Zettlr（Linux）里，屏幕上会一直显示旧文本，直到重新打开；一位用户说，这种情况下 Zettlr 会“总是崩溃”。"
+      "h": "68b4752ccd30",
+      "t": "**可以，而且很适合相互引用的笔记。** 一次搜索就能覆盖整个文件夹，并显示每个匹配处周围的文字。\n\nTypora 也能搜索文件夹。Zettlr 还增加了标签、相关笔记列表和写成 [[note name]] 的链接，你也可以打开 Obsidian 文件夹。\n\n**导出默认会移除已链接的笔记名称。** 句子里使用笔记名称的地方可能会留下空白。\n\n若要保留名称，请前往 Preferences → Import and Export → Internal links 并选择“Unlink internal links”。这样在导出 Word 和 HTML 时就会以纯文本保留笔记名称，而不是将其丢弃。\n\n**请先关闭文件，再在其他地方修改它。** 在另一个程序中修改文件时，如果它还开在 Zettlr（Linux）里，屏幕上会一直显示旧文本，直到重新打开，一位用户说，这种情况下 Zettlr 会“总是崩溃”。"
     },
     "rev:zettlr:story:notes-in-zettlr.img[0].alt": {
       "h": "82f38e67c792",
@@ -261,8 +261,8 @@
       "t": "开始写长篇草稿前，我需要做哪些设置？"
     },
     "rev:zettlr:story:learning-zettlr.body": {
-      "h": "fcc1e5216650",
-      "t": "**先打开自动保存。** 默认是关闭的，在 Linux 上我们两次在强制退出 Zettlr 时丢失了新写的一句话。\n\n我们使用时它没有自己崩溃。一位 Mac 用户报告，在 4.7 和 4.8 版本中崩溃了九次，有些在打开应用 15 分钟内就发生了。\n\n最后两次在 2026 年 10 月，发生在撰写一个包含约 300 张图片的章节时。该报告仍处于开放状态。\n\n网页、Word 文档或简单的 PDF 不需要额外软件。\n\n对于排版像印刷论文那样的 PDF，你通常需要一个名为 LaTeX 的免费程序。"
+      "h": "025cf0e8c08c",
+      "t": "**先打开自动保存。**默认是关闭的，因此在 Linux 上强制退出会丢失未保存的编辑。\n\n一位 Mac 用户报告，在 4.7 和 4.8 版本中崩溃了九次，有些在打开应用 15 分钟内就发生了。\n\n最后两次在 2026 年 10 月，发生在撰写一个包含约 300 张图片的章节时。该报告仍处于开放状态。\n\n网页、Word 文档或简单的 PDF 不需要额外软件。\n\n对于排版像印刷论文那样的 PDF，你通常需要一个名为 LaTeX 的免费程序。"
     },
     "rev:zettlr:story:learning-zettlr.img[0].alt": {
       "h": "73aebc2b5b4d",
@@ -405,8 +405,8 @@
       "t": "Zettlr 可以独立生成简单的 PDF。通常需要 LaTeX 才能进行适合打印的排版。"
     },
     "rev:zettlr:note:themes": {
-      "h": "3e4e2084e841",
-      "t": "我们在 Linux 上试用了深色模式、Bielefeld 主题和自定义样式规则。"
+      "h": "a1e9a9f838bf",
+      "t": "Zettlr 提供浅色和深色模式、内置主题以及自定义 CSS 规则。"
     },
     "rev:zettlr:note:phone": {
       "h": "948c037d1eb0",

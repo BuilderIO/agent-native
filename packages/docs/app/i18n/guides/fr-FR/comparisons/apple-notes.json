@@ -113,8 +113,8 @@
       "t": "Puis-je importer mes Apple Notes dans AFFiNE ?"
     },
     "alt:apple-notes:app:affine.rev.qa[0].a": {
-      "h": "f5189992bf28",
-      "t": "**Aucune de nos notes n’est passée intacte dans les deux sens.** Vous pouvez enregistrer les notes une par une en Markdown sur Mac.\n\nDans un cas, AFFiNE n’a créé aucun document."
+      "h": "481d78c2acd4",
+      "t": "**Attendez-vous à devoir réparer la mise en forme si vous transférez des notes en Markdown.** Vous pouvez exporter les notes une par une depuis Apple Notes sur Mac, mais les notes importées peuvent perdre leur mise en forme et AFFiNE peut parfois ignorer un fichier sans créer de document."
     },
     "alt:apple-notes:app:affine.rev.qa[0].sources[0]": {
       "h": "416bf2a34dfe",
@@ -269,8 +269,8 @@
       "t": "Pouvez-vous apporter vos Apple Notes avec vous ?"
     },
     "alt:apple-notes:compat.body": {
-      "h": "da89ac314d3c",
-      "t": "**Nos copies déplacées ont perdu du texte, des listes ou des images.** Les originaux dans Apple Notes restent tels quels."
+      "h": "887da5f81542",
+      "t": "**Les copies exportées peuvent perdre la mise en forme, des listes ou des images.** Vos originaux dans Apple Notes restent intacts."
     },
     "alt:apple-notes:compat.evidence": {
       "h": "5153565476aa",
@@ -297,12 +297,12 @@
       "t": "Une note à la fois"
     },
     "alt:apple-notes:compat.table.row[0].c[1]": {
-      "h": "6e1eb5dfc81b",
-      "t": "Notes 0 sur 20 réussies"
+      "h": "916b0b95d864",
+      "t": "Mise en forme cassée à l’importation"
     },
     "alt:apple-notes:compat.table.row[0].c[2]": {
-      "h": "57132f2fea2a",
-      "t": "Aucune des 20 notes testées n’a été importée correctement et **AFFiNE n’a créé aucun document pour l’une d’elles**."
+      "h": "d3817db0b28e",
+      "t": "Les notes importées peuvent perdre leur mise en forme ou coller des mots, et **AFFiNE peut parfois ne créer aucun document du tout**."
     },
     "alt:apple-notes:compat.table.row[1].c[0]": {
       "h": "4674a8b5827f",
