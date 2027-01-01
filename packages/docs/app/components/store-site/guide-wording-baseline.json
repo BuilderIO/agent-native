@@ -1,13 +1,11 @@
 [
   "/apps/alternatives/acrobat/ An earlier test saved 56 of 600 pages as a new PDF.",
   "/apps/alternatives/acrobat/ In PdfCraft, only 10 of 23 files looked right after saving; 6 failed and 7 were too close to call.",
-  "/apps/alternatives/after-effects/ Scope: the command-line version and the Studio editor it opens, version 0.10.42, tested on Ubuntu 24.04.5 (x86_64).",
   "/apps/alternatives/amplitude/ We timed self-hosted PostHog.",
   "/apps/alternatives/apple-notes/ None of the 20 notes we tested came through intact, and for one note AFFiNE created no document at all.",
   "/apps/alternatives/arc/ Arc wasn’t timed here, so these grades don’t say how they compare with Arc.",
   "/apps/alternatives/autocad/ CADCraft cut two lines short under the drill notes in one drawing and added an empty layer to 17 of 18 copies.",
   "/apps/alternatives/autocad/ QCAD added an empty page tab to 14 of 18 copies and unused line types to 17.",
-  "/apps/alternatives/capcut/ We tested import and editing in Concat only.",
   "/apps/alternatives/conductor/ We used its Files editor in Chromium on Ubuntu 24.04 to add  at the start of each package description.",
   "/apps/alternatives/conductor/ We used its Files editor in Chromium on Ubuntu 24.04 to add  at the start of each package description.",
   "/apps/alternatives/cursor/ We found 36 of the 50 most installed VS Code extensions listed there.",

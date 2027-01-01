@@ -109,8 +109,8 @@
       "t": "EffectCraft est une application gratuite et open source pour créer des titres, des animations graphiques et des effets visuels. **Les calques, les images clés et l’Éditeur de graphiques vous sembleront familiers** si vous connaissez After Effects."
     },
     "alt:after-effects:app:effectcraft.unique": {
-      "h": "f3281887a0bb",
-      "t": "**EffectCraft est la seule des deux applications gratuites qui ouvre les projets After Effects.** Le fait de relier à nouveau les clips manquants et d’enregistrer a supprimé des calques vidéo ou laissé des barres de couleur dans nos projets, donc les plans terminés doivent encore être rendus dans After Effects."
+      "h": "ac5ae1679ea3",
+      "t": "**EffectCraft est la seule des deux applications gratuites qui ouvre les projets After Effects.** Faites d’abord le rendu des plans terminés dans After Effects. Rétablir les liens dans EffectCraft risque d’endommager la vidéo à l’enregistrement."
     },
     "alt:after-effects:app:effectcraft.good": {
       "h": "2c7670166edd",
@@ -153,8 +153,8 @@
       "t": "**Il fonctionne là où After Effects ne fonctionne pas.** Une personne l’utilise parce que sa version de macOS est trop ancienne pour les versions récentes d’After Effects."
     },
     "alt:after-effects:app:effectcraft.rev.bad[0]": {
-      "h": "3b7b2d6c027c",
-      "t": "**Pour un MP4, ajoutez la composition à la file de rendu.** Nous avons choisi H.264 à 15 Mbps avec la mise en cache des images inactives désactivée. Les 300 images ont toutes été décodées."
+      "h": "3bc2d597cbdf",
+      "t": "**Essayez d’abord un court export MP4.** Sur Mac, choisissez H.264 dans la file de rendu et désactivez le cache des images au repos."
     },
     "alt:after-effects:app:effectcraft.rev.bad[1]": {
       "h": "8db4fe722e51",
@@ -317,8 +317,8 @@
       "t": "Puis-je ouvrir mes anciens projets After Effects ?"
     },
     "alt:after-effects:compat.body": {
-      "h": "8d8714c3944e",
-      "t": "**Si vous voulez seulement modifier un titre, ne touchez pas aux clips manquants**, enregistrez une copie et ouvrez-la sur l’ordinateur où After Effects trouve déjà les clips d’origine. Les titres en Arial peuvent sembler légèrement plus larges dans EffectCraft que dans After Effects, mais Arial a bien été conservé dans les fichiers enregistrés."
+      "h": "6b2cb12cec34",
+      "t": "**Enregistrez une copie** et ouvrez-la sur l’ordinateur où After Effects trouve les clips d’origine. Les titres en Arial peuvent sembler légèrement plus larges dans EffectCraft que dans After Effects, mais Arial a bien été conservé dans les fichiers enregistrés."
     },
     "alt:after-effects:compat.evidence": {
       "h": "ef7f5d1c3c74",
@@ -329,8 +329,8 @@
       "t": "Aucune des deux applications gratuites ne transfère proprement les projets vidéo terminés ; rendez d’abord les plans terminés dans After Effects."
     },
     "alt:after-effects:compat.table.caption": {
-      "h": "1da021f2ba39",
-      "t": "Ne pas toucher aux clips manquants lors d'une petite modification de titre ou d'image clé a conservé les séquences intactes dans nos 20 projets, de retour dans After Effects."
+      "h": "2d11073c100d",
+      "t": "Pour modifier un titre, laissez les clips manquants tels quels. Les 20 projets ont ainsi conservé leur vidéo."
     },
     "alt:after-effects:compat.table.col[0]": {
       "h": "c64fbb824e5b",
@@ -345,8 +345,8 @@
       "t": "13 sur 16 correspondaient à l’ouverture"
     },
     "alt:after-effects:compat.table.row[0].c[1]": {
-      "h": "9009208bc20a",
-      "t": "Les projets s’ouvrent, même si certains diffèrent et si les clips vidéo doivent être reliés à nouveau ; enregistrer après le relinkage a **supprimé des calques vidéo ou laissé After Effects afficher des barres de couleur dans nos projets**. Lorsque After Effects affichait des barres de couleur, placer les clips dans le même dossier que le projet a ramené la vidéo dans l’unique projet essayé."
+      "h": "37171d9e4f0f",
+      "t": "**Relier les clips manquants puis enregistrer peut supprimer des calques vidéo ou laisser des barres de couleur.** Si des barres apparaissent dans After Effects, placez les clips dans le dossier du projet."
     },
     "alt:after-effects:compat.table.row[1].c[0]": {
       "h": "d6b2879e9da5",
@@ -413,8 +413,8 @@
       "t": "HyperFrames montre comment révéler un dégradé dans la forme des lettres à l’aide du code. Nous n’avons pas pu confirmer qu’il est possible d’utiliser une autre piste vidéo comme masque."
     },
     "cmp:after-effects:row:mp4.note": {
-      "h": "720ff06714d6",
-      "t": "Testez d’abord un export court. EffectCraft 0.26.0 a exporté un MP4 1080p de 12 secondes dans Chrome sur Mac. Trois tentatives précédentes ont échoué. HyperFrames a généré des MP4 en ligne de commande. Son éditeur Mac n’a pas réussi à trouver ou télécharger Chrome lors de notre test précédent."
+      "h": "b54b0525c1e5",
+      "t": "Essayez un court export avant de choisir. Sur Mac, l’export MP4 peut échouer dans EffectCraft. Si HyperFrames ne trouve pas Chrome, essayez la ligne de commande."
     },
     "cmp:after-effects:row:nesting.note": {
       "h": "202d2ab3d83f",
@@ -433,8 +433,8 @@
       "t": "Cette option est désactivée dans HyperFrames jusqu’à ce que vous l’activiez."
     },
     "cmp:after-effects:row:open-aep.note": {
-      "h": "fe87d52e1319",
-      "t": "EffectCraft les ouvre et liste ce qu’il ne prend pas en charge, même si certains différaient à l’ouverture et si le relinkage vidéo a cassé nos 20 projets enregistrés. HyperFrames ne peut pas ouvrir les fichiers .aep, donc rendez les plans terminés ou reconstruisez l’animation."
+      "h": "bb241ada0c0a",
+      "t": "EffectCraft ouvre les projets After Effects, mais relier les clips manquants puis enregistrer peut endommager la vidéo. HyperFrames ne peut pas ouvrir les fichiers .aep, donc rendez les plans terminés ou reconstruisez l’animation."
     },
     "cmp:after-effects:row:plug-ins.note": {
       "h": "5ef2ca8f2b1f",
@@ -513,8 +513,8 @@
       "t": "Puis-je envoyer un projet EffectCraft à quelqu’un qui utilise After Effects ?"
     },
     "cmp:after-effects:qa[1][1]": {
-      "h": "44d21c38e7d1",
-      "t": "**Pas en toute sécurité s’il contient de la vidéo.** Reconnecter les clips manquants et enregistrer a supprimé des calques vidéo ou laissé des barres de couleur dans nos 20 projets de retour dans After Effects.\n\nPour un changement portant seulement sur un titre, laisser les clips manquants tranquilles a conservé les vidéos dans les 20 projets."
+      "h": "eb58ac100024",
+      "t": "**Pas en toute sécurité s’il contient de la vidéo.** Si vous reliez les clips manquants puis enregistrez, des calques vidéo peuvent disparaître ou des barres de couleur apparaître dans After Effects.\n\nPour modifier un titre, laissez les clips manquants tels quels et enregistrez une copie."
     },
     "cmp:after-effects:qa[1][2]": {
       "h": "4626a8007a73",

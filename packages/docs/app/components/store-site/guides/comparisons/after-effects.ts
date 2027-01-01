@@ -94,7 +94,7 @@ export const afterEffects: GuideData = {
         name: "MP4 export",
         values: ["verified", "verified", "partial"],
         tested: [1],
-        note: "Test a short export first. EffectCraft 0.26.0 exported a 12-second 1080p MP4 in Chrome on a Mac. Three earlier attempts failed. HyperFrames made MP4s from the command line. Its Mac editor couldn’t find or download Chrome in our earlier test.",
+        note: "Try a short export before committing to either app. EffectCraft can fail to export an MP4 on Mac. If HyperFrames can’t find Chrome, try the command line.",
         sources: [
           "https://helpx.adobe.com/after-effects/desktop/render-and-export/export-h-264-from-the-after-effects/exporting-h264-from-the-after-effects-render-queue.html",
           "https://github.com/storytold/effectcraft/blob/c9339144c4ed1c5fc58292273b1c2c81c6116b58/crates/project/src/render_queue.rs#L518-L522",
@@ -149,7 +149,7 @@ export const afterEffects: GuideData = {
         id: "open-aep",
         name: "Opens After Effects projects",
         values: ["verified", "partial", "missing"],
-        note: "EffectCraft opens them and lists what it doesn’t support, though some differed on opening and relinking video broke all 20 of our saved projects. HyperFrames can’t open .aep files, so render finished shots or rebuild the animation.",
+        note: "EffectCraft opens After Effects projects, but reconnecting missing clips and saving can break the video. HyperFrames can’t open .aep files, so render finished shots or rebuild the animation.",
         sources: [
           "https://helpx.adobe.com/after-effects/desktop/work-with-projects/after-effects-projects/projects.html",
           "https://github.com/storytold/effectcraft/blob/main/docs/aep-import.md",
@@ -237,7 +237,7 @@ export const afterEffects: GuideData = {
     ],
     [
       "Can I send an EffectCraft project back to someone using After Effects?",
-      "**Not safely if it has video in it.** Reconnecting missing clips and saving dropped video layers or left color bars in all 20 of our projects back in After Effects.\n\nFor a title-only change, leaving the missing clips alone kept the videos in all 20 projects.",
+      "**Not safely if it has video in it.** Reconnecting missing clips and saving can strip out video layers or leave color bars in After Effects.\n\nFor a title change, leave missing clips alone and save a copy.",
       "What EffectCraft writes to an .aep",
       "https://github.com/storytold/effectcraft/blob/main/docs/aep-export.md",
     ],

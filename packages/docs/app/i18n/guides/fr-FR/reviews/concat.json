@@ -41,8 +41,8 @@
       "t": "**Une étiquette ne suivra pas quelqu’un toute seule.** CapCut peut le faire automatiquement, mais dans Concat, vous posez vous-même les images-clés de la position ou l’étiquette reste en place pendant que le sujet s’éloigne. Ne vous laissez pas tromper par le réglage Tracking sous Text, qui ne change que l’espace entre les lettres."
     },
     "rev:concat:takeaway": {
-      "h": "255a77d83c2e",
-      "t": "**Nous passerions à Concat pour corriger les sous-titres d’une voix off.** Concat vous permet de corriger les sous-titres, de mettre les mots à l’écran et de conserver un fichier de sous-titres séparé pour la version suivante.\n\n**Vérifiez votre mixage avant de partager.** Les trois prises ont été lues aux bons moments dans un export. Nous avons vérifié uniquement le minutage, sans écouter ni vérifier la synchronisation labiale.\n\n**Gardez CapCut si vous montez sur un iPhone, si vous comptez sur ses modèles pour téléphone, si vous avez besoin d’un suivi de mouvement automatique ou si vous partagez des projets modifiables avec d’autres utilisateurs de CapCut.**"
+      "h": "2a5ed6433ad3",
+      "t": "**Nous passerions à Concat pour corriger les sous-titres d’une voix off.** Concat vous permet de corriger les sous-titres, de mettre les mots à l’écran et de conserver un fichier de sous-titres séparé pour la version suivante.\n\n**Vérifiez votre mixage avant de partager.** Écoutez si la voix démarre en retard, surtout avec la réduction de bruit.\n\n**Gardez CapCut si vous montez sur un iPhone, si vous comptez sur ses modèles pour téléphone, si vous avez besoin d’un suivi de mouvement automatique ou si vous partagez des projets modifiables avec d’autres utilisateurs de CapCut.**"
     },
     "rev:concat:activity": {
       "h": "bc5306fae533",
@@ -65,8 +65,8 @@
       "t": "**Vous pouvez terminer une vidéo sans payer.** Vous n’avez pas besoin de compte. Notre export standard et un clip 4K de six secondes sont tous deux sortis sans filigrane visible. Sur Mac, CapCut peut générer des sous-titres gratuitement, mais exporter une vidéo avec eux peut nécessiter Pro."
     },
     "rev:concat:v.good[2]": {
-      "h": "4c3ef6532c0e",
-      "t": "**Déplacer un fichier ne signifie pas qu’il faut refaire le montage.** Concat signale les clips qui utilisent une vidéo que vous avez déplacée, et la retrouver une fois les reconnecte tous. Ils sont restés connectés après l’enregistrement et la réouverture du projet."
+      "h": "249b70107105",
+      "t": "**Déplacer un fichier ne signifie pas qu’il faut refaire le montage.** Concat signale les clips qui utilisent une vidéo que vous avez déplacée, et la retrouver une fois les reconnecte tous."
     },
     "rev:concat:v.bad[0]": {
       "h": "6d98d602d7e6",
@@ -133,8 +133,8 @@
       "t": "Kevin MacLeod"
     },
     "rev:concat:method[0][0]": {
-      "h": "3e635d13ffd7",
-      "t": "Nous avons utilisé la fenêtre de Concat sur ordinateur sous Debian 13.7 Linux pour les modifications et les vérifications des fichiers. Nous avons essayé les sous-titres automatiques, les fichiers de sous-titres, les courbes de vitesse, les images clés, un fondu enchaîné et l’exportation verticale."
+      "h": "442832ea6039",
+      "t": "Nous avons utilisé la fenêtre de Concat sur ordinateur sous Debian 13.7 Linux pour les modifications et les vérifications des fichiers. Nous avons essayé les sous-titres automatiques, les fichiers de sous-titres, les courbes de vitesse, les images clés, un fondu enchaîné et l’exportation verticale.\n\nNous n’avons pas trouvé 10 projets CapCut publiés avec leurs médias originaux et l’autorisation de les réutiliser. Nous en avons créé 10 dans CapCut 10.0.0 avec nos propres séquences, sons et musiques synthétiques. Nous avons fixé les fichiers et les contrôles avant de les ouvrir dans Concat 0.2.14. Les 10 se sont ouverts et ont conservé notre montage après la suppression du clip du milieu, l’enregistrement et la réouverture. Sept ont réussi tous les contrôles. Deux titres modifiables sont devenus plus petits et plus gras, et une coupe nette a remplacé la transition Right Flick. Nous n’avons pas testé le renvoi des projets vers CapCut.\n\nNotre export vertical utilisait des photos animées. Dans un projet distinct, nous avons utilisé les outils MCP de Concat pour exporter une vidéo large avec une incrustation en mouvement. Nous n’avons pas exporté le même projet dans les deux formats ni essayé de vraies séquences filmées au téléphone.\n\nÀ l’aide des outils MCP de Concat, nous avons placé une vidéo plus petite dans le coin supérieur droit d’une autre. La disposition a résisté à la réouverture et les deux vidéos ont été lues dans le MP4 exporté. Nous n’avons pas testé de webcam en direct.\n\nEn dehors des dix projets notés, un montage a perdu un clip à double vitesse, des effets, des transitions, des fondus musicaux et le style du titre. Dans un autre, l’autocollant et le masque rectangulaire ont disparu. La taille et la position sont restées à leurs valeurs finales au lieu de changer pendant la lecture. Si vous supprimez un clip, vérifiez l’absence de vide avant d’exporter."
     },
     "rev:concat:method[1][0]": {
       "h": "2db52a5e62fd",
@@ -237,8 +237,8 @@
       "t": "Puis-je continuer à travailler sur un projet CapCut dans Concat ?"
     },
     "rev:concat:compat.body": {
-      "h": "c6ad3fd32a75",
-      "t": "Dans Concat, choisissez **File → Open project** et sélectionnez le dossier du projet lui-même. Choisir son dossier parent donne une erreur.\n\n**Comparez la timeline avec CapCut avant de supprimer quoi que ce soit.** En dehors des dix projets notés, un montage a perdu un clip à double vitesse, des effets, des transitions, des fondus musicaux et le style du titre. Dans un autre, l’autocollant et le masque rectangulaire ont disparu. La taille et la position sont restées à leurs valeurs finales au lieu de changer pendant la lecture. Si vous supprimez un clip, vérifiez l’absence de vide avant d’exporter."
+      "h": "d49556ebaf6f",
+      "t": "Dans Concat, choisissez **File → Open project** et sélectionnez le dossier du projet lui-même. Choisir son dossier parent donne une erreur.\n\n**Comparez la timeline avec CapCut avant de supprimer quoi que ce soit.** Vérifiez les plans accélérés, les autocollants, les masques et les fondus audio. Un zoom ou un panoramique peut rester figé en position finale. Si vous supprimez un clip, vérifiez l’absence de vide avant d’exporter."
     },
     "rev:concat:compat.evidence": {
       "h": "c2e260c1f9ba",
@@ -253,8 +253,8 @@
       "t": "Une vidéo terminée peut passer d’une application à l’autre, mais nous n’avons trouvé aucun moyen de renvoyer une timeline modifiable dans CapCut."
     },
     "rev:concat:compat.table.caption": {
-      "h": "e5cecd7ddea4",
-      "t": "Nous n’avons pas trouvé 10 projets CapCut publiés avec leurs médias originaux et l’autorisation de les réutiliser. Nous en avons créé 10 dans CapCut 10.0.0 avec nos propres séquences, sons et musiques synthétiques. Nous avons fixé les fichiers et les contrôles avant de les ouvrir dans Concat 0.2.14. Les 10 se sont ouverts et ont conservé notre montage après la suppression du clip du milieu, l’enregistrement et la réouverture. Sept ont réussi tous les contrôles. Deux titres modifiables sont devenus plus petits et plus gras, et une coupe nette a remplacé la transition Right Flick. Nous n’avons pas testé le renvoi des projets vers CapCut."
+      "h": "d55bde4ed7b0",
+      "t": "Avant de publier, vérifiez les titres et les transitions. Le texte peut devenir plus petit et plus gras, et une transition se changer en coupe franche."
     },
     "rev:concat:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -313,8 +313,8 @@
       "t": "Que devient votre montage quand vous modifiez la vitesse d’un clip ?"
     },
     "rev:concat:story:speed-curves.body": {
-      "h": "ba1d90d53939",
-      "t": "Lorsque nous avons changé la vitesse d’une voix off, ses sous-titres se sont déplacés avec l’audio sur la timeline. Nous n’avons pas vérifié le timing à l’oreille.\n\n**Accélérer un clip peut laisser un vide avant le suivant.** Vous devrez peut-être ramener le clip suivant à sa place en le glissant."
+      "h": "9c896f9c718d",
+      "t": "Quand vous accélérez la voix off, les sous-titres peuvent suivre. Réécoutez le passage pour vérifier le calage.\n\n**Accélérer un clip peut laisser un vide avant le suivant.** Vous devrez peut-être ramener le clip suivant à sa place en le glissant."
     },
     "rev:concat:story:speed-curves.img[0].alt": {
       "h": "e1fb65883fb8",
@@ -333,8 +333,8 @@
       "t": "Peut-on créer une vidéo pour TikTok et YouTube ?"
     },
     "rev:concat:story:vertical-video.body": {
-      "h": "feb5981c2b2f",
-      "t": "**Oui, mais attendez-vous à recadrer plan par plan.** Les clips larges et verticaux doivent être agrandis ou zoomés et déplacés par images clés pour éviter les barres noires et garder le sujet dans le cadre.\n\nNotre export vertical utilisait des photos animées. Dans un projet distinct, nous avons utilisé les outils MCP de Concat pour exporter une vidéo large avec une incrustation en mouvement. Nous n’avons pas exporté le même projet dans les deux formats ni essayé de vraies séquences filmées au téléphone."
+      "h": "fc904b05adfb",
+      "t": "**Oui, mais attendez-vous à recadrer plan par plan.** Les clips larges et verticaux doivent être agrandis ou zoomés et déplacés par images clés pour éviter les barres noires et garder le sujet dans le cadre."
     },
     "rev:concat:story:vertical-video.img[0].alt": {
       "h": "f5648d129376",
@@ -353,8 +353,8 @@
       "t": "Peut-on placer une image par-dessus sa vidéo dans Concat ?"
     },
     "rev:concat:story:background-removal.body": {
-      "h": "cf46b24c2c89",
-      "t": "**Oui, avec une photo ou une seconde vidéo.** Notre masque photo circulaire est resté en place après réouverture.\n\nÀ l’aide des outils MCP de Concat, nous avons placé une vidéo plus petite dans le coin supérieur droit d’une autre. La disposition a résisté à la réouverture et les deux vidéos ont été lues dans le MP4 exporté. Nous n’avons pas testé de webcam en direct.\n\n**Ne comptez pas sur Concat pour nettoyer un fond inégal.** L’incrustation couleur a laissé des traînées le long des bords sur un ciel inégal dans notre test, bien que nous ayons pu supprimer un fond vert dans un export séparé. Le détourage automatique a également isolé une personne."
+      "h": "4a2d24d3a449",
+      "t": "**Oui, avec une photo ou une seconde vidéo.** Vous pouvez placer une petite vidéo dans un coin ou recadrer une photo en cercle.\n\n**Pour des contours nets, éclairez uniformément un fond vert.** Un ciel irrégulier peut laisser des traînées."
     },
     "rev:concat:story:background-removal.img[0].alt": {
       "h": "3c84f964edc5",

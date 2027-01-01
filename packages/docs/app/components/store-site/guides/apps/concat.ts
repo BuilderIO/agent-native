@@ -21,7 +21,7 @@ export const concat: AppGuide = {
     good: [
       "**You can take your captions with you.** Fix mistakes in the caption list beside the video and export the corrected words and timings as an SRT file you can reuse outside Concat.",
       "**You can finish a video without paying.** You don’t need an account. Our standard export and a six-second 4K clip both came out without a visible watermark. On Mac, CapCut can generate captions for free, but exporting a video with them may require Pro.",
-      "**Moving a file doesn’t mean rebuilding the edit.** Concat flags the clips that use a video you’ve moved, and locating it once reconnects them all. They stayed connected after we saved and reopened.",
+      "**Moving a file doesn’t mean rebuilding the edit.** Concat flags the clips that use a video you’ve moved, and locating it once reconnects them all.",
     ],
     bad: [
       "**Subtitles can run past the last shot.** If an imported subtitle file is longer than your edit, the export keeps going over a black screen unless you delete the trailing lines.",
@@ -108,7 +108,7 @@ export const concat: AppGuide = {
       kind: "images",
       id: "speed-curves",
       heading: "What happens to your edit when you change a clip’s speed?",
-      body: "When we changed the speed of a voiceover, its captions moved with the audio on the timeline. We haven’t checked the timing by ear.\n\n**Speeding up a clip can leave a gap before the next one.** You may have to drag the next clip back into place.",
+      body: "Speed up a voiceover and the captions can move with it. Listen back to check the timing.\n\n**Speeding up a clip can leave a gap before the next one.** You may have to drag the next clip back into place.",
       images: [
         {
           label: "Concat, voiceover",
@@ -127,7 +127,7 @@ export const concat: AppGuide = {
       kind: "images",
       id: "vertical-video",
       heading: "Can you make one video for both TikTok and YouTube?",
-      body: "**Yes, but expect to reframe it shot by shot.** Wide and vertical clips need enlarging or keyframed zooming and panning to avoid black bars and keep the subject in view.\n\nOur vertical export used animated photos. In a separate project, we used Concat’s MCP tools to export a wide video with a moving inset. We haven’t exported the same project in both shapes or tried real phone footage.",
+      body: "**Yes, but expect to reframe it shot by shot.** Wide and vertical clips need enlarging or keyframed zooming and panning to avoid black bars and keep the subject in view.",
       images: [
         {
           label: "Concat, vertical crop",
@@ -146,7 +146,7 @@ export const concat: AppGuide = {
       kind: "images",
       id: "background-removal",
       heading: "Can you place a picture over your video in Concat?",
-      body: "**Yes, with a photo or a second video.** Our circular photo mask stayed in place after reopening.\n\nUsing Concat’s MCP tools, we put a smaller video in the top right corner of another one. The layout survived reopening, and both videos played in the exported MP4. We haven’t tested a live webcam.\n\n**Don’t count on Concat to clean up an uneven background.** Color keying left streaks along edges on an uneven sky in our test, though we could remove a green background in a separate export. Automatic cutout also isolated a person.",
+      body: "**Yes, with a photo or a second video.** You can put a smaller video in the corner or crop a photo to a circle.\n\n**For a clean edge, use an evenly lit green background.** An uneven sky can leave streaks.",
       images: [
         {
           label: "Concat, circular mask",
@@ -188,21 +188,21 @@ export const concat: AppGuide = {
         },
       ],
       caption:
-        "We couldn’t find 10 published CapCut projects with their original media and permission to reuse them. We made 10 in CapCut 10.0.0 with our own synthetic footage, sound and music. We fixed the files and checks before opening them in Concat 0.2.14. All 10 opened and kept our edit after we deleted the middle clip, saved and reopened. Seven passed every check. Two editable titles became smaller and heavier, and a hard cut replaced the Right Flick transition. We didn’t test sending projects back to CapCut.",
+        "Check titles and transitions before you publish. Text can turn smaller and heavier, and a hard cut can replace a transition.",
     },
-    body: "In Concat, choose **File → Open project** and select the project folder itself. Choosing its parent folder gives an error.\n\n**Compare the timeline with CapCut before deleting anything.** Outside the ten scored projects, one edit lost a double-speed clip, effects, transitions, music fades and title styling. In another, the sticker and rectangular mask disappeared. Size and position stayed at their final values instead of changing during playback. If you delete a clip, check for a gap before exporting.",
+    body: "In Concat, choose **File → Open project** and select the project folder itself. Choosing its parent folder gives an error.\n\n**Compare the timeline with CapCut before deleting anything.** Check for missing sped-up clips, stickers, masks and audio fades. A zoom or pan can freeze at its final position. If you delete a clip, check for a gap before exporting.",
     evidence: {
       label: "What Concat leaves out on import",
       href: "https://github.com/jub0t/Concat/blob/v0.2.14/src/crates/concat-host/src/capcut.rs#L90-L95",
     },
   },
   takeaway:
-    "**We’d switch to Concat to correct captions for a voiceover.** Concat lets you correct the captions, put the words on screen and keep a separate subtitle file for the next version.\n\n**Check your mix before sharing.** All three takes played at the right times in one export. We checked timing only, without listening or checking lip sync.\n\n**Keep CapCut if you edit on an iPhone, rely on its phone templates, need automatic motion tracking or share editable projects with other CapCut users.**",
+    "**We’d switch to Concat to correct captions for a voiceover.** Concat lets you correct the captions, put the words on screen and keep a separate subtitle file for the next version.\n\n**Check your mix before sharing.** Listen for speech that comes in late, especially with noise reduction on.\n\n**Keep CapCut if you edit on an iPhone, rely on its phone templates, need automatic motion tracking or share editable projects with other CapCut users.**",
   activity:
     "Concat first came out in August 2026. It had **a public release in September, October and November**, its first three full months. That’s a short history for a beta.",
   method: [
     [
-      "We used Concat’s desktop window on Debian 13.7 Linux for the edits and file checks. We tried automatic captions, subtitle files, speed curves, keyframes, a dissolve and vertical export.",
+      "We used Concat’s desktop window on Debian 13.7 Linux for the edits and file checks. We tried automatic captions, subtitle files, speed curves, keyframes, a dissolve and vertical export.\n\nWe couldn’t find 10 published CapCut projects with their original media and permission to reuse them. We made 10 in CapCut 10.0.0 with our own synthetic footage, sound and music. We fixed the files and checks before opening them in Concat 0.2.14. All 10 opened and kept our edit after we deleted the middle clip, saved and reopened. Seven passed every check. Two editable titles became smaller and heavier, and a hard cut replaced the Right Flick transition. We didn’t test sending projects back to CapCut.\n\nOur vertical export used animated photos. In a separate project, we used Concat’s MCP tools to export a wide video with a moving inset. We haven’t exported the same project in both shapes or tried real phone footage.\n\nUsing Concat’s MCP tools, we put a smaller video in the top right corner of another one. The layout survived reopening, and both videos played in the exported MP4. We haven’t tested a live webcam.\n\nOutside the ten scored projects, one edit lost a double-speed clip, effects, transitions, music fades and title styling. In another, the sticker and rectangular mask disappeared. Size and position stayed at their final values instead of changing during playback. If you delete a clip, check for a gap before exporting.",
     ],
     [
       "On a Mac we opened projects built by script, checked the template gallery and color wheels and exported a travel film. We used the makers’ documentation for the remaining features and for CapCut.",

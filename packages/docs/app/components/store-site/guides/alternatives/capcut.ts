@@ -157,8 +157,8 @@ export const capcutAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Subtitles can run past the last shot.** If an imported subtitle file is longer than your edit, the export can keep playing over a black screen.",
-          "**There are no ready-made templates.** You can build your own in Concat. Swapping in new footage kept the titles, dissolve and fixed clip from the original edit.",
-          "**There’s no current iPhone build.** Concat runs on Windows, Mac, Linux and Android, but iPhone builds stopped after 0.2.12.",
+          "**There are no ready-made templates.** You can build your own in Concat.",
+          "**There’s no current iPhone build.**",
         ],
         quotes: [
           {
@@ -280,7 +280,7 @@ export const capcutAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I hand a rough cut to someone using FilmCraft?",
-            a: "**Yes, a rough cut, but not its titles or color.** Cuts and media links came across in the short Kdenlive timeline we tried.\n\nTransitions turned into crossfades, titles came through empty and color adjustments were lost.",
+            a: "**Yes, a rough cut, but not its titles or color.** Check for transitions that turned into crossfades.",
             sources: [
               [
                 "Kdenlive’s timeline formats",
@@ -405,13 +405,13 @@ export const capcutAlternatives: AlternativesGuide = {
         intro:
           "FilmCraft suits **short videos you’ll finish yourself**. Its makers still call it an alpha, and timelines from other editors haven’t carried over cleanly.",
         good: [
-          "**Drag along the timeline and the picture follows.** In our test, FilmCraft’s web edition jumped around the edit sooner than Shotcut or Kdenlive. Exporting is slow: about two minutes for a one-minute video.",
-          "**Keep captions editable.** We corrected an imported subtitle and could still edit it after reopening the project. You can burn the words into the video or save a separate subtitle file.",
+          "**Finding a shot is quick in FilmCraft’s web edition.** Allow extra time to export the video.",
+          "**Keep captions editable.** You can burn the words into the video or save a separate subtitle file.",
         ],
         bad: [
-          "**Timelines from other editors lose clips or details.** FilmCraft couldn’t find the footage in any of the 12 timelines we exported from Premiere, and a Kdenlive timeline opened with empty titles, missing color adjustments and transitions turned into crossfades.",
+          "**Expect to replace every shot from Premiere by hand.** In a Kdenlive edit, check for missing titles, lost color adjustments and transitions that turned into crossfades.",
           "**Bring a caption file or type the words.** Automatic transcription is switched off in FilmCraft.",
-          "**XML and AAF exports can drop titles.** When we saved an edit from FilmCraft in either format and reopened it there, our title was gone.",
+          "**XML and AAF exports can drop titles.**",
         ],
         quotes: [
           {
@@ -449,7 +449,7 @@ export const capcutAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I open a Premiere Pro project directly?",
-            a: "**No.** FilmCraft couldn’t open our Premiere projects. If you export a timeline instead, check the titles. When we reopened its own OpenTimelineIO export, the video and audio came back with the title offline.",
+            a: "**No.** Even if you export a timeline from Premiere, FilmCraft can lose the links to all your clips.",
             sources: [
               [
                 "FilmCraft 0.21.1 project support",
@@ -477,7 +477,7 @@ export const capcutAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "7 of 10 passed" },
             { status: "verified", text: "Imports and retimes" },
-            "In Concat, choose File → Open project and select the project folder itself. Compare the timeline with CapCut before deleting anything. Outside the ten scored projects, one edit lost a double-speed clip, effects, transitions, music fades and title styling. In another, the sticker and rectangular mask disappeared. Size and position stayed at their final values instead of changing during playback.",
+            "In Concat, choose File → Open project and select the project folder itself. Compare the timeline with CapCut before deleting anything. Check for missing sped-up clips, stickers, masks and audio fades. A zoom or pan can freeze at its final position.",
           ],
         },
         {
@@ -513,7 +513,7 @@ export const capcutAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "We couldn’t find 10 published CapCut projects with their original media and permission to reuse them. We made 10 in CapCut 10.0.0 with our own synthetic footage, sound and music. We fixed the files and checks before opening them in Concat 0.2.14. All 10 opened and kept our edit after we deleted the middle clip, saved and reopened. Seven passed every check. Two editable titles became smaller and heavier, and a hard cut replaced the Right Flick transition. We didn’t test sending projects back to CapCut.",
+        "Check titles and transitions before you publish. Text can turn smaller and heavier, and a hard cut can replace a transition.",
     },
     body: "**Check that you can export an SRT before you switch.** On Mac, CapCut may require Pro to save the file. Check it for missing text overlays and imported captions before you move to another editor.\n\n**CapCut’s music license restricts reuse outside CapCut and TikTok.** Standard Sounds are limited to personal, noncommercial use, and Commercial Sounds need separate permission for other platforms, including YouTube.",
     evidence: {
