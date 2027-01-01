@@ -61,8 +61,8 @@
       "t": "¿Cuánto detalle perderá una foto más pequeña? **Squoosh** te permite revisar los bordes junto al original antes de guardar."
     },
     "rev:squoosh:v.good[0]": {
-      "h": "46df0738eaa8",
-      "t": "**Comprueba qué se pierde antes de guardar.** Ajusta la calidad y fíjate si aparecen bordes pixelados. Con los ajustes que elegimos, TinyPNG generó los JPEG más pequeños. MAZANOKE fue la más rápida, pero generó los más grandes."
+      "h": "2ad38deae2f1",
+      "t": "**Mira lo que pierdes antes de guardar.** Ajusta la calidad y vigila los bordes pixelados. Si solo te importa el JPEG más pequeño, TinyPNG lo superó con los ajustes que elegimos."
     },
     "rev:squoosh:v.good[1]": {
       "h": "d5fb294957f7",
@@ -81,8 +81,8 @@
       "t": "**Elige OxiPNG o WebP para conservar la transparencia.** TinyPNG mantiene el formato PNG original, mientras que al guardar como JPEG en Squoosh se pierde el fondo transparente."
     },
     "rev:squoosh:v.bad[2]": {
-      "h": "244295fddbdc",
-      "t": "**Algunos codificadores requieren paciencia con archivos grandes.** OxiPNG se quedó bloqueado con una foto muy grande en nuestra prueba y un usuario de Android informó de un error de memoria al cambiar a AVIF."
+      "h": "7a7364c3bcf8",
+      "t": "**Las fotos muy grandes pueden quedarse atascadas.** OxiPNG todavía no había terminado una de las nuestras tras tres minutos, y un usuario de Android se quedó sin memoria al cambiar a AVIF. Si OxiPNG se atasca, prueba Browser PNG."
     },
     "rev:squoosh:slides[0].alt": {
       "h": "0bc30fa99214",

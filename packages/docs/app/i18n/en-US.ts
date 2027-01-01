@@ -4884,7 +4884,7 @@ const enUS = {
     separateTests:
       "{{shared}} appears in two comparisons. Its grade comes from the {{other}} test. {{extra}}’s grade comes from a separate test against {{shared}}.",
     timedVersion:
-      "We timed {{app}} {{timed}}. We haven’t timed {{checked}}, the version used for most checks on this page.",
+      "The {{app}} times are for {{timed}}. We haven’t timed {{checked}}, the version most of this page covers.",
     timedMacDocs:
       "We timed {{app}} {{timed}} on a Mac. Most other checks on this page come from its {{checked}} documentation.",
     lightroomClassicTimed:
@@ -5257,7 +5257,7 @@ const enUS = {
     omegaOriginal: "Original",
     omegaPhotoCraftMac: "PhotoCraft for Mac",
     templateMethod:
-      "We used free Photoshop templates from two design sites with PhotoCraft’s web edition, version 0.24.6, and Compositor 1.9.5. We compared how each template looked in the app and in Photoshop. Then we made one edit in the app, saved a PSD and compared it in Photoshop with the same edit made there. A script checked that each edit was there. Two AI reviewers compared the pictures without knowing which app made them. When they disagreed, a third one decided. We’d planned 20 templates, but only 19 passed our checks. One download was larger than our usual 100 MB limit. After others had dropped out, we raised the limit to 250 MB to include it. Main problems in the templates that failed in PhotoCraft: texture, shine or shading that was missing or flatter when the file opened (3). In all three, the saved copy looked right in Photoshop. Main problems in the templates that failed in Compositor: texture, light or shading that was missing or flatter (7) and clearly different colors (2).",
+      "The templates are free Photoshop files from two design sites. The apps were PhotoCraft’s web edition 0.24.6 and Compositor 1.9.5. We compared how each template looked in the app and in Photoshop. Then we made one edit in the app, saved a PSD and compared it in Photoshop with the same edit made there. A script checked that each edit was there. Two AI reviewers compared the pictures without knowing which app made them. When they disagreed, a third one decided. We’d planned 20 templates, but only 19 passed our checks. One download was larger than our usual 100 MB limit. After others had dropped out, we raised the limit to 250 MB to include it. Main problems in the templates that failed in PhotoCraft: texture, shine or shading that was missing or flatter when the file opened (3). In all three, the saved copy looked right in Photoshop. Main problems in the templates that failed in Compositor: texture, light or shading that was missing or flatter (7) and clearly different colors (2).",
     gradeLabel:
       "PhotoCraft passed 17 of the 22 files eligible for comparison. Compositor passed nine. Five of those nine came back less editable: a color adjustment was dropped, or Smart Objects, shapes or fill layers became plain pixels. These {{total}} small sample files don’t count toward a grade.",
     soloGrade:

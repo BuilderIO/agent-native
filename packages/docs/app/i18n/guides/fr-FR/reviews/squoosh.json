@@ -61,8 +61,8 @@
       "t": "Combien de détail une photo plus petite perdra-t-elle ? **Squoosh** vous laisse vérifier les bords par rapport à l'original avant l'enregistrement."
     },
     "rev:squoosh:v.good[0]": {
-      "h": "46df0738eaa8",
-      "t": "**Voyez ce que vous perdez avant d’enregistrer.** Ajustez la qualité et repérez les contours pixélisés. Avec les réglages que nous avons choisis, TinyPNG a produit les JPEG les plus petits. MAZANOKE a été le plus rapide, mais a produit les plus volumineux."
+      "h": "2ad38deae2f1",
+      "t": "**Voyez ce que vous perdez avant d’enregistrer.** Ajustez la qualité et surveillez les contours en blocs. Si seul le plus petit JPEG compte pour vous, TinyPNG l’a battu avec les réglages que nous avons choisis."
     },
     "rev:squoosh:v.good[1]": {
       "h": "d5fb294957f7",
@@ -81,8 +81,8 @@
       "t": "**Choisissez OxiPNG ou WebP pour conserver la transparence.** TinyPNG conserve le format PNG d’origine, tandis qu’un enregistrement en JPEG dans Squoosh supprime l’arrière-plan transparent."
     },
     "rev:squoosh:v.bad[2]": {
-      "h": "244295fddbdc",
-      "t": "**Les fichiers volumineux demandent parfois de la patience avec certains encodeurs.** OxiPNG s’est bloqué sur une très grande photo lors de notre test, et un utilisateur Android a signalé une erreur de mémoire en passant à AVIF."
+      "h": "7a7364c3bcf8",
+      "t": "**Les très grandes photos peuvent se bloquer.** OxiPNG n’avait toujours pas terminé l’une des nôtres après trois minutes, et un utilisateur Android a manqué de mémoire en passant à AVIF. Si OxiPNG se bloque, essayez Browser PNG."
     },
     "rev:squoosh:slides[0].alt": {
       "h": "0bc30fa99214",

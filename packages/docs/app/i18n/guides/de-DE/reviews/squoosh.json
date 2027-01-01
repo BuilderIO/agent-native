@@ -61,8 +61,8 @@
       "t": "Wie viel Detail verliert ein kleineres Foto? **Squoosh** lässt dich die Kanten vor dem Speichern mit dem Original vergleichen."
     },
     "rev:squoosh:v.good[0]": {
-      "h": "46df0738eaa8",
-      "t": "**Sehen Sie vor dem Speichern, was verloren geht.** Passen Sie die Qualität an und achten Sie auf blockige Kanten. Bei den von uns gewählten Einstellungen erzeugte TinyPNG die kleinsten JPEGs. MAZANOKE war am schnellsten, erzeugte aber die größten."
+      "h": "2ad38deae2f1",
+      "t": "**Sehen Sie, was Sie verlieren, bevor Sie speichern.** Passen Sie die Qualität an und achten Sie auf blockige Kanten. Wenn Ihnen nur das kleinste JPEG wichtig ist: TinyPNG schlug es mit den von uns gewählten Einstellungen."
     },
     "rev:squoosh:v.good[1]": {
       "h": "d5fb294957f7",
@@ -81,8 +81,8 @@
       "t": "**Wählen Sie OxiPNG oder WebP, um Transparenz zu erhalten.** TinyPNG behält das ursprüngliche PNG-Format bei. Wenn Sie in Squoosh als JPEG speichern, geht der transparente Hintergrund verloren."
     },
     "rev:squoosh:v.bad[2]": {
-      "h": "244295fddbdc",
-      "t": "**Bei manchen Encodern brauchen große Dateien Geduld.** OxiPNG blieb in unserem Test bei einem sehr großen Foto hängen. Ein Android-Nutzer berichtete außerdem von einem Speicherfehler beim Wechsel zu AVIF."
+      "h": "7a7364c3bcf8",
+      "t": "**Sehr große Fotos können steckenbleiben.** OxiPNG war nach drei Minuten mit einem unserer Fotos immer noch nicht fertig, und einem Android-Nutzer ging beim Wechsel zu AVIF der Speicher aus. Wenn OxiPNG steckenbleibt, probieren Sie Browser PNG aus."
     },
     "rev:squoosh:slides[0].alt": {
       "h": "0bc30fa99214",

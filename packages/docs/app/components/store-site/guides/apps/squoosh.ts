@@ -27,14 +27,14 @@ export const squoosh: AppGuide = {
     intro:
       "How much detail will a smaller photo lose? **Squoosh** lets you check the edges against the original before saving.",
     good: [
-      "**See what you lose before saving.** Adjust quality and watch for blocky edges. With the settings we chose, TinyPNG made the smallest JPEGs. MAZANOKE was fastest but made the largest.",
+      "**See what you lose before saving.** Adjust the quality and watch for blocky edges. If you only care about the smallest JPEG, TinyPNG beat it with the settings we chose.",
       "**Your pictures stay on your computer.** Squoosh reports file sizes to Google Analytics, while TinyPNG can keep uploaded pictures for up to 48 hours.",
       "**Resize and compare modern formats in one view.** Switch between MozJPEG, OxiPNG, WebP, AVIF and beta JPEG XL without TinyPNG’s 5 MB free file limit.",
     ],
     bad: [
       "**Squoosh takes one picture at a time and forgets your settings on the next file.** The free Agent-Native batch mod saves only JPEGs.",
       "**Choose OxiPNG or WebP for transparency.** TinyPNG keeps a PNG in its original format, while saving as JPEG in Squoosh loses the transparent background.",
-      "**Large files need patience in some encoders.** OxiPNG stalled on a very large photo in our test, and one Android user reported a memory error switching to AVIF.",
+      "**Very large photos can get stuck.** OxiPNG still hadn’t finished one of ours after three minutes, and one Android user ran out of memory switching to AVIF. If OxiPNG stalls, try Browser PNG.",
     ],
   },
   edition: "Reviewed December 2026",

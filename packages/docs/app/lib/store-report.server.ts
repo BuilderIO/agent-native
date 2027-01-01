@@ -391,7 +391,7 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
     return {
       source: "excel",
       replacesSourceNote: true,
-      note: "GridCraft’s speed grade comes from our test against Excel. It covers opening, pasting and saving in GridCraft’s web edition, and leaves out recalculating, filtering, sorting and PivotTables. The GridCraft times below are from a different test and don’t change that grade.",
+      note: "GridCraft’s speed grade compares it with Excel, not Google Sheets. It covers opening, pasting and saving in GridCraft’s web edition, and leaves out recalculating, filtering, sorting and PivotTables. The GridCraft times below are from a different test and don’t change that grade.",
     };
 }
 

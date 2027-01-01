@@ -61,8 +61,8 @@
       "t": "照片变小会丢失多少细节？**Squoosh** 让您在保存前拿边缘和原图对照检查。"
     },
     "rev:squoosh:v.good[0]": {
-      "h": "46df0738eaa8",
-      "t": "**保存前先看看画质损失。** 调整画质并留意是否出现块状边缘。在我们选择的设置下，TinyPNG 生成的 JPEG 体积最小。MAZANOKE 速度最快，但生成的文件体积最大。"
+      "h": "2ad38deae2f1",
+      "t": "**保存前看看你会失去什么。**调整画质，留意块状边缘。如果你只在乎最小的 JPEG，用我们选的设置时 TinyPNG 赢了。"
     },
     "rev:squoosh:v.good[1]": {
       "h": "d5fb294957f7",
@@ -81,8 +81,8 @@
       "t": "**需要保留透明背景时，请选择 OxiPNG 或 WebP。**TinyPNG 会让 PNG 保持原格式，而在 Squoosh 中另存为 JPEG 会丢失透明背景。"
     },
     "rev:squoosh:v.bad[2]": {
-      "h": "244295fddbdc",
-      "t": "**使用某些编码器处理大文件需要耐心。**我们的测试中，OxiPNG 处理一张超大照片时卡住了；一位 Android 用户也报告称，切换到 AVIF 时遇到了内存错误。"
+      "h": "7a7364c3bcf8",
+      "t": "**非常大的照片可能会卡住。**OxiPNG 在三分钟后仍未处理完我们的一张照片，一位 Android 用户在切换到 AVIF 时内存耗尽。如果 OxiPNG 卡住了，可以试试 Browser PNG。"
     },
     "rev:squoosh:slides[0].alt": {
       "h": "0bc30fa99214",

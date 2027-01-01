@@ -97,8 +97,8 @@
       "t": "Photoshop은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다."
     },
     "rev:compositor:method[1][0]": {
-      "h": "642d5e7ac61a",
-      "t": "PhotoCraft는 저희가 시도한 작은 샘플 두 개 모두에서 Smart Object를 유지했습니다."
+      "h": "31a4017ed98d",
+      "t": "PhotoCraft는 저희가 시도한 작은 샘플 두 개 모두에서 Smart Objects를 유지했습니다. Mac용 Compositor 2.2.1에서는 파일을 저장하고 종료한 뒤 다시 열었을 때도 Gaussian Blur 필터 레이어를 편집할 수 있었습니다."
     },
     "rev:compositor:method[2][0]": {
       "h": "9752c70f88af",
@@ -113,8 +113,8 @@
       "t": "두 디자인 사이트의 무료 Photoshop 템플릿을 PhotoCraft 웹 버전 0.24.6과 Compositor 1.9.5에서 사용했습니다. 각 템플릿이 앱과 Photoshop에서 어떻게 보이는지 비교했습니다. 그런 다음 앱에서 한 번 수정하고 PSD로 저장한 뒤 Photoshop에서 열어 Photoshop에서 같은 수정을 한 결과와 비교했습니다. 스크립트로 수정 사항이 반영됐는지 확인했습니다. AI 검토자 2명은 어떤 앱으로 만들었는지 모르는 상태에서 이미지를 비교했습니다. 의견이 다르면 세 번째 검토자가 판정했습니다. 템플릿 20개를 사용할 계획이었지만 테스트 조건에 맞는 것은 19개였습니다. 다운로드 파일 하나가 평소 제한인 100 MB보다 컸습니다. 다른 파일들이 제외된 뒤 제한을 250 MB로 높여 포함했습니다. Compositor에서 문제가 생긴 템플릿의 주요 원인은 사라지거나 밋밋해진 질감, 빛 또는 음영(7개)과 눈에 띄게 달라진 색상(2개)이었습니다."
     },
     "rev:compositor:method[5][0]": {
-      "h": "13bf3a279762",
-      "t": "작은 샘플 파일은 등급에 반영하지 않습니다. Compositor는 샘플 PSD 26개 중 23개를 열었습니다. 열리지 않은 32비트 파일 3개와 아트보드 1개는 제외했습니다. 비교한 22개 가운데 Compositor에서 제대로 보인 파일은 10개였습니다. 이 10개에 빈 레이어를 추가하고 PSD로 내보냈습니다. 스크립트로 Photoshop에서 다시 열었습니다. 수정 사항을 포함해 9개는 여전히 제대로 보였지만, 그중 5개는 편집하기 어려워졌습니다. 색상 채널마다 0부터 255까지의 척도에서 최대 8단계 차이까지 허용했습니다."
+      "h": "a06686ed912c",
+      "t": "템플릿 테스트에서는 19개 중 10개가 통과했습니다.\n\n작은 샘플 파일은 등급에 반영하지 않습니다. Compositor는 샘플 PSD 26개 중 23개를 열었습니다. 열지 못한 32비트 파일 3개와 아트보드 1개는 제외했습니다. 비교한 22개 가운데 Compositor에서 제대로 보인 것은 10개였습니다. 그 10개에 빈 레이어를 추가하고 PSD로 내보냈습니다. 스크립트로 Photoshop에서 다시 열었습니다. 편집 내용을 포함해 9개는 여전히 제대로 보였지만, 그중 5개는 편집하기 더 어려워졌습니다. 색상 채널마다 0부터 255까지의 척도에서 최대 8단계 차이까지 허용했습니다."
     },
     "rev:compositor:compat.heading": {
       "h": "b3f2789b3fa8",
@@ -137,8 +137,8 @@
       "t": "**PSD는 제대로 보이는 것처럼 보여도 편집 가능한 레이어를 잃을 수 있습니다.** Compositor 자체 프로젝트 형식은 type을 편집 가능한 상태로 유지합니다."
     },
     "rev:compositor:compat.table.caption": {
-      "h": "0a0bf2aa3b9c",
-      "t": "작은 PSD 파일 22개는 각각 Photoshop 기능 하나만 따로 확인할 수 있도록 구성했습니다. 원본 26개 중 32비트 파일 3개와 아트보드 1개는 제외했습니다."
+      "h": "20e7f6e310cc",
+      "t": "각 작은 샘플 PSD는 Photoshop 기능 하나만을 테스트합니다."
     },
     "rev:compositor:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -149,28 +149,28 @@
       "t": "예상되는 결과"
     },
     "rev:compositor:compat.table.row[0].c[0]": {
-      "h": "7037899c0741",
-      "t": "19개 중 10개 통과"
+      "h": "69420197e01e",
+      "t": "약 절반이 제대로 보였습니다"
     },
     "rev:compositor:compat.table.row[0].c[1]": {
-      "h": "5cc0634f7def",
-      "t": "**일곱 개 템플릿은 질감이나 음영을 잃었고** 두 개는 색상이 바뀌었습니다. 19개 중 10개는 두 앱 모두에서 외관과 편집 내용이 그대로 유지됐습니다."
+      "h": "39a409d3aec7",
+      "t": "나머지의 대부분은 **질감이나 음영을 잃었고**, 몇 개는 색상이 바뀌었습니다. 제대로 보인 파일은 Photoshop으로 돌아와도 저희의 편집 내용을 유지했습니다."
     },
     "rev:compositor:compat.table.row[1].c[0]": {
-      "h": "997503d55a90",
-      "t": "22개 중 10개가 제대로 보임"
+      "h": "1498007426e2",
+      "t": "절반 미만이 제대로 보였습니다"
     },
     "rev:compositor:compat.table.row[1].c[1]": {
       "h": "d2be943d7419",
       "t": "**일부 조정은 효과가 없었습니다.** Compositor는 Brightness/Contrast, Exposure, Invert, Threshold 레이어를 건너뛰었고, Curves는 눈에 띄는 차이를 만들지 않았습니다."
     },
     "rev:compositor:compat.table.row[2].c[0]": {
-      "h": "d3405af2f065",
-      "t": "10개 중 9개가 제대로 보임"
+      "h": "46fe953ce3f6",
+      "t": "거의 대부분이 제대로 보였습니다"
     },
     "rev:compositor:compat.table.row[2].c[1]": {
-      "h": "ddaeb00b6d86",
-      "t": "Photoshop에서 제대로 보였던 사본 아홉 개 중 다섯 개는 빈 레이어만 더했는데도 편집이 더 어려웠습니다. 별도의 포스터에서는 Compositor가 **글자를 픽셀로 바꿨습니다**."
+      "h": "b7551e8b139f",
+      "t": "제대로 보이는 것과 편집 가능한 상태로 남는 것은 다릅니다. 그 사본의 약 절반은 빈 레이어만 더했는데도 Photoshop에서 편집하기 더 어려웠습니다. 별도의 포스터에서는 Compositor가 **글자를 픽셀로 바꿨습니다**."
     },
     "rev:compositor:compat.table.row[3].c[0]": {
       "h": "8cd8a2e671f9",
@@ -181,8 +181,8 @@
       "t": "프로젝트를 다시 열어도 제목과 레이어를 계속 편집할 수 있었습니다."
     },
     "rev:compositor:compat.table.row[4].c[0]": {
-      "h": "2f749ee83f42",
-      "t": "시도한 10개 파일 모두 열지 못함"
+      "h": "78b561e27de8",
+      "t": "열리지 않음"
     },
     "rev:compositor:compat.table.row[4].c[1]": {
       "h": "a9997fbb5ce1",
@@ -385,8 +385,8 @@
       "t": "Hacker News, 2024년 7월 8일"
     },
     "rev:compositor:note:open-psd": {
-      "h": "ab7a780f43a3",
-      "t": "Compositor는 샘플 PSD 26개 중 23개를 열었고, 32비트 파일 3개는 열지 못했습니다. 일부 색상 조정은 건너뛰었고, 나머지는 Photoshop과 다르게 표시했습니다."
+      "h": "b66690f42def",
+      "t": "Compositor는 PSD 대부분을 열지만 32비트 파일은 열지 못합니다. 저희 파일에서는 일부 색상 조정을 건너뛰었고, 나머지는 Photoshop과 다르게 표시했습니다."
     },
     "rev:compositor:note:masks": {
       "h": "a0236c4642f3",
@@ -397,8 +397,8 @@
       "t": "Compositor의 코드는 Curves 조정을 읽지만, 샘플 파일에서는 눈에 띄는 변화가 없었습니다. 내보낸 PSD에는 조정 레이어도 포함하지 않습니다."
     },
     "rev:compositor:note:smart-filters": {
-      "h": "cbbdae994797",
-      "t": "Mac용 Compositor 2.2.1에서 파일을 저장하고 종료한 뒤 다시 열었을 때도 Gaussian Blur 필터 레이어는 편집 가능한 상태로 유지되었습니다. 해당 필터만 시험해 보았습니다. 가져온 Photoshop Smart Objects는 픽셀 레이어가 됩니다."
+      "h": "e976ddc44f2a",
+      "t": "Gaussian Blur에는 나중에 다시 와서 바꿀 수 있습니다. 다른 필터는 시험해 보지 않았습니다. Photoshop에서 가져온 Smart Objects는 픽셀 레이어가 됩니다."
     },
     "rev:compositor:note:history": {
       "h": "ef4a7290d06a",

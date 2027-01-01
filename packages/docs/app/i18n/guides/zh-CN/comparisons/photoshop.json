@@ -213,8 +213,8 @@
       "t": "PhotoCraft 支持绘图板吗？"
     },
     "alt:photoshop:app:photocraft.rev.qa[1].a": {
-      "h": "a84325712bf8",
-      "t": "我们还没有试过平板，但 PhotoCraft 声称在 Mac、Windows 和 Linux 上支持压感。在 Windows 上，倾斜需要兼容的平板并启用 WinTab。\n\n一位 Windows 用户报告压感突然跳变，另一份报告称 0.24.6 版本中平板按键失效。"
+      "h": "cae81212e032",
+      "t": "我们没有试过平板，但 PhotoCraft 列出在 Mac、Windows 和 Linux 上支持压感。在 Windows 上，倾斜需要兼容的平板并启用 WinTab。\n\n一位 Windows 用户报告压感突然跳变，另一人的平板按键停止工作。"
     },
     "alt:photoshop:app:photocraft.rev.qa[1].sources[0]": {
       "h": "73501bcb3d0f",
@@ -245,8 +245,8 @@
       "t": "PhotoCraft 能在较旧的 Mac 或 Linux 上运行吗？"
     },
     "alt:photoshop:app:photocraft.rev.qa[3].a": {
-      "h": "cdd2203d2547",
-      "t": "PhotoCraft 为 Linux 提供 Flatpak 和 AppImage，也支持 Apple 芯片和 Intel Mac。几位将旧款 Intel Mac 打补丁升级到 macOS 15 的用户无法启动 Mac 应用，包括 0.24.6 版本。"
+      "h": "8544a2a4e550",
+      "t": "PhotoCraft 为 Linux 提供 Flatpak 和 AppImage，并支持 Apple 芯片和 Intel Mac。如果你给旧款 Intel Mac 打了补丁让它运行 macOS 15，Mac 应用可能无法启动。已有几个人报告了这种情况。"
     },
     "alt:photoshop:app:photocraft.rev.qa[3].sources[0]": {
       "h": "0d5e57808362",
@@ -277,8 +277,8 @@
       "t": "**用户的请求确实会落实。** GitHub 上有人提出了修剪和分层 PSD 导出需求，这两项功能现在都已加入应用。"
     },
     "alt:photoshop:app:compositor.rev.bad[0]": {
-      "h": "895d4bb4c4cb",
-      "t": "**颜色可能偏移，字母可能消失。** 哈勃照片中的绿色阴影变成了黄色，城市名称在屏幕上和导出图片中都丢失了最后一个字母。"
+      "h": "20126f3eec85",
+      "t": "**导出前检查颜色和文字。**在我们的文件里，绿色阴影变成了黄色，城市名称丢了最后一个字母，导出的图片里也是这样。"
     },
     "alt:photoshop:app:compositor.rev.bad[1]": {
       "h": "afaa7de36f15",
@@ -329,8 +329,8 @@
       "t": "Compositor 能打开我所有的 PSD 文件吗？"
     },
     "alt:photoshop:app:compositor.rev.qa[1].a": {
-      "h": "c8947b261774",
-      "t": "**不行。** Compositor 拒绝了我们的 32 位 PSD 文件，并在包含 Smart Objects 的两个样本中都将其合并了。请检查导入警告并保留你的原始 PSD。"
+      "h": "31db40ddc5c5",
+      "t": "**不行。**它拒绝了我们试的 32 位 PSD，并把每个智能对象都合并了。检查导入警告，并保留你的原始 PSD。"
     },
     "alt:photoshop:app:compositor.rev.qa[1].sources[0]": {
       "h": "c847bd470969",
@@ -349,8 +349,8 @@
       "t": "Compositor 能编辑 RAW 照片吗？"
     },
     "alt:photoshop:app:compositor.rev.qa[2].a": {
-      "h": "62632a019381",
-      "t": "**可以。** 在 Mac 上用 Compositor 打开 RAW 文件，在 Develop 中调整曝光，然后导入以继续编辑。这在 Sony A7 III 的 .ARW 文件上测试通过。"
+      "h": "728745d2146d",
+      "t": "**可以。**在 Mac 上用 Compositor 打开 RAW 文件，在 Develop 中调整曝光，然后导入即可继续编辑。这在我们试的 Sony 照片上可行。"
     },
     "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
       "h": "699856419c03",
@@ -361,8 +361,8 @@
       "t": "Camera Raw 滤镜"
     },
     "alt:photoshop:app:gimp.intro": {
-      "h": "bd486e5a98f0",
-      "t": "GIMP 是一款免费的照片编辑器，适合希望**自定义滤镜或批量自动处理图片**的用户。我们的速度结果涵盖 Mac 上的 GIMP 3.2.8 和 Linux 上的 3.2.2。"
+      "h": "8af6d56ee79b",
+      "t": "GIMP 是一款免费照片编辑器，适合想**自定义滤镜或自动化批量处理图片**的人。"
     },
     "alt:photoshop:app:gimp.rev.intro": {
       "h": "e0ad8b205087",
@@ -385,12 +385,12 @@
       "t": "**熟悉的编辑操作可能需要重新学习。** 一位 Photoshop 用户使用 GIMP 多年后，仍觉得一些基本操作很难完成。"
     },
     "alt:photoshop:app:gimp.rev.bad[1]": {
-      "h": "cb77a23a6ae9",
-      "t": "**Photoshop 自动化情况不明。** 我们无法在 GIMP 中测试 Photoshop 动作或面板。"
+      "h": "ae176fd1c3f7",
+      "t": "**它运行不了你的 Photoshop 动作或面板。**GIMP 改用自己的脚本和插件。"
     },
     "alt:photoshop:app:gimp.rev.bad[2]": {
-      "h": "b05f65a36245",
-      "t": "**文本变成了像素，Curves 图层恢复后为空。** 在这个 PSD 中，其他图层和蒙版在导入和导出后都保留完好。"
+      "h": "149cfc926043",
+      "t": "**如果需要把文字取回来，就别把 Photoshop 文件送进 GIMP。**我们的文件回来时变成了像素，Curves 图层是空的。其他图层和蒙版保留了下来。"
     },
     "alt:photoshop:app:gimp.rev.q[0].text": {
       "h": "17c19626ff0b",
@@ -405,8 +405,8 @@
       "t": "我可以用脚本批量处理 GIMP 任务，而不用手动逐个处理文件吗？"
     },
     "alt:photoshop:app:gimp.rev.qa[0].a": {
-      "h": "9f70db577e9b",
-      "t": "**可以，使用脚本即可。** 在 Linux 上，一个简短的 Python 脚本一次运行就将三张大型 PNG 转换成了较小的 JPEG。我们没有找到内置的批量转换菜单项，因此您可能需要编写或寻找脚本。"
+      "h": "97ee5a4ce64f",
+      "t": "**可以，如果你写或找得到脚本。**一个简短的 Python 脚本在 Linux 上为我们把几张 PNG 变成了更小的 JPEG。我们在菜单里没找到批量转换。"
     },
     "alt:photoshop:app:gimp.rev.qa[0].sources[0]": {
       "h": "6b43dccbb671",
@@ -461,8 +461,8 @@
       "t": "适合无需安装、直接在浏览器中编辑"
     },
     "orig:photoshop:perf.summary": {
-      "h": "07453b26b599",
-      "t": "**在 Mac 上，Photoshop 打开大型 PSD 和调整尺寸最快完成。** Compositor 和 Photoshop 导出用时相近。"
+      "h": "60c8c66a3f67",
+      "t": "**在 Mac 上处理我们的大型 PSD 时，Photoshop 最快。**Compositor 很接近，导出速度一样快。PhotoCraft 和 GIMP 会让你等更久。"
     },
     "orig:photoshop:perf.scope": {
       "h": "12640775bc1f",

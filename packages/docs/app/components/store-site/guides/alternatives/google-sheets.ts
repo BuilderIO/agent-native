@@ -124,7 +124,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**GridCraft can give a wrong total without warning.** We saw this after an automated edit to a workbook modeled on a Sheets download.",
+          "**GridCraft can give a wrong total without warning.** We saw it in a workbook we made to match a Sheets download.",
         good: [
           "**Your files stay with you.** They’re ordinary Excel files on your own computer, so you can copy them, back them up or open them in Excel, with no account in the way.",
           "**Simple totals can still update.** SUM and a single-condition FILTER gave the right answers.",
@@ -381,7 +381,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "Neither file grade measures a Google Sheets download: GridCraft’s grade covers opening 10 published Excel workbooks (8 passed), and Calc’s covers 20 Excel workbooks (7 passed).",
+        "Neither file grade covers a sheet downloaded from Google. Both come from Excel workbooks.",
     },
     body: "An Excel download leaves **sharing, version history and Apps Script macros** with Google. The file grades come from Excel workbooks and don’t tell you whether Google Sheets formulas will still update.",
     evidence: {

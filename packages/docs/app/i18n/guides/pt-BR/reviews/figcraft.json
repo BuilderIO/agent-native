@@ -117,8 +117,8 @@
       "t": "O que você recebe"
     },
     "rev:figcraft:compat.table.takeaway": {
-      "h": "76ba4cc3df2c",
-      "t": "**Exportar para .fig descarta notas, medidas e preenchimentos de padrão**, e a maioria dos layouts retornados se deslocou visualmente (apenas 5 de 19 coincidiram no Figma)."
+      "h": "32ded0015187",
+      "t": "**Exportar para .fig descarta notas, medidas e preenchimentos de padrão**, e a maioria dos layouts voltou para o Figma com aparência diferente."
     },
     "rev:figcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",

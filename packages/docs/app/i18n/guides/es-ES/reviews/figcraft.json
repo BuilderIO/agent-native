@@ -117,8 +117,8 @@
       "t": "Qué debe aportar"
     },
     "rev:figcraft:compat.table.takeaway": {
-      "h": "76ba4cc3df2c",
-      "t": "**Exportar a .fig elimina notas, medidas y rellenos de patrones**, y la mayoría de los diseños devueltos cambiaron visualmente (solo 5 de 19 coincidieron en Figma)."
+      "h": "32ded0015187",
+      "t": "**Exportar a .fig elimina notas, medidas y rellenos de patrones**, y la mayoría de los diseños volvieron a Figma viéndose distintos."
     },
     "rev:figcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",

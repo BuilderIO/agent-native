@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:lightroom:lead": {
-      "h": "2f6fed031660",
-      "t": "Você quer manter **anos de edições no catálogo** ou começar a organizar fotos sem assinatura? Um novo editor pode renderizar o mesmo arquivo RAW de forma diferente."
+      "h": "11d82ba25e34",
+      "t": "Você pode manter seus arquivos RAW quando sair do Lightroom. Mas consegue manter **anos de edições** sem refazê-las?"
     },
     "alt:lightroom:quickTake": {
-      "h": "0191cad56009",
-      "t": "Escolha o **darktable** para edições em lote sem assinatura.\nMantenha o **Lightroom Classic** se clientes estiverem esperando JPEGs ou se você precisar do seu catálogo atual."
+      "h": "d2b9c116d059",
+      "t": "Escolha o **darktable** para organizar um ensaio e editar em lotes sem assinatura.\nExperimente o **RawTherapee** se você já organiza fotos em pastas.\nExperimente o **LightCraft** pelos controles familiares, mas verifique suas cores e mantenha um backup enquanto ele está em alfa.\nMantenha o **Lightroom Classic** se você depende do seu catálogo ou clientes estão esperando JPEGs."
     },
     "alt:lightroom:overview": {
-      "h": "95f5093eb22b",
-      "t": "Os três permitem manter as fotos no seu computador. Fique com o Lightroom se você depende de edições no celular ou álbuns online compartilhados, ou se classificações, álbuns e cores RAW existentes precisam coincidir."
+      "h": "144210ca5662",
+      "t": "Os três permitem que você trabalhe no seu computador. Fique com o Lightroom se você edita no celular ou compartilha álbuns online. Se suas classificações, álbuns e cores RAW precisam corresponder exatamente, fique com o Lightroom até verificá-los no novo app."
     },
     "alt:lightroom:orig.intro": {
       "h": "fb862f49392f",
@@ -225,8 +225,8 @@
       "t": "Minhas fotos RAW vão ficar iguais no darktable?"
     },
     "alt:lightroom:app:darktable.rev.qa[1].a": {
-      "h": "a5b8ef1d1a7f",
-      "t": "**A maioria das fotos RAW ficou mais escura do que nas prévias da câmera.** Você provavelmente precisará aumentar a exposição antes de igualar uma exportação do Lightroom."
+      "h": "c98c7e51f974",
+      "t": "**Verifique o brilho primeiro.** A maioria das nossas exportações do darktable saiu mais escura que as prévias da câmera, em parte porque tínhamos definido a exposição abaixo do ponto inicial do próprio darktable. Talvez você precise aumentá-la para igualar uma exportação do Lightroom."
     },
     "alt:lightroom:app:darktable.rev.qa[1].sources[0]": {
       "h": "fe1cea5e56c3",
@@ -317,12 +317,12 @@
       "t": "LightCraft com sua paisagem de exemplo embutida LC01347 aberta. Arrastar o controle Exposição de 0.00 para +2.34 clareia a imagem e desloca o histograma para a direita, depois clicar duas vezes no controle redefine Exposição para 0.00."
     },
     "alt:lightroom:app:lightcraft.rev.intro": {
-      "h": "2cf43cc437eb",
-      "t": "No LightCraft para Mac, você pode ir de comparar duas fotos a ajustar a luz sem sair do aplicativo. A renderização de cor RAW difere da do Lightroom, mesmo com controles deslizantes iguais."
+      "h": "d43010ba521b",
+      "t": "No Mac, você pode avaliar duas fotos lado a lado e começar a editar sua favorita na hora. Para trazer um catálogo do Classic, você vai precisar do app para Mac dos criadores do LightCraft."
     },
     "alt:lightroom:app:lightcraft.rev.good[0]": {
-      "h": "113ae0518017",
-      "t": "**Importe um catálogo do Classic pelo aplicativo para desktop.** Ele traz avaliações, sinalizações, coleções e muitas edições."
+      "h": "b6cf6b20326a",
+      "t": "**Importe um catálogo do Classic com o app para desktop.** O LightCraft diz que classificações, bandeiras, coleções e muitas edições vêm junto, mas Smart Collections param de atualizar. Nós mesmos não tentamos importar um catálogo."
     },
     "alt:lightroom:app:lightcraft.rev.good[1]": {
       "h": "7fcd8496c648",
@@ -333,8 +333,8 @@
       "t": "**Compare fotos lado a lado.** No LightCraft para Mac, pudemos classificar as duas fotos e sinalizar uma favorita."
     },
     "alt:lightroom:app:lightcraft.rev.bad[0]": {
-      "h": "badde0509d3c",
-      "t": "**O aplicativo web não consegue importar um catálogo do Lightroom nem abrir o seletor de presets.** A importação de catálogo e presets exige o aplicativo de desktop separado."
+      "h": "ccec309b65be",
+      "t": "**O app web não consegue importar um catálogo do Classic.** O seletor de presets dele também não abriu para nós. Use o app para desktop independente para as duas importações."
     },
     "alt:lightroom:app:lightcraft.rev.bad[1]": {
       "h": "f13265445817",
@@ -485,8 +485,8 @@
       "t": "O RawTherapee funciona com minha câmera?"
     },
     "alt:lightroom:app:rawtherapee.rev.qa[2].a": {
-      "h": "5b02e1acda58",
-      "t": "**O RawTherapee suporta muitas câmeras, embora alguns arquivos precisem de etapas extras para abrir.** Todos os 20 arquivos RAW de Canon, Nikon, Sony e Fujifilm que tentamos abriram e foram exportados."
+      "h": "9f8af3523cea",
+      "t": "**Experimente um arquivo RAW da sua câmera.** O RawTherapee suporta muitas câmeras, mas alguns arquivos precisam de etapas extras para abrir. Nossas amostras de Canon, Nikon, Sony e Fujifilm todas abriram e exportaram."
     },
     "alt:lightroom:app:rawtherapee.rev.qa[2].sources[0]": {
       "h": "317aa2896496",
@@ -513,8 +513,8 @@
       "t": "Manual do darktable sobre importar arquivos sidecar de outros apps"
     },
     "alt:lightroom:compat.table.takeaway": {
-      "h": "edc669a55564",
-      "t": "**Nenhum dos três traz uma biblioteca completa do Lightroom sem alterações.** Arquivos RAW abrem amplamente, mas catálogos, Smart Collections e renderização de cor diferem."
+      "h": "cfb214ae0706",
+      "t": "**Mantenha seu catálogo do Classic.** Nenhum desses apps traz tudo. Mesmo se suas fotos abrirem, Smart Collections podem parar de atualizar e as cores podem mudar."
     },
     "alt:lightroom:compat.table.caption": {
       "h": "0e8362a8c335",
@@ -541,8 +541,8 @@
       "t": "20 de 20 abriram"
     },
     "alt:lightroom:compat.table.row[0].c[2]": {
-      "h": "17bde8f9eb39",
-      "t": "Todos os 20 foram exportados em tamanho real. O XMP carrega classificações, etiquetas, tags, exposição e recorte, mas **um catálogo Classic não vai abrir**. Espere ajustar o brilho, pois a maioria saiu mais escura do que nas prévias da câmera."
+      "h": "a6bb9d96f573",
+      "t": "**Um catálogo do Classic não vai abrir.** Arquivos XMP podem carregar classificações, etiquetas, tags, exposição e recorte. Nossos arquivos RAW exportaram em tamanho original, mas a maioria saiu mais escura que as prévias da câmera, então espere ter que ajustar o brilho."
     },
     "alt:lightroom:compat.table.row[1].c[0]": {
       "h": "470e7dfc7529",
@@ -553,8 +553,8 @@
       "t": "61 MP · Tamanho original"
     },
     "alt:lightroom:compat.table.row[1].c[2]": {
-      "h": "5f2da37c7b12",
-      "t": "As coleções inteligentes viram álbuns comuns. **Em um Mac com 16 GB de memória, o LightCraft exportou uma foto RAW da Sony de 61 MP em tamanho original.**"
+      "h": "8dda2aecb3ef",
+      "t": "**Smart Collections param de atualizar.** Elas viram álbuns comuns no app para desktop independente. A versão que você instala aqui não consegue importar o catálogo."
     },
     "alt:lightroom:compat.table.row[2].c[0]": {
       "h": "60d8b1ef6970",
@@ -565,8 +565,8 @@
       "t": "20 de 20 abriram"
     },
     "alt:lightroom:compat.table.row[2].c[2]": {
-      "h": "540614a1f0cd",
-      "t": "O RawTherapee abriu 20 fotos RAW de uma pasta e **exportou as 20 como JPEGs em tamanho original** após uma alteração na exposição. Ainda não testamos a transferência de um catálogo nem das edições."
+      "h": "112e68ae82ef",
+      "t": "**Comece pelas suas pastas de fotos.** Conseguimos ajustar a exposição numa pasta e exportar JPEGs em tamanho original. Não tentamos transferir um catálogo nem edições."
     },
     "alt:lightroom:cred[0].text": {
       "h": "a27a4e22587f",
@@ -633,8 +633,8 @@
       "t": "para um editor gratuito e de código aberto que diz importar catálogos do Lightroom Classic, no Mac, Windows, Linux ou Android"
     },
     "orig:lightroom:perf.summary": {
-      "h": "2531692edb95",
-      "t": "Nos nossos testes, **o Lightroom Classic exportou fotos RAW quase duas vezes mais rápido que o darktable.** O RawTherapee levou mais tempo e o LightCraft foi o mais lento.\n\nPara abrir uma pasta nova, o RawTherapee parece quase instantâneo e o darktable leva menos de um segundo. O darktable também clareia um lote mais rápido."
+      "h": "be9a936e3c7a",
+      "t": "Para um prazo apertado, escolheríamos o **Lightroom Classic**. Ele exportou nossos JPEGs em cerca de metade do tempo que o darktable levou. O RawTherapee levou ainda mais. A edição web Agent-Native do LightCraft levou minutos num trabalho que o Classic terminou em segundos.\n\nO RawTherapee mostrou as fotos novas primeiro. Só precisou abrir a pasta. O Lightroom Classic e o darktable também adicionaram as fotos a uma biblioteca. Dos quatro, o darktable foi o mais rápido para clarear o lote."
     },
     "orig:lightroom:perf.scope": {
       "h": "5ea8518600b9",
@@ -749,8 +749,8 @@
       "t": "Em um Mac, o LightCraft aplicou as configurações de exposição e contraste dos dois presets que criamos, um XMP e um .lrtemplate. Presets que precisam de um perfil de cor separado da Adobe podem ficar diferentes ou não ter efeito visível. O darktable não importa arquivos de preset do Lightroom como presets. Ele consegue ler algumas edições, como exposição e recorte, do pequeno arquivo de configurações (XMP) que o Lightroom salva ao lado da foto, embora seus criadores avisem que o resultado não será idêntico. O RawTherapee carrega seus próprios perfis PP3; não encontramos forma de carregar presets do Lightroom."
     },
     "cmp:lightroom:row:export-photo.note": {
-      "h": "3d6d249ed8f7",
-      "t": "Todos os quatro apps permitem escolher o tamanho e a qualidade do JPEG. Em um Mac com 16 GB de memória, o LightCraft exportou uma foto RAW da Sony de 61 MP em tamanho original. As sete fotos de um lote misto abriram no tamanho original a partir do ZIP."
+      "h": "67fea68fb721",
+      "t": "Todos os quatro apps permitem que você escolha o tamanho e a qualidade do JPEG. O LightCraft que você instala aqui exportou nossa maior foto RAW da Sony e um lote misto em tamanho original. O próprio app web do LightCraft travou nos maiores arquivos que tentamos."
     },
     "cmp:lightroom:row:ratings-and-flags.note": {
       "h": "db9e923e187e",
@@ -769,8 +769,8 @@
       "t": "O Adobe Lightroom e o LightCraft podem preencher um álbum para você com base em regras, como uma nota ou câmera. O darktable chama isso de coleções: um conjunto de filtros por pasta, nota, etiquetas e câmera que se mantém atualizado quando esses detalhes mudam. Você também pode adicionar etiquetas manualmente. O RawTherapee navega por pastas e não tem catálogo de álbuns."
     },
     "cmp:lightroom:row:find-by-date-or-keyword.note": {
-      "h": "269c190ac9d2",
-      "t": "O LightCraft agrupou as fotos por data. Adicionamos uma palavra-chave e filtramos por ela para encontrar a única foto correspondente entre 27. O Lightroom e o darktable também permitem filtrar por modelo de câmera. O RawTherapee pode ordenar uma pasta por data, mas não tem busca por palavra-chave em toda a biblioteca."
+      "h": "28235606e0d7",
+      "t": "O LightCraft agrupa fotos por data e consegue encontrá-las por uma palavra-chave que você adicionou. O Lightroom e o darktable também permitem filtrar por modelo de câmera. O RawTherapee consegue ordenar uma pasta por data, mas não tem busca por palavra-chave em toda a biblioteca."
     },
     "cmp:lightroom:row:clean-up-noise.note": {
       "h": "8b85fe446ed0",
@@ -889,8 +889,8 @@
       "t": "Cameraderie, 2026"
     },
     "cmp:lightroom:trial.summary": {
-      "h": "2531692edb95",
-      "t": "Nos nossos testes, **o Lightroom Classic exportou fotos RAW quase duas vezes mais rápido que o darktable.** O RawTherapee levou mais tempo e o LightCraft foi o mais lento.\n\nPara abrir uma pasta nova, o RawTherapee parece quase instantâneo e o darktable leva menos de um segundo. O darktable também clareia um lote mais rápido."
+      "h": "be9a936e3c7a",
+      "t": "Para um prazo apertado, escolheríamos o **Lightroom Classic**. Ele exportou nossos JPEGs em cerca de metade do tempo que o darktable levou. O RawTherapee levou ainda mais. A edição web Agent-Native do LightCraft levou minutos num trabalho que o Classic terminou em segundos.\n\nO RawTherapee mostrou as fotos novas primeiro. Só precisou abrir a pasta. O Lightroom Classic e o darktable também adicionaram as fotos a uma biblioteca. Dos quatro, o darktable foi o mais rápido para clarear o lote."
     },
     "cmp:lightroom:trial.method": {
       "h": "86d58a349dc6",
