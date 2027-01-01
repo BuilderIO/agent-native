@@ -301,8 +301,8 @@
       "t": "**Zeichnen Sie Lautstärkeänderungen beim Hören auf.** Bewegen Sie in FilmCraft für Mac während der Wiedergabe den Spurregler im Modus Write. Der Mix wird im Projekt gespeichert."
     },
     "alt:premiere-pro:app:filmcraft.rev.bad[0]": {
-      "h": "cab989c77b48",
-      "t": "**Ein Schnitt aus Premiere muss eventuell neu aufgebaut werden.** FilmCraft kann eine exportierte Timeline ohne verknüpfte Medien öffnen."
+      "h": "74f1b7a71e1a",
+      "t": "**Rechnen Sie damit, jede Aufnahme von Hand ersetzen zu müssen.** Bei allen Timelines aus Premiere blieben die Schnitte erhalten, aber die Verknüpfungen zum Material gingen verloren."
     },
     "alt:premiere-pro:app:filmcraft.rev.bad[1]": {
       "h": "a13362c0c748",
@@ -413,8 +413,8 @@
       "t": "**Text, Größe und Position sind alles Filter.** Ein Tester sagt, dass diese etwas Einarbeitung erfordern, und empfiehlt eine kurze YouTube-Suche für Aufgaben wie das Weichzeichnen eines Gesichts."
     },
     "alt:premiere-pro:app:shotcut.rev.bad[1]": {
-      "h": "f46812705059",
-      "t": "**Schließen Sie auf dem Mac das Projekt, bevor Sie Shotcut beenden.** Sonst kann die App abstürzen."
+      "h": "271dc2ff62a4",
+      "t": "**Schließen Sie auf dem Mac das Projekt, bevor Sie Shotcut beenden.** Bei uns stürzte es jedes Mal ab, wenn ein Projekt offen blieb."
     },
     "alt:premiere-pro:app:shotcut.rev.q[0].text": {
       "h": "977b5d63b7e2",
@@ -533,8 +533,8 @@
       "t": "0 von 12 fehlerfrei"
     },
     "alt:premiere-pro:compat.table.row[1].c[2]": {
-      "h": "badc5743bbb3",
-      "t": "Die Schnitte können erhalten bleiben, obwohl **alle Aufnahmen fehlen**."
+      "h": "12f7699fceb7",
+      "t": "**Alle Aufnahmen fehlten.** Selbst mit Locate ließen sich die Clips nicht wieder verknüpfen."
     },
     "alt:premiere-pro:compat.table.row[2].c[0]": {
       "h": "4beec00edd4a",

@@ -73,8 +73,8 @@
       "t": "**Vos projets Premiere Pro ne s’ouvriront pas.** Nous n’avons trouvé aucun moyen d’importer non plus une timeline modifiable depuis Premiere."
     },
     "rev:shotcut:v.bad[1]": {
-      "h": "f46812705059",
-      "t": "**Sur Mac, fermez le projet avant de quitter Shotcut.** Sinon l’app risque de planter."
+      "h": "271dc2ff62a4",
+      "t": "**Sur Mac, fermez le projet avant de quitter Shotcut.** Shotcut a planté chaque fois que nous avons laissé un projet ouvert."
     },
     "rev:shotcut:v.bad[2]": {
       "h": "2b4b56e0d496",
@@ -581,8 +581,8 @@
       "t": "L'encodage et le décodage matériels sont désactivés tant que vous ne les activez pas. Nous n'avons pas monté un film complet à la main, et un testeur a signalé des saccades lors de la lecture d'un clip avec du texte ou un effet."
     },
     "rev:shotcut:story:timeline-and-filters.b[2].t[0]": {
-      "h": "f46812705059",
-      "t": "**Sur Mac, fermez le projet avant de quitter Shotcut.** Sinon l’app risque de planter."
+      "h": "271dc2ff62a4",
+      "t": "**Sur Mac, fermez le projet avant de quitter Shotcut.** Shotcut a planté chaque fois que nous avons laissé un projet ouvert."
     },
     "rev:shotcut:story:timeline-and-filters.b[3].t[0]": {
       "h": "347cb643c17c",

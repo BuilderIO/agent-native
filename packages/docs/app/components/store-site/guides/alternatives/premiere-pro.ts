@@ -243,7 +243,7 @@ export const premiereProAlternatives: AlternativesGuide = {
           "**You can burn captions into the picture.** FilmCraft’s MP4 and MOV exports kept both the words and the sound.",
         ],
         bad: [
-          "**Moving a Premiere edit can mean rebuilding it.** FilmCraft can open an exported timeline with no footage attached.",
+          "**Expect to put every shot back by hand.** Every timeline we brought over from Premiere kept its cuts but lost the link to its footage.",
           "**There are no automatic captions yet.** FilmCraft can’t turn speech into text. Automatic transcription is only in later test builds.",
           "**Effects that rely on plug-ins stay behind.** FilmCraft can’t load VST3, Audio Units or OpenFX plug-ins.",
           "**Save before exporting in 4K.** The web edition can stop without saving the video.",
@@ -319,7 +319,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Text, size and position are all filters.** One reviewer says those take some learning and suggests a quick YouTube search for tasks like blurring a face.",
-          "**Close the project before quitting Shotcut on a Mac.** Leaving it open can cause a crash.",
+          "**Close the project before quitting Shotcut on a Mac.** It crashed every time we left a project open.",
           "**Its edit list is too thin to hand off.** Shotcut’s edit decision list (EDL) holds a single video track and generally omits titles, effects and color adjustments.",
         ],
         quotes: shotcutHighlights,
@@ -380,7 +380,7 @@ export const premiereProAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "Not supported" },
             { status: "missing", text: "0 of 12 intact" },
-            "The cuts can survive even when **every shot is missing**.",
+            "**Every shot was missing.** Even Locate couldn’t reconnect the clips.",
           ],
         },
         {

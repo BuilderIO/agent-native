@@ -301,8 +301,8 @@
       "t": "**邊聽邊錄下音量變化。**在 Mac 版 FilmCraft 切換至 Write 模式，播放時移動音軌推桿。混音會隨專案儲存。"
     },
     "alt:premiere-pro:app:filmcraft.rev.bad[0]": {
-      "h": "cab989c77b48",
-      "t": "**從 Premiere 移轉可能得重新剪輯。**FilmCraft 能開啟匯出的時間軸，卻可能沒有連結任何素材。"
+      "h": "74f1b7a71e1a",
+      "t": "**請準備好手動逐一補回鏡頭。**從 Premiere 匯入的時間軸都保留了剪接點，但全部失去了與素材的連結。"
     },
     "alt:premiere-pro:app:filmcraft.rev.bad[1]": {
       "h": "a13362c0c748",
@@ -413,8 +413,8 @@
       "t": "**文字、大小與位置全都是濾鏡。**有評論者表示這些需要花點時間學習，並建議在 YouTube 上快速搜尋像是模糊人臉等操作教學。"
     },
     "alt:premiere-pro:app:shotcut.rev.bad[1]": {
-      "h": "f46812705059",
-      "t": "**在 Mac 上結束 Shotcut 前請先關閉專案。**否則可能會當機。"
+      "h": "271dc2ff62a4",
+      "t": "**在 Mac 上結束 Shotcut 前請先關閉專案。**每次沒關閉專案就結束時，Shotcut 都當機了。"
     },
     "alt:premiere-pro:app:shotcut.rev.q[0].text": {
       "h": "977b5d63b7e2",
@@ -533,8 +533,8 @@
       "t": "0 / 12 項保留完整"
     },
     "alt:premiere-pro:compat.table.row[1].c[2]": {
-      "h": "badc5743bbb3",
-      "t": "剪輯點可能保留，卻**缺少所有鏡頭**。"
+      "h": "12f7699fceb7",
+      "t": "**所有鏡頭都不見了。**即使用 Locate 也無法重新連結片段。"
     },
     "alt:premiere-pro:compat.table.row[2].c[0]": {
       "h": "4beec00edd4a",

@@ -65,8 +65,8 @@
       "t": "**邊聽邊錄下音量變化。**在 Mac 版 FilmCraft 切換至 Write 模式，播放時移動音軌推桿。混音會隨專案儲存。"
     },
     "rev:filmcraft:v.bad[0]": {
-      "h": "cab989c77b48",
-      "t": "**從 Premiere 移轉可能得重新剪輯。**FilmCraft 能開啟匯出的時間軸，卻可能沒有連結任何素材。"
+      "h": "74f1b7a71e1a",
+      "t": "**請準備好手動逐一補回鏡頭。**從 Premiere 匯入的時間軸都保留了剪接點，但全部失去了與素材的連結。"
     },
     "rev:filmcraft:v.bad[1]": {
       "h": "6b79ae194600",
@@ -209,8 +209,8 @@
       "t": "12 條中 0 條完整"
     },
     "rev:filmcraft:compat.table.row[1].c[1]": {
-      "h": "badc5743bbb3",
-      "t": "剪輯點可能保留，卻**缺少所有鏡頭**。"
+      "h": "12f7699fceb7",
+      "t": "**所有鏡頭都不見了。**即使用 Locate 也無法重新連結片段。"
     },
     "rev:filmcraft:compat.table.row[2].c[0]": {
       "h": "2b4c8c6d38db",

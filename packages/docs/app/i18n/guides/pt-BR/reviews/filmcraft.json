@@ -65,8 +65,8 @@
       "t": "**Grave as mudanças de volume enquanto ouve.** No FilmCraft para Mac, mova o fader da faixa no modo Write durante a reprodução. A mixagem fica salva no projeto."
     },
     "rev:filmcraft:v.bad[0]": {
-      "h": "cab989c77b48",
-      "t": "**Talvez você precise refazer a edição do Premiere.** O FilmCraft pode abrir a linha do tempo exportada sem vincular os vídeos."
+      "h": "74f1b7a71e1a",
+      "t": "**Prepare-se para repor cada tomada à mão.** Todas as linhas do tempo que trouxemos do Premiere mantiveram os cortes, mas perderam os vínculos com os vídeos."
     },
     "rev:filmcraft:v.bad[1]": {
       "h": "6b79ae194600",
@@ -209,8 +209,8 @@
       "t": "0 de 12 intactas"
     },
     "rev:filmcraft:compat.table.row[1].c[1]": {
-      "h": "badc5743bbb3",
-      "t": "Os cortes podem permanecer mesmo quando **faltam todas as cenas**."
+      "h": "12f7699fceb7",
+      "t": "**Todas as tomadas sumiram.** Nem o comando Locate conseguiu revincular os clipes."
     },
     "rev:filmcraft:compat.table.row[2].c[0]": {
       "h": "2b4c8c6d38db",

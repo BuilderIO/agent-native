@@ -301,8 +301,8 @@
       "t": "**들으면서 볼륨 변화를 기록하세요.** Mac용 FilmCraft에서 Write 모드로 재생하며 트랙 페이더를 움직이세요. 믹스가 프로젝트에 저장됩니다."
     },
     "alt:premiere-pro:app:filmcraft.rev.bad[0]": {
-      "h": "cab989c77b48",
-      "t": "**Premiere 편집을 다시 해야 할 수 있습니다.** FilmCraft에서 내보낸 타임라인을 열어도 영상이 연결되지 않을 수 있습니다."
+      "h": "74f1b7a71e1a",
+      "t": "**모든 샷을 일일이 다시 넣어야 할 수 있습니다.** Premiere에서 가져온 모든 타임라인에 컷 위치는 남았지만 원본 영상과의 연결은 끊겼습니다."
     },
     "alt:premiere-pro:app:filmcraft.rev.bad[1]": {
       "h": "a13362c0c748",
@@ -413,8 +413,8 @@
       "t": "**텍스트, 크기, 위치가 모두 필터입니다.** 한 리뷰어는 이것들을 익히는 데 시간이 걸린다며 얼굴 모자이크 같은 작업은 YouTube에서 빠르게 검색해 보라고 권합니다."
     },
     "alt:premiere-pro:app:shotcut.rev.bad[1]": {
-      "h": "f46812705059",
-      "t": "**Mac에서 Shotcut을 종료하기 전에 프로젝트를 닫으세요.** 열어 두면 앱이 비정상 종료될 수 있습니다."
+      "h": "271dc2ff62a4",
+      "t": "**Mac에서 Shotcut을 종료하기 전에 프로젝트를 닫으세요.** 프로젝트를 열어 둔 채 종료할 때마다 프로그램이 비정상 종료됐습니다."
     },
     "alt:premiere-pro:app:shotcut.rev.q[0].text": {
       "h": "977b5d63b7e2",
@@ -533,8 +533,8 @@
       "t": "12개 중 온전히 열린 파일 0개"
     },
     "alt:premiere-pro:compat.table.row[1].c[2]": {
-      "h": "badc5743bbb3",
-      "t": "컷은 남아도 **모든 영상이 빠질 수 있습니다**."
+      "h": "12f7699fceb7",
+      "t": "**모든 샷이 사라졌습니다.** Locate로도 클립을 다시 연결할 수 없었습니다."
     },
     "alt:premiere-pro:compat.table.row[2].c[0]": {
       "h": "4beec00edd4a",

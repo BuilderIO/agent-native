@@ -65,8 +65,8 @@
       "t": "**边听边记录音量变化。**在 Mac 版 FilmCraft 中切换到 Write 模式，播放时移动音轨推子。混音会随项目一起保存。"
     },
     "rev:filmcraft:v.bad[0]": {
-      "h": "cab989c77b48",
-      "t": "**从 Premiere 迁移可能要重新剪辑。**FilmCraft 能打开导出的时间线，却可能没有关联任何素材。"
+      "h": "74f1b7a71e1a",
+      "t": "**做好手动逐一补回镜头的准备。**从 Premiere 导入的时间线都保留了剪切点，但全部丢失了与素材的链接。"
     },
     "rev:filmcraft:v.bad[1]": {
       "h": "6b79ae194600",
@@ -209,8 +209,8 @@
       "t": "12 条中 0 条完整"
     },
     "rev:filmcraft:compat.table.row[1].c[1]": {
-      "h": "badc5743bbb3",
-      "t": "剪辑点可以保留，但**所有镜头都可能丢失**。"
+      "h": "12f7699fceb7",
+      "t": "**所有镜头都不见了。**即使用 Locate 也无法重新链接片段。"
     },
     "rev:filmcraft:compat.table.row[2].c[0]": {
       "h": "2b4c8c6d38db",

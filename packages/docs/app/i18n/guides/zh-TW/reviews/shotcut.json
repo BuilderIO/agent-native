@@ -73,8 +73,8 @@
       "t": "**你的 Premiere Pro 專案打不開。**我們也找不到從 Premiere 匯入可編輯時間軸的方法。"
     },
     "rev:shotcut:v.bad[1]": {
-      "h": "f46812705059",
-      "t": "**在 Mac 上結束 Shotcut 前請先關閉專案。**否則可能會當機。"
+      "h": "271dc2ff62a4",
+      "t": "**在 Mac 上結束 Shotcut 前請先關閉專案。**每次沒關閉專案就結束時，Shotcut 都當機了。"
     },
     "rev:shotcut:v.bad[2]": {
       "h": "2b4b56e0d496",
@@ -581,8 +581,8 @@
       "t": "硬體編碼和解碼在你開啟之前都是關閉的。我們尚未手動剪輯過一部完整影片，而有一位評論者回報，播放含文字或效果的片段時會卡頓。"
     },
     "rev:shotcut:story:timeline-and-filters.b[2].t[0]": {
-      "h": "f46812705059",
-      "t": "**在 Mac 上結束 Shotcut 前請先關閉專案。**否則可能會當機。"
+      "h": "271dc2ff62a4",
+      "t": "**在 Mac 上結束 Shotcut 前請先關閉專案。**每次沒關閉專案就結束時，Shotcut 都當機了。"
     },
     "rev:shotcut:story:timeline-and-filters.b[3].t[0]": {
       "h": "347cb643c17c",

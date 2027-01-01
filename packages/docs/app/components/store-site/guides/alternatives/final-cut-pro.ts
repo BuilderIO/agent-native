@@ -348,7 +348,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
           "**Titles and effects work differently.** Text and sizing controls are under Filters. One former Final Cut Pro user missed the ready-made effects.",
           "**Long exports are much slower than in Final Cut Pro.**",
           "**You cut between cameras by hand.** Shotcut can line up clips by their sound, but we found no multicam switcher in the app or its feature list.",
-          "**Close the project before quitting Shotcut on a Mac.** Leaving it open can cause a crash.",
+          "**Close the project before quitting Shotcut on a Mac.** It crashed every time we left a project open.",
         ],
         quotes: [
           {
@@ -406,7 +406,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
     heading: "Will your Final Cut Pro projects open?",
     table: {
       takeaway:
-        "**Keep your Final Cut Pro library.** An FCPXML export can lose parts of your edit.",
+        "**Keep your Final Cut Pro library.** None of these free editors brought an edit over intact.",
       columns: ["Final Cut Pro library", "FCPXML timeline", "What to expect"],
       rows: [
         {
@@ -444,7 +444,8 @@ export const finalCutProAlternatives: AlternativesGuide = {
           ],
         },
       ],
-      caption: "FilmCraft can open an FCPXML timeline with no video or titles.",
+      caption:
+        "Don’t move a Final Cut edit into FilmCraft. Most of the FCPXML timelines opened without any video.",
     },
     body: "**A finished movie won’t give you back the separate shots, titles and audio tracks.** Captions are easier to move, because all three editors list SRT import.",
     evidence: {

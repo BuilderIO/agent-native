@@ -301,8 +301,8 @@
       "t": "**Enregistrez les variations de volume à l’écoute.** Dans FilmCraft pour Mac, déplacez le curseur de la piste en mode Write pendant la lecture. Le mixage est enregistré avec le projet."
     },
     "alt:premiere-pro:app:filmcraft.rev.bad[0]": {
-      "h": "cab989c77b48",
-      "t": "**Vous risquez de devoir refaire le montage Premiere.** FilmCraft peut ouvrir la séquence exportée sans retrouver les rushes."
+      "h": "74f1b7a71e1a",
+      "t": "**Prévoyez de remettre chaque plan à la main.** Toutes les séquences importées de Premiere ont conservé leurs coupes, mais perdu le lien avec les rushes."
     },
     "alt:premiere-pro:app:filmcraft.rev.bad[1]": {
       "h": "a13362c0c748",
@@ -413,8 +413,8 @@
       "t": "**Le texte, la taille et la position sont tous des filtres.** Un testeur indique que cela demande un peu d'apprentissage et suggère une recherche rapide sur YouTube pour des tâches comme flouter un visage."
     },
     "alt:premiere-pro:app:shotcut.rev.bad[1]": {
-      "h": "f46812705059",
-      "t": "**Sur Mac, fermez le projet avant de quitter Shotcut.** Sinon l’app risque de planter."
+      "h": "271dc2ff62a4",
+      "t": "**Sur Mac, fermez le projet avant de quitter Shotcut.** Shotcut a planté chaque fois que nous avons laissé un projet ouvert."
     },
     "alt:premiere-pro:app:shotcut.rev.q[0].text": {
       "h": "977b5d63b7e2",
@@ -533,8 +533,8 @@
       "t": "0 sur 12 intacts"
     },
     "alt:premiere-pro:compat.table.row[1].c[2]": {
-      "h": "badc5743bbb3",
-      "t": "Les coupes peuvent rester en place même si **tous les plans manquent**."
+      "h": "12f7699fceb7",
+      "t": "**Tous les plans manquaient.** Même la commande Locate n’a pas pu rétablir les liens avec les clips."
     },
     "alt:premiere-pro:compat.table.row[2].c[0]": {
       "h": "4beec00edd4a",

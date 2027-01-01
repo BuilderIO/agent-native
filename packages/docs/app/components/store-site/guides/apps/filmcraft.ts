@@ -60,7 +60,7 @@ export const filmcraft: AppGuide = {
       "**Record volume changes as you listen.** In FilmCraft for Mac, move the track fader in Write mode during playback. The mix stays with the project.",
     ],
     bad: [
-      "**Moving a Premiere edit can mean rebuilding it.** FilmCraft can open an exported timeline with no footage attached.",
+      "**Expect to put every shot back by hand.** Every timeline we brought over from Premiere kept its cuts but lost the link to its footage.",
       "**Some camera files won’t open.** FilmCraft doesn’t support camera RAW, and 10-bit 4:2:2 H.264 and HEVC files need a compatible Mac.",
       "**The makers still call it an alpha.** It also gets less testing on Windows and Linux than on the Mac.",
       "**Save before exporting in 4K.** The web edition can stop without saving the video.",
@@ -92,7 +92,7 @@ export const filmcraft: AppGuide = {
           app: "Exported timeline (OpenTimelineIO)",
           cells: [
             { status: "missing", text: "0 of 12 intact" },
-            "The cuts can survive even when **every shot is missing**.",
+            "**Every shot was missing.** Even Locate couldn’t reconnect the clips.",
           ],
         },
         {

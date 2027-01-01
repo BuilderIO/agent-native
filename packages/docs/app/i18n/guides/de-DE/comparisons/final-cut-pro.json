@@ -517,12 +517,12 @@
       "t": "Von FilmCraft unterstützte XML-Versionen"
     },
     "alt:final-cut-pro:compat.table.takeaway": {
-      "h": "126efe181885",
-      "t": "**Behalten Sie Ihre Final Cut Pro-Mediathek.** Beim FCPXML-Export können Teile des Schnitts verloren gehen."
+      "h": "9404587d643c",
+      "t": "**Behalten Sie Ihre Final Cut Pro-Mediathek.** Keiner dieser kostenlosen Editoren hat einen Schnitt vollständig übernommen."
     },
     "alt:final-cut-pro:compat.table.caption": {
-      "h": "c93379c034fb",
-      "t": "Eine FCPXML-Timeline kann in FilmCraft ohne Video und Titel erscheinen."
+      "h": "77e296d536e5",
+      "t": "Übertragen Sie einen Final Cut-Schnitt nicht in FilmCraft. Die meisten FCPXML-Timelines öffneten sich ganz ohne Video."
     },
     "alt:final-cut-pro:compat.table.col[0]": {
       "h": "eb8b9d804e34",
@@ -669,8 +669,8 @@
       "t": "Apples Magnetic Timeline hält verbundene Clips standardmäßig bei einer Einstellung. **Wir haben in den drei spurbasierten Editoren kein Äquivalent gefunden.** Alle vier dokumentieren SRT-Untertitel, sodass Sie eine Untertiteldatei mitbringen können, selbst wenn Sie Ihre Schnittweise ändern."
     },
     "cmp:final-cut-pro:takeaway": {
-      "h": "0cacc6a26e28",
-      "t": "**Bleiben Sie bei Final Cut Pro, wenn Sie bestehende Bibliotheken überarbeiten müssen** oder sich darauf verlassen, wie verbundene Clips mit einer Szene mitziehen.\n\n**Schauen Sie sich Kdenlive an, wenn Sie unter Windows oder Linux mit mehreren Kameras filmen.**\n\n**Wählen Sie Shotcut für einen Einzelkamera-Schnitt mit Untertiteln.** Setzen Sie den Abspielkopf vor dem SRT-Import an den Anfang, sonst erscheinen die Untertitel zu spät.\n\n**Probieren Sie FilmCraft für einen kurzen neuen Schnitt**, wenn Sie das Layout von Premiere Pro kennen. Seine Macher nennen es eine Alpha-Version, und wir haben seine Dateien nicht in Final Cut Pro geöffnet."
+      "h": "d7cca7b04b0b",
+      "t": "**Bleiben Sie bei Final Cut Pro, wenn Sie bestehende Bibliotheken überarbeiten müssen** oder sich darauf verlassen, wie verbundene Clips mit einer Szene mitziehen.\n\n**Schauen Sie sich Kdenlive an, wenn Sie unter Windows oder Linux mit mehreren Kameras filmen.** Sie können während der Wiedergabe die Kameraperspektive wechseln.\n\n**Wählen Sie Shotcut für einen Einzelkamera-Schnitt mit Untertiteln.** Setzen Sie den Abspielkopf vor dem SRT-Import an den Anfang, sonst erscheinen die Untertitel zu spät.\n\n**Probieren Sie FilmCraft für einen kurzen neuen Schnitt**, wenn Sie das Layout von Premiere Pro kennen. Seine Macher nennen es eine Alpha-Version, und wir haben seine Dateien nicht in Final Cut Pro geöffnet."
     },
     "cmp:final-cut-pro:method": {
       "h": "6acfe0d3cbe4",
@@ -981,8 +981,8 @@
       "t": "**Speichern Sie vor dem 4K-Export.** Die Webversion kann abbrechen, ohne das Video zu speichern."
     },
     "alt:final-cut-pro:app:shotcut.rev.bad[3]": {
-      "h": "f46812705059",
-      "t": "**Schließen Sie auf dem Mac das Projekt, bevor Sie Shotcut beenden.** Sonst kann die App abstürzen."
+      "h": "271dc2ff62a4",
+      "t": "**Schließen Sie auf dem Mac das Projekt, bevor Sie Shotcut beenden.** Bei uns stürzte es jedes Mal ab, wenn ein Projekt offen blieb."
     },
     "cmp:final-cut-pro:add[1].scope": {
       "h": "6579396a856b",

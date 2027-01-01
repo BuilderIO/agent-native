@@ -517,12 +517,12 @@
       "t": "Versiones XML compatibles con FilmCraft"
     },
     "alt:final-cut-pro:compat.table.takeaway": {
-      "h": "126efe181885",
-      "t": "**Conserva tu biblioteca de Final Cut Pro.** Al exportar a FCPXML puedes perder parte del montaje."
+      "h": "9404587d643c",
+      "t": "**Conserva tu biblioteca de Final Cut Pro.** Ninguno de estos editores gratuitos importó un montaje intacto."
     },
     "alt:final-cut-pro:compat.table.caption": {
-      "h": "c93379c034fb",
-      "t": "FilmCraft puede abrir una línea de tiempo FCPXML sin vídeo ni títulos."
+      "h": "77e296d536e5",
+      "t": "No traslades un montaje de Final Cut a FilmCraft. La mayoría de las líneas de tiempo FCPXML se abrieron sin vídeo."
     },
     "alt:final-cut-pro:compat.table.col[0]": {
       "h": "eb8b9d804e34",
@@ -669,8 +669,8 @@
       "t": "La Magnetic Timeline de Apple mantiene los clips conectados junto a una toma por defecto. **No encontramos ningún equivalente en los tres editores basados en pistas.** Los cuatro documentan subtítulos SRT, así que puedes traer un archivo de subtítulos aunque cambies tu forma de editar."
     },
     "cmp:final-cut-pro:takeaway": {
-      "h": "0cacc6a26e28",
-      "t": "**Quédate con Final Cut Pro si necesitas revisar bibliotecas existentes** o dependes de cómo los clips conectados se mueven con una escena.\n\n**Fíjate en Kdenlive si grabas con varias cámaras en Windows o Linux.**\n\n**Elige Shotcut para una edición con una sola cámara y subtítulos.** Antes de importar un SRT, mueve el cabezal al principio o los subtítulos aparecerán tarde.\n\n**Prueba FilmCraft para un montaje nuevo y corto** si conoces el diseño de Premiere Pro. Sus creadores lo llaman alpha, y no hemos abierto sus archivos en Final Cut Pro."
+      "h": "d7cca7b04b0b",
+      "t": "**Quédate con Final Cut Pro si necesitas revisar bibliotecas existentes** o dependes de cómo los clips conectados se mueven con una escena.\n\n**Fíjate en Kdenlive si grabas con varias cámaras en Windows o Linux.** Puedes cambiar de ángulo durante la reproducción.\n\n**Elige Shotcut para una edición con una sola cámara y subtítulos.** Antes de importar un SRT, mueve el cabezal al principio o los subtítulos aparecerán tarde.\n\n**Prueba FilmCraft para un montaje nuevo y corto** si conoces el diseño de Premiere Pro. Sus creadores lo llaman alpha, y no hemos abierto sus archivos en Final Cut Pro."
     },
     "cmp:final-cut-pro:method": {
       "h": "6acfe0d3cbe4",
@@ -981,8 +981,8 @@
       "t": "**Guarda el proyecto antes de exportar en 4K.** La versión web puede detenerse sin guardar el vídeo."
     },
     "alt:final-cut-pro:app:shotcut.rev.bad[3]": {
-      "h": "f46812705059",
-      "t": "**Cierra el proyecto antes de salir de Shotcut en Mac.** Dejarlo abierto puede provocar un cierre inesperado."
+      "h": "271dc2ff62a4",
+      "t": "**Cierra el proyecto antes de salir de Shotcut en Mac.** Se bloqueó cada vez que dejamos un proyecto abierto."
     },
     "cmp:final-cut-pro:add[1].scope": {
       "h": "6579396a856b",

@@ -301,8 +301,8 @@
       "t": "**边听边记录音量变化。**在 Mac 版 FilmCraft 中切换到 Write 模式，播放时移动音轨推子。混音会随项目一起保存。"
     },
     "alt:premiere-pro:app:filmcraft.rev.bad[0]": {
-      "h": "cab989c77b48",
-      "t": "**从 Premiere 迁移可能要重新剪辑。**FilmCraft 能打开导出的时间线，却可能没有关联任何素材。"
+      "h": "74f1b7a71e1a",
+      "t": "**做好手动逐一补回镜头的准备。**从 Premiere 导入的时间线都保留了剪切点，但全部丢失了与素材的链接。"
     },
     "alt:premiere-pro:app:filmcraft.rev.bad[1]": {
       "h": "a13362c0c748",
@@ -413,8 +413,8 @@
       "t": "**文字、大小和位置全都是滤镜。**一位评测者表示这些需要花时间学习，并建议在 YouTube 上快速搜索诸如为人脸打码之类的操作教程。"
     },
     "alt:premiere-pro:app:shotcut.rev.bad[1]": {
-      "h": "f46812705059",
-      "t": "**在 Mac 上退出 Shotcut 前先关闭项目。**否则可能会崩溃。"
+      "h": "271dc2ff62a4",
+      "t": "**在 Mac 上退出 Shotcut 前先关闭项目。**每次没关项目就退出时，Shotcut 都崩溃了。"
     },
     "alt:premiere-pro:app:shotcut.rev.q[0].text": {
       "h": "977b5d63b7e2",
@@ -533,8 +533,8 @@
       "t": "12 条中 0 条完整保留"
     },
     "alt:premiere-pro:compat.table.row[1].c[2]": {
-      "h": "badc5743bbb3",
-      "t": "剪辑点可以保留，但**所有镜头都可能丢失**。"
+      "h": "12f7699fceb7",
+      "t": "**所有镜头都不见了。**即使用 Locate 也无法重新链接片段。"
     },
     "alt:premiere-pro:compat.table.row[2].c[0]": {
       "h": "4beec00edd4a",

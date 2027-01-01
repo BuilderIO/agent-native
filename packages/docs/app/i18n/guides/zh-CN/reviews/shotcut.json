@@ -73,8 +73,8 @@
       "t": "**你的 Premiere Pro 项目无法打开。** 我们也没有找到从 Premiere 导入可编辑时间线的方法。"
     },
     "rev:shotcut:v.bad[1]": {
-      "h": "f46812705059",
-      "t": "**在 Mac 上退出 Shotcut 前先关闭项目。**否则可能会崩溃。"
+      "h": "271dc2ff62a4",
+      "t": "**在 Mac 上退出 Shotcut 前先关闭项目。**每次没关项目就退出时，Shotcut 都崩溃了。"
     },
     "rev:shotcut:v.bad[2]": {
       "h": "2b4b56e0d496",
@@ -581,8 +581,8 @@
       "t": "硬件编解码在你开启之前是关闭的。我们还没有手动剪完一部完整的影片，一位评审报告称，播放带文字或效果的片段时会有卡顿。"
     },
     "rev:shotcut:story:timeline-and-filters.b[2].t[0]": {
-      "h": "f46812705059",
-      "t": "**在 Mac 上退出 Shotcut 前先关闭项目。**否则可能会崩溃。"
+      "h": "271dc2ff62a4",
+      "t": "**在 Mac 上退出 Shotcut 前先关闭项目。**每次没关项目就退出时，Shotcut 都崩溃了。"
     },
     "rev:shotcut:story:timeline-and-filters.b[3].t[0]": {
       "h": "347cb643c17c",

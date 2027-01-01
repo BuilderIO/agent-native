@@ -65,8 +65,8 @@
       "t": "**Zeichnen Sie Lautstärkeänderungen beim Hören auf.** Bewegen Sie in FilmCraft für Mac während der Wiedergabe den Spurregler im Modus Write. Der Mix wird im Projekt gespeichert."
     },
     "rev:filmcraft:v.bad[0]": {
-      "h": "cab989c77b48",
-      "t": "**Ein Schnitt aus Premiere muss eventuell neu aufgebaut werden.** FilmCraft kann eine exportierte Timeline ohne verknüpfte Medien öffnen."
+      "h": "74f1b7a71e1a",
+      "t": "**Rechnen Sie damit, jede Aufnahme von Hand ersetzen zu müssen.** Bei allen Timelines aus Premiere blieben die Schnitte erhalten, aber die Verknüpfungen zum Material gingen verloren."
     },
     "rev:filmcraft:v.bad[1]": {
       "h": "6b79ae194600",
@@ -209,8 +209,8 @@
       "t": "0 von 12 intakt"
     },
     "rev:filmcraft:compat.table.row[1].c[1]": {
-      "h": "badc5743bbb3",
-      "t": "Die Schnitte können erhalten bleiben, obwohl **alle Aufnahmen fehlen**."
+      "h": "12f7699fceb7",
+      "t": "**Alle Aufnahmen fehlten.** Selbst mit Locate ließen sich die Clips nicht wieder verknüpfen."
     },
     "rev:filmcraft:compat.table.row[2].c[0]": {
       "h": "2b4c8c6d38db",

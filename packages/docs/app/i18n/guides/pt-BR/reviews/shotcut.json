@@ -73,8 +73,8 @@
       "t": "**Seus projetos do Premiere Pro não vão abrir.** Também não encontramos nenhuma forma de importar uma linha do tempo editável do Premiere."
     },
     "rev:shotcut:v.bad[1]": {
-      "h": "f46812705059",
-      "t": "**Feche o projeto antes de sair do Shotcut no Mac.** Deixá-lo aberto pode causar uma falha."
+      "h": "271dc2ff62a4",
+      "t": "**Feche o projeto antes de sair do Shotcut no Mac.** O Shotcut travou sempre que deixamos um projeto aberto."
     },
     "rev:shotcut:v.bad[2]": {
       "h": "2b4b56e0d496",
@@ -581,8 +581,8 @@
       "t": "A codificação e a decodificação por hardware ficam desligadas até você ativá-las. Não editamos um filme inteiro à mão, e um crítico relatou engasgos ao reproduzir um clipe com texto ou efeito."
     },
     "rev:shotcut:story:timeline-and-filters.b[2].t[0]": {
-      "h": "f46812705059",
-      "t": "**Feche o projeto antes de sair do Shotcut no Mac.** Deixá-lo aberto pode causar uma falha."
+      "h": "271dc2ff62a4",
+      "t": "**Feche o projeto antes de sair do Shotcut no Mac.** O Shotcut travou sempre que deixamos um projeto aberto."
     },
     "rev:shotcut:story:timeline-and-filters.b[3].t[0]": {
       "h": "347cb643c17c",

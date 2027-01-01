@@ -517,12 +517,12 @@
       "t": "Versions XML prises en charge par FilmCraft"
     },
     "alt:final-cut-pro:compat.table.takeaway": {
-      "h": "126efe181885",
-      "t": "**Conservez votre bibliothèque Final Cut Pro.** L’export FCPXML peut perdre une partie du montage."
+      "h": "9404587d643c",
+      "t": "**Gardez votre bibliothèque Final Cut Pro.** Aucun de ces logiciels gratuits n’a repris un montage intact."
     },
     "alt:final-cut-pro:compat.table.caption": {
-      "h": "c93379c034fb",
-      "t": "FilmCraft peut ouvrir une timeline FCPXML sans vidéo ni titres."
+      "h": "77e296d536e5",
+      "t": "Évitez de transférer un montage Final Cut dans FilmCraft. La plupart des timelines FCPXML se sont ouvertes sans aucune vidéo."
     },
     "alt:final-cut-pro:compat.table.col[0]": {
       "h": "eb8b9d804e34",
@@ -669,8 +669,8 @@
       "t": "La Magnetic Timeline d’Apple garde les clips connectés avec un plan par défaut. **Nous n’avons trouvé aucun équivalent dans les trois éditeurs fondés sur des pistes.** Les quatre documentent les sous-titres SRT, donc vous pouvez apporter un fichier de sous-titres même si vous changez votre façon de monter."
     },
     "cmp:final-cut-pro:takeaway": {
-      "h": "0cacc6a26e28",
-      "t": "**Restez avec Final Cut Pro si vous devez réviser des bibliothèques existantes** ou si vous comptez sur la façon dont les clips connectés suivent une scène.\n\n**Regardez du côté de Kdenlive si vous filmez à plusieurs caméras sous Windows ou Linux.**\n\n**Choisissez Shotcut pour un montage à une caméra avec sous-titres.** Placez la tête de lecture au début avant d’importer un fichier SRT, sinon les sous-titres apparaîtront en retard.\n\n**Essayez FilmCraft pour un court nouveau montage** si vous connaissez la disposition de Premiere Pro. Ses créateurs le qualifient de version alpha, et nous n’avons pas ouvert ses fichiers dans Final Cut Pro."
+      "h": "d7cca7b04b0b",
+      "t": "**Restez avec Final Cut Pro si vous devez réviser des bibliothèques existantes** ou si vous comptez sur la façon dont les clips connectés suivent une scène.\n\n**Regardez du côté de Kdenlive si vous filmez à plusieurs caméras sous Windows ou Linux.** Vous pouvez changer d’angle pendant la lecture.\n\n**Choisissez Shotcut pour un montage à une caméra avec sous-titres.** Placez la tête de lecture au début avant d’importer un fichier SRT, sinon les sous-titres apparaîtront en retard.\n\n**Essayez FilmCraft pour un court nouveau montage** si vous connaissez la disposition de Premiere Pro. Ses créateurs le qualifient de version alpha, et nous n’avons pas ouvert ses fichiers dans Final Cut Pro."
     },
     "cmp:final-cut-pro:method": {
       "h": "6acfe0d3cbe4",
@@ -981,8 +981,8 @@
       "t": "**Enregistrez avant d’exporter en 4K.** La version web peut s’arrêter sans enregistrer la vidéo."
     },
     "alt:final-cut-pro:app:shotcut.rev.bad[3]": {
-      "h": "f46812705059",
-      "t": "**Sur Mac, fermez le projet avant de quitter Shotcut.** Sinon l’app risque de planter."
+      "h": "271dc2ff62a4",
+      "t": "**Sur Mac, fermez le projet avant de quitter Shotcut.** Shotcut a planté chaque fois que nous avons laissé un projet ouvert."
     },
     "cmp:final-cut-pro:add[1].scope": {
       "h": "6579396a856b",

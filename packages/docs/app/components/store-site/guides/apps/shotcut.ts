@@ -55,7 +55,7 @@ export const shotcut: AppGuide = {
     ],
     bad: [
       "**Your Premiere Pro projects won’t open.** We found no way to import an editable timeline from Premiere either.",
-      "**Close the project before quitting Shotcut on a Mac.** Leaving it open can cause a crash.",
+      "**Close the project before quitting Shotcut on a Mac.** It crashed every time we left a project open.",
       "**The first day can be confusing.** Text, size, position and color are all filters, so you have to know what to look for, and one reviewer suggested looking up a tutorial for the task at hand. The library of ready-made titles is small too.",
     ],
   },
@@ -195,7 +195,7 @@ export const shotcut: AppGuide = {
         },
         {
           text: [
-            "**Close the project before quitting Shotcut on a Mac.** Leaving it open can cause a crash.",
+            "**Close the project before quitting Shotcut on a Mac.** It crashed every time we left a project open.",
           ],
         },
         {

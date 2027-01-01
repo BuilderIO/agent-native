@@ -301,8 +301,8 @@
       "t": "**Graba los cambios de volumen mientras escuchas.** En FilmCraft para Mac, mueve el fader de la pista en modo Write durante la reproducción. La mezcla se guarda con el proyecto."
     },
     "alt:premiere-pro:app:filmcraft.rev.bad[0]": {
-      "h": "cab989c77b48",
-      "t": "**Puede que tengas que rehacer el montaje de Premiere.** FilmCraft puede abrir la línea de tiempo exportada sin enlazar los archivos de vídeo."
+      "h": "74f1b7a71e1a",
+      "t": "**Cuenta con reponer cada plano a mano.** Todas las líneas de tiempo que trajimos de Premiere conservaron los cortes, pero perdieron el vínculo con el material."
     },
     "alt:premiere-pro:app:filmcraft.rev.bad[1]": {
       "h": "a13362c0c748",
@@ -413,8 +413,8 @@
       "t": "**El texto, el tamaño y la posición son todos filtros.** Un revisor dice que requieren algo de aprendizaje y sugiere una búsqueda rápida en YouTube para tareas como difuminar una cara."
     },
     "alt:premiere-pro:app:shotcut.rev.bad[1]": {
-      "h": "f46812705059",
-      "t": "**Cierra el proyecto antes de salir de Shotcut en Mac.** Dejarlo abierto puede provocar un cierre inesperado."
+      "h": "271dc2ff62a4",
+      "t": "**Cierra el proyecto antes de salir de Shotcut en Mac.** Se bloqueó cada vez que dejamos un proyecto abierto."
     },
     "alt:premiere-pro:app:shotcut.rev.q[0].text": {
       "h": "977b5d63b7e2",
@@ -533,8 +533,8 @@
       "t": "0 de 12 intactas"
     },
     "alt:premiere-pro:compat.table.row[1].c[2]": {
-      "h": "badc5743bbb3",
-      "t": "Los cortes pueden conservarse aunque **falten todas las tomas**."
+      "h": "12f7699fceb7",
+      "t": "**Faltaban todos los planos.** Ni siquiera Locate pudo volver a vincular los clips."
     },
     "alt:premiere-pro:compat.table.row[2].c[0]": {
       "h": "4beec00edd4a",

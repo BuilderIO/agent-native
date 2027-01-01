@@ -73,8 +73,8 @@
       "t": "**Ihre Premiere Pro-Projekte öffnen sich nicht.** Wir fanden auch keinen Weg, eine bearbeitbare Timeline aus Premiere zu importieren."
     },
     "rev:shotcut:v.bad[1]": {
-      "h": "f46812705059",
-      "t": "**Schließen Sie auf dem Mac das Projekt, bevor Sie Shotcut beenden.** Sonst kann die App abstürzen."
+      "h": "271dc2ff62a4",
+      "t": "**Schließen Sie auf dem Mac das Projekt, bevor Sie Shotcut beenden.** Bei uns stürzte es jedes Mal ab, wenn ein Projekt offen blieb."
     },
     "rev:shotcut:v.bad[2]": {
       "h": "2b4b56e0d496",
@@ -581,8 +581,8 @@
       "t": "Hardware-Codierung und -Decodierung sind aus, bis du sie einschaltest. Wir haben noch keinen vollständigen Film von Hand bearbeitet, und ein Rezensent berichtete von Rucklern beim Abspielen eines Clips mit Text oder einem Effekt."
     },
     "rev:shotcut:story:timeline-and-filters.b[2].t[0]": {
-      "h": "f46812705059",
-      "t": "**Schließen Sie auf dem Mac das Projekt, bevor Sie Shotcut beenden.** Sonst kann die App abstürzen."
+      "h": "271dc2ff62a4",
+      "t": "**Schließen Sie auf dem Mac das Projekt, bevor Sie Shotcut beenden.** Bei uns stürzte es jedes Mal ab, wenn ein Projekt offen blieb."
     },
     "rev:shotcut:story:timeline-and-filters.b[3].t[0]": {
       "h": "347cb643c17c",
