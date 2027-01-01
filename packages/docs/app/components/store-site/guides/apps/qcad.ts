@@ -25,8 +25,8 @@ export const qcad: AppGuide = {
     ],
     bad: [
       "**DWG import disappears when the Professional trial ends.** It isn’t included in Community.",
-      "**Symbol values can lose their connection to the block.** All five values survived in our DXF, but none stayed linked.",
-      "**Both sheets lost their plan images** when we saved and reopened our DXF.",
+      "**Symbol values can lose their connection to the block.**",
+      "**Sheet images can disappear** when you save a DXF.",
     ],
   },
   window: {
@@ -52,7 +52,7 @@ export const qcad: AppGuide = {
   body: "**The layers will feel familiar, but some AutoCAD shortcuts do different jobs.** You can hide layers to clear the view or lock them to protect finished work.",
   result:
     "TR starts a rectangular selection instead of trimming a line. Use the Trim tool for the cut, C2 for a circle and LP for a parallel line.",
-  snag: "With the cursor in the command box, Ctrl+Z didn’t undo our last drawing change.",
+  snag: "Click back into the drawing before pressing Ctrl+Z. In the command box it may leave your drawing unchanged.",
   comparison: "Features",
   tradeoff:
     "**QCAD Community works best for a self-contained drawing.** You can trim edges, hatch a ring and rotate copies around a center.\n\nYou need Professional to link other drawings, save named dimension styles or add viewports to a sheet.\n\nMany of the missing rows are AutoCAD’s tools for 3D work, linked tables and projects with many sheets.",
@@ -83,12 +83,12 @@ export const qcad: AppGuide = {
           app: "Edited DXF back to AutoCAD",
           cells: [
             { status: "partial", text: "0 of 20 exact copies" },
-            "**AutoCAD couldn’t open one copy.** All 12 drawings that looked right in both apps gained an empty page tab and unused line types.",
+            "**AutoCAD couldn’t open one copy.** Even drawings that looked right gained a blank tab and unused line types.",
           ],
         },
       ],
     },
-    body: "**The drawing can survive while sheet layouts change.** Both sheets in our saved DXF lost their plan images.",
+    body: "**The drawing can survive while sheet layouts change.** Plan images disappeared from two sheets.",
     evidence: {
       label: "Compare the file formats in QCAD’s two editions",
       href: "https://qcad.org/en/features/",
@@ -133,7 +133,7 @@ export const qcad: AppGuide = {
       kind: "images",
       id: "scaled-sheets",
       heading: "Can you rely on a PDF for a scale drawing?",
-      body: "**Our single-sheet A3 PDF was within 0.1 mm of the expected size.** At 1:50, a 13.6 m span measured 272.1 mm in the file instead of 272 mm. We didn’t print it on paper. At a fixed scale, a larger plan can extend beyond the printable margins.",
+      body: "**Check the margins at your chosen scale.** A large plan can run off the page. In our 1:50 PDF, a 13.6 m span was within 0.1 mm of the expected length. Measure again on paper.",
       images: [
         {
           label: "QCAD, A3 print preview",
@@ -216,7 +216,7 @@ export const qcad: AppGuide = {
     ],
     [
       "Will dimensions follow a stretched part?",
-      "**Include the dimension’s reference point when you stretch the part.** Both rectangles widened from 100 to 120 mm. In the saved DXF, the dimension still spanned 100 mm where we missed its right reference point. Where we included it, the dimension spanned 120 mm.",
+      "**Include the dimension’s reference point when you stretch the part.** Otherwise the saved dimension can still span 100 mm after the part widens to 120 mm.",
       "QCAD’s drawing tools",
       "https://qcad.org/en/features/",
     ],

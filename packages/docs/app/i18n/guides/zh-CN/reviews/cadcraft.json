@@ -57,8 +57,8 @@
       "t": "一张图纸在 **CADCraft** 里看起来没问题，但客户在 AutoCAD 中打开时仍可能发生变化。"
     },
     "rev:cadcraft:v.good[0]": {
-      "h": "bb5f7f012c3a",
-      "t": "**填充面板时请让镂空保持清晰。**我们面板上的图案以黑色打印，并在保存的 DXF 中保持可编辑。"
+      "h": "66dc919017cb",
+      "t": "**填充面板时请让镂空保持清晰。**填充图案可打印成黑色，在 DXF 中仍可编辑。"
     },
     "rev:cadcraft:v.good[1]": {
       "h": "6ba203f1a828",
@@ -169,12 +169,12 @@
       "t": "你导入的内容"
     },
     "rev:cadcraft:compat.table.takeaway": {
-      "h": "f75de0432d4c",
-      "t": "**即便是 DXF 也可能回来时变样了。** 一张图纸里钻孔注释下面的两条线回来时变短了。"
+      "h": "f52a201f6fc1",
+      "t": "**在 AutoCAD 中核对线条。** 有一张图的钻孔说明下方有两条线变短了。"
     },
     "rev:cadcraft:compat.table.caption": {
-      "h": "d4dfcd7e0820",
-      "t": "我们在您在这里使用的应用中检查了 18 个 DXF 文件和两个 DWG 文件。单独下载的版本则参考了桌面版文档。"
+      "h": "2f73c3c0cb79",
+      "t": "文件测试结果适用于此处安装的网页版。桌面版功能依据 CADCraft 的文档。"
     },
     "rev:cadcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -197,8 +197,8 @@
       "t": "20 份中 0 份通过"
     },
     "rev:cadcraft:compat.table.row[1].c[1]": {
-      "h": "40cf319e53b2",
-      "t": "**AutoCAD 打不开其中一个保存的副本。** CADCraft 在一张图纸里把钻孔注释下面的两条线截短，并给 18 个副本中的 17 个加了一个空图层。"
+      "h": "6449f94722c2",
+      "t": "**AutoCAD 打不开其中一个保存的副本。**大部分副本多了一个空图层。"
     },
     "rev:cadcraft:compat.table.row[2].c[0]": {
       "h": "ecaf4b6fcb42",
@@ -393,8 +393,8 @@
       "t": "输入时无法预览最终的制表位、缩进或列位置。"
     },
     "rev:cadcraft:note:linked-tables": {
-      "h": "2fc91d6b4f6e",
-      "t": "在 CADCraft 中，选中表格边框并选择 Insert → Data Link。选择一个 CSV 文件后，表格中填入了姓名和城市。我们没有检查后续对文件的更改是否会同步过去。无法链接 Excel 单元格区域，也无法将更改写回文件。"
+      "h": "a4b2dc50c19d",
+      "t": "在 CADCraft 中，选中表格边框并选择 Insert → Data Link。选择 CSV 文件来填充表格。我们没有检查后续对文件的更改是否会同步过去。无法链接 Excel 单元格区域，也无法将更改写回文件。"
     },
     "rev:cadcraft:note:plot-styles": {
       "h": "df859cc949b7",
@@ -405,24 +405,24 @@
       "t": "沿路径复制的对象不会在路径更改后跟随调整。"
     },
     "rev:cadcraft:note:reusable-blocks": {
-      "h": "78a13de0d166",
-      "t": "编辑块会更新所有副本；你可以调整现有动态块，但只有 AutoCAD 能创建动态块。"
+      "h": "52e1d37bd37a",
+      "t": "编辑块会更新所有副本。你可以调整现有动态块，但只有 AutoCAD 能创建动态块。"
     },
     "rev:cadcraft:note:object-snaps": {
-      "h": "660e2f71a2c7",
-      "t": "两者都支持端点、中点、圆心和交点捕捉；只有 AutoCAD 支持 3D 捕捉。"
+      "h": "373a498cf572",
+      "t": "两者都支持端点、中点、圆心和交点捕捉。只有 AutoCAD 支持 3D 捕捉。"
     },
     "rev:cadcraft:note:sheet-set-manager": {
       "h": "8ca080804364",
       "t": "支持单张图纸，但没有 AutoCAD 的 Sheet Set Manager，无法管理多图纸集。"
     },
     "rev:cadcraft:note:trace-overlays": {
-      "h": "b1b666fb3cbf",
-      "t": "没有与 AutoCAD Trace 对应的功能；在单独图层上做标记仍会更改图纸。"
+      "h": "eb8b66a6f7c3",
+      "t": "没有与 AutoCAD Trace 对应的功能。在单独图层上做标记仍会更改图纸。"
     },
     "rev:cadcraft:note:drawing-packages": {
-      "h": "f7cad574afe7",
-      "t": "没有与 eTransmit 对应的功能；发送图纸前需要自行收集关联文件。"
+      "h": "f9077c5bc0b6",
+      "t": "没有与 eTransmit 对应的功能。发送图纸前需要自行收集关联文件。"
     },
     "rev:cadcraft:note:3d-modeling": {
       "h": "b22a963f0bf2",

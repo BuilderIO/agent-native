@@ -31,7 +31,7 @@ export const cadcraft: AppGuide = {
     intro:
       "A drawing can look right in **CADCraft** and still change when your client opens it in AutoCAD.",
     good: [
-      "**Keep cutouts clear when you hatch a panel.** The pattern on our panel printed in black and stayed editable in the saved DXF.",
+      "**Keep cutouts clear when you hatch a panel.** The hatch can print in black and stay editable in the DXF.",
       "**Walls can line up precisely.** Snap to endpoints, midpoints and line intersections.",
       "**You can lay out a drawing at scale.** Scale the view on the sheet while keeping the model at full size.",
     ],
@@ -58,7 +58,7 @@ export const cadcraft: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "**Even a DXF can come back changed.** Two lines under the drill notes came back short in one drawing.",
+        "**Check the linework in AutoCAD.** Two lines under the drill notes came back short in one drawing.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -72,7 +72,7 @@ export const cadcraft: AppGuide = {
           app: "AutoCAD round trip (18 DXFs, 2 DWGs)",
           cells: [
             { status: "missing", text: "0 of 20 passed" },
-            "**AutoCAD couldn’t open one saved copy.** CADCraft cut two lines short under the drill notes in one drawing and added an empty layer to 17 of 18 copies.",
+            "**AutoCAD couldn’t open one saved copy.** Most copies gained an empty layer.",
           ],
         },
         {
@@ -91,7 +91,7 @@ export const cadcraft: AppGuide = {
         },
       ],
       caption:
-        "We checked 18 DXFs and two DWGs in the app you get here. We used the desktop documentation for the separate download.",
+        "The file results cover the web edition installed here. The desktop features come from CADCraft’s documentation.",
     },
     body: "**One user could switch layouts only once** in AutoCAD after opening a DWG saved by CADCraft’s desktop app.",
     evidence: {
@@ -233,21 +233,21 @@ export const cadcraft: AppGuide = {
     "formatted-notes":
       "You can’t preview final tab, indent or column placement while typing.",
     "linked-tables":
-      "In CADCraft, select the table border and choose Insert → Data Link. Picking a CSV filled our table with names and cities. We didn’t check whether later changes to the file carried over. You can’t link an Excel range or write changes back.",
+      "In CADCraft, select the table border and choose Insert → Data Link. Choose a CSV to fill the table. We didn’t check whether later changes to the file carried over. You can’t link an Excel range or write changes back.",
     "plot-styles":
       "Monochrome plotting turned our cyan hatch black in a one-page PDF, but CADCraft can’t import AutoCAD’s binary CTB or STB files.",
     "path-arrays":
       "Copies along a path don’t follow if you change the path later.",
     "reusable-blocks":
-      "Editing a block updates all copies; you can adjust an existing dynamic block, but only AutoCAD can create one.",
+      "Editing a block updates all copies. You can adjust an existing dynamic block, but only AutoCAD can create one.",
     "object-snaps":
-      "Both cover endpoints, midpoints, centers and intersections; only AutoCAD adds 3D snaps.",
+      "Both cover endpoints, midpoints, centers and intersections. Only AutoCAD adds 3D snaps.",
     "sheet-set-manager":
       "Supports individual sheets, but lacks AutoCAD’s Sheet Set Manager for multi-drawing sets.",
     "trace-overlays":
-      "No AutoCAD Trace equivalent; marking up a separate layer still changes the drawing.",
+      "No AutoCAD Trace equivalent. Marking up a separate layer still changes the drawing.",
     "drawing-packages":
-      "No eTransmit equivalent; collect linked files yourself before sending a drawing.",
+      "No eTransmit equivalent. Collect linked files yourself before sending a drawing.",
     "3d-modeling": "No 3D solids or surfaces.",
     "layer-controls": "Both support hiding, isolating and locking layers.",
     "dimension-styles": "Both support saving named dimension styles.",

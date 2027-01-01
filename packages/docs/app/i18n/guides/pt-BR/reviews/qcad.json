@@ -29,8 +29,8 @@
       "t": "TR inicia uma seleção retangular em vez de aparar uma linha. Use a ferramenta Trim para fazer o corte, C2 para criar um círculo e LP para desenhar uma linha paralela."
     },
     "rev:qcad:snag": {
-      "h": "7c309b879015",
-      "t": "Com o cursor na caixa de comando, Ctrl+Z não desfez nossa última alteração de desenho."
+      "h": "fd7ee44e4def",
+      "t": "Clique no desenho antes de pressionar Ctrl+Z. Na caixa de comandos, o atalho pode não desfazer a edição."
     },
     "rev:qcad:comparison": {
       "h": "5697d03daef4",
@@ -73,12 +73,12 @@
       "t": "**A importação de DWG desaparece quando o teste do Professional termina.** Ela não está incluída no Community."
     },
     "rev:qcad:v.bad[1]": {
-      "h": "fe69bfa7dc07",
-      "t": "**Os valores dos símbolos podem perder a conexão com o bloco.** Todos os cinco valores sobreviveram no nosso DXF, mas nenhum permaneceu vinculado."
+      "h": "8368a1b62418",
+      "t": "**Os valores dos símbolos podem perder a conexão com o bloco.**"
     },
     "rev:qcad:v.bad[2]": {
-      "h": "8c0c57ef8f7d",
-      "t": "**Ambas as folhas perderam suas imagens de planta** quando salvamos e reabrimos nosso DXF."
+      "h": "0468a3dea9fa",
+      "t": "**As imagens nas folhas podem desaparecer** ao salvar um DXF."
     },
     "rev:qcad:win.alt": {
       "h": "f0f7287d8f08",
@@ -157,8 +157,8 @@
       "t": "Posso enviar um desenho editado de volta para o AutoCAD?"
     },
     "rev:qcad:compat.body": {
-      "h": "332c0a55066b",
-      "t": "**O desenho pode sobreviver enquanto os layouts das folhas mudam.** Ambas as folhas no nosso DXF salvo perderam suas imagens de planta."
+      "h": "e8f0c7f2c6a0",
+      "t": "**O desenho pode sobreviver enquanto os layouts das folhas mudam.** As imagens da planta sumiram de duas folhas."
     },
     "rev:qcad:compat.evidence": {
       "h": "b45e4afd314f",
@@ -201,8 +201,8 @@
       "t": "0 de 20 cópias exatas"
     },
     "rev:qcad:compat.table.row[2].c[1]": {
-      "h": "e1cee30c9d05",
-      "t": "**O AutoCAD não conseguiu abrir uma cópia.** Todos os 12 desenhos que pareceram corretos nos dois apps ganharam uma aba de página vazia e tipos de linha não utilizados."
+      "h": "d3c7035dfdd5",
+      "t": "**O AutoCAD não conseguiu abrir uma cópia.** Até os desenhos que pareciam corretos ganharam uma aba vazia e tipos de linha sem uso."
     },
     "rev:qcad:story:keyboard-drafting.heading": {
       "h": "ed2a327819aa",
@@ -261,8 +261,8 @@
       "t": "É possível confiar em um PDF para um desenho em escala?"
     },
     "rev:qcad:story:scaled-sheets.body": {
-      "h": "acb766c25e15",
-      "t": "**Nosso PDF de folha única A3 ficou a 0.1 mm do tamanho esperado.** Em 1:50, uma extensão de 13.6 m mediu 272.1 mm no arquivo em vez de 272 mm. Não imprimimos em papel. Em escala fixa, um plano maior pode ultrapassar as margens imprimíveis."
+      "h": "39a73880ea33",
+      "t": "**Confira as margens na escala escolhida.** Uma planta grande pode sair da página. No PDF em 1:50, o desvio em um trecho de 13,6 m foi de até 0,1 mm. Meça de novo no papel."
     },
     "rev:qcad:story:scaled-sheets.img[0].alt": {
       "h": "7650d8ca33c2",
@@ -313,8 +313,8 @@
       "t": "As cotas acompanham uma peça esticada?"
     },
     "rev:qcad:qa[2][1]": {
-      "h": "ad86c83d7dcc",
-      "t": "**Inclua o ponto de referência da cota ao esticar a peça.** Os dois retângulos passaram de 100 para 120 mm de largura. No DXF salvo, a cota continuou medindo 100 mm onde deixamos de fora o ponto de referência direito. Onde o incluímos, a cota passou a medir 120 mm."
+      "h": "a2d28adb5570",
+      "t": "**Inclua o ponto de referência da cota ao esticar a peça.** Caso contrário, a cota salva pode continuar medindo 100 mm mesmo com a peça já com 120 mm de largura."
     },
     "rev:qcad:qa[2][2]": {
       "h": "2deb46f0973a",

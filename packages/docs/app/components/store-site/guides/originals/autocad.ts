@@ -31,7 +31,7 @@ export const autocad: OriginalGuide = {
       kind: "images",
       id: "librecad-stretch-dimensions",
       heading: "Does a new measurement mean the part still fits?",
-      body: "**The dimension updated, but the part changed shape.** Our first stretch in LibreCAD left the old measurement in place.\n\nWhen we included the dimension points, the measurement changed from 37 to 47, but the upright edges started to slope.",
+      body: "**Check the shape as well as the number.** In LibreCAD, a stretch can leave the old dimension in place. Include the dimension points and the number can update even as square corners turn into slopes.",
       images: [
         {
           label: "LibreCAD, before stretching",

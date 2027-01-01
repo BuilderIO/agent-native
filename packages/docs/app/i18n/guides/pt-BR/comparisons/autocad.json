@@ -149,8 +149,8 @@
       "t": "**Mostre uma planta em escala.** O guia do CADCraft descreve como definir a escala de uma vista em uma folha. Você pode manter o próprio desenho em tamanho real."
     },
     "alt:autocad:app:cadcraft.rev.good[1]": {
-      "h": "3b0dbc504866",
-      "t": "**Preencha um painel sem cobrir os furos.** O padrão no nosso painel imprimiu em preto e continuou editável no DXF salvo."
+      "h": "0144e84dd558",
+      "t": "**Preencha um painel sem cobrir os furos.** A hachura pode ser impressa em preto e continuar editável no DXF."
     },
     "alt:autocad:app:cadcraft.rev.bad[0]": {
       "h": "59c179a0cf89",
@@ -245,8 +245,8 @@
       "t": "**Use DXF para trabalhar com camadas individuais.** Nossa planta de casa manteve sua camada separada de esquadrias."
     },
     "alt:autocad:app:librecad.bad": {
-      "h": "3c5779aa4e98",
-      "t": "**Nenhum dos nossos cinco DWGs abriu** no importador básico do LibreCAD, inclusive os dois desenhos mais antigos R14."
+      "h": "01fb4fa9540c",
+      "t": "**Até arquivos DWG antigos podem não abrir.** Peça uma cópia em DXF."
     },
     "alt:autocad:app:librecad.slides[0].alt": {
       "h": "96644ed64e72",
@@ -269,16 +269,16 @@
       "t": "**Use DXF para trabalhar com camadas individuais.** Nossa planta de casa manteve sua camada separada de esquadrias."
     },
     "alt:autocad:app:librecad.rev.good[1]": {
-      "h": "7fa4d48558c2",
-      "t": "**Edite um símbolo uma vez para atualizar todas as cópias.** Todas as três cópias do nosso símbolo de planta mantiveram o novo anel no desenho salvo."
+      "h": "1e1b50d5ba3e",
+      "t": "**Edite um símbolo uma vez para atualizar todas as cópias.** Insira as cópias pela lista de blocos para que usem o mesmo bloco."
     },
     "alt:autocad:app:librecad.rev.bad[0]": {
-      "h": "3c5779aa4e98",
-      "t": "**Nenhum dos nossos cinco DWGs abriu** no importador básico do LibreCAD, inclusive os dois desenhos mais antigos R14."
+      "h": "01fb4fa9540c",
+      "t": "**Até arquivos DWG antigos podem não abrir.** Peça uma cópia em DXF."
     },
     "alt:autocad:app:librecad.rev.bad[1]": {
-      "h": "8a0643c4b74c",
-      "t": "**As duas folhas nomeadas desapareceram.** O LibreCAD manteve a planta baixa, mas substituiu as folhas por um layout vazio."
+      "h": "f6f519da57ea",
+      "t": "**A planta pode ficar sem as folhas.** Duas folhas nomeadas viraram um único layout vazio."
     },
     "alt:autocad:app:librecad.rev.q[0].text": {
       "h": "44f15dd0b33c",
@@ -345,8 +345,8 @@
       "t": "Posso imprimir em escala do LibreCAD?"
     },
     "alt:autocad:app:librecad.rev.qa[2].a": {
-      "h": "2aa71e98ba18",
-      "t": "**Sim, para um PDF.** Com as unidades do desenho definidas corretamente, nosso PDF em 1:50 foi preciso até o milímetro mais próximo.\n\nNão medimos uma impressão em papel."
+      "h": "fe8c57fd6283",
+      "t": "**Sim, para um PDF.** No PDF em escala 1:50, a medida do trecho de 13,5 m ficou correta ao arredondar para o milímetro mais próximo. Confira a escala de novo no papel."
     },
     "alt:autocad:app:librecad.rev.qa[2].sources[0]": {
       "h": "e4c00d2e6f2a",
@@ -409,8 +409,8 @@
       "t": "**A importação de DWG desaparece quando o teste do Professional termina.** Nenhum dos nossos três desenhos R14 abriu no Community."
     },
     "alt:autocad:app:qcad.rev.bad[1]": {
-      "h": "eaecbc9dd664",
-      "t": "**As duas folhas do nosso DXF salvo perderam suas imagens de planta.** Viewports de folha e desenhos vinculados exigem o QCAD Professional."
+      "h": "28922cbeba84",
+      "t": "**As imagens nas folhas podem desaparecer** ao salvar um DXF. Viewports de folha e desenhos vinculados exigem o QCAD Professional."
     },
     "alt:autocad:app:qcad.rev.q[0].text": {
       "h": "eb76f137959c",
@@ -497,8 +497,8 @@
       "t": "**Um DXF editado pode parecer certo e ainda perder dados.** Nenhum dos três aplicativos gratuitos devolveu todos os detalhes do desenho intactos em nosso conjunto."
     },
     "alt:autocad:compat.table.caption": {
-      "h": "340ba39e68b0",
-      "t": "Os três apps começaram com os mesmos 20 desenhos públicos. Um desenho pode parecer certo no AutoCAD mesmo quando suas unidades ou camadas mudaram."
+      "h": "36259b6eaf2c",
+      "t": "Um tipo de linha sem uso conta como alteração, assim como uma folha ausente. Confira o desenho no AutoCAD antes de enviar."
     },
     "alt:autocad:compat.table.col[0]": {
       "h": "bb90152769d2",
@@ -517,36 +517,36 @@
       "t": "App para desktop documentado; edição web precisa de DXF"
     },
     "alt:autocad:compat.table.row[0].c[1]": {
-      "h": "14f50feaae0a",
-      "t": "Abriu 18 de 20 desenhos"
+      "h": "737a9ac7b84c",
+      "t": "Todos os DXFs abriram"
     },
     "alt:autocad:compat.table.row[0].c[2]": {
-      "h": "40cf319e53b2",
-      "t": "**O AutoCAD não conseguiu abrir uma cópia salva.** O CADCraft cortou duas linhas curtas sob as notas de perfuração em um desenho e adicionou uma camada vazia a 17 de 18 cópias."
+      "h": "6b21f731f226",
+      "t": "**O AutoCAD não conseguiu abrir uma cópia salva.** A maioria das cópias ganhou uma camada vazia. Em um desenho, duas linhas sob as notas de furação ficaram mais curtas."
     },
     "alt:autocad:compat.table.row[1].c[0]": {
       "h": "15bf4a1d94b3",
       "t": "Nenhum dos nossos DWGs abriu no Linux"
     },
     "alt:autocad:compat.table.row[1].c[1]": {
-      "h": "14f50feaae0a",
-      "t": "Abriu 18 de 20 desenhos"
+      "h": "737a9ac7b84c",
+      "t": "Todos os DXFs abriram"
     },
     "alt:autocad:compat.table.row[1].c[2]": {
-      "h": "e7aa02d1fc73",
-      "t": "**Três desenhos que pareciam certos mudaram de unidades**, e quatro cópias perderam guias de página. Todas as 18 cópias ganharam tipos de linha não usados, e o AutoCAD não conseguiu abrir uma."
+      "h": "1dcde4f2ca6e",
+      "t": "**As unidades podem mudar e as abas de layout sumir.** O AutoCAD não conseguiu abrir uma das cópias."
     },
     "alt:autocad:compat.table.row[2].c[0]": {
       "h": "15bf4a1d94b3",
       "t": "Nenhum dos nossos DWGs abriu no Linux"
     },
     "alt:autocad:compat.table.row[2].c[1]": {
-      "h": "14f50feaae0a",
-      "t": "Abriu 18 de 20 desenhos"
+      "h": "737a9ac7b84c",
+      "t": "Todos os DXFs abriram"
     },
     "alt:autocad:compat.table.row[2].c[2]": {
-      "h": "69c36fc64170",
-      "t": "**O AutoCAD não conseguiu abrir uma cópia salva.** O QCAD adicionou uma guia de página vazia a 14 de 18 cópias e tipos de linha não usados a 17."
+      "h": "d3c7035dfdd5",
+      "t": "**O AutoCAD não conseguiu abrir uma cópia salva.** Até os desenhos que pareciam corretos ganharam uma aba vazia e tipos de linha sem uso."
     },
     "orig:autocad:win.alt": {
       "h": "8c287fe57078",
@@ -593,8 +593,8 @@
       "t": "Uma nova medida significa que a peça ainda cabe?"
     },
     "orig:autocad:st:librecad-stretch-dimensions.body": {
-      "h": "0241eeea2a4a",
-      "t": "**A dimensão atualizou, mas a peça mudou de forma.** Nosso primeiro esticamento no LibreCAD manteve a medição antiga no lugar.\n\nQuando incluímos os pontos da dimensão, a medição mudou de 37 para 47, mas as bordas verticais começaram a inclinar."
+      "h": "a6baf1cfad9b",
+      "t": "**Confira a forma além do número.** Ao esticar no LibreCAD, a cota pode ficar igual. Incluindo os pontos da cota, o valor pode mudar mesmo que as bordas retas fiquem inclinadas."
     },
     "orig:autocad:st:librecad-stretch-dimensions.img[0].alt": {
       "h": "ff59c1498ae5",
@@ -613,8 +613,8 @@
       "t": "**Mantenha o AutoCAD se clientes esperam DWGs editáveis**, você modela em 3D ou gerencia folhas entre desenhos. Mesmo um DXF que parece certo pode voltar com unidades mudadas, camadas extras ou guias de página faltando.\n\nExperimente o CADCraft para plantas 2D pessoais que não precisam voltar ao AutoCAD. Arquivos DXF são a entrada a partir de um navegador. Edições não salvas voltam após fechar uma guia ou após um travamento, mas você mesmo salva o DXF.\n\nExperimente o LibreCAD para trabalho em DXF de folha única, especialmente se você reutiliza símbolos ou precisa de um PDF em escala. Um layout vazio substituiu as duas folhas nomeadas em nossa planta.\n\nExperimente o QCAD Community para desenho por teclado se sua equipe aceita DXF 2000. As duas folhas do nosso DXF salvo perderam suas imagens de planta."
     },
     "cmp:autocad:method": {
-      "h": "48907c18778f",
-      "t": "Além de consultar a documentação da Autodesk, testamos o AutoCAD 2027 para Mac principalmente com scripts que conferiam os dados do desenho. Depois de editar e reabrir um DWG, comparamos a quantidade de objetos. Não verificamos cada objeto individualmente. Usamos o CADCraft web 0.21.0 para preencher o painel traseiro Jubilee de Joshua Vasquez (CC BY 4.0), imprimir um PDF monocromático com a hachura ciano em preto em uma página A4 e editar a hachura depois de reabrir o DXF. Também tentamos anexar um DWG e um DXF como referências. Usamos as fontes web 0.21.0 para DWG, hachuras, estilos de plotagem, modelagem 3D, layouts de folha e DXF. Em um Mac com Agent-Native Desktop 0.2.2508, instalamos o CADCraft pelo Get, criamos uma tabela de duas colunas e escolhemos um CSV no seletor de arquivos do Mac. Também lemos a documentação de desktop 0.22.1 para DWG, links CSV e desenhos vinculados. As outras linhas usam fontes 0.22.1.\n\nTestamos o LibreCAD 2.2.1.6 e o QCAD Community 27.1.0.0 em suas janelas no Linux. Construímos a edição gratuita do QCAD a partir do código-fonte com pequenas mudanças de código para compatibilidade com Linux e Qt.\n\nPara nossas conferências de recursos no Linux, tentamos cada DWG pelo menos duas vezes. O LibreCAD não conseguiu abrir nenhum dos cinco DWGs, incluindo dois desenhos R14. O QCAD Community não conseguiu abrir nenhum dos três arquivos R14 que tentamos. Conferimos DXFs salvos em cada app e usamos scripts para inspecionar o conteúdo das folhas. Nos dois também tentamos snaps, camadas, blocos, hachuras, notas formatadas, PDFs em preto e branco e cópias circulares.\n\nO LibreCAD listou a camada de esquadrias em uma planta de casa de três quartos. O anel que acrescentamos a um símbolo de planta apareceu nas três cópias depois de reabrir. Outros detalhes de recursos vêm da documentação e do código-fonte público dos fabricantes.\n\nCada recurso conta igualmente, com metade do crédito para suporte parcial. Para o LibreCAD e o QCAD Community, marcamos um recurso como faltando quando não conseguíamos encontrá-lo na documentação do fabricante ou no código-fonte público da versão que testamos. Cinco recursos exigem o QCAD Professional e não ganham pontos no Community: arquivos DWG, cópias ao longo de um caminho, estilos de cota, viewports de folhas e desenhos vinculados.\n\nPara compatibilidade, usamos o mesmo conjunto de 20 desenhos para o CADCraft web 0.21.0, QCAD Community e LibreCAD. Os 20 desenhos são arquivos públicos que mostram peças de máquina, painéis e componentes de construção, publicados por sete empresas e projetos de hardware aberto. A maioria mostra uma peça só, e oito têm menos de 20 formas. Eles não mostram como um app lida com um conjunto completo de folhas de construção. Um desenho precisava parecer certo no app testado e de novo no AutoCAD. Contamos só as cópias que mantiveram nossa edição sem nenhuma outra mudança. Entradas não usadas que um app acrescenta ou descarta, como uma camada vazia ou um tipo de linha sobrando, contam como mudança. O LibreCAD acrescentou tipos de linha não usados a todas as 18 cópias que salvou e não conseguiu abrir os dois DWGs, então nenhum dos 20 passou. Em 12, o desenho em si pareceu certo nos dois apps. O LibreCAD também mudou as unidades em três desses 12 e perdeu abas de página em quatro das 18 cópias. Nossa primeira vista de outros dois mostrou só um canto, então não pudemos julgar como ficaram. O QCAD Community também não conseguiu abrir os dois DWGs, e nenhum dos 20 passou. Em 12, o desenho em si pareceu certo nos dois apps. O QCAD Community acrescentou uma aba de página vazia a 14 cópias, incluindo aquelas 12, e tipos de linha não usados a 17 das 18 cópias que salvou. O CADCraft acrescentou uma camada vazia a 17 cópias. Em outra, duas linhas sob as notas de furação foram cortadas. Ele não conseguiu abrir os dois DWGs, e nenhum dos 20 passou. Em 14, o desenho em si pareceu certo nos dois apps. O AutoCAD não conseguiu abrir uma das cópias de cada um desses três apps. O AutoCAD é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera.\n\nRelatos de bugs não contam para o feedback dos usuários. Última atualização em dezembro de 2026."
+      "h": "fa146eb3825a",
+      "t": "Além de consultar a documentação da Autodesk, testamos o AutoCAD 2027 para Mac principalmente com scripts que conferiam os dados do desenho. Depois de editar e reabrir um DWG, comparamos a quantidade de objetos. Não verificamos cada objeto individualmente. Usamos o CADCraft web 0.21.0 para preencher o painel traseiro Jubilee de Joshua Vasquez (CC BY 4.0), imprimir um PDF monocromático com a hachura ciano em preto em uma página A4 e editar a hachura depois de reabrir o DXF. Também tentamos anexar um DWG e um DXF como referências. Usamos as fontes web 0.21.0 para DWG, hachuras, estilos de plotagem, modelagem 3D, layouts de folha e DXF. Em um Mac com Agent-Native Desktop 0.2.2508, instalamos o CADCraft pelo Get, criamos uma tabela de duas colunas e escolhemos um CSV no seletor de arquivos do Mac. Também lemos a documentação de desktop 0.22.1 para DWG, links CSV e desenhos vinculados. As outras linhas usam fontes 0.22.1.\n\nTestamos o LibreCAD 2.2.1.6 e o QCAD Community 27.1.0.0 em suas janelas no Linux. Construímos a edição gratuita do QCAD a partir do código-fonte com pequenas mudanças de código para compatibilidade com Linux e Qt.\n\nPara nossas conferências de recursos no Linux, tentamos cada DWG pelo menos duas vezes. O LibreCAD não conseguiu abrir nenhum dos cinco DWGs, incluindo dois desenhos R14. O QCAD Community não conseguiu abrir nenhum dos três arquivos R14 que tentamos. Conferimos DXFs salvos em cada app e usamos scripts para inspecionar o conteúdo das folhas. Nos dois também tentamos snaps, camadas, blocos, hachuras, notas formatadas, PDFs em preto e branco e cópias circulares.\n\nO LibreCAD listou a camada de esquadrias em uma planta de casa de três quartos. O anel que acrescentamos a um símbolo de planta apareceu nas três cópias depois de reabrir. Outros detalhes de recursos vêm da documentação e do código-fonte público dos fabricantes.\n\nCada recurso conta igualmente, com metade do crédito para suporte parcial. Para o LibreCAD e o QCAD Community, marcamos um recurso como faltando quando não conseguíamos encontrá-lo na documentação do fabricante ou no código-fonte público da versão que testamos. Cinco recursos exigem o QCAD Professional e não ganham pontos no Community: arquivos DWG, cópias ao longo de um caminho, estilos de cota, viewports de folhas e desenhos vinculados.\n\nPara compatibilidade, usamos o mesmo conjunto de 20 desenhos para o CADCraft web 0.21.0, QCAD Community e LibreCAD. Os 20 desenhos são arquivos públicos que mostram peças de máquina, painéis e componentes de construção, publicados por sete empresas e projetos de hardware aberto. A maioria mostra uma peça só, e oito têm menos de 20 formas. Eles não mostram como um app lida com um conjunto completo de folhas de construção. Um desenho precisava parecer certo no app testado e de novo no AutoCAD. Contamos só as cópias que mantiveram nossa edição sem nenhuma outra mudança. Entradas não usadas que um app acrescenta ou descarta, como uma camada vazia ou um tipo de linha sobrando, contam como mudança. O LibreCAD acrescentou tipos de linha não usados a todas as 18 cópias que salvou e não conseguiu abrir os dois DWGs, então nenhum dos 20 passou. Em 12, o desenho em si pareceu certo nos dois apps. O LibreCAD também mudou as unidades em três desses 12 e perdeu abas de página em quatro das 18 cópias. Nossa primeira vista de outros dois mostrou só um canto, então não pudemos julgar como ficaram. O QCAD Community também não conseguiu abrir os dois DWGs, e nenhum dos 20 passou. Em 12, o desenho em si pareceu certo nos dois apps. O QCAD Community acrescentou uma aba de página vazia a 14 cópias, incluindo aquelas 12, e tipos de linha não usados a 17 das 18 cópias que salvou. O CADCraft acrescentou uma camada vazia a 17 cópias. Em outra, duas linhas sob as notas de furação foram cortadas. Ele não conseguiu abrir os dois DWGs, e nenhum dos 20 passou. Em 14, o desenho em si pareceu certo nos dois apps. O AutoCAD não conseguiu abrir uma das cópias de cada um desses três apps. O AutoCAD é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera.\n\nRelatos de bugs não contam para o feedback dos usuários. Última atualização em dezembro de 2026.\n\nNo LibreCAD, o primeiro alongamento manteve a cota antiga. Com os pontos da cota selecionados, ela passou de 37 para 47. Em 1:50, os 13,5 m mediram 270,065 mm no PDF em vez dos 270 mm esperados. Não medimos no papel."
     },
     "cmp:autocad:row:dwg-files.note": {
       "h": "89f3a5191ad4",
@@ -657,8 +657,8 @@
       "t": "O editor de texto do CADCraft não mostra a colocação final de tabulações, recuos e colunas enquanto você digita. O LibreCAD e o QCAD Community podem mudar fontes e espaçamento entre linhas, mas nenhum editor tem controles para tabulações, recuos ou colunas."
     },
     "cmp:autocad:row:dxf-files.note": {
-      "h": "4413c53603bd",
-      "t": "Reabrimos o DXF salvo no CADCraft, selecionamos a hachura e alteramos sua escala para 3. A documentação do CADCraft informa que o aplicativo salva DXF das versões 2000 a 2018. Não salva em R12, e linhas separadas que conectam várias setas a uma nota podem se unir. No Linux, LibreCAD salvou uma cópia em DXF 2007. QCAD Community abriu alguns desenhos DXF 2018, mas ofereceu apenas DXF 2000 (R15) para salvar. Os dois aplicativos para Linux perderam conteúdo nas folhas de papel."
+      "h": "db4d598134d6",
+      "t": "A documentação do CADCraft informa que o aplicativo salva DXF das versões 2000 a 2018. Não salva em R12, e linhas separadas que conectam várias setas a uma nota podem se unir. No Linux, LibreCAD salvou uma cópia em DXF 2007. QCAD Community abriu alguns desenhos DXF 2018, mas ofereceu apenas DXF 2000 (R15) para salvar. Os dois aplicativos para Linux perderam conteúdo nas folhas de papel."
     },
     "cmp:autocad:row:plot-styles.note": {
       "h": "f85c44805fe2",
@@ -685,8 +685,8 @@
       "t": "O CADCraft não tem a ferramenta Trace do AutoCAD para marcar um desenho sem mudar o original. LibreCAD e QCAD Community também não têm. Marcar em uma camada separada ainda muda o desenho."
     },
     "cmp:autocad:row:linked-tables.note": {
-      "h": "8dc288e55588",
-      "t": "Depois de atualizarmos o vínculo, a tabela do desenho no AutoCAD mostrou os novos valores do Excel. No CADCraft, selecione a borda da tabela e escolha Insert → Data Link. Escolher um CSV preencheu nossa tabela com nomes e cidades. Não verificamos se alterações posteriores no arquivo foram refletidas. Não é possível vincular um intervalo do Excel nem gravar as alterações de volta. LibreCAD pode importar pontos de um arquivo de texto, e QCAD Community pode desenhar a partir de um CSV. Não encontramos uma forma de manter uma tabela vinculada ao arquivo em nenhum dos dois."
+      "h": "cc3045ccbe0b",
+      "t": "Depois de atualizarmos o vínculo, a tabela do desenho no AutoCAD mostrou os novos valores do Excel. No CADCraft, selecione a borda da tabela e escolha Insert → Data Link. Escolha um CSV para preencher a tabela. Não verificamos se alterações posteriores no arquivo foram refletidas. Não é possível vincular um intervalo do Excel nem gravar as alterações de volta. LibreCAD pode importar pontos de um arquivo de texto, e QCAD Community pode desenhar a partir de um CSV. Não encontramos uma forma de manter uma tabela vinculada ao arquivo em nenhum dos dois."
     },
     "cmp:autocad:row:geometric-constraints.note": {
       "h": "0a58faed190b",
