@@ -103,6 +103,33 @@ it("publishes a matching app identity and Markdown link only for listed apps", (
       { name: "twitter:title", content: zen },
     ]),
   );
+  const german = meta({
+    loaderData: { app },
+    matches: [],
+    params: { locale: "de-de", slug: app.id },
+    location: {
+      pathname: "/de-de/apps/store/figcraft/",
+      search: "",
+      hash: "",
+      state: null,
+      key: "default",
+    },
+  });
+  expect(german).not.toContainEqual({ name: "robots", content: "noindex" });
+  expect(german).not.toContainEqual(
+    expect.objectContaining({ type: "text/markdown" }),
+  );
+  for (const tags of [listed, german]) {
+    expect(tags).toContainEqual(
+      expect.objectContaining({
+        hrefLang: "de-DE",
+        href: "https://www.agent-native.com/de-de/apps/store/figcraft/",
+      }),
+    );
+    expect(tags).toContainEqual(
+      expect.objectContaining({ hrefLang: "x-default", href: url }),
+    );
+  }
   const retired = tags("retired-app");
   expect(retired).toContainEqual({ name: "robots", content: "noindex" });
   expect(retired).not.toContainEqual(

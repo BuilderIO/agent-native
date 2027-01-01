@@ -368,6 +368,16 @@ export function buildModPages(
     });
 }
 
+export function buildLocalizedAppPages(
+  locale: DocsLocale,
+  messages: Pick<typeof enUS, "store">,
+) {
+  return storeApps.map((app) => {
+    const { path, title, description } = storeAppPage(app, messages.store);
+    return { path: sitePathForLocale(path, locale), title, description };
+  });
+}
+
 // The router loads the active Vite mode's environment before prerendering.
 export function buildStorePages(storeFlag: string | undefined) {
   if (storeFlag === "false") return [];

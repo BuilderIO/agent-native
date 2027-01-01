@@ -798,6 +798,15 @@ const enUS = {
       },
     },
     listing: {
+      drawio: {
+        features: {
+          "0": "Shape libraries for flowcharts and networks",
+          "1": "Connectors that follow shapes as you move them",
+          "2": "Multiple pages in one diagram",
+          "3": "Import from Visio (.vsdx)",
+          "4": "Export to PNG, SVG and PDF",
+        },
+      },
       hex: {
         overview:
           "Dictate a message or a draft on an Apple silicon Mac running macOS 15 or later.\n\nOn our Mac, Hex automatically downloaded about 733 MB of speech model files the first time we opened it. The 49.8 MB app is separate. Once the models are ready, you can dictate offline.",

@@ -589,6 +589,9 @@ describe("docs agent web generation", () => {
       expect(
         paths.filter((path) => path.startsWith("/apps/store/")).sort(),
       ).toEqual(storeApps.map((app) => "/apps/store/" + app.id + "/").sort());
+      // Translated app pages are indexable, so each language's sitemap lists them.
+      expect(paths).toContain("/de-de/apps/store/figcraft/");
+      expect(paths).toContain("/ja-jp/apps/store/drawio/");
       for (const app of storeApps.filter((entry) =>
         entry.name.endsWith("Craft"),
       )) {

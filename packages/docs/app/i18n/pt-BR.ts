@@ -798,6 +798,15 @@ const ptBR = {
       },
     },
     listing: {
+      drawio: {
+        features: {
+          "0": "Bibliotecas de formas para fluxogramas e redes",
+          "1": "Conectores que acompanham as formas quando você as move",
+          "2": "Várias páginas em um só diagrama",
+          "3": "Importação do Visio (.vsdx)",
+          "4": "Exportação para PNG, SVG e PDF",
+        },
+      },
       handy: {
         overview:
           "Pressione um atalho, fale, e o Handy cola suas palavras onde você está digitando. O modelo de fala roda no seu computador.\n\nGet instala o Handy em Macs com Apple silicon. O Handy pede acesso ao microfone e à acessibilidade e baixa o modelo de fala escolhido antes do primeiro ditado.\n\nOs trechos de voz e a formatação falada trabalham em uma cópia do texto que você cola do histórico do Handy. Os trechos substituem uma frase salva. A formatação transforma “new line” e “new paragraph” em quebras. Nenhum deles muda o que o Handy digita enquanto você dita.",

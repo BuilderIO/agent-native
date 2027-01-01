@@ -5,7 +5,7 @@ import {
   type MetaFunction,
 } from "react-router";
 
-import { sitePathForLocale } from "../components/docs-locale";
+import { DOCS_LOCALES, sitePathForLocale } from "../components/docs-locale";
 import { loadGuides } from "../components/store-site/guides/load";
 import { searchTitles } from "../components/store-site/search-titles";
 import { AppDetail } from "../components/store-site/store-app-detail";
@@ -27,6 +27,7 @@ import {
   storeRequestEnabled,
 } from "../components/store-site/store-site-flag";
 import enUS from "../i18n/en-US";
+import { localeAlternates } from "../lib/site-content-seo";
 import { socialCard } from "../lib/social-card.server";
 import type { loader as rootLoader } from "../root";
 import { SITE_URL } from "../seo";
@@ -84,13 +85,15 @@ export const meta: MetaFunction<typeof loader, { root: typeof rootLoader }> = ({
     description,
     loaderData.card,
   );
-  if (!listed || !STORE_SITE_ENABLED || params.locale) {
+  if (!listed || !STORE_SITE_ENABLED) {
     return [...tags, { name: "robots", content: "noindex" }];
   }
   const url = SITE_URL + sitePathForLocale(path, params.locale);
   return [
     ...tags,
-    markdownAlternate(path),
+    // Markdown copies exist in English only.
+    ...(params.locale ? [] : [markdownAlternate(path)]),
+    ...localeAlternates(path, DOCS_LOCALES),
     {
       "script:ld+json": {
         "@context": "https://schema.org",

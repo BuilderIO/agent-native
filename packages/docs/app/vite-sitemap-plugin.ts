@@ -60,6 +60,7 @@ import {
 import {
   appsMarkdown,
   buildStorePages,
+  buildLocalizedAppPages,
   buildModPages,
 } from "./components/store-site/store-pages";
 import {
@@ -768,7 +769,10 @@ ${enUS.store.title} ${enUS.store.tagline}
     ...(VITE_STORE_SITE === "false"
       ? []
       : DOCS_LOCALES.filter((locale) => locale !== DEFAULT_LOCALE).flatMap(
-          (locale) => buildModPages(locale, storeMessages[locale]),
+          (locale) => [
+            ...buildLocalizedAppPages(locale, storeMessages[locale]),
+            ...buildModPages(locale, storeMessages[locale]),
+          ],
         )),
     ...templatePages,
     ...communityPages,

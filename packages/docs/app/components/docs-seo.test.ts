@@ -76,6 +76,7 @@ describe("alternateLinksForPath", () => {
       "apps.alternatives.$slug",
       "apps.alternatives._index",
       "apps.mods.$slug",
+      "apps.store.$slug",
       "articles.$slug",
       "articles._index",
       "articles.page.$page",
@@ -85,7 +86,7 @@ describe("alternateLinksForPath", () => {
       "use-cases.$slug",
     ];
     // Their translations are marked noindex.
-    const notIndexed = ["apps._index", "apps.mods._index", "apps.store.$slug"];
+    const notIndexed = ["apps._index", "apps.mods._index"];
     // These show English text or lead to another page.
     const english = [
       "apps",

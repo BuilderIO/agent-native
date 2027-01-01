@@ -800,6 +800,15 @@ const esES = {
       },
     },
     listing: {
+      drawio: {
+        features: {
+          "0": "Bibliotecas de formas para diagramas de flujo y redes",
+          "1": "Conectores que siguen a las formas cuando las mueves",
+          "2": "Varias páginas en un mismo diagrama",
+          "3": "Importa desde Visio (.vsdx)",
+          "4": "Exporta a PNG, SVG y PDF",
+        },
+      },
       handy: {
         overview:
           "Pulsa un atajo, habla y Handy pega tus palabras donde estés escribiendo. El modelo de voz se ejecuta en tu ordenador.\n\nGet instala Handy en Macs con Apple silicon. Handy pide acceso al micrófono y a accesibilidad, y descarga el modelo de voz que elijas antes del primer dictado.\n\nLos fragmentos de voz y el formato hablado trabajan sobre una copia del texto que pegas desde el historial de Handy. Los fragmentos sustituyen una frase guardada. El formato convierte “new line” y “new paragraph” en saltos. Ninguno cambia lo que Handy escribe mientras dictas.",

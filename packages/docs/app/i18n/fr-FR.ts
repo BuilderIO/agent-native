@@ -802,6 +802,15 @@ const frFR = {
       },
     },
     listing: {
+      drawio: {
+        features: {
+          "0": "Bibliothèques de formes pour organigrammes et réseaux",
+          "1": "Des connecteurs qui suivent les formes quand vous les déplacez",
+          "2": "Plusieurs pages dans un même diagramme",
+          "3": "Import depuis Visio (.vsdx)",
+          "4": "Export en PNG, SVG et PDF",
+        },
+      },
       handy: {
         overview:
           "Appuyez sur un raccourci, parlez, et Handy colle vos mots là où vous écrivez. Le modèle vocal s’exécute sur votre ordinateur.\n\nGet installe Handy sur les Mac avec puce Apple. Handy demande l’accès au micro et à l’accessibilité, puis télécharge le modèle vocal choisi avant votre première dictée.\n\nLes extraits vocaux et la mise en forme dictée travaillent sur une copie du texte que vous collez depuis l’historique de Handy. Les extraits remplacent une expression enregistrée. La mise en forme transforme « new line » et « new paragraph » en sauts. Aucun des deux ne modifie ce que Handy écrit pendant la dictée.",
