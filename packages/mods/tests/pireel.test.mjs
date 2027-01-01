@@ -23,7 +23,10 @@ test("Pireel local patch matches the public catalog digest and keeps secondary-o
     .find((section) =>
       section.startsWith("a/packages/studio-ui/src/use-draft-persist.ts "),
     );
-  assert.ok(persistSection, "Expected use-draft-persist.ts hunk in Pireel patch");
+  assert.ok(
+    persistSection,
+    "Expected use-draft-persist.ts hunk in Pireel patch",
+  );
   assert.match(persistSection, /projectDocumentHasTimelineContent/);
   assert.match(persistSection, /export function hasDraftTimelineContent/);
   assert.doesNotMatch(
