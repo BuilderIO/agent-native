@@ -105,8 +105,8 @@
       "t": "Photoshop entfernte den Hintergrund rund um die Eule mit einem Klick"
     },
     "rev:photocraft:perf": {
-      "h": "6980324aacf5",
-      "t": "**Große Dateien dauern länger.** Photoshop öffnet, exportiert und verkleinert sie schneller. Manche kostenlose Apps auch."
+      "h": "afd8dbeebab6",
+      "t": "**Große Dateien dauern länger.** Photoshop öffnet, exportiert und verkleinert sie schneller. Auf dem Mac ist auch Compositor schneller als PhotoCraft. Compositor ist kostenlos."
     },
     "rev:photocraft:method[0][0]": {
       "h": "8eb67fccb978",
@@ -209,8 +209,8 @@
       "t": "Wie sauber sind die Freistellungen?"
     },
     "rev:photocraft:story:cutouts.b[0].t[0]": {
-      "h": "1af8efd38218",
-      "t": "**Rechnen Sie damit, feine Kanten von Hand nachzubessern.** Photoshop behält die feinen Federn um das Gesicht dieser Eule mit einem Klick. PhotoCraft lässt viel Hintergrund stehen, und eine engere Auswahl verliert manche Federn. Die Version, die Sie hier installieren, kann ganze Teile des Motivs verpassen."
+      "h": "d00058aed650",
+      "t": "**Rechnen Sie damit, feine Kanten von Hand nachzubessern.** Photoshop behält die feinen Federn um das Gesicht dieser Eule mit einem Klick. Die Mac-App von PhotoCraft lässt viel Hintergrund stehen, und eine engere Auswahl verliert manche Federn. Die Version, die Sie hier installieren, kann ganze Teile des Motivs verpassen."
     },
     "rev:photocraft:story:cutouts.b[1].t[0]": {
       "h": "3e55319ca753",
@@ -345,8 +345,8 @@
       "t": "Kann PhotoCraft einen Hintergrund entfernen?"
     },
     "rev:photocraft:qa[4][1]": {
-      "h": "83a00ce9e34b",
-      "t": "**Ja, aber rechnen Sie damit, die Kanten von Hand nachzubessern.** Haar, Fell und Federn machen am meisten Arbeit."
+      "h": "82557b063086",
+      "t": "**Ja, aber rechnen Sie damit, die Kanten von Hand nachzubessern.** Die Version, die Sie hier installieren, kann ganze Teile des Motivs übersehen."
     },
     "rev:photocraft:qa[4][2]": {
       "h": "df6c6447ef65",
@@ -357,8 +357,8 @@
       "t": "Kann ich das Bild in einem Smart Object austauschen?"
     },
     "rev:photocraft:qa[5][1]": {
-      "h": "bcc64c2e7432",
-      "t": "**Ja, wenn das Bild nicht verzerrt ist.** Maske und Weichzeichner können beim Austausch an Ort und Stelle bleiben. Behalten Sie Photoshop für verzerrte Bilder wie wehende Flaggen, denn PhotoCraft kann den Ersatz ohne Warnung flach machen."
+      "h": "e6c70ca56283",
+      "t": "**Ja, in der Mac-App.** Maske und Weichzeichner können beim Austausch der Bilder an Ort und Stelle bleiben. Behalten Sie Photoshop für verzerrte Bilder wie wehende Flaggen, weil das neue Bild ohne Warnung flach herauskommen kann."
     },
     "rev:photocraft:qa[5][2]": {
       "h": "565c47e8d8d9",

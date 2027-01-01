@@ -105,8 +105,8 @@
       "t": "Photoshop a supprimé l’arrière-plan autour du hibou en un seul clic"
     },
     "rev:photocraft:perf": {
-      "h": "6980324aacf5",
-      "t": "**Les gros fichiers prennent plus de temps.** Photoshop les ouvre, les exporte et les redimensionne plus vite. Certaines applications gratuites aussi."
+      "h": "afd8dbeebab6",
+      "t": "**Les gros fichiers prennent plus de temps.** Photoshop les ouvre, les exporte et les redimensionne plus vite. Sur Mac, Compositor est aussi plus rapide que PhotoCraft, et il est gratuit."
     },
     "rev:photocraft:method[0][0]": {
       "h": "8eb67fccb978",
@@ -209,8 +209,8 @@
       "t": "Les détourages sont-ils nets ?"
     },
     "rev:photocraft:story:cutouts.b[0].t[0]": {
-      "h": "1af8efd38218",
-      "t": "**Prévoyez de nettoyer les bords fins à la main.** Photoshop conserve en un clic les plumes fines autour du visage de cette chouette. PhotoCraft laisse une grande partie de l’arrière-plan, et une sélection plus serrée fait perdre certaines plumes. La version que vous installez ici peut manquer des parties entières du sujet."
+      "h": "d00058aed650",
+      "t": "**Prévoyez de nettoyer les bords fins à la main.** Photoshop conserve en un clic les plumes fines autour du visage de cette chouette. L’app Mac de PhotoCraft laisse une grande partie de l’arrière-plan, et une sélection plus serrée fait perdre certaines plumes. La version que vous installez ici peut manquer des parties entières du sujet."
     },
     "rev:photocraft:story:cutouts.b[1].t[0]": {
       "h": "3e55319ca753",
@@ -345,8 +345,8 @@
       "t": "PhotoCraft peut-il supprimer un arrière-plan ?"
     },
     "rev:photocraft:qa[4][1]": {
-      "h": "83a00ce9e34b",
-      "t": "**Oui, mais prévoyez de nettoyer les bords à la main.** Les cheveux, la fourrure et les plumes demandent le plus de travail."
+      "h": "82557b063086",
+      "t": "**Oui, mais prévoyez de nettoyer les bords à la main.** La version que vous installez ici peut manquer des parties entières du sujet."
     },
     "rev:photocraft:qa[4][2]": {
       "h": "df6c6447ef65",
@@ -357,8 +357,8 @@
       "t": "Puis-je remplacer l’image dans un objet dynamique ?"
     },
     "rev:photocraft:qa[5][1]": {
-      "h": "bcc64c2e7432",
-      "t": "**Oui, si l’image n’est pas déformée.** Le masque et le flou peuvent rester en place quand vous la remplacez. Gardez Photoshop pour les images déformées, comme les drapeaux qui flottent, car PhotoCraft peut aplatir l’image de remplacement sans prévenir."
+      "h": "e6c70ca56283",
+      "t": "**Oui, dans l’application Mac.** Le masque et le flou peuvent rester en place quand vous remplacez l’image. Gardez Photoshop pour les images déformées, comme les drapeaux qui flottent, car la nouvelle image peut sortir aplatie sans prévenir."
     },
     "rev:photocraft:qa[5][2]": {
       "h": "565c47e8d8d9",

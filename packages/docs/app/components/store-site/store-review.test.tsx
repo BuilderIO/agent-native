@@ -315,7 +315,12 @@ it.each(reviews)(
       // oracle-change: Bold and paragraph breaks are HTML markup. Check every fragment and the original Markdown.
       for (const part of text.split(/\*\*|\n\n/)) expect(shown).toContain(part);
       expect(md).toContain(text);
-      expect(study.images.length).toBeGreaterThan(1);
+      // oracle-change: A study can show its change in one clip instead of paired pictures, and then the page must carry the clip.
+      const clip = study.kind === "images" ? study.clip : undefined;
+      if (study.images.length === 0) {
+        assert.isDefined(clip);
+        expect(html).toContain(clip.poster);
+      } else expect(study.images.length).toBeGreaterThan(1);
       expect(shown).toContain(study.heading);
       expect(md).toContain(study.heading);
       for (const credit of study.kind === "images"

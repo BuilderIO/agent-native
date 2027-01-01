@@ -133,32 +133,32 @@
       "t": "**Les utilisateurs de Photoshop reconnaîtront les panneaux et les raccourcis.** PhotoCraft fonctionne hors ligne sur Mac, Windows et Linux, sans compte ni abonnement."
     },
     "alt:photoshop:app:photocraft.rev.good[0]": {
-      "h": "d1fd0585de0d",
-      "t": "**Un collègue peut poursuivre le travail dans Photoshop.** Le nouveau nom de ville sur l’affiche est resté modifiable dans le PSD et a conservé sa police, sa taille et son espacement."
+      "h": "e9a7341a1bca",
+      "t": "**Un collègue peut poursuivre le travail dans Photoshop.** Le texte simple reste modifiable quand vous renvoyez le PSD."
     },
     "alt:photoshop:app:photocraft.rev.good[1]": {
-      "h": "ec282e19a838",
-      "t": "**Mélangez deux photos sans détourer l’une d’elles.** Le mode de fusion Screen laisse apparaître le phare et la côte à travers la photo de montagne, jusqu’à ce que vous reveniez à Normal."
+      "h": "c1c64344a1b3",
+      "t": "**Mélangez deux photos sans détourer l’une d’elles.** Screen laisse l’une apparaître à travers l’autre, et vous pouvez revenir à Normal à tout moment."
     },
     "alt:photoshop:app:photocraft.rev.good[2]": {
-      "h": "a90e99b3fe5e",
-      "t": "**Vous pouvez continuer à modifier les masques et les Courbes.** Dans la version que vous installez ici, nous pouvions toujours peindre sur le masque et déplacer le point sur la courbe après avoir rouvert le PSD."
+      "h": "1cd7ac5cb990",
+      "t": "**Vous pouvez continuer à modifier les masques et les Courbes.** Enregistrez, revenez plus tard et reprenez là où vous étiez."
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
-      "h": "049a888c4169",
-      "t": "**Les très gros PSD peuvent dépasser la limite de mémoire de l’application web.** La version web 0.24.6 de PhotoCraft a ouvert notre fichier de 604 Mo, mais a refusé notre fichier de 708 Mo. Le 30 décembre 2026, la version 0.25.0 a ouvert le plus gros fichier, tout comme la version que notre boutique installe, la 0.24.6 avec nos modifications pour les gros fichiers."
+      "h": "a86fe870f2cf",
+      "t": "**Si un très gros PSD ne s’ouvre pas, mettez PhotoCraft à jour.** Les anciennes versions peuvent manquer de mémoire."
     },
     "alt:photoshop:app:photocraft.rev.bad[1]": {
-      "h": "564d5af29c83",
-      "t": "**Les utilisateurs signalent des plantages et des menus lents.** Une personne a attendu plusieurs secondes pour que les menus s'ouvrent."
+      "h": "a86f61a4b676",
+      "t": "**Les utilisateurs signalent des plantages et des menus lents.** Travaillez sur une copie."
     },
     "alt:photoshop:app:photocraft.rev.bad[2]": {
-      "h": "e6a11a6da05d",
-      "t": "**Les courbes rapides peuvent paraître anguleuses dans l’application Mac.** Un petit pinceau dur a laissé des angles dans les boucles serrées. Un trait rapide à la souris dans l’édition web paraissait lisse."
+      "h": "38f811459ad2",
+      "t": "**Le pinceau est limité.** Dans la version que vous installez ici, changer sa taille ou sa dureté ne fera peut-être rien. Dans l’application Mac, les boucles rapides et serrées peuvent sortir avec des angles."
     },
     "alt:photoshop:app:photocraft.rev.bad[3]": {
-      "h": "a2f1520a5e0c",
-      "t": "**Prévoyez de finir les bords fins à la main.** PhotoCraft a laissé une grande partie du fond autour des plumes de notre hibou, là où Photoshop a fait un détourage net."
+      "h": "75b4a1ef9dfa",
+      "t": "**Prévoyez de finir les bords fins à la main.** Photoshop fait un détourage bien plus propre."
     },
     "alt:photoshop:app:photocraft.rev.q[0].text": {
       "h": "0d2117d7eff4",

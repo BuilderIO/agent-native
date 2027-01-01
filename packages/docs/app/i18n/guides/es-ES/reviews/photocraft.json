@@ -105,8 +105,8 @@
       "t": "Photoshop eliminó el fondo alrededor del búho con un solo clic"
     },
     "rev:photocraft:perf": {
-      "h": "6980324aacf5",
-      "t": "**Los archivos grandes tardan más.** Photoshop los abre, exporta y redimensiona antes. Y algunas apps gratuitas también."
+      "h": "afd8dbeebab6",
+      "t": "**Los archivos grandes tardan más.** Photoshop los abre, exporta y redimensiona más rápido. En un Mac, Compositor también es más rápido que PhotoCraft, y es gratis."
     },
     "rev:photocraft:method[0][0]": {
       "h": "8eb67fccb978",
@@ -209,8 +209,8 @@
       "t": "¿Qué tal quedan los recortes?"
     },
     "rev:photocraft:story:cutouts.b[0].t[0]": {
-      "h": "1af8efd38218",
-      "t": "**Prevé retocar a mano los bordes finos.** Photoshop conserva las plumas finas alrededor de la cara de este búho con un solo clic. PhotoCraft deja mucho fondo, y una selección más ajustada pierde algunas plumas. La versión que instalas aquí puede perderse partes enteras del sujeto."
+      "h": "d00058aed650",
+      "t": "**Prevé retocar a mano los bordes finos.** Photoshop conserva las plumas finas alrededor de la cara de este búho con un solo clic. La app de PhotoCraft para Mac deja mucho fondo, y una selección más ajustada pierde algunas plumas. La versión que instalas aquí puede perderse partes enteras del sujeto."
     },
     "rev:photocraft:story:cutouts.b[1].t[0]": {
       "h": "3e55319ca753",
@@ -345,8 +345,8 @@
       "t": "¿Puede PhotoCraft quitar un fondo?"
     },
     "rev:photocraft:qa[4][1]": {
-      "h": "83a00ce9e34b",
-      "t": "**Sí, pero prevé limpiar los bordes a mano.** El pelo, el pelaje y las plumas son los que más trabajo dan."
+      "h": "82557b063086",
+      "t": "**Sí, pero prevé limpiar los bordes a mano.** La versión que instalas aquí puede perderse partes enteras del sujeto."
     },
     "rev:photocraft:qa[4][2]": {
       "h": "df6c6447ef65",
@@ -357,8 +357,8 @@
       "t": "¿Puedo cambiar la imagen dentro de un objeto inteligente?"
     },
     "rev:photocraft:qa[5][1]": {
-      "h": "bcc64c2e7432",
-      "t": "**Sí, si la imagen no está deformada.** La máscara y el desenfoque pueden quedarse en su sitio al cambiarla. Quédate con Photoshop para imágenes deformadas, como banderas ondeando, porque PhotoCraft puede aplanar la imagen de reemplazo sin avisar."
+      "h": "e6c70ca56283",
+      "t": "**Sí, en la app para Mac.** La máscara y el desenfoque pueden quedarse en su sitio al cambiar la imagen. Quédate con Photoshop para las imágenes deformadas, como banderas ondeando, porque la imagen nueva puede salir plana sin avisar."
     },
     "rev:photocraft:qa[5][2]": {
       "h": "565c47e8d8d9",

@@ -133,32 +133,32 @@
       "t": "**Quem usa o Photoshop vai reconhecer os painéis e os atalhos.** O PhotoCraft funciona offline no Mac, Windows e Linux, sem conta nem assinatura."
     },
     "alt:photoshop:app:photocraft.rev.good[0]": {
-      "h": "d1fd0585de0d",
-      "t": "**Um colega pode continuar no Photoshop.** O novo nome da cidade no pôster continuou editável no PSD e manteve fonte, tamanho e espaçamento."
+      "h": "e9a7341a1bca",
+      "t": "**Um colega pode continuar no Photoshop.** Texto simples continua editável quando você devolve o PSD."
     },
     "alt:photoshop:app:photocraft.rev.good[1]": {
-      "h": "ec282e19a838",
-      "t": "**Misture duas fotos sem recortar nenhuma delas.** O modo de mesclagem Screen permite ver o farol e o litoral através da foto da montanha até você voltar para Normal."
+      "h": "c1c64344a1b3",
+      "t": "**Misture duas fotos sem recortar nenhuma delas.** O Screen deixa uma aparecer através da outra, e você pode voltar para o Normal a qualquer momento."
     },
     "alt:photoshop:app:photocraft.rev.good[2]": {
-      "h": "a90e99b3fe5e",
-      "t": "**Você pode continuar editando máscaras e Curves.** Na versão que você instala aqui, ainda conseguimos pintar na máscara e mover o ponto na curva depois de reabrir o PSD."
+      "h": "1cd7ac5cb990",
+      "t": "**Você pode continuar editando máscaras e Curves.** Salve, volte depois e continue de onde parou."
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
-      "h": "049a888c4169",
-      "t": "**PSDs muito grandes podem exceder o limite de memória do aplicativo web.** A versão web 0.24.6 do PhotoCraft abriu nosso arquivo de 604 MB, mas recusou o nosso de 708 MB. Em 30 de dezembro de 2026, a versão 0.25.0 abriu o arquivo maior, assim como a versão que nossa Store instala, a 0.24.6 com nossas alterações para arquivos grandes."
+      "h": "a86fe870f2cf",
+      "t": "**Se um PSD muito grande não abrir, atualize o PhotoCraft.** Versões antigas podem ficar sem memória."
     },
     "alt:photoshop:app:photocraft.rev.bad[1]": {
-      "h": "564d5af29c83",
-      "t": "**Usuários relatam travamentos e menus lentos.** Uma pessoa esperou segundos para os menus abrirem."
+      "h": "a86f61a4b676",
+      "t": "**Usuários relatam travamentos e menus lentos.** Trabalhe em uma cópia."
     },
     "alt:photoshop:app:photocraft.rev.bad[2]": {
-      "h": "e6a11a6da05d",
-      "t": "**Curvas rápidas podem parecer angulares no app para Mac.** Um pincel pequeno e duro deixou cantos em loops apertados. Um traço rápido com o mouse na edição web ficou suave."
+      "h": "38f811459ad2",
+      "t": "**O pincel é limitado.** Na versão que você instala aqui, mudar o tamanho ou a dureza dele pode não fazer nada. No app para Mac, loops rápidos e apertados podem sair com cantos."
     },
     "alt:photoshop:app:photocraft.rev.bad[3]": {
-      "h": "a2f1520a5e0c",
-      "t": "**Espere terminar as bordas finas à mão.** O PhotoCraft deixou boa parte do fundo ao redor das penas da nossa coruja, onde o Photoshop fez um recorte limpo."
+      "h": "75b4a1ef9dfa",
+      "t": "**Espere terminar as bordas finas à mão.** O Photoshop faz um recorte bem mais limpo."
     },
     "alt:photoshop:app:photocraft.rev.q[0].text": {
       "h": "0d2117d7eff4",

@@ -314,13 +314,13 @@ const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Can PhotoCraft remove a background?",
-      "**Yes, but plan on cleaning up the edges by hand.** Hair, fur and feathers take the most work.",
+      "**Yes, but plan on cleaning up the edges by hand.** The version you install here can miss whole parts of the subject.",
       "Compare the cutouts",
       "#cutouts",
     ],
     [
       "Can I swap the picture inside a Smart Object?",
-      "**Yes, if the picture isn’t warped.** The mask and blur can stay in place when you swap it. Keep Photoshop for warped pictures such as waving flags, because PhotoCraft can flatten the replacement without warning.",
+      "**Yes, in the Mac app.** The mask and blur can stay in place when you swap the picture. Keep Photoshop for warped ones, such as waving flags, because the new picture can come out flat without warning.",
       "See how the features compare",
       "#matrix",
     ],

@@ -29,7 +29,7 @@ export const photocraft: AppGuide = {
   },
   edition: "Reviewed December 2026 · Early alpha",
   performance:
-    "**Big files take longer.** Photoshop is quicker to open, export and resize them. So are some free apps.",
+    "**Big files take longer.** Photoshop is quicker to open, export and resize them. On a Mac, so is Compositor, which is free.",
   // Draws the test with Photoshop in it.
   performanceText: { chart: ["Photoshop", "Compositor", "PhotoCraft", "GIMP"] },
   choice: "A free, open-source alternative to Photoshop",
@@ -176,7 +176,7 @@ export const photocraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Plan on cleaning up fine edges by hand.** Photoshop keeps the wispy feathers around this owl’s face in one click. PhotoCraft leaves in much of the background, and a tighter selection loses some feathers. The version you install here can miss whole parts of the subject.",
+            "**Plan on cleaning up fine edges by hand.** Photoshop keeps the wispy feathers around this owl’s face in one click. PhotoCraft’s Mac app leaves in much of the background, and a tighter selection loses some feathers. The version you install here can miss whole parts of the subject.",
           ],
         },
         {

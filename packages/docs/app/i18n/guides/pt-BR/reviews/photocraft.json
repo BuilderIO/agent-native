@@ -105,8 +105,8 @@
       "t": "O Photoshop removeu o fundo ao redor da coruja com um clique"
     },
     "rev:photocraft:perf": {
-      "h": "6980324aacf5",
-      "t": "**Arquivos grandes demoram mais.** O Photoshop é mais rápido para abrir, exportar e redimensionar. Alguns apps gratuitos também são."
+      "h": "afd8dbeebab6",
+      "t": "**Arquivos grandes demoram mais.** O Photoshop é mais rápido para abrir, exportar e redimensionar. No Mac, o Compositor também é mais rápido que o PhotoCraft, e ele é gratuito."
     },
     "rev:photocraft:method[0][0]": {
       "h": "8eb67fccb978",
@@ -209,8 +209,8 @@
       "t": "Os recortes ficam bem feitos?"
     },
     "rev:photocraft:story:cutouts.b[0].t[0]": {
-      "h": "1af8efd38218",
-      "t": "**Conte em limpar as bordas finas na mão.** O Photoshop mantém as penas finas ao redor do rosto desta coruja com um clique. O PhotoCraft deixa boa parte do fundo, e uma seleção mais apertada perde algumas penas. A versão que você instala aqui pode deixar partes inteiras do assunto de fora."
+      "h": "d00058aed650",
+      "t": "**Conte em limpar as bordas finas na mão.** O Photoshop mantém as penas finas ao redor do rosto desta coruja com um clique. O app do PhotoCraft para Mac deixa boa parte do fundo, e uma seleção mais apertada perde algumas penas. A versão que você instala aqui pode deixar partes inteiras do assunto de fora."
     },
     "rev:photocraft:story:cutouts.b[1].t[0]": {
       "h": "3e55319ca753",
@@ -345,8 +345,8 @@
       "t": "O PhotoCraft consegue remover o fundo?"
     },
     "rev:photocraft:qa[4][1]": {
-      "h": "83a00ce9e34b",
-      "t": "**Sim, mas conte em limpar as bordas na mão.** Cabelo, pelo e penas dão mais trabalho."
+      "h": "82557b063086",
+      "t": "**Sim, mas conte em limpar as bordas na mão.** A versão que você instala aqui pode deixar partes inteiras do assunto de fora."
     },
     "rev:photocraft:qa[4][2]": {
       "h": "df6c6447ef65",
@@ -357,8 +357,8 @@
       "t": "Posso trocar a imagem dentro de um Smart Object?"
     },
     "rev:photocraft:qa[5][1]": {
-      "h": "bcc64c2e7432",
-      "t": "**Sim, se a imagem não estiver deformada.** A máscara e o desfoque podem continuar no lugar quando você troca a imagem. Mantenha o Photoshop para imagens deformadas, como bandeiras tremulando, porque o PhotoCraft pode achatar a substituição sem avisar."
+      "h": "e6c70ca56283",
+      "t": "**Sim, no app para Mac.** A máscara e o desfoque podem continuar no lugar quando você troca a imagem. Mantenha o Photoshop para imagens deformadas, como bandeiras tremulando, porque a nova imagem pode sair achatada sem avisar."
     },
     "rev:photocraft:qa[5][2]": {
       "h": "565c47e8d8d9",
