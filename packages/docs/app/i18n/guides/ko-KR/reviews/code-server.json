@@ -57,8 +57,8 @@
       "t": "**VS Code (OSS)**는 기존 프로젝트를 Agent-Native에서 열어줍니다. 일부 Microsoft 확장 프로그램이 없을 수 있으므로 전환하기 전에 Open VSX를 확인하세요."
     },
     "rev:code-server:v.good[0]": {
-      "h": "da67e840fbf0",
-      "t": "**사용자 지정 단축키가 재시작 후에도 유지되었습니다.** 자체 호스팅 code-server에서 복사한 VS Code 설정은 라이트 테마, 상대 줄 번호, 자동 줄바꿈도 그대로 유지했습니다."
+      "h": "8a104a8d95b7",
+      "t": "**VS Code 설정을 그대로 가져올 수 있습니다.** 자체 호스팅 code-server에서 재시작한 뒤에도 저희 설정은 계속 작동했습니다. 여기서 설치하는 버전에서는 이 이전을 시도하지 않았습니다."
     },
     "rev:code-server:v.good[1]": {
       "h": "b706811ad377",
@@ -105,8 +105,8 @@
       "t": "**Zed가 세 가지 대용량 파일 편집을 모두 가장 먼저 마쳤으며**, 그 뒤를 Microsoft의 VS Code, Cursor, VS Code (OSS)가 이었습니다. 이러한 편집은 로그인 없이도 작동합니다. 이 등급은 Tab이 코드를 얼마나 빠르게 제안하는지, 또는 에이전트가 작업을 얼마나 빨리 끝내는지는 보여주지 않습니다."
     },
     "rev:code-server:method[0][0]": {
-      "h": "40c589c021fe",
-      "t": "여기서 설치하는 버전의 기능을 확인했습니다. 테스트를 위해 만든 settings.json과 keybindings.json을 Mac의 자체 호스팅 code-server 4.150.0에 복사했습니다. 서버를 재시작하기 전후에 테마, 상대 줄 번호, 자동 줄 바꿈을 확인한 다음, Alt+Shift+U를 사용하고 저장된 텍스트를 확인했습니다. 여기서 설치하는 버전에서는 이 작업을 시도하지 않았습니다."
+      "h": "2f626dbb01ad",
+      "t": "여기서 설치하는 버전의 기능을 확인했고, 가장 많이 설치된 VS Code 확장 프로그램 50개가 Open VSX에 등록되어 있는지 확인했습니다(36개 등록). 테스트를 위해 만든 settings.json과 keybindings.json을 Mac의 자체 호스팅 code-server 4.150.0에 복사했습니다. 서버를 재시작하기 전후(및 새 Chrome 프로필)에 라이트 테마, 상대 줄 번호, 자동 줄 바꿈을 확인한 다음, Alt+Shift+U를 사용해 선택한 텍스트를 대문자로 바꾸고 저장된 파일을 확인했습니다. 여기서 설치하는 버전에서는 이 작업을 시도하지 않았습니다."
     },
     "rev:code-server:method[1][0]": {
       "h": "86cd4ebc3157",
@@ -157,16 +157,16 @@
       "t": "복사한 설정이 작동함"
     },
     "rev:code-server:compat.table.row[1].c[1]": {
-      "h": "586319cd0349",
-      "t": "**설정과 단축키 하나가 자체 호스팅 code-server에서 작동했습니다.** 자체 호스팅 브라우저 탭이 일부 단축키를 가로챌 수 있습니다."
+      "h": "f3aad4bc9026",
+      "t": "**VS Code 설정을 그대로 가져올 수 있습니다.** 자체 호스팅 code-server에서 재시작한 뒤에도 저희 설정은 계속 작동했습니다. 여기서 설치하는 버전에서는 이 이전을 시도하지 않았습니다. 브라우저 탭이 일부 단축키를 가로챌 수 있습니다."
     },
     "rev:code-server:compat.table.row[2].c[0]": {
-      "h": "afa18d17d255",
-      "t": "50개 중 36개 등록"
+      "h": "cd9254f5aa7e",
+      "t": "인기 확장 대부분 등록됨"
     },
     "rev:code-server:compat.table.row[2].c[1]": {
-      "h": "8863072ee258",
-      "t": "가장 많이 설치된 VS Code 확장 50개 중 Open VSX에는 GitLens, Prettier, ESLint를 포함해 36개가 있었습니다. **Pylance, Live Share, Remote SSH, Dev Containers, Microsoft의 C# 및 C++ 도구는 빠져 있었습니다.**"
+      "h": "a56665447d83",
+      "t": "Open VSX에는 GitLens, Prettier, ESLint를 포함해 인기 있는 확장 프로그램 대부분이 등록되어 있지만, **Pylance, Live Share, Remote SSH, Dev Containers, Microsoft의 C# 및 C++ 도구는 빠져 있습니다.**"
     },
     "rev:code-server:story:extensions.heading": {
       "h": "81f552705129",
@@ -213,8 +213,8 @@
       "t": "VS Code 단축키를 계속 사용할 수 있나요?"
     },
     "rev:code-server:story:feel.b[0].t[0]": {
-      "h": "2502e8705e12",
-      "t": "**Alt+Shift+U로 선택한 텍스트가 대문자로 바뀌었습니다.** Mac의 자체 호스팅 code-server 4.150.0에 사용자 지정 단축키를 복사했습니다. 서버를 재시작하고 새 Chrome 프로필에서 편집기를 연 뒤에도 다시 작동했습니다. 그래도 브라우저가 단축키를 가로채 파일을 닫으려다 브라우저 탭을 닫는 일은 여전히 생길 수 있습니다."
+      "h": "e83a536a9f73",
+      "t": "**자체 호스팅 code-server에서는 복사한 VS Code 설정과 사용자 지정 단축키가 그대로 이어지며 재시작 후에도 유지됩니다.** 다만 브라우저 탭에서는 Chrome이나 Safari가 단축키를 가로채 파일을 닫으려다 브라우저 탭을 닫는 일이 생길 수 있습니다."
     },
     "rev:code-server:story:feel.b[1].img[0].alt": {
       "h": "d9f008db502a",
@@ -703,18 +703,6 @@
     "orig:vs-code:perf.evidence": {
       "h": "1bd4226a7b7c",
       "t": "속도 등급 산정 방식"
-    },
-    "orig:vs-code:perf.short[54d47d9b2667]": {
-      "h": "da4f722d21e0",
-      "t": "390,000개 바꾸기"
-    },
-    "orig:vs-code:perf.short[76036c8668a5]": {
-      "h": "4bdcf89c2ce9",
-      "t": "1,560,000줄 정렬"
-    },
-    "orig:vs-code:perf.short[f8d493ccfbbd]": {
-      "h": "bee0189d2a53",
-      "t": "한 번에 10,000개 바꾸기"
     },
     "orig:vs-code:st:merge-conflicts.heading": {
       "h": "94af3bc5522a",

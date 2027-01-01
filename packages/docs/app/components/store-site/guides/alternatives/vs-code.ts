@@ -113,7 +113,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
         good: [
           "**You can work from a tablet if you host code-server yourself.** One developer used an iPad and keyboard on a long bus commute.",
           "**The app itself is yours to change.** Mods can go further than extensions. One moves your open files into a searchable sidebar, for example.",
-          "**Our custom shortcut survived a restart.** In self-hosted code-server, our copied VS Code settings also kept the light theme, relative line numbers and word wrap.",
+          "**You can bring your VS Code settings.** Ours still worked after a restart in self-hosted code-server. We haven’t tried the move in the version you install here.",
         ],
         bad: [
           "**Remote access takes setup.** If you host code-server yourself, you need to keep that computer on and control who can connect.",
@@ -393,7 +393,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Copyable" },
             { status: "partial", text: "From Open VSX" },
-            "**Our settings and one shortcut worked in self-hosted code-server.** Python and Jupyter are in Open VSX.",
+            "**You can bring your VS Code settings.** Ours still worked after a restart in self-hosted code-server. We haven’t tried the move in the version you install here. Python and Jupyter are in Open VSX.",
           ],
         },
         {
@@ -401,7 +401,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Imports the basics" },
             { status: "missing", text: "Do not come along" },
-            "Zed imported our font, font size, tab width, autosave and terminal font size. **Set custom shortcuts again.** VS Code extensions don’t transfer.",
+            "Zed imports basics like font, tab width and autosave. **Set custom shortcuts again.** VS Code extensions don’t transfer.",
           ],
         },
         {
