@@ -181,8 +181,8 @@
       "t": "Claude Code का सेटअप इस्तेमाल नहीं करता"
     },
     "rev:opencode:compat.table.row[1].c[1]": {
-      "h": "178f782eb0b3",
-      "t": "**आपके साइन इन करने के बाद Claude Agent, Claude Code चलाता है**, और इसमें OpenCode के AGENTS.md, स्किल्स, टूल्स और अनुमतियों का उपयोग होता है। Claude Code की अपनी सेटिंग्स, CLAUDE.md, हुक्स, मेमोरी और MCP सर्वर लोड नहीं होते।"
+      "h": "e871c5f94f6e",
+      "t": "**आपके साइन इन करने के बाद Claude Agent, Claude Code चलाता है**, और इसमें OpenCode के AGENTS.md, स्किल्स, टूल्स और अनुमतियों का उपयोग होता है। Claude Code की अपनी सेटिंग्स, CLAUDE.md, हुक्स, स्किल्स, मेमोरी और MCP सर्वर लोड नहीं होते।"
     },
     "rev:opencode:compat.table.row[2].c[0]": {
       "h": "1116ff3e6b61",
@@ -421,8 +421,8 @@
       "t": "क्या मैं अपना Claude प्लान OpenCode में इस्तेमाल कर सकता हूँ?"
     },
     "rev:opencode:qa[1][1]": {
-      "h": "c52b6bde1a33",
-      "t": "**हाँ, Claude Agent मोड के ज़रिए**, Claude Code में साइन इन करने के बाद। OpenCode के दस्तावेज़ कहते हैं कि Claude Agent, OpenCode के AGENTS.md, स्किल्स, टूल्स और अनुमतियों का उपयोग करता है, जबकि Claude Code की अपनी सेटिंग्स, CLAUDE.md, हुक्स, मेमोरी और MCP सर्वर पीछे छोड़ देता है।"
+      "h": "7cc68c7b1469",
+      "t": "**हाँ, Claude Agent मोड के ज़रिए**, Claude Code में साइन इन करने के बाद। OpenCode के दस्तावेज़ कहते हैं कि Claude Agent, OpenCode के AGENTS.md, स्किल्स, टूल्स और अनुमतियों का उपयोग करता है, जबकि Claude Code की अपनी सेटिंग्स, CLAUDE.md, हुक्स, स्किल्स, मेमोरी और MCP सर्वर पीछे छोड़ देता है।"
     },
     "rev:opencode:qa[1][2]": {
       "h": "18bdf2bf097a",

@@ -325,8 +325,8 @@
       "t": "能带走 Todoist 项目和任务吗？"
     },
     "alt:todoist:compat.body": {
-      "h": "52abb23c6ef7",
-      "t": "**将 CSV 导入 Vikunja 后请检查截止日期。** 我们的日期没有一个正确导入（大多数消失了，其余提前了一天），而且优先级也颠倒了。我们没有尝试直接的 Todoist 导入器。"
+      "h": "6f9f2c6d3e6a",
+      "t": "**将 CSV 导入 Vikunja 后请检查截止日期。** 我们导入的每一个日期都出错了。大多数消失了，其余的提前了一天。优先级也颠倒了。我们没有尝试直接的 Todoist 导入器。"
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",

@@ -181,8 +181,8 @@
       "t": "Omite la configuración de Claude Code"
     },
     "rev:opencode:compat.table.row[1].c[1]": {
-      "h": "178f782eb0b3",
-      "t": "**Claude Agent ejecuta Claude Code después de iniciar sesión en él**, usando el AGENTS.md, las skills, las herramientas y los permisos de OpenCode. La configuración propia de Claude Code, CLAUDE.md, los hooks, la memoria y los servidores MCP no se cargan."
+      "h": "e871c5f94f6e",
+      "t": "**Claude Agent ejecuta Claude Code después de iniciar sesión en él**, usando el AGENTS.md, las skills, las herramientas y los permisos de OpenCode. La configuración propia de Claude Code, CLAUDE.md, los hooks, las skills, la memoria y los servidores MCP no se cargan."
     },
     "rev:opencode:compat.table.row[2].c[0]": {
       "h": "1116ff3e6b61",
@@ -421,8 +421,8 @@
       "t": "¿Puedo usar mi plan de Claude en OpenCode?"
     },
     "rev:opencode:qa[1][1]": {
-      "h": "c52b6bde1a33",
-      "t": "**Sí, mediante el modo Claude Agent** tras iniciar sesión en Claude Code. La documentación de OpenCode dice que Claude Agent usa el AGENTS.md, las skills, las herramientas y los permisos de OpenCode, dejando fuera la configuración propia de Claude Code, CLAUDE.md, los hooks, la memoria y los servidores MCP."
+      "h": "7cc68c7b1469",
+      "t": "**Sí, mediante el modo Claude Agent** tras iniciar sesión en Claude Code. La documentación de OpenCode dice que Claude Agent usa el AGENTS.md, las skills, las herramientas y los permisos de OpenCode, dejando fuera la configuración propia de Claude Code, CLAUDE.md, los hooks, las skills, la memoria y los servidores MCP."
     },
     "rev:opencode:qa[1][2]": {
       "h": "18bdf2bf097a",

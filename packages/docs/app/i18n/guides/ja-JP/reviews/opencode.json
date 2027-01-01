@@ -181,8 +181,8 @@
       "t": "Claude Code の設定は引き継がれない"
     },
     "rev:opencode:compat.table.row[1].c[1]": {
-      "h": "178f782eb0b3",
-      "t": "**サインイン後に Claude Agent が Claude Code を実行し**、OpenCode の AGENTS.md、スキル、ツール、権限を使用します。Claude Code 自身の設定、CLAUDE.md、フック、メモリ、MCP サーバーは読み込まれません。"
+      "h": "e871c5f94f6e",
+      "t": "**サインイン後に Claude Agent が Claude Code を実行し**、OpenCode の AGENTS.md、スキル、ツール、権限を使用します。Claude Code 自身の設定、CLAUDE.md、フック、スキル、メモリ、MCP サーバーは読み込まれません。"
     },
     "rev:opencode:compat.table.row[2].c[0]": {
       "h": "1116ff3e6b61",
@@ -421,8 +421,8 @@
       "t": "OpenCodeで自分のClaudeプランを使えますか？"
     },
     "rev:opencode:qa[1][1]": {
-      "h": "c52b6bde1a33",
-      "t": "**はい、Claude Code にサインインした後、Claude Agent モードを通じて利用できます**。OpenCode のドキュメントによると、Claude Agent は OpenCode の AGENTS.md、スキル、ツール、権限を使用し、Claude Code 自身の設定、CLAUDE.md、フック、メモリ、MCP サーバーは引き継ぎません。"
+      "h": "7cc68c7b1469",
+      "t": "**はい、Claude Code にサインインした後、Claude Agent モードを通じて利用できます**。OpenCode のドキュメントによると、Claude Agent は OpenCode の AGENTS.md、スキル、ツール、権限を使用し、Claude Code 自身の設定、CLAUDE.md、フック、スキル、メモリ、MCP サーバーは引き継ぎません。"
     },
     "rev:opencode:qa[1][2]": {
       "h": "18bdf2bf097a",

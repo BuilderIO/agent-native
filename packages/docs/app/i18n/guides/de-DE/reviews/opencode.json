@@ -181,8 +181,8 @@
       "t": "Überspringt die Claude-Code-Einrichtung"
     },
     "rev:opencode:compat.table.row[1].c[1]": {
-      "h": "178f782eb0b3",
-      "t": "**Claude Agent führt Claude Code aus, nachdem Sie sich dort angemeldet haben**, und nutzt dabei die AGENTS.md, Skills, Tools und Berechtigungen von OpenCode. Claude Codes eigene Einstellungen, CLAUDE.md, Hooks, Speicher und MCP-Server werden nicht geladen."
+      "h": "e871c5f94f6e",
+      "t": "**Claude Agent führt Claude Code aus, nachdem Sie sich dort angemeldet haben**, und nutzt dabei die AGENTS.md, Skills, Tools und Berechtigungen von OpenCode. Claude Codes eigene Einstellungen, CLAUDE.md, Hooks, Skills, Speicher und MCP-Server werden nicht geladen."
     },
     "rev:opencode:compat.table.row[2].c[0]": {
       "h": "1116ff3e6b61",
@@ -421,8 +421,8 @@
       "t": "Kann ich meinen Claude-Tarif in OpenCode nutzen?"
     },
     "rev:opencode:qa[1][1]": {
-      "h": "c52b6bde1a33",
-      "t": "**Ja, über den Claude-Agent-Modus** nach der Anmeldung bei Claude Code. Laut OpenCode-Dokumentation nutzt Claude Agent die AGENTS.md, Skills, Tools und Berechtigungen von OpenCode, lässt aber Claude Codes eigene Einstellungen, CLAUDE.md, Hooks, Speicher und MCP-Server außen vor."
+      "h": "7cc68c7b1469",
+      "t": "**Ja, über den Claude-Agent-Modus** nach der Anmeldung bei Claude Code. Laut OpenCode-Dokumentation nutzt Claude Agent die AGENTS.md, Skills, Tools und Berechtigungen von OpenCode, lässt aber Claude Codes eigene Einstellungen, CLAUDE.md, Hooks, Skills, Speicher und MCP-Server außen vor."
     },
     "rev:opencode:qa[1][2]": {
       "h": "18bdf2bf097a",

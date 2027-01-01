@@ -325,8 +325,8 @@
       "t": "¿Puedo traer mis proyectos y tareas de Todoist?"
     },
     "alt:todoist:compat.body": {
-      "h": "52abb23c6ef7",
-      "t": "**Comprueba tus fechas de vencimiento después de importar un CSV en Vikunja.** Ninguna de nuestras fechas llegó bien (la mayoría desapareció y el resto se adelantó un día), y las prioridades se invirtieron. No probamos el importador directo de Todoist."
+      "h": "6f9f2c6d3e6a",
+      "t": "**Comprueba tus fechas de vencimiento después de importar un CSV en Vikunja.** Todas las fechas que importamos salieron mal. La mayoría desapareció, y el resto quedó un día antes. Las prioridades llegaron invertidas. No probamos el importador directo de Todoist."
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",

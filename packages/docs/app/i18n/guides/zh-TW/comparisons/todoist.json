@@ -325,8 +325,8 @@
       "t": "我能帶走我的 Todoist 專案和任務嗎？"
     },
     "alt:todoist:compat.body": {
-      "h": "52abb23c6ef7",
-      "t": "**將 CSV 匯入 Vikunja 後請檢查到期日。** 我們的日期沒有一個正確匯入（大多數消失了，其餘提前了一天），而且優先順序也顛倒了。我們沒有嘗試直接的 Todoist 匯入工具。"
+      "h": "6f9f2c6d3e6a",
+      "t": "**將 CSV 匯入 Vikunja 後請檢查到期日。** 我們匯入的每個日期都出錯了。大多數消失了，其餘的提前了一天。優先順序也顛倒了。我們沒有嘗試直接的 Todoist 匯入工具。"
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",

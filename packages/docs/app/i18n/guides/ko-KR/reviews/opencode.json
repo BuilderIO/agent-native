@@ -181,8 +181,8 @@
       "t": "Claude Code 설정은 건너뜀"
     },
     "rev:opencode:compat.table.row[1].c[1]": {
-      "h": "178f782eb0b3",
-      "t": "**Claude Agent는 로그인한 뒤 OpenCode의 AGENTS.md, 스킬, 도구, 권한을 사용해 Claude Code를 실행합니다.** Claude Code 자체의 설정, CLAUDE.md, 훅, 메모리, MCP 서버는 불러오지 않습니다."
+      "h": "e871c5f94f6e",
+      "t": "**Claude Agent는 로그인한 뒤 OpenCode의 AGENTS.md, 스킬, 도구, 권한을 사용해 Claude Code를 실행합니다.** Claude Code 자체의 설정, CLAUDE.md, 훅, 스킬, 메모리, MCP 서버는 불러오지 않습니다."
     },
     "rev:opencode:compat.table.row[2].c[0]": {
       "h": "1116ff3e6b61",
@@ -421,8 +421,8 @@
       "t": "OpenCode에서 Claude 요금제를 사용할 수 있나요?"
     },
     "rev:opencode:qa[1][1]": {
-      "h": "c52b6bde1a33",
-      "t": "**예, Claude Agent 모드를 통해 가능합니다.** 먼저 Claude Code에 로그인해야 합니다. OpenCode 문서에 따르면 Claude Agent는 OpenCode의 AGENTS.md, 스킬, 도구, 권한을 사용하며, Claude Code 자체의 설정, CLAUDE.md, 훅, 메모리, MCP 서버는 가져오지 않습니다."
+      "h": "7cc68c7b1469",
+      "t": "**예, Claude Agent 모드를 통해 가능합니다.** 먼저 Claude Code에 로그인해야 합니다. OpenCode 문서에 따르면 Claude Agent는 OpenCode의 AGENTS.md, 스킬, 도구, 권한을 사용하며, Claude Code 자체의 설정, CLAUDE.md, 훅, 스킬, 메모리, MCP 서버는 가져오지 않습니다."
     },
     "rev:opencode:qa[1][2]": {
       "h": "18bdf2bf097a",

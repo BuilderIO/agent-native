@@ -325,7 +325,7 @@ export const openCodeVsClaudeCode: VersusGuide = {
               text: "OpenCode’s Claude Agent docs",
               href: oc + "claude-agent/",
             },
-            ", Claude Agent mode uses OpenCode’s AGENTS.md, skills, tools and permissions instead of loading Claude Code’s own settings, CLAUDE.md, hooks, MCP servers or memory.",
+            ", Claude Agent mode uses OpenCode’s AGENTS.md, skills, tools and permissions instead of loading Claude Code’s own settings, CLAUDE.md, hooks, skills, MCP servers or memory.",
           ],
         },
       ],

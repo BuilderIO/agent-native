@@ -292,7 +292,7 @@ export const todoistAlternatives: AlternativesGuide = {
         },
       ],
     },
-    body: "**Check your due dates after importing a CSV into Vikunja.** None of our dates came through right (most disappeared and the rest shifted a day early), and priorities reversed. We didn’t try the direct Todoist importer.",
+    body: "**Check your due dates after importing a CSV into Vikunja.** Every date we imported came out wrong. Most disappeared, and the rest landed a day early. Priorities came through reversed. We didn’t try the direct Todoist importer.",
     evidence: {
       label: "Vikunja’s guide to import and export",
       href: "https://vikunja.io/help/import-and-export/",

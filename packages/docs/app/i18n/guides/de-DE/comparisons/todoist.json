@@ -325,8 +325,8 @@
       "t": "Kann ich meine Todoist-Projekte und Aufgaben mitbringen?"
     },
     "alt:todoist:compat.body": {
-      "h": "52abb23c6ef7",
-      "t": "**Prüfen Sie nach dem Import einer CSV-Datei in Vikunja Ihre Fälligkeitstermine.** Keiner unserer Termine kam richtig an (die meisten verschwanden und der Rest verschob sich um einen Tag nach vorne), und Prioritäten kehrten sich um. Den direkten Todoist-Importer haben wir nicht ausprobiert."
+      "h": "6f9f2c6d3e6a",
+      "t": "**Prüfen Sie nach dem Import einer CSV-Datei in Vikunja Ihre Fälligkeitstermine.** Jedes importierte Datum war falsch. Die meisten verschwanden, und der Rest landete einen Tag zu früh. Prioritäten kamen umgekehrt an. Den direkten Todoist-Importer haben wir nicht ausprobiert."
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",

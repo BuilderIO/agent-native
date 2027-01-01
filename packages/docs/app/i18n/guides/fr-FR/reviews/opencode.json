@@ -181,8 +181,8 @@
       "t": "Ignore la configuration de Claude Code"
     },
     "rev:opencode:compat.table.row[1].c[1]": {
-      "h": "178f782eb0b3",
-      "t": "**Claude Agent exécute Claude Code après connexion**, en utilisant l’AGENTS.md, les skills, les outils et les autorisations d’OpenCode. Les réglages propres à Claude Code, CLAUDE.md, les hooks, la mémoire et les serveurs MCP ne sont pas chargés."
+      "h": "e871c5f94f6e",
+      "t": "**Claude Agent exécute Claude Code après connexion**, en utilisant l’AGENTS.md, les skills, les outils et les autorisations d’OpenCode. Les réglages propres à Claude Code, CLAUDE.md, les hooks, les skills, la mémoire et les serveurs MCP ne sont pas chargés."
     },
     "rev:opencode:compat.table.row[2].c[0]": {
       "h": "1116ff3e6b61",
@@ -421,8 +421,8 @@
       "t": "Puis-je utiliser mon forfait Claude dans OpenCode ?"
     },
     "rev:opencode:qa[1][1]": {
-      "h": "c52b6bde1a33",
-      "t": "**Oui, via le mode Claude Agent** après connexion à Claude Code. La documentation d’OpenCode indique que Claude Agent utilise l’AGENTS.md, les skills, les outils et les autorisations d’OpenCode, tout en laissant de côté les réglages propres à Claude Code, CLAUDE.md, les hooks, la mémoire et les serveurs MCP."
+      "h": "7cc68c7b1469",
+      "t": "**Oui, via le mode Claude Agent** après connexion à Claude Code. La documentation d’OpenCode indique que Claude Agent utilise l’AGENTS.md, les skills, les outils et les autorisations d’OpenCode, tout en laissant de côté les réglages propres à Claude Code, CLAUDE.md, les hooks, les skills, la mémoire et les serveurs MCP."
     },
     "rev:opencode:qa[1][2]": {
       "h": "18bdf2bf097a",

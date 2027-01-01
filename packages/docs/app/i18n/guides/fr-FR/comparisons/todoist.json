@@ -325,8 +325,8 @@
       "t": "Puis-je apporter mes projets et tâches Todoist ?"
     },
     "alt:todoist:compat.body": {
-      "h": "52abb23c6ef7",
-      "t": "**Vérifiez vos dates d’échéance après avoir importé un CSV dans Vikunja.** Aucune de nos dates n’est arrivée correctement (la plupart ont disparu et les autres ont été avancées d’un jour), et les priorités se sont inversées. Nous n’avons pas essayé l’importateur direct Todoist."
+      "h": "6f9f2c6d3e6a",
+      "t": "**Vérifiez vos dates d’échéance après avoir importé un CSV dans Vikunja.** Toutes les dates que nous avons importées étaient fausses. La plupart ont disparu, et les autres sont arrivées un jour trop tôt. Les priorités ont été inversées. Nous n’avons pas essayé l’importateur direct Todoist."
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",

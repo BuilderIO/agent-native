@@ -181,8 +181,8 @@
       "t": "跳过 Claude Code 设置"
     },
     "rev:opencode:compat.table.row[1].c[1]": {
-      "h": "178f782eb0b3",
-      "t": "**Claude Agent 在你登录后运行 Claude Code**，并使用 OpenCode 的 AGENTS.md、技能、工具和权限。Claude Code 自己的设置、CLAUDE.md、钩子、记忆和 MCP 服务器不会被加载。"
+      "h": "e871c5f94f6e",
+      "t": "**Claude Agent 在你登录后运行 Claude Code**，并使用 OpenCode 的 AGENTS.md、技能、工具和权限。Claude Code 自己的设置、CLAUDE.md、钩子、技能、记忆和 MCP 服务器不会被加载。"
     },
     "rev:opencode:compat.table.row[2].c[0]": {
       "h": "1116ff3e6b61",
@@ -421,8 +421,8 @@
       "t": "可以在 OpenCode 中使用我的 Claude 计划吗？"
     },
     "rev:opencode:qa[1][1]": {
-      "h": "c52b6bde1a33",
-      "t": "**可以，通过 Claude Agent 模式**，需要先登录 Claude Code。OpenCode 的文档称，Claude Agent 会使用 OpenCode 的 AGENTS.md、技能、工具和权限，而不会加载 Claude Code 自己的设置、CLAUDE.md、钩子、记忆和 MCP 服务器。"
+      "h": "7cc68c7b1469",
+      "t": "**可以，通过 Claude Agent 模式**，需要先登录 Claude Code。OpenCode 的文档称，Claude Agent 会使用 OpenCode 的 AGENTS.md、技能、工具和权限，而不会加载 Claude Code 自己的设置、CLAUDE.md、钩子、技能、记忆和 MCP 服务器。"
     },
     "rev:opencode:qa[1][2]": {
       "h": "18bdf2bf097a",
