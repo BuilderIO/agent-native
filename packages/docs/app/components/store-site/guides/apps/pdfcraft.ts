@@ -135,7 +135,7 @@ export const pdfcraft: AppGuide = {
       "Each signing time came from the Mac’s clock. We didn’t check whether a recipient’s software would trust either certificate.",
     ],
     [
-      "We tried PdfCraft 0.23.2 for Mac and Acrobat Pro 26.003.22210 for Mac. We used PdfCraft’s command-line tool on a Mac for text edits, forms, signatures, comments and reading scans, as separate checks that are not part of the file count. We tested redaction in both Mac apps and with PdfCraft’s command-line tool. Other features come from the makers’ documentation. Problems on PdfCraft’s public issue list don’t affect a grade.\n\nIn PdfCraft installed through Agent-Native Desktop 0.2.2458, we marked a word and chose Apply from the … menu. Saving before Apply left the word in the PDF without warning. After Apply, searching the saved copy found no matches.",
+      "We tried PdfCraft 0.23.2 for Mac and Acrobat Pro 26.003.22210 for Mac. We used PdfCraft’s command-line tool on a Mac for text edits, forms, signatures, comments and reading scans, as separate checks that are not part of the file count. We did not try columns, tables, pictures or scans in the text-edit or Word-export checks. We tested redaction in both Mac apps and with PdfCraft’s command-line tool. Other features come from the makers’ documentation. Problems on PdfCraft’s public issue list don’t affect a grade.\n\nIn PdfCraft installed through Agent-Native Desktop 0.2.2458, we marked a word and chose Apply from the … menu. Saving before Apply left the word in the PDF without warning. After Apply, searching the saved copy found no matches.",
     ],
     [
       "For compatibility we rotated the first page and deleted the second in PdfCraft’s web edition. All 23 kept both edits. 10 of 23 looked right, six failed, and for seven our AI readers couldn’t tell whether the pages matched. Those seven don’t count as passed. 16 files had clear results. An earlier A came off because it was for PdfCraft’s command-line tool, and we now test the web edition. We compared 91 of the 886 pages against the originals. PdfCraft showed a white line up to two pixels wide at the edge of some pages, and Acrobat didn’t. We had decided before counting that this line alone doesn’t fail a page. No file passed because of that, but three ended as “couldn’t tell” instead of failing. We chose the first, third, middle and last page of each document, and three pages of the shortest one. AI readers compared the originals in PdfCraft and Acrobat, and the originals with the changed copies. Adobe created PDF, so Acrobat’s Compatibility says Native. Overall leaves it out.",
@@ -215,7 +215,7 @@ export const pdfcraft: AppGuide = {
         task: "filling out a PDF form",
       },
       heading: "Can PdfCraft fill in and sign a form?",
-      body: "**Reopen the saved copy and check each answer before you send it.** Filled fields can show up in other PDF readers, though we didn’t verify every character or check them in Acrobat. PdfCraft warns that some older government forms have limited support.\n\nYou can type a signature and date, as shown here. You can’t add a trusted timestamp to prove when you signed.",
+      body: "**Reopen the saved copy and check each answer before you send it.** Our filled forms showed text in another reader, but we didn’t verify every character or check them in Acrobat. PdfCraft warns that some older government forms have limited support.\n\nYou can type a signature and date, as shown here. You can’t add a trusted timestamp to prove when you signed.",
       images: [
         {
           label: "PdfCraft",
@@ -276,7 +276,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "redaction",
       heading: "Can PdfCraft black out private information?",
-      body: "**Marking a word doesn’t remove it.** In PdfCraft, click … and then Apply before you save, and search the saved copy for the word. Don’t use it on pages with photos. It can delete the whole picture.\n\nSaving before Apply leaves the word in the PDF without warning.\n\nAcrobat keeps the photo, though it can remove nearby words on other pages. Acrobat’s default cleanup clears hidden words more thoroughly, while turning most pages into non-selectable images.\n\nPdfCraft’s command-line tool removes the word from the page, but leaves it in bookmarks and hidden picture descriptions. Cleanup deletes the bookmarks, while picture descriptions can still keep the word.",
+      body: "**Marking a word doesn’t remove it.** In PdfCraft, click … and then Apply before you save, and search the saved copy for the word. After Apply, searching our saved copy found no matches. Don’t use it on pages with photos. It can delete the whole picture.\n\nSaving before Apply leaves the word in the PDF without warning.\n\nAcrobat keeps the photo, though it can remove nearby words on other pages. Acrobat’s default cleanup clears hidden words more thoroughly, while turning most pages into non-selectable images.\n\nPdfCraft’s command-line tool removes the word from the page, but leaves it in bookmarks and hidden picture descriptions. Cleanup deletes the bookmarks, while picture descriptions can still keep the word.",
       images: [
         {
           label: "PdfCraft",
@@ -334,19 +334,19 @@ export const pdfcraft: AppGuide = {
   ],
   notes: {
     "fill-forms":
-      "Filled fields can show up in other PDF readers, though we didn’t verify every character. PdfCraft only partly supports an older form type some governments use. Acrobat Pro keeps text, checkboxes and list selections editable after saving.",
+      "Our filled forms showed text in another reader, but we didn’t verify every character or check them in Acrobat. PdfCraft only partly supports an older form type some governments use. Acrobat Pro keeps text, checkboxes and list selections editable after saving.",
     "edit-text":
-      "Short, same-line edits in PdfCraft keep bullets aligned until text wraps to a new line. Replacing a word with PdfCraft’s command-line tool can shift bullets and indents, and signed files can’t be edited. Its makers warn that text editing is limited. Acrobat Pro keeps ordinary line breaks intact. Columns, tables and scans were not tried.",
+      "Short, same-line edits in PdfCraft keep bullets aligned until text wraps to a new line. Replacing a word with PdfCraft’s command-line tool can shift bullets and indents, and signed files can’t be edited. Its makers warn that text editing is limited. In Acrobat Pro, changing one word kept the same line breaks.",
     "review-comments":
-      "Notes and highlights added with PdfCraft carry over to other PDF readers.",
+      "A note and a highlight we added with PdfCraft’s command-line tool showed up in another PDF reader.",
     "organize-pages":
       "Saving applies page changes right away. The web editor downloads a copy, while the command-line tool overwrites your original unless you pass a new filename.",
     "combine-pdfs":
-      "PdfCraft gives each combined file its own bookmark and keeps the original bookmarks underneath.",
+      "PdfCraft’s command-line tool gives each combined file its own bookmark and keeps the original bookmarks underneath.",
     "searchable-scans":
       "PdfCraft can read one PDF or several selected PDFs on your computer.",
     "word-export":
-      "Expect to repair the layout in Word after exporting from PdfCraft. Acrobat Pro keeps basic text, line breaks and numbered lists editable, though titles can move into the page header. Columns, tables, pictures and scans were not tried.",
+      "Expect to repair the layout in Word after exporting from PdfCraft. In a simple two-page export from Acrobat Pro, basic text, line breaks and numbered lists stayed editable, though the title moved into the page header.",
     "direct-scanning":
       "Scan in a separate app first, then open the PDF in PdfCraft.",
     "ocr-corrections":
@@ -356,7 +356,7 @@ export const pdfcraft: AppGuide = {
     "accented-text-recognition":
       "PdfCraft’s built-in reader misses accents, so check names like José. Installing Tesseract, a free text reader, adds more languages.",
     "permanent-redaction":
-      "In PdfCraft, click … and then Apply before you save, and search the saved copy for the word. Don’t use it on pages with photos. It can delete the whole picture. PdfCraft’s command-line tool removes the word from the page, but leaves it in bookmarks and hidden picture descriptions. Acrobat keeps photos, and its default cleanup clears hidden words while turning most pages into non-selectable images. Turning cleanup off leaves hidden words behind.",
+      "In PdfCraft, click … and then Apply before you save, and search the saved copy for the word. After Apply, searching our saved copy found no matches. Don’t use it on pages with photos. It can delete the whole picture. PdfCraft’s command-line tool removes the word from the page, but leaves it in bookmarks and hidden picture descriptions. Acrobat keeps photos, and its default cleanup clears hidden words while turning most pages into non-selectable images. Turning cleanup off leaves hidden words behind.",
     "trusted-timestamps":
       "PdfCraft can’t ask a timestamp server to verify when you signed.",
     "sign-documents":

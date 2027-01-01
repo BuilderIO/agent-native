@@ -169,12 +169,12 @@
       "t": "Was Sie erwarten können"
     },
     "rev:wordcraft:compat.table.row[0].c[0]": {
-      "h": "b8a56a131a19",
-      "t": "Die meisten kamen in Word richtig zurück"
+      "h": "0d43f4842215",
+      "t": "Die meisten behielten unsere Bearbeitungen in Word"
     },
     "rev:wordcraft:compat.table.row[0].c[1]": {
-      "h": "78e5c1b5f4c5",
-      "t": "**Nur ein Drittel sah in beiden Apps richtig aus.** Eine Tabelle kann beim erneuten Öffnen in Word außerdem den Kontrast ihrer Kopfzeile verlieren."
+      "h": "05c336642ec5",
+      "t": "**Nur ein Drittel sah in beiden Apps richtig aus**, obwohl die meisten sauber in Word zurückkamen. Eine Tabelle kam mit schwarzen Überschriften auf Weiß statt Weiß auf Schwarz zurück."
     },
     "rev:wordcraft:compat.table.row[1].c[0]": {
       "h": "09b6c1ce0ae1",
@@ -337,8 +337,8 @@
       "t": "Prüft WordCraft die Rechtschreibung in meiner Sprache?"
     },
     "rev:wordcraft:qa[4][1]": {
-      "h": "0f2611fe6487",
-      "t": "**Die englische Rechtschreibung ist eingebaut.** WordCraft führt Wörterbücher und Sprachpakete für andere Sprachen auf.\n\nDokumente in anderen Schriftsystemen können zusätzliche Seiten bekommen, wenn die ursprünglichen Schriften nicht installiert sind."
+      "h": "a7967614f32a",
+      "t": "**Die englische Rechtschreibung ist eingebaut.** WordCraft führt Wörterbücher und Sprachpakete für andere Sprachen auf.\n\nUnsere arabischen und chinesischen Dokumente bekamen jeweils eine Seite hinzu, als wir die ursprünglichen Schriften nicht hatten."
     },
     "rev:wordcraft:qa[4][2]": {
       "h": "64c4134575a4",

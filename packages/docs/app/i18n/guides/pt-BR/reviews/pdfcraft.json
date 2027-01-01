@@ -233,8 +233,8 @@
       "t": "O PdfCraft pode preencher e assinar um formulário?"
     },
     "rev:pdfcraft:story:forms.body": {
-      "h": "32eb65024735",
-      "t": "**Reabra a cópia salva e verifique cada resposta antes de enviá-la.** Os campos preenchidos podem aparecer em outros leitores de PDF, embora não tenhamos verificado cada caractere nem conferido no Acrobat. O PdfCraft avisa que alguns formulários governamentais mais antigos têm suporte limitado.\n\nVocê pode digitar uma assinatura e uma data, como mostrado aqui. Não é possível adicionar um carimbo de data/hora confiável para provar quando você assinou."
+      "h": "3b09bcfb2e71",
+      "t": "**Reabra a cópia salva e verifique cada resposta antes de enviá-la.** Nossos formulários preenchidos mostraram texto em outro leitor, mas não verificamos cada caractere nem conferimos no Acrobat. O PdfCraft avisa que alguns formulários governamentais mais antigos têm suporte limitado.\n\nVocê pode digitar uma assinatura e uma data, como mostrado aqui. Não é possível adicionar um carimbo de data/hora confiável para provar quando você assinou."
     },
     "rev:pdfcraft:story:forms.clip.alt": {
       "h": "baf2be633c1c",
@@ -293,8 +293,8 @@
       "t": "O PdfCraft pode ocultar informações privadas?"
     },
     "rev:pdfcraft:story:redaction.body": {
-      "h": "f2bd90ae8a07",
-      "t": "**Marcar uma palavra não a remove.** No PdfCraft, clique em … e depois em “Apply” antes de salvar. Procure a palavra na cópia salva. Não use a função em páginas com fotos. Ela pode apagar a imagem inteira.\n\nSalvar antes de clicar em “Apply” deixa a palavra no PDF sem nenhum aviso.\n\nO Acrobat mantém a foto, embora possa remover palavras próximas em outras páginas. A limpeza padrão do Acrobat remove palavras ocultas de forma mais completa, transformando a maioria das páginas em imagens não selecionáveis.\n\nA ferramenta de linha de comando do PdfCraft remove a palavra da página, mas a mantém nos marcadores e nas descrições ocultas das imagens. A limpeza exclui os marcadores, enquanto as descrições das imagens ainda podem manter a palavra."
+      "h": "525ee1cdc816",
+      "t": "**Marcar uma palavra não a remove.** No PdfCraft, clique em … e depois em “Apply” antes de salvar. Procure a palavra na cópia salva. Depois do clique, a busca na nossa cópia salva não encontrou a palavra. Não use a função em páginas com fotos. Ela pode apagar a imagem inteira.\n\nSalvar antes de clicar em “Apply” deixa a palavra no PDF sem nenhum aviso.\n\nO Acrobat mantém a foto, embora possa remover palavras próximas em outras páginas. A limpeza padrão do Acrobat remove palavras ocultas de forma mais completa, transformando a maioria das páginas em imagens não selecionáveis.\n\nA ferramenta de linha de comando do PdfCraft remove a palavra da página, mas a mantém nos marcadores e nas descrições ocultas das imagens. A limpeza exclui os marcadores, enquanto as descrições das imagens ainda podem manter a palavra."
     },
     "rev:pdfcraft:story:redaction.img[0].alt": {
       "h": "c3dac168bd72",
@@ -517,32 +517,32 @@
       "t": "A issue aberta do PdfCraft sobre imagens"
     },
     "rev:pdfcraft:note:fill-forms": {
-      "h": "e5ce4bcfb58a",
-      "t": "Os campos preenchidos podem aparecer em outros leitores de PDF, embora não tenhamos verificado cada caractere. O PdfCraft oferece apenas suporte parcial a um tipo de formulário mais antigo usado por alguns governos. O Acrobat Pro mantém textos, caixas de seleção e seleções de lista editáveis depois de salvar."
+      "h": "af17b6b507d4",
+      "t": "Nossos formulários preenchidos mostraram texto em outro leitor, mas não verificamos cada caractere nem conferimos no Acrobat. O PdfCraft oferece apenas suporte parcial a um tipo de formulário mais antigo usado por alguns governos. O Acrobat Pro mantém textos, caixas de seleção e seleções de lista editáveis depois de salvar."
     },
     "rev:pdfcraft:note:edit-text": {
-      "h": "566bfd1a95de",
-      "t": "Edições curtas na mesma linha no PdfCraft mantêm os marcadores alinhados até o texto quebrar para uma nova linha. Substituir uma palavra com a ferramenta de linha de comando do PdfCraft pode deslocar marcadores e recuos, e arquivos assinados não podem ser editados. Seus criadores avisam que a edição de texto é limitada. O Acrobat Pro mantém quebras de linha comuns intactas. Colunas, tabelas e digitalizações não foram testadas."
+      "h": "95c39e2fc1a9",
+      "t": "Edições curtas na mesma linha no PdfCraft mantêm os marcadores alinhados até o texto quebrar para uma nova linha. Substituir uma palavra com a ferramenta de linha de comando do PdfCraft pode deslocar marcadores e recuos, e arquivos assinados não podem ser editados. Seus criadores avisam que a edição de texto é limitada. No Acrobat Pro, alterar uma palavra manteve as mesmas quebras de linha."
     },
     "rev:pdfcraft:note:review-comments": {
-      "h": "47848d7aac4c",
-      "t": "Anotações e destaques adicionados com o PdfCraft aparecem em outros leitores de PDF."
+      "h": "0764e3bb5574",
+      "t": "Uma anotação e um destaque que adicionamos com a ferramenta de linha de comando do PdfCraft apareceram em outro leitor de PDF."
     },
     "rev:pdfcraft:note:organize-pages": {
       "h": "6c429b566f55",
       "t": "Salvar aplica mudanças de página imediatamente. O editor web baixa uma cópia, enquanto a ferramenta de linha de comando sobrescreve seu original, a menos que você informe um novo nome de arquivo."
     },
     "rev:pdfcraft:note:combine-pdfs": {
-      "h": "0f0a560e8095",
-      "t": "O PdfCraft dá a cada arquivo combinado seu próprio marcador e mantém os marcadores originais abaixo dele."
+      "h": "4b5af16d6e2b",
+      "t": "A ferramenta de linha de comando do PdfCraft dá a cada arquivo combinado seu próprio marcador e mantém os marcadores originais abaixo dele."
     },
     "rev:pdfcraft:note:searchable-scans": {
       "h": "c0e24fc720f8",
       "t": "O PdfCraft consegue ler um PDF ou vários PDFs selecionados no seu computador."
     },
     "rev:pdfcraft:note:word-export": {
-      "h": "7b8f62bbd0c0",
-      "t": "Espere precisar reparar o layout no Word após exportar do PdfCraft. O Acrobat Pro mantém texto básico, quebras de linha e listas numeradas editáveis, embora títulos possam ir para o cabeçalho da página. Colunas, tabelas, imagens e digitalizações não foram testadas."
+      "h": "e42389f81906",
+      "t": "Espere precisar reparar o layout no Word após exportar do PdfCraft. Em uma exportação simples de duas páginas do Acrobat Pro, texto básico, quebras de linha e listas numeradas permaneceram editáveis, embora o título tenha ido para o cabeçalho da página."
     },
     "rev:pdfcraft:note:direct-scanning": {
       "h": "f1eb4e54e686",
@@ -561,16 +561,16 @@
       "t": "O leitor integrado do PdfCraft perde acentos, então confira nomes como José. Instalar o Tesseract, um leitor de texto gratuito, adiciona mais idiomas."
     },
     "rev:pdfcraft:note:permanent-redaction": {
-      "h": "69c275e10ca6",
-      "t": "No PdfCraft, clique em … e depois em “Apply” antes de salvar. Procure a palavra na cópia salva. Não use a função em páginas com fotos. Ela pode apagar a imagem inteira. A ferramenta de linha de comando do PdfCraft remove a palavra da página, mas a mantém nos marcadores e nas descrições ocultas das imagens. O Acrobat mantém a foto, e sua limpeza padrão apaga palavras ocultas enquanto transforma a maioria das páginas em imagens não selecionáveis. Desativar a limpeza deixa palavras ocultas para trás."
+      "h": "71949bebd8e4",
+      "t": "No PdfCraft, clique em … e depois em “Apply” antes de salvar. Procure a palavra na cópia salva. Depois do clique, a busca na nossa cópia salva não encontrou a palavra. Não use a função em páginas com fotos. Ela pode apagar a imagem inteira. A ferramenta de linha de comando do PdfCraft remove a palavra da página, mas a mantém nos marcadores e nas descrições ocultas das imagens. O Acrobat mantém a foto, e sua limpeza padrão apaga palavras ocultas enquanto transforma a maioria das páginas em imagens não selecionáveis. Desativar a limpeza deixa palavras ocultas para trás."
     },
     "rev:pdfcraft:note:trusted-timestamps": {
       "h": "a7d10919ffe7",
       "t": "O PdfCraft não consegue consultar um servidor de carimbo de data/hora para verificar quando você assinou."
     },
     "rev:pdfcraft:method[6][0]": {
-      "h": "1d3c5e437ff2",
-      "t": "Experimentamos o PdfCraft 0.23.2 para Mac e o Acrobat Pro 26.003.22210 para Mac. Usamos a ferramenta de linha de comando do PdfCraft em um Mac para edições de texto, formulários, assinaturas, comentários e leitura de digitalizações, como verificações separadas que não fazem parte da contagem de arquivos. Testamos a redação nos dois apps para Mac e com a ferramenta de linha de comando do PdfCraft. Outros recursos vêm da documentação dos criadores. Problemas na lista pública de problemas do PdfCraft não afetam uma nota.\n\nNo PdfCraft instalado pelo Agent-Native Desktop 0.2.2458, marcamos uma palavra e escolhemos “Apply” no menu … Ao salvar antes de clicar em “Apply”, a palavra ficou no PDF sem nenhum aviso. Depois do clique, a busca na cópia salva não encontrou a palavra."
+      "h": "0bf91d565389",
+      "t": "Experimentamos o PdfCraft 0.23.2 para Mac e o Acrobat Pro 26.003.22210 para Mac. Usamos a ferramenta de linha de comando do PdfCraft em um Mac para edições de texto, formulários, assinaturas, comentários e leitura de digitalizações, como verificações separadas que não fazem parte da contagem de arquivos. Não testamos colunas, tabelas, imagens ou digitalizações nas verificações de edição de texto ou exportação para Word. Testamos a redação nos dois apps para Mac e com a ferramenta de linha de comando do PdfCraft. Outros recursos vêm da documentação dos criadores. Problemas na lista pública de problemas do PdfCraft não afetam uma nota.\n\nNo PdfCraft instalado pelo Agent-Native Desktop 0.2.2458, marcamos uma palavra e escolhemos “Apply” no menu … Ao salvar antes de clicar em “Apply”, a palavra ficou no PDF sem nenhum aviso. Depois do clique, a busca na cópia salva não encontrou a palavra."
     },
     "rev:pdfcraft:method[7][0]": {
       "h": "01c506ba49bc",

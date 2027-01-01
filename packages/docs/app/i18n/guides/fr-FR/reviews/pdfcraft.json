@@ -233,8 +233,8 @@
       "t": "PdfCraft peut-il remplir et signer un formulaire ?"
     },
     "rev:pdfcraft:story:forms.body": {
-      "h": "32eb65024735",
-      "t": "**Rouvrez la copie enregistrée et vérifiez chaque réponse avant de l’envoyer.** Les champs remplis peuvent apparaître dans d’autres lecteurs PDF, même si nous n’avons pas vérifié chaque caractère ni contrôlé dans Acrobat. PdfCraft avertit que certains anciens formulaires gouvernementaux bénéficient d’une prise en charge limitée.\n\nVous pouvez taper une signature et une date, comme montré ici. Vous ne pouvez pas ajouter un horodatage de confiance pour prouver quand vous avez signé."
+      "h": "3b09bcfb2e71",
+      "t": "**Rouvrez la copie enregistrée et vérifiez chaque réponse avant de l’envoyer.** Nos formulaires remplis affichaient du texte dans un autre lecteur, mais nous n’avons pas vérifié chaque caractère ni contrôlé dans Acrobat. PdfCraft avertit que certains anciens formulaires gouvernementaux bénéficient d’une prise en charge limitée.\n\nVous pouvez taper une signature et une date, comme montré ici. Vous ne pouvez pas ajouter un horodatage de confiance pour prouver quand vous avez signé."
     },
     "rev:pdfcraft:story:forms.clip.alt": {
       "h": "baf2be633c1c",
@@ -293,8 +293,8 @@
       "t": "PdfCraft peut-il masquer définitivement des informations privées ?"
     },
     "rev:pdfcraft:story:redaction.body": {
-      "h": "f2bd90ae8a07",
-      "t": "**Marquer un mot ne le supprime pas.** Dans PdfCraft, cliquez sur … puis sur « Apply » avant d’enregistrer, et recherchez le mot dans la copie enregistrée. Évitez cette fonction sur les pages contenant des photos. Elle peut supprimer toute l’image.\n\nEnregistrer avant Apply laisse le mot dans le PDF sans avertissement.\n\nAcrobat conserve la photo, même s’il peut supprimer des mots voisins sur d’autres pages. Le nettoyage par défaut d’Acrobat efface les mots cachés plus en profondeur, tout en transformant la plupart des pages en images non sélectionnables.\n\nL’outil en ligne de commande de PdfCraft supprime le mot de la page, mais le laisse dans les signets et les descriptions masquées des images. Le nettoyage supprime les signets, tandis que les descriptions des images peuvent encore garder le mot."
+      "h": "525ee1cdc816",
+      "t": "**Marquer un mot ne le supprime pas.** Dans PdfCraft, cliquez sur … puis sur Apply avant d’enregistrer, et recherchez le mot dans la copie enregistrée. Après Apply, la recherche dans notre copie enregistrée n’a trouvé aucune occurrence. Évitez cette fonction sur les pages contenant des photos. Elle peut supprimer toute l’image.\n\nEnregistrer avant Apply laisse le mot dans le PDF sans avertissement.\n\nAcrobat conserve la photo, même s’il peut supprimer des mots voisins sur d’autres pages. Le nettoyage par défaut d’Acrobat efface les mots cachés plus en profondeur, tout en transformant la plupart des pages en images non sélectionnables.\n\nL’outil en ligne de commande de PdfCraft supprime le mot de la page, mais le laisse dans les signets et les descriptions masquées des images. Le nettoyage supprime les signets, tandis que les descriptions des images peuvent encore garder le mot."
     },
     "rev:pdfcraft:story:redaction.img[0].alt": {
       "h": "c3dac168bd72",
@@ -517,32 +517,32 @@
       "t": "Le ticket ouvert de PdfCraft au sujet des images"
     },
     "rev:pdfcraft:note:fill-forms": {
-      "h": "e5ce4bcfb58a",
-      "t": "Les champs remplis peuvent apparaître dans d’autres lecteurs PDF, même si nous n’avons pas vérifié chaque caractère. PdfCraft ne prend en charge que partiellement un ancien type de formulaire utilisé par certains gouvernements. Acrobat Pro garde le texte, les cases à cocher et les sélections de liste modifiables après enregistrement."
+      "h": "af17b6b507d4",
+      "t": "Nos formulaires remplis affichaient du texte dans un autre lecteur, mais nous n’avons pas vérifié chaque caractère ni contrôlé dans Acrobat. PdfCraft ne prend en charge que partiellement un ancien type de formulaire utilisé par certains gouvernements. Acrobat Pro garde le texte, les cases à cocher et les sélections de liste modifiables après enregistrement."
     },
     "rev:pdfcraft:note:edit-text": {
-      "h": "566bfd1a95de",
-      "t": "Les modifications brèves sur la même ligne dans PdfCraft gardent les puces alignées jusqu’à ce que le texte passe à la ligne. Remplacer un mot avec l’outil en ligne de commande de PdfCraft peut décaler les puces et les retraits, et les fichiers signés ne peuvent pas être modifiés. Ses créateurs préviennent que la modification de texte est limitée. Acrobat Pro conserve intacts les retours à la ligne ordinaires. Les colonnes, les tableaux et les numérisations n’ont pas été essayés."
+      "h": "95c39e2fc1a9",
+      "t": "Les modifications brèves sur la même ligne dans PdfCraft gardent les puces alignées jusqu’à ce que le texte passe à la ligne. Remplacer un mot avec l’outil en ligne de commande de PdfCraft peut décaler les puces et les retraits, et les fichiers signés ne peuvent pas être modifiés. Ses créateurs préviennent que la modification de texte est limitée. Dans Acrobat Pro, changer un mot a conservé les mêmes retours à la ligne."
     },
     "rev:pdfcraft:note:review-comments": {
-      "h": "47848d7aac4c",
-      "t": "Les notes et les surlignages ajoutés avec PdfCraft sont visibles dans d’autres lecteurs PDF."
+      "h": "0764e3bb5574",
+      "t": "Une note et un surlignage que nous avons ajoutés avec l’outil en ligne de commande de PdfCraft sont apparus dans un autre lecteur PDF."
     },
     "rev:pdfcraft:note:organize-pages": {
       "h": "6c429b566f55",
       "t": "L’enregistrement applique immédiatement les modifications de pages. L’éditeur web télécharge une copie, tandis que l’outil en ligne de commande écrase votre original sauf si vous passez un nouveau nom de fichier."
     },
     "rev:pdfcraft:note:combine-pdfs": {
-      "h": "0f0a560e8095",
-      "t": "PdfCraft attribue à chaque fichier fusionné son propre signet et conserve les signets d’origine en dessous."
+      "h": "4b5af16d6e2b",
+      "t": "L’outil en ligne de commande de PdfCraft attribue à chaque fichier fusionné son propre signet et conserve les signets d’origine en dessous."
     },
     "rev:pdfcraft:note:searchable-scans": {
       "h": "c0e24fc720f8",
       "t": "PdfCraft peut lire un PDF ou plusieurs PDF sélectionnés sur votre ordinateur."
     },
     "rev:pdfcraft:note:word-export": {
-      "h": "7b8f62bbd0c0",
-      "t": "Attendez-vous à devoir réparer la mise en page dans Word après une exportation depuis PdfCraft. Acrobat Pro garde le texte de base, les sauts de ligne et les listes numérotées modifiables, même si les titres peuvent se déplacer dans l’en-tête de page. Les colonnes, les tableaux, les images et les numérisations n’ont pas été essayés."
+      "h": "e42389f81906",
+      "t": "Attendez-vous à devoir réparer la mise en page dans Word après une exportation depuis PdfCraft. Lors d’une exportation simple de deux pages depuis Acrobat Pro, le texte de base, les sauts de ligne et les listes numérotées sont restés modifiables, même si le titre s’est déplacé dans l’en-tête de page."
     },
     "rev:pdfcraft:note:direct-scanning": {
       "h": "f1eb4e54e686",
@@ -561,16 +561,16 @@
       "t": "Le lecteur intégré de PdfCraft manque les accents, vérifiez donc les noms comme José. L'installation de Tesseract, un lecteur de texte gratuit, ajoute d'autres langues."
     },
     "rev:pdfcraft:note:permanent-redaction": {
-      "h": "69c275e10ca6",
-      "t": "Dans PdfCraft, cliquez sur … puis sur « Apply » avant d’enregistrer, et recherchez le mot dans la copie enregistrée. Évitez cette fonction sur les pages contenant des photos. Elle peut supprimer toute l’image. L’outil en ligne de commande de PdfCraft supprime le mot de la page, mais le laisse dans les signets et les descriptions masquées des images. Acrobat conserve les photos, et son nettoyage par défaut efface les mots masqués tout en transformant la plupart des pages en images non sélectionnables. Désactiver le nettoyage laisse des mots masqués derrière."
+      "h": "71949bebd8e4",
+      "t": "Dans PdfCraft, cliquez sur … puis sur Apply avant d’enregistrer, et recherchez le mot dans la copie enregistrée. Après Apply, la recherche dans notre copie enregistrée n’a trouvé aucune occurrence. Évitez cette fonction sur les pages contenant des photos. Elle peut supprimer toute l’image. L’outil en ligne de commande de PdfCraft supprime le mot de la page, mais le laisse dans les signets et les descriptions masquées des images. Acrobat conserve les photos, et son nettoyage par défaut efface les mots masqués tout en transformant la plupart des pages en images non sélectionnables. Désactiver le nettoyage laisse des mots masqués derrière."
     },
     "rev:pdfcraft:note:trusted-timestamps": {
       "h": "a7d10919ffe7",
       "t": "PdfCraft ne peut pas interroger un serveur d'horodatage pour vérifier quand vous avez signé."
     },
     "rev:pdfcraft:method[6][0]": {
-      "h": "1d3c5e437ff2",
-      "t": "Nous avons essayé PdfCraft 0.23.2 pour Mac et Acrobat Pro 26.003.22210 pour Mac. Nous avons utilisé l’outil en ligne de commande de PdfCraft sur un Mac pour les modifications de texte, les formulaires, les signatures, les commentaires et la lecture de scans, comme des vérifications séparées qui ne font pas partie du décompte de fichiers. Nous avons testé le caviardage dans les deux applications Mac et avec l’outil en ligne de commande de PdfCraft. Les autres fonctionnalités proviennent de la documentation des créateurs. Les problèmes sur la liste publique de problèmes de PdfCraft n’affectent pas une note.\n\nDans PdfCraft installé via Agent-Native Desktop 0.2.2458, nous avons marqué un mot et choisi « Apply » dans le menu … En enregistrant avant de cliquer sur « Apply », nous avons conservé le mot dans le PDF sans avertissement. Après ce clic, la recherche dans la copie enregistrée n’a donné aucun résultat."
+      "h": "0bf91d565389",
+      "t": "Nous avons essayé PdfCraft 0.23.2 pour Mac et Acrobat Pro 26.003.22210 pour Mac. Nous avons utilisé l’outil en ligne de commande de PdfCraft sur un Mac pour les modifications de texte, les formulaires, les signatures, les commentaires et la lecture de scans, comme des vérifications séparées qui ne font pas partie du décompte de fichiers. Nous n’avons pas essayé les colonnes, les tableaux, les images ni les scans dans les vérifications de modification de texte ou d’export Word. Nous avons testé le caviardage dans les deux applications Mac et avec l’outil en ligne de commande de PdfCraft. Les autres fonctionnalités proviennent de la documentation des créateurs. Les problèmes sur la liste publique de problèmes de PdfCraft n’affectent pas une note.\n\nDans PdfCraft installé via Agent-Native Desktop 0.2.2458, nous avons marqué un mot et choisi Apply dans le menu … En enregistrant avant Apply, nous avons conservé le mot dans le PDF sans avertissement. Après Apply, la recherche dans la copie enregistrée n’a donné aucun résultat."
     },
     "rev:pdfcraft:method[7][0]": {
       "h": "01c506ba49bc",

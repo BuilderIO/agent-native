@@ -6,7 +6,7 @@ export const onenoteAlternatives: AlternativesGuide = {
   slug: "onenote",
   lead: "Moving years of OneNote notebooks is harder than starting a new one. **Pen marks can shift** even when the words come through.",
   quickTake:
-    "Keep **OneNote** for shared notebooks and pen marks.\nUse the separate Mac importer for **NoteCraft**. The Get edition couldn’t open the file picker to import notebooks.\nTry **AFFiNE** for new notes and sketches.",
+    "Keep **OneNote** for shared notebooks and pen marks.\nUse the separate Mac importer for **NoteCraft**. The version you install here couldn’t open the file picker to import notebooks.\nTry **AFFiNE** for new notes and sketches.",
   overview:
     "NoteCraft’s own desktop app puts a OneNote-style notebook over ordinary folders, though **pen marks can shift in the move** and there is no editable way back. AFFiNE is a fresh start pairing documents with a whiteboard.",
   original: {

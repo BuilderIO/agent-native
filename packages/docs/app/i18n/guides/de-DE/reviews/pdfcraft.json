@@ -233,8 +233,8 @@
       "t": "Kann PdfCraft ein Formular ausfüllen und unterschreiben?"
     },
     "rev:pdfcraft:story:forms.body": {
-      "h": "32eb65024735",
-      "t": "**Öffne die gespeicherte Kopie erneut und prüfe jede Antwort, bevor du sie versendest.** Ausgefüllte Felder können in anderen PDF-Readern angezeigt werden, wir haben jedoch nicht jedes Zeichen verifiziert und sie nicht in Acrobat geprüft. PdfCraft warnt, dass manche älteren Behördenformulare nur begrenzt unterstützt werden.\n\nDu kannst eine Signatur und ein Datum tippen, wie hier gezeigt. Du kannst keinen vertrauenswürdigen Zeitstempel hinzufügen, um zu belegen, wann du signiert hast."
+      "h": "3b09bcfb2e71",
+      "t": "**Öffne die gespeicherte Kopie erneut und prüfe jede Antwort, bevor du sie versendest.** Unsere ausgefüllten Formulare zeigten Text in einem anderen Reader, wir haben jedoch nicht jedes Zeichen verifiziert und sie nicht in Acrobat geprüft. PdfCraft warnt, dass manche älteren Behördenformulare nur begrenzt unterstützt werden.\n\nDu kannst eine Signatur und ein Datum tippen, wie hier gezeigt. Du kannst keinen vertrauenswürdigen Zeitstempel hinzufügen, um zu belegen, wann du signiert hast."
     },
     "rev:pdfcraft:story:forms.clip.alt": {
       "h": "baf2be633c1c",
@@ -293,8 +293,8 @@
       "t": "Kann PdfCraft private Informationen unkenntlich machen?"
     },
     "rev:pdfcraft:story:redaction.body": {
-      "h": "f2bd90ae8a07",
-      "t": "**Ein Wort zu markieren entfernt es noch nicht.** Klicken Sie in PdfCraft vor dem Speichern auf … und dann auf „Apply“. Suchen Sie anschließend in der gespeicherten Kopie nach dem Wort. Verwenden Sie die Funktion nicht auf Seiten mit Fotos. Sie kann das ganze Bild löschen.\n\nBeim Speichern vor „Apply“ bleibt das Wort ohne Warnung im PDF.\n\nAcrobat behält das Foto, kann aber nahe Wörter auf anderen Seiten entfernen. Die Standardbereinigung von Acrobat entfernt verborgene Wörter gründlicher, wandelt jedoch die meisten Seiten in nicht auswählbare Bilder um.\n\nDas Kommandozeilenprogramm von PdfCraft entfernt das Wort von der Seite, lässt es aber in Lesezeichen und verborgenen Bildbeschreibungen stehen. Die Bereinigung löscht die Lesezeichen, während Bildbeschreibungen das Wort weiterhin behalten können."
+      "h": "525ee1cdc816",
+      "t": "**Ein Wort zu markieren entfernt es noch nicht.** Klicken Sie in PdfCraft vor dem Speichern auf … und dann auf „Apply“. Suchen Sie anschließend in der gespeicherten Kopie nach dem Wort. Nach „Apply“ ergab die Suche in unserer gespeicherten Kopie keine Treffer. Verwenden Sie die Funktion nicht auf Seiten mit Fotos. Sie kann das ganze Bild löschen.\n\nBeim Speichern vor „Apply“ bleibt das Wort ohne Warnung im PDF.\n\nAcrobat behält das Foto, kann aber nahe Wörter auf anderen Seiten entfernen. Die Standardbereinigung von Acrobat entfernt verborgene Wörter gründlicher, wandelt jedoch die meisten Seiten in nicht auswählbare Bilder um.\n\nDas Kommandozeilenprogramm von PdfCraft entfernt das Wort von der Seite, lässt es aber in Lesezeichen und verborgenen Bildbeschreibungen stehen. Die Bereinigung löscht die Lesezeichen, während Bildbeschreibungen das Wort weiterhin behalten können."
     },
     "rev:pdfcraft:story:redaction.img[0].alt": {
       "h": "c3dac168bd72",
@@ -517,32 +517,32 @@
       "t": "PdfCrafts offenes Issue zu Bildern"
     },
     "rev:pdfcraft:note:fill-forms": {
-      "h": "e5ce4bcfb58a",
-      "t": "Ausgefüllte Felder können in anderen PDF-Readern angezeigt werden, wir haben jedoch nicht jedes Zeichen verifiziert. PdfCraft unterstützt einen älteren Formulartyp, den einige Behörden verwenden, nur teilweise. Acrobat Pro hält Text, Kontrollkästchen und Listenauswahlen nach dem Speichern bearbeitbar."
+      "h": "af17b6b507d4",
+      "t": "Unsere ausgefüllten Formulare zeigten Text in einem anderen Reader, wir haben jedoch nicht jedes Zeichen verifiziert und sie nicht in Acrobat geprüft. PdfCraft unterstützt einen älteren Formulartyp, den einige Behörden verwenden, nur teilweise. Acrobat Pro hält Text, Kontrollkästchen und Listenauswahlen nach dem Speichern bearbeitbar."
     },
     "rev:pdfcraft:note:edit-text": {
-      "h": "566bfd1a95de",
-      "t": "Kurze Änderungen in derselben Zeile halten in PdfCraft Aufzählungszeichen ausgerichtet, bis der Text in eine neue Zeile umbricht. Das Ersetzen eines Wortes mit dem Kommandozeilenprogramm von PdfCraft kann Aufzählungszeichen und Einzüge verschieben, und signierte Dateien lassen sich nicht bearbeiten. Seine Hersteller warnen, dass die Textbearbeitung eingeschränkt ist. Acrobat Pro hält gewöhnliche Zeilenumbrüche intakt. Spalten, Tabellen und Scans wurden nicht ausprobiert."
+      "h": "95c39e2fc1a9",
+      "t": "Kurze Änderungen in derselben Zeile halten in PdfCraft Aufzählungszeichen ausgerichtet, bis der Text in eine neue Zeile umbricht. Das Ersetzen eines Wortes mit dem Kommandozeilenprogramm von PdfCraft kann Aufzählungszeichen und Einzüge verschieben, und signierte Dateien lassen sich nicht bearbeiten. Seine Hersteller warnen, dass die Textbearbeitung eingeschränkt ist. In Acrobat Pro behielt das Ändern eines Wortes dieselben Zeilenumbrüche bei."
     },
     "rev:pdfcraft:note:review-comments": {
-      "h": "47848d7aac4c",
-      "t": "Notizen und Markierungen, die mit PdfCraft hinzugefügt wurden, werden in andere PDF-Reader übernommen."
+      "h": "0764e3bb5574",
+      "t": "Eine Notiz und eine Markierung, die wir mit dem Kommandozeilenprogramm von PdfCraft hinzugefügt haben, erschienen in einem anderen PDF-Reader."
     },
     "rev:pdfcraft:note:organize-pages": {
       "h": "6c429b566f55",
       "t": "Das Speichern wendet Seitenänderungen sofort an. Der Webeditor lädt eine Kopie herunter, während das Kommandozeilenwerkzeug dein Original überschreibt, es sei denn, du übergibst einen neuen Dateinamen."
     },
     "rev:pdfcraft:note:combine-pdfs": {
-      "h": "0f0a560e8095",
-      "t": "PdfCraft gibt jeder zusammengefügten Datei ihr eigenes Lesezeichen und behält die ursprünglichen Lesezeichen darunter bei."
+      "h": "4b5af16d6e2b",
+      "t": "Das Kommandozeilenprogramm von PdfCraft gibt jeder zusammengefügten Datei ihr eigenes Lesezeichen und behält die ursprünglichen Lesezeichen darunter bei."
     },
     "rev:pdfcraft:note:searchable-scans": {
       "h": "c0e24fc720f8",
       "t": "PdfCraft kann ein PDF oder mehrere ausgewählte PDFs auf deinem Computer lesen."
     },
     "rev:pdfcraft:note:word-export": {
-      "h": "7b8f62bbd0c0",
-      "t": "Rechne damit, das Layout in Word nach dem Export aus PdfCraft zu reparieren. Acrobat Pro hält einfachen Text, Zeilenumbrüche und nummerierte Listen bearbeitbar, allerdings können Titel in die Kopfzeile wandern. Spalten, Tabellen, Bilder und Scans wurden nicht ausprobiert."
+      "h": "e42389f81906",
+      "t": "Rechne damit, das Layout in Word nach dem Export aus PdfCraft zu reparieren. In einem einfachen zweiseitigen Export aus Acrobat Pro blieben Grundtext, Zeilenumbrüche und nummerierte Listen bearbeitbar, allerdings wanderte der Titel in die Kopfzeile."
     },
     "rev:pdfcraft:note:direct-scanning": {
       "h": "f1eb4e54e686",
@@ -561,15 +561,15 @@
       "t": "Der integrierte Leser von PdfCraft übersieht Akzente, prüfe also Namen wie José. Die Installation von Tesseract, einem kostenlosen Textleser, fügt weitere Sprachen hinzu."
     },
     "rev:pdfcraft:note:permanent-redaction": {
-      "h": "69c275e10ca6",
-      "t": "Klicken Sie in PdfCraft vor dem Speichern auf … und dann auf „Apply“. Suchen Sie anschließend in der gespeicherten Kopie nach dem Wort. Verwenden Sie die Funktion nicht auf Seiten mit Fotos. Sie kann das ganze Bild löschen. Das Kommandozeilenprogramm von PdfCraft entfernt das Wort von der Seite, lässt es aber in Lesezeichen und verborgenen Bildbeschreibungen stehen. Acrobat behält Fotos bei, und seine Standardbereinigung entfernt verborgene Wörter, wandelt aber die meisten Seiten in nicht auswählbare Bilder um. Das Deaktivieren der Bereinigung lässt verborgene Wörter zurück."
+      "h": "71949bebd8e4",
+      "t": "Klicken Sie in PdfCraft vor dem Speichern auf … und dann auf „Apply“. Suchen Sie anschließend in der gespeicherten Kopie nach dem Wort. Nach „Apply“ ergab die Suche in unserer gespeicherten Kopie keine Treffer. Verwenden Sie die Funktion nicht auf Seiten mit Fotos. Sie kann das ganze Bild löschen. Das Kommandozeilenprogramm von PdfCraft entfernt das Wort von der Seite, lässt es aber in Lesezeichen und verborgenen Bildbeschreibungen stehen. Acrobat behält Fotos bei, und seine Standardbereinigung entfernt verborgene Wörter, wandelt aber die meisten Seiten in nicht auswählbare Bilder um. Das Deaktivieren der Bereinigung lässt verborgene Wörter zurück."
     },
     "rev:pdfcraft:note:trusted-timestamps": {
       "h": "a7d10919ffe7",
       "t": "PdfCraft kann keinen Zeitstempelserver abfragen, um zu bestätigen, wann du unterschrieben hast."
     },
     "rev:pdfcraft:method[6][0]": {
-      "h": "1d3c5e437ff2",
+      "h": "0bf91d565389",
       "t": "Wir probierten PdfCraft 0.23.2 für Mac und Acrobat Pro 26.003.22210 für Mac aus. Wir nutzten das Befehlszeilenwerkzeug von PdfCraft auf einem Mac für Textbearbeitungen, Formulare, Signaturen, Kommentare und das Lesen von Scans, als separate Prüfungen, die nicht Teil der Dateizählung sind. Wir testeten die Schwärzung in beiden Mac-Apps und mit dem Befehlszeilenwerkzeug von PdfCraft. Weitere Funktionen stammen aus der Dokumentation der Hersteller. Probleme auf der öffentlichen Issue-Liste von PdfCraft beeinflussen keine Bewertung.\n\nIn der über Agent-Native Desktop 0.2.2458 installierten Version von PdfCraft markierten wir ein Wort und wählten im Menü … den Befehl „Apply“. Beim Speichern vor dem Klick auf „Apply“ blieb das Wort ohne Warnung im PDF. Nach dem Klick ergab die Suche in der gespeicherten Kopie keine Treffer."
     },
     "rev:pdfcraft:method[7][0]": {

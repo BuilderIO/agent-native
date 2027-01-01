@@ -137,8 +137,8 @@
       "t": "Kann ich meine Änderungen an Word zurücksenden?"
     },
     "rev:onlyoffice:compat.body": {
-      "h": "6bfa543d0b5e",
-      "t": "**Wörter liefen in manchen Bildunterschriften zusammen.** Manche versteckten Kommentare verloren ihre Verbindungen zum Text, sodass Word sie möglicherweise nicht mehr zeigt.\n\nFließtext, Tabellen und Fußnoten werden in der Regel übernommen, allerdings können nachverfolgte Änderungen in kleinere Stücke zerfallen. Ein Nutzer sah keine Formatierungsänderungen, als er einen Lebenslauf in beiden Apps bearbeitete."
+      "h": "da00ef0dbfd5",
+      "t": "**Wörter liefen in manchen Bildunterschriften zusammen.** Manche versteckten Kommentare verloren ihre Verbindungen zum Text, sodass Word sie möglicherweise nicht mehr zeigt.\n\nFließtext, Tabellen und Fußnoten überlebten in unseren Dateien, allerdings können nachverfolgte Änderungen in kleinere Stücke zerfallen. Ein Nutzer sah keine Formatierungsänderungen, als er einen Lebenslauf in beiden Apps bearbeitete."
     },
     "rev:onlyoffice:compat.evidence": {
       "h": "4c1395947948",
@@ -161,12 +161,12 @@
       "t": "Was Sie erwarten können"
     },
     "rev:onlyoffice:compat.table.row[0].c[0]": {
-      "h": "b8a56a131a19",
-      "t": "Die meisten kamen in Word richtig zurück"
+      "h": "0d43f4842215",
+      "t": "Die meisten behielten unsere Bearbeitungen in Word"
     },
     "rev:onlyoffice:compat.table.row[0].c[1]": {
-      "h": "5a9af0a684fd",
-      "t": "**Nur ein Drittel sah in beiden Apps richtig aus.** Eine Kopie kam überall mit zusätzlichen Bindestrichen zurück."
+      "h": "5ae08cf6d52b",
+      "t": "**Nur ein Drittel sah in beiden Apps richtig aus**, obwohl die meisten sauber in Word zurückkamen. Eine Kopie kam überall mit zusätzlichen Bindestrichen zurück."
     },
     "rev:onlyoffice:compat.table.row[1].c[0]": {
       "h": "4a3d17a3c904",
@@ -189,8 +189,8 @@
       "t": "Entspricht mein PDF den Seitenumbrüchen in Word?"
     },
     "rev:onlyoffice:story:word-files.body": {
-      "h": "91f5719b8f30",
-      "t": "**Ein Unterschied von einer Seite kann den halben Text verschieben.** Wenn ein PDF auch nur um eine Seite wuchs oder schrumpfte, landete oft mindestens die Hälfte der Wörter auf einer anderen Seite.\n\nWordCraft erreichte gleich oft dieselben Seitenzahlen und hielt mehr Text nahe seiner ursprünglichen Position. Diese Ergebnisse betreffen nur automatisierte PDF-Exporte, sagen also nichts über die Webeditoren.\n\nDie Server-Edition von ONLYOFFICE belegte in einem separaten Vergleich den ersten Platz unter diesen Editoren."
+      "h": "9edfbe080e09",
+      "t": "**Ein Unterschied von einer Seite kann den halben Text verschieben.** In drei unserer PDFs brachte ein Unterschied von einer Seite mindestens die Hälfte der Wörter auf eine andere Seite.\n\nWordCraft erreichte gleich oft dieselben Seitenzahlen und hielt mehr Text nahe seiner ursprünglichen Position. Diese Ergebnisse betreffen nur automatisierte PDF-Exporte, sagen also nichts über die Webeditoren.\n\nDie Server-Edition von ONLYOFFICE belegte in einem separaten Vergleich den ersten Platz unter diesen Editoren."
     },
     "rev:onlyoffice:story:word-files.img[0].alt": {
       "h": "ca9978ea4c16",
@@ -257,8 +257,8 @@
       "t": "Können zwei Personen denselben Entwurf gleichzeitig bearbeiten?"
     },
     "rev:onlyoffice:story:writing-together.body": {
-      "h": "dd4a277d62b0",
-      "t": "**Ja, im Browser.** Auf einem ONLYOFFICE Docs-Server sehen zwei Bearbeitende die Änderungen der anderen Person live ohne Neuladen, und beide Bearbeitungen werden sauber gespeichert.\n\nLaut ONLYOFFICE lassen sich Änderungen auch erst beim Speichern teilen. Beide Modi erfordern gemeinsamen Speicher über die eigene Cloud, Nextcloud, Dropbox oder einen eigenen Server.\n\nEin Nutzer lobte ein Jahr Teamarbeit, während ein Update von 2023 die Dateiserver-Verbindung eines anderen Teams unterbrach."
+      "h": "e95b131dbf82",
+      "t": "**Ja, im Browser.** Wir bearbeiteten ein Word-Dokument in zwei Browserfenstern. Beide sahen die Änderungen der anderen Person, und beim erneuten Öffnen waren beide Bearbeitungen da.\n\nLaut ONLYOFFICE lassen sich Änderungen auch erst beim Speichern teilen. Beide Modi erfordern gemeinsamen Speicher über die eigene Cloud, Nextcloud, Dropbox oder einen eigenen Server.\n\nEin Nutzer lobte ein Jahr Teamarbeit, während ein Update von 2023 die Dateiserver-Verbindung eines anderen Teams unterbrach."
     },
     "rev:onlyoffice:story:writing-together.credit[0]": {
       "h": "889a1f10d1e2",
@@ -285,8 +285,8 @@
       "t": "Eignet es sich für eine Abschlussarbeit oder einen langen Bericht?"
     },
     "rev:onlyoffice:story:long-documents.body": {
-      "h": "3dc4cd95b23a",
-      "t": "**Buchweite Ersetzungen und Aktualisierungen des Inhaltsverzeichnisses funktionieren sauber.** Prüfen Sie komplexe Layouts beim Export nach PDF, da sich Text weiterhin innerhalb der Seiten verschieben kann.\n\nONLYOFFICE nennt Fußnoten, Formeln, ein Überschriften-Panel und Plug-ins für Zotero und Mendeley. Eine Person hatte Probleme damit, einzelne Wörter zu formatieren.\n\nWenn du ein integriertes Literaturverzeichnis bevorzugst, enthält LibreOffice Writer eines. Eine Person hat darin eine Dissertation geschrieben."
+      "h": "046c7c33661b",
+      "t": "**Buchweite Ersetzungen und Aktualisierungen des Inhaltsverzeichnisses kamen in unserem Buch richtig heraus.** Prüfen Sie komplexe Layouts beim Export nach PDF, da sich Text weiterhin innerhalb der Seiten verschieben kann.\n\nONLYOFFICE nennt Fußnoten, Formeln, ein Überschriften-Panel und Plug-ins für Zotero und Mendeley. Eine Person hatte Probleme damit, einzelne Wörter zu formatieren.\n\nWenn du ein integriertes Literaturverzeichnis bevorzugst, enthält LibreOffice Writer eines. Eine Person hat darin eine Dissertation geschrieben."
     },
     "rev:onlyoffice:story:long-documents.img[0].alt": {
       "h": "94ccfba226d1",

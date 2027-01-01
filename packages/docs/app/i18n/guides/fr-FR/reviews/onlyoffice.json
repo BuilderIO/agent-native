@@ -137,8 +137,8 @@
       "t": "Puis-je renvoyer mes modifications dans Word ?"
     },
     "rev:onlyoffice:compat.body": {
-      "h": "6bfa543d0b5e",
-      "t": "**Les mots se collaient dans certaines légendes d’images.** Certains commentaires masqués ont perdu leurs liens avec le texte, si bien que Word peut ne plus les afficher.\n\nLe corps du texte, les tableaux et les notes de bas de page sont généralement repris, même si les modifications suivies peuvent se diviser en morceaux plus petits. Un utilisateur n’a vu aucun changement de mise en forme en modifiant un CV dans les deux applications."
+      "h": "da00ef0dbfd5",
+      "t": "**Les mots se collaient dans certaines légendes d’images.** Certains commentaires masqués ont perdu leurs liens avec le texte, si bien que Word peut ne plus les afficher.\n\nLe corps du texte, les tableaux et les notes de bas de page ont survécu dans nos fichiers, même si les modifications suivies peuvent se diviser en morceaux plus petits. Un utilisateur n’a vu aucun changement de mise en forme en modifiant un CV dans les deux applications."
     },
     "rev:onlyoffice:compat.evidence": {
       "h": "4c1395947948",
@@ -161,12 +161,12 @@
       "t": "À quoi s’attendre"
     },
     "rev:onlyoffice:compat.table.row[0].c[0]": {
-      "h": "b8a56a131a19",
-      "t": "La plupart sont revenus correctement dans Word"
+      "h": "0d43f4842215",
+      "t": "La plupart ont conservé nos modifications dans Word"
     },
     "rev:onlyoffice:compat.table.row[0].c[1]": {
-      "h": "5a9af0a684fd",
-      "t": "**Seul un tiers semblait correct dans les deux applications.** Une copie est revenue avec des traits d’union supplémentaires partout."
+      "h": "5ae08cf6d52b",
+      "t": "**Seul un tiers semblait correct dans les deux applications**, même si la plupart sont revenus proprement dans Word. Une copie est revenue avec des traits d’union supplémentaires partout."
     },
     "rev:onlyoffice:compat.table.row[1].c[0]": {
       "h": "4a3d17a3c904",
@@ -189,8 +189,8 @@
       "t": "Mon PDF aura-t-il les mêmes sauts de page que dans Word ?"
     },
     "rev:onlyoffice:story:word-files.body": {
-      "h": "91f5719b8f30",
-      "t": "**Une différence d’une page peut déplacer la moitié du texte.** Lorsqu’un PDF gagnait ou perdait ne serait-ce qu’une page, au moins la moitié des mots atterrissait souvent sur une autre page.\n\nWordCraft a égalé aussi souvent les nombres de pages et a conservé davantage de texte près de sa position d’origine. Ces résultats ne concernent que les exportations PDF automatisées, si bien qu’ils ne nous disent rien sur les éditeurs web.\n\nL’édition serveur d’ONLYOFFICE s’est classée première parmi ces éditeurs dans une comparaison séparée."
+      "h": "9edfbe080e09",
+      "t": "**Une différence d’une page peut déplacer la moitié du texte.** Dans trois de nos PDF, une différence d’une page a placé au moins la moitié des mots sur une autre page.\n\nWordCraft a égalé aussi souvent les nombres de pages et a conservé davantage de texte près de sa position d’origine. Ces résultats ne concernent que les exportations PDF automatisées, si bien qu’ils ne nous disent rien sur les éditeurs web.\n\nL’édition serveur d’ONLYOFFICE s’est classée première parmi ces éditeurs dans une comparaison séparée."
     },
     "rev:onlyoffice:story:word-files.img[0].alt": {
       "h": "ca9978ea4c16",
@@ -257,8 +257,8 @@
       "t": "Deux personnes peuvent-elles modifier le même brouillon en même temps ?"
     },
     "rev:onlyoffice:story:writing-together.body": {
-      "h": "dd4a277d62b0",
-      "t": "**Oui, dans le navigateur.** Sur un serveur ONLYOFFICE Docs, deux éditeurs voient les modifications de l’autre en direct sans actualiser, et les deux modifications s’enregistrent proprement.\n\nONLYOFFICE indique que vous pouvez aussi partager les modifications uniquement à l’enregistrement. Les deux modes nécessitent un stockage partagé via son cloud, Nextcloud, Dropbox ou votre propre serveur.\n\nUn utilisateur a salué une année d’édition en équipe, tandis qu’une mise à jour de 2023 a rompu la connexion au serveur de fichiers d’une autre équipe."
+      "h": "e95b131dbf82",
+      "t": "**Oui, dans le navigateur.** Nous avons modifié un document Word dans deux fenêtres de navigateur. Chacune a vu les modifications de l’autre, et les deux modifications étaient là quand nous l’avons rouvert.\n\nONLYOFFICE indique que vous pouvez aussi partager les modifications uniquement à l’enregistrement. Les deux modes nécessitent un stockage partagé via son cloud, Nextcloud, Dropbox ou votre propre serveur.\n\nUn utilisateur a salué une année d’édition en équipe, tandis qu’une mise à jour de 2023 a rompu la connexion au serveur de fichiers d’une autre équipe."
     },
     "rev:onlyoffice:story:writing-together.credit[0]": {
       "h": "889a1f10d1e2",
@@ -285,8 +285,8 @@
       "t": "Peut-il gérer une thèse ou un long rapport ?"
     },
     "rev:onlyoffice:story:long-documents.body": {
-      "h": "3dc4cd95b23a",
-      "t": "**Les remplacements dans tout un livre et les mises à jour de table des matières fonctionnent proprement.** Vérifiez les mises en page complexes lors de l’export en PDF, car du texte peut encore se déplacer dans les pages.\n\nONLYOFFICE propose des notes de bas de page, des équations, un panneau Titres et des plugins pour Zotero et Mendeley. Une personne a eu des difficultés à mettre en forme des mots précis.\n\nSi vous préférez une bibliographie intégrée, LibreOffice Writer en inclut une. Une personne y a rédigé sa thèse."
+      "h": "046c7c33661b",
+      "t": "**Les remplacements dans tout le livre et les mises à jour de la table des matières sont sortis correctement dans notre livre.** Vérifiez les mises en page complexes lors de l’export en PDF, car du texte peut encore se déplacer dans les pages.\n\nONLYOFFICE propose des notes de bas de page, des équations, un panneau Titres et des plugins pour Zotero et Mendeley. Une personne a eu des difficultés à mettre en forme des mots précis.\n\nSi vous préférez une bibliographie intégrée, LibreOffice Writer en inclut une. Une personne y a rédigé sa thèse."
     },
     "rev:onlyoffice:story:long-documents.img[0].alt": {
       "h": "94ccfba226d1",

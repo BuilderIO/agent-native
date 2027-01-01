@@ -169,12 +169,12 @@
       "t": "O que esperar"
     },
     "rev:wordcraft:compat.table.row[0].c[0]": {
-      "h": "b8a56a131a19",
-      "t": "Maioria voltou certa no Word"
+      "h": "0d43f4842215",
+      "t": "Maioria manteve edições no Word"
     },
     "rev:wordcraft:compat.table.row[0].c[1]": {
-      "h": "78e5c1b5f4c5",
-      "t": "**Apenas um terço ficou correto nos dois apps.** Uma tabela também pode perder o contraste do cabeçalho ao ser reaberta no Word."
+      "h": "05c336642ec5",
+      "t": "**Apenas um terço ficou correto nos dois apps**, embora a maioria tenha voltado de forma limpa no Word. Uma tabela voltou com títulos pretos sobre branco em vez de brancos sobre preto."
     },
     "rev:wordcraft:compat.table.row[1].c[0]": {
       "h": "09b6c1ce0ae1",
@@ -337,8 +337,8 @@
       "t": "O WordCraft verifica a ortografia no meu idioma?"
     },
     "rev:wordcraft:qa[4][1]": {
-      "h": "0f2611fe6487",
-      "t": "**A ortografia em inglês está integrada.** O WordCraft lista dicionários e pacotes de idioma para outros idiomas.\n\nDocumentos em outros sistemas de escrita podem ganhar páginas se as fontes originais não estiverem instaladas."
+      "h": "a7967614f32a",
+      "t": "**A ortografia em inglês está integrada.** O WordCraft lista dicionários e pacotes de idioma para outros idiomas.\n\nNossos documentos em árabe e chinês ganharam uma página cada um quando não tínhamos as fontes originais."
     },
     "rev:wordcraft:qa[4][2]": {
       "h": "64c4134575a4",

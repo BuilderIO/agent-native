@@ -169,12 +169,12 @@
       "t": "À quoi vous attendre"
     },
     "rev:wordcraft:compat.table.row[0].c[0]": {
-      "h": "b8a56a131a19",
-      "t": "La plupart sont revenus correctement dans Word"
+      "h": "0d43f4842215",
+      "t": "La plupart ont conservé nos modifications dans Word"
     },
     "rev:wordcraft:compat.table.row[0].c[1]": {
-      "h": "78e5c1b5f4c5",
-      "t": "**Seul un tiers semblait correct dans les deux applications.** Un tableau peut aussi perdre le contraste de son en-tête à la réouverture dans Word."
+      "h": "05c336642ec5",
+      "t": "**Seul un tiers semblait correct dans les deux applications**, même si la plupart sont revenus proprement dans Word. Un tableau est revenu avec des titres noirs sur blanc au lieu de blancs sur noir."
     },
     "rev:wordcraft:compat.table.row[1].c[0]": {
       "h": "09b6c1ce0ae1",
@@ -337,8 +337,8 @@
       "t": "WordCraft vérifie-t-il l’orthographe dans ma langue ?"
     },
     "rev:wordcraft:qa[4][1]": {
-      "h": "0f2611fe6487",
-      "t": "**L’orthographe anglaise est intégrée.** WordCraft indique des dictionnaires et des packs de langue pour d’autres langues.\n\nLes documents dans d’autres systèmes d’écriture peuvent gagner des pages si les polices d’origine ne sont pas installées."
+      "h": "a7967614f32a",
+      "t": "**L’orthographe anglaise est intégrée.** WordCraft indique des dictionnaires et des packs de langue pour d’autres langues.\n\nNos documents en arabe et en chinois ont chacun gagné une page lorsque nous n’avions pas les polices d’origine."
     },
     "rev:wordcraft:qa[4][2]": {
       "h": "64c4134575a4",

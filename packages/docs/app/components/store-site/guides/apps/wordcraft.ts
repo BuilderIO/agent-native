@@ -76,8 +76,8 @@ export const wordcraft: AppGuide = {
         {
           app: "Word file saved by WordCraft, reopened in Word",
           cells: [
-            { status: "partial", text: "Most came back right in Word" },
-            "**Only a third looked right in both apps.** A table can also lose its header contrast when reopened in Word.",
+            { status: "partial", text: "Most kept our edits in Word" },
+            "**Only a third looked right in both apps**, though most came back cleanly in Word. One table came back with black headings on white instead of white on black.",
           ],
         },
         {
@@ -269,7 +269,7 @@ export const wordcraft: AppGuide = {
     ],
     [
       "Does WordCraft check spelling in my language?",
-      "**English spelling is built in.** WordCraft lists dictionaries and language packs for other languages.\n\nDocuments in other scripts can gain pages if the original fonts aren’t installed.",
+      "**English spelling is built in.** WordCraft lists dictionaries and language packs for other languages.\n\nOur Arabic and Chinese documents each gained a page when we didn’t have the original fonts.",
       "WordCraft’s language support",
       "https://github.com/storytold/wordcraft/blob/main/docs/gaps.md",
     ],

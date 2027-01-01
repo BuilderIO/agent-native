@@ -137,8 +137,8 @@
       "t": "¿Puedo devolver mis cambios a Word?"
     },
     "rev:onlyoffice:compat.body": {
-      "h": "6bfa543d0b5e",
-      "t": "**Las palabras se juntaban en algunos pies de foto.** Algunos comentarios ocultos perdieron sus enlaces con el texto, así que Word puede que ya no los muestre.\n\nEl texto del cuerpo, las tablas y las notas al pie suelen mantenerse, aunque los cambios controlados pueden dividirse en piezas más pequeñas. Un usuario no vio cambios de formato al editar un currículum en ambas apps."
+      "h": "da00ef0dbfd5",
+      "t": "**Las palabras se juntaban en algunos pies de foto.** Algunos comentarios ocultos perdieron sus enlaces con el texto, así que Word puede que ya no los muestre.\n\nEl texto del cuerpo, las tablas y las notas al pie sobrevivieron en nuestros archivos, aunque los cambios controlados pueden dividirse en piezas más pequeñas. Un usuario no vio cambios de formato al editar un currículum en ambas apps."
     },
     "rev:onlyoffice:compat.evidence": {
       "h": "4c1395947948",
@@ -161,12 +161,12 @@
       "t": "Qué puedes esperar"
     },
     "rev:onlyoffice:compat.table.row[0].c[0]": {
-      "h": "b8a56a131a19",
-      "t": "La mayoría volvió bien a Word"
+      "h": "0d43f4842215",
+      "t": "La mayoría conservó nuestras ediciones en Word"
     },
     "rev:onlyoffice:compat.table.row[0].c[1]": {
-      "h": "5a9af0a684fd",
-      "t": "**Solo un tercio se veía bien en ambas apps.** Una copia volvió con guiones extra por todas partes."
+      "h": "5ae08cf6d52b",
+      "t": "**Solo un tercio se veía bien en ambas apps**, aunque la mayoría volvió con limpieza a Word. Una copia volvió con guiones extra por todas partes."
     },
     "rev:onlyoffice:compat.table.row[1].c[0]": {
       "h": "4a3d17a3c904",
@@ -189,8 +189,8 @@
       "t": "¿Coincidirán los saltos de página de mi PDF con los de Word?"
     },
     "rev:onlyoffice:story:word-files.body": {
-      "h": "91f5719b8f30",
-      "t": "**Una diferencia de una página puede mover la mitad del texto.** Cuando un PDF crecía o encogía aunque fuera una página, al menos la mitad de las palabras a menudo caía en una página diferente.\n\nWordCraft igualó los números de páginas con la misma frecuencia y mantuvo más texto cerca de su posición original. Estos resultados cubren solo exportaciones PDF automatizadas, así que no nos dicen nada sobre los editores web.\n\nLa edición servidor de ONLYOFFICE quedó primera entre estos editores en una comparación separada."
+      "h": "9edfbe080e09",
+      "t": "**Una diferencia de una página puede mover la mitad del texto.** En tres de nuestros PDF, una diferencia de una página colocó al menos la mitad de las palabras en una página diferente.\n\nWordCraft igualó los números de páginas con la misma frecuencia y mantuvo más texto cerca de su posición original. Estos resultados cubren solo exportaciones PDF automatizadas, así que no nos dicen nada sobre los editores web.\n\nLa edición servidor de ONLYOFFICE quedó primera entre estos editores en una comparación separada."
     },
     "rev:onlyoffice:story:word-files.img[0].alt": {
       "h": "ca9978ea4c16",
@@ -257,8 +257,8 @@
       "t": "¿Pueden dos personas editar el mismo borrador a la vez?"
     },
     "rev:onlyoffice:story:writing-together.body": {
-      "h": "dd4a277d62b0",
-      "t": "**Sí, en el navegador.** En un servidor de ONLYOFFICE Docs, dos editores ven los cambios del otro en directo sin recargar, y ambas ediciones se guardan sin problemas.\n\nONLYOFFICE indica que también puedes compartir los cambios solo al guardar. Ambos modos necesitan almacenamiento compartido mediante su nube, Nextcloud, Dropbox o tu propio servidor.\n\nUn usuario elogió un año de edición en equipo, mientras que una actualización de 2023 rompió la conexión al servidor de archivos de otro equipo."
+      "h": "e95b131dbf82",
+      "t": "**Sí, en el navegador.** Editamos un documento de Word en dos ventanas de navegador. Cada una vio los cambios de la otra, y ambas ediciones estaban ahí cuando lo volvimos a abrir.\n\nONLYOFFICE indica que también puedes compartir los cambios solo al guardar. Ambos modos necesitan almacenamiento compartido mediante su nube, Nextcloud, Dropbox o tu propio servidor.\n\nUn usuario elogió un año de edición en equipo, mientras que una actualización de 2023 rompió la conexión al servidor de archivos de otro equipo."
     },
     "rev:onlyoffice:story:writing-together.credit[0]": {
       "h": "889a1f10d1e2",
@@ -285,8 +285,8 @@
       "t": "¿Puede con una tesis o un informe largo?"
     },
     "rev:onlyoffice:story:long-documents.body": {
-      "h": "3dc4cd95b23a",
-      "t": "**Los reemplazos en todo un libro y las actualizaciones de tablas de contenido funcionan sin problemas.** Revisa los diseños complejos al exportar a PDF, porque el texto aún puede desplazarse dentro de las páginas.\n\nONLYOFFICE enumera notas al pie, ecuaciones, un panel de Encabezados y complementos para Zotero y Mendeley. Una persona tuvo problemas para aplicar estilos a palabras concretas.\n\nSi prefieres una bibliografía integrada, LibreOffice Writer incluye una. Una persona escribió una tesis doctoral en él."
+      "h": "046c7c33661b",
+      "t": "**Los reemplazos en todo el libro y las actualizaciones de la tabla de contenido salieron bien en nuestro libro.** Revisa los diseños complejos al exportar a PDF, porque el texto aún puede desplazarse dentro de las páginas.\n\nONLYOFFICE enumera notas al pie, ecuaciones, un panel de Encabezados y complementos para Zotero y Mendeley. Una persona tuvo problemas para aplicar estilos a palabras concretas.\n\nSi prefieres una bibliografía integrada, LibreOffice Writer incluye una. Una persona escribió una tesis doctoral en él."
     },
     "rev:onlyoffice:story:long-documents.img[0].alt": {
       "h": "94ccfba226d1",

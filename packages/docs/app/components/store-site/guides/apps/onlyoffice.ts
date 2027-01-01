@@ -71,8 +71,8 @@ export const onlyoffice: AppGuide = {
         {
           app: "Edited Word files back in Word (.docx)",
           cells: [
-            { status: "partial", text: "Most came back right in Word" },
-            "**Only a third looked right in both apps.** One copy came back with extra hyphens throughout.",
+            { status: "partial", text: "Most kept our edits in Word" },
+            "**Only a third looked right in both apps**, though most came back cleanly in Word. One copy came back with extra hyphens throughout.",
           ],
         },
         {
@@ -91,7 +91,7 @@ export const onlyoffice: AppGuide = {
         },
       ],
     },
-    body: "**Words ran together in some picture captions.** Some hidden comments lost their links to the text, so Word may no longer show them.\n\nBody text, tables and footnotes generally carry over, though tracked changes can split into smaller pieces. One user saw no formatting changes when editing a résumé in both apps.",
+    body: "**Words ran together in some picture captions.** Some hidden comments lost their links to the text, so Word may no longer show them.\n\nBody text, tables and footnotes survived in our files, though tracked changes can split into smaller pieces. One user saw no formatting changes when editing a résumé in both apps.",
     evidence: {
       label: "How ONLYOFFICE handles tracked changes",
       href: "https://helpcenter.onlyoffice.com/docs/userguides/document-editor/collaboration/review",
@@ -140,7 +140,7 @@ export const onlyoffice: AppGuide = {
       kind: "images",
       id: "word-files",
       heading: "Will my PDF match Word’s page breaks?",
-      body: "**A one-page difference can move half the text.** When a PDF grew or shrank by even one page, at least half the words often landed on a different page.\n\nWordCraft matched page counts just as often and kept more text close to its original position. These results cover automated PDF exports only, so they tell us nothing about the web editors.\n\nONLYOFFICE’s server edition placed first among these editors in a separate comparison.",
+      body: "**A one-page difference can move half the text.** In three of our PDFs, a one-page difference put at least half the words on a different page.\n\nWordCraft matched page counts just as often and kept more text close to its original position. These results cover automated PDF exports only, so they tell us nothing about the web editors.\n\nONLYOFFICE’s server edition placed first among these editors in a separate comparison.",
       images: [
         {
           label: "The original, made with Word",
@@ -193,7 +193,7 @@ export const onlyoffice: AppGuide = {
       kind: "images",
       id: "writing-together",
       heading: "Can two people edit the same draft at once?",
-      body: "**Yes, in the browser.** On an ONLYOFFICE Docs server, two editors see each other’s changes live without refreshing, and both edits save cleanly.\n\nONLYOFFICE says you can also share changes only when you save. Both modes need shared storage through its cloud, Nextcloud, Dropbox or your own server.\n\nOne user praised a year of team editing, while a 2023 update broke another team’s file-server connection.",
+      body: "**Yes, in the browser.** We edited one Word document in two browser windows. Each saw the other’s changes, and both edits were there when we reopened it.\n\nONLYOFFICE says you can also share changes only when you save. Both modes need shared storage through its cloud, Nextcloud, Dropbox or your own server.\n\nOne user praised a year of team editing, while a 2023 update broke another team’s file-server connection.",
       images: [
         {
           label: "ONLYOFFICE Docs (browser)",
@@ -222,7 +222,7 @@ export const onlyoffice: AppGuide = {
       kind: "images",
       id: "long-documents",
       heading: "Can it handle a thesis or long report?",
-      body: "**Book-wide replacements and table-of-contents updates work cleanly.** Check complex layouts when exporting to PDF, because text can still shift within pages.\n\nONLYOFFICE lists footnotes, equations, a Headings panel and plugins for Zotero and Mendeley. One person had trouble styling individual words.\n\nIf you prefer a built-in bibliography, LibreOffice Writer includes one. One person wrote a dissertation in it.",
+      body: "**Book-wide replacements and table-of-contents updates came out right in our book.** Check complex layouts when exporting to PDF, because text can still shift within pages.\n\nONLYOFFICE lists footnotes, equations, a Headings panel and plugins for Zotero and Mendeley. One person had trouble styling individual words.\n\nIf you prefer a built-in bibliography, LibreOffice Writer includes one. One person wrote a dissertation in it.",
       clip: {
         ...onlyofficeContents,
         alt: "In ONLYOFFICE, clicking headings in the sidebar jumps from the contents of a tide report to a chart near the end.",
