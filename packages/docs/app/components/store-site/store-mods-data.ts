@@ -1326,6 +1326,8 @@ export const mods = [
   { id: "vscode-code-move", app: "vscode", width: 1280, height: 800 },
   { id: "vscode-pr-map", app: "vscode", width: 1280, height: 800 },
   { id: "vscode-peel-stack", app: "vscode", width: 1280, height: 766 },
+  { id: "rscode-pr-map", app: "rscode", width: 1280, height: 800 },
+  { id: "rscode-peel-stack", app: "rscode", width: 1280, height: 800 },
   { id: "figcraft-swatch-pinning", app: "figcraft", width: 1024, height: 640 },
   {
     id: "ghostty-assistant-handoff",

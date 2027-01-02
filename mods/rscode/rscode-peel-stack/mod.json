@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "rscode-peel-stack",
+  "app": "rscode",
+  "title": "Peel the Stack",
+  "summary": "Read a stack of commits or branches as one diff, then peel out any layer by itself.",
+  "description": "Open a Git revision range or comma-separated chain of branches in RSCode. Inspect the combined diff across the entire stack, then scrub layer by layer with the numbered strip or arrow keys to see what each commit changed on its own, including files later modified by higher layers. Click any file to open its native RSCode diff and keep private local notes per layer.",
+  "base": "a36cefce12a8be538d8be00d2cd1e573293170307565587dd6d120c59422941d",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent-Native",
+  "kind": "preset",
+  "metadata": {
+    "rscodeVersion": "1.151.0.6",
+    "nativeExternalAppId": "rscode",
+    "nativeExternalModId": "peel-stack",
+    "adaptedFrom": "vscode-peel-stack",
+    "shortcut": "ctrl+cmd+k",
+    "command": "rscodePeelStack.open"
+  }
+}

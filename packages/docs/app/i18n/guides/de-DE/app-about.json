@@ -1727,6 +1727,22 @@
     "app:anarlog:features.2": {
       "h": "d11c0d31900a",
       "t": "Ein Transkript importieren"
+    },
+    "app:rscode:overview": {
+      "h": "129b6a7e17d1",
+      "t": "Nutzen Sie Ihre VS Code-Einstellungen, Tastenkürzel und Erweiterungen in einem nativen Rust-Editor auf einem Apple-Silicon-Mac ab macOS 13 in einem isolierten Agent-Native-Profil."
+    },
+    "app:rscode:features.0": {
+      "h": "2301d2276c1e",
+      "t": "Unveränderte VS Code-Erweiterungen aus Open VSX ausführen"
+    },
+    "app:rscode:features.1": {
+      "h": "0f838e9df886",
+      "t": "Einstellungen und Tastenkürzel live im isolierten Profil bearbeiten"
+    },
+    "app:rscode:features.2": {
+      "h": "328ebd114a5a",
+      "t": "Pull-Request-Karte und Stack schichtweise prüfen direkt aus Apps & Mods installieren"
     }
   }
 }

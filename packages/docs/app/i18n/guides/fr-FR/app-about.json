@@ -1727,6 +1727,22 @@
     "app:anarlog:features.2": {
       "h": "d11c0d31900a",
       "t": "Importer une transcription"
+    },
+    "app:rscode:overview": {
+      "h": "129b6a7e17d1",
+      "t": "Utilisez vos réglages, raccourcis et extensions VS Code dans un éditeur natif en Rust sur Mac Apple Silicon avec macOS 13 ou ultérieur, dans un profil Agent-Native isolé."
+    },
+    "app:rscode:features.0": {
+      "h": "2301d2276c1e",
+      "t": "Exécutez des extensions VS Code non modifiées depuis Open VSX"
+    },
+    "app:rscode:features.1": {
+      "h": "0f838e9df886",
+      "t": "Modifiez réglages et raccourcis en direct dans un profil isolé"
+    },
+    "app:rscode:features.2": {
+      "h": "328ebd114a5a",
+      "t": "Installez Carte de Pull Request et Effeuiller la pile depuis Apps & Mods"
     }
   }
 }

@@ -3763,6 +3763,46 @@
     "mod:photocraft-turbo:howTo": {
       "h": "0b217edf9d1b",
       "t": "グラフは別の画像の結果です。Turboは同じピクセルの行を再利用するため、繰り返し模様では通常の写真よりも効果が大きくなります。"
+    },
+    "mod:rscode-pr-map:intro": {
+      "h": "c2f2171e7433",
+      "t": "**プルリクエストやブランチの変更ファイルをフォルダ別のツリーマップで一望**でき、変更量が多いファイルほど大きなタイルで表示されます。"
+    },
+    "mod:rscode-pr-map:howTo": {
+      "h": "414527c489ac",
+      "t": "Control+Command+Mを押すか Pull Request Map: Open Comparison を実行し、Git範囲または公開GitHub PRのURLを選んでタイルをクリックします。"
+    },
+    "mod:rscode-pr-map:points.0": {
+      "h": "455e729c56da",
+      "t": "タイルをクリックするとRSCodeのネイティブ差分エディタが直接開き、Option+Command+Rでレビュー済みを記録できます。"
+    },
+    "mod:rscode-pr-map:points.1": {
+      "h": "db9be5988091",
+      "t": "ファイル名や追加されたシンボルで絞り込み、Option+] と Option+[ で未レビューのファイルへ順番に移動できます。"
+    },
+    "mod:rscode-pr-map:points.2": {
+      "h": "3bccb2037413",
+      "t": "レビュー状態とローカルメモは分離されたRSCodeプロファイル内にのみ保存され、GitHubへ送信されません。"
+    },
+    "mod:rscode-peel-stack:intro": {
+      "h": "10def2483e3c",
+      "t": "**複数のコミットやブランチのスタックを1つの統合差分として確認し、任意のレイヤーだけを抜き出して見られます。**"
+    },
+    "mod:rscode-peel-stack:howTo": {
+      "h": "08f7ef594733",
+      "t": "Control+Command+Kを押すか Peel the Stack: Open Stack を実行し、コミット範囲またはブランチ列を選んで番号付きレイヤーを切り替えます。"
+    },
+    "mod:rscode-peel-stack:points.0": {
+      "h": "a6467624e5e0",
+      "t": "番号付きストリップまたは上下矢印キーで、統合差分と各レイヤーの差分を即座に切り替えられます。"
+    },
+    "mod:rscode-peel-stack:points.1": {
+      "h": "c8ebed995bf2",
+      "t": "後続レイヤーで再編集されたファイルにはバッジが表示され、どの変更が上書きされたか一目でわかります。"
+    },
+    "mod:rscode-peel-stack:points.2": {
+      "h": "1f903038ae52",
+      "t": "ファイルをクリックするとそのレイヤーまたはスタック全体のネイティブ差分が開き、Escで全体表示に戻ります。"
     }
   }
 }

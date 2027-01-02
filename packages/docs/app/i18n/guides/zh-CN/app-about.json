@@ -1727,6 +1727,22 @@
     "app:anarlog:features.2": {
       "h": "d11c0d31900a",
       "t": "导入转写稿"
+    },
+    "app:rscode:overview": {
+      "h": "129b6a7e17d1",
+      "t": "在 macOS 13 或更高版本的 Apple 芯片 Mac 上，通过隔离的 Agent-Native 配置文件，在原生 Rust 编辑器中继续使用你的 VS Code 设置、快捷键和扩展。"
+    },
+    "app:rscode:features.0": {
+      "h": "2301d2276c1e",
+      "t": "直接运行来自 Open VSX 的未修改 VS Code 扩展"
+    },
+    "app:rscode:features.1": {
+      "h": "0f838e9df886",
+      "t": "在隔离配置文件中实时编辑设置与快捷键"
+    },
+    "app:rscode:features.2": {
+      "h": "328ebd114a5a",
+      "t": "从 Apps & Mods 直接安装 Pull Request 地图和逐层拆看堆栈"
     }
   }
 }

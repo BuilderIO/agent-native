@@ -1,0 +1,32 @@
+diff --git a/ext/agent-native.rscode-pr-map/package.json b/ext/agent-native.rscode-pr-map/package.json
+new file mode 100644
+--- /dev/null
++++ b/ext/agent-native.rscode-pr-map/package.json
+@@ -0,0 +1,27 @@
++{
++  "name": "rscode-pr-map",
++  "publisher": "agent-native",
++  "displayName": "Pull Request Map",
++  "description": "See every changed file as a treemap tile grouped by folder and zoom straight into its diff.",
++  "version": "1.0.0",
++  "engines": { "vscode": "^1.90.0" },
++  "main": "./extension.js",
++  "capabilities": { "untrustedWorkspaces": { "supported": true } },
++  "activationEvents": [
++    "onCommand:rscodePrMap.open",
++    "onCommand:rscodePrMap.toggleReviewed",
++    "onCommand:rscodePrMap.nextUnreviewed",
++    "onCommand:rscodePrMap.prevUnreviewed"
++  ],
++  "contributes": {
++    "commands": [
++      { "command": "rscodePrMap.open", "title": "Open Comparison", "category": "Pull Request Map" },
++      { "command": "rscodePrMap.toggleReviewed", "title": "Mark File Reviewed", "category": "Pull Request Map" },
++      { "command": "rscodePrMap.nextUnreviewed", "title": "Next Unreviewed File", "category": "Pull Request Map" },
++      { "command": "rscodePrMap.prevUnreviewed", "title": "Previous Unreviewed File", "category": "Pull Request Map" }
++    ],
++    "keybindings": [
++      { "command": "rscodePrMap.open", "key": "ctrl+alt+m", "mac": "ctrl+cmd+m" }
++    ]
++  }
++}

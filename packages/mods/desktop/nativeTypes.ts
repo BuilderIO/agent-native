@@ -5,6 +5,7 @@ export type NativeExternalAppId =
   | "brave"
   | "lapce"
   | "codeedit"
+  | "rscode"
   | "drawio"
   | "compositor"
   | "bruno"

@@ -1727,6 +1727,22 @@
     "app:anarlog:features.2": {
       "h": "d11c0d31900a",
       "t": "استورد نص اجتماع"
+    },
+    "app:rscode:overview": {
+      "h": "129b6a7e17d1",
+      "t": "استخدم إعدادات واختصارات وإضافات VS Code في محرر أصلي بلغة Rust على أجهزة Mac بمعالج Apple Silicon ونظام macOS 13 أو أحدث، داخل ملف شخصي معزول في Agent-Native."
+    },
+    "app:rscode:features.0": {
+      "h": "2301d2276c1e",
+      "t": "تشغيل إضافات VS Code دون تعديل من Open VSX"
+    },
+    "app:rscode:features.1": {
+      "h": "0f838e9df886",
+      "t": "تحرير الإعدادات واختصارات لوحة المفاتيح مباشرة في ملف معزول"
+    },
+    "app:rscode:features.2": {
+      "h": "328ebd114a5a",
+      "t": "تثبيت خريطة طلبات السحب وتقشير طبقات التعديلات مباشرة من Apps & Mods"
     }
   }
 }

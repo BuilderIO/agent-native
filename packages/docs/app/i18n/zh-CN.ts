@@ -708,6 +708,18 @@ const zhCN = {
         alt: "Zed 项目树中多个本地文件夹在 TypeScript 编辑器旁打开。",
         link: "请求支持 .code-workspace 的 Zed 请求",
       },
+      "rscode-pr-map": {
+        "task": "以可视化地图审查 Pull Request 或分支改动",
+        "workflow": "按 ⌃⌘M（或运行 Pull Request Map: Open Comparison），选择本地 Git 范围、工作区改动或公开 GitHub PR 链接。点击任意区块即可打开 RSCode 原生 diff，按 ⌥⌘R 标记已审查。",
+        "alt": "RSCode 中的 Pull Request 地图，按文件夹分块展示改动较大的 TypeScript 文件、增删行数和本地审查备注。",
+        "detailAlt": "RSCode 浅色主题下的 Pull Request 地图，展示文件夹区块、代码片段与右侧文件检查器。"
+      },
+      "rscode-peel-stack": {
+        "task": "逐层查看提交或分支堆栈",
+        "workflow": "按 ⌃⌘K（或运行 Peel the Stack: Open Stack）并选择提交范围或分支链。先在 All 查看合并后的总 diff，再用上下方向键逐层剥离单次提交并打开原生 diff。",
+        "alt": "RSCode 中的逐层拆看堆栈，左侧编号条选中第 2 层，invoice.ts 上标有后续第 3 层修改提示。",
+        "detailAlt": "RSCode 浅色主题下的逐层拆看堆栈，左侧为编号层列表，右侧为差异代码块预览。"
+      },
       "zen-snooze-tabs": {
         task: "把浏览器标签带到明天再看",
         workflow:
@@ -975,6 +987,8 @@ const zhCN = {
       "zed-agent-tasks": "在 Zed 中发起提问",
       "zed-compare-syntax": "对比语法",
       "zed-open-workspace": "打开工作区",
+      "rscode-pr-map": "Pull Request 地图",
+      "rscode-peel-stack": "逐层拆看堆栈",
       "zed-cursor-mode": "Cursor 模式",
       "ghostty-assistant-handoff": "助手回滚与屏幕交接",
       "ghostty-fix-this-error": "修复错误",
@@ -1380,6 +1394,8 @@ const zhCN = {
         "在满是格式修改的文件中，准确找出被修改的那一个表达式。",
       "zed-open-workspace":
         "打开一个 VS Code 工作区文件，即可看到所有本地项目文件夹一起出现在 Zed 中。",
+      "rscode-pr-map": "按文件夹以矩形树图展示所有改动文件，点击即可直接进入原生 diff。",
+      "rscode-peel-stack": "将一叠提交或分支合并为单个 diff 阅读，并随时单独抽看任意一层。",
       "code-server-vertical-tabs": "在垂直侧边栏中按编辑器组搜索已打开的文件。",
       "mail-priority-inbox": "优先显示重要会话。",
       "calendar-conflict-preview":
@@ -1622,6 +1638,7 @@ const zhCN = {
       helio: "在同一个音符网格上编写旋律与和弦。",
       immich: "在 Linux x64 上本地整理照片和视频。",
       lapce: "在用 Rust 编写的快速编辑器中编写代码。",
+      rscode: "使用 Rust 重写的 Visual Studio Code，沿用你的 VS Code 设置、快捷键和扩展。",
       musescore: "编写乐谱、试听效果，并打印每个分谱。",
       opendaw: "用内置乐器制作节拍和歌曲。",
       drawio: "离线绘制流程图和网络图。",

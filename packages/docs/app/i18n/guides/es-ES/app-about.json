@@ -1727,6 +1727,22 @@
     "app:anarlog:features.2": {
       "h": "d11c0d31900a",
       "t": "Importar una transcripción"
+    },
+    "app:rscode:overview": {
+      "h": "129b6a7e17d1",
+      "t": "Usa tus ajustes, atajos y extensiones de VS Code en un editor nativo en Rust para Mac con Apple silicon y macOS 13 o posterior, dentro de un perfil aislado de Agent-Native."
+    },
+    "app:rscode:features.0": {
+      "h": "2301d2276c1e",
+      "t": "Ejecuta extensiones de VS Code sin modificar desde Open VSX"
+    },
+    "app:rscode:features.1": {
+      "h": "0f838e9df886",
+      "t": "Edita ajustes y atajos en directo dentro de un perfil aislado"
+    },
+    "app:rscode:features.2": {
+      "h": "328ebd114a5a",
+      "t": "Instala Mapa de Pull Request y Desplegar la pila directamente desde Apps & Mods"
     }
   }
 }

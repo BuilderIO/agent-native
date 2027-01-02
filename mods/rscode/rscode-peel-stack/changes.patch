@@ -1,0 +1,32 @@
+diff --git a/ext/agent-native.rscode-peel-stack/package.json b/ext/agent-native.rscode-peel-stack/package.json
+new file mode 100644
+--- /dev/null
++++ b/ext/agent-native.rscode-peel-stack/package.json
+@@ -0,0 +1,27 @@
++{
++  "name": "rscode-peel-stack",
++  "publisher": "agent-native",
++  "displayName": "Peel the Stack",
++  "description": "Read a stack of commits or branches as one diff, then peel out any layer by itself.",
++  "version": "1.0.0",
++  "engines": { "vscode": "^1.90.0" },
++  "main": "./extension.js",
++  "capabilities": { "untrustedWorkspaces": { "supported": true } },
++  "activationEvents": [
++    "onCommand:rscodePeelStack.open",
++    "onCommand:rscodePeelStack.nextLayer",
++    "onCommand:rscodePeelStack.prevLayer",
++    "onCommand:rscodePeelStack.combined"
++  ],
++  "contributes": {
++    "commands": [
++      { "command": "rscodePeelStack.open", "title": "Open Stack", "category": "Peel the Stack" },
++      { "command": "rscodePeelStack.nextLayer", "title": "Next Layer", "category": "Peel the Stack" },
++      { "command": "rscodePeelStack.prevLayer", "title": "Previous Layer", "category": "Peel the Stack" },
++      { "command": "rscodePeelStack.combined", "title": "Show Combined Stack", "category": "Peel the Stack" }
++    ],
++    "keybindings": [
++      { "command": "rscodePeelStack.open", "key": "ctrl+alt+k", "mac": "ctrl+cmd+k" }
++    ]
++  }
++}

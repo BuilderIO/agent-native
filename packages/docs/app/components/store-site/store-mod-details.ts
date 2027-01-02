@@ -206,6 +206,8 @@ const detailSizes: Partial<Record<GuideId, [number, number]>> = {
   "photocraft-turbo": [1600, 1000],
   "univer-formula-auditor": [2400, 1500],
   "zed-compare-syntax": [1280, 800],
+  "rscode-pr-map": [1280, 800],
+  "rscode-peel-stack": [1280, 800],
   "code-server-vertical-tabs": [2880, 1800],
 };
 

@@ -3763,6 +3763,46 @@
     "mod:photocraft-turbo:howTo": {
       "h": "0b217edf9d1b",
       "t": "图表测量的是另一张图片。Turbo 会重复利用相同的像素行，因此重复图案通常比照片提速更多。"
+    },
+    "mod:rscode-pr-map:intro": {
+      "h": "c2f2171e7433",
+      "t": "**按文件夹以矩形树图总览 Pull Request 或分支中的所有改动文件**，改动越大的文件区块越大。"
+    },
+    "mod:rscode-pr-map:howTo": {
+      "h": "414527c489ac",
+      "t": "按 Control+Command+M（或运行 Pull Request Map: Open Comparison），选择 Git 范围或公开 GitHub PR 链接，然后点击任意区块查看 diff。"
+    },
+    "mod:rscode-pr-map:points.0": {
+      "h": "455e729c56da",
+      "t": "点击任意区块即可直接打开 RSCode 原生 diff 编辑器，按 Option+Command+R 标记为已审查。"
+    },
+    "mod:rscode-pr-map:points.1": {
+      "h": "db9be5988091",
+      "t": "支持按文件名或新增符号筛选高亮，并用 Option+] 和 Option+[ 跳转至下一个未审查文件。"
+    },
+    "mod:rscode-pr-map:points.2": {
+      "h": "3bccb2037413",
+      "t": "审查标记与本地备注仅保存在隔离的 RSCode 配置文件中，不会发布到 GitHub。"
+    },
+    "mod:rscode-peel-stack:intro": {
+      "h": "10def2483e3c",
+      "t": "**先将一叠提交或分支当作单个合并 diff 阅读，再单独抽看任意一层**，清楚看到每一步改了什么。"
+    },
+    "mod:rscode-peel-stack:howTo": {
+      "h": "08f7ef594733",
+      "t": "按 Control+Command+K（或运行 Peel the Stack: Open Stack），选择提交范围或逗号分隔的分支链，随后按编号层逐一查看。"
+    },
+    "mod:rscode-peel-stack:points.0": {
+      "h": "a6467624e5e0",
+      "t": "通过左侧编号条或上下方向键在合并视图与单层之间切换，即使后续层又修改了同一文件也能看清原貌。"
+    },
+    "mod:rscode-peel-stack:points.1": {
+      "h": "c8ebed995bf2",
+      "t": "徽章会标出后续层再次编辑过的文件，让你一眼分辨哪些改动被覆盖。"
+    },
+    "mod:rscode-peel-stack:points.2": {
+      "h": "1f903038ae52",
+      "t": "点击任意文件即可打开该层或整叠提交的 RSCode 原生 diff，按 Esc 返回 All 合并视图。"
     }
   }
 }

@@ -1274,6 +1274,15 @@ credit(
   "/store-preview/guides/filmcraft/shift-captions.webp",
 );
 
+credit(
+  {
+    text: "RSCode · Artur Rok (Apache-2.0)",
+    href: "https://github.com/rokartur/rscode",
+  },
+  "/store-preview/apps/rscode.webp",
+  "/store-preview/apps/rscode-2.webp",
+);
+
 credit({
   text: "ChatGPT desktop app showing Codex in the sidebar · OpenAI",
   href: "https://openai.com/codex/",

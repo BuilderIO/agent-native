@@ -313,6 +313,11 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "**Run commands without leaving the editor** using the built-in terminal. Plugins can be written in languages that compile to WebAssembly.",
     "Remote development runs through servers you set up and manage, so budget time for that side before you rely on it away from your own machine. The version here requires a Mac with Apple silicon.",
   ],
+  rscode: [
+    "RSCode rebuilds Visual Studio Code in Rust with GPUI so you can **keep your VS Code settings, shortcuts and extensions** in a faster native desktop app.",
+    "Extensions run unmodified in VS Code’s own extension host on Bun alongside a built-in terminal, Git tools, debugger and Open VSX gallery.",
+    "RSCode leaves out Microsoft services, telemetry, built-in AI features and remote tunnels by design. The Store package pins RSCode 1.151.0.6 for Apple silicon Macs on macOS 13 or later and keeps your data, extensions and shared storage in an isolated profile.",
+  ],
   calendar: [
     "Agent-Native Calendar works with the Google Calendar you already have, so you can plan your week without moving to a new calendar. Let guests pick a slot from your bookable hours, and **see how your meetings fit together**.",
     "It is a free alpha. Calendar files with repeating events are rejected on import, so keep Google Calendar handy for recurring meetings and for bookings other people depend on.",

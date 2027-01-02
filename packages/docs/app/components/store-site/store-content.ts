@@ -22,7 +22,12 @@ export function isLinuxOnly(appId: string | undefined) {
 }
 
 export function isAppleSiliconOnly(appId: string | undefined) {
-  return appId === "kdenlive" || appId === "anarlog" || appId === "yogurt";
+  return (
+    appId === "kdenlive" ||
+    appId === "anarlog" ||
+    appId === "yogurt" ||
+    appId === "rscode"
+  );
 }
 
 export function supportsInstaller(appId: string | undefined, kind: string) {
@@ -786,6 +791,18 @@ export const apps: App[] = [
     aliases: ["VS Code", "vscode", "Visual Studio Code", "Code OSS"],
   },
   {
+    id: "rscode",
+    name: "RSCode", // i18n-ignore: upstream product name
+    category: "Development",
+    source: "https://github.com/rokartur/rscode",
+    publisherDownload:
+      "https://github.com/rokartur/rscode/releases/tag/v1.151.0.6",
+    url: "https://rscode.app",
+    version: "1.151.0.6",
+    icon: "rscode.png",
+    aliases: ["RSCode", "rs code", "Visual Studio Code Rust", "VS Code Rust"],
+  },
+  {
     id: "zed",
     publisherDownload: "https://zed.dev/download",
     name: "Zed",
@@ -902,6 +919,10 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1440, 1200],
   ],
   "code-server": [[2880, 1800]],
+  rscode: [
+    [1600, 1200],
+    [1600, 1200],
+  ],
   codeedit: [
     [1280, 800],
     [1440, 900],
@@ -1369,6 +1390,7 @@ export const appGroups = [
       "chrome-devtools",
       "storybook",
       "zed",
+      "rscode",
       "lapce",
       "codeedit",
       "ghostty",

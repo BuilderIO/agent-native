@@ -170,6 +170,7 @@
     "plannotator": ["plannotator-check-overlaps", "plannotator-check-anchors"],
     "posthog": ["posthog-pin-baseline", "posthog-rotate-dashboards"],
     "presenton": ["presenton-comments", "presenton-flag-overflow"],
+    "rscode": ["rscode-pr-map", "rscode-peel-stack"],
     "rustyfiles": ["rustyfiles-compare-folders"],
     "solidcraft": ["solidcraft-check-bed-fit", "solidcraft-compare-blanks"],
     "soundcraft": ["soundcraft-select-alternates", "soundcraft-strum-chords"],

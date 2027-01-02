@@ -55,6 +55,10 @@ export const workspaceMods: Readonly<Record<string, readonly string[]>> = {
     "Open workspace: Open a VS Code workspace file in Zed.",
     "Ask from Zed: Save selected code with its file name and line number, so you can ask an assistant about it.",
   ],
+  rscode: [
+    "Pull Request Map: See every changed file as a treemap tile grouped by folder and zoom straight into its diff.",
+    "Peel the Stack: Read a stack of commits or branches as one diff, then peel out any layer by itself.",
+  ],
   ghostty: [
     "Suggest commands: natural-language-terminal opens AI chat for shell commands with ⌘I. ⌘K still clears the terminal.",
     "Fix errors: fix-this-error opens help for a selected error with ⇧⌘I.",
@@ -148,6 +152,12 @@ const curatedExtraApps = (t3Id: string, t3Name: string) =>
       "CodeEdit",
       "Developer tools",
       "Edit projects in a native Swift editor with an isolated profile.",
+    ],
+    [
+      "rscode",
+      "RSCode",
+      "Developer tools",
+      "Visual Studio Code, rebuilt in Rust, with your settings, shortcuts and extensions in an isolated profile.",
     ],
     [
       "drawio",

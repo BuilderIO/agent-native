@@ -3763,6 +3763,46 @@
     "mod:photocraft-turbo:howTo": {
       "h": "0b217edf9d1b",
       "t": "그래프는 다른 이미지로 측정했습니다. Turbo는 동일한 픽셀 행을 재사용하므로 일반 사진보다 반복 무늬에서 효과가 더 큽니다."
+    },
+    "mod:rscode-pr-map:intro": {
+      "h": "c2f2171e7433",
+      "t": "**풀 리퀘스트나 브랜치의 모든 변경 파일을 폴더별 트리맵으로 한눈에 파악**하고, 변경 폭이 큰 파일일수록 더 큰 타일로 확인합니다."
+    },
+    "mod:rscode-pr-map:howTo": {
+      "h": "414527c489ac",
+      "t": "Control+Command+M을 누르거나 Pull Request Map: Open Comparison을 실행해 Git 범위나 공개 GitHub PR URL을 선택한 뒤 타일을 클릭하세요."
+    },
+    "mod:rscode-pr-map:points.0": {
+      "h": "455e729c56da",
+      "t": "타일을 클릭하면 RSCode의 네이티브 diff 편집기가 바로 열리며 Option+Command+R로 리뷰 완료를 표시할 수 있습니다."
+    },
+    "mod:rscode-pr-map:points.1": {
+      "h": "db9be5988091",
+      "t": "파일 이름이나 추가된 심볼로 필터링하고 Option+] 및 Option+[로 아직 보지 않은 파일로 이동합니다."
+    },
+    "mod:rscode-pr-map:points.2": {
+      "h": "3bccb2037413",
+      "t": "리뷰 표시와 로컬 메모는 격리된 RSCode 프로필에만 저장되며 GitHub에 게시되지 않습니다."
+    },
+    "mod:rscode-peel-stack:intro": {
+      "h": "10def2483e3c",
+      "t": "**여러 커밋이나 브랜치 스택을 하나의 통합 diff로 읽고, 원하는 레이어만 따로 분리해** 각 단계의 변경 사항을 확인합니다."
+    },
+    "mod:rscode-peel-stack:howTo": {
+      "h": "08f7ef594733",
+      "t": "Control+Command+K를 누르거나 Peel the Stack: Open Stack을 실행해 커밋 범위나 브랜치 목록을 선택하고 번호 레이어를 탐색하세요."
+    },
+    "mod:rscode-peel-stack:points.0": {
+      "h": "a6467624e5e0",
+      "t": "번호 스트립이나 위/아래 화살표 키로 통합 diff와 개별 레이어를 오가며, 이후 레이어에서 덮어쓴 변경도 확인할 수 있습니다."
+    },
+    "mod:rscode-peel-stack:points.1": {
+      "h": "c8ebed995bf2",
+      "t": "배지가 이후 레이어에서 다시 수정된 파일을 표시해 유지된 줄과 대체된 줄을 쉽게 구분합니다."
+    },
+    "mod:rscode-peel-stack:points.2": {
+      "h": "1f903038ae52",
+      "t": "파일을 클릭하면 해당 레이어 또는 전체 스택의 네이티브 RSCode diff가 열리며 Esc로 All 보기로 돌아갑니다."
     }
   }
 }
