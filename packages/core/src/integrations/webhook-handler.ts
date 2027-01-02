@@ -77,6 +77,7 @@ import {
   setIntegrationAwaitingInput,
 } from "./awaiting-input-store.js";
 import { integrationConnectionRequiredReply } from "./connection-required-reply.js";
+import { fileReferenceLine, historyUserText } from "./history-text.js";
 import { continuesFromSavedHistory } from "./integration-campaign-continuation.js";
 import {
   claimIntegrationCampaignDeliveryForTask,
@@ -101,6 +102,11 @@ import {
   INTEGRATION_STALLED_MESSAGE,
 } from "./integration-failure-notice.js";
 import { loadIntegrationMemoryPrompt } from "./integration-memory.js";
+import {
+  collectMessageGroup,
+  MessageGroupClaimLostError,
+  MessageGroupStateUnknownError,
+} from "./message-group.js";
 import {
   insertPendingTask,
   isDuplicateEventError,
@@ -226,6 +232,12 @@ export type IntegrationResponseDeliveryTaskPayload = {
   assistantMessageId?: string;
   deliveryReceipt?: PlatformDeliveryReceipt;
   deliveredAt?: string;
+  /**
+   * The user's turn as saved to thread history: the message text and the
+   * files sent with it, taken before context hydration adds files from the
+   * rest of the conversation.
+   */
+  userHistoryText?: string;
   artifacts?: A2AArtifactIdentity[];
   campaignTerminalStatus?: "completed" | "failed";
   failureReason?: string;
@@ -236,6 +248,7 @@ export type ProcessIntegrationTaskResult =
   | { status: "completed" }
   | { status: "campaign-pending" | "campaign-active" }
   | { status: "campaign-failed" }
+  | { status: "superseded" }
   | {
       status: "delivery-pending";
       payload: IntegrationResponseDeliveryTaskPayload;
@@ -558,6 +571,7 @@ export async function processIntegrationTask(
     placeholderRef?: string;
     principalType?: "user" | "service";
     orgScope?: "personal";
+    userHistoryText?: string;
   };
   const principalType = parsed.principalType ?? options.principalType ?? "user";
   const orgScope =
@@ -565,6 +579,24 @@ export async function processIntegrationTask(
     (task.orgId === null && principalType === "user" ? "personal" : undefined);
 
   if (!campaignOptions?.continuationInvocation) {
+    const merged = await collectMessageGroup(
+      task,
+      parsed.incoming,
+      options.adapter,
+      (incoming) => JSON.stringify({ ...parsed, incoming }),
+    ).catch((err) => {
+      if (err instanceof MessageGroupClaimLostError) {
+        return "superseded" as const;
+      }
+      if (err instanceof MessageGroupStateUnknownError) throw err;
+      console.error(
+        `[integrations] Could not fold the message group into task ${task.id}; its other updates keep their own turns:`,
+        err,
+      );
+      return null;
+    });
+    if (merged === "superseded") return { status: "superseded" };
+    if (merged) parsed.incoming = merged;
     await recordInboundIntegrationAudit(task, parsed.incoming);
   }
 
@@ -576,6 +608,7 @@ export async function processIntegrationTask(
     orgScope,
     principalType,
     durableCampaign: campaignOptions?.enabled === true,
+    userHistoryText: parsed.userHistoryText,
   });
 }
 
@@ -626,6 +659,7 @@ type ProcessIncomingMessageOptions = {
   orgScope?: "personal";
   principalType?: "user" | "service";
   durableCampaign?: boolean;
+  userHistoryText?: string | undefined;
 };
 
 type ClaimedIntegrationCampaign = {
@@ -662,6 +696,7 @@ async function claimCampaignForRun(input: {
   placeholderRef: string | undefined;
   principalType: "user" | "service" | undefined;
   orgScope: "personal" | undefined;
+  userHistoryText: string;
 }): Promise<ClaimedIntegrationCampaign | ProcessIntegrationTaskResult> {
   const { existing, taskId, threadId, incoming, adapter } = input;
   if (existing.status === "completed") {
@@ -724,6 +759,7 @@ async function claimCampaignForRun(input: {
     let deliveryPayload: IntegrationResponseDeliveryTaskPayload = {
       kind: "response-delivery",
       incoming,
+      userHistoryText: input.userHistoryText,
       message: exhaustedMessage,
       principalType: input.principalType ?? "user",
       ...(input.orgScope ? { orgScope: input.orgScope } : {}),
@@ -877,6 +913,7 @@ async function processIncomingMessage(
     placeholderRef: opts.placeholderRef,
     principalType: opts.principalType,
     orgScope: opts.orgScope,
+    userHistoryText: opts.userHistoryText ?? historyUserText(incoming),
   });
   if ("status" in claimed) {
     if (
@@ -999,6 +1036,7 @@ async function runIncomingMessage(
     }
   }
 
+  const userHistoryText = opts.userHistoryText ?? historyUserText(incoming);
   if (!mapping && adapter.hydrateIncomingMessage) {
     try {
       incoming = await adapter.hydrateIncomingMessage(incoming);
@@ -1071,6 +1109,7 @@ async function runIncomingMessage(
     let deliveryPayload: IntegrationResponseDeliveryTaskPayload = {
       kind: "response-delivery",
       incoming,
+      userHistoryText,
       message: outgoing,
       principalType: opts.principalType ?? "user",
       ...(requestScope.orgScope ? { orgScope: requestScope.orgScope } : {}),
@@ -1198,6 +1237,7 @@ async function runIncomingMessage(
       placeholderRef: opts.placeholderRef,
       principalType: opts.principalType,
       orgScope: requestScope.orgScope,
+      userHistoryText,
     });
     if ("status" in claimed) {
       await releaseApplicableIntegrationBudgets(
@@ -1636,6 +1676,7 @@ async function runIncomingMessage(
             stagedDeliveryPayload = {
               kind: "response-delivery",
               incoming,
+              userHistoryText,
               message: outgoing,
               principalType: opts.principalType ?? "user",
               ...(requestScope.orgScope
@@ -1772,7 +1813,7 @@ async function runIncomingMessage(
             (campaign ? buildDeliveryHistoryMessageIds(incoming) : undefined);
           threadCheckpoint = await persistThreadData(
             threadId,
-            incoming.text,
+            userHistoryText,
             completedRun,
             thread,
             deliveredResponse,
@@ -1891,7 +1932,7 @@ async function runIncomingMessage(
             if (!stagedDeliveryPayload?.deliveryReceipt) {
               threadCheckpoint = await persistThreadData(
                 threadId,
-                incoming.text,
+                userHistoryText,
                 completedRun,
                 thread,
                 undefined,
@@ -1929,6 +1970,7 @@ async function runIncomingMessage(
                 ...(stagedDeliveryPayload ?? {
                   kind: "response-delivery",
                   incoming,
+                  userHistoryText,
                   message: outgoingForDelivery,
                   principalType: opts.principalType ?? "user",
                   ...(requestScope.orgScope
@@ -2011,16 +2053,12 @@ function buildProviderConversationContext(incoming: IncomingMessage): string {
     const text = message.text.replace(/\s+/g, " ").slice(0, 2_000);
     if (text) lines.push(`[${who}] ${text}`);
     for (const file of message.files ?? []) {
-      lines.push(
-        `[file] ${file.name || file.id}${file.mimetype ? ` (${file.mimetype})` : ""}${file.permalink ? ` ${file.permalink}` : ""}`,
-      );
+      lines.push(fileReferenceLine(file));
     }
   }
   if (messages.length === 0) {
     for (const file of files.slice(0, 20)) {
-      lines.push(
-        `[file] ${file.name || file.id}${file.mimetype ? ` (${file.mimetype})` : ""}${file.permalink ? ` ${file.permalink}` : ""}`,
-      );
+      lines.push(fileReferenceLine(file));
     }
   }
   lines.push("</provider-conversation-context>", "");
@@ -2505,7 +2543,12 @@ export async function recordIntegrationResponseDelivery(
     repo.messages.push({
       id: userMessageId,
       role: "user",
-      content: [{ type: "text", text: payload.incoming.text }],
+      content: [
+        {
+          type: "text",
+          text: payload.userHistoryText ?? payload.incoming.text,
+        },
+      ],
       createdAt,
     });
   }
