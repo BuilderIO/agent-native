@@ -509,6 +509,19 @@ export function useArchiveRecording() {
   return useActionMutation("archive-recording");
 }
 
+export function useSetRecordingsVisibility() {
+  return useActionMutation<
+    {
+      results: { resourceId: string; status: "changed" | "unchanged" }[];
+    },
+    {
+      resourceType: "recording";
+      resourceIds: string[];
+      visibility: "private" | "org" | "public";
+    }
+  >("set-resource-visibility");
+}
+
 export function useRestoreRecording() {
   return useActionMutation("restore-recording");
 }
