@@ -102,6 +102,23 @@ async function resolveOwner(event: H3Event): Promise<string> {
   return session.email;
 }
 
+async function traceReadScope(
+  event: H3Event,
+  userId: string,
+): Promise<{
+  userId: string;
+  sharedChatThreads: { userEmail: string; orgId?: string };
+}> {
+  const org = await getOrgContext(event);
+  return {
+    userId,
+    sharedChatThreads: {
+      userEmail: userId,
+      ...(org.orgId ? { orgId: org.orgId } : {}),
+    },
+  };
+}
+
 async function feedbackReadScope(
   event: H3Event,
   userId: string,
@@ -153,7 +170,10 @@ export function createObservabilityHandler() {
     if (method === "GET" && parts.length === 0) {
       const q = getQuery(event);
       const sinceMs = parseSince(q);
-      return getObservabilityOverview(sinceMs, { userId: owner });
+      return getObservabilityOverview(
+        sinceMs,
+        await traceReadScope(event, owner),
+      );
     }
 
     if (method === "GET" && parts.length === 1 && parts[0] === "traces") {
@@ -161,7 +181,7 @@ export function createObservabilityHandler() {
       return getTraceSummaries({
         sinceMs: parseSince(q),
         limit: parseLimit(q),
-        userId: owner,
+        ...(await traceReadScope(event, owner)),
       });
     }
 
@@ -171,7 +191,15 @@ export function createObservabilityHandler() {
       parts[0] === "traces" &&
       parts[2] === "evals"
     ) {
-      return getEvalsForRun(decodeURIComponent(parts[1]), { userId: owner });
+      const runId = parts.at(1);
+      if (runId === undefined) {
+        setResponseStatus(event, 400);
+        return { error: "Invalid trace id" };
+      }
+      return getEvalsForRun(
+        decodeURIComponent(runId),
+        await traceReadScope(event, owner),
+      );
     }
 
     // POST /traces/:runId/promote — turn a completed run into a CI eval case.
@@ -242,9 +270,10 @@ export function createObservabilityHandler() {
 
     if (method === "GET" && parts.length === 2 && parts[0] === "traces") {
       const runId = decodeURIComponent(parts[1]);
+      const scope = await traceReadScope(event, owner);
       const [summary, spans] = await Promise.all([
-        getTraceSummary(runId, { userId: owner }),
-        getTraceSpansForRun(runId, { userId: owner }),
+        getTraceSummary(runId, scope),
+        getTraceSpansForRun(runId, scope),
       ]);
       if (!summary) {
         setResponseStatus(event, 404);
@@ -459,7 +488,7 @@ export function createObservabilityHandler() {
       const q = getQuery(event);
       return getSatisfactionScores({
         sinceMs: parseSince(q),
-        userId: owner,
+        ...(await traceReadScope(event, owner)),
       });
     }
 
@@ -470,7 +499,7 @@ export function createObservabilityHandler() {
       parts[1] === "stats"
     ) {
       const q = getQuery(event);
-      return getEvalStats(parseSince(q), { userId: owner });
+      return getEvalStats(parseSince(q), await traceReadScope(event, owner));
     }
 
     if (parts[0] === "experiments" && !canManageExperiments(owner)) {

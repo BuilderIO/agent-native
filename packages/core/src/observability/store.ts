@@ -163,6 +163,89 @@ function withUserFilter(
   return { where: conditions.join(" AND "), args };
 }
 
+export interface SharedChatThreadReadAccess {
+  userEmail: string;
+  orgId?: string | null;
+}
+
+interface SharedChatThreadsSql {
+  sql: string;
+  args: string[];
+}
+
+export function sharedChatThreadsSql(
+  access: SharedChatThreadReadAccess | undefined,
+): SharedChatThreadsSql | null {
+  if (!access) return null;
+  const email = access.userEmail.trim().toLowerCase();
+  if (!email) return null;
+  const clauses = [
+    "LOWER(chat_threads.owner_email) = ?",
+    `EXISTS (
+      SELECT 1 FROM chat_thread_shares
+      WHERE chat_thread_shares.resource_id = chat_threads.id
+        AND chat_thread_shares.principal_type = 'user'
+        AND LOWER(chat_thread_shares.principal_id) = ?
+    )`,
+  ];
+  const args = [email, email];
+  const orgId = access.orgId?.trim();
+  if (orgId) {
+    clauses.push(`(
+      EXISTS (
+        SELECT 1 FROM org_members shared_member
+        WHERE shared_member.org_id = ?
+          AND LOWER(shared_member.email) = ?
+          AND shared_member.federation_removal_pending_at IS NULL
+      )
+      AND (
+        (chat_threads.visibility = 'org' AND chat_threads.org_id = ?)
+        OR EXISTS (
+          SELECT 1 FROM chat_thread_shares
+          WHERE chat_thread_shares.resource_id = chat_threads.id
+            AND chat_thread_shares.principal_type = 'org'
+            AND chat_thread_shares.principal_id = ?
+        )
+      )
+    )`);
+    args.push(orgId, email, orgId, orgId);
+  }
+  // raw-sql-ok: joins fixed clause strings; every value is a bound ? arg
+  return {
+    sql: `thread_id IN (SELECT chat_threads.id FROM chat_threads WHERE ${clauses.join(" OR ")})`,
+    args,
+  };
+}
+
+function withTraceReadFilter(
+  baseWhere: string,
+  baseArgs: unknown[],
+  opts: {
+    userId?: string;
+    orgId?: string;
+    sharedChatThreads?: SharedChatThreadReadAccess;
+  },
+  shared: SharedChatThreadsSql | null,
+): { where: string; args: unknown[] } {
+  const conditions = [baseWhere];
+  const args = [...baseArgs];
+  if (opts.userId != null) {
+    if (shared) {
+      conditions.push(`(user_id = ? OR ${shared.sql})`);
+      args.push(opts.userId, ...shared.args);
+    } else {
+      conditions.push("user_id = ?");
+      args.push(opts.userId);
+    }
+  }
+  if (opts.orgId != null) {
+    conditions.push("org_id = ?");
+    args.push(opts.orgId);
+  }
+  // raw-sql-ok: joins fixed filter clauses; every value is a bound ? arg
+  return { where: conditions.join(" AND "), args };
+}
+
 export const observabilityStore = defineStore({
   id: "observability",
   after: ["chat_threads"],
@@ -643,15 +726,22 @@ export async function deleteOldTraceData(cutoffMs: number): Promise<{
 
 export async function getTraceSpansForRun(
   runId: string,
-  opts: { userId?: string; orgId?: string } = {},
+  opts: {
+    userId?: string;
+    orgId?: string;
+    sharedChatThreads?: SharedChatThreadReadAccess;
+  } = {},
 ): Promise<TraceSpan[]> {
   await ensureObservabilityTables();
   const client = getDbExec();
-  const { where, args } = withUserFilter(
+  const shared =
+    opts.userId != null ? sharedChatThreadsSql(opts.sharedChatThreads) : null;
+  // raw-sql-ok: builds fixed filters; every value is a bound ? arg
+  const { where, args } = withTraceReadFilter(
     "run_id = ?",
     [runId],
-    opts.userId,
-    opts.orgId,
+    opts,
+    shared,
   );
   const { rows } = await client.execute({
     sql: `SELECT * FROM agent_trace_spans WHERE ${where} ORDER BY created_at ASC`,
@@ -698,6 +788,7 @@ export async function getTraceSummaries(opts: {
   limit?: number;
   userId?: string;
   orgId?: string;
+  sharedChatThreads?: SharedChatThreadReadAccess;
   excludeSpanName?: string;
   requireReviewContext?: boolean;
 }): Promise<TraceSummary[]> {
@@ -705,17 +796,27 @@ export async function getTraceSummaries(opts: {
   const client = getDbExec();
   const sinceMs = opts.sinceMs ?? 0;
   const limit = opts.limit ?? 100;
-  const { where, args } = withUserFilter(
+  const shared =
+    opts.userId != null ? sharedChatThreadsSql(opts.sharedChatThreads) : null;
+  const { where, args } = withTraceReadFilter(
     "created_at >= ?",
     [sinceMs],
-    opts.userId,
-    opts.orgId,
+    opts,
+    shared,
   );
   const exclude = opts.excludeSpanName
     ? `AND run_id NOT IN (
         SELECT run_id FROM agent_trace_spans
         WHERE span_type = 'agent_run' AND name = ?
-          ${opts.orgId ? "AND org_id = ?" : opts.userId ? "AND user_id = ?" : ""}
+          ${
+            shared
+              ? `AND (user_id = ? OR ${shared.sql})`
+              : opts.orgId
+                ? "AND org_id = ?"
+                : opts.userId
+                  ? "AND user_id = ?"
+                  : ""
+          }
       )`
     : "";
   const reviewContext = opts.requireReviewContext
@@ -808,6 +909,7 @@ export async function getTraceSummaries(opts: {
       ${reviewContext}
       ORDER BY created_at DESC
       LIMIT ?`;
+  // raw-sql-ok: select and filters are composed from fixed clauses; values are bound
   const { rows } = await client.execute({
     sql: select,
     args: [
@@ -815,7 +917,13 @@ export async function getTraceSummaries(opts: {
       ...(opts.excludeSpanName
         ? [
             opts.excludeSpanName,
-            ...(opts.orgId ? [opts.orgId] : opts.userId ? [opts.userId] : []),
+            ...(shared
+              ? [opts.userId, ...shared.args]
+              : opts.orgId
+                ? [opts.orgId]
+                : opts.userId
+                  ? [opts.userId]
+                  : []),
           ]
         : []),
       limit,
@@ -883,15 +991,22 @@ export async function getRecentReviewRunsForReviewGroups(opts: {
 
 export async function getTraceSummary(
   runId: string,
-  opts: { userId?: string; orgId?: string } = {},
+  opts: {
+    userId?: string;
+    orgId?: string;
+    sharedChatThreads?: SharedChatThreadReadAccess;
+  } = {},
 ): Promise<TraceSummary | null> {
   await ensureObservabilityTables();
   const client = getDbExec();
-  const { where, args } = withUserFilter(
+  const shared =
+    opts.userId != null ? sharedChatThreadsSql(opts.sharedChatThreads) : null;
+  // raw-sql-ok: builds fixed filters; every value is a bound ? arg
+  const { where, args } = withTraceReadFilter(
     "run_id = ?",
     [runId],
-    opts.userId,
-    opts.orgId,
+    opts,
+    shared,
   );
   const { rows } = await client.execute({
     sql: `SELECT * FROM agent_trace_summaries WHERE ${where}`,
@@ -1586,6 +1701,7 @@ export async function getSatisfactionScores(opts: {
   limit?: number;
   minFrustration?: number;
   userId?: string;
+  sharedChatThreads?: SharedChatThreadReadAccess;
 }): Promise<SatisfactionScore[]> {
   await ensureObservabilityTables();
   const client = getDbExec();
@@ -1599,9 +1715,17 @@ export async function getSatisfactionScores(opts: {
     conditions.push("frustration_score >= ?");
     args.push(opts.minFrustration);
   }
+  const shared = opts.userId
+    ? sharedChatThreadsSql(opts.sharedChatThreads)
+    : null;
   if (opts.userId) {
-    conditions.push("user_id = ?");
-    args.push(opts.userId);
+    if (shared) {
+      conditions.push(`(user_id = ? OR ${shared.sql})`);
+      args.push(opts.userId, ...shared.args);
+    } else {
+      conditions.push("user_id = ?");
+      args.push(opts.userId);
+    }
   }
   const where =
     conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
@@ -1637,11 +1761,23 @@ export async function insertEvalResult(result: EvalResult): Promise<void> {
 
 export async function getEvalsForRun(
   runId: string,
-  opts: { userId?: string } = {},
+  opts: {
+    userId?: string;
+    orgId?: string;
+    sharedChatThreads?: SharedChatThreadReadAccess;
+  } = {},
 ): Promise<EvalResult[]> {
   await ensureObservabilityTables();
   const client = getDbExec();
-  const { where, args } = withUserFilter("run_id = ?", [runId], opts.userId);
+  const shared =
+    opts.userId != null ? sharedChatThreadsSql(opts.sharedChatThreads) : null;
+  // raw-sql-ok: builds fixed filters; every value is a bound ? arg
+  const { where, args } = withTraceReadFilter(
+    "run_id = ?",
+    [runId],
+    opts,
+    shared,
+  );
   const { rows } = await client.execute({
     sql: `SELECT * FROM agent_evals WHERE ${where} ORDER BY created_at ASC`,
     args,
@@ -1651,7 +1787,11 @@ export async function getEvalsForRun(
 
 export async function getEvalStats(
   sinceMs: number,
-  opts: { userId?: string } = {},
+  opts: {
+    userId?: string;
+    orgId?: string;
+    sharedChatThreads?: SharedChatThreadReadAccess;
+  } = {},
 ): Promise<{
   totalEvals: number;
   avgScore: number;
@@ -1659,10 +1799,14 @@ export async function getEvalStats(
 }> {
   await ensureObservabilityTables();
   const client = getDbExec();
-  const { where, args } = withUserFilter(
+  const shared =
+    opts.userId != null ? sharedChatThreadsSql(opts.sharedChatThreads) : null;
+  // raw-sql-ok: builds fixed filters; every value is a bound ? arg
+  const { where, args } = withTraceReadFilter(
     "created_at >= ?",
     [sinceMs],
-    opts.userId,
+    opts,
+    shared,
   );
   const { rows: totalRows } = await client.execute({
     sql: `SELECT COUNT(*) as cnt, AVG(score) as avg_score
@@ -2171,7 +2315,11 @@ export async function getExperimentResults(
 
 export async function getObservabilityOverview(
   sinceMs: number,
-  opts: { userId?: string } = {},
+  opts: {
+    userId?: string;
+    orgId?: string;
+    sharedChatThreads?: SharedChatThreadReadAccess;
+  } = {},
 ): Promise<{
   totalRuns: number;
   totalCostCents: number;
@@ -2184,8 +2332,20 @@ export async function getObservabilityOverview(
   await ensureObservabilityTables();
   const client = getDbExec();
 
-  const created = withUserFilter("created_at >= ?", [sinceMs], opts.userId);
-  const computed = withUserFilter("computed_at >= ?", [sinceMs], opts.userId);
+  const shared =
+    opts.userId != null ? sharedChatThreadsSql(opts.sharedChatThreads) : null;
+  const created = withTraceReadFilter(
+    "created_at >= ?",
+    [sinceMs],
+    opts,
+    shared,
+  );
+  const computed = withTraceReadFilter(
+    "computed_at >= ?",
+    [sinceMs],
+    opts,
+    shared,
+  );
 
   const [tracesResult, satisfactionResult, feedbackResult, evalsResult] =
     await Promise.all([

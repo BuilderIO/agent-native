@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
 
 import { createTestPglite } from "../a2a/test-pglite.js";
+import { getDbExec } from "../db/client.js";
 
 interface ExecCall {
   sql: string;
@@ -181,6 +182,57 @@ describe("observability store: per-user isolation", () => {
       const call = lastSelect();
       expect(call.sql).toMatch(/WHERE run_id = \? AND user_id = \?/);
       expect(call.args).toEqual(["run-from-other-user", "alice"]);
+    });
+
+    it("getTraceSummary includes shared chat threads in the read filter", async () => {
+      await getTraceSummary("run-from-shared-chat", {
+        userId: "alice@example.com",
+        sharedChatThreads: {
+          userEmail: "alice@example.com",
+          orgId: "org-a",
+        },
+      });
+      const call = lastSelect();
+      expect(call.sql).toMatch(
+        /WHERE run_id = \? AND \(user_id = \? OR thread_id IN \(SELECT chat_threads\.id FROM chat_threads WHERE LOWER\(chat_threads\.owner_email\) = \? OR EXISTS/,
+      );
+      expect(call.sql).toContain("chat_thread_shares");
+      expect(call.sql).toContain(
+        "chat_threads.visibility = 'org' AND chat_threads.org_id = ?",
+      );
+      expect(call.args).toEqual([
+        "run-from-shared-chat",
+        "alice@example.com",
+        "alice@example.com",
+        "alice@example.com",
+        "org-a",
+        "alice@example.com",
+        "org-a",
+        "org-a",
+      ]);
+    });
+
+    it("getTraceSpansForRun and getEvalsForRun share the chat read filter", async () => {
+      const scope = {
+        userId: "alice@example.com",
+        sharedChatThreads: { userEmail: "alice@example.com" },
+      };
+      await getTraceSpansForRun("run-shared", scope);
+      expect(lastSelect().sql).toContain(
+        "thread_id IN (SELECT chat_threads.id",
+      );
+      expect(lastSelect().sql).not.toContain("chat_threads.visibility");
+
+      await getEvalsForRun("run-shared", scope);
+      expect(lastSelect().sql).toContain(
+        "thread_id IN (SELECT chat_threads.id",
+      );
+      expect(lastSelect().args).toEqual([
+        "run-shared",
+        "alice@example.com",
+        "alice@example.com",
+        "alice@example.com",
+      ]);
     });
 
     it("getTraceSummary scopes admin run-id lookups to the explicit org", async () => {
@@ -2056,5 +2108,216 @@ describe("observability list bounds", () => {
     expect(selects).toHaveLength(2);
     expect(selects.every((call) => /LIMIT \?/.test(call.sql))).toBe(true);
     expect(selects[1]?.args).toEqual([101, 101, "experiment-101", 101]);
+  });
+});
+
+async function withSharedTraceDb(
+  seed: string,
+  run: (pg: Awaited<ReturnType<typeof createTestPglite>>) => Promise<void>,
+): Promise<void> {
+  const pg = await createTestPglite({ reuseEmptyBootstrap: true });
+  const mockExecute = vi.mocked(mockDb.execute);
+  const capturingExecute = mockExecute.getMockImplementation();
+  if (!capturingExecute) {
+    throw new Error("mockDb.execute has no implementation to restore");
+  }
+  try {
+    await pg.exec(`
+      CREATE TABLE org_members (
+        org_id TEXT NOT NULL, email TEXT NOT NULL,
+        federation_removal_pending_at TEXT
+      );
+      CREATE TABLE chat_threads (
+        id TEXT PRIMARY KEY, org_id TEXT, owner_email TEXT,
+        visibility TEXT NOT NULL DEFAULT 'private'
+      );
+      CREATE TABLE chat_thread_shares (
+        id TEXT PRIMARY KEY, resource_id TEXT NOT NULL,
+        principal_type TEXT NOT NULL, principal_id TEXT NOT NULL,
+        role TEXT NOT NULL DEFAULT 'viewer', created_by TEXT NOT NULL,
+        created_at TEXT NOT NULL DEFAULT now(), notified_at TEXT
+      );
+      CREATE TABLE agent_trace_summaries (
+        run_id TEXT PRIMARY KEY, thread_id TEXT, user_id TEXT, org_id TEXT,
+        total_spans BIGINT NOT NULL DEFAULT 0, llm_calls BIGINT NOT NULL DEFAULT 0,
+        tool_calls BIGINT NOT NULL DEFAULT 0,
+        successful_tools BIGINT NOT NULL DEFAULT 0,
+        failed_tools BIGINT NOT NULL DEFAULT 0,
+        total_duration_ms BIGINT NOT NULL DEFAULT 0,
+        total_cost_cents_x100 BIGINT NOT NULL DEFAULT 0,
+        total_input_tokens BIGINT NOT NULL DEFAULT 0,
+        total_output_tokens BIGINT NOT NULL DEFAULT 0,
+        model TEXT NOT NULL DEFAULT '', created_at BIGINT NOT NULL
+      );
+      CREATE TABLE agent_trace_spans (
+        id TEXT PRIMARY KEY, run_id TEXT NOT NULL, thread_id TEXT,
+        user_id TEXT, org_id TEXT, parent_span_id TEXT,
+        span_type TEXT NOT NULL, name TEXT NOT NULL,
+        input_tokens BIGINT NOT NULL DEFAULT 0,
+        output_tokens BIGINT NOT NULL DEFAULT 0,
+        cache_read_tokens BIGINT NOT NULL DEFAULT 0,
+        cache_write_tokens BIGINT NOT NULL DEFAULT 0,
+        cost_cents_x100 BIGINT NOT NULL DEFAULT 0,
+        duration_ms BIGINT NOT NULL DEFAULT 0,
+        status TEXT NOT NULL DEFAULT 'success', error_message TEXT,
+        metadata TEXT, created_at BIGINT NOT NULL, ended_at BIGINT
+      );
+      CREATE TABLE agent_evals (
+        id TEXT PRIMARY KEY, run_id TEXT NOT NULL, thread_id TEXT,
+        user_id TEXT, eval_type TEXT NOT NULL, criteria TEXT NOT NULL,
+        score REAL NOT NULL DEFAULT 0, reasoning TEXT, metadata TEXT,
+        created_at BIGINT NOT NULL
+      );
+      ${seed}
+    `);
+    // raw-sql-ok: test adapter forwards fixture statements with bound args
+    vi.mocked(mockDb.execute).mockImplementation(async (input) => {
+      const { sql, args } =
+        typeof input === "string" ? { sql: input, args: [] } : input;
+      const result = await pg.query(sql, args ?? []);
+      return { rows: result.rows, rowsAffected: 0 };
+    });
+    await run(pg);
+  } finally {
+    vi.mocked(mockDb.execute).mockImplementation(capturingExecute);
+    await pg.close();
+  }
+}
+
+describe("observability store: shared chat access", () => {
+  beforeEach(() => {
+    execCalls.length = 0;
+    selectedRows = [];
+    executeResults.length = 0;
+    vi.clearAllMocks();
+  });
+
+  const seed = `
+    INSERT INTO org_members (org_id, email, federation_removal_pending_at) VALUES
+      ('org-a', 'alice@example.com', NULL),
+      ('org-a', 'bob@example.com', NULL),
+      ('org-b', 'dave@example.com', NULL);
+    INSERT INTO chat_threads (id, org_id, owner_email, visibility) VALUES
+      ('thread-direct', 'org-a', 'bob@example.com', 'private'),
+      ('thread-org-visible', 'org-a', 'bob@example.com', 'org'),
+      ('thread-org-grant', 'org-a', 'bob@example.com', 'private'),
+      ('thread-other-org', 'org-b', 'bob@example.com', 'org'),
+      ('thread-private', 'org-a', 'carol@example.com', 'private');
+    INSERT INTO chat_thread_shares
+      (id, resource_id, principal_type, principal_id, role, created_by) VALUES
+      ('s1', 'thread-direct', 'user', 'alice@example.com', 'viewer', 'bob@example.com'),
+      ('s2', 'thread-org-grant', 'org', 'org-a', 'viewer', 'bob@example.com');
+    INSERT INTO agent_trace_summaries
+      (run_id, thread_id, user_id, org_id, total_spans, model, created_at) VALUES
+      ('run-direct', 'thread-direct', 'bob@example.com', 'org-a', 2, 'model-a', 10),
+      ('run-org-visible', 'thread-org-visible', 'bob@example.com', 'org-a', 1, 'model-a', 11),
+      ('run-org-grant', 'thread-org-grant', 'bob@example.com', 'org-a', 1, 'model-a', 12),
+      ('run-other-org', 'thread-other-org', 'bob@example.com', 'org-b', 1, 'model-a', 13),
+      ('run-private', 'thread-private', 'carol@example.com', 'org-a', 1, 'model-a', 14),
+      ('run-own', 'thread-own', 'alice@example.com', 'org-a', 1, 'model-a', 15);
+    INSERT INTO agent_trace_spans
+      (id, run_id, thread_id, user_id, org_id, span_type, name, created_at) VALUES
+      ('span-direct', 'run-direct', 'thread-direct', 'bob@example.com', 'org-a', 'agent_run', 'agent_run', 10),
+      ('span-private', 'run-private', 'thread-private', 'carol@example.com', 'org-a', 'agent_run', 'agent_run', 14);
+    INSERT INTO agent_evals
+      (id, run_id, thread_id, user_id, eval_type, criteria, score, created_at) VALUES
+      ('eval-direct', 'run-direct', 'thread-direct', 'bob@example.com', 'heuristic', 'quality', 0.8, 10),
+      ('eval-private', 'run-private', 'thread-private', 'carol@example.com', 'heuristic', 'quality', 0.1, 14);
+  `;
+
+  it("lists shared direct and org traces, never unrelated or other-org traces", async () => {
+    await withSharedTraceDb(seed, async () => {
+      const direct = await getTraceSummaries({
+        sinceMs: 0,
+        limit: 50,
+        userId: "alice@example.com",
+        sharedChatThreads: { userEmail: "alice@example.com" },
+      });
+      expect(direct.map((row) => row.runId).sort()).toEqual([
+        "run-direct",
+        "run-own",
+      ]);
+
+      const withOrg = await getTraceSummaries({
+        sinceMs: 0,
+        limit: 50,
+        userId: "alice@example.com",
+        sharedChatThreads: {
+          userEmail: "alice@example.com",
+          orgId: "org-a",
+        },
+      });
+      expect(withOrg.map((row) => row.runId).sort()).toEqual([
+        "run-direct",
+        "run-org-grant",
+        "run-org-visible",
+        "run-own",
+      ]);
+    });
+  });
+
+  it("reads shared trace detail and evals but not unrelated ones", async () => {
+    await withSharedTraceDb(seed, async () => {
+      const scope = {
+        userId: "alice@example.com",
+        sharedChatThreads: { userEmail: "alice@example.com" },
+      };
+      expect(await getTraceSummary("run-direct", scope)).toMatchObject({
+        runId: "run-direct",
+        threadId: "thread-direct",
+      });
+      expect(
+        (await getTraceSpansForRun("run-direct", scope)).map((span) => span.id),
+      ).toEqual(["span-direct"]);
+      expect(
+        (await getEvalsForRun("run-direct", scope)).map((row) => row.id),
+      ).toEqual(["eval-direct"]);
+
+      expect(await getTraceSummary("run-private", scope)).toBeNull();
+      expect(await getTraceSpansForRun("run-private", scope)).toEqual([]);
+      expect(await getEvalsForRun("run-private", scope)).toEqual([]);
+    });
+  });
+
+  it("revokes shared trace access as soon as the share is removed", async () => {
+    await withSharedTraceDb(seed, async () => {
+      const scope = {
+        userId: "alice@example.com",
+        sharedChatThreads: { userEmail: "alice@example.com" },
+      };
+      expect(await getTraceSummary("run-direct", scope)).not.toBeNull();
+      await getDbExec().execute({
+        sql: "DELETE FROM chat_thread_shares WHERE resource_id = ?",
+        args: ["thread-direct"],
+      });
+      expect(await getTraceSummary("run-direct", scope)).toBeNull();
+    });
+  });
+
+  it("does not expose shared traces to org members from another active org", async () => {
+    await withSharedTraceDb(seed, async () => {
+      const otherOrg = await getTraceSummaries({
+        sinceMs: 0,
+        limit: 50,
+        userId: "alice@example.com",
+        sharedChatThreads: {
+          userEmail: "alice@example.com",
+          orgId: "org-b",
+        },
+      });
+      expect(otherOrg.map((row) => row.runId).sort()).toEqual([
+        "run-direct",
+        "run-own",
+      ]);
+      expect(
+        await getTraceSummary("run-org-visible", {
+          userId: "alice@example.com",
+          sharedChatThreads: {
+            userEmail: "alice@example.com",
+            orgId: "org-b",
+          },
+        }),
+      ).toBeNull();
+    });
   });
 });

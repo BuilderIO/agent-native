@@ -111,8 +111,13 @@ beforeAll(async () => {
     label TEXT NOT NULL DEFAULT 'chat', app TEXT NOT NULL DEFAULT '', org_id TEXT,
     run_id TEXT, thread_id TEXT, task_id TEXT, created_at BIGINT NOT NULL)`);
   await pglite.exec(
-    `CREATE TABLE chat_threads (id TEXT PRIMARY KEY, owner_email TEXT NOT NULL, preview TEXT, thread_data TEXT)`,
+    `CREATE TABLE chat_threads (id TEXT PRIMARY KEY, owner_email TEXT NOT NULL, preview TEXT, thread_data TEXT, org_id TEXT, visibility TEXT NOT NULL DEFAULT 'private')`,
   );
+  await pglite.exec(`CREATE TABLE chat_thread_shares (
+    id TEXT PRIMARY KEY, resource_id TEXT NOT NULL,
+    principal_type TEXT NOT NULL, principal_id TEXT NOT NULL,
+    role TEXT NOT NULL DEFAULT 'viewer', created_by TEXT NOT NULL,
+    created_at TEXT NOT NULL DEFAULT now(), notified_at TEXT)`);
   await pglite.exec(`CREATE TABLE org_members (org_id TEXT NOT NULL,
     email TEXT NOT NULL, role TEXT NOT NULL, federation_removal_pending_at BIGINT)`);
 });
@@ -696,5 +701,106 @@ describe("getUsageInsights", () => {
 
     expect(run!.prompt).toBeNull();
     expect(run!.reply).toBeNull();
+  });
+});
+
+describe("getUsageInsights shared chat runs", () => {
+  const OTHER = "bob@example.com";
+
+  it("includes a directly shared chat run and hides it again after revoke", async () => {
+    await pglite.exec(`INSERT INTO chat_threads
+      (id, owner_email, preview, thread_data, org_id, visibility)
+      VALUES ('thread-shared', '${OTHER}', 'shared prompt', '${JSON.stringify({
+        messages: [
+          {
+            message: {
+              role: "user",
+              content: "shared prompt",
+              metadata: { custom: { turnId: "turn-shared" } },
+            },
+          },
+          {
+            message: {
+              role: "assistant",
+              content: "shared reply",
+              metadata: { custom: { turnId: "turn-shared" } },
+            },
+          },
+        ],
+      })}', 'org-a', 'private')`);
+    await pglite.exec(`INSERT INTO chat_thread_shares
+      (id, resource_id, principal_type, principal_id, role, created_by)
+      VALUES ('share-1', 'thread-shared', 'user', '${OWNER}', 'viewer', '${OTHER}')`);
+    await seedUsage({
+      id: 501,
+      runId: "run-shared",
+      threadId: "thread-shared",
+      taskId: "turn-shared",
+      owner: OTHER,
+      input: 10,
+      output: 1,
+      read: 0,
+      write: 0,
+    });
+
+    const insights = await getUsageInsights({ sinceDays: 30 }, ACCESS);
+    const shared = insights.runs.find((run) => run.runId === "run-shared");
+    expect(shared).toMatchObject({
+      runId: "run-shared",
+      threadId: "thread-shared",
+      prompt: "shared prompt",
+      ownerEmail: OTHER,
+    });
+    const detail = await getUsageRun({ runId: "run-shared" }, ACCESS);
+    expect(detail).toMatchObject({
+      runId: "run-shared",
+      reply: "shared reply",
+    });
+
+    await pglite.exec("DELETE FROM chat_thread_shares WHERE id = 'share-1'");
+    const after = await getUsageInsights({ sinceDays: 30 }, ACCESS);
+    expect(after.runs.some((run) => run.runId === "run-shared")).toBe(false);
+    expect(await getUsageRun({ runId: "run-shared" }, ACCESS)).toBeNull();
+  });
+
+  it("includes an org-visible chat run only for a member of the active org", async () => {
+    await pglite.exec(`INSERT INTO org_members (org_id, email, role, federation_removal_pending_at)
+      VALUES ('org-a', '${OWNER}', 'member', NULL)`);
+    await pglite.exec(`INSERT INTO chat_threads
+      (id, owner_email, preview, thread_data, org_id, visibility)
+      VALUES ('thread-org', '${OTHER}', 'org prompt', '{}', 'org-a', 'org')`);
+    await seedUsage({
+      id: 502,
+      runId: "run-org-shared",
+      threadId: "thread-org",
+      owner: OTHER,
+      input: 10,
+      output: 1,
+      read: 0,
+      write: 0,
+    });
+    const orgAccess = { ...ACCESS, orgId: "org-a" };
+
+    const memberInsights = await getUsageInsights({ sinceDays: 30 }, orgAccess);
+    expect(
+      memberInsights.runs.some((run) => run.runId === "run-org-shared"),
+    ).toBe(true);
+    expect(
+      await getUsageRun({ runId: "run-org-shared" }, orgAccess),
+    ).not.toBeNull();
+
+    const nonMemberInsights = await getUsageInsights(
+      { sinceDays: 30 },
+      { ...ACCESS, ownerEmail: "dave@example.com", orgId: "org-a" },
+    );
+    expect(
+      nonMemberInsights.runs.some((run) => run.runId === "run-org-shared"),
+    ).toBe(false);
+    expect(
+      await getUsageRun(
+        { runId: "run-org-shared" },
+        { ...ACCESS, ownerEmail: "dave@example.com", orgId: "org-a" },
+      ),
+    ).toBeNull();
   });
 });

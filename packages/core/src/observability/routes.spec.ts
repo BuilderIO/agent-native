@@ -5,6 +5,10 @@ const mockGetOrgContext = vi.hoisted(() => vi.fn());
 const mockGetObservabilityOverview = vi.hoisted(() => vi.fn());
 const mockGetTraceSummaries = vi.hoisted(() => vi.fn());
 const mockGetTraceSummary = vi.hoisted(() => vi.fn());
+const mockGetTraceSpansForRun = vi.hoisted(() => vi.fn());
+const mockGetEvalsForRun = vi.hoisted(() => vi.fn());
+const mockGetSatisfactionScores = vi.hoisted(() => vi.fn());
+const mockGetEvalStats = vi.hoisted(() => vi.fn());
 const mockInsertFeedback = vi.hoisted(() => vi.fn());
 const mockReadBody = vi.hoisted(() => vi.fn());
 const mockReadBodyWithSizeLimit = vi.hoisted(() => vi.fn());
@@ -83,13 +87,14 @@ vi.mock("./store.js", () => ({
     mockGetObservabilityOverview(...args),
   getTraceSummaries: (...args: unknown[]) => mockGetTraceSummaries(...args),
   getTraceSummary: (...args: unknown[]) => mockGetTraceSummary(...args),
-  getTraceSpansForRun: vi.fn(),
-  getEvalsForRun: vi.fn(),
+  getTraceSpansForRun: (...args: unknown[]) => mockGetTraceSpansForRun(...args),
+  getEvalsForRun: (...args: unknown[]) => mockGetEvalsForRun(...args),
   insertFeedback: (...args: unknown[]) => mockInsertFeedback(...args),
   getFeedback: (...args: unknown[]) => mockGetFeedback(...args),
   getFeedbackStats: (...args: unknown[]) => mockGetFeedbackStats(...args),
-  getSatisfactionScores: vi.fn(),
-  getEvalStats: vi.fn(),
+  getSatisfactionScores: (...args: unknown[]) =>
+    mockGetSatisfactionScores(...args),
+  getEvalStats: (...args: unknown[]) => mockGetEvalStats(...args),
   listExperimentsPageResult: (...args: unknown[]) =>
     mockListExperimentsPage(...args),
   insertExperiment: vi.fn(),
@@ -108,6 +113,12 @@ function createEvent(path: string, method = "GET") {
     headers: {},
     _status: 200,
   };
+}
+
+function createTestHandler() {
+  return createObservabilityHandler() as unknown as (
+    event: ReturnType<typeof createEvent>,
+  ) => Promise<unknown>;
 }
 
 describe("observability routes", () => {
@@ -149,7 +160,13 @@ describe("observability routes", () => {
 
     expect(mockGetObservabilityOverview).toHaveBeenCalledWith(
       expect.any(Number),
-      { userId: "alice@example.com" },
+      {
+        userId: "alice@example.com",
+        sharedChatThreads: {
+          userEmail: "alice@example.com",
+          orgId: "org-a",
+        },
+      },
     );
   });
 
@@ -162,7 +179,70 @@ describe("observability routes", () => {
       sinceMs: 123,
       limit: 100,
       userId: "alice@example.com",
+      sharedChatThreads: {
+        userEmail: "alice@example.com",
+        orgId: "org-a",
+      },
     });
+  });
+
+  it("reads shared chat traces with the active org, and without org context when absent", async () => {
+    mockGetOrgContext.mockResolvedValueOnce({ orgId: "org-a", role: "member" });
+    const handler = createTestHandler();
+    const shared = {
+      userId: "alice@example.com",
+      sharedChatThreads: {
+        userEmail: "alice@example.com",
+        orgId: "org-a",
+      },
+    };
+
+    await handler(createEvent("/"));
+    await handler(createEvent("/traces"));
+    await handler(createEvent("/traces/run-1"));
+    await handler(createEvent("/traces/run-1/evals"));
+    await handler(createEvent("/satisfaction"));
+    await handler(createEvent("/evals/stats"));
+
+    expect(mockGetObservabilityOverview).toHaveBeenCalledWith(
+      expect.any(Number),
+      shared,
+    );
+    expect(mockGetTraceSummaries).toHaveBeenCalledWith(
+      expect.objectContaining(shared),
+    );
+    expect(mockGetTraceSummary).toHaveBeenCalledWith("run-1", shared);
+    expect(mockGetTraceSpansForRun).toHaveBeenCalledWith("run-1", shared);
+    expect(mockGetEvalsForRun).toHaveBeenCalledWith("run-1", shared);
+    expect(mockGetSatisfactionScores).toHaveBeenCalledWith(
+      expect.objectContaining(shared),
+    );
+    expect(mockGetEvalStats).toHaveBeenCalledWith(expect.any(Number), shared);
+
+    mockGetOrgContext.mockResolvedValue({ orgId: null, role: null });
+    await handler(createEvent("/traces/run-2"));
+
+    expect(mockGetTraceSummary).toHaveBeenCalledWith("run-2", {
+      userId: "alice@example.com",
+      sharedChatThreads: { userEmail: "alice@example.com" },
+    });
+  });
+
+  it("keeps trace promotion scoped to the caller's own traces", async () => {
+    mockReadBodyWithSizeLimit.mockResolvedValue({});
+    mockPromoteTraceEvalFromStore.mockResolvedValue({
+      sourceRunId: "run-shared",
+      dataset: { id: "ds-1", name: "from-trace:run-shared" },
+      eval: { name: "from-trace:run-shared", scorers: [] },
+    });
+    const handler = createTestHandler();
+
+    await handler(createEvent("/traces/run-shared/promote", "POST"));
+
+    expect(mockPromoteTraceEvalFromStore).toHaveBeenCalledWith(
+      expect.objectContaining({ runId: "run-shared" }),
+      { userId: "alice@example.com" },
+    );
   });
 
   it("keeps generic feedback reads user-scoped for non-admins", async () => {
