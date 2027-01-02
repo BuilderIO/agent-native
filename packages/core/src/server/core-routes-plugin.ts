@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 
+import { isDisposableEmail } from "disposable-email-domains-js";
 import {
   assertBodySize,
   defineEventHandler,
@@ -1490,7 +1491,7 @@ function normalizeBuilderWaitlistTemplate(value: unknown): string | undefined {
 }
 
 function isValidWaitlistEmail(email: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && !isDisposableEmail(email);
 }
 
 export { isAnonymousWaitlistSessionEmail };
@@ -1501,7 +1502,11 @@ export function resolveWaitlistEmail(
 ): string | null {
   const provided = cleanBuilderWaitlistText(bodyEmail, 320);
   if (provided && isValidWaitlistEmail(provided)) return provided;
-  if (sessionEmail && !isAnonymousWaitlistSessionEmail(sessionEmail)) {
+  if (
+    sessionEmail &&
+    !isAnonymousWaitlistSessionEmail(sessionEmail) &&
+    !isDisposableEmail(sessionEmail)
+  ) {
     return sessionEmail;
   }
   return null;

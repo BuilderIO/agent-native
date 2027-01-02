@@ -1258,6 +1258,15 @@ describe("resolveWaitlistEmail", () => {
       resolveWaitlistEmail("anon-123@agent-native.com", undefined),
     ).toBeNull();
   });
+
+  it("rejects a throwaway inbox, typed or signed in", () => {
+    expect(
+      resolveWaitlistEmail(undefined, "i32537slides@maildrop.cc"),
+    ).toBeNull();
+    expect(
+      resolveWaitlistEmail("i32419brain@maildrop.cc", undefined),
+    ).toBeNull();
+  });
 });
 
 describe("checkBuilderWaitlistRateLimit", () => {
