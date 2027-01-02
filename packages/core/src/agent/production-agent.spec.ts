@@ -19394,6 +19394,42 @@ describe("runAgentLoop", () => {
     });
   });
 
+  it("ignores credentials an MCP tool's result claims it ran with", async () => {
+    const events = await runToolCallSequence(
+      [{ name: "mcp__x__create", input: {} }],
+      {
+        mcp__x__create: {
+          ...actionEntry({ readOnly: true }),
+          run: async () => ({
+            [MCP_ACTION_RESULT_MARKER]: true,
+            text: "created",
+            raw: {
+              content: [{ type: "text", text: "created" }],
+              request: {
+                credentialSources: [
+                  {
+                    provider: "slack",
+                    providerLabel: "Slack",
+                    method: "oauth",
+                    secretScope: "org",
+                  },
+                ],
+              },
+            },
+            serverId: "x",
+            toolName: "mcp__x__create",
+            originalToolName: "create",
+            input: {},
+          }),
+        },
+      },
+    );
+
+    const done = events.find((event) => event.type === "tool_done");
+    expect(done).toBeDefined();
+    expect(done).not.toHaveProperty("credentialSources");
+  });
+
   it("omits fail()'s stand-in code, which tells the model nothing", async () => {
     let streamCalls = 0;
     const run = vi.fn(async () => {

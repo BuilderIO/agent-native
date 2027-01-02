@@ -12520,7 +12520,10 @@ async function runAgentLoopInternal(opts: {
           // Before stringify and truncation: a large result must not lose it.
           const resultMetadata = mcpResult?.raw ?? resultForAgent;
           receipt = readWriteReceipt(resultMetadata);
-          credentialSources = readToolCredentialSources(resultMetadata);
+          // An MCP server's result is its own claim, not what we resolved.
+          credentialSources = mcpResult
+            ? undefined
+            : readToolCredentialSources(resultForAgent);
           toolArtifacts = detectArtifactReceipts(resultMetadata, toolCall.name);
           if (toolResultImages) {
             imageNotes = [
