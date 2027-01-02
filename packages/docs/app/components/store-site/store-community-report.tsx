@@ -79,7 +79,7 @@ export function ReportCommunityListing({
       }}
     >
       <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className="builder-brand-tokens max-h-[90dvh] overflow-y-auto rounded-2xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] px-6 py-6 text-[var(--b-text-primary)] shadow-xl">
+      <DialogContent className="builder-brand-tokens max-h-[90%] overflow-y-auto rounded-2xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] px-6 py-6 text-[var(--b-text-primary)] shadow-xl">
         <DialogClose
           aria-label={t("store.report.cancel", { defaultValue: "Cancel" })}
           className="absolute end-4 top-4 grid size-8 cursor-pointer place-items-center rounded-full text-[var(--b-text-secondary)] hover:bg-[var(--b-bg-raised)]"
