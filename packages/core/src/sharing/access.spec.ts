@@ -12,6 +12,8 @@ import {
   ForbiddenError,
   registerHostAccessResolver,
   resolveAccess,
+  resolveAccessMany,
+  resolveAccessStatus,
   resolveRegisteredAccessContext,
 } from "./access.js";
 import listResourceShares from "./actions/list-resource-shares.js";
@@ -2088,5 +2090,64 @@ describe("resolveAccess / assertAccess opt-in projected load", () => {
         expect.arrayContaining(["title"]),
       );
     });
+  });
+
+  it("ignores the projection and loads the full row for a registration with a host access resolver", async () => {
+    const hostResolverType = "qa-doc-host-resolver";
+    registerShareableResource({
+      type: hostResolverType,
+      resourceTable: docs,
+      sharesTable: docShares,
+      displayName: "QA Doc Host Resolver",
+      titleColumn: "title",
+      getDb: () => db,
+    });
+    registerHostAccessResolver(hostResolverType, async (resource) =>
+      resource.title === "proj-host-denied" ? null : "editor",
+    );
+
+    try {
+      await insertDoc({
+        id: "proj-host-denied",
+        ownerEmail: viewerEmail,
+        orgId,
+        visibility: "private",
+      });
+
+      await runWithRequestContext(
+        { userEmail: viewerEmail, orgId },
+        async () => {
+          await expect(
+            resolveAccess(hostResolverType, "proj-host-denied", undefined, {
+              skipResourceBody: true,
+            }),
+          ).resolves.toBeNull();
+          await expect(
+            assertAccess(
+              hostResolverType,
+              "proj-host-denied",
+              "editor",
+              undefined,
+              { skipResourceBody: true },
+            ),
+          ).rejects.toBeInstanceOf(ForbiddenError);
+          await expect(
+            resolveAccessMany(
+              hostResolverType,
+              ["proj-host-denied"],
+              undefined,
+              {
+                skipResourceBody: true,
+              },
+            ),
+          ).resolves.toEqual(new Map());
+          await expect(
+            resolveAccessStatus(hostResolverType, "proj-host-denied"),
+          ).resolves.toEqual({ state: "denied" });
+        },
+      );
+    } finally {
+      registerHostAccessResolver(hostResolverType, null);
+    }
   });
 });
