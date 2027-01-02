@@ -36,6 +36,7 @@ const CATEGORY_BY_ID: Record<string, IntegrationCategory> = {
   notion: "productivity",
   slack: "productivity",
   asana: "productivity",
+  atomicmail: "productivity",
   monday: "productivity",
   box: "productivity",
   granola: "productivity",

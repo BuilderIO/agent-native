@@ -50,6 +50,10 @@ describe("repository eject manifests", () => {
   );
   const manifests = [core, toolkit, scheduling, creativeContext];
 
+  it("exports Atomic Mail in the Toolkit remote MCP presets", () => {
+    expect(items([toolkit], "remote-mcp-presets")).toContain("atomicmail");
+  });
+
   it("routes migrated Core styles through Toolkit exports", () => {
     const corePackage = readJson<{ exports: Record<string, unknown> }>(
       "packages/core/package.json",

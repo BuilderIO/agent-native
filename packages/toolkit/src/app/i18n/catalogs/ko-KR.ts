@@ -947,6 +947,10 @@ const messages: ToolkitAgentChatTranslation = {
   "mcpIntegrations.toolsAvailable_other": "사용 가능한 도구 {{count}}개",
   "mcpIntegrations.failed": "실패",
   "mcpIntegrations.docsLabel": "{{name}} 문서 보기",
+  "mcpIntegrations.catalog.atomicmail.description":
+    "받은편지함에서 이메일을 검색하고 읽고 답장하세요.",
+  "mcpIntegrations.catalog.atomicmail.useCase":
+    "이메일, 받은편지함 검색, 답장, 후속 연락",
   "mcpIntegrations.catalog.context7.description":
     "에이전트 채팅에서 최신 라이브러리 문서를 가져옵니다.",
   "mcpIntegrations.catalog.context7.useCase":

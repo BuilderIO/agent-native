@@ -165,7 +165,8 @@
         "paypal",
         "box",
         "netlify",
-        "zapier"
+        "zapier",
+        "atomicmail"
       ],
       "entrypoints": ["./app/resources"],
       "strategy": "source-copy",

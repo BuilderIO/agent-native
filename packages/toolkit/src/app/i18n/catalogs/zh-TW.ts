@@ -898,6 +898,10 @@ const messages: ToolkitAgentChatTranslation = {
   "mcpIntegrations.toolsAvailable_other": "{{count}} 個可用工具",
   "mcpIntegrations.failed": "失敗",
   "mcpIntegrations.docsLabel": "查看 {{name}} 文件",
+  "mcpIntegrations.catalog.atomicmail.description":
+    "搜尋收件匣，閱讀並回覆郵件。",
+  "mcpIntegrations.catalog.atomicmail.useCase":
+    "電子郵件、收件匣搜尋、回覆、後續追蹤",
   "mcpIntegrations.catalog.context7.description":
     "在代理聊天中取得最新的程式庫文件。",
   "mcpIntegrations.catalog.context7.useCase":

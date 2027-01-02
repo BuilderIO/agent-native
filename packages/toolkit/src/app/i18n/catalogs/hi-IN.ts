@@ -937,6 +937,10 @@ const messages: ToolkitAgentChatTranslation = {
   "mcpIntegrations.toolsAvailable_other": "{{count}} टूल उपलब्ध",
   "mcpIntegrations.failed": "विफल",
   "mcpIntegrations.docsLabel": "{{name}} डॉक्स देखें",
+  "mcpIntegrations.catalog.atomicmail.description":
+    "इनबॉक्स में ईमेल खोजें, पढ़ें और जवाब भेजें।",
+  "mcpIntegrations.catalog.atomicmail.useCase":
+    "ईमेल, इनबॉक्स में खोज, जवाब, फ़ॉलो-अप",
   "mcpIntegrations.catalog.context7.description":
     "एजेंट चैट में लाइब्रेरी के नवीनतम डॉक्स पाएँ।",
   "mcpIntegrations.catalog.context7.useCase":

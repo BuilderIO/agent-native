@@ -858,6 +858,24 @@ export const DEFAULT_MCP_INTEGRATIONS: DefaultMcpIntegration[] = [
     headerPlaceholder: "Authorization: Bearer <zapier-mcp-token>",
     keywords: ["automation", "workflows", "actions", "apps", "integrations"],
   },
+  {
+    id: "atomicmail",
+    name: "Atomic Mail",
+    provider: "atomicmail",
+    description: "Search your inbox, read emails, and send replies.",
+    descriptionKey: "mcpIntegrations.catalog.atomicmail.description",
+    useCase: "email, inbox search, replies, follow-ups",
+    useCaseKey: "mcpIntegrations.catalog.atomicmail.useCase",
+    url: "https://mcp.atomicmail.ai/mcp",
+    authMode: "oauth",
+    connectionMode: "oauth",
+    availability: "ready",
+    verification: "preflight-only",
+    logoUrl: mcpIntegrationLogo("atomicmail"),
+    docsUrl: "https://docs.atomicmail.ai/mcp-remote",
+    brandAliases: ["AtomicMail"],
+    keywords: ["mailbox", "reply", "send email"],
+  },
 ];
 
 function readRuntimeMcpIntegrationsConfig(): NormalizedMcpIntegrationsConfig {
