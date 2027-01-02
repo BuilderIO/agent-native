@@ -9,7 +9,7 @@ index e8b6b39..cc6fe41 100644
 -web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlElement", "HtmlCanvasElement", "HtmlAnchorElement", "Blob", "BlobPropertyBag", "Url", "Location", "CssStyleDeclaration", "MessageEvent", "Event", "EventTarget", "UrlSearchParams"] }
 +web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlElement", "HtmlCanvasElement", "HtmlAnchorElement", "Blob", "BlobPropertyBag", "Url", "Location", "CssStyleDeclaration", "MessageEvent", "CustomEvent", "Event", "EventTarget", "UrlSearchParams"] }
 diff --git a/apps/deckcraft-web/src/web.rs b/apps/deckcraft-web/src/web.rs
-index 86e5e65..179fc44 100644
+index 86e5e65..378f9d7 100644
 --- a/apps/deckcraft-web/src/web.rs
 +++ b/apps/deckcraft-web/src/web.rs
 @@ -60,6 +60,8 @@ pub fn start() {
@@ -30,7 +30,7 @@ index 86e5e65..179fc44 100644
          download: Some(Box::new(|name: &str, bytes: &[u8]| {
              if let Err(e) = download(name, bytes) {
                  log::error!("download of {name} failed: {e}");
-@@ -226,8 +228,26 @@ fn push_inbox(inbox: &Inbox, event: InboxEvent) {
+@@ -226,8 +228,29 @@ fn push_inbox(inbox: &Inbox, event: InboxEvent) {
      inbox.lock().unwrap_or_else(|e| e.into_inner()).push(event);
  }
  
@@ -47,6 +47,9 @@ index 86e5e65..179fc44 100644
 +        let detail = event.detail();
 +        let field = |key: &str| js_sys::Reflect::get(&detail, &key.into()).ok()?.as_string();
 +        let (Some(url), Some(state)) = (field("url"), field("state")) else { return };
++        if let Some(name) = field("name") {
++            push_inbox(&inbox, InboxEvent::DownloadName { url: url.clone(), name });
++        }
 +        push_inbox(&inbox, InboxEvent::Download { url, state });
 +        ctx.request_repaint();
 +    });
@@ -59,7 +62,7 @@ index 86e5e65..179fc44 100644
      let js = |e: wasm_bindgen::JsValue| format!("{e:?}");
      let name = std::path::Path::new(path).file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_else(|| "deckcraft".into());
      let window = web_sys::window().ok_or("no window")?;
-@@ -246,11 +266,12 @@ fn download(path: &str, bytes: &[u8]) -> Result<(), String> {
+@@ -246,11 +269,12 @@ fn download(path: &str, bytes: &[u8]) -> Result<(), String> {
      a.click();
      a.remove();
      // Revoke after the click has been dispatched; the download keeps its own reference.
@@ -75,18 +78,22 @@ index 86e5e65..179fc44 100644
  
  fn mime_for(name: &str) -> &'static str {
 diff --git a/crates/engine/src/cmd/file.rs b/crates/engine/src/cmd/file.rs
-index cdf1acf..6d4ab3b 100644
+index cdf1acf..91c98c1 100644
 --- a/crates/engine/src/cmd/file.rs
 +++ b/crates/engine/src/cmd/file.rs
-@@ -513,6 +513,19 @@ pub fn mark_saved(s: &mut Session, path: Option<String>) -> Result<()> {
+@@ -513,6 +513,23 @@ pub fn mark_saved(s: &mut Session, path: Option<String>) -> Result<()> {
      Ok(())
  }
  
 +/// Desktop finished writing a download. The deck can now be hidden, closed or
 +/// edited further. Keep its current contents and history, including newer recovery data.
-+pub fn confirm_download(s: &mut Session, uid: u64, written: Arc<Presentation>) {
++/// `path` (when given) is the name it was written under, and becomes its file.
++pub fn confirm_download(s: &mut Session, uid: u64, written: Arc<Presentation>, path: Option<String>) {
 +    let Some(st) = s.docs.iter_mut().find(|d| d.uid == uid) else { return };
 +    st.saved_doc = written;
++    if path.is_some() {
++        st.path = path;
++    }
 +    st.revision += 1;
 +    if !st.is_dirty()
 +        && let Some(dir) = &s.recovery_dir
@@ -124,10 +131,10 @@ index 41c5e27..ad5d62d 100644
              // A page that keeps the files (`?host=parent`): Save by id (the command palette) goes
              // to the page like Ctrl+S. The engine would write to the presentation's path, which a
 diff --git a/crates/ui-egui/src/app/files.rs b/crates/ui-egui/src/app/files.rs
-index 808e1e7..1f7f553 100644
+index 808e1e7..803c7a2 100644
 --- a/crates/ui-egui/src/app/files.rs
 +++ b/crates/ui-egui/src/app/files.rs
-@@ -3,6 +3,12 @@ use super::{
+@@ -3,6 +3,13 @@ use super::{
      json, media,
  };
  
@@ -135,12 +142,13 @@ index 808e1e7..1f7f553 100644
 +    url: String,
 +    uid: u64,
 +    snapshot: std::sync::Arc<deckcraft_model::Presentation>,
++    name: Option<String>,
 +}
 +
  #[derive(Default)]
  pub(crate) struct PrintPreviews(Vec<std::path::PathBuf>);
  
-@@ -473,16 +479,32 @@ impl SlideApp {
+@@ -473,16 +480,32 @@ impl SlideApp {
              }
          } else if self.services.host_save.is_some() {
              let _ = self.save_to_host(Some(ext));
@@ -163,7 +171,7 @@ index 808e1e7..1f7f553 100644
 +        let bytes = deckcraft_engine::cmd::file::save_bytes(&deck.doc, format).map_err(|e| e.to_string())?;
 +        if let Some(save) = self.services.save_download.as_mut() {
 +            let url = save(name, &bytes)?;
-+            self.pending_saves.push(PendingSave { url, uid: deck.uid, snapshot: deck.doc.clone() });
++            self.pending_saves.push(PendingSave { url, uid: deck.uid, snapshot: deck.doc.clone(), name: None });
 +        } else if let Some(download) = self.services.download.as_mut() {
 +            download(name, &bytes);
 +        }
@@ -179,7 +187,7 @@ index 808e1e7..1f7f553 100644
      /// Save every presentation with unsaved changes (asking for a location where needed).
      /// Returns false if one wasn't saved (cancelled or failed).
      pub fn save_all(&mut self) -> bool {
-@@ -502,7 +524,11 @@ impl SlideApp {
+@@ -502,7 +525,11 @@ impl SlideApp {
              let _ = self.save_to_host(None);
              return;
          }
@@ -192,10 +200,20 @@ index 808e1e7..1f7f553 100644
              match self.session.execute("file.save", &json!({})) {
                  Ok(_) => self.set_status("Saved"),
                  Err(e) => self.set_status(e.to_string()),
-@@ -621,14 +647,34 @@ impl SlideApp {
+@@ -621,14 +648,45 @@ impl SlideApp {
          }
      }
  
++    /// Only a bare file name can become the deck's file. Anything else counts as none.
++    fn name_download(&mut self, url: &str, name: String) {
++        if matches!(name.as_str(), "" | "." | "..") || name.contains(|c: char| matches!(c, '/' | '\\') || c.is_control()) {
++            return;
++        }
++        if let Some(save) = self.pending_saves.iter_mut().find(|save| save.url == url) {
++            save.name = Some(name);
++        }
++    }
++
 +    fn finish_download(&mut self, url: &str, state: &str) {
 +        if !matches!(state, "completed" | "cancelled" | "interrupted") {
 +            return;
@@ -209,7 +227,7 @@ index 808e1e7..1f7f553 100644
 +                    self.pending_saves.remove(i);
 +                }
 +            }
-+            deckcraft_engine::cmd::file::confirm_download(&mut self.session, save.uid, save.snapshot);
++            deckcraft_engine::cmd::file::confirm_download(&mut self.session, save.uid, save.snapshot, save.name);
 +            self.sync_hidden_unsaved_notice();
 +        }
 +    }
@@ -224,10 +242,11 @@ index 808e1e7..1f7f553 100644
          for event in events {
              match event {
 +                InboxEvent::Download { url, state } => self.finish_download(&url, &state),
++                InboxEvent::DownloadName { url, name } => self.name_download(&url, name),
                  InboxEvent::Cancelled { id } => self.pending_files.retain(|r| r.id != id),
                  InboxEvent::File(file) => self.apply_external_file(file.id, &file.name, &file.bytes),
              }
-@@ -1179,3 +1225,164 @@ mod hidden_unsaved_tests {
+@@ -1179,3 +1237,232 @@ mod hidden_unsaved_tests {
          assert_eq!(n2.text, format!("{p2_title} and 1 other presentation are still open with unsaved changes."));
      }
  }
@@ -256,13 +275,78 @@ index 808e1e7..1f7f553 100644
 +    }
 +
 +    fn answer(app: &mut SlideApp, n: usize, state: &str) {
-+        let event = InboxEvent::Download { url: format!("blob:{n}"), state: state.into() };
-+        app.services.inbox.as_ref().unwrap().lock().unwrap().push(event);
++        answer_named(app, n, state, None);
++    }
++
++    fn answer_named(app: &mut SlideApp, n: usize, state: &str, name: Option<&str>) {
++        let url = format!("blob:{n}");
++        let mut inbox = app.services.inbox.as_ref().unwrap().lock().unwrap();
++        if let Some(name) = name {
++            inbox.push(InboxEvent::DownloadName { url: url.clone(), name: name.into() });
++        }
++        inbox.push(InboxEvent::Download { url, state: state.into() });
++        drop(inbox);
 +        app.drain_inbox();
 +    }
 +
 +    fn dirty(app: &SlideApp) -> bool {
 +        app.session.active().unwrap().is_dirty()
++    }
++
++    fn title(app: &SlideApp) -> String {
++        app.session.active().unwrap().title()
++    }
++
++    /// An edited deck, and the file name each save asks Desktop for.
++    fn recording() -> (SlideApp, std::rc::Rc<std::cell::RefCell<Vec<String>>>) {
++        let mut app = edited();
++        let asked = std::rc::Rc::new(std::cell::RefCell::new(Vec::new()));
++        let seen = asked.clone();
++        app.services.save_download = Some(Box::new(move |name, _| {
++            seen.borrow_mut().push(name.to_owned());
++            Ok(format!("blob:{}", seen.borrow().len()))
++        }));
++        (app, asked)
++    }
++
++    #[test]
++    fn later_saves_use_the_name_chosen_in_the_save_window() {
++        let (mut app, asked) = recording();
++        app.save_as_dialog("deckcraft");
++        answer_named(&mut app, 1, "completed", Some("keep-a.deckcraft"));
++        assert_eq!(title(&app), "keep-a");
++        app.save_as_dialog("deckcraft");
++        assert_eq!(asked.borrow()[1], "keep-a.deckcraft");
++        answer_named(&mut app, 2, "completed", Some("second.pptx"));
++        app.save();
++        assert_eq!(asked.borrow()[2], "second.pptx");
++    }
++
++    #[test]
++    fn only_a_matching_completion_with_a_bare_file_name_renames() {
++        let (mut app, asked) = recording();
++        app.save_as_dialog("pptx");
++        answer_named(&mut app, 1, "completed", Some("kept.pptx"));
++        for (state, name) in [
++            ("cancelled", Some("other.pptx")),
++            ("interrupted", Some("other.pptx")),
++            ("completed", None),
++            ("completed", Some("")),
++            ("completed", Some("..")),
++            ("completed", Some("/tmp/other.pptx")),
++            ("completed", Some("..\\other.pptx")),
++            ("completed", Some("other\n.pptx")),
++        ] {
++            app.run("slide.new", json!({})).unwrap();
++            app.save();
++            let n = asked.borrow().len();
++            answer_named(&mut app, n + 1, "completed", Some("unmatched.pptx"));
++            answer_named(&mut app, n, state, name);
++            answer_named(&mut app, n, "completed", Some("stale.pptx"));
++            assert_eq!(title(&app), "kept", "{state} {name:?}");
++            assert_eq!(dirty(&app), state != "completed", "{state} {name:?}");
++            assert_eq!(asked.borrow()[n - 1], "kept.pptx");
++        }
 +    }
 +
 +    #[test]
@@ -325,10 +409,13 @@ index 808e1e7..1f7f553 100644
 +            if close {
 +                app.session.close_document(0);
 +            }
-+            answer(&mut app, 1, "completed");
++            let front_title = title(&app);
++            answer_named(&mut app, 1, "completed", Some("behind.pptx"));
 +            assert_eq!(app.session.active().unwrap().uid, front);
++            assert_eq!(title(&app), front_title);
 +            assert!(dirty(&app));
 +            if !close {
++                assert_eq!(app.session.documents()[0].title(), "behind");
 +                assert!(!app.session.documents()[0].is_dirty());
 +                assert!(app.hidden_unsaved_notice.is_none());
 +            }
@@ -405,7 +492,7 @@ index 87c3af7..0c64c4f 100644
      pub textures: textures::Textures,
      pub control_rx: Option<Receiver<ControlRequest>>,
 diff --git a/crates/ui-egui/src/services.rs b/crates/ui-egui/src/services.rs
-index fd45ea1..b2463a7 100644
+index fd45ea1..0de9c4d 100644
 --- a/crates/ui-egui/src/services.rs
 +++ b/crates/ui-egui/src/services.rs
 @@ -11,6 +11,8 @@ pub type OpenAsyncFn = Box<dyn FnMut(&str, u64)>;
@@ -417,7 +504,7 @@ index fd45ea1..b2463a7 100644
  /// [`Services::host_save`]: `(file name, bytes, save_as)`. An error means the page didn't get
  /// the file, and the save failed.
  pub type HostSaveFn = Box<dyn FnMut(&str, &[u8], bool) -> Result<(), String>>;
-@@ -28,6 +30,11 @@ pub struct InboxFile {
+@@ -28,6 +30,17 @@ pub struct InboxFile {
  #[derive(Clone, Debug)]
  pub enum InboxEvent {
      File(InboxFile),
@@ -426,10 +513,16 @@ index fd45ea1..b2463a7 100644
 +        url: String,
 +        state: String,
 +    },
++    /// The file name chosen in the save window, sent just before that save's
++    /// [`InboxEvent::Download`]. Older Desktop builds send none.
++    DownloadName {
++        url: String,
++        name: String,
++    },
      /// The picker was dismissed or the file could not be read. `id` will not be applied.
      Cancelled {
          id: u64,
-@@ -53,6 +60,8 @@ pub struct Services {
+@@ -53,6 +66,8 @@ pub struct Services {
      pub open_async: Option<OpenAsyncFn>,
      /// Hand bytes to the user as a named file (browser download).
      pub download: Option<DownloadFn>,

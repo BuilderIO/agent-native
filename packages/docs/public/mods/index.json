@@ -500,7 +500,7 @@
         },
         {
           "file": "002-confirm-desktop-presentation-saves.patch",
-          "digest": "473adba9b6a0e542c59c056a8b926b0af098b2ced5a6c17db6b723b428b4412a"
+          "digest": "a06545cda2323c64233e0606f3eefc61b2c3ff444c2816610edb2a2951792ed3"
         },
         {
           "file": "003-vector-pdf-export.patch",
