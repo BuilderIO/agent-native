@@ -1,4 +1,5 @@
 import { defineAction } from "@agent-native/core/action";
+import { assertAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
 
 import { upsertDateOverride } from "../server/schedules-repo.js";
@@ -14,6 +15,7 @@ export default defineAction({
     ),
   }),
   run: async (args) => {
+    await assertAccess("schedule", args.scheduleId, "editor");
     await upsertDateOverride(
       args.scheduleId,
       args.date,
