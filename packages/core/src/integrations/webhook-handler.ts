@@ -76,6 +76,7 @@ import {
   clearIntegrationAwaitingInput,
   setIntegrationAwaitingInput,
 } from "./awaiting-input-store.js";
+import { withBotReplyCredentials } from "./bot-reply-credentials.js";
 import { integrationConnectionRequiredReply } from "./connection-required-reply.js";
 import { continuesFromSavedHistory } from "./integration-campaign-continuation.js";
 import {
@@ -563,17 +564,23 @@ export async function processIntegrationTask(
   const orgScope =
     parsed.orgScope ??
     (task.orgId === null && principalType === "user" ? "personal" : undefined);
+  const replyOptions = {
+    ...options,
+    adapter: withBotReplyCredentials(options.adapter, task.platform),
+  };
 
   if (!campaignOptions?.continuationInvocation) {
     await recordInboundIntegrationAudit(task, parsed.incoming);
   }
 
-  return processIncomingMessage(parsed.incoming, options, {
+  return processIncomingMessage(parsed.incoming, replyOptions, {
     taskId: task.id,
     attempts: task.attempts,
-    placeholderRef: parsed.placeholderRef,
+    ...(parsed.placeholderRef !== undefined
+      ? { placeholderRef: parsed.placeholderRef }
+      : {}),
     orgId: task.orgId,
-    orgScope,
+    ...(orgScope !== undefined ? { orgScope } : {}),
     principalType,
     durableCampaign: campaignOptions?.enabled === true,
   });

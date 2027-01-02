@@ -1856,6 +1856,48 @@ describe("integration webhook handler engine resolution", () => {
     },
   );
 
+  it("marks the adapter's reply with the queued task's platform, but not the agent's run", async () => {
+    const { processIntegrationTask } = await import("./webhook-handler.js");
+    const { getRequestContext, runWithRequestContext } =
+      await import("../server/request-context.js");
+    const seen: Record<string, unknown> = {};
+    getConfiguredEngineNameForRequestMock.mockImplementationOnce(async () => {
+      const context = getRequestContext();
+      seen.run = {
+        isIntegrationCaller: context?.isIntegrationCaller,
+        integrationReplyPlatform: context?.integrationReplyPlatform,
+      };
+      return "anthropic";
+    });
+    const sendResponse = vi.fn(async () => {
+      const context = getRequestContext();
+      seen.reply = {
+        isIntegrationCaller: context?.isIntegrationCaller,
+        integrationReplyPlatform: context?.integrationReplyPlatform,
+      };
+      return { status: "delivered" as const };
+    });
+    const task = pendingTask();
+
+    await runWithRequestContext(
+      { userEmail: task.ownerEmail, isIntegrationCaller: true },
+      () =>
+        processIntegrationTask(task, {
+          adapter: createAdapter(sendResponse),
+          systemPrompt: "system",
+          actions: {},
+          apiKey: "",
+          ownerEmail: task.ownerEmail,
+        }),
+    );
+
+    expect(sendResponse).toHaveBeenCalled();
+    expect(seen).toEqual({
+      run: { isIntegrationCaller: true, integrationReplyPlatform: undefined },
+      reply: { isIntegrationCaller: true, integrationReplyPlatform: "fake" },
+    });
+  });
+
   it(
     "prefers the org's configured engine over the integration plugin default",
     { timeout: 15000 },
