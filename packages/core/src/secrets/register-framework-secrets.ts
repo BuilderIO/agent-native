@@ -147,6 +147,13 @@ const FRAMEWORK_SECRET_USAGE: Record<string, SecretUsage[]> = {
     {
       feature: "Web search",
       effectWhenRemoved:
+        "Uses the next search provider, or Builder.io when it's connected.",
+    },
+  ],
+  KEENABLE_API_KEY: [
+    {
+      feature: "Web search",
+      effectWhenRemoved:
         "Uses Builder.io when it's connected, otherwise stops.",
     },
   ],
@@ -478,6 +485,13 @@ export function registerFrameworkSecrets(): void {
       description:
         "Enables the web-search agent tool via Firecrawl. Used as fallback when Brave, Tavily, and Exa are not set and before Builder-managed search.",
       docsUrl: "https://firecrawl.dev/",
+    },
+    {
+      key: "KEENABLE_API_KEY",
+      label: "Keenable API Key",
+      description:
+        "Enables the web-search agent tool via Keenable. Used as fallback when Brave, Tavily, Exa, and Firecrawl are not set and before Builder-managed search.",
+      docsUrl: "https://keenable.ai/",
     },
   ];
 
