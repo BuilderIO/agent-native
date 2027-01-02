@@ -70,7 +70,10 @@ import type {
 } from "../shared/api.js";
 import { editorBlockIdsForSavedText } from "../shared/block-identity-ids.js";
 import { applyContentPersonalNavigationPatch } from "../shared/content-personal-navigation-patch.js";
-import { mergeDocumentBodyIntents } from "../shared/document-intent-merge.js";
+import {
+  mergeDocumentBodyIntents,
+  verifyPriorSameWriterCandidate,
+} from "../shared/document-intent-merge.js";
 import { inspectNfmFidelity } from "../shared/nfm.js";
 import {
   lockPrimaryBlocksFields,
@@ -642,6 +645,8 @@ const updateDocumentAction = defineAction({
     // every editor save of a longer page, so the editor retried until closed.
     authoredBaseContent: z.string().optional(),
     authoredCandidateContent: z.string().optional(),
+    priorAuthoredCandidateContent: z.string().optional(),
+    priorAuthoredEditGeneration: z.number().int().nonnegative().optional(),
     baseTitle: z
       .string()
       .optional()
@@ -1004,6 +1009,22 @@ const updateDocumentAction = defineAction({
       const browserSavePayload = args.browserSaveAttemptId
         ? browserSavePayloadDigest({ ...args, editorBlockIds: undefined })
         : undefined;
+      const legacyBrowserSavePayload =
+        args.browserSaveAttemptId &&
+        (args.priorAuthoredCandidateContent !== undefined ||
+          args.priorAuthoredEditGeneration !== undefined)
+          ? browserSavePayloadDigest({
+              ...args,
+              editorBlockIds: undefined,
+              priorAuthoredCandidateContent: undefined,
+              priorAuthoredEditGeneration: undefined,
+            })
+          : undefined;
+      const acceptedBrowserSavePayloads = browserSavePayload
+        ? legacyBrowserSavePayload
+          ? [browserSavePayload, legacyBrowserSavePayload]
+          : [browserSavePayload]
+        : undefined;
       const authoredMetadataHash = authoredBase
         ? browserSavePayloadDigest({
             title: args.title,
@@ -1024,7 +1045,10 @@ const updateDocumentAction = defineAction({
         });
         if (stored) {
           measurement.outcome = "replayed";
-          const receipt = readBrowserSaveAttempt(stored, browserSavePayload);
+          const receipt = readBrowserSaveAttempt(
+            stored,
+            acceptedBrowserSavePayloads,
+          );
           const currentAccess = await resolveDocumentAccessForMutation(
             id,
             "id",
@@ -1088,6 +1112,10 @@ const updateDocumentAction = defineAction({
         args.authoredCandidateContent === undefined
           ? undefined
           : normalizeAuthoredContent(args.authoredCandidateContent);
+      const priorAuthoredCandidateContent =
+        args.priorAuthoredCandidateContent === undefined
+          ? undefined
+          : normalizeAuthoredContent(args.priorAuthoredCandidateContent);
       let staleBodySave: "stale_builder_image" | "stale_empty_body" | undefined;
       // An outside write proves freshness with its base. Keeping the stored
       // body for it would answer its dropped text as a save.
@@ -1304,7 +1332,7 @@ const updateDocumentAction = defineAction({
               measurement.outcome = "replayed";
               const receipt = readBrowserSaveAttempt(
                 stored,
-                browserSavePayload,
+                acceptedBrowserSavePayloads,
               );
               if ("kind" in receipt) {
                 preservationRequired = {
@@ -1639,18 +1667,33 @@ const updateDocumentAction = defineAction({
               afterRevision: authoredBase.revision,
               throughRevision: historyBefore.bodyRevision,
             });
+            const incomingIntent = {
+              writerId: `browser:${(requestUserEmail as string).toLowerCase()}:${args.editorSessionId}`,
+              operationId: `${args.editorSessionId}:${args.editorEditGeneration}`,
+              ...(args.editorEditGeneration === undefined
+                ? {}
+                : { generation: args.editorEditGeneration }),
+              authoredBaseRevision: authoredBase.revision,
+            };
+            const priorSameWriterCandidate = verifyPriorSameWriterCandidate({
+              priorIntents,
+              incoming: incomingIntent,
+              currentRevision: historyBefore.bodyRevision,
+              priorCandidateContent: priorAuthoredCandidateContent,
+              priorCandidateHash:
+                priorAuthoredCandidateContent === undefined
+                  ? undefined
+                  : documentContentHash(priorAuthoredCandidateContent),
+              priorEditGeneration: args.priorAuthoredEditGeneration,
+            });
             const resolved = mergeDocumentBodyIntents({
               authoredBaseContent: args.authoredBaseContent as string,
               authoredCandidateContent,
               currentContent: historyBefore.content,
               currentRevision: historyBefore.bodyRevision,
-              incoming: {
-                writerId: `browser:${(requestUserEmail as string).toLowerCase()}:${args.editorSessionId}`,
-                operationId: `${args.editorSessionId}:${args.editorEditGeneration}`,
-                generation: args.editorEditGeneration,
-                authoredBaseRevision: authoredBase.revision,
-              },
+              incoming: incomingIntent,
               priorIntents,
+              ...(priorSameWriterCandidate ? { priorSameWriterCandidate } : {}),
             });
             if (resolved.status === "preservation-required") {
               await preserveUnmergedContent(
@@ -2034,7 +2077,10 @@ const updateDocumentAction = defineAction({
               attemptId: args.browserSaveAttemptId,
             });
             if (!stored) throw error;
-            const receipt = readBrowserSaveAttempt(stored, browserSavePayload);
+            const receipt = readBrowserSaveAttempt(
+              stored,
+              acceptedBrowserSavePayloads,
+            );
             measurement.outcome = "replayed";
             measurement.history_effect = "none";
             measurement.stale_base = "unknown";

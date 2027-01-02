@@ -2923,6 +2923,207 @@ describe("typing past a merged agent edit while the first save is in flight", ()
       localDraft: full,
     });
   });
+
+  it("falls back to keepalive without priorAuthored fields and a fresh attempt ID when the prior copy exceeds 48 KB", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    const rev0 = "Alpha paragraph.\nDelta paragraph.";
+    const save1Text = "Alpha paragraph.\nDelta paragraph. first";
+    const save2Text = "Alpha paragraph.\nDelta paragraph. first second";
+    fixture.page = {
+      ...mounted(fixture.page),
+      content: rev0,
+      revision: "body:0:sha256:rev0",
+      bodyRevision: 0,
+      updatedAt: "2026-10-19T12:00:00.000Z",
+    };
+    await act(async () => renderEditor());
+
+    // First save merges an agent edit in Alpha, leaving authoredBase held at rev0
+    // while recording lastAcceptedAuthoredIntentRef for save1Text.
+    const savedRev2 = {
+      ...mounted(fixture.page),
+      content: "Alpha paragraph. agent\nDelta paragraph. first",
+      revision: "body:2:sha256:rev2",
+      bodyRevision: 2,
+      updatedAt: "2026-10-19T12:00:02.000Z",
+      bodyIntentOutcome: { status: "applied" as const },
+    };
+    fixture.save.mockImplementationOnce(async () => {
+      fixture.page = savedRev2;
+      return savedRev2;
+    });
+    act(() => mounted(fixture.editor).onChange(save1Text));
+    await act(async () => vi.advanceTimersByTimeAsync(600));
+    await act(async () => renderEditor());
+
+    // Queue a second edit (which attaches priorAuthoredCandidateContent), then
+    // trigger pagehide while keepalive rejects the larger payload with body-too-large.
+    fixture.keepalive
+      .mockReturnValueOnce({
+        accepted: false,
+        bodyBytes: 53_530,
+        reason: "body-too-large",
+        completion: null,
+      })
+      .mockReturnValueOnce({
+        accepted: true,
+        bodyBytes: 42_931,
+        completion: Promise.resolve({}),
+      });
+    act(() => mounted(fixture.editor).onChange(save2Text));
+    act(() => {
+      window.dispatchEvent(new Event("pagehide"));
+    });
+
+    expect(fixture.keepalive).toHaveBeenCalledTimes(2);
+    const firstPayload = fixture.keepalive.mock.calls[0]?.[1] as Record<
+      string,
+      unknown
+    >;
+    const secondPayload = fixture.keepalive.mock.calls[1]?.[1] as Record<
+      string,
+      unknown
+    >;
+    expect(firstPayload.priorAuthoredCandidateContent).toBe(save1Text);
+    expect(firstPayload.priorAuthoredEditGeneration).toBeDefined();
+    expect(secondPayload.priorAuthoredCandidateContent).toBeUndefined();
+    expect(secondPayload.priorAuthoredEditGeneration).toBeUndefined();
+    expect(secondPayload.browserSaveAttemptId).toBeTruthy();
+    expect(secondPayload.browserSaveAttemptId).not.toBe(
+      firstPayload.browserSaveAttemptId,
+    );
+  });
+
+  it("fetches the fresh server revision instead of dropping a retyped word after a remote Yjs deletion", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    const body6 = "Alpha paragraph.\nDelta paragraph. B6x";
+    const body7 = "Alpha paragraph.\nDelta paragraph.";
+    const retyped = "Alpha paragraph.\nDelta paragraph. B6x B8x";
+    fixture.page = {
+      ...mounted(fixture.page),
+      content: body6,
+      revision: "body:6:sha256:rev6",
+      bodyRevision: 6,
+      updatedAt: "2026-10-19T12:00:06.000Z",
+    };
+    await act(async () => renderEditor());
+
+    // Tab A deleted B6x in Yjs and saved body:7, while Tab B hasn't polled body:7 yet.
+    act(() => mounted(fixture.editor).onRemoteSnapshotChange?.(body7));
+    fixture.callAction.mockImplementation(async (name: string) => {
+      if (name === "get-document") {
+        return {
+          ...mounted(fixture.page),
+          content: body7,
+          revision: "body:7:sha256:rev7",
+          bodyRevision: 7,
+          updatedAt: "2026-10-19T12:00:07.000Z",
+        };
+      }
+      return undefined;
+    });
+    fixture.save.mockResolvedValueOnce({
+      ...mounted(fixture.page),
+      content: retyped,
+      revision: "body:8:sha256:rev8",
+      bodyRevision: 8,
+      updatedAt: "2026-10-19T12:00:08.000Z",
+      bodyIntentOutcome: { status: "applied" },
+    });
+
+    act(() => mounted(fixture.editor).onChange(retyped));
+    await act(async () => vi.advanceTimersByTimeAsync(600));
+
+    expect(fixture.save).toHaveBeenCalledTimes(1);
+    expect(fixture.save.mock.calls[0]?.[0]).toMatchObject({
+      content: retyped,
+      baseRevision: "body:7:sha256:rev7",
+      authoredBaseRevision: "body:7:sha256:rev7",
+      authoredBaseContent: body7,
+    });
+  });
+
+  it("keeps a peer's deletion deleted when this tab edits another paragraph after seeing the deletion", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    const body6 = "Alpha paragraph.\nDelta paragraph. B6x";
+    const body7 = "Alpha paragraph.\nDelta paragraph.";
+    const editedAlpha = "Alpha paragraph. more\nDelta paragraph.";
+    fixture.page = {
+      ...mounted(fixture.page),
+      content: body6,
+      revision: "body:6:sha256:rev6",
+      bodyRevision: 6,
+      updatedAt: "2026-10-19T12:00:06.000Z",
+    };
+    await act(async () => renderEditor());
+
+    act(() => mounted(fixture.editor).onRemoteSnapshotChange?.(body7));
+    fixture.callAction.mockImplementation(async (name: string) => {
+      if (name === "get-document") {
+        return {
+          ...mounted(fixture.page),
+          content: body7,
+          revision: "body:7:sha256:rev7",
+          bodyRevision: 7,
+          updatedAt: "2026-10-19T12:00:07.000Z",
+        };
+      }
+      return undefined;
+    });
+    fixture.save.mockResolvedValueOnce({
+      ...mounted(fixture.page),
+      content: editedAlpha,
+      revision: "body:8:sha256:rev8",
+      bodyRevision: 8,
+      updatedAt: "2026-10-19T12:00:08.000Z",
+      bodyIntentOutcome: { status: "applied" },
+    });
+
+    act(() => mounted(fixture.editor).onChange(editedAlpha));
+    await act(async () => vi.advanceTimersByTimeAsync(600));
+
+    expect(fixture.save).toHaveBeenCalledTimes(1);
+    expect(fixture.save.mock.calls[0]?.[0]).toMatchObject({
+      content: editedAlpha,
+      baseRevision: "body:7:sha256:rev7",
+      authoredBaseRevision: "body:7:sha256:rev7",
+    });
+    expect(
+      (fixture.save.mock.calls[0]?.[0] as { content: string }).content,
+    ).not.toContain("B6x");
+  });
+
+  it("keeps the journal entry unconfirmed when a 200 answer lacks words this tab typed", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    const body6 = "Alpha paragraph.\nDelta paragraph.";
+    const typed = "Alpha paragraph.\nDelta paragraph. B6x B8x";
+    const missingB6x = "Alpha paragraph.\nDelta paragraph. B8x";
+    fixture.page = {
+      ...mounted(fixture.page),
+      content: body6,
+      revision: "body:6:sha256:rev6",
+      bodyRevision: 6,
+      updatedAt: "2026-10-19T12:00:06.000Z",
+    };
+    await act(async () => renderEditor());
+
+    fixture.save.mockResolvedValueOnce({
+      ...mounted(fixture.page),
+      content: missingB6x,
+      revision: "body:8:sha256:rev8",
+      bodyRevision: 8,
+      updatedAt: "2026-10-19T12:00:08.000Z",
+      bodyIntentOutcome: { status: "applied" },
+    });
+
+    act(() => mounted(fixture.editor).onChange(typed));
+    await act(async () => vi.advanceTimersByTimeAsync(600));
+
+    const journalKeys = Object.keys(localStorage).filter((key) =>
+      key.startsWith("content-page-draft-journal-v1:"),
+    );
+    expect(journalKeys.length).toBe(1);
+  });
 });
 
 it("keeps the Page's own save time when an agent writes its linked file", async () => {

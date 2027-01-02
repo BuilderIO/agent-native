@@ -2624,6 +2624,52 @@ describe("document editor layout", () => {
       adoptOwnConfirmedBases(pending, "Intro first", ownBase)
         .equivalentSaveAttemptIds,
     ).toEqual(["keepalive-attempt"]);
+
+    // A prior accepted save on a different base is never attached.
+    expect(
+      adoptOwnConfirmedBases(pending, "Intro first second", () => null, {
+        baseRevision: "body:46",
+        editGeneration: 1,
+        candidateContent: "Intro first",
+      }),
+    ).toBe(pending);
+
+    // When the authored base stays held (e.g. server merged an agent edit),
+    // adoptOwnConfirmedBases attaches the last accepted candidate on that same
+    // base; when the base advances to ownIntentBase, it omits priorCandidateContent.
+    const withPrior = adoptOwnConfirmedBases(
+      pending,
+      "Intro first second",
+      () => null,
+      {
+        baseRevision: "body:47",
+        editGeneration: 1,
+        candidateContent: "Intro first",
+      },
+    );
+    expect(withPrior.authoredContentIntent).toEqual({
+      ...pending.authoredContentIntent,
+      priorCandidateContent: "Intro first",
+      priorEditGeneration: 1,
+    });
+    expect(withPrior.saveAttemptId).not.toBe("keepalive-attempt");
+    expect(withPrior.equivalentSaveAttemptIds).toEqual(["keepalive-attempt"]);
+
+    const advanced = adoptOwnConfirmedBases(
+      withPrior,
+      "Intro first second",
+      ownBase,
+      {
+        baseRevision: "body:47",
+        editGeneration: 1,
+        candidateContent: "Intro first",
+      },
+    );
+    expect(advanced.authoredContentIntent?.baseRevision).toBe("body:48");
+    expect(
+      advanced.authoredContentIntent?.priorCandidateContent,
+    ).toBeUndefined();
+    expect(advanced.authoredContentIntent?.priorEditGeneration).toBeUndefined();
   });
 
   it("rebases across a chain of this editor's earlier saves", () => {

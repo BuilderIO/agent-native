@@ -341,6 +341,8 @@ describe("Page draft journal", () => {
       authoredBaseRevision: "authored-base-revision",
       authoredBaseContent: "authored base",
       authoredCandidateContent: "authored candidate",
+      priorAuthoredCandidateContent: "prior authored candidate",
+      priorAuthoredEditGeneration: 0,
       saveAttemptId: "save-attempt",
       priorSaveAttemptIds: ["prior-attempt"],
       equivalentSaveAttemptIds: ["equivalent-attempt"],

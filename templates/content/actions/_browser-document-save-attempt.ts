@@ -60,9 +60,18 @@ export async function findBrowserSaveAttempt(args: {
 
 export function readBrowserSaveAttempt(
   stored: typeof schema.documentBrowserSaveAttempts.$inferSelect,
-  payloadDigest?: string,
+  payloadDigest?: string | readonly string[],
 ): BrowserSaveAttemptResult {
-  if (payloadDigest && stored.payloadDigest !== payloadDigest) {
+  const acceptedDigests =
+    typeof payloadDigest === "string"
+      ? [payloadDigest]
+      : payloadDigest
+        ? [...payloadDigest]
+        : [];
+  if (
+    acceptedDigests.length > 0 &&
+    !acceptedDigests.includes(stored.payloadDigest)
+  ) {
     throw new ActionContractError(
       "This browser save attempt ID was already used for a different payload.",
       { errorCode: "BROWSER_SAVE_ATTEMPT_REUSED", statusCode: 409 },
