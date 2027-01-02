@@ -3769,8 +3769,8 @@
       "t": "**Ve cada archivo modificado de un pull request o rama como un mapa de mosaicos por carpeta**, donde los cambios más grandes ocupan más espacio."
     },
     "mod:rscode-pr-map:howTo": {
-      "h": "414527c489ac",
-      "t": "Pulsa Control+Command+M (o ejecuta Pull Request Map: Open Comparison), elige un rango de Git o una URL pública de PR en GitHub y haz clic en cualquier mosaico."
+      "h": "cc44c17d1949",
+      "t": "Abre un proyecto de confianza en RSCode. Pulsa Control+Command+M (o ejecuta Pull Request Map: Open Comparison), elige un rango de Git o una URL pública de PR en GitHub y haz clic en cualquier mosaico."
     },
     "mod:rscode-pr-map:points.0": {
       "h": "455e729c56da",
@@ -3789,8 +3789,8 @@
       "t": "**Lee una pila de commits o ramas como un único diff combinado y separa cualquier capa por separado** para ver exactamente qué cambió ese paso."
     },
     "mod:rscode-peel-stack:howTo": {
-      "h": "08f7ef594733",
-      "t": "Pulsa Control+Command+K (o ejecuta Peel the Stack: Open Stack), elige un rango de commits o una cadena de ramas y recorre las capas numeradas."
+      "h": "dc0fa9aea3cc",
+      "t": "Abre un proyecto de confianza en RSCode. Pulsa Control+Command+K (o ejecuta Peel the Stack: Open Stack), elige un rango de commits o una cadena de ramas y recorre las capas numeradas."
     },
     "mod:rscode-peel-stack:points.0": {
       "h": "a6467624e5e0",

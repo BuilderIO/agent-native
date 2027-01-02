@@ -166,6 +166,9 @@ export function validateRSCodeEditableFile(
   file: string,
   content: string,
 ): void {
+  if (file !== "settings.json" && file !== "keybindings.json") {
+    throw new Error(`Unsupported RSCode editable file: ${file}`);
+  }
   const trimmed = content.trim();
   if (!trimmed) return;
   let parsed: unknown;
@@ -185,12 +188,8 @@ export function validateRSCodeEditableFile(
     ) {
       throw new Error("RSCode settings.json must be a JSON object.");
     }
-  } else if (file === "keybindings.json") {
-    if (!Array.isArray(parsed)) {
-      throw new Error("RSCode keybindings.json must be a JSON array.");
-    }
-  } else {
-    throw new Error(`Unsupported RSCode editable file: ${file}`);
+  } else if (!Array.isArray(parsed)) {
+    throw new Error("RSCode keybindings.json must be a JSON array.");
   }
 }
 
@@ -213,30 +212,30 @@ async function syncManagedExtension(
     if (error.code !== "ENOENT") throw error;
     return undefined;
   };
+  const root = await NodeFSP.lstat(extensionsDir).catch(missing);
+  if (!root && !enabled) return;
+  if (!root?.isDirectory())
+    throw new Error("Invalid RSCode extensions directory.");
+  const index = await NodeFSP.lstat(indexPath).catch(missing);
+  if (index && !index.isFile())
+    throw new Error("Invalid RSCode extensions.json file.");
   const existing = await NodeFSP.lstat(extDir).catch(missing);
-  if (!enabled && !existing) {
-    // Still prune any stale entry in extensions.json if present.
-    const raw = await NodeFSP.readFile(indexPath, "utf8").catch(missing);
-    if (!raw) return;
-    const entries: unknown = JSON.parse(raw);
-    if (!Array.isArray(entries)) return;
-    const next = entries.filter(
-      (entry) =>
-        !(
-          typeof entry === "object" &&
-          entry !== null &&
-          (entry as { relativeLocation?: unknown }).relativeLocation === ext.id
-        ),
-    );
-    if (next.length !== entries.length) {
-      await atomicWriteFile(indexPath, JSON.stringify(next, null, 2) + "\n");
-    }
-    return;
-  }
   if (existing && (existing.isSymbolicLink() || !existing.isDirectory())) {
     throw new Error(`Invalid RSCode extension directory: ${ext.id}`);
   }
 
+  // A folder name alone does not grant ownership of an existing extension.
+  const marker = NodePath.join(extDir, ".agent-native-managed");
+  if (existing) {
+    const owned = await NodeFSP.lstat(marker).catch(missing);
+    if (
+      !owned?.isFile() ||
+      (await NodeFSP.readFile(marker, "utf8")) !== ext.id
+    ) {
+      if (!enabled) return;
+      throw new Error(`An unmanaged extension already occupies ${ext.id}.`);
+    }
+  }
   const rawIndex = await NodeFSP.readFile(indexPath, "utf8").catch(missing);
   let entries: unknown[] = [];
   if (rawIndex !== undefined) {
@@ -248,7 +247,10 @@ async function syncManagedExtension(
   }
 
   if (enabled) {
-    if (!existing) await NodeFSP.mkdir(extDir, { mode: 0o700 });
+    if (!existing) {
+      await NodeFSP.mkdir(extDir, { mode: 0o700 });
+      await atomicWriteFile(marker, ext.id);
+    }
     await atomicWriteFile(
       NodePath.join(extDir, "package.json"),
       JSON.stringify(ext.manifest, null, 2) + "\n",
@@ -281,7 +283,11 @@ async function syncManagedExtension(
   }
 
   if (!enabled && existing) {
-    for (const file of ["package.json", "extension.js"]) {
+    for (const file of [
+      "package.json",
+      "extension.js",
+      ".agent-native-managed",
+    ]) {
       await NodeFSP.rm(NodePath.join(extDir, file), { force: true });
     }
     await NodeFSP.rmdir(extDir).catch((error: NodeJS.ErrnoException) => {
@@ -300,8 +306,8 @@ export async function syncRSCodeProfile(
   const extDir = rscodeExtensionsDir(profileDir);
   const sharedDir = NodePath.join(profileDir, "shared");
   await ensureRealDirectory(profileDir, "RSCode profile");
+  await ensureRealDirectory(udDir, "RSCode user data");
   await Promise.all([
-    ensureRealDirectory(udDir, "RSCode user data"),
     ensureRealDirectory(userDir, "RSCode User config"),
     ensureRealDirectory(extDir, "RSCode extensions"),
     ensureRealDirectory(sharedDir, "RSCode shared data"),
@@ -314,6 +320,8 @@ export async function syncRSCodeProfile(
       throw error;
     },
   );
+  if (hasSettings && !hasSettings.isFile())
+    throw new Error("Invalid RSCode settings file.");
   if (!hasSettings) {
     await atomicWriteFile(
       settingsPath,
@@ -340,6 +348,14 @@ export async function cleanupRSCodeProfile(
   state: NativeExternalStoredState,
 ): Promise<NativeExternalProfileCleanupResult> {
   const errors: string[] = [];
+  const profile = await NodeFSP.lstat(profileDir).catch(
+    (error: NodeJS.ErrnoException) => {
+      if (error.code !== "ENOENT") throw error;
+      return undefined;
+    },
+  );
+  if (profile && !profile.isDirectory())
+    return { state, errors: ["Invalid RSCode profile directory."] };
   const extDir = rscodeExtensionsDir(profileDir);
   for (const ext of RSCODE_MANAGED_EXTENSIONS) {
     try {

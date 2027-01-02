@@ -3769,8 +3769,8 @@
       "t": "**Pull Request या ब्रांच की हर बदली हुई फ़ाइल को फ़ोल्डर-समूहित ट्रीमैप में देखें**, जहाँ बड़े बदलाव बड़ी टाइल्स के रूप में दिखते हैं।"
     },
     "mod:rscode-pr-map:howTo": {
-      "h": "414527c489ac",
-      "t": "Control+Command+M दबाएं (या Pull Request Map: Open Comparison चलाएं), Git रेंज या पब्लिक GitHub PR URL चुनें और किसी भी टाइल पर क्लिक करें।"
+      "h": "cc44c17d1949",
+      "t": "RSCode में कोई भरोसेमंद प्रोजेक्ट खोलें। Control+Command+M दबाएं (या Pull Request Map: Open Comparison चलाएं), Git रेंज या पब्लिक GitHub PR URL चुनें और किसी भी टाइल पर क्लिक करें।"
     },
     "mod:rscode-pr-map:points.0": {
       "h": "455e729c56da",
@@ -3789,8 +3789,8 @@
       "t": "**कमिट या ब्रांच स्टैक को एक संयुक्त diff के रूप में पढ़ें, फिर किसी भी परत को अलग करके** उस चरण के सटीक बदलाव देखें।"
     },
     "mod:rscode-peel-stack:howTo": {
-      "h": "08f7ef594733",
-      "t": "Control+Command+K दबाएं (या Peel the Stack: Open Stack चलाएं), कमिट रेंज या कॉमा से अलग ब्रांच सूची चुनें और नंबर वाली परतों को स्क्रॉल करें।"
+      "h": "dc0fa9aea3cc",
+      "t": "RSCode में कोई भरोसेमंद प्रोजेक्ट खोलें। Control+Command+K दबाएं (या Peel the Stack: Open Stack चलाएं), कमिट रेंज या कॉमा से अलग ब्रांच सूची चुनें और नंबर वाली परतों को स्क्रॉल करें।"
     },
     "mod:rscode-peel-stack:points.0": {
       "h": "a6467624e5e0",

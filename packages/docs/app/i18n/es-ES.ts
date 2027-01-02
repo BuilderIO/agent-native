@@ -767,13 +767,13 @@ const esES = {
       },
       "rscode-pr-map": {
         "task": "Revisar un pull request o rama como un mapa visual",
-        "workflow": "Pulsa ⌃⌘M (o ejecuta Pull Request Map: Open Comparison) y elige un rango de Git local, los cambios del árbol de trabajo o una URL pública de GitHub. Haz clic en cualquier mosaico para abrir el diff nativo en RSCode y marca archivos revisados con ⌥⌘R.",
+        "workflow": "Abre un proyecto de confianza en RSCode. Pulsa ⌃⌘M (o ejecuta Pull Request Map: Open Comparison) y elige un rango de Git local, los cambios del árbol de trabajo o una URL pública de GitHub. Haz clic en cualquier mosaico para abrir el diff nativo en RSCode y marca archivos revisados con ⌥⌘R.",
         "alt": "Mapa de Pull Request en RSCode con archivos TypeScript agrupados por carpeta, recuentos de líneas y notas locales.",
         "detailAlt": "Mapa de Pull Request en modo claro dentro de RSCode con mosaicos por carpeta e inspector lateral."
       },
       "rscode-peel-stack": {
         "task": "Inspeccionar una pila de commits o ramas capa por capa",
-        "workflow": "Pulsa ⌃⌘K (o ejecuta Peel the Stack: Open Stack) y elige un rango de commits o una cadena de ramas. Empieza en All para ver el diff combinado y usa las flechas arriba y abajo para aislar cualquier capa.",
+        "workflow": "Abre un proyecto de confianza en RSCode. Pulsa ⌃⌘K (o ejecuta Peel the Stack: Open Stack) y elige un rango de commits o una cadena de ramas. Empieza en All para ver el diff combinado y usa las flechas arriba y abajo para aislar cualquier capa.",
         "alt": "Desplegar la pila en RSCode con la capa 2 seleccionada y un aviso de edición posterior en la capa 3.",
         "detailAlt": "Desplegar la pila en modo claro dentro de RSCode con capas numeradas a la izquierda y fragmentos de diff a la derecha."
       },

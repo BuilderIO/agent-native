@@ -710,13 +710,13 @@ const zhCN = {
       },
       "rscode-pr-map": {
         "task": "以可视化地图审查 Pull Request 或分支改动",
-        "workflow": "按 ⌃⌘M（或运行 Pull Request Map: Open Comparison），选择本地 Git 范围、工作区改动或公开 GitHub PR 链接。点击任意区块即可打开 RSCode 原生 diff，按 ⌥⌘R 标记已审查。",
+        "workflow": "在 RSCode 中打开受信任的项目。按 ⌃⌘M（或运行 Pull Request Map: Open Comparison），选择本地 Git 范围、工作区改动或公开 GitHub PR 链接。点击任意区块即可打开 RSCode 原生 diff，按 ⌥⌘R 标记已审查。",
         "alt": "RSCode 中的 Pull Request 地图，按文件夹分块展示改动较大的 TypeScript 文件、增删行数和本地审查备注。",
         "detailAlt": "RSCode 浅色主题下的 Pull Request 地图，展示文件夹区块、代码片段与右侧文件检查器。"
       },
       "rscode-peel-stack": {
         "task": "逐层查看提交或分支堆栈",
-        "workflow": "按 ⌃⌘K（或运行 Peel the Stack: Open Stack）并选择提交范围或分支链。先在 All 查看合并后的总 diff，再用上下方向键逐层剥离单次提交并打开原生 diff。",
+        "workflow": "在 RSCode 中打开受信任的项目。按 ⌃⌘K（或运行 Peel the Stack: Open Stack）并选择提交范围或分支链。先在 All 查看合并后的总 diff，再用上下方向键逐层剥离单次提交并打开原生 diff。",
         "alt": "RSCode 中的逐层拆看堆栈，左侧编号条选中第 2 层，invoice.ts 上标有后续第 3 层修改提示。",
         "detailAlt": "RSCode 浅色主题下的逐层拆看堆栈，左侧为编号层列表，右侧为差异代码块预览。"
       },

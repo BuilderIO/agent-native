@@ -708,13 +708,13 @@ const messages = {
       },
       "rscode-pr-map": {
         "task": "以視覺化地圖檢閱 Pull Request 或分支變更",
-        "workflow": "按下 ⌃⌘M（或執行 Pull Request Map: Open Comparison），選擇本機 Git 範圍、工作目錄變更或公開 GitHub PR 網址。點擊任一方塊即可開啟 RSCode 原生 diff，按 ⌥⌘R 標記已檢閱。",
+        "workflow": "在 RSCode 中開啟受信任的專案。按下 ⌃⌘M（或執行 Pull Request Map: Open Comparison），選擇本機 Git 範圍、工作目錄變更或公開 GitHub PR 網址。點擊任一方塊即可開啟 RSCode 原生 diff，按 ⌥⌘R 標記已檢閱。",
         "alt": "RSCode 中的 Pull Request 地圖，依資料夾分塊顯示變動的 TypeScript 檔案、行數統計與本機備註。",
         "detailAlt": "RSCode 淺色主題下的 Pull Request 地圖，顯示資料夾區塊、差異片段與右側檔案檢視器。"
       },
       "rscode-peel-stack": {
         "task": "逐層檢視提交或分支堆疊",
-        "workflow": "按下 ⌃⌘K（或執行 Peel the Stack: Open Stack）並選擇提交範圍或分支鏈。先在 All 查看合併後的 diff，再用上下鍵逐層檢視單一提交並開啟原生 diff。",
+        "workflow": "在 RSCode 中開啟受信任的專案。按下 ⌃⌘K（或執行 Peel the Stack: Open Stack）並選擇提交範圍或分支鏈。先在 All 查看合併後的 diff，再用上下鍵逐層檢視單一提交並開啟原生 diff。",
         "alt": "RSCode 中的逐層拆看堆疊，左側編號條選取第 2 層，invoice.ts 上標示第 3 層再次修改。",
         "detailAlt": "RSCode 淺色主題下的逐層拆看堆疊，左側為編號層列表，右側為差異區塊預覽。"
       },

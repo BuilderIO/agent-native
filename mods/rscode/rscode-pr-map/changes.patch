@@ -11,7 +11,7 @@ new file mode 100644
 +  "version": "1.0.0",
 +  "engines": { "vscode": "^1.90.0" },
 +  "main": "./extension.js",
-+  "capabilities": { "untrustedWorkspaces": { "supported": true } },
++  "capabilities": { "untrustedWorkspaces": { "supported": false } },
 +  "activationEvents": [
 +    "onCommand:rscodePrMap.open",
 +    "onCommand:rscodePrMap.toggleReviewed",

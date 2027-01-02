@@ -769,13 +769,13 @@ const frFR = {
       },
       "rscode-pr-map": {
         "task": "Relire une pull request ou une branche sous forme de carte",
-        "workflow": "Appuyez sur ⌃⌘M (ou lancez Pull Request Map: Open Comparison) et choisissez une plage Git locale, vos modifications en cours ou une URL de pull request GitHub publique. Cliquez sur une tuile pour ouvrir le diff natif de RSCode et marquez-la relue avec ⌥⌘R.",
+        "workflow": "Ouvrez un projet de confiance dans RSCode. Appuyez sur ⌃⌘M (ou lancez Pull Request Map: Open Comparison) et choisissez une plage Git locale, vos modifications en cours ou une URL de pull request GitHub publique. Cliquez sur une tuile pour ouvrir le diff natif de RSCode et marquez-la relue avec ⌥⌘R.",
         "alt": "Carte de Pull Request dans RSCode affichant les fichiers TypeScript modifiés groupés par dossier avec compteurs de lignes et notes locales.",
         "detailAlt": "Carte de Pull Request en thème clair dans RSCode avec tuiles par dossier et panneau d’inspection."
       },
       "rscode-peel-stack": {
         "task": "Examiner une pile de commits couche par couche",
-        "workflow": "Appuyez sur ⌃⌘K (ou lancez Peel the Stack: Open Stack) et choisissez une plage de commits ou une chaîne de branches. Commencez sur All pour le diff combiné, puis utilisez les flèches haut et bas pour isoler chaque couche.",
+        "workflow": "Ouvrez un projet de confiance dans RSCode. Appuyez sur ⌃⌘K (ou lancez Peel the Stack: Open Stack) et choisissez une plage de commits ou une chaîne de branches. Commencez sur All pour le diff combiné, puis utilisez les flèches haut et bas pour isoler chaque couche.",
         "alt": "Effeuiller la pile dans RSCode avec la couche 2 sélectionnée dans la bande numérotée et un badge indiquant une retouche en couche 3.",
         "detailAlt": "Effeuiller la pile en thème clair dans RSCode avec couches numérotées à gauche et aperçus de diff à droite."
       },

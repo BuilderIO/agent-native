@@ -753,13 +753,13 @@ const koKR = {
       },
       "rscode-pr-map": {
         "task": "풀 리퀘스트나 브랜치를 시각적 맵으로 리뷰하기",
-        "workflow": "⌃⌘M을 누르거나 Pull Request Map: Open Comparison을 실행해 로컬 Git 범위, 작업 트리 변경 사항 또는 공개 GitHub PR URL을 선택하세요. 타일을 클릭하면 RSCode 네이티브 diff가 열리고 ⌥⌘R로 리뷰 완료 표시를 할 수 있습니다.",
+        "workflow": "RSCode에서 신뢰할 수 있는 프로젝트를 여세요. ⌃⌘M을 누르거나 Pull Request Map: Open Comparison을 실행해 로컬 Git 범위, 작업 트리 변경 사항 또는 공개 GitHub PR URL을 선택하세요. 타일을 클릭하면 RSCode 네이티브 diff가 열리고 ⌥⌘R로 리뷰 완료 표시를 할 수 있습니다.",
         "alt": "RSCode의 Pull Request 맵. 변경된 TypeScript 파일들이 폴더별 트리맵 타일과 로컬 메모로 표시됨.",
         "detailAlt": "RSCode 라이트 테마에서 폴더 타일과 오른쪽 파일 인스펙터를 보여주는 Pull Request 맵."
       },
       "rscode-peel-stack": {
         "task": "커밋 또는 브랜치 스택을 레이어별로 확인하기",
-        "workflow": "⌃⌘K를 누르거나 Peel the Stack: Open Stack을 실행해 커밋 범위나 브랜치 목록을 선택하세요. All에서 전체 diff를 보고 위/아래 화살표로 개별 레이어를 바로 전환할 수 있습니다.",
+        "workflow": "RSCode에서 신뢰할 수 있는 프로젝트를 여세요. ⌃⌘K를 누르거나 Peel the Stack: Open Stack을 실행해 커밋 범위나 브랜치 목록을 선택하세요. All에서 전체 diff를 보고 위/아래 화살표로 개별 레이어를 바로 전환할 수 있습니다.",
         "alt": "RSCode의 스택 레이어 보기. 왼쪽 번호 스트립에서 레이어 2가 선택되고 invoice.ts에 레이어 3 재편집 배지가 표시됨.",
         "detailAlt": "RSCode 라이트 테마의 스택 레이어 보기. 왼쪽에 번호 레이어, 오른쪽에 인라인 diff 미리보기가 표시됨."
       },

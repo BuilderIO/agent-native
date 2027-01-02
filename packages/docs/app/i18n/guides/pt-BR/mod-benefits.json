@@ -3769,8 +3769,8 @@
       "t": "**Veja cada arquivo alterado de um pull request ou branch em um mapa por pasta**, com blocos maiores para mudanças maiores."
     },
     "mod:rscode-pr-map:howTo": {
-      "h": "414527c489ac",
-      "t": "Pressione Control+Command+M (ou execute Pull Request Map: Open Comparison), escolha um intervalo Git ou uma URL pública de PR e clique em um bloco."
+      "h": "cc44c17d1949",
+      "t": "Abra um projeto confiável no RSCode. Pressione Control+Command+M (ou execute Pull Request Map: Open Comparison), escolha um intervalo Git ou uma URL pública de PR e clique em um bloco."
     },
     "mod:rscode-pr-map:points.0": {
       "h": "455e729c56da",
@@ -3789,8 +3789,8 @@
       "t": "**Leia uma pilha de commits ou branches como um único diff combinado e destaque qualquer camada isoladamente** para ver o que aquele passo mudou."
     },
     "mod:rscode-peel-stack:howTo": {
-      "h": "08f7ef594733",
-      "t": "Pressione Control+Command+K (ou execute Peel the Stack: Open Stack), escolha um intervalo de commits ou cadeia de branches e navegue pelas camadas numeradas."
+      "h": "dc0fa9aea3cc",
+      "t": "Abra um projeto confiável no RSCode. Pressione Control+Command+K (ou execute Peel the Stack: Open Stack), escolha um intervalo de commits ou cadeia de branches e navegue pelas camadas numeradas."
     },
     "mod:rscode-peel-stack:points.0": {
       "h": "a6467624e5e0",

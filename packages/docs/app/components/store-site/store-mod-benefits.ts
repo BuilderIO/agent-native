@@ -899,7 +899,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Reviewed marks and local notes stay inside your isolated RSCode profile and never post to GitHub.",
     ],
     howTo:
-      "Press Control+Command+M (or run Pull Request Map: Open Comparison), choose a local Git range, working tree changes or a public GitHub pull request URL, and click any tile to open its diff.",
+      "Open a trusted project in RSCode. Press Control+Command+M (or run Pull Request Map: Open Comparison), choose a local Git range, working tree changes or a public GitHub pull request URL, and click any tile to open its diff.",
   },
   "rscode-peel-stack": {
     intro:
@@ -910,7 +910,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Click any file to open its native RSCode diff for that exact layer or for the combined stack, and press Esc to return to All.",
     ],
     howTo:
-      "Press Control+Command+K (or run Peel the Stack: Open Stack), pick a commit range or comma-separated branch chain, and scrub through the numbered layers.",
+      "Open a trusted project in RSCode. Press Control+Command+K (or run Peel the Stack: Open Stack), pick a commit range or comma-separated branch chain, and scrub through the numbered layers.",
   },
   "code-server-modern-workbench": {
     intro:

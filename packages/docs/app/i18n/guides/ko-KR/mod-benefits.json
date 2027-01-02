@@ -3769,8 +3769,8 @@
       "t": "**풀 리퀘스트나 브랜치의 모든 변경 파일을 폴더별 트리맵으로 한눈에 파악**하고, 변경 폭이 큰 파일일수록 더 큰 타일로 확인합니다."
     },
     "mod:rscode-pr-map:howTo": {
-      "h": "414527c489ac",
-      "t": "Control+Command+M을 누르거나 Pull Request Map: Open Comparison을 실행해 Git 범위나 공개 GitHub PR URL을 선택한 뒤 타일을 클릭하세요."
+      "h": "cc44c17d1949",
+      "t": "RSCode에서 신뢰할 수 있는 프로젝트를 여세요. Control+Command+M을 누르거나 Pull Request Map: Open Comparison을 실행해 Git 범위나 공개 GitHub PR URL을 선택한 뒤 타일을 클릭하세요."
     },
     "mod:rscode-pr-map:points.0": {
       "h": "455e729c56da",
@@ -3789,8 +3789,8 @@
       "t": "**여러 커밋이나 브랜치 스택을 하나의 통합 diff로 읽고, 원하는 레이어만 따로 분리해** 각 단계의 변경 사항을 확인합니다."
     },
     "mod:rscode-peel-stack:howTo": {
-      "h": "08f7ef594733",
-      "t": "Control+Command+K를 누르거나 Peel the Stack: Open Stack을 실행해 커밋 범위나 브랜치 목록을 선택하고 번호 레이어를 탐색하세요."
+      "h": "dc0fa9aea3cc",
+      "t": "RSCode에서 신뢰할 수 있는 프로젝트를 여세요. Control+Command+K를 누르거나 Peel the Stack: Open Stack을 실행해 커밋 범위나 브랜치 목록을 선택하고 번호 레이어를 탐색하세요."
     },
     "mod:rscode-peel-stack:points.0": {
       "h": "a6467624e5e0",

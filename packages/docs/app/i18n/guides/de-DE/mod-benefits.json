@@ -3769,8 +3769,8 @@
       "t": "**Sehen Sie jede geänderte Datei eines Pull Requests oder Branches als nach Ordnern gruppierte Treemap**, bei der größere Änderungen größere Kacheln erhalten."
     },
     "mod:rscode-pr-map:howTo": {
-      "h": "414527c489ac",
-      "t": "Drücken Sie Control+Command+M (oder starten Sie Pull Request Map: Open Comparison), wählen Sie einen Git-Bereich oder eine öffentliche GitHub-PR-URL und klicken Sie auf eine Kachel."
+      "h": "cc44c17d1949",
+      "t": "Öffnen Sie ein vertrauenswürdiges Projekt in RSCode. Drücken Sie Control+Command+M (oder starten Sie Pull Request Map: Open Comparison), wählen Sie einen Git-Bereich oder eine öffentliche GitHub-PR-URL und klicken Sie auf eine Kachel."
     },
     "mod:rscode-pr-map:points.0": {
       "h": "455e729c56da",
@@ -3789,8 +3789,8 @@
       "t": "**Lesen Sie einen Stack aus Commits oder Branches als einen kombinierten Diff und lösen Sie anschließend jede Schicht einzeln heraus**, um genau ihre Änderungen zu sehen."
     },
     "mod:rscode-peel-stack:howTo": {
-      "h": "08f7ef594733",
-      "t": "Drücken Sie Control+Command+K (oder starten Sie Peel the Stack: Open Stack), wählen Sie einen Commit-Bereich oder eine Branch-Kette und gehen Sie die nummerierten Schichten durch."
+      "h": "dc0fa9aea3cc",
+      "t": "Öffnen Sie ein vertrauenswürdiges Projekt in RSCode. Drücken Sie Control+Command+K (oder starten Sie Peel the Stack: Open Stack), wählen Sie einen Commit-Bereich oder eine Branch-Kette und gehen Sie die nummerierten Schichten durch."
     },
     "mod:rscode-peel-stack:points.0": {
       "h": "a6467624e5e0",

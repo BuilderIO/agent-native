@@ -1,3 +1,4 @@
+import { rscodeGitRuntime } from "./rscodeGitRuntime.ts";
 // Adapted from mods/vscode/vscode-peel-stack for signed RSCode v1.151.0.6 via its native VS Code extension host.
 
 export const RSCODE_PEEL_STACK_MOD_ID = "peel-stack";
@@ -12,7 +13,7 @@ export const rscodePeelStackPackageJson = {
   version: "1.0.0",
   engines: { vscode: "^1.90.0" },
   main: "./extension.js",
-  capabilities: { untrustedWorkspaces: { supported: true } },
+  capabilities: { untrustedWorkspaces: { supported: false } },
   activationEvents: [
     "onCommand:rscodePeelStack.open",
     "onCommand:rscodePeelStack.nextLayer",
@@ -408,64 +409,14 @@ export const rscodePeelStackExtensionScript =
   "const HTML_TEMPLATE = " +
   JSON.stringify(peelStackWebviewHtmlTemplate) +
   ";\n" +
+  rscodeGitRuntime +
   String.raw`"use strict";
 const vscode = require("vscode");
-const cp = require("node:child_process");
 const path = require("node:path");
 
 const SCHEME = "rscode-peel-stack";
 const MAX_DIFF_BYTES = 12 * 1024 * 1024;
 const STATE_KEY = "rscodePeelStack.notes.v1";
-
-function execGit(cwd, args) {
-  return new Promise((resolve, reject) => {
-    cp.execFile(
-      "git",
-      args,
-      { cwd, maxBuffer: MAX_DIFF_BYTES, env: { ...process.env, GIT_TERMINAL_PROMPT: "0" } },
-      (err, stdout, stderr) => {
-        if (err) {
-          reject(new Error((stderr || err.message || "git failed").trim()));
-          return;
-        }
-        resolve(stdout);
-      },
-    );
-  });
-}
-
-async function resolveGitRoot() {
-  const folders = vscode.workspace.workspaceFolders || [];
-  if (!folders.length) return null;
-  const roots = [];
-  for (const folder of folders) {
-    try {
-      const top = (await execGit(folder.uri.fsPath, ["rev-parse", "--show-toplevel"])).trim();
-      if (top && !roots.includes(top)) roots.push(top);
-    } catch {
-      // ignore non-git folders
-    }
-  }
-  if (!roots.length) return null;
-  if (roots.length === 1) return roots[0];
-  const picked = await vscode.window.showQuickPick(
-    roots.map((r) => ({ label: path.basename(r), description: r, root: r })),
-    { placeHolder: "Select repository for Peel the Stack" },
-  );
-  return picked ? picked.root : null;
-}
-
-async function detectDefaultBase(cwd) {
-  for (const ref of ["main", "master", "origin/main", "origin/master"]) {
-    try {
-      await execGit(cwd, ["rev-parse", "--verify", "--quiet", ref]);
-      return ref;
-    } catch {
-      // try next
-    }
-  }
-  return null;
-}
 
 function parseNumstat(output) {
   const map = new Map();
@@ -533,7 +484,7 @@ async function readDiffPair(cwd, leftRef, rightRef) {
   const [numOut, statusOut, patchOut] = await Promise.all([
     execGit(cwd, ["diff", "--numstat", "-M", leftRef, rightRef]),
     execGit(cwd, ["diff", "--name-status", "-M", leftRef, rightRef]),
-    execGit(cwd, ["diff", "-U2", "-M", leftRef, rightRef]).catch(() => ""),
+    execGit(cwd, ["diff", "-U2", "-M", leftRef, rightRef]),
   ]);
   const stats = parseNumstat(numOut);
   const rows = parseNameStatus(statusOut);
@@ -562,10 +513,10 @@ async function loadStack(cwd, spec) {
   if (spec.includes(",")) {
     const refs = spec.split(",").map((s) => s.trim()).filter(Boolean);
     if (refs.length < 2) throw new Error("List at least two refs separated by commas, starting with the base.");
-    baseSha = (await execGit(cwd, ["rev-parse", refs[0]])).trim();
+    baseSha = await commitId(cwd, refs[0]);
     for (let i = 1; i < refs.length; i++) {
-      const sha = (await execGit(cwd, ["rev-parse", refs[i]])).trim();
-      const parentSha = (await execGit(cwd, ["rev-parse", refs[i - 1]])).trim();
+      const sha = await commitId(cwd, refs[i]);
+      const parentSha = await commitId(cwd, refs[i - 1]);
       const meta = (await execGit(cwd, ["show", "-s", "--format=%s%x1f%an%x1f%cr", sha])).trim().split("\x1f");
       commits.push({
         index: i,
@@ -582,13 +533,13 @@ async function loadStack(cwd, spec) {
     let range = spec;
     if (!range.includes("..")) range = range + "..HEAD";
     const [leftSpec, rightSpec] = range.split("..");
-    baseSha = (await execGit(cwd, ["rev-parse", leftSpec || "HEAD~3"])).trim();
-    const rightSha = (await execGit(cwd, ["rev-parse", rightSpec || "HEAD"])).trim();
+    baseSha = await commitId(cwd, leftSpec || "HEAD~3");
+    const rightSha = await commitId(cwd, rightSpec || "HEAD");
     const logOut = await execGit(cwd, [
       "log",
       "--reverse",
       "--first-parent",
-      "--max-count=30",
+      "--max-count=31",
       "--format=%H%x1f%P%x1f%s%x1f%an%x1f%cr",
       baseSha + ".." + rightSha,
     ]);
@@ -611,6 +562,7 @@ async function loadStack(cwd, spec) {
     }
   }
 
+  if (commits.length > 30) throw new Error("Choose a shorter stack of up to 30 layers.");
   if (!commits.length) {
     throw new Error("No commits found in " + spec + ".");
   }
@@ -713,11 +665,8 @@ exports.activate = (context) => {
         const side = query.get("side") || "left";
         if ((side === "left" && status === "A") || (side === "right" && status === "D")) return "";
         let text = "";
-        try {
+        if (!/^[a-f0-9]{40,64}$/.test(ref)) throw new Error("Invalid revision.");
           text = await execGit(cwd, ["show", ref + ":" + filePath]);
-        } catch {
-          text = "";
-        }
         contentCache.set(key, text);
         return text;
       },

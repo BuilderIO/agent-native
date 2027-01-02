@@ -3769,8 +3769,8 @@
       "t": "**شاهد كل ملف متغير في طلب سحب أو فرع كخريطة بلاطات مجمّعة حسب المجلد**، حيث تحصل التعديلات الأكبر على بلاطات أكبر."
     },
     "mod:rscode-pr-map:howTo": {
-      "h": "414527c489ac",
-      "t": "اضغط Control+Command+M (أو شغّل Pull Request Map: Open Comparison)، واختر نطاق Git أو رابط طلب سحب عام على GitHub، ثم انقر على أي بلاطة."
+      "h": "cc44c17d1949",
+      "t": "افتح مشروعًا موثوقًا به في RSCode. اضغط Control+Command+M (أو شغّل Pull Request Map: Open Comparison)، واختر نطاق Git أو رابط طلب سحب عام على GitHub، ثم انقر على أي بلاطة."
     },
     "mod:rscode-pr-map:points.0": {
       "h": "455e729c56da",
@@ -3789,8 +3789,8 @@
       "t": "**اقرأ سلسلة من الإيداعات أو الفروع كمقارنة مجمّعة واحدة، ثم اعزل أي طبقة بمفردها** لترى ما غيرته تلك الخطوة تحديداً."
     },
     "mod:rscode-peel-stack:howTo": {
-      "h": "08f7ef594733",
-      "t": "اضغط Control+Command+K (أو شغّل Peel the Stack: Open Stack)، واختر نطاق إيداعات أو سلسلة فروع مفصولة بفواصل، ثم تنقّل بين الطبقات المرقمة."
+      "h": "dc0fa9aea3cc",
+      "t": "افتح مشروعًا موثوقًا به في RSCode. اضغط Control+Command+K (أو شغّل Peel the Stack: Open Stack)، واختر نطاق إيداعات أو سلسلة فروع مفصولة بفواصل، ثم تنقّل بين الطبقات المرقمة."
     },
     "mod:rscode-peel-stack:points.0": {
       "h": "a6467624e5e0",

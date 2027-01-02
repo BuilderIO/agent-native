@@ -766,13 +766,13 @@ const deDE = {
       },
       "rscode-pr-map": {
         "task": "Pull Request oder Branch als visuelle Karte prüfen",
-        "workflow": "Drücken Sie ⌃⌘M (oder starten Sie Pull Request Map: Open Comparison) und wählen Sie einen lokalen Git-Bereich, Arbeitsverzeichnis-Änderungen oder eine öffentliche GitHub-Pull-Request-URL. Größere Änderungen erscheinen als größere Kacheln nach Ordner gruppiert. Klicken Sie auf eine Kachel für den nativen RSCode-Diff und markieren Sie Dateien mit ⌥⌘R als geprüft.",
+        "workflow": "Öffnen Sie ein vertrauenswürdiges Projekt in RSCode. Drücken Sie ⌃⌘M (oder starten Sie Pull Request Map: Open Comparison) und wählen Sie einen lokalen Git-Bereich, Arbeitsverzeichnis-Änderungen oder eine öffentliche GitHub-Pull-Request-URL. Größere Änderungen erscheinen als größere Kacheln nach Ordner gruppiert. Klicken Sie auf eine Kachel für den nativen RSCode-Diff und markieren Sie Dateien mit ⌥⌘R als geprüft.",
         "alt": "Pull-Request-Karte in RSCode mit nach Ordnern gruppierten Kacheln geänderter TypeScript-Dateien, Zeilenzahlen und lokalen Prüfnotizen.",
         "detailAlt": "Pull-Request-Karte im hellen Design von RSCode mit Ordnerkacheln, Diff-Ausschnitten und Datei-Inspektor."
       },
       "rscode-peel-stack": {
         "task": "Commit- oder Branch-Stack Schicht für Schicht prüfen",
-        "workflow": "Drücken Sie ⌃⌘K (oder starten Sie Peel the Stack: Open Stack) und wählen Sie einen Commit-Bereich oder eine Branch-Kette. Starten Sie bei Alle für den gesamten Diff und blättern Sie mit den Pfeiltasten durch jede einzelne Schicht.",
+        "workflow": "Öffnen Sie ein vertrauenswürdiges Projekt in RSCode. Drücken Sie ⌃⌘K (oder starten Sie Peel the Stack: Open Stack) und wählen Sie einen Commit-Bereich oder eine Branch-Kette. Starten Sie bei Alle für den gesamten Diff und blättern Sie mit den Pfeiltasten durch jede einzelne Schicht.",
         "alt": "Stack-Ansicht in RSCode mit ausgewählter Schicht 2 in der nummerierten Leiste und Hinweis auf spätere Änderung in Schicht 3.",
         "detailAlt": "Stack-Ansicht im hellen Design von RSCode mit nummerierten Schichten links und Diff-Ausschnitten rechts."
       },

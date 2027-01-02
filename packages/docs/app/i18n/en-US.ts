@@ -765,13 +765,13 @@ const enUS = {
       },
       "rscode-pr-map": {
         "task": "Review a pull request or branch as a visual map",
-        "workflow": "Press ⌃⌘M (or run Pull Request Map: Open Comparison), choose a local Git range, working tree changes or a public GitHub pull request URL. Bigger changes appear as larger tiles grouped by folder. Click any tile to open RSCode’s native diff editor, press ⌥⌘R to mark it reviewed and step through unreviewed files with ⌥] and ⌥[.",
+        "workflow": "Open a trusted project in RSCode. Press ⌃⌘M (or run Pull Request Map: Open Comparison), choose a local Git range, working tree changes or a public GitHub pull request URL. Bigger changes appear as larger tiles grouped by folder. Click any tile to open RSCode’s native diff editor, press ⌥⌘R to mark it reviewed and step through unreviewed files with ⌥] and ⌥[.",
         "alt": "Pull Request Map in RSCode showing changed billing TypeScript files as folder-grouped treemap tiles with line counts, added symbols and local review notes.",
         "detailAlt": "Pull Request Map in Light Modern inside RSCode showing folder tiles, diff snippets and the right-hand file inspector."
       },
       "rscode-peel-stack": {
         "task": "Inspect a commit or branch stack one layer at a time",
-        "workflow": "Press ⌃⌘K (or run Peel the Stack: Open Stack) and pick a commit range or comma-separated branch chain. Start on All for the combined diff, then use the numbered strip or Up and Down arrows to peel out any single commit and open its native diff in RSCode.",
+        "workflow": "Open a trusted project in RSCode. Press ⌃⌘K (or run Peel the Stack: Open Stack) and pick a commit range or comma-separated branch chain. Start on All for the combined diff, then use the numbered strip or Up and Down arrows to peel out any single commit and open its native diff in RSCode.",
         "alt": "Peel the Stack in RSCode showing Layer 2 selected on the left numbered strip with a Later edited in layer 3 badge on invoice.ts.",
         "detailAlt": "Peel the Stack in Light Modern inside RSCode with numbered layers on the left and inline diff hunks on the right."
       },

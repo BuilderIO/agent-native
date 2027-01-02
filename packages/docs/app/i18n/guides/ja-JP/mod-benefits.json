@@ -3769,8 +3769,8 @@
       "t": "**プルリクエストやブランチの変更ファイルをフォルダ別のツリーマップで一望**でき、変更量が多いファイルほど大きなタイルで表示されます。"
     },
     "mod:rscode-pr-map:howTo": {
-      "h": "414527c489ac",
-      "t": "Control+Command+Mを押すか Pull Request Map: Open Comparison を実行し、Git範囲または公開GitHub PRのURLを選んでタイルをクリックします。"
+      "h": "cc44c17d1949",
+      "t": "RSCode で信頼できるプロジェクトを開きます。Control+Command+Mを押すか Pull Request Map: Open Comparison を実行し、Git範囲または公開GitHub PRのURLを選んでタイルをクリックします。"
     },
     "mod:rscode-pr-map:points.0": {
       "h": "455e729c56da",
@@ -3789,8 +3789,8 @@
       "t": "**複数のコミットやブランチのスタックを1つの統合差分として確認し、任意のレイヤーだけを抜き出して見られます。**"
     },
     "mod:rscode-peel-stack:howTo": {
-      "h": "08f7ef594733",
-      "t": "Control+Command+Kを押すか Peel the Stack: Open Stack を実行し、コミット範囲またはブランチ列を選んで番号付きレイヤーを切り替えます。"
+      "h": "dc0fa9aea3cc",
+      "t": "RSCode で信頼できるプロジェクトを開きます。Control+Command+Kを押すか Peel the Stack: Open Stack を実行し、コミット範囲またはブランチ列を選んで番号付きレイヤーを切り替えます。"
     },
     "mod:rscode-peel-stack:points.0": {
       "h": "a6467624e5e0",

@@ -756,13 +756,13 @@ const jaJP = {
       },
       "rscode-pr-map": {
         "task": "プルリクエストやブランチをマップで俯瞰レビューする",
-        "workflow": "⌃⌘M（または Pull Request Map: Open Comparison）を実行し、ローカルGit範囲、作業ツリーの変更、または公開GitHub PRのURLを選びます。変更量に応じたタイルをクリックするとRSCodeのネイティブ差分が開き、⌥⌘Rでレビュー済みにできます。",
+        "workflow": "RSCode で信頼できるプロジェクトを開きます。⌃⌘M（または Pull Request Map: Open Comparison）を実行し、ローカルGit範囲、作業ツリーの変更、または公開GitHub PRのURLを選びます。変更量に応じたタイルをクリックするとRSCodeのネイティブ差分が開き、⌥⌘Rでレビュー済みにできます。",
         "alt": "RSCodeのプルリクエストマップ。変更されたTypeScriptファイルがフォルダ別タイルで並び、行数とローカルメモが表示されている。",
         "detailAlt": "RSCodeのライトテーマで表示したプルリクエストマップ。フォルダタイルと右側のファイルインスペクターが見える。"
       },
       "rscode-peel-stack": {
         "task": "コミットやブランチのスタックを1レイヤーずつ確認する",
-        "workflow": "⌃⌘K（または Peel the Stack: Open Stack）を実行し、コミット範囲またはブランチ列を選びます。Allで統合差分を見た後、番号付きストリップや上下キーで各レイヤーを個別に確認できます。",
+        "workflow": "RSCode で信頼できるプロジェクトを開きます。⌃⌘K（または Peel the Stack: Open Stack）を実行し、コミット範囲またはブランチ列を選びます。Allで統合差分を見た後、番号付きストリップや上下キーで各レイヤーを個別に確認できます。",
         "alt": "RSCodeのスタック表示。左の番号ストリップでレイヤー2が選択され、invoice.tsにレイヤー3での再編集バッジが付いている。",
         "detailAlt": "RSCodeのライトテーマで表示したスタック表示。左に番号付きレイヤー、右に差分プレビューが並んでいる。"
       },

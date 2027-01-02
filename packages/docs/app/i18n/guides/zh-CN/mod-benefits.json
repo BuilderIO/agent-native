@@ -3769,8 +3769,8 @@
       "t": "**按文件夹以矩形树图总览 Pull Request 或分支中的所有改动文件**，改动越大的文件区块越大。"
     },
     "mod:rscode-pr-map:howTo": {
-      "h": "414527c489ac",
-      "t": "按 Control+Command+M（或运行 Pull Request Map: Open Comparison），选择 Git 范围或公开 GitHub PR 链接，然后点击任意区块查看 diff。"
+      "h": "cc44c17d1949",
+      "t": "在 RSCode 中打开受信任的项目。按 Control+Command+M（或运行 Pull Request Map: Open Comparison），选择 Git 范围或公开 GitHub PR 链接，然后点击任意区块查看 diff。"
     },
     "mod:rscode-pr-map:points.0": {
       "h": "455e729c56da",
@@ -3789,8 +3789,8 @@
       "t": "**先将一叠提交或分支当作单个合并 diff 阅读，再单独抽看任意一层**，清楚看到每一步改了什么。"
     },
     "mod:rscode-peel-stack:howTo": {
-      "h": "08f7ef594733",
-      "t": "按 Control+Command+K（或运行 Peel the Stack: Open Stack），选择提交范围或逗号分隔的分支链，随后按编号层逐一查看。"
+      "h": "dc0fa9aea3cc",
+      "t": "在 RSCode 中打开受信任的项目。按 Control+Command+K（或运行 Peel the Stack: Open Stack），选择提交范围或逗号分隔的分支链，随后按编号层逐一查看。"
     },
     "mod:rscode-peel-stack:points.0": {
       "h": "a6467624e5e0",

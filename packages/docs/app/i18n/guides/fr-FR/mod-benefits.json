@@ -3769,8 +3769,8 @@
       "t": "**Visualisez chaque fichier modifié d’une pull request ou d’une branche sous forme de mosaïque par dossier**, avec des tuiles proportionnelles aux changements."
     },
     "mod:rscode-pr-map:howTo": {
-      "h": "414527c489ac",
-      "t": "Appuyez sur Control+Command+M (ou lancez Pull Request Map: Open Comparison), choisissez une plage Git ou une URL de PR GitHub publique, puis cliquez sur une tuile."
+      "h": "cc44c17d1949",
+      "t": "Ouvrez un projet de confiance dans RSCode. Appuyez sur Control+Command+M (ou lancez Pull Request Map: Open Comparison), choisissez une plage Git ou une URL de PR GitHub publique, puis cliquez sur une tuile."
     },
     "mod:rscode-pr-map:points.0": {
       "h": "455e729c56da",
@@ -3789,8 +3789,8 @@
       "t": "**Lisez une pile de commits ou de branches en un seul diff combiné, puis isolez n’importe quelle couche** pour voir ce qu’elle change seule."
     },
     "mod:rscode-peel-stack:howTo": {
-      "h": "08f7ef594733",
-      "t": "Appuyez sur Control+Command+K (ou lancez Peel the Stack: Open Stack), choisissez une plage de commits ou une suite de branches, puis parcourez les couches numérotées."
+      "h": "dc0fa9aea3cc",
+      "t": "Ouvrez un projet de confiance dans RSCode. Appuyez sur Control+Command+K (ou lancez Peel the Stack: Open Stack), choisissez une plage de commits ou une suite de branches, puis parcourez les couches numérotées."
     },
     "mod:rscode-peel-stack:points.0": {
       "h": "a6467624e5e0",

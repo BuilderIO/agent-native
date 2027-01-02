@@ -4,6 +4,8 @@ Adapted from Agent-Native's `vscode-pr-map` mod for signed, notarized RSCode `v1
 
 ## What it does
 
+Open a trusted project in RSCode. The extension is unavailable in Restricted Mode.
+
 - Press **Control-Command-M** (or run **Pull Request Map: Open Comparison** from the Command Palette) to open a folder-grouped treemap of changed files for your working tree, any local Git range (`main..HEAD`, `HEAD~3..HEAD`), or a public GitHub pull request URL.
 - Bigger changes get bigger tiles with proportional added/removed bars and inline diff snippets.
 - Click any tile to jump straight into RSCode's native `vscode.diff` editor.

@@ -1,3 +1,4 @@
+import { rscodeGitRuntime } from "./rscodeGitRuntime.ts";
 // Adapted from mods/vscode/vscode-pr-map for signed RSCode v1.151.0.6 via its native VS Code extension host.
 
 export const RSCODE_PR_MAP_MOD_ID = "pr-map";
@@ -12,7 +13,7 @@ export const rscodePrMapPackageJson = {
   version: "1.0.0",
   engines: { vscode: "^1.90.0" },
   main: "./extension.js",
-  capabilities: { untrustedWorkspaces: { supported: true } },
+  capabilities: { untrustedWorkspaces: { supported: false } },
   activationEvents: [
     "onCommand:rscodePrMap.open",
     "onCommand:rscodePrMap.toggleReviewed",
@@ -557,12 +558,12 @@ const prMapWebviewHtmlTemplate = `<!DOCTYPE html>
 </html>`;
 
 export const rscodePrMapExtensionScript =
-  'const HTML_TEMPLATE = ' +
+  "const HTML_TEMPLATE = " +
   JSON.stringify(prMapWebviewHtmlTemplate) +
   ";\n" +
+  rscodeGitRuntime +
   String.raw`"use strict";
 const vscode = require("vscode");
-const cp = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
 const https = require("node:https");
@@ -570,23 +571,6 @@ const https = require("node:https");
 const SCHEME = "rscode-pr-map";
 const MAX_DIFF_BYTES = 12 * 1024 * 1024;
 const STATE_KEY = "rscodePrMap.reviewState.v1";
-
-function execGit(cwd, args) {
-  return new Promise((resolve, reject) => {
-    cp.execFile(
-      "git",
-      args,
-      { cwd, maxBuffer: MAX_DIFF_BYTES, env: { ...process.env, GIT_TERMINAL_PROMPT: "0" } },
-      (err, stdout, stderr) => {
-        if (err) {
-          reject(new Error((stderr || err.message || "git failed").trim()));
-          return;
-        }
-        resolve(stdout);
-      },
-    );
-  });
-}
 
 function fetchJson(url) {
   return new Promise((resolve, reject) => {
@@ -644,11 +628,7 @@ function fetchText(url) {
           fetchText(res.headers.location).then(resolve, reject);
           return;
         }
-        if (res.statusCode === 404) {
-          res.resume();
-          resolve("");
-          return;
-        }
+
         if (res.statusCode !== 200) {
           res.resume();
           reject(new Error("GitHub raw fetch failed (" + res.statusCode + ")."));
@@ -666,39 +646,6 @@ function fetchText(url) {
     req.on("error", reject);
     req.on("timeout", () => req.destroy(new Error("Request timed out.")));
   });
-}
-
-async function resolveGitRoot() {
-  const folders = vscode.workspace.workspaceFolders || [];
-  if (!folders.length) return null;
-  const roots = [];
-  for (const folder of folders) {
-    try {
-      const top = (await execGit(folder.uri.fsPath, ["rev-parse", "--show-toplevel"])).trim();
-      if (top && !roots.includes(top)) roots.push(top);
-    } catch {
-      // ignore non-git folders
-    }
-  }
-  if (!roots.length) return null;
-  if (roots.length === 1) return roots[0];
-  const picked = await vscode.window.showQuickPick(
-    roots.map((r) => ({ label: path.basename(r), description: r, root: r })),
-    { placeHolder: "Select repository for Pull Request Map" },
-  );
-  return picked ? picked.root : null;
-}
-
-async function detectDefaultBase(cwd) {
-  for (const ref of ["main", "master", "origin/main", "origin/master"]) {
-    try {
-      await execGit(cwd, ["rev-parse", "--verify", "--quiet", ref]);
-      return ref;
-    } catch {
-      // try next candidate
-    }
-  }
-  return null;
 }
 
 function parseNumstat(output) {
@@ -788,30 +735,29 @@ async function loadLocalComparison(cwd, spec) {
   let diffArgs = [];
   if (spec === "__working__") {
     label = "Working tree vs HEAD";
-    baseRef = "HEAD";
+    baseRef = await commitId(cwd, "HEAD");
     headRef = "__working__";
-    diffArgs = ["HEAD"];
+    diffArgs = [baseRef];
   } else if (spec.includes("...")) {
     const [left, right] = spec.split("...");
-    const mergeBase = (await execGit(cwd, ["merge-base", left || "HEAD", right || "HEAD"])).trim();
-    baseRef = mergeBase;
-    headRef = (await execGit(cwd, ["rev-parse", right || "HEAD"])).trim();
+    headRef = await commitId(cwd, right || "HEAD");
+    baseRef = (await execGit(cwd, ["merge-base", await commitId(cwd, left || "HEAD"), headRef])).trim();
     diffArgs = [baseRef, headRef];
   } else if (spec.includes("..")) {
     const [left, right] = spec.split("..");
-    baseRef = (await execGit(cwd, ["rev-parse", left || "HEAD~1"])).trim();
-    headRef = (await execGit(cwd, ["rev-parse", right || "HEAD"])).trim();
+    baseRef = await commitId(cwd, left || "HEAD~1");
+    headRef = await commitId(cwd, right || "HEAD");
     diffArgs = [baseRef, headRef];
   } else {
-    baseRef = (await execGit(cwd, ["rev-parse", spec + "~1"])).trim();
-    headRef = (await execGit(cwd, ["rev-parse", spec])).trim();
+    baseRef = await commitId(cwd, spec + "~1");
+    headRef = await commitId(cwd, spec);
     diffArgs = [baseRef, headRef];
   }
 
   const [numstatOut, nameStatusOut, patchOut] = await Promise.all([
     execGit(cwd, ["diff", "--numstat", "-M", ...diffArgs]),
     execGit(cwd, ["diff", "--name-status", "-M", ...diffArgs]),
-    execGit(cwd, ["diff", "-U0", "-M", ...diffArgs]).catch(() => ""),
+    execGit(cwd, ["diff", "-U0", "-M", ...diffArgs]),
   ]);
 
   const stats = parseNumstat(numstatOut);
@@ -838,19 +784,22 @@ async function loadLocalComparison(cwd, spec) {
   });
 
   if (spec === "__working__") {
-    const untrackedOut = await execGit(cwd, ["ls-files", "--others", "--exclude-standard"]).catch(() => "");
-    for (const rel of untrackedOut.split("\n").map((s) => s.trim()).filter(Boolean)) {
+    const untrackedOut = await execGit(cwd, ["ls-files", "-z", "--others", "--exclude-standard"]);
+    for (const rel of untrackedOut.split("\0").filter(Boolean)) {
       let lineCount = 1;
       let preview = [];
       let addedLines = [];
       try {
-        const raw = fs.readFileSync(path.join(cwd, rel), "utf8");
+        const fullPath = path.join(cwd, rel);
+        const stat = await fs.promises.lstat(fullPath);
+        if (!stat.isFile() || stat.size > MAX_DIFF_BYTES) continue;
+        const raw = await fs.promises.readFile(fullPath, "utf8");
         const lines = raw.split("\n");
         lineCount = Math.max(1, lines.length);
         addedLines = lines.slice(0, 400);
         preview = lines.slice(0, 12).map((text) => ({ kind: "add", text }));
       } catch {
-        // binary or unreadable
+        continue; // Ignore files removed while scanning the working tree.
       }
       const dir = path.dirname(rel);
       files.push({
@@ -869,13 +818,6 @@ async function loadLocalComparison(cwd, spec) {
     }
   }
 
-  let checkedOutSha = "";
-  try {
-    checkedOutSha = (await execGit(cwd, ["rev-parse", "HEAD"])).trim();
-  } catch {
-    // detached or empty
-  }
-
   return {
     id: cwd + "::" + baseRef + ".." + (headRef || "working"),
     kind: "local",
@@ -884,7 +826,7 @@ async function loadLocalComparison(cwd, spec) {
     subtitle: path.basename(cwd),
     baseRef,
     headRef,
-    editableRight: headRef === "__working__" || (headRef && headRef === checkedOutSha),
+    editableRight: headRef === "__working__",
     files,
     symbols: extractTopSymbols(files),
   };
@@ -895,7 +837,13 @@ async function loadGithubPr(urlText) {
   if (!match) throw new Error("Enter a public GitHub pull request URL like https://github.com/owner/repo/pull/123.");
   const [, owner, repo, num] = match;
   const pr = await fetchJson("https://api.github.com/repos/" + owner + "/" + repo + "/pulls/" + num);
-  const prFiles = await fetchJson("https://api.github.com/repos/" + owner + "/" + repo + "/pulls/" + num + "/files?per_page=100");
+  const prFiles = [];
+  for (let page = 1; page <= 30; page++) {
+    const batch = await fetchJson("https://api.github.com/repos/" + owner + "/" + repo + "/pulls/" + num + "/files?per_page=100&page=" + page);
+    prFiles.push(...batch);
+    if (batch.length < 100 || prFiles.length === pr.changed_files) break;
+  }
+  if (prFiles.length !== pr.changed_files) throw new Error("Incomplete file list. Compare these branches locally instead.");
   const baseSha = pr.base && pr.base.sha ? pr.base.sha : "";
   const headSha = pr.head && pr.head.sha ? pr.head.sha : "";
   const files = (Array.isArray(prFiles) ? prFiles : []).map((f) => {
@@ -995,11 +943,8 @@ exports.activate = (context) => {
         let text = "";
         if (kind === "local") {
           const cwd = query.get("cwd") || "";
-          try {
-            text = await execGit(cwd, ["show", ref + ":" + filePath]);
-          } catch {
-            text = "";
-          }
+          if (!/^[a-f0-9]{40,64}$/.test(ref)) throw new Error("Invalid revision.");
+          text = await execGit(cwd, ["show", ref + ":" + filePath]);
         } else if (kind === "github") {
           const owner = query.get("owner") || "";
           const repo = query.get("repo") || "";
@@ -1012,7 +957,7 @@ exports.activate = (context) => {
             encodeURIComponent(ref) +
             "/" +
             filePath.split("/").map(encodeURIComponent).join("/");
-          text = await fetchText(rawUrl).catch(() => "");
+          text = await fetchText(rawUrl);
         }
         contentCache.set(key, text);
         return text;
