@@ -341,59 +341,61 @@ async function seedStaleBuilderTopicsSnapshot(rowCount = 2) {
   return { databaseId, databaseDocId, sourceId, fieldId, rows, now };
 }
 
-it("matches current local URLs after attaching details, reloading and editing a row", async () => {
+async function seedTable(
+  databaseId: string,
+  columns: string[],
+  rows: [string, string, number | string][],
+) {
   const db = getDb();
   const now = new Date().toISOString();
+  const stamp = { ownerEmail: OWNER, createdAt: now, updatedAt: now };
+  const documentId = databaseId + "-page";
+  await db
+    .insert(schema.documents)
+    .values({ ...stamp, id: documentId, title: databaseId });
+  await db
+    .insert(schema.contentDatabases)
+    .values({ ...stamp, id: databaseId, documentId, title: databaseId });
+  await db.insert(schema.documentPropertyDefinitions).values(
+    columns.map((id, position) => ({
+      ...stamp,
+      id,
+      name: id,
+      databaseId,
+      position,
+      type: id === "signups" ? "number" : "text",
+      visibility: "always_show",
+      optionsJson: "{}",
+    })),
+  );
+  for (const [position, [title, url, value]] of rows.entries()) {
+    const id = databaseId + title;
+    await db.insert(schema.documents).values({ ...stamp, id, title });
+    await db.insert(schema.contentDatabaseItems).values({
+      ...stamp,
+      databaseId,
+      documentId: id,
+      id: id + "-item",
+      position,
+    });
+    await db.insert(schema.documentPropertyValues).values(
+      columns.map((propertyId, index) => ({
+        ...stamp,
+        id: id + propertyId,
+        documentId: id,
+        propertyId,
+        valueJson: JSON.stringify(index ? value : url),
+      })),
+    );
+  }
+}
+
+it("matches current local URLs after attaching details, reloading and editing a row", async () => {
+  const db = getDb();
   const { default: attach } =
     await import("./attach-content-database-source.js");
   const { getContentDatabaseResponse } = await import("./_database-utils.js");
   const { default: suggest } = await import("./suggest-source-join-key.js");
-  const stamp = { ownerEmail: OWNER, createdAt: now, updatedAt: now };
-  async function seedTable(
-    databaseId: string,
-    columns: string[],
-    rows: [string, string, number | string][],
-  ) {
-    const documentId = databaseId + "-page";
-    await db
-      .insert(schema.documents)
-      .values({ ...stamp, id: documentId, title: databaseId });
-    await db
-      .insert(schema.contentDatabases)
-      .values({ ...stamp, id: databaseId, documentId, title: databaseId });
-    await db.insert(schema.documentPropertyDefinitions).values(
-      columns.map((id, position) => ({
-        ...stamp,
-        id,
-        name: id,
-        databaseId,
-        position,
-        type: id === "signups" ? "number" : "text",
-        visibility: "always_show",
-        optionsJson: "{}",
-      })),
-    );
-    for (const [position, [title, url, value]] of rows.entries()) {
-      const id = databaseId + title;
-      await db.insert(schema.documents).values({ ...stamp, id, title });
-      await db.insert(schema.contentDatabaseItems).values({
-        ...stamp,
-        databaseId,
-        documentId: id,
-        id: id + "-item",
-        position,
-      });
-      await db.insert(schema.documentPropertyValues).values(
-        columns.map((propertyId, index) => ({
-          ...stamp,
-          id: id + propertyId,
-          documentId: id,
-          propertyId,
-          valueJson: JSON.stringify(index ? value : url),
-        })),
-      );
-    }
-  }
   await seedTable(
     "articles",
     ["url", "notes"],
@@ -491,6 +493,162 @@ it("matches current local URLs after attaching details, reloading and editing a 
       ["Alpha", "Draft", 44],
       ...expected.slice(1),
     ]);
+  });
+});
+
+it("matches Analytics on existing rows, keeps saved numbers on failure and updates after recovery", async () => {
+  const databaseId = "stories";
+  await seedTable(
+    databaseId,
+    ["link"],
+    [
+      ["Alpha", "https://example.org/blog/alpha", ""],
+      ["Beta", "/blog/beta", ""],
+      ["Gamma", "/blog/gamma", ""],
+    ],
+  );
+  const { default: attach } =
+    await import("./attach-content-database-source.js");
+  const { default: refresh } =
+    await import("./refresh-content-database-source.js");
+  const { default: suggest } = await import("./suggest-source-join-key.js");
+  const { getContentDatabaseResponse } = await import("./_database-utils.js");
+  const peer = vi.spyOn(
+    await import("../server/lib/analytics-peer.js"),
+    "requestAnalytics",
+  );
+  const panel = (alpha: number) => ({
+    ok: true as const,
+    data: {
+      dashboard: { id: "traffic", title: "Traffic", visibility: "private" },
+      panel: {
+        id: "posts",
+        title: "Posts",
+        type: "table",
+        fingerprint: "abcdef123456",
+      },
+      columns: ["path", "signups"],
+      rows: [
+        ["/blog/gamma", 33],
+        ["/blog/alpha", alpha],
+        ["/blog/beta", 22],
+      ],
+      offset: 0,
+      totalRows: 3,
+      nextOffset: null,
+      truncated: false,
+      resultFingerprint: "batch-" + alpha,
+      filters: {},
+      filterSummary: "",
+      capturedAt: new Date().toISOString(),
+    },
+  });
+  peer.mockResolvedValue(panel(11));
+  await asOwner(async () => {
+    const sourceTable = "traffic/posts";
+    vi.spyOn(
+      await import("../server/lib/analytics-peer.js"),
+      "analyticsLinkOrigins",
+    ).mockReturnValue(["https://analytics.example.test"]);
+    const { suggestion } = await suggest.run({
+      databaseId,
+      candidateSourceType: "analytics-panel",
+      candidateSourceTable:
+        "https://analytics.example.test/dashboards/traffic?tile=posts",
+      sampleLimit: 10,
+    });
+    if (!suggestion) throw new Error("Expected a match for this panel");
+    expect(suggestion.primary.keyField).toBe("link");
+    await attach.run({
+      databaseId,
+      sourceType: "analytics-panel",
+      sourceTable,
+      relationshipMode: "details",
+      join: suggestion,
+      limit: 1,
+      offset: 0,
+    });
+    const read = () =>
+      getContentDatabaseResponse(databaseId, { limit: 10, offset: 0 });
+    const source = (await read()).sources?.find(
+      (s) => s.sourceType === "analytics-panel",
+    );
+    const field = source?.fields.find(
+      (entry) => entry.sourceFieldKey === "signups",
+    );
+    if (!source || !field) throw new Error("Expected a signups field");
+    const { property } = await addSourceFieldPropertyAction.run({
+      databaseId,
+      sourceFieldId: field.id,
+    });
+    const values = async () =>
+      (await read()).items.map(
+        (item) =>
+          item.properties.find(
+            (p) =>
+              p.definition.id === property.definition.id &&
+              p.editable === false,
+          )?.value,
+      );
+    peer.mockClear();
+    expect(await values()).toEqual([11, 22, 33]);
+    expect(peer).not.toHaveBeenCalled();
+    const sync = () => refresh.run({ databaseId, sourceId: source.id });
+    const automatic = () =>
+      refresh.run({ databaseId, sourceId: source.id, automatic: true });
+    await automatic();
+    expect(peer).not.toHaveBeenCalled();
+    await getDb()
+      .update(schema.contentDatabaseSources)
+      .set({ lastRefreshedAt: "2020-01-01T00:00:00.000Z" })
+      .where(eq(schema.contentDatabaseSources.id, source.id));
+    peer.mockRejectedValueOnce(new Error("Panel unavailable"));
+    const earlierRequestTime = new Date(Date.now() - 10_000).toISOString();
+    await expect(automatic()).rejects.toThrow("Panel unavailable");
+    const sources = await import("./_database-source-utils.js");
+    expect(
+      await sources.claimReadOnlySourceRefresh({
+        sourceId: source.id,
+        now: earlierRequestTime,
+        analyticsRefresh: "automatic",
+      }),
+    ).toBeNull();
+    await automatic();
+    expect(peer).toHaveBeenCalledTimes(1);
+    expect(await values()).toEqual([11, 22, 33]);
+    peer.mockResolvedValue(panel(44));
+    await getDbExec()
+      .execute(`CREATE FUNCTION reject_update() RETURNS trigger LANGUAGE plpgsql AS $body$
+      BEGIN
+        IF NEW.source_type = 'analytics-panel' AND NEW.last_refreshed_at IS DISTINCT FROM OLD.last_refreshed_at THEN
+          RAISE EXCEPTION 'Failed updating the refresh time';
+        END IF;
+        RETURN NEW;
+      END;
+    $body$`);
+    await getDbExec().execute(
+      "CREATE TRIGGER reject_update BEFORE UPDATE ON content_database_sources FOR EACH ROW EXECUTE FUNCTION reject_update()",
+    );
+    try {
+      await expect(sync()).rejects.toThrow();
+      expect(await values()).toEqual([11, 22, 33]);
+    } finally {
+      await getDbExec().execute(
+        "DROP TRIGGER reject_update ON content_database_sources",
+      );
+      await getDbExec().execute("DROP FUNCTION reject_update()");
+    }
+    const readSnapshot = vi.spyOn(
+      sources,
+      "getContentDatabaseSourceSnapshotById",
+    );
+    readSnapshot.mockRejectedValueOnce(new Error("Snapshot read failed"));
+    await expect(sync()).rejects.toThrow("Snapshot read failed");
+    expect(await values()).toEqual([11, 22, 33]);
+    readSnapshot.mockRestore();
+    const updated = await sync();
+    expect(updated.source?.rows).toHaveLength(3);
+    expect(await values()).toEqual([44, 22, 33]);
   });
 });
 
