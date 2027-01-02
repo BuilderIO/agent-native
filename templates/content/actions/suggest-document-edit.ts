@@ -462,6 +462,7 @@ function rejectedFind(
   );
 }
 
+// guard:allow-resource-action-access: access is checked by createResourceSuggestionProposal.run.
 export default defineAction({
   description:
     "Propose a reviewable suggested edit (track changes) to a document without changing the page. First call get-document, then pass its baseRevision and a caller-generated idempotencyKey. Content builds the tracked change from find/replace against the page's current text; the page stays unchanged until a reviewer accepts the pending suggestion. When the edit answers a comment, pass its commentId so the suggestion links to it.",

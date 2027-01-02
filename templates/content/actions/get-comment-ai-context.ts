@@ -16,6 +16,7 @@ const CONTENT_SUGGESTION_ADAPTERS = new Set([
   CONTENT_BLOCKS_FIELD_SUGGESTION_ADAPTER,
 ]);
 
+// guard:allow-resource-action-access: access is checked by requireCommentAiRequest and listSuggestions.run.
 export default defineAction({
   description:
     "Read the text the comment is on (the Page body, or the Blocks field tab named in `field`) and the exact submitted comment conversation before acting. This starts or resumes a bounded reasoning attempt. If a prior action reports refreshRequired, call this again and reason from this new attempt before publishing.",
