@@ -30,4 +30,6 @@ pnpm install
 pnpm dev
 ```
 
+On Linux, `pnpm install` builds the native `node-pty` module, which needs a C/C++ toolchain and `make` (for example `sudo apt-get install -y build-essential` on Debian/Ubuntu). Install these first if you see `gyp ERR! stack Error: not found: make`.
+
 Full docs: [agent-native.com/docs/template-chat](https://agent-native.com/docs/template-chat?utm_source=github&utm_medium=referral&utm_content=chat-readme).
