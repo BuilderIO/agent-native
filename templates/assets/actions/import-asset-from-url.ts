@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, fail } from "@agent-native/core/action";
 import { ssrfSafeFetch } from "@agent-native/core/extensions/url-safety";
 import { and, asc, eq, gt, isNull, or, sql } from "drizzle-orm";
 import { z } from "zod";
@@ -175,7 +175,9 @@ async function fetchImageBytes(url: string): Promise<{
   );
   if (!IMAGE_MIME_TYPES.has(mimeType)) {
     await discardResponseBody(response);
-    throw new Error("Only PNG, JPEG, WebP, and AVIF images are supported.");
+    fail("Only PNG, JPEG, WebP, and AVIF images are supported.", {
+      statusCode: 400,
+    });
   }
 
   const buffer = await readResponseBytes(response);
