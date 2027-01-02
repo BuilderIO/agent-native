@@ -108,13 +108,23 @@ pub(crate) fn call_process_uses_microphone(pid: i32, bundle_id: &str) -> Option<
     call_matching_process_microphone(&[bundle_id.to_string()], Some(pid))
 }
 
+/// `AudioObjectGetPropertyData` returns `kAudioProcessPropertyBundleID` under
+/// Core Foundation's Create Rule, so the wrapper takes over that retain.
+#[cfg(target_os = "macos")]
+unsafe fn bundle_id_from_property_ref(bundle_ref: core_foundation::string::CFStringRef) -> String {
+    use core_foundation::base::TCFType;
+    use core_foundation::string::CFString;
+
+    CFString::wrap_under_create_rule(bundle_ref)
+        .to_string()
+        .to_lowercase()
+}
+
 #[cfg(target_os = "macos")]
 fn call_matching_process_microphone(
     bundle_ids: &[String],
     expected_pid: Option<i32>,
 ) -> Option<bool> {
-    use core_foundation::base::TCFType;
-    use core_foundation::string::CFString;
     use objc2_core_audio::{
         kAudioHardwareNoError, kAudioHardwarePropertyProcessObjectList,
         kAudioObjectPropertyElementMain, kAudioObjectPropertyScopeGlobal, kAudioObjectSystemObject,
@@ -226,10 +236,8 @@ fn call_matching_process_microphone(
             continue;
         }
         let bundle_id = unsafe {
-            CFString::wrap_under_get_rule(bundle_ref as core_foundation::string::CFStringRef)
-        }
-        .to_string()
-        .to_lowercase();
+            bundle_id_from_property_ref(bundle_ref as core_foundation::string::CFStringRef)
+        };
         let bundle_matches = bundle_ids.iter().any(|candidate| match target_process {
             Some(target_process) => target_process.bundle_matches(&bundle_id, candidate),
             None => bundle_id_matches(&bundle_id, candidate),
@@ -339,6 +347,23 @@ mod tests {
             Some("com.google.chrome")
         );
         assert_eq!(supported_browser_bundle_id("com.google.chromium"), None);
+    }
+
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn bundle_id_property_uses_create_rule_ownership() {
+        use super::bundle_id_from_property_ref;
+        use core_foundation::base::{CFRetain, TCFType};
+        use core_foundation::string::CFString;
+        use std::ffi::c_void;
+
+        let original = CFString::new("com.Example.App");
+        let raw = original.as_concrete_TypeRef();
+        unsafe {
+            CFRetain(raw as *const c_void);
+            assert_eq!(bundle_id_from_property_ref(raw), "com.example.app");
+            assert_eq!(original.retain_count(), 1);
+        }
     }
 
     #[test]
