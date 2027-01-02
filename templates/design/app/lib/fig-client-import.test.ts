@@ -1,7 +1,10 @@
+import { gunzipSync } from "node:zlib";
+
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { BROWSER_FIG_LIMITS } from "../../shared/fig-file-limits.js";
 import type { RenderedFigImport } from "../../shared/fig-to-frames.js";
+import { MAX_FIG_FILE_FRAME_HTML_BYTES } from "../../shared/import-limits.js";
 
 const mocks = vi.hoisted(() => ({
   assertEmbeddedImageBudget: vi.fn(),
@@ -139,7 +142,7 @@ describe("importFigInBrowser", () => {
     expect(mocks.renderFigImport).toHaveBeenCalledWith(
       expect.anything(),
       expect.objectContaining({
-        maxFrameHtmlBytes: 5 * 1024 * 1024,
+        maxFrameHtmlBytes: MAX_FIG_FILE_FRAME_HTML_BYTES,
         omittedImageHashes: new Set(["too-large"]),
       }),
     );
@@ -239,6 +242,27 @@ describe("importFigInBrowser", () => {
 
     expect(result.files).toHaveLength(1);
     expect(result.skippedFrames).toEqual(["Hero"]);
+  });
+
+  it("sends a 10 MB frame as compressed content within the hosted request cap", async () => {
+    const html = `<main>${"x".repeat(10 * 1024 * 1024)}</main>`;
+    mocks.renderFigImport.mockReturnValue(rendered([{ html }]));
+    mocks.callAction.mockImplementation(async (_action: string, input) =>
+      acceptFrames(input),
+    );
+
+    const result = await importFigInBrowser({ designId: "design-1", file });
+    const input = importCalls()[0]![1];
+    const frame = input.frames[0];
+
+    expect(
+      new TextEncoder().encode(JSON.stringify(input)).byteLength,
+    ).toBeLessThanOrEqual(4 * 1024 * 1024);
+    expect(frame.content).toBeUndefined();
+    expect(
+      gunzipSync(Buffer.from(frame.contentGzipBase64, "base64")).toString(),
+    ).toBe(html);
+    expect(result.files).toHaveLength(1);
   });
 
   it("uploads referenced images and swaps their URLs into the frames", async () => {

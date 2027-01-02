@@ -23,12 +23,15 @@ import {
   saveImportedDesignFiles,
   type SavedImportedDesignFile,
 } from "../server/lib/import-design-files.js";
-import { MAX_UPLOAD_BYTES } from "../server/lib/request-body-limits.js";
 import {
   MAX_FIG_FILE_FRAME_HTML_BYTES,
   MAX_FIG_FRAME_HTML_BYTES,
 } from "../shared/fig-to-frames.js";
 import { designOutputWriteReceipt } from "../shared/generation-output-receipt.js";
+import {
+  MAX_FIG_FRAME_BATCH_HTML_BYTES,
+  MAX_FIG_FRAME_REQUEST_BYTES,
+} from "../shared/import-limits.js";
 import { deleteDesignFilesByOperationSourcePrefix } from "./delete-file.js";
 
 const MAX_HTML_IMPORT_BYTES = MAX_FIG_FRAME_HTML_BYTES;
@@ -58,21 +61,43 @@ function ensureHtmlSize(content: string, maxBytes = MAX_HTML_IMPORT_BYTES) {
   }
 }
 
-function frameContent({
-  content,
-  contentGzipBase64,
-}: {
-  content?: string | undefined;
-  contentGzipBase64?: string | undefined;
-}): string {
-  if (content !== undefined && contentGzipBase64 === undefined) return content;
-  if (content === undefined && contentGzipBase64 !== undefined) {
-    return gunzipSync(Buffer.from(contentGzipBase64, "base64"), {
-      maxOutputLength: MAX_FIG_FILE_FRAME_HTML_BYTES,
-    }).toString("utf8");
+function frameContent(
+  input: { content?: string; contentGzipBase64?: string },
+  maxOutputBytes: number,
+): string {
+  if (maxOutputBytes <= 0) {
+    fail("The .fig frame batch exceeds the import limit.", {
+      errorCode: "invalid_fig_frame_content",
+      statusCode: 400,
+    });
   }
-  fail("Each frame needs `content` or `contentGzipBase64`.", {
-    errorCode: "invalid_frame_content",
+  if (input.content !== undefined && input.contentGzipBase64 === undefined) {
+    if (Buffer.byteLength(input.content, "utf8") > maxOutputBytes) {
+      fail("The .fig frame batch exceeds the import limit.", {
+        errorCode: "invalid_fig_frame_content",
+        statusCode: 400,
+      });
+    }
+    return input.content;
+  }
+  if (input.content === undefined && input.contentGzipBase64 !== undefined) {
+    try {
+      const bytes = gunzipSync(Buffer.from(input.contentGzipBase64, "base64"), {
+        maxOutputLength: Math.min(
+          MAX_FIG_FILE_FRAME_HTML_BYTES,
+          maxOutputBytes,
+        ),
+      });
+      return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    } catch {
+      fail("Compressed .fig frame content is invalid or too large.", {
+        errorCode: "invalid_fig_frame_content",
+        statusCode: 400,
+      });
+    }
+  }
+  fail("Each .fig frame needs exactly one content representation.", {
+    errorCode: "invalid_fig_frame_content",
     statusCode: 400,
   });
 }
@@ -235,7 +260,10 @@ export default defineAction({
       .array(
         z.object({
           content: z.string().max(MAX_FIG_FILE_FRAME_HTML_BYTES).optional(),
-          contentGzipBase64: z.string().optional(),
+          contentGzipBase64: z
+            .string()
+            .max(MAX_FIG_FRAME_REQUEST_BYTES - 64 * 1024)
+            .optional(),
           originalName: z.string().optional(),
           frameTitle: z.string().optional(),
           frameWidth: z.number().optional(),
@@ -251,7 +279,7 @@ export default defineAction({
     clientImportFinalBatch: z.boolean().optional(),
     abort: z.boolean().optional(),
   }),
-  maxBodyBytes: MAX_UPLOAD_BYTES,
+  maxBodyBytes: MAX_FIG_FRAME_REQUEST_BYTES,
   needsApproval: ({ abort }, ctx) => abort === true && isOutsideAgentCall(ctx),
   mcpTool: "search",
   run: async (input, context) => {
@@ -276,10 +304,12 @@ export default defineAction({
     }
 
     if (sourceType === "fig-frame") {
-      const frames: FigFrameInput[] = input.frames?.map((frame) => ({
-        ...frame,
-        content: frameContent(frame),
-      })) ?? [
+      let remainingFrameBytes = MAX_FIG_FRAME_BATCH_HTML_BYTES;
+      const frames: FigFrameInput[] = input.frames?.map((frame) => {
+        const content = frameContent(frame, remainingFrameBytes);
+        remainingFrameBytes -= Buffer.byteLength(content, "utf8");
+        return { ...frame, content };
+      }) ?? [
         {
           content: requireContent(content),
           originalName,

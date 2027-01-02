@@ -310,6 +310,85 @@ describe("import-design-source fig-frame batches", () => {
     expect(again.deletedFileIds).toEqual([]);
   });
 
+  it("rejects invalid UTF-8 in compressed .fig frame content", async () => {
+    const content = gzipSync(Buffer.from([0x3c, 0x6d, 0x61, 0x69, 0x6e, 0xff]));
+
+    await expect(
+      importDesignSource.run(
+        {
+          designId: "design-1",
+          sourceType: "fig-frame",
+          clientImportBatchId: "run-invalid-utf8",
+          frames: [
+            {
+              contentGzipBase64: content.toString("base64"),
+              clientImportId: "run-invalid-utf8:frame:0",
+            },
+          ],
+        },
+        context,
+      ),
+    ).rejects.toMatchObject({
+      errorCode: "invalid_fig_frame_content",
+      statusCode: 400,
+    });
+    expect(await fileIds()).toEqual(["existing"]);
+  });
+
+  it("rejects frame batches that exceed the aggregate decompression limit", async () => {
+    const body = "x".repeat(6.5 * 1024 * 1024);
+
+    await expect(
+      importDesignSource.run(
+        {
+          designId: "design-1",
+          sourceType: "fig-frame",
+          clientImportBatchId: "run-too-large-total",
+          frames: [0, 1].map((index) => ({
+            contentGzipBase64: gzipSync(
+              Buffer.from(`<main>${body}</main>`),
+            ).toString("base64"),
+            clientImportId: `run-too-large-total:frame:${index}`,
+          })),
+        },
+        context,
+      ),
+    ).rejects.toMatchObject({
+      errorCode: "invalid_fig_frame_content",
+      statusCode: 400,
+    });
+    expect(await fileIds()).toEqual(["existing"]);
+  });
+
+  it("decompresses and saves a bounded 10 MB .fig frame", async () => {
+    const body = "x".repeat(10 * 1024 * 1024);
+    const content = `<main>${body}</main>`;
+    const result = await importDesignSource.run(
+      {
+        designId: "design-1",
+        sourceType: "fig-frame",
+        clientImportBatchId: "run-large",
+        frames: [
+          {
+            contentGzipBase64: gzipSync(Buffer.from(content)).toString(
+              "base64",
+            ),
+            clientImportId: "run-large:frame:0",
+          },
+        ],
+      },
+      context,
+    );
+    const saved = await localDb.pglite!.query(
+      "SELECT content FROM design_files WHERE id = $1",
+      [result.files[0]!.id],
+    );
+
+    expect(result.files).toHaveLength(1);
+    expect(saved.rows[0]?.content).toContain(body);
+    expect(saved.rows[0]?.content).toContain("</main>");
+  });
+
   it("keeps the single-frame agent input working", async () => {
     const result = await importDesignSource.run(
       {
@@ -388,9 +467,9 @@ describe("import-design-source fig-frame batches", () => {
           frames: [
             {
               ...rest,
-              contentGzipBase64: gzipSync("x".repeat(6 * 1024 * 1024)).toString(
-                "base64",
-              ),
+              contentGzipBase64: gzipSync(
+                "x".repeat(13 * 1024 * 1024),
+              ).toString("base64"),
             },
           ],
         },

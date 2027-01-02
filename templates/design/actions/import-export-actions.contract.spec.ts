@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 import { filterDirectA2AActions } from "../../../packages/core/src/server/agent-chat/action-filters-a2a.js";
+import { MAX_FIG_FRAME_REQUEST_BYTES } from "../shared/import-limits.js";
 import exportDesignAsFigmaSvg from "./export-design-as-figma-svg.js";
 import exportPdf from "./export-pdf.js";
 import exportPng from "./export-png.js";
@@ -141,8 +142,6 @@ describe("import-design-source fig-frame batch contract", () => {
         clientImportBatchId: "batch:1",
       }).success,
     ).toBe(false);
-    expect(importDesignSource.maxBodyBytes).toBeLessThanOrEqual(
-      4 * 1024 * 1024,
-    );
+    expect(importDesignSource.maxBodyBytes).toBe(MAX_FIG_FRAME_REQUEST_BYTES);
   });
 });
