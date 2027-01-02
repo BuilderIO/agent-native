@@ -128,6 +128,90 @@ describe("Google callback deploy verification guard", () => {
     );
   });
 
+  it("retries a transient beta main lookup failure a bounded number of times", async () => {
+    const deploy = (
+      readWorkflow(".github/workflows/deploy-netlify-prebuilt.yml")
+        .jobs as Record<string, Workflow>
+    ).deploy;
+    const script = String(
+      (
+        (deploy.steps as Array<Workflow>).find((step) => step.id === "source")
+          ?.with as Workflow
+      ).script,
+    );
+    const sha = "a".repeat(40);
+    const validate = async (statuses: number[]) => {
+      let lookups = 0;
+      const delays: number[] = [];
+      const outputs: Record<string, string> = {};
+      let error: { status?: number } | undefined;
+      try {
+        await runInNewContext(`(async () => {\n${script}\n})()`, {
+          context: {
+            repo: { owner: "BuilderIO", repo: "agent-native" },
+            eventName: "workflow_dispatch",
+          },
+          github: {
+            rest: {
+              git: {
+                getRef: async () => {
+                  const status = statuses[lookups++];
+                  if (status) {
+                    throw Object.assign(new Error(`HTTP ${status}`), {
+                      status,
+                    });
+                  }
+                  return { data: { object: { sha } } };
+                },
+              },
+              repos: {
+                compareCommits: async () => ({
+                  data: { status: "identical" },
+                }),
+              },
+            },
+          },
+          core: {
+            setFailed: (message: string) => assert.fail(message),
+            setOutput: (name: string, value: string) => {
+              outputs[name] = value;
+            },
+            warning: () => undefined,
+          },
+          process: {
+            env: { SOURCE_REF: "", TARGET: "beta", CALLER: "beta" },
+          },
+          setTimeout: (resume: () => void, delay: number) => {
+            delays.push(delay);
+            resume();
+          },
+        });
+      } catch (caught) {
+        error = caught as { status?: number };
+      }
+      return { lookups, delays, outputs, status: error?.status };
+    };
+
+    assert.deepEqual(await validate([502]), {
+      lookups: 2,
+      delays: [1000],
+      outputs: { source_ref: sha },
+      status: undefined,
+    });
+    assert.deepEqual(await validate([502, 503, 504]), {
+      lookups: 3,
+      delays: [1000, 2000],
+      outputs: {},
+      status: 504,
+    });
+    assert.deepEqual(await validate([404]), {
+      lookups: 1,
+      delays: [],
+      outputs: {},
+      status: 404,
+    });
+  });
+
   it("checks the published beta runtime context for the relay secret", () => {
     const relayStep =
       "      - name: Verify Netlify Google OAuth relay metadata";
@@ -4542,6 +4626,41 @@ describe("production Netlify site concurrency guard", () => {
       unknownBaseline.errors.join("\n"),
       /cannot confirm whether a rollback baseline exists/,
     );
+  });
+
+  it("runs beta failure cleanup only once the checkout and site exist", () => {
+    const deploy = (
+      readWorkflow(".github/workflows/deploy-netlify-prebuilt.yml")
+        .jobs as Record<string, Workflow>
+    ).deploy;
+    const cleanup = (deploy.steps as Array<Workflow>).find(
+      (step) => step.id === "beta_failure_cleanup",
+    );
+    assert(cleanup);
+    const runs = ({
+      source = "success",
+      siteId = "site",
+      failed = true,
+      target = "beta",
+      deployMode = "production",
+    }) =>
+      runInNewContext(String(cleanup.if), {
+        always: () => true,
+        failure: () => failed,
+        inputs: { target, deploy: true, deploy_mode: deployMode },
+        steps: {
+          source: { outcome: source },
+          target: { outputs: { site_id: siteId } },
+        },
+      });
+
+    // A skipped step's missing output compares equal to '' in Actions.
+    assert.equal(runs({ source: "failure", siteId: "" }), false);
+    assert.equal(runs({ siteId: "" }), false);
+    assert.equal(runs({}), true);
+    assert.equal(runs({ failed: false }), false);
+    assert.equal(runs({ target: "production" }), false);
+    assert.equal(runs({ deployMode: "draft" }), false);
   });
 
   it("rechecks the production queue immediately before unlocking", () => {
