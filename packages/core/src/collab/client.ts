@@ -647,9 +647,10 @@ class CollabDocConnection {
       this.sessionIdentity = identity;
       return;
     }
+    if (this.sessionIdentity === identity) return;
+    cancelAwarenessPush(this.baseUrl, this.docId, this.ydoc.clientID);
     if (
       typeof this.sessionIdentity === "string" &&
-      this.sessionIdentity !== identity &&
       this.stillAwaitsServerState()
     ) {
       this.supersede(

@@ -559,9 +559,14 @@ describe("useCollaborativeDoc connection registry", () => {
     const { mock } = makeFetchMock();
     vi.stubGlobal("fetch", mock);
     recordSessionIdentity("ada@example.test");
-    await mountPresence();
+    const { result } = await mountPresence();
     const before = awarenessPosts(mock);
     expect(before.some(({ state }) => state !== null)).toBe(true);
+    result.awareness!.setLocalStateField("cursor", { x: 1 });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(75);
+    });
+    expect(awarenessPosts(mock)).toHaveLength(before.length);
 
     recordSessionIdentity("bob@example.test");
     await act(async () => {
