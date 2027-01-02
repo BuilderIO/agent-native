@@ -370,6 +370,10 @@
         {
           "file": "007-header-overflow.patch",
           "digest": "afc5aaf40dfc8191e1ce8841eff82260a0bbe74b319452e7a8697f17d3b5c674"
+        },
+        {
+          "file": "008-host-shortcuts-home.patch",
+          "digest": "ac06a558a33bd89ec5120fe590bc47b174a883a3f0a10eccb7e344de5d988187"
         }
       ]
     },
@@ -613,7 +617,16 @@
       "name": "TextureCraft",
       "repo": "storytold/texturecraft",
       "base": "ba453860ff28cca2a571b95cebbe19753a8713e5",
-      "recipe": []
+      "recipe": [
+        {
+          "file": "001-graphics-card-baking.patch",
+          "digest": "263e2774d034645a65234b10d59986ee63311f025ecb63012b5195508ef57096"
+        },
+        {
+          "file": "002-credit-line.patch",
+          "digest": "d7aaf4b3ac7fcd3952403bc2ad7492f52e44e2960418adf4e49bc50ee4634e0f"
+        }
+      ]
     },
     {
       "id": "materialcraft",
@@ -843,6 +856,17 @@
       "name": "VS Code (OSS)",
       "aliases": ["VS Code", "vscode", "Visual Studio Code", "Code OSS"],
       "repo": "coder/code-server"
+    },
+    {
+      "id": "rscode",
+      "name": "RSCode",
+      "aliases": [
+        "RSCode",
+        "rs code",
+        "Visual Studio Code Rust",
+        "VS Code Rust"
+      ],
+      "repo": "rokartur/rscode"
     },
     {
       "id": "zed",
@@ -1774,6 +1798,22 @@
         "patch": "a246f650e44030f71e68de768f0b88155c2e49b434977a8343ad80eb0401a8a6",
         "identity": "a246f650e44030f71e68de768f0b88155c2e49b434977a8343ad80eb0401a8a6"
       }
+    },
+    {
+      "id": "rscode-pr-map",
+      "app": "rscode",
+      "title": "Pull Request Map",
+      "summary": "See every changed file as a treemap tile grouped by folder and zoom straight into its diff.",
+      "url": "https://www.agent-native.com/apps/mods/rscode-pr-map/",
+      "status": "desktop"
+    },
+    {
+      "id": "rscode-peel-stack",
+      "app": "rscode",
+      "title": "Peel the Stack",
+      "summary": "Read a stack of commits or branches as one diff, then peel out any layer by itself.",
+      "url": "https://www.agent-native.com/apps/mods/rscode-peel-stack/",
+      "status": "desktop"
     },
     {
       "id": "figcraft-swatch-pinning",

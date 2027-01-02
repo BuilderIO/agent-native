@@ -18,6 +18,7 @@ export const searchTitles: Partial<Record<string, string>> = {
   "/apps/store/chrome-devtools/": "Chrome DevTools - Inspect local web pages",
   "/apps/store/clips/": "Agent-Native Clips - Record and share your screen",
   "/apps/store/code-server/": "VS Code (OSS) - Customize your code editor",
+  "/apps/store/rscode/": "RSCode - Visual Studio Code, rebuilt in Rust",
   "/apps/store/codeedit/": "CodeEdit - Native code editor",
   "/apps/store/comfyui/": "ComfyUI - Build image workflows from nodes",
   "/apps/store/compositor/": "Compositor - Free image editor with layers",

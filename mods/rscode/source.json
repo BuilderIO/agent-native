@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "rscode",
+  "name": "RSCode",
+  "license": {
+    "spdx": "Apache-2.0",
+    "url": "https://github.com/rokartur/rscode/blob/v1.151.0.6/LICENSE.txt"
+  },
+  "upstream": {
+    "repository": "https://github.com/rokartur/rscode",
+    "tag": "v1.151.0.6",
+    "commit": "408c9e284dbfa3ce12127391db5fb3cbb55e3b5d",
+    "macosArm64Dmg": {
+      "url": "https://github.com/rokartur/rscode/releases/download/v1.151.0.6/RSCode-1.151.0.6-darwin-arm64.dmg",
+      "sha256": "a36cefce12a8be538d8be00d2cd1e573293170307565587dd6d120c59422941d",
+      "bytes": 125011568,
+      "bundleName": "RSCode.app",
+      "bundleId": "com.rokartur.rscode",
+      "bundleVersion": "1.151.0.6",
+      "shortVersion": "1.151.0.6",
+      "teamId": "N529W98U62",
+      "executableName": "rscode",
+      "architectures": ["arm64"]
+    }
+  }
+}

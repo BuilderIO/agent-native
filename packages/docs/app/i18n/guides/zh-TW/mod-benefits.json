@@ -3763,6 +3763,46 @@
     "mod:photocraft-turbo:howTo": {
       "h": "0b217edf9d1b",
       "t": "圖表測量的是另一張影像。Turbo 會重複利用相同的像素列，因此重複圖樣通常比相片更能縮短處理時間。"
+    },
+    "mod:rscode-pr-map:intro": {
+      "h": "c2f2171e7433",
+      "t": "**依資料夾以矩形樹狀圖總覽 Pull Request 或分支中的所有變動檔案**，變動越大的檔案方塊越大。"
+    },
+    "mod:rscode-pr-map:howTo": {
+      "h": "cc44c17d1949",
+      "t": "在 RSCode 中開啟受信任的專案。按下 Control+Command+M（或執行 Pull Request Map: Open Comparison），選擇 Git 範圍或公開 GitHub PR 網址，再點擊任一方塊開啟 diff。"
+    },
+    "mod:rscode-pr-map:points.0": {
+      "h": "455e729c56da",
+      "t": "點擊任一方塊即可直接開啟 RSCode 原生 diff 編輯器，按 Option+Command+R 標記為已檢閱。"
+    },
+    "mod:rscode-pr-map:points.1": {
+      "h": "db9be5988091",
+      "t": "可依檔名或新增符號篩選並高亮區塊，使用 Option+] 與 Option+[ 跳至下一個未檢閱檔案。"
+    },
+    "mod:rscode-pr-map:points.2": {
+      "h": "3bccb2037413",
+      "t": "檢閱標記與本機備註僅保存在隔離的 RSCode 設定檔中，不會張貼至 GitHub。"
+    },
+    "mod:rscode-peel-stack:intro": {
+      "h": "10def2483e3c",
+      "t": "**先將一疊提交或分支當作單一合併 diff 閱讀，再單獨抽看任一層**，清楚看見每一步改動了什麼。"
+    },
+    "mod:rscode-peel-stack:howTo": {
+      "h": "dc0fa9aea3cc",
+      "t": "在 RSCode 中開啟受信任的專案。按下 Control+Command+K（或執行 Peel the Stack: Open Stack），選擇提交範圍或以逗號分隔的分支鏈，再依編號層逐一瀏覽。"
+    },
+    "mod:rscode-peel-stack:points.0": {
+      "h": "a6467624e5e0",
+      "t": "透過編號條或上下方向鍵在合併檢視與單層之間切換，即使後續層再次編輯同一檔案也能看清原貌。"
+    },
+    "mod:rscode-peel-stack:points.1": {
+      "h": "c8ebed995bf2",
+      "t": "徽章會標出後續層再度修改的檔案，讓你立即掌握哪些變更已被取代。"
+    },
+    "mod:rscode-peel-stack:points.2": {
+      "h": "1f903038ae52",
+      "t": "點擊任一檔案即可開啟該層或整體堆疊的 RSCode 原生 diff，按 Esc 返回 All。"
     }
   }
 }

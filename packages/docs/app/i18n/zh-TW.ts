@@ -706,6 +706,22 @@ const messages = {
         alt: "Zed 專案樹中多個本地資料夾在 TypeScript 編輯器旁打開。",
         link: "請求支援 .code-workspace 的 Zed 請求",
       },
+      "rscode-pr-map": {
+        task: "以視覺化地圖檢閱 Pull Request 或分支變更",
+        workflow:
+          "在 RSCode 中開啟受信任的專案。按下 ⌃⌘M（或執行 Pull Request Map: Open Comparison），選擇本機 Git 範圍、工作目錄變更或公開 GitHub PR 網址。點擊任一方塊即可開啟 RSCode 原生 diff，按 ⌥⌘R 標記已檢閱。",
+        alt: "RSCode 中的 Pull Request 地圖，依資料夾分塊顯示變動的 TypeScript 檔案、行數統計與本機備註。",
+        detailAlt:
+          "RSCode 淺色主題下的 Pull Request 地圖，顯示資料夾區塊、差異片段與右側檔案檢視器。",
+      },
+      "rscode-peel-stack": {
+        task: "逐層檢視提交或分支堆疊",
+        workflow:
+          "在 RSCode 中開啟受信任的專案。按下 ⌃⌘K（或執行 Peel the Stack: Open Stack）並選擇提交範圍或分支鏈。先在 All 查看合併後的 diff，再用上下鍵逐層檢視單一提交並開啟原生 diff。",
+        alt: "RSCode 中的逐層拆看堆疊，左側編號條選取第 2 層，invoice.ts 上標示第 3 層再次修改。",
+        detailAlt:
+          "RSCode 淺色主題下的逐層拆看堆疊，左側為編號層列表，右側為差異區塊預覽。",
+      },
       "zen-snooze-tabs": {
         task: "把瀏覽器分頁帶到明天再看",
         workflow:
@@ -977,6 +993,8 @@ const messages = {
       "zed-agent-tasks": "從 Zed 發問",
       "zed-compare-syntax": "語法比對",
       "zed-open-workspace": "開啟工作區",
+      "rscode-pr-map": "Pull Request 地圖",
+      "rscode-peel-stack": "逐層拆看堆疊",
       "zed-cursor-mode": "Cursor 模式",
       "ghostty-assistant-handoff": "助理歷程記錄與畫面交接",
       "ghostty-fix-this-error": "修復錯誤",
@@ -1388,6 +1406,10 @@ const messages = {
         "在滿是格式編輯的檔案中，一眼看出被修改的那一個運算式。",
       "zed-open-workspace":
         "開啟 VS Code 工作區檔案，即可看到所有本機專案資料夾一起出現在 Zed 中。",
+      "rscode-pr-map":
+        "依資料夾以矩形樹狀圖檢視所有變動檔案，點擊即可開啟原生 diff。",
+      "rscode-peel-stack":
+        "將一疊提交或分支合併為單一 diff 閱讀，並隨時單獨抽看任一層。",
       "code-server-vertical-tabs":
         "在垂直側邊欄中依編輯器群組搜尋已開啟的檔案。",
       "mail-priority-inbox": "先顯示重要的對話。",
@@ -1635,6 +1657,8 @@ const messages = {
       helio: "在同一個音符網格上編寫旋律與和弦。",
       immich: "在 Linux x64 上於本機整理相片和影片。",
       lapce: "在以 Rust 撰寫的快速編輯器中編輯程式碼。",
+      rscode:
+        "使用 Rust 重寫的 Visual Studio Code，沿用你的 VS Code 設定、快捷鍵與擴充功能。",
       musescore: "編寫樂譜、試聽效果，並列印每份分譜。",
       opendaw: "用內建樂器製作節拍和歌曲。",
       drawio: "離線繪製流程圖和網路圖。",

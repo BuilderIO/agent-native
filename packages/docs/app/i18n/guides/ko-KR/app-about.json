@@ -1727,6 +1727,22 @@
     "app:anarlog:features.2": {
       "h": "d11c0d31900a",
       "t": "전사문 가져오기"
+    },
+    "app:rscode:overview": {
+      "h": "129b6a7e17d1",
+      "t": "macOS 13 이상 Apple Silicon Mac의 격리된 Agent-Native 프로필에서 기존 VS Code 설정, 단축키, 확장을 네이티브 Rust 에디터로 실행합니다."
+    },
+    "app:rscode:features.0": {
+      "h": "2301d2276c1e",
+      "t": "Open VSX의 VS Code 확장을 수정 없이 실행"
+    },
+    "app:rscode:features.1": {
+      "h": "0f838e9df886",
+      "t": "격리된 프로필에서 설정과 키바인딩을 실시간 편집"
+    },
+    "app:rscode:features.2": {
+      "h": "328ebd114a5a",
+      "t": "Apps & Mods에서 Pull Request 맵과 스택 레이어 보기를 바로 설치"
     }
   }
 }

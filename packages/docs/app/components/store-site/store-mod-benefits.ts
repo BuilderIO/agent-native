@@ -890,6 +890,28 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Run Open workspace from Zed’s task runner, or press Option+Shift+Command+O, then choose a .code-workspace file.",
   },
+  "rscode-pr-map": {
+    intro:
+      "**See every changed file in a pull request or branch as a folder-grouped treemap**, with bigger changes drawn as bigger tiles.",
+    points: [
+      "Click any tile to jump straight into RSCode’s native diff editor, and press Option+Command+R to mark it reviewed.",
+      "Filter files or highlight tiles that mention an added symbol, then step through unreviewed files with Option+] and Option+[.",
+      "Reviewed marks and local notes stay inside your isolated RSCode profile and never post to GitHub.",
+    ],
+    howTo:
+      "Open a trusted project in RSCode. Press Control+Command+M (or run Pull Request Map: Open Comparison), choose a local Git range, working tree changes or a public GitHub pull request URL, and click any tile to open its diff.",
+  },
+  "rscode-peel-stack": {
+    intro:
+      "**Read a stack of commits or branches as one combined diff, then peel out any layer by itself** to see what that step changed.",
+    points: [
+      "Use the numbered strip or Up and Down arrow keys to switch between the combined stack and individual layers, even when a later layer edited the same file.",
+      "Badges flag files edited again in later layers so you know which lines stayed and which were superseded.",
+      "Click any file to open its native RSCode diff for that exact layer or for the combined stack, and press Esc to return to All.",
+    ],
+    howTo:
+      "Open a trusted project in RSCode. Press Control+Command+K (or run Peel the Stack: Open Stack), pick a commit range or comma-separated branch chain, and scrub through the numbered layers.",
+  },
   "code-server-modern-workbench": {
     intro:
       "**Ask an agent about the code you are looking at without leaving it**, and work in a window with the toolbar above the sidebar.",

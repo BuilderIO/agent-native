@@ -1727,6 +1727,22 @@
     "app:anarlog:features.2": {
       "h": "d11c0d31900a",
       "t": "ट्रांसक्रिप्ट इंपोर्ट करें"
+    },
+    "app:rscode:overview": {
+      "h": "129b6a7e17d1",
+      "t": "macOS 13 या बाद के Apple Silicon Mac पर अलग-थलग Agent-Native प्रोफ़ाइल के अंदर, एक नेटिव Rust एडिटर में अपनी VS Code सेटिंग्स, शॉर्टकट और एक्सटेंशन इस्तेमाल करें।"
+    },
+    "app:rscode:features.0": {
+      "h": "2301d2276c1e",
+      "t": "Open VSX से बिना बदलाव के VS Code एक्सटेंशन चलाएं"
+    },
+    "app:rscode:features.1": {
+      "h": "0f838e9df886",
+      "t": "अलग प्रोफ़ाइल में सेटिंग्स और कीबाइंडिंग्स लाइव संपादित करें"
+    },
+    "app:rscode:features.2": {
+      "h": "328ebd114a5a",
+      "t": "Apps & Mods से सीधे Pull Request मैप और स्टैक व्यू इंस्टॉल करें"
     }
   }
 }

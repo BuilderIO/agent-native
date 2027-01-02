@@ -1727,6 +1727,22 @@
     "app:anarlog:features.2": {
       "h": "d11c0d31900a",
       "t": "Importar uma transcrição"
+    },
+    "app:rscode:overview": {
+      "h": "129b6a7e17d1",
+      "t": "Use suas configurações, atalhos e extensões do VS Code em um editor nativo em Rust para Mac com Apple Silicon e macOS 13 ou superior, em um perfil isolado do Agent-Native."
+    },
+    "app:rscode:features.0": {
+      "h": "2301d2276c1e",
+      "t": "Execute extensões do VS Code sem alterações a partir do Open VSX"
+    },
+    "app:rscode:features.1": {
+      "h": "0f838e9df886",
+      "t": "Edite configurações e atalhos ao vivo em um perfil isolado"
+    },
+    "app:rscode:features.2": {
+      "h": "328ebd114a5a",
+      "t": "Instale Mapa de Pull Request e Camadas da Pilha direto de Apps & Mods"
     }
   }
 }

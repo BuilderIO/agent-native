@@ -3763,6 +3763,46 @@
     "mod:photocraft-turbo:howTo": {
       "h": "0b217edf9d1b",
       "t": "El gráfico usa otra imagen. Turbo reutiliza filas de píxeles idénticas, así que los patrones repetidos se benefician más que la mayoría de las fotos."
+    },
+    "mod:rscode-pr-map:intro": {
+      "h": "c2f2171e7433",
+      "t": "**Ve cada archivo modificado de un pull request o rama como un mapa de mosaicos por carpeta**, donde los cambios más grandes ocupan más espacio."
+    },
+    "mod:rscode-pr-map:howTo": {
+      "h": "cc44c17d1949",
+      "t": "Abre un proyecto de confianza en RSCode. Pulsa Control+Command+M (o ejecuta Pull Request Map: Open Comparison), elige un rango de Git o una URL pública de PR en GitHub y haz clic en cualquier mosaico."
+    },
+    "mod:rscode-pr-map:points.0": {
+      "h": "455e729c56da",
+      "t": "Haz clic en cualquier mosaico para abrir el editor de diff nativo de RSCode y pulsa Option+Command+R para marcarlo como revisado."
+    },
+    "mod:rscode-pr-map:points.1": {
+      "h": "db9be5988091",
+      "t": "Filtra archivos o resalta los mosaicos que incluyen un símbolo añadido y avanza entre los pendientes con Option+] y Option+[."
+    },
+    "mod:rscode-pr-map:points.2": {
+      "h": "3bccb2037413",
+      "t": "Las marcas de revisión y las notas locales se quedan en tu perfil aislado de RSCode y nunca se publican en GitHub."
+    },
+    "mod:rscode-peel-stack:intro": {
+      "h": "10def2483e3c",
+      "t": "**Lee una pila de commits o ramas como un único diff combinado y separa cualquier capa por separado** para ver exactamente qué cambió ese paso."
+    },
+    "mod:rscode-peel-stack:howTo": {
+      "h": "dc0fa9aea3cc",
+      "t": "Abre un proyecto de confianza en RSCode. Pulsa Control+Command+K (o ejecuta Peel the Stack: Open Stack), elige un rango de commits o una cadena de ramas y recorre las capas numeradas."
+    },
+    "mod:rscode-peel-stack:points.0": {
+      "h": "a6467624e5e0",
+      "t": "Usa la tira numerada o las flechas arriba y abajo para alternar entre el diff completo y cada capa individual, incluso si otra capa posterior tocó el mismo archivo."
+    },
+    "mod:rscode-peel-stack:points.1": {
+      "h": "c8ebed995bf2",
+      "t": "Las etiquetas señalan los archivos modificados de nuevo en capas posteriores para distinguir qué líneas se mantuvieron."
+    },
+    "mod:rscode-peel-stack:points.2": {
+      "h": "1f903038ae52",
+      "t": "Haz clic en cualquier archivo para abrir su diff nativo en RSCode para esa capa o para toda la pila, y pulsa Esc para volver a All."
     }
   }
 }

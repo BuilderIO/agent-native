@@ -87,6 +87,15 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
       "Run commands in the integrated terminal",
     ],
   },
+  rscode: {
+    overview:
+      "Use your VS Code settings, shortcuts and extensions in a native Rust editor on an Apple silicon Mac with macOS 13 or later, inside an isolated Agent-Native profile.",
+    features: [
+      "Run unmodified VS Code extensions from Open VSX",
+      "Edit settings and keybindings live with an isolated profile",
+      "Install Pull Request Map and Peel the Stack directly from Apps & Mods",
+    ],
+  },
   compositor: {
     alternative: "Adobe Photoshop",
     overview:

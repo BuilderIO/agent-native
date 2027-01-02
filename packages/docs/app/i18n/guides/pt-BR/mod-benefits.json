@@ -3763,6 +3763,46 @@
     "mod:photocraft-turbo:howTo": {
       "h": "0b217edf9d1b",
       "t": "O gráfico usa outra imagem. O Turbo reaproveita linhas de pixels idênticas, por isso padrões repetidos ganham mais velocidade do que a maioria das fotos."
+    },
+    "mod:rscode-pr-map:intro": {
+      "h": "c2f2171e7433",
+      "t": "**Veja cada arquivo alterado de um pull request ou branch em um mapa por pasta**, com blocos maiores para mudanças maiores."
+    },
+    "mod:rscode-pr-map:howTo": {
+      "h": "cc44c17d1949",
+      "t": "Abra um projeto confiável no RSCode. Pressione Control+Command+M (ou execute Pull Request Map: Open Comparison), escolha um intervalo Git ou uma URL pública de PR e clique em um bloco."
+    },
+    "mod:rscode-pr-map:points.0": {
+      "h": "455e729c56da",
+      "t": "Clique em qualquer bloco para abrir o editor de diff nativo do RSCode e pressione Option+Command+R para marcar como revisado."
+    },
+    "mod:rscode-pr-map:points.1": {
+      "h": "db9be5988091",
+      "t": "Filtre arquivos ou destaque blocos com um símbolo adicionado e avance pelos não revisados com Option+] e Option+[."
+    },
+    "mod:rscode-pr-map:points.2": {
+      "h": "3bccb2037413",
+      "t": "Marcações e anotações locais ficam salvas apenas no seu perfil isolado do RSCode e nunca vão para o GitHub."
+    },
+    "mod:rscode-peel-stack:intro": {
+      "h": "10def2483e3c",
+      "t": "**Leia uma pilha de commits ou branches como um único diff combinado e destaque qualquer camada isoladamente** para ver o que aquele passo mudou."
+    },
+    "mod:rscode-peel-stack:howTo": {
+      "h": "dc0fa9aea3cc",
+      "t": "Abra um projeto confiável no RSCode. Pressione Control+Command+K (ou execute Peel the Stack: Open Stack), escolha um intervalo de commits ou cadeia de branches e navegue pelas camadas numeradas."
+    },
+    "mod:rscode-peel-stack:points.0": {
+      "h": "a6467624e5e0",
+      "t": "Use a faixa numerada ou as setas para alternar entre a pilha combinada e cada camada individual, mesmo quando uma camada seguinte editou o mesmo arquivo."
+    },
+    "mod:rscode-peel-stack:points.1": {
+      "h": "c8ebed995bf2",
+      "t": "Selo indica arquivos alterados novamente em camadas posteriores para você saber o que permaneceu e o que foi substituído."
+    },
+    "mod:rscode-peel-stack:points.2": {
+      "h": "1f903038ae52",
+      "t": "Clique em qualquer arquivo para abrir o diff nativo do RSCode daquela camada ou da pilha inteira, e pressione Esc para voltar a All."
     }
   }
 }

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "rscode-pr-map",
+  "app": "rscode",
+  "title": "Pull Request Map",
+  "summary": "See every changed file as a treemap tile grouped by folder and zoom straight into its diff.",
+  "description": "Open a local Git revision range, working tree changes, or a public GitHub pull request inside RSCode. Every changed file appears as a tile sized by line changes and grouped by folder. Click any tile to open RSCode's native diff editor, filter files or added symbols, mark files reviewed, and keep private local review notes in your isolated RSCode profile.",
+  "base": "a36cefce12a8be538d8be00d2cd1e573293170307565587dd6d120c59422941d",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "author": "Agent-Native",
+  "kind": "preset",
+  "metadata": {
+    "rscodeVersion": "1.151.0.6",
+    "nativeExternalAppId": "rscode",
+    "nativeExternalModId": "pr-map",
+    "adaptedFrom": "vscode-pr-map",
+    "shortcut": "ctrl+cmd+m",
+    "command": "rscodePrMap.open"
+  }
+}

@@ -502,7 +502,8 @@ it("gives every released mod the way into Desktop that fits it", () => {
     // oracle-change: Four T3 packages now open their own mod pages.
     // oracle-change: PhotoCraft Turbo opens its own mod page.
     // oracle-change: Foyer and its two standalone tools each open a mod page.
-    mod: 206,
+    // oracle-change: RSCode Pull Request Map and Peel the Stack each open a mod page.
+    mod: 208,
     app: 4,
     search: 0,
     terminal: terminal.length,

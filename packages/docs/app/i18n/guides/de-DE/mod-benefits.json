@@ -3763,6 +3763,46 @@
     "mod:photocraft-turbo:howTo": {
       "h": "0b217edf9d1b",
       "t": "Das Diagramm zeigt ein anderes Bild. Turbo nutzt identische Pixelzeilen mehrfach. Wiederholte Muster profitieren daher mehr als die meisten Fotos."
+    },
+    "mod:rscode-pr-map:intro": {
+      "h": "c2f2171e7433",
+      "t": "**Sehen Sie jede geänderte Datei eines Pull Requests oder Branches als nach Ordnern gruppierte Treemap**, bei der größere Änderungen größere Kacheln erhalten."
+    },
+    "mod:rscode-pr-map:howTo": {
+      "h": "cc44c17d1949",
+      "t": "Öffnen Sie ein vertrauenswürdiges Projekt in RSCode. Drücken Sie Control+Command+M (oder starten Sie Pull Request Map: Open Comparison), wählen Sie einen Git-Bereich oder eine öffentliche GitHub-PR-URL und klicken Sie auf eine Kachel."
+    },
+    "mod:rscode-pr-map:points.0": {
+      "h": "455e729c56da",
+      "t": "Klicken Sie auf eine Kachel, um direkt den nativen Diff-Editor von RSCode zu öffnen, und drücken Sie Option+Command+R, um sie als geprüft zu markieren."
+    },
+    "mod:rscode-pr-map:points.1": {
+      "h": "db9be5988091",
+      "t": "Filtern Sie Dateien oder heben Sie Kacheln mit einem neuen Symbol hervor und springen Sie mit Option+] und Option+[ zur nächsten ungeprüften Datei."
+    },
+    "mod:rscode-pr-map:points.2": {
+      "h": "3bccb2037413",
+      "t": "Prüfmarkierungen und Notizen bleiben in Ihrem isolierten RSCode-Profil und werden niemals an GitHub gesendet."
+    },
+    "mod:rscode-peel-stack:intro": {
+      "h": "10def2483e3c",
+      "t": "**Lesen Sie einen Stack aus Commits oder Branches als einen kombinierten Diff und lösen Sie anschließend jede Schicht einzeln heraus**, um genau ihre Änderungen zu sehen."
+    },
+    "mod:rscode-peel-stack:howTo": {
+      "h": "dc0fa9aea3cc",
+      "t": "Öffnen Sie ein vertrauenswürdiges Projekt in RSCode. Drücken Sie Control+Command+K (oder starten Sie Peel the Stack: Open Stack), wählen Sie einen Commit-Bereich oder eine Branch-Kette und gehen Sie die nummerierten Schichten durch."
+    },
+    "mod:rscode-peel-stack:points.0": {
+      "h": "a6467624e5e0",
+      "t": "Wechseln Sie über die nummerierte Leiste oder die Pfeiltasten zwischen Gesamt-Diff und Einzelschichten, selbst wenn spätere Schichten dieselbe Datei verändert haben."
+    },
+    "mod:rscode-peel-stack:points.1": {
+      "h": "c8ebed995bf2",
+      "t": "Markierungen zeigen Dateien, die in späteren Schichten erneut bearbeitet wurden, damit Sie sofort sehen, was überschrieben wurde."
+    },
+    "mod:rscode-peel-stack:points.2": {
+      "h": "1f903038ae52",
+      "t": "Klicken Sie auf eine Datei, um ihren nativen RSCode-Diff für diese Schicht oder den gesamten Stack zu öffnen, und drücken Sie Esc für die Gesamtansicht."
     }
   }
 }

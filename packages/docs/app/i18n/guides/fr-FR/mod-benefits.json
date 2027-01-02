@@ -3763,6 +3763,46 @@
     "mod:photocraft-turbo:howTo": {
       "h": "0b217edf9d1b",
       "t": "Le graphique porte sur une autre image. Turbo réutilise les lignes de pixels identiques, ce qui favorise les motifs répétitifs davantage que la plupart des photos."
+    },
+    "mod:rscode-pr-map:intro": {
+      "h": "c2f2171e7433",
+      "t": "**Visualisez chaque fichier modifié d’une pull request ou d’une branche sous forme de mosaïque par dossier**, avec des tuiles proportionnelles aux changements."
+    },
+    "mod:rscode-pr-map:howTo": {
+      "h": "cc44c17d1949",
+      "t": "Ouvrez un projet de confiance dans RSCode. Appuyez sur Control+Command+M (ou lancez Pull Request Map: Open Comparison), choisissez une plage Git ou une URL de PR GitHub publique, puis cliquez sur une tuile."
+    },
+    "mod:rscode-pr-map:points.0": {
+      "h": "455e729c56da",
+      "t": "Cliquez sur une tuile pour ouvrir directement l’éditeur de diff natif de RSCode, puis appuyez sur Option+Command+R pour la marquer comme relue."
+    },
+    "mod:rscode-pr-map:points.1": {
+      "h": "db9be5988091",
+      "t": "Filtrez les fichiers ou mettez en évidence un symbole ajouté, puis passez au fichier suivant non relu avec Option+] et Option+[."
+    },
+    "mod:rscode-pr-map:points.2": {
+      "h": "3bccb2037413",
+      "t": "Les validations et notes privées restent dans votre profil RSCode isolé et ne sont jamais publiées sur GitHub."
+    },
+    "mod:rscode-peel-stack:intro": {
+      "h": "10def2483e3c",
+      "t": "**Lisez une pile de commits ou de branches en un seul diff combiné, puis isolez n’importe quelle couche** pour voir ce qu’elle change seule."
+    },
+    "mod:rscode-peel-stack:howTo": {
+      "h": "dc0fa9aea3cc",
+      "t": "Ouvrez un projet de confiance dans RSCode. Appuyez sur Control+Command+K (ou lancez Peel the Stack: Open Stack), choisissez une plage de commits ou une suite de branches, puis parcourez les couches numérotées."
+    },
+    "mod:rscode-peel-stack:points.0": {
+      "h": "a6467624e5e0",
+      "t": "Utilisez la bande numérotée ou les flèches haut et bas pour basculer entre la pile complète et chaque commit, même lorsqu’une couche suivante a modifié le même fichier."
+    },
+    "mod:rscode-peel-stack:points.1": {
+      "h": "c8ebed995bf2",
+      "t": "Des badges signalent les fichiers retouchés dans les couches suivantes pour repérer immédiatement ce qui a été remplacé."
+    },
+    "mod:rscode-peel-stack:points.2": {
+      "h": "1f903038ae52",
+      "t": "Cliquez sur un fichier pour ouvrir son diff natif dans RSCode pour cette couche ou la pile entière, et appuyez sur Échap pour revenir à All."
     }
   }
 }

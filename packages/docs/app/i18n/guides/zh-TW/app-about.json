@@ -1727,6 +1727,22 @@
     "app:anarlog:features.2": {
       "h": "d11c0d31900a",
       "t": "匯入逐字稿"
+    },
+    "app:rscode:overview": {
+      "h": "129b6a7e17d1",
+      "t": "在 macOS 13 以上版本的 Apple 晶片 Mac 上，於隔離的 Agent-Native 設定檔中以原生 Rust 編輯器使用你的 VS Code 設定、快捷鍵與擴充功能。"
+    },
+    "app:rscode:features.0": {
+      "h": "2301d2276c1e",
+      "t": "直接執行來自 Open VSX 的未修改 VS Code 擴充功能"
+    },
+    "app:rscode:features.1": {
+      "h": "0f838e9df886",
+      "t": "在隔離設定檔中即時編輯設定與快捷鍵"
+    },
+    "app:rscode:features.2": {
+      "h": "328ebd114a5a",
+      "t": "從 Apps & Mods 直接安裝 Pull Request 地圖與逐層拆看堆疊"
     }
   }
 }

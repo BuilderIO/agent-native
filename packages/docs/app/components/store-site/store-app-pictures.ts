@@ -729,6 +729,10 @@ export const listingDescriptions: Partial<Record<string, string>> = {
     "Lapce with a TypeScript file called checkout.ts open at a large text size, showing an import and a CartLine interface",
   "/store-preview/apps/codeedit-2.webp":
     "CodeEdit with a Swift project called TrailLog and the same Hike.swift file open in two editors side by side",
+  "/store-preview/apps/rscode.webp":
+    "RSCode in Dark Modern showing a TypeScript file beside the Explorer tree, breadcrumbs and minimap",
+  "/store-preview/apps/rscode-2.webp":
+    "RSCode in Light Modern showing the same TypeScript file and Explorer sidebar",
   "/store-preview/apps/plannotator.webp":
     "Plannotator reviewing a code change titled Retry-driven upstream calls with backoff, with the diff on the right",
   "/store-preview/apps/opendaw-2.webp":

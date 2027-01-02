@@ -2429,6 +2429,32 @@
       "alt": "VS Code (OSS) with a TypeScript file called main.ts open in a weather project and the file explorer on the left"
     }
   ],
+  "rscode": [
+    {
+      "src": "/store-preview/apps/rscode.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "RSCode in Dark Modern showing a TypeScript file beside the Explorer tree, breadcrumbs and minimap",
+      "credits": [
+        {
+          "text": "RSCode · Artur Rok (Apache-2.0)",
+          "href": "https://github.com/rokartur/rscode"
+        }
+      ]
+    },
+    {
+      "src": "/store-preview/apps/rscode-2.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "RSCode in Light Modern showing the same TypeScript file and Explorer sidebar",
+      "credits": [
+        {
+          "text": "RSCode · Artur Rok (Apache-2.0)",
+          "href": "https://github.com/rokartur/rscode"
+        }
+      ]
+    }
+  ],
   "zed": [
     {
       "src": "/store-preview/apps/zed-clip.webp?v=c1fd0f97ce",

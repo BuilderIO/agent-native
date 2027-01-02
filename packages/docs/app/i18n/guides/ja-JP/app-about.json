@@ -1727,6 +1727,22 @@
     "app:anarlog:features.2": {
       "h": "d11c0d31900a",
       "t": "文字起こしを読み込む"
+    },
+    "app:rscode:overview": {
+      "h": "129b6a7e17d1",
+      "t": "Appleシリコン搭載Mac（macOS 13以降）の分離されたAgent-Nativeプロファイル内で、VS Codeの設定・ショートカット・拡張機能をネイティブRustエディタとして利用できます。"
+    },
+    "app:rscode:features.0": {
+      "h": "2301d2276c1e",
+      "t": "Open VSXのVS Code拡張機能をそのまま実行"
+    },
+    "app:rscode:features.1": {
+      "h": "0f838e9df886",
+      "t": "分離プロファイルで設定とキーバインドをライブ編集"
+    },
+    "app:rscode:features.2": {
+      "h": "328ebd114a5a",
+      "t": "Apps & Modsからプルリクエストマップとスタック表示を直接インストール"
     }
   }
 }

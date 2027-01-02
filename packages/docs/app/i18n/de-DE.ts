@@ -764,6 +764,22 @@ const deDE = {
         alt: "Ein Zed-Projektbaum mit mehreren geöffneten lokalen Ordnern neben einem TypeScript-Editor.",
         link: "Die Zed-Bitte um Unterstützung für .code-workspace",
       },
+      "rscode-pr-map": {
+        task: "Pull Request oder Branch als visuelle Karte prüfen",
+        workflow:
+          "Öffnen Sie ein vertrauenswürdiges Projekt in RSCode. Drücken Sie ⌃⌘M (oder starten Sie Pull Request Map: Open Comparison) und wählen Sie einen lokalen Git-Bereich, Arbeitsverzeichnis-Änderungen oder eine öffentliche GitHub-Pull-Request-URL. Größere Änderungen erscheinen als größere Kacheln nach Ordner gruppiert. Klicken Sie auf eine Kachel für den nativen RSCode-Diff und markieren Sie Dateien mit ⌥⌘R als geprüft.",
+        alt: "Pull-Request-Karte in RSCode mit nach Ordnern gruppierten Kacheln geänderter TypeScript-Dateien, Zeilenzahlen und lokalen Prüfnotizen.",
+        detailAlt:
+          "Pull-Request-Karte im hellen Design von RSCode mit Ordnerkacheln, Diff-Ausschnitten und Datei-Inspektor.",
+      },
+      "rscode-peel-stack": {
+        task: "Commit- oder Branch-Stack Schicht für Schicht prüfen",
+        workflow:
+          "Öffnen Sie ein vertrauenswürdiges Projekt in RSCode. Drücken Sie ⌃⌘K (oder starten Sie Peel the Stack: Open Stack) und wählen Sie einen Commit-Bereich oder eine Branch-Kette. Starten Sie bei Alle für den gesamten Diff und blättern Sie mit den Pfeiltasten durch jede einzelne Schicht.",
+        alt: "Stack-Ansicht in RSCode mit ausgewählter Schicht 2 in der nummerierten Leiste und Hinweis auf spätere Änderung in Schicht 3.",
+        detailAlt:
+          "Stack-Ansicht im hellen Design von RSCode mit nummerierten Schichten links und Diff-Ausschnitten rechts.",
+      },
       "zen-snooze-tabs": {
         task: "Einen Browser-Tab für morgen zurückbringen",
         workflow:
@@ -1037,6 +1053,8 @@ const deDE = {
       "zed-agent-tasks": "Aus Zed heraus fragen",
       "zed-compare-syntax": "Syntax vergleichen",
       "zed-open-workspace": "Arbeitsbereich öffnen",
+      "rscode-pr-map": "Pull-Request-Karte",
+      "rscode-peel-stack": "Stack schichtweise prüfen",
       "zed-cursor-mode": "Cursor-Modus",
       "ghostty-assistant-handoff":
         "Assistenten-Scrollback & Bildschirmübergabe",
@@ -1514,6 +1532,10 @@ const deDE = {
         "Sieh dir den einen geänderten Ausdruck in einer Datei voller Formatierungsänderungen an.",
       "zed-open-workspace":
         "Öffne eine VS-Code-Arbeitsbereichsdatei und sieh zu, wie alle lokalen Projektordner gemeinsam in Zed erscheinen.",
+      "rscode-pr-map":
+        "Zeigt jede geänderte Datei als nach Ordnern gruppierte Kachel und öffnet direkt ihren Diff.",
+      "rscode-peel-stack":
+        "Liest einen Stack aus Commits oder Branches als einen Diff und löst jede einzelne Schicht heraus.",
       "code-server-vertical-tabs":
         "Durchsuche geöffnete Dateien in einer vertikalen Seitenleiste, geordnet nach Editorgruppe.",
       "mail-priority-inbox": "Zeige wichtige Unterhaltungen zuerst an.",
@@ -1785,6 +1807,8 @@ const deDE = {
       helio: "Schreibe Melodien und Akkorde in einem gemeinsamen Notenraster.",
       immich: "Organisiere Fotos und Videos lokal unter Linux x64.",
       lapce: "Bearbeite Code in einem schnellen, in Rust geschriebenen Editor.",
+      rscode:
+        "Visual Studio Code, neu in Rust gebaut, mit Ihren VS Code-Einstellungen, Tastenkürzeln und Erweiterungen.",
       musescore: "Schreibe Noten, höre sie dir an und drucke jede Stimme.",
       opendaw: "Mache Beats und Songs mit integrierten Instrumenten.",
       drawio: "Flussdiagramme und Netzwerkpläne offline zeichnen.",
