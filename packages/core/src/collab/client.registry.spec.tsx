@@ -19,6 +19,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as Y from "yjs";
 
+import { recordSessionIdentity } from "../client/session-identity.js";
 import { _resetSyncTransportRegistryForTests } from "../client/use-db-sync.js";
 import { runBeforeSignOutCleanups } from "../client/use-session.js";
 import {
@@ -128,6 +129,7 @@ describe("useCollaborativeDoc connection registry", () => {
     vi.useFakeTimers();
     _resetCollabDocRegistryForTests();
     _resetSyncTransportRegistryForTests();
+    recordSessionIdentity(undefined);
   });
 
   afterEach(() => {
@@ -141,6 +143,7 @@ describe("useCollaborativeDoc connection registry", () => {
     containers = [];
     _resetCollabDocRegistryForTests();
     _resetSyncTransportRegistryForTests();
+    recordSessionIdentity(undefined);
     vi.useRealTimers();
     vi.unstubAllGlobals();
   });
@@ -551,6 +554,48 @@ describe("useCollaborativeDoc connection registry", () => {
     expect(result?.isSynced).toBe(true);
     return { root, result: result! };
   }
+
+  it("doesn't clear the previous account's presence from the next account", async () => {
+    const { mock } = makeFetchMock();
+    vi.stubGlobal("fetch", mock);
+    recordSessionIdentity("ada@example.test");
+    const { result } = await mountPresence();
+    const before = awarenessPosts(mock);
+    expect(before.some(({ state }) => state !== null)).toBe(true);
+    result.awareness!.setLocalStateField("cursor", { x: 1 });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(75);
+    });
+    expect(awarenessPosts(mock)).toHaveLength(before.length);
+
+    recordSessionIdentity("bob@example.test");
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(2000);
+    });
+    window.dispatchEvent(new Event("pagehide"));
+
+    expect(awarenessPosts(mock)).toHaveLength(before.length);
+  });
+
+  it("clears its own presence during sign-out after the session is invalidated", async () => {
+    const { mock } = makeFetchMock();
+    vi.stubGlobal("fetch", mock);
+    recordSessionIdentity("ada@example.test");
+    const { result } = await mountPresence();
+    const before = awarenessPosts(mock);
+
+    recordSessionIdentity(null);
+    await act(async () => {
+      await runBeforeSignOutCleanups("ada@example.test");
+    });
+
+    expect(awarenessPosts(mock)).toHaveLength(before.length + 1);
+    expect(awarenessPosts(mock).at(-1)).toMatchObject({
+      clientId: result.ydoc!.clientID,
+      state: null,
+      keepalive: true,
+    });
+  });
 
   it.each([false, true])(
     "clears pagehide presence (persisted=%s) and cancels queued posts",

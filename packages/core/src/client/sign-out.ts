@@ -2,6 +2,9 @@ import {
   BETA_REDIRECT_SIGN_OUT_STORAGE_KEY,
   BETA_REDIRECT_STORAGE_KEY,
 } from "../shared/environment-lanes.js";
+import { clearActionQueryCache } from "./action-query-cache.js";
+import { agentNativePath } from "./api-path.js";
+import { clearRecorder } from "./recorder.js";
 /**
  * The one client-side sign-out.
  *
@@ -26,9 +29,7 @@ import {
  *     re-runs the server auth guard from scratch. On failure, reload the
  *     current document so it can re-read the still-authoritative session.
  */
-import { clearActionQueryCache } from "./action-query-cache.js";
-import { agentNativePath } from "./api-path.js";
-import { clearRecorder } from "./recorder.js";
+import { currentSessionIdentity } from "./session-identity.js";
 import { buildSignInReturnHref } from "./sign-in-return.js";
 import {
   beginSignOut,
@@ -138,8 +139,9 @@ async function signOutFlow(options: SignOutOptions): Promise<void> {
   const registeredCleanup = runSignOutCleanups(registeredCleanups);
   if (registeredCleanup) await registeredCleanup;
   setBetaRedirectSignOutSignal();
+  const identity = currentSessionIdentity();
   beginSignOut();
-  const cleanup = runBeforeSignOutCleanups();
+  const cleanup = runBeforeSignOutCleanups(identity);
   if (cleanup) {
     for (const error of await cleanup) {
       console.warn("Unable to clear client presence before sign-out", error);

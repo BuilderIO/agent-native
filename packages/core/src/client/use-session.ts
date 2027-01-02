@@ -230,19 +230,23 @@ const sessionReadIdentityListeners = new Set<() => void>();
 let sessionInvalidationListenersInstalled = false;
 let staleSessionRecheck: ReturnType<typeof setTimeout> | undefined;
 let signingOut = false;
-const beforeSignOutCleanups = new Set<() => Promise<void>>();
+const beforeSignOutCleanups = new Set<
+  (identity?: string | null) => Promise<void>
+>();
 
 export function registerBeforeSignOutCleanup(
-  cleanup: () => Promise<void>,
+  cleanup: (identity?: string | null) => Promise<void>,
 ): () => void {
   beforeSignOutCleanups.add(cleanup);
   return () => beforeSignOutCleanups.delete(cleanup);
 }
 
-export function runBeforeSignOutCleanups(): Promise<unknown[]> | undefined {
+export function runBeforeSignOutCleanups(
+  identity?: string | null,
+): Promise<unknown[]> | undefined {
   if (beforeSignOutCleanups.size === 0) return undefined;
   return Promise.allSettled(
-    Array.from(beforeSignOutCleanups, (cleanup) => cleanup()),
+    Array.from(beforeSignOutCleanups, (cleanup) => cleanup(identity)),
   ).then((results) =>
     results.flatMap((result) =>
       result.status === "rejected" ? [result.reason] : [],
