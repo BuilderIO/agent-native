@@ -558,9 +558,9 @@ function ranking(view: ReturnType<typeof show>) {
       })
   );
 }
+// Not a role query: that names every link in the large table on each call.
 const chart = (view: ReturnType<typeof show>) =>
-  view
-    .queryAllByRole("link", { hidden: true })
+  Array.from(view.container.querySelectorAll('a[aria-label*=" · "]'))
     .filter(
       (link) =>
         / · [\d.]+$/.test(link.getAttribute("aria-label") ?? "") &&
