@@ -16,6 +16,7 @@ use tauri::{AppHandle, Manager, State};
 const RETROSPECTIVE_30_SECONDS: u64 = 30;
 const RETROSPECTIVE_5_MINUTES: u64 = 5 * 60;
 const REWIND_CLIP_AUDIO_OWNER: &str = "rewind-clip";
+const REWIND_CLIP_OWNERSHIP_CHANGED: &str = "Rewind clip ownership changed";
 
 #[derive(Default)]
 pub(crate) struct RewindClipState(
@@ -631,13 +632,25 @@ pub(crate) fn rewind_clip_resume(
     })
 }
 
-fn take_active(state: &State<'_, RewindClipState>) -> Result<ActiveRewindClip, String> {
-    state
-        .0
-        .lock()
-        .map_err(|error| error.to_string())?
-        .take()
-        .ok_or_else(|| "no Rewind-derived clip is active".to_string())
+fn take_active(
+    state: &State<'_, RewindClipState>,
+    expected_startup_id: Option<&str>,
+) -> Result<ActiveRewindClip, String> {
+    take_owned_clip(&state.0, expected_startup_id, |active| active.startup_id.as_str())
+}
+
+fn take_owned_clip<A>(
+    slot: &Mutex<Option<A>>,
+    expected_startup_id: Option<&str>,
+    startup_id: impl Fn(&A) -> &str,
+) -> Result<A, String> {
+    let mut slot = slot.lock().map_err(|error| error.to_string())?;
+    if let (Some(expected), Some(active)) = (expected_startup_id, slot.as_ref()) {
+        if startup_id(active) != expected {
+            return Err(format!("{REWIND_CLIP_OWNERSHIP_CHANGED} before stop: {expected}."));
+        }
+    }
+    slot.take().ok_or_else(|| "no Rewind-derived clip is active".to_string())
 }
 
 fn close_direct_clip_interval(
@@ -1372,13 +1385,12 @@ fn is_path_inside_directory(file: &std::path::Path, directory: &std::path::Path)
 
 fn materialize(
     app: &AppHandle,
-    state: &State<'_, RewindClipState>,
+    active: ActiveRewindClip,
     label: &str,
     include_mic: bool,
     include_system_audio: bool,
     recovery: Option<(&str, &str, bool)>,
 ) -> Result<FinalizedNativeArtifact, String> {
-    let active = take_active(state)?;
     let mut intervals = active.intervals.clone();
     let mut lease_ended = active.lease_id.is_none();
     let mut graph_pin_ids = Vec::new();
@@ -1520,11 +1532,12 @@ pub(crate) async fn rewind_clip_stop_and_upload(
     include_mic: bool,
     include_system_audio: bool,
     has_camera: bool,
+    expected_startup_id: Option<String>,
 ) -> Result<NativeFullscreenUploadResult, String> {
     #[cfg(target_os = "macos")]
-    {
+    let active = {
         let stop_started = std::time::Instant::now();
-        let mut active = take_active(&state)?;
+        let mut active = take_active(&state, expected_startup_id.as_deref())?;
         if let Err(error) = close_direct_clip_interval(&app, &mut active) {
             if let Some(sink) = active.shared_sink.take() {
                 sink.cancel();
@@ -1669,11 +1682,13 @@ pub(crate) async fn rewind_clip_stop_and_upload(
             release_active_resources(&app, &mut active);
             return Err(error);
         }
-        *state.0.lock().map_err(|error| error.to_string())? = Some(active);
-    }
+        active
+    };
+    #[cfg(not(target_os = "macos"))]
+    let active = take_active(&state, expected_startup_id.as_deref())?;
     let artifact = materialize(
         &app,
-        &state,
+        active,
         &recording_id,
         include_mic,
         include_system_audio,
@@ -1745,11 +1760,12 @@ pub(crate) async fn rewind_clip_stop_and_save(
     file_role: String,
     include_mic: bool,
     include_system_audio: bool,
+    expected_startup_id: Option<String>,
 ) -> Result<NativeFullscreenSaveResult, String> {
     #[cfg(target_os = "macos")]
-    {
+    let active = {
         let stop_started = std::time::Instant::now();
-        let mut active = take_active(&state)?;
+        let mut active = take_active(&state, expected_startup_id.as_deref())?;
         if let Err(error) = close_direct_clip_interval(&app, &mut active) {
             if let Some(sink) = active.shared_sink.take() {
                 sink.cancel();
@@ -1790,11 +1806,13 @@ pub(crate) async fn rewind_clip_stop_and_save(
             release_active_resources(&app, &mut active);
             return Err(error);
         }
-        *state.0.lock().map_err(|error| error.to_string())? = Some(active);
-    }
+        active
+    };
+    #[cfg(not(target_os = "macos"))]
+    let active = take_active(&state, expected_startup_id.as_deref())?;
     let artifact = materialize(
         &app,
-        &state,
+        active,
         &folder_name,
         include_mic,
         include_system_audio,
@@ -2401,5 +2419,20 @@ mod tests {
         }
 
         let _ = std::fs::remove_dir_all(base);
+    }
+
+    #[test]
+    fn a_stale_stop_leaves_the_newer_clip_running() {
+        let slot = Mutex::new(Some("startup-new".to_string()));
+
+        let stale = take_owned_clip(&slot, Some("startup-old"), |id| id.as_str());
+
+        assert!(stale.unwrap_err().starts_with(REWIND_CLIP_OWNERSHIP_CHANGED));
+        assert_eq!(slot.lock().unwrap().as_deref(), Some("startup-new"));
+        assert_eq!(
+            take_owned_clip(&slot, Some("startup-new"), |id| id.as_str()).unwrap(),
+            "startup-new"
+        );
+        assert!(slot.lock().unwrap().is_none());
     }
 }
