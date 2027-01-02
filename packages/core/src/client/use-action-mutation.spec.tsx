@@ -505,6 +505,178 @@ describe("useActionMutation resource-scoped invalidation", () => {
     },
   );
 
+  it.each([
+    {
+      name: "an exact record with a colon in its ID",
+      resources: ["design:d1:part"],
+      expected: ["design-d1-part", "design-list", "untagged"],
+    },
+    {
+      name: "a type-wide change",
+      resources: ["design"],
+      expected: [
+        "design-d1",
+        "design-d1-part",
+        "design-d2",
+        "design-list",
+        "untagged",
+      ],
+    },
+    {
+      name: "multiple exact records",
+      resources: ["design:d1", "document:doc1"],
+      expected: [
+        "design-d1",
+        "design-list",
+        "document-doc1",
+        "document-list",
+        "untagged",
+      ],
+    },
+  ])(
+    "refetches the affected queries for $name",
+    async ({ resources, expected }) => {
+      const fetch = actionFetchMock();
+      function Probe({
+        mutate,
+      }: {
+        mutate: (run: () => Promise<unknown>) => void;
+      }) {
+        useActionQuery("design-list", undefined, { resources: ["design"] });
+        useActionQuery("design-d1", undefined, { resources: ["design:d1"] });
+        useActionQuery("design-d1-part", undefined, {
+          resources: ["design:d1:part"],
+        });
+        useActionQuery("design-d2", undefined, { resources: ["design:d2"] });
+        useActionQuery("document-list", undefined, {
+          resources: ["document"],
+        });
+        useActionQuery("document-doc1", undefined, {
+          resources: ["document:doc1"],
+        });
+        useActionQuery("untagged");
+        const mutation = useActionMutation("update-design", { resources });
+        mutate(() => mutation.mutateAsync({ id: "d1:part" }));
+        return null;
+      }
+
+      await mountAndMutate(Probe, fetch);
+
+      expect(refetchedActionNames(fetch)).toEqual(expected);
+    },
+  );
+
+  it.each([false, true])(
+    "invalidates the invoked resources after options change (marker failure: %s)",
+    async (markerFailed) => {
+      let finishRequest: ((response: Response) => void) | undefined;
+      let requestStarted: (() => void) | undefined;
+      const started = new Promise<void>((resolve) => {
+        requestStarted = resolve;
+      });
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(() => {
+          requestStarted?.();
+          return new Promise<Response>((resolve) => {
+            finishRequest = resolve;
+          });
+        }),
+      );
+      vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+      const client = new QueryClient({
+        defaultOptions: { mutations: { retry: false } },
+      });
+      for (const id of ["old", "new", "other"]) {
+        client.getQueryCache().build(client, {
+          queryKey: ["action", id],
+          queryFn: async () => null,
+          meta: { actionResources: [`design:${id}`] },
+        });
+      }
+      let run: (() => Promise<unknown>) | undefined;
+      function Probe({ id }: { id: string }) {
+        const mutation = useActionMutation("update-design", {
+          resources: [`design:${id}`],
+          skipActionQueryInvalidation: markerFailed,
+        });
+        run = () => mutation.mutateAsync({ id });
+        return null;
+      }
+      const container = document.createElement("div");
+      document.body.appendChild(container);
+      containers.push(container);
+      const root = createRoot(container);
+      roots.push(root);
+      const render = (id: string) => (
+        <QueryClientProvider client={client}>
+          <Probe id={id} />
+        </QueryClientProvider>
+      );
+      await act(async () => root.render(render("old")));
+      let pending: Promise<unknown> | undefined;
+      await act(async () => {
+        pending = run?.();
+        await started;
+      });
+      await act(async () => root.render(render("new")));
+      await act(async () => {
+        finishRequest?.(
+          new Response(JSON.stringify({ ok: true }), {
+            headers: {
+              "Content-Type": "application/json",
+              ...(markerFailed
+                ? { "X-Agent-Native-Change-Marker": "failed" }
+                : {}),
+            },
+          }),
+        );
+        await pending;
+      });
+      expect(
+        client.getQueryCache().find({ queryKey: ["action", "old"] })?.state
+          .isInvalidated,
+      ).toBe(true);
+      expect(
+        client.getQueryCache().find({ queryKey: ["action", "new"] })?.state
+          .isInvalidated,
+      ).toBe(false);
+      expect(
+        client.getQueryCache().find({ queryKey: ["action", "other"] })?.state
+          .isInvalidated,
+      ).toBe(false);
+    },
+  );
+
+  it("refetches a shared query when any mounted observer's resources match", async () => {
+    const fetch = actionFetchMock();
+    function Probe({
+      mutate,
+    }: {
+      mutate: (run: () => Promise<unknown>) => void;
+    }) {
+      useActionQuery(
+        "get-design",
+        { id: "shared" },
+        { resources: ["design:d1"] },
+      );
+      useActionQuery(
+        "get-design",
+        { id: "shared" },
+        { resources: ["document"] },
+      );
+      const mutation = useActionMutation("update-design", {
+        resources: ["design:d1"],
+      });
+      mutate(() => mutation.mutateAsync({ id: "d1" }));
+      return null;
+    }
+
+    await mountAndMutate(Probe, fetch);
+
+    expect(refetchedActionNames(fetch)).toEqual(["get-design"]);
+  });
+
   it("refetches only the action queries tagged for the mutated resource", async () => {
     const fetch = actionFetchMock();
     function Probe({
