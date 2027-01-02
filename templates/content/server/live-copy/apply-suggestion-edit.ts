@@ -10,6 +10,7 @@ import {
 import {
   canonicalizeNfm,
   docToNfm,
+  isEditorTerminalFiller,
   nfmToDoc,
   type PMNode,
 } from "../../shared/nfm.js";
@@ -25,6 +26,12 @@ import {
   type MarkdownSuggestionOperationLike,
 } from "../../shared/suggestion-apply.js";
 import { resolveMarkdownSuggestionRange } from "../../shared/suggestion-rebase.js";
+import {
+  applyLiveEditPlan,
+  patchScratchFragment,
+  type EditBudget,
+  type LiveEditPlan,
+} from "./patch-y-fragment.js";
 
 // The live-copy edit that accepts suggestions. It runs in the bounded worker
 // that hosts Content's live-copy tasks, so it must stay free of database and
@@ -160,7 +167,25 @@ function changedRange(
   return { from: prefix, to: current.length - suffix };
 }
 
-const nodeKey = (node: ProseMirrorNode) => JSON.stringify(node.toJSON());
+function stripMarkdownDroppedAttrs(node: PMNode): PMNode {
+  const nextAttrs =
+    (node.type === "tableCell" || node.type === "tableHeader") &&
+    node.attrs &&
+    "colwidth" in node.attrs
+      ? Object.fromEntries(
+          Object.entries(node.attrs).filter(([key]) => key !== "colwidth"),
+        )
+      : node.attrs;
+  const nextContent = node.content?.map(stripMarkdownDroppedAttrs);
+  return {
+    ...node,
+    ...(nextAttrs !== undefined ? { attrs: nextAttrs } : {}),
+    ...(nextContent !== undefined ? { content: nextContent } : {}),
+  };
+}
+
+const nodeKey = (node: ProseMirrorNode) =>
+  JSON.stringify(stripMarkdownDroppedAttrs(node.toJSON() as PMNode));
 
 type UpdateMeta = Parameters<typeof updateYFragment>[3];
 
@@ -215,13 +240,22 @@ function locateChildren(
 /** Gives `element` the attributes of `node`, as updateYFragment does. */
 function updateAttributes(element: Y.XmlElement, node: ProseMirrorNode) {
   const attributes = element.getAttributes();
+  const isTableCell =
+    node.type.name === "tableCell" || node.type.name === "tableHeader";
   for (const [key, value] of Object.entries(node.attrs)) {
-    if (value === null) element.removeAttribute(key);
-    else if (key !== "ychange" && attributes[key] !== value)
+    if (value === null) {
+      if (isTableCell && key === "colwidth" && attributes[key] != null) {
+        continue;
+      }
+      element.removeAttribute(key);
+    } else if (key !== "ychange" && attributes[key] !== value) {
       element.setAttribute(key, value as string);
+    }
   }
-  for (const key of Object.keys(attributes))
+  for (const key of Object.keys(attributes)) {
+    if (isTableCell && key === "colwidth") continue;
     if (node.attrs[key] === undefined) element.removeAttribute(key);
+  }
 }
 
 /**
@@ -236,6 +270,8 @@ function rewriteChildren(
   edit: {
     scratch: Y.Doc;
     meta: UpdateMeta;
+    plan: LiveEditPlan;
+    budget: EditBudget;
     current: string;
     range: MarkdownRange;
   },
@@ -328,7 +364,16 @@ function rewriteChildren(
       children.length !== old.childCount ||
       children.some((child) => !(child instanceof Y.XmlElement))
     ) {
-      updateYFragment(scratch, element, node, meta);
+      const savedColwidth =
+        element.nodeName === "tableCell" || element.nodeName === "tableHeader"
+          ? element.getAttribute("colwidth")
+          : undefined;
+      if (edit.plan === "standard")
+        updateYFragment(scratch, element, node, meta);
+      else patchScratchFragment(scratch, element, node, edit.budget);
+      if (savedColwidth != null && element.getAttribute("colwidth") == null) {
+        element.setAttribute("colwidth", savedColwidth);
+      }
       continue;
     }
     updateAttributes(element, node);
@@ -356,12 +401,18 @@ function rewriteChildren(
     insert(start + index, replacing[index]!);
 }
 
+function itemAt<T>(items: ArrayLike<T>, index: number): T | undefined {
+  return index >= 0 && index < items.length ? items[index] : undefined;
+}
+
 /**
  * Rewrites the top-level blocks the change at `range` meets, so `fragment`
  * reads `placed`, and returns the text it should now read.
  */
 function rewriteBlocks(
   scratch: Y.Doc,
+  plan: LiveEditPlan,
+  budget: EditBudget,
   fragment: Y.XmlFragment,
   live: Extract<LiveBody, { kind: "body" }>,
   range: MarkdownRange,
@@ -369,10 +420,18 @@ function rewriteBlocks(
 ): string | ApplySuggestionRefusal {
   const current = live.markdown;
   const liveJson = live.root.toJSON() as PMNode;
-  const blocks = liveJson.content ?? [];
+  const rawBlocks = liveJson.content ?? [];
+  const hasTerminalFiller =
+    rawBlocks.length >= 2 &&
+    isEditorTerminalFiller(
+      itemAt(rawBlocks, rawBlocks.length - 1),
+      itemAt(rawBlocks, rawBlocks.length - 2),
+    );
+  const blocks = hasTerminalFiller ? rawBlocks.slice(0, -1) : rawBlocks;
   const spans = locateBlocks(blocks, current);
   const elements = fragment.toArray();
-  if (!spans?.length || elements.length !== spans.length)
+  const mappedElements = hasTerminalFiller ? elements.slice(0, -1) : elements;
+  if (!spans?.length || mappedElements.length !== spans.length)
     return refused("suggestion_unmappable", "block layout");
 
   // The blocks whose span meets the change, ends included, plus one neighbor
@@ -435,6 +494,8 @@ function rewriteBlocks(
     rewriteChildren(
       {
         scratch,
+        plan,
+        budget,
         meta: { mapping: new Map(), isOMark: new Map() },
         current,
         range,
@@ -481,56 +542,60 @@ export function applySuggestionEdit(
     return refused("suggestion_unmappable", `field ${field}`);
   // Reading the tree deletes what the schema rejects, and the edit is checked
   // after it runs, so both happen on a copy; `doc` only takes a checked diff.
-  const scratch = new Y.Doc();
-  try {
-    Y.applyUpdate(scratch, Y.encodeStateAsUpdate(doc));
-    const fragment = scratch.getXmlFragment(field);
-    let live = materializeLiveBody(scratch);
-    if (live.kind !== "body")
-      return refused("suggestion_unmappable", `live copy is ${live.kind}`);
-    if (live.markdown.includes("<InlineDatabase"))
-      return refused("suggestion_body_unavailable", "inline database");
-
-    if (!input.steps.length)
-      return refused("suggestion_unmappable", "no steps");
-    let changed = false;
-    // Each step is placed on, and rewrites, the blocks the steps before it
-    // left, so every change is found where it sits on the page.
-    for (const [index, step] of input.steps.entries()) {
-      const current = live.markdown;
-      const placed = applyMarkdownSuggestionWithSiblings(
-        current,
-        step.operation,
-        step.acceptedSiblingRanges,
-      );
-      if (placed === null) return refused("suggestion_stale", `step ${index}`);
-      if (!supportedSuggestionStructure(current, placed))
-        return refused("suggestion_structure_unsupported", `step ${index}`);
-      if (placed === current) continue;
-      const rewritten = rewriteBlocks(
-        scratch,
-        fragment,
-        live,
-        changedRange(current, step, placed),
-        placed,
-      );
-      if (typeof rewritten !== "string") return rewritten;
-      live = materializeLiveBody(scratch);
+  const { stopped } = applyLiveEditPlan<ApplySuggestionRefusal | "unchanged">(
+    doc,
+    (scratch, plan, budget) => {
+      const fragment = scratch.getXmlFragment(field);
+      let live = materializeLiveBody(scratch);
       if (live.kind !== "body")
-        return refused(
-          "suggestion_unmappable",
-          `step ${index} left the live copy ${live.kind}`,
+        return refused("suggestion_unmappable", `live copy is ${live.kind}`);
+      if (live.markdown.includes("<InlineDatabase"))
+        return refused("suggestion_body_unavailable", "inline database");
+
+      if (!input.steps.length)
+        return refused("suggestion_unmappable", "no steps");
+      let changed = false;
+      // Each step is placed on, and rewrites, the blocks the steps before it
+      // left, so every change is found where it sits on the page.
+      for (const [index, step] of input.steps.entries()) {
+        const current = live.markdown;
+        const placed = applyMarkdownSuggestionWithSiblings(
+          current,
+          step.operation,
+          step.acceptedSiblingRanges,
         );
-      if (canonicalizeNfm(live.markdown) !== canonicalizeNfm(rewritten))
-        return refused("suggestion_unmappable", "result differs");
-      changed = true;
-    }
-    if (!changed) return;
-    Y.applyUpdate(
-      doc,
-      Y.encodeStateAsUpdate(scratch, Y.encodeStateVector(doc)),
-    );
-  } finally {
-    scratch.destroy();
-  }
+        if (placed === null)
+          return refused("suggestion_stale", `step ${index}`);
+        if (!supportedSuggestionStructure(current, placed))
+          return refused("suggestion_structure_unsupported", `step ${index}`);
+        if (placed === current) continue;
+        const rewritten = rewriteBlocks(
+          scratch,
+          plan,
+          budget,
+          fragment,
+          live,
+          changedRange(current, step, placed),
+          placed,
+        );
+        if (typeof rewritten !== "string") return rewritten;
+        live = materializeLiveBody(scratch);
+        if (live.kind !== "body")
+          return refused(
+            "suggestion_unmappable",
+            `step ${index} left the live copy ${live.kind}`,
+          );
+        if (canonicalizeNfm(live.markdown) !== canonicalizeNfm(rewritten))
+          return refused("suggestion_unmappable", "result differs");
+        changed = true;
+      }
+      return changed ? undefined : "unchanged";
+    },
+    // Only a mapping failure can depend on the choice of writer.
+    (stop) =>
+      stop !== "unchanged" &&
+      stop.reason === "suggestion_unmappable" &&
+      input.steps.length > 0,
+  );
+  if (stopped !== "unchanged") return stopped;
 }

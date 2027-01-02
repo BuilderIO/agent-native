@@ -4,9 +4,7 @@ import {
 } from "@agent-native/core/collab/live-copy-tasks";
 import type { Node as PMNode, Schema } from "@tiptap/pm/model";
 import {
-  initProseMirrorDoc,
   prosemirrorToYXmlFragment,
-  updateYFragment,
   yXmlFragmentToProseMirrorRootNode,
 } from "@tiptap/y-tiptap";
 import * as Y from "yjs";
@@ -40,6 +38,7 @@ import {
   type ApplySuggestionInput,
 } from "./apply-suggestion-edit.js";
 import { buildEditorBody } from "./build-body.js";
+import { patchYFragment } from "./patch-y-fragment.js";
 import {
   CONTENT_ANCHOR_TEXT_TASK,
   CONTENT_BLOCK_IDS_TASK,
@@ -299,9 +298,8 @@ const liveCopyTasks = defineLiveCopyTasks({
           return refused("live_edits");
         }
       }
-      const fragment = doc.getXmlFragment(field);
-      const { meta } = initProseMirrorDoc(fragment, schema());
-      updateYFragment(doc, fragment, root, meta);
+      assertBodyField(field);
+      patchYFragment(doc, root);
     },
 
     /**
@@ -330,9 +328,8 @@ const liveCopyTasks = defineLiveCopyTasks({
       if (content === null) return refused("conflict");
       const root = buildBody(content);
       if (isRefusal(root)) return root;
-      const fragment = doc.getXmlFragment(field);
-      const { meta } = initProseMirrorDoc(fragment, schema());
-      updateYFragment(doc, fragment, root, meta);
+      assertBodyField(field);
+      patchYFragment(doc, root);
     },
 
     "append-body"(doc, field, input) {
@@ -345,9 +342,8 @@ const liveCopyTasks = defineLiveCopyTasks({
       if (sharedId) return refused("video_id_shared", sharedId);
       const root = buildBody(next);
       if (isRefusal(root)) return root;
-      const fragment = doc.getXmlFragment(field);
-      const { meta } = initProseMirrorDoc(fragment, schema());
-      updateYFragment(doc, fragment, root, meta);
+      assertBodyField(field);
+      patchYFragment(doc, root);
     },
 
     /** Accepts suggestions; see `applySuggestionEdit`. */

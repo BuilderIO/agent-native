@@ -1,11 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
 import type { Editor } from "@tiptap/core";
 
-import { knownLossSpec } from "../../acceptance/known-loss";
 import {
   ACTIVE_EDITOR,
   AGENT_MARKDOWN_BODY,
   AgentClient,
+  BODY_SAVES,
   EDITOR,
   EDITOR_BODY,
   Markers,
@@ -244,40 +244,29 @@ test.describe(
       agent = AgentClient.shared(page);
     });
 
-    test(
-      "no tab is open",
-      knownLossOnArm({
-        on: {
-          lane: "L3",
-          outcome: "SF-02",
-          reason:
-            "On a switched page the agent's edit-document writes the stored body, not the live copy, so a tab opened just after the edit can load a live copy without it and never show it (intermittent: 2 of 14 runs on L4b's head).",
-        },
-      }),
-      async ({ page, context }) => {
-        const tabs = await TabSet.create(context);
-        const markers = new Markers();
-        const id = await createPage(page, "SF-02 no tab", EDITOR_BODY);
-        await enterGateArm(page, id);
-        const seed = await tabs.open("seed", id);
-        await liveCopyContaining(page, id, PAGE_PARAGRAPHS);
-        await tabs.quiet();
-        await seed.close();
-        const before = await liveCopyContaining(page, id, PAGE_PARAGRAPHS);
+    test("no tab is open", async ({ page, context }) => {
+      const tabs = await TabSet.create(context);
+      const markers = new Markers();
+      const id = await createPage(page, "SF-02 no tab", EDITOR_BODY);
+      await enterGateArm(page, id);
+      const seed = await tabs.open("seed", id);
+      await liveCopyContaining(page, id, PAGE_PARAGRAPHS);
+      await tabs.quiet();
+      await seed.close();
+      const before = await liveCopyContaining(page, id, PAGE_PARAGRAPHS);
 
-        const edit = await agentEdit(agent, page, id, markers);
-        const opened = await tabs.open("A", id);
-        await expectShownInTime([opened], edit);
-        await expectEachOnce([opened], page, id, markers);
-        expectBlocksKept(
-          before,
-          await liveCopyContaining(page, id, markers.all),
-          [ALPHA, BRAVO, CHARLIE],
-        );
-        await expectReplay(agent, tabs, page, id, edit);
-        expectNoRecoveryNoise(tabs);
-      },
-    );
+      const edit = await agentEdit(agent, page, id, markers);
+      const opened = await tabs.open("A", id);
+      await expectShownInTime([opened], edit);
+      await expectEachOnce([opened], page, id, markers);
+      expectBlocksKept(
+        before,
+        await liveCopyContaining(page, id, markers.all),
+        [ALPHA, BRAVO, CHARLIE],
+      );
+      await expectReplay(agent, tabs, page, id, edit);
+      expectNoRecoveryNoise(tabs);
+    });
 
     test("one tab is open and idle", async ({ page, context }) => {
       const tabs = await TabSet.create(context);
@@ -300,128 +289,62 @@ test.describe(
       expectNoRecoveryNoise(tabs);
     });
 
-    test(
-      "a tab is typing and its save is still on the way",
-      knownLossOnArm({
-        on: {
-          lane: "L3",
-          outcome: "SF-02",
-          reason:
-            "On a switched page the agent's edit-document writes the stored body, not the live copy, so the server answers the typing tab's held collab update not_derived (not_live_copy) and the tab goes back to an update-document save, which shows \"This page changed elsewhere\". No text is lost.",
-        },
-      }),
-      async ({ page, context }) => {
-        const tabs = await TabSet.create(context);
-        const markers = new Markers();
-        const id = await createPage(page, "SF-02 save held", EDITOR_BODY);
-        await enterGateArm(page, id);
-        const typing = await tabs.open("A", id);
-        const gate = await SaveGate.install(typing);
-        await tabs.quiet();
-        const before = await liveCopyContaining(page, id, PAGE_PARAGRAPHS);
+    test("a tab is typing and its save is still on the way", async ({
+      page,
+      context,
+    }) => {
+      const tabs = await TabSet.create(context);
+      const markers = new Markers();
+      const id = await createPage(page, "SF-02 save held", EDITOR_BODY);
+      await enterGateArm(page, id);
+      const typing = await tabs.open("A", id);
+      const gate = await SaveGate.install(typing);
+      await tabs.quiet();
+      const before = await liveCopyContaining(page, id, PAGE_PARAGRAPHS);
 
-        gate.holdArrivals();
-        await typeAtParagraphEnd(
-          typing,
-          "Alpha paragraph",
-          ` ${markers.next("A")}`,
-        );
-        await gate.waitForHeld();
-        const edit = await agentEdit(agent, page, id, markers);
-        await expectShownInTime([typing], edit);
-        gate.pass();
-        await gate.release();
+      gate.holdArrivals();
+      await typeAtParagraphEnd(
+        typing,
+        "Alpha paragraph",
+        ` ${markers.next("A")}`,
+      );
+      await gate.waitForHeld();
+      const edit = await agentEdit(agent, page, id, markers);
+      await expectShownInTime([typing], edit);
+      gate.pass();
+      await gate.release();
 
-        await expectEachOnce([typing], page, id, markers);
-        expectBlocksKept(
-          before,
-          await liveCopyContaining(page, id, markers.all),
-          [BRAVO, CHARLIE],
-        );
-        await expectReplay(agent, tabs, page, id, edit);
-        expectNoRecoveryNoise(tabs);
-      },
-    );
+      await expectEachOnce([typing], page, id, markers);
+      expectBlocksKept(
+        before,
+        await liveCopyContaining(page, id, markers.all),
+        [BRAVO, CHARLIE],
+      );
+      await expectReplay(agent, tabs, page, id, edit);
+      expectNoRecoveryNoise(tabs);
+    });
 
     for (const shape of [
       { name: "a page", body: EDITOR_BODY },
       { name: "a toggle", body: TOGGLE_BODY },
     ]) {
-      test(
-        `a tab keeps typing in ${shape.name} through the sync interval`,
-        knownLossOnArm({
-          on: {
-            lane: "L3",
-            outcome: "SF-02",
-            reason:
-              "On a switched page the agent's edit-document writes the stored body, not the live copy, so the typing tab's held collab update is answered not_derived (not_live_copy) and the tab falls back to an update-document save that shows \"This page changed elsewhere\".",
-          },
-        }),
-        async ({ page, context }) => {
-          const tabs = await TabSet.create(context);
-          const markers = new Markers();
-          const id = await createPage(
-            page,
-            `SF-02 typing in ${shape.name}`,
-            shape.body,
-          );
-          await enterGateArm(page, id);
-          const typing = await tabs.open("A", id);
-          await tabs.quiet();
-
-          // The agent writes the Delta paragraph once the tab has typed its
-          // first word, and the tab must show it while the typing goes on.
-          const shown = (async () => {
-            await expect
-              .poll(async () => {
-                const text = await typing.locator(ACTIVE_EDITOR).innerText();
-                return markers.all.some((marker) => text.includes(marker));
-              })
-              .toBe(true);
-            const edit = await agentEdit(agent, page, id, markers);
-            await expectShownInTime([typing], edit);
-            return edit;
-          })();
-          const [edit] = await Promise.all([
-            shown,
-            keepTyping(typing, ALPHA, markers, shown),
-          ]);
-
-          await expectEachOnce([typing], page, id, markers);
-          await expectReplay(agent, tabs, page, id, edit);
-          expectNoRecoveryNoise(tabs);
-        },
-      );
-    }
-
-    test(
-      "a tab keeps typing through slow saves as the agent's edit lands",
-      knownLossOnArm({
-        on: {
-          lane: "L3",
-          outcome: "SF-02",
-          reason:
-            "On a switched page the agent's edit-document writes the stored body, not the live copy, so the typing tab's held collab update is answered not_derived (not_live_copy) and the tab falls back to an update-document save that shows \"This page changed elsewhere\".",
-        },
-      }),
-      async ({ page, context }) => {
+      test(`a tab keeps typing in ${shape.name} through the sync interval`, async ({
+        page,
+        context,
+      }) => {
         const tabs = await TabSet.create(context);
         const markers = new Markers();
-        const id = await createPage(page, "SF-02 slow saves", EDITOR_BODY);
+        const id = await createPage(
+          page,
+          `SF-02 typing in ${shape.name}`,
+          shape.body,
+        );
         await enterGateArm(page, id);
         const typing = await tabs.open("A", id);
         await tabs.quiet();
-        let slowed = 0;
-        await typing.route(
-          (url) => url.pathname === "/_agent-native/actions/update-document",
-          async (route) => {
-            slowed += 1;
-            // fixed-sleep-ok: holds each page save the way beta's slower saves do
-            await new Promise((resolve) => setTimeout(resolve, SLOW_SAVE_MS));
-            await route.fallback();
-          },
-        );
 
+        // The agent writes the Delta paragraph once the tab has typed its
+        // first word, and the tab must show it while the typing goes on.
         const shown = (async () => {
           await expect
             .poll(async () => {
@@ -435,15 +358,60 @@ test.describe(
         })();
         const [edit] = await Promise.all([
           shown,
-          keepTyping(typing, ALPHA, markers, shown, PAUSE_BETWEEN_WORDS_MS),
+          keepTyping(typing, ALPHA, markers, shown),
         ]);
-        expect(slowed).toBeGreaterThan(1);
 
         await expectEachOnce([typing], page, id, markers);
         await expectReplay(agent, tabs, page, id, edit);
         expectNoRecoveryNoise(tabs);
-      },
-    );
+      });
+    }
+
+    test("a tab keeps typing through slow saves as the agent's edit lands", async ({
+      page,
+      context,
+    }) => {
+      const tabs = await TabSet.create(context);
+      const markers = new Markers();
+      const id = await createPage(page, "SF-02 slow saves", EDITOR_BODY);
+      await enterGateArm(page, id);
+      const typing = await tabs.open("A", id);
+      await tabs.quiet();
+      let slowed = 0;
+      await typing.route(
+        (url) =>
+          BODY_SAVES === "collab-update"
+            ? /^\/_agent-native\/collab\/[^/]+\/update$/.test(url.pathname)
+            : url.pathname === "/_agent-native/actions/update-document",
+        async (route) => {
+          slowed += 1;
+          // fixed-sleep-ok: holds each page save the way beta's slower saves do
+          await new Promise((resolve) => setTimeout(resolve, SLOW_SAVE_MS));
+          await route.fallback();
+        },
+      );
+
+      const shown = (async () => {
+        await expect
+          .poll(async () => {
+            const text = await typing.locator(ACTIVE_EDITOR).innerText();
+            return markers.all.some((marker) => text.includes(marker));
+          })
+          .toBe(true);
+        const edit = await agentEdit(agent, page, id, markers);
+        await expectShownInTime([typing], edit);
+        return edit;
+      })();
+      const [edit] = await Promise.all([
+        shown,
+        keepTyping(typing, ALPHA, markers, shown, PAUSE_BETWEEN_WORDS_MS),
+      ]);
+      expect(slowed).toBeGreaterThan(1);
+
+      await expectEachOnce([typing], page, id, markers);
+      await expectReplay(agent, tabs, page, id, edit);
+      expectNoRecoveryNoise(tabs);
+    });
 
     for (const variant of [
       {
@@ -457,76 +425,67 @@ test.describe(
         stallMs: STALLED_POST_MS,
       },
     ]) {
-      test(
-        variant.name,
-        knownLossOnArm({
-          on: {
-            lane: "L3",
-            outcome: "SF-02",
-            reason:
-              "On a switched page the agent's edit-document writes the stored body, not the live copy, so the typing tab's held collab update is answered not_derived (not_live_copy) and the tab falls back to an update-document save that shows \"This page changed elsewhere\".",
+      test(variant.name, async ({ page, context }) => {
+        const tabs = await TabSet.create(context);
+        const markers = new Markers();
+        const id = await createPage(page, variant.title, EDITOR_BODY);
+        await enterGateArm(page, id);
+        const typing = await tabs.open("A", id);
+        await tabs.quiet();
+        let stallNext = false;
+        let stalled = 0;
+        await typing.route(
+          (url) =>
+            /^\/_agent-native\/collab\/[^/]+\/update$/.test(url.pathname),
+          async (route) => {
+            const delay = stallNext ? variant.stallMs : COLLAB_POST_DELAY_MS;
+            if (stallNext) stalled += 1;
+            stallNext = false;
+            // fixed-sleep-ok: holds the live-document post the way a slow or stalled network does
+            await new Promise((resolve) => setTimeout(resolve, delay));
+            await route.fallback();
           },
-        }),
-        async ({ page, context }) => {
-          const tabs = await TabSet.create(context);
-          const markers = new Markers();
-          const id = await createPage(page, variant.title, EDITOR_BODY);
-          await enterGateArm(page, id);
-          const typing = await tabs.open("A", id);
-          await tabs.quiet();
-          let stallNext = false;
-          let stalled = 0;
-          await typing.route(
-            (url) =>
-              /^\/_agent-native\/collab\/[^/]+\/update$/.test(url.pathname),
-            async (route) => {
-              const delay = stallNext ? variant.stallMs : COLLAB_POST_DELAY_MS;
-              if (stallNext) stalled += 1;
-              stallNext = false;
-              // fixed-sleep-ok: holds the live-document post the way a slow or stalled network does
-              await new Promise((resolve) => setTimeout(resolve, delay));
-              await route.fallback();
-            },
-          );
+        );
 
-          const shown = (async () => {
-            await expect
-              .poll(async () => {
-                const text = await typing.locator(ACTIVE_EDITOR).innerText();
-                return markers.all.some((marker) => text.includes(marker));
-              })
-              .toBe(true);
-            const edit = await agentEdit(agent, page, id, markers);
-            await expectShownInTime([typing], edit);
-            stallNext = variant.stallMs > 0;
-            return edit;
-          })();
-          const typedOn = shown.then(
-            () =>
-              new Promise((resolve) =>
-                setTimeout(resolve, TYPE_ON_AFTER_EDIT_MS),
-              ),
-          );
-          const [edit] = await Promise.all([
-            shown,
-            keepTyping(typing, ALPHA, markers, typedOn),
-          ]);
-          expect(stalled).toBe(variant.stallMs > 0 ? 1 : 0);
+        const shown = (async () => {
+          await expect
+            .poll(async () => {
+              const text = await typing.locator(ACTIVE_EDITOR).innerText();
+              return markers.all.some((marker) => text.includes(marker));
+            })
+            .toBe(true);
+          const edit = await agentEdit(agent, page, id, markers);
+          await expectShownInTime([typing], edit);
+          stallNext = variant.stallMs > 0;
+          return edit;
+        })();
+        const typedOn = shown.then(
+          () =>
+            new Promise((resolve) =>
+              setTimeout(resolve, TYPE_ON_AFTER_EDIT_MS),
+            ),
+        );
+        const [edit] = await Promise.all([
+          shown,
+          keepTyping(typing, ALPHA, markers, typedOn),
+        ]);
+        expect(stalled).toBe(variant.stallMs > 0 ? 1 : 0);
 
-          await expectEachOnce([typing], page, id, markers);
-          await expectReplay(agent, tabs, page, id, edit);
-          expectNoRecoveryNoise(tabs);
-        },
-      );
+        await expectEachOnce([typing], page, id, markers);
+        await expectReplay(agent, tabs, page, id, edit);
+        expectNoRecoveryNoise(tabs);
+      });
     }
 
     test(
       "two tabs are typing",
-      knownLossSpec({
-        lane: "L5b",
-        outcome: "SF-02",
-        reason:
-          "The agent's edit-document and a tab's save lock the page row and its collection membership in opposite orders, so an agent edit made while tabs save can deadlock and come back as an untyped Failed query error with the edit dropped.",
+      knownLossOnArm({
+        off: {
+          lane: "L5b",
+          outcome: "SF-02",
+          reason:
+            "The agent's edit-document and a tab's save lock the page row and its collection membership in opposite orders, so an agent edit made while tabs save can deadlock and come back as an untyped Failed query error with the edit dropped.",
+        },
       }),
       async ({ page, context }) => {
         const tabs = await TabSet.create(context);
