@@ -96,6 +96,7 @@ const KNOWN_CLI_COMMANDS: ReadonlySet<string> = new Set([
   "template",
   "typecheck",
   "upgrade",
+  "vault",
   "visualize-repo",
   "workspace-dev",
 ]);
