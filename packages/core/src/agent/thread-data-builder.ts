@@ -86,6 +86,7 @@ interface ContentPart {
   mcpApp?: AgentMcpAppPayload;
   chatUI?: ActionChatUIConfig;
   chatUIResult?: unknown;
+  structuredMeta?: Record<string, unknown>;
   omitFromPersistedHistory?: true;
   activity?: boolean;
   approval?: {
@@ -642,6 +643,12 @@ export function buildAssistantMessage(
           if (event.artifacts !== undefined) part.artifacts = event.artifacts;
           if (event.mcpApp) part.mcpApp = event.mcpApp;
           if (event.chatUI) part.chatUI = event.chatUI;
+          if (event.credentialSources) {
+            part.structuredMeta = {
+              ...part.structuredMeta,
+              credentialSources: event.credentialSources,
+            };
+          }
           if (event.chatUI && event.chatUIResult !== undefined) {
             part.chatUIResult = event.chatUIResult;
           }

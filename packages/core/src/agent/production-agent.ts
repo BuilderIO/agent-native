@@ -182,6 +182,7 @@ import {
   runWithDurableTurnToolScope,
   type ProviderTurnGrant,
 } from "../provider-api/interactive-scope.js";
+import { CredentialUnavailableError } from "../secrets/errors.js";
 import {
   readOptionalKeyCache,
   writeOptionalKeyCache,
@@ -621,6 +622,7 @@ import {
   RESPONSE_GUARD_DRAFT_KEPT_EVENT,
   RESPONSE_GUARD_RICH_EVENT_NAMESPACE,
   UNKNOWN_TOOL_ERROR_CODE,
+  type ToolCredentialSource,
   type ToolErrorClass,
   type UnknownWriteCause,
 } from "./types.js";
@@ -669,6 +671,43 @@ export type BackgroundDispatchOutcome =
       action: "inline";
       reason: "dispatch-failed" | "worker-never-claimed" | "no-row";
     };
+
+/** The display facts of `request.credentialSources`, never keys or values. */
+function readToolCredentialSources(
+  value: unknown,
+): ToolCredentialSource[] | undefined {
+  const request = (
+    value as { request?: { credentialSources?: unknown } } | null | undefined
+  )?.request;
+  if (!Array.isArray(request?.credentialSources)) return undefined;
+  const sources = request.credentialSources.flatMap(
+    (raw): ToolCredentialSource[] => {
+      if (!raw || typeof raw !== "object") return [];
+      const source = raw as Record<string, unknown>;
+      const text = (field: string) =>
+        typeof source[field] === "string" && source[field]
+          ? { [field]: source[field] as string }
+          : {};
+      if (typeof source.provider !== "string") return [];
+      return [
+        {
+          provider: source.provider,
+          ...text("providerLabel"),
+          ...text("method"),
+          ...text("grantType"),
+          ...text("secretScope"),
+        } as ToolCredentialSource,
+      ];
+    },
+  );
+  return sources.length > 0 ? sources : undefined;
+}
+
+function typedToolErrorCode(err: unknown): string | undefined {
+  if (isActionContractError(err)) return err.errorCode;
+  if (err instanceof CredentialUnavailableError) return err.errorCode;
+  return undefined;
+}
 
 function parseRunDiagnostic(raw: string | null | undefined): {
   stage: string | null;
@@ -10886,11 +10925,17 @@ async function runAgentLoopInternal(opts: {
           directStop = { message, explicit: true };
           return `Error running ${toolCall.name}: ${message}`;
         }
+        // A credential that is missing, expired or unreadable stays that way
+        // for the rest of the turn, and its message names the fix.
+        if (err instanceof CredentialUnavailableError) {
+          const message = sanitizeToolErrorValue(err.message);
+          directStop = { message, explicit: true, ownRemedy: true };
+          return `Error running ${toolCall.name}: ${message} (errorCode: ${err.errorCode})`;
+        }
         const message = sanitizeToolErrorValue(err);
+        const code = typedToolErrorCode(err);
         const errorCode =
-          isActionContractError(err) && err.errorCode !== "action_failed"
-            ? ` (errorCode: ${err.errorCode})`
-            : "";
+          code && code !== "action_failed" ? ` (errorCode: ${code})` : "";
         return `Error running ${toolCall.name}: ${message}${errorCode}${rateLimitRecoveryHint(message, err)}`;
       };
       const declineToolCall = (
@@ -12084,6 +12129,7 @@ async function runAgentLoopInternal(opts: {
         let toolArtifacts: ArtifactReceipt[] = [];
         let fileMutation: AgentFileMutationProof | undefined;
         let receipt: WriteReceipt | undefined;
+        let credentialSources: ToolCredentialSource[] | undefined;
         let requestedSettlement = false;
         const settlementWasRequested = () => requestedSettlement;
         let settlementOnReturn = false;
@@ -12474,6 +12520,10 @@ async function runAgentLoopInternal(opts: {
           // Before stringify and truncation: a large result must not lose it.
           const resultMetadata = mcpResult?.raw ?? resultForAgent;
           receipt = readWriteReceipt(resultMetadata);
+          // An MCP server's result is its own claim, not what we resolved.
+          credentialSources = mcpResult
+            ? undefined
+            : readToolCredentialSources(resultForAgent);
           toolArtifacts = detectArtifactReceipts(resultMetadata, toolCall.name);
           if (toolResultImages) {
             imageNotes = [
@@ -12617,9 +12667,7 @@ async function runAgentLoopInternal(opts: {
           toolResultLost =
             (signal.aborted && actionInvoked) ||
             isToolCallTimeoutResult(String((err as Error)?.message ?? err));
-          toolErrorCode = isActionContractError(err)
-            ? err.errorCode
-            : undefined;
+          toolErrorCode = typedToolErrorCode(err);
           toolErrorDetailsLine = agentErrorDetails(err)?.line ?? "";
           result = signal.aborted
             ? INTERRUPTED_TOOL_RESULT_MARKER
@@ -12774,6 +12822,9 @@ async function runAgentLoopInternal(opts: {
                   : {}),
                 ...(isPrivateCall() ? {} : { artifacts: toolArtifacts }),
                 ...(!isPrivateCall() && receipt ? { receipt } : {}),
+                ...(!isPrivateCall() && credentialSources
+                  ? { credentialSources }
+                  : {}),
                 ...(!isPrivateCall() && mcpApp ? { mcpApp } : {}),
                 ...(!isPrivateCall() && resolvedChatUI
                   ? {
@@ -12820,6 +12871,7 @@ async function runAgentLoopInternal(opts: {
           ...(fileMutation ? { fileMutation } : {}),
           ...(toolArtifacts.length > 0 ? { artifacts: toolArtifacts } : {}),
           ...(receipt ? { receipt } : {}),
+          ...(credentialSources ? { credentialSources } : {}),
           ...(actionSettled
             ? {
                 actionSettled: true as const,

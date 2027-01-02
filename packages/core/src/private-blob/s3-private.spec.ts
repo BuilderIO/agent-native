@@ -245,7 +245,7 @@ describe("S3 private blob providers", () => {
     ).toBe('attachment; filename="logo.svg"');
   });
 
-  it("fails instead of using other storage when saved settings can't be decrypted", async () => {
+  it("throws the unreadable-credential error instead of using other storage when saved settings can't be decrypted", async () => {
     const { ensureS3PrivateBlobProviders } = await import("./s3-private.js");
     const registry = await import("./registry.js");
     const { requests } = fakeBucket();
@@ -266,12 +266,12 @@ describe("S3 private blob providers", () => {
     await expect(
       registry.putPrivateBlob({ data: new Uint8Array([1]) }),
     ).rejects.toMatchObject({
-      kind: "not_configured",
-      message: "Saved storage settings can't be decrypted: S3_BUCKET",
+      errorCode: "app_secret_unreadable",
+      credential: "S3_BUCKET",
     });
     await expect(
       registry.getPrivateBlobStorageReadinessForRequest(),
-    ).resolves.toEqual({ configured: false, providerId: null });
+    ).rejects.toMatchObject({ errorCode: "app_secret_unreadable" });
 
     // A public URL that can't be decrypted must not store plain bytes in the
     // deployment's bucket either.
@@ -279,7 +279,7 @@ describe("S3 private blob providers", () => {
     undecryptableKeysMock.mockReturnValue(new Set(["S3_PUBLIC_BASE_URL"]));
     await expect(
       registry.putPrivateBlob({ data: new Uint8Array([1]) }),
-    ).rejects.toMatchObject({ kind: "not_configured" });
+    ).rejects.toMatchObject({ credential: "S3_PUBLIC_BASE_URL" });
     expect(requests).toHaveLength(0);
   });
 

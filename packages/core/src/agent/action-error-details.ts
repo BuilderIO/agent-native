@@ -1,4 +1,5 @@
 import { isActionContractError } from "../action.js";
+import { CredentialUnavailableError } from "../secrets/errors.js";
 import {
   redactSensitiveFields,
   sanitizeToolErrorText,
@@ -30,10 +31,11 @@ export interface AgentErrorDetails {
 /**
  * The structured `details` of a failed action, in the form an agent reads.
  *
- * Only a contract error (`fail()`) carries details meant for the caller; the
- * HTTP action route already returns them to the browser, so an agent acting
- * for the same user gets the same object. Values go through a JSON round trip
- * first, so a `Date` reads as the browser would see it rather than as `{}`.
+ * Only a contract error (`fail()`) or a `CredentialUnavailableError` carries
+ * details meant for the caller; the HTTP action route already returns them to
+ * the browser, so an agent acting for the same user gets the same object.
+ * Values go through a JSON round trip first, so a `Date` reads as the browser
+ * would see it rather than as `{}`.
  * When the whole object is too long, small top-level entries are kept in
  * order and the rest are named in `omittedKeys`: a retry id must survive next
  * to a large payload, and a cut must never read as a complete object.
@@ -41,7 +43,12 @@ export interface AgentErrorDetails {
 export function agentErrorDetails(
   error: unknown,
 ): AgentErrorDetails | undefined {
-  if (!isActionContractError(error)) return undefined;
+  if (
+    !isActionContractError(error) &&
+    !(error instanceof CredentialUnavailableError)
+  ) {
+    return undefined;
+  }
   const raw = error.details;
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return undefined;
 

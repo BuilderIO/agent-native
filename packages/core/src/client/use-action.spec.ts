@@ -203,6 +203,40 @@ describe("callAction", () => {
     expect(error.cause.message).toContain("Verification timed out");
   });
 
+  it("logs a credential failure with its request id so the server log can be found", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const details = { reason: "unreadable", credential: "SLACK_BOT_TOKEN" };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        jsonResponse(
+          {
+            error:
+              "SLACK_BOT_TOKEN is saved, but this deployment can't decrypt it.",
+            errorCode: "app_secret_unreadable",
+            details,
+          },
+          {
+            status: 409,
+            headers: {
+              "Content-Type": "application/json",
+              "X-Agent-Native-Action-Message": "1",
+              "x-agent-native-request-id": "req_1",
+            },
+          },
+        ),
+      ),
+    );
+
+    await callAction("send-slack-message", {}).catch(() => {});
+
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringContaining("send-slack-message"),
+      { errorCode: "app_secret_unreadable", details, requestId: "req_1" },
+    );
+    warn.mockRestore();
+  });
+
   it("puts the server's request id and typed code on the error and on the tracked event", async () => {
     vi.stubGlobal(
       "fetch",

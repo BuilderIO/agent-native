@@ -209,6 +209,44 @@ describe("ToolCallDisplay native renderers", () => {
     expect(container.querySelector('[role="dialog"]')).not.toBeNull();
   });
 
+  it("says which credentials a call ran with once expanded", () => {
+    act(() => {
+      root.render(
+        <ToolCallDisplay
+          toolName="provider-api-request"
+          args={{ provider: "hubspot", path: "/crm/v3/objects/contacts" }}
+          result={JSON.stringify({ response: { status: 200 } })}
+          structuredMeta={{
+            credentialSources: [
+              {
+                provider: "hubspot",
+                providerLabel: "HubSpot",
+                method: "oauth",
+                secretScope: "user",
+              },
+              {
+                provider: "stripe",
+                providerLabel: "Stripe",
+                method: "api-key",
+                secretScope: "org",
+              },
+            ],
+          }}
+          isRunning={false}
+        />,
+      );
+    });
+
+    act(() =>
+      container
+        .querySelector<HTMLButtonElement>("button[aria-expanded]")
+        ?.click(),
+    );
+    expect(container.textContent).toContain(
+      "Ran with your HubSpot OAuth, the organization's Stripe API key",
+    );
+  });
+
   it("keeps agent-team spawn results in the live task card", () => {
     act(() => {
       root.render(

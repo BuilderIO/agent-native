@@ -48,7 +48,10 @@ import {
   decryptSecretValue as decryptLegacyValue,
   hasSharedSecretEncryptionKeyMaterial,
 } from "./crypto.js";
-import { AppSecretDecryptionError } from "./errors.js";
+import {
+  APP_SECRET_KEY_MISMATCH_ERROR_CODE,
+  AppSecretDecryptionError,
+} from "./errors.js";
 import { invalidateOptionalKeyCache } from "./optional-key-cache.js";
 import type { SecretScope } from "./register.js";
 import { APP_SECRETS_CREATE_SQL } from "./schema.js";
@@ -160,6 +163,9 @@ export class AppSecretKeyConflictError extends Error {
 }
 
 export class AppSecretKeyMismatchError extends Error {
+  readonly errorCode = APP_SECRET_KEY_MISMATCH_ERROR_CODE;
+  readonly expected = true;
+
   constructor(ref: SecretRef) {
     super(
       `Refusing to write secret "${ref.key}" (${ref.scope} scope): this development process is connected to a shared database, and the secrets stored there use encryption key material it does not prefer. Set WORKSPACE_SECRETS_ENCRYPTION_KEY to match the deployments that use this database, or point DATABASE_URL at a local database.`,
@@ -556,9 +562,9 @@ export async function readAppSecretUncached(
       encrypted,
       rows[0].shared_encrypted_value as string | null,
     );
-  } catch {
+  } catch (cause) {
     warnUndecryptableSecret(ref);
-    throw new AppSecretDecryptionError(ref);
+    throw new AppSecretDecryptionError(ref, { cause });
   }
   if (decrypted.needsSharedCiphertext) {
     await populateSharedAppSecret(
@@ -613,16 +619,16 @@ export async function readAppSecrets(args: {
         encrypted,
         row.shared_encrypted_value as string | null,
       );
-    } catch {
+    } catch (cause) {
       warnUndecryptableSecret({
         key,
         scope: args.scope,
         scopeId: args.scopeId,
       });
-      throw new AppSecretDecryptionError({
-        scope: args.scope,
-        scopeId: args.scopeId,
-      });
+      throw new AppSecretDecryptionError(
+        { key, scope: args.scope, scopeId: args.scopeId },
+        { cause },
+      );
     }
     if (decrypted.needsSharedCiphertext) {
       await populateSharedAppSecret(

@@ -81,6 +81,7 @@ import {
   useSettingsShell,
 } from "../settings/shell/context.js";
 import type { SettingsPageContext } from "../settings/shell/registry.js";
+import { credentialMethodLabelKey } from "../shared/credential-label.js";
 import { submitToAgent } from "../shared/index.js";
 import { toast } from "../shared/toast.js";
 import { connectedServerIntegrationId } from "./connected-server-id.js";
@@ -332,10 +333,18 @@ function ConnectedRow({
   reconnectError: string | null;
 }) {
   const t = useT();
-  const scope =
+  const scope = [
+    server.authMode === "oauth"
+      ? t("agentChat.credentials.method.oauth")
+      : server.authMode === "headers"
+        ? t("agentChat.credentials.method.apiKey")
+        : undefined,
     server.scope === "user"
       ? t("mcpIntegrations.personal")
-      : t("mcpIntegrations.sharedWithWorkspace");
+      : t("mcpIntegrations.sharedWithWorkspace"),
+  ]
+    .filter(Boolean)
+    .join(" · ");
   return (
     <SettingsRow
       label={
@@ -450,7 +459,9 @@ function useFallbackToken(secretKey: string | undefined) {
     known:
       !secretKey || (state?.key === secretKey && secret?.status !== "unknown"),
     secret:
-      secret?.status === "set" || secret?.status === "invalid"
+      secret?.status === "set" ||
+      secret?.status === "invalid" ||
+      secret?.status === "unreadable"
         ? secret
         : undefined,
   };
@@ -468,14 +479,25 @@ function TokenConnectedRow({
   return (
     <SettingsRow
       label={
-        secret.status === "invalid"
-          ? t("mcpIntegrations.connectionError")
-          : t("mcpIntegrations.connected")
+        secret.status === "unreadable"
+          ? t("secrets.unreadable")
+          : secret.status === "invalid"
+            ? t("mcpIntegrations.connectionError")
+            : t("mcpIntegrations.connected")
       }
       description={
-        secret.scope === "user"
-          ? t("mcpIntegrations.personal")
-          : t("mcpIntegrations.sharedWithWorkspace")
+        secret.status === "unreadable"
+          ? t("secrets.unreadableHelp")
+          : [
+              secret.method && credentialMethodLabelKey(secret.method)
+                ? t(credentialMethodLabelKey(secret.method) as string)
+                : undefined,
+              (secret.secretScope ?? secret.scope) === "user"
+                ? t("mcpIntegrations.personal")
+                : t("mcpIntegrations.sharedWithWorkspace"),
+            ]
+              .filter(Boolean)
+              .join(" · ")
       }
       control={
         secret.managedHere === false ? null : (

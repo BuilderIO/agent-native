@@ -26,6 +26,7 @@ import {
   type S3ClientConfig,
 } from "../file-upload/s3-client.js";
 import { decryptSecretValue, encryptSecretValue } from "../secrets/crypto.js";
+import { AppSecretDecryptionError } from "../secrets/errors.js";
 import type { SecretScope } from "../secrets/register.js";
 import {
   readAppSecrets,
@@ -288,12 +289,7 @@ function assertStorageSettingsDecrypt(): void {
   const key = Object.values(STORAGE_KEYS)
     .flat()
     .find((name) => undecryptable.has(name));
-  if (key) {
-    throw new PrivateBlobError(
-      `Saved storage settings can't be decrypted: ${key}`,
-      "not_configured",
-    );
-  }
+  if (key) throw new AppSecretDecryptionError({ key });
 }
 
 /**

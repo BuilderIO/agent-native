@@ -1,28 +1,13 @@
 /**
- * Strict scoped credential read (`throwOnUnreadable`).
+ * Scoped credential read: an encrypted row that can't be decrypted throws.
  *
- * DECLARED — authored for the credentials helper this spec sits beside; the
- * relative imports below are final for that location. Not executed here, and
- * no pass/fail is claimed: the opt-in flag is ignored by the current helper,
- * so the strict cases are the ones that must fail before the source change.
+ * The typed error's `.scopeId` is the canonical lowercased user email for
+ * user scope and the exact `orgId` for org scope. A mixed-case user email and
+ * a mixed-case org id are used so this is enforced rather than assumed.
  *
- * Contexts are plain structural variables carrying `throwOnUnreadable`, so the
- * file compiles against the unchanged helper signature with no `any`,
- * `as unknown as`, or `ts-ignore`.
- *
- * Provenance pin: the typed error's `.scopeId` is
- * the canonical lowercased user email for user scope and the exact `orgId` for
- * org scope; only that lowercasing is applied, with no trim and no second
- * identity lookup. A mixed-case user email and a mixed-case org id are used so
- * this is enforced rather than assumed.
- *
- * Isolation: every runtime dependency of the helper is replaced with a full
- * factory mock (settings store, crypto, storage, db, permissions, provider,
- * read-order/policy, request context). No real crypto/settings/DB module graph
- * is evaluated. Boundaries the strict read must not touch are configured to
- * throw if called, and alternate user/org rows are always present in the fake
- * settings map so "exact scope only" is proven by call arguments, not by an
- * empty store.
+ * Every runtime dependency of the helper is a full factory mock. Boundaries
+ * the read must not touch throw if called, and alternate user/org rows are
+ * always present so "exact scope only" is proven by call arguments.
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -112,7 +97,7 @@ const DECOY_PLAINTEXT = "decoy-plaintext-fixture";
 const DECRYPT_CAUSE_MARKER = "synthetic-private-decrypt-cause-marker";
 const RECOGNITION_CAUSE_MARKER = "synthetic-private-recognition-cause-marker";
 const STORE_FAILURE_MESSAGE = "settings read timed out";
-const STABLE_ERROR_MESSAGE = "A saved connection could not be decrypted.";
+const STABLE_ERROR_MESSAGE = `${CREDENTIAL_KEY} is saved, but this deployment can't decrypt it. An app maintainer needs to save it again.`;
 const USER_EMAIL = "Member@Example.Test";
 const USER_LOOKUP_EMAIL = "member@example.test";
 const ORG_ID = "Org-Sealed-AbC";
@@ -121,65 +106,33 @@ const ORG_SETTING_KEY = `o:${ORG_ID}:credential:${CREDENTIAL_KEY}`;
 const ALT_USER_SETTING_KEY = `u:${USER_LOOKUP_EMAIL}:credential:${OTHER_KEY}`;
 const ALT_ORG_SETTING_KEY = `o:${ORG_ID}:credential:${OTHER_KEY}`;
 
-/**
- * Structural stand-in for the scoped context argument. The strict flag is
- * declared optional here and passed through a variable, which the current
- * helper (and the extended one) accepts without excess-property errors.
- */
 interface ScopedReadContext {
   userEmail: string;
   orgId?: string | null;
   scope: "user" | "org";
-  throwOnUnreadable?: boolean;
 }
 
-const strictUserContext: ScopedReadContext = {
-  userEmail: USER_EMAIL,
-  scope: "user",
-  throwOnUnreadable: true,
-};
-
-const strictOrgContext: ScopedReadContext = {
-  userEmail: USER_EMAIL,
-  orgId: ORG_ID,
-  scope: "org",
-  throwOnUnreadable: true,
-};
-
-const legacyUserContext: ScopedReadContext = {
+const userContext: ScopedReadContext = {
   userEmail: USER_EMAIL,
   scope: "user",
 };
 
-const legacyOrgContext: ScopedReadContext = {
+const orgContext: ScopedReadContext = {
   userEmail: USER_EMAIL,
   orgId: ORG_ID,
   scope: "org",
 };
 
-const explicitFalseUserContext: ScopedReadContext = {
-  userEmail: USER_EMAIL,
-  scope: "user",
-  throwOnUnreadable: false,
-};
-
-const explicitFalseOrgContext: ScopedReadContext = {
-  userEmail: USER_EMAIL,
-  orgId: ORG_ID,
-  scope: "org",
-  throwOnUnreadable: false,
-};
-
-const strictScopes = [
+const scopes = [
   {
     label: "user",
-    context: strictUserContext,
+    context: userContext,
     key: USER_SETTING_KEY,
     scopeId: USER_LOOKUP_EMAIL,
   },
   {
     label: "org",
-    context: strictOrgContext,
+    context: orgContext,
     key: ORG_SETTING_KEY,
     scopeId: ORG_ID,
   },
@@ -255,9 +208,9 @@ function expectNoBypassReads(): void {
 }
 
 function expectNoLeak(text: string): void {
+  // oracle-change: the error now names the credential, and an unreadable row always throws, so the opt-out cases are gone.
   expect(text).not.toContain(SEALED_CIPHERTEXT);
   expect(text).not.toContain(SEALED_PLAINTEXT);
-  expect(text).not.toContain(CREDENTIAL_KEY);
   expect(text).not.toContain(USER_EMAIL);
   expect(text).not.toContain(USER_LOOKUP_EMAIL);
   expect(text).not.toContain(ORG_ID);
@@ -265,23 +218,23 @@ function expectNoLeak(text: string): void {
   expect(text).not.toContain(RECOGNITION_CAUSE_MARKER);
 }
 
-async function readStrict(
+async function readScoped(
   context: ScopedReadContext,
 ): Promise<string | undefined> {
   return resolveCredentialForScope(CREDENTIAL_KEY, context);
 }
 
-async function captureStrictError(
+async function captureUnreadableError(
   context: ScopedReadContext,
 ): Promise<AppSecretDecryptionError> {
   try {
-    await readStrict(context);
+    await readScoped(context);
   } catch (error) {
     expect(error).toBeInstanceOf(AppSecretDecryptionError);
     return error as AppSecretDecryptionError;
   }
   throw new Error(
-    "strict scoped read returned instead of throwing for an unreadable row",
+    "scoped read returned instead of throwing for an unreadable row",
   );
 }
 
@@ -309,7 +262,7 @@ beforeEach(() => {
   }
 });
 
-describe("strict scoped credential read", () => {
+describe("scoped credential read", () => {
   it("throws the typed error for an unreadable encrypted user row and reads only the lowercased user key", async () => {
     makeCorruptEncryptedRow(USER_SETTING_KEY);
     // The alternate org row for the same key stays readable and must be unused.
@@ -317,7 +270,7 @@ describe("strict scoped credential read", () => {
       value: DECOY_PLAINTEXT,
     });
 
-    const error = await captureStrictError(strictUserContext);
+    const error = await captureUnreadableError(userContext);
 
     expect(error.name).toBe("AppSecretDecryptionError");
     expect(error.errorCode).toBe("app_secret_unreadable");
@@ -342,7 +295,7 @@ describe("strict scoped credential read", () => {
       value: DECOY_PLAINTEXT,
     });
 
-    const error = await captureStrictError(strictOrgContext);
+    const error = await captureUnreadableError(orgContext);
 
     expect(error.errorCode).toBe("app_secret_unreadable");
     expect(error.message).toBe(STABLE_ERROR_MESSAGE);
@@ -352,57 +305,6 @@ describe("strict scoped credential read", () => {
     expect(mocks.decryptSecretValue).toHaveBeenCalledTimes(1);
     expect(mocks.decryptSecretValue).toHaveBeenCalledWith(SEALED_CIPHERTEXT);
     expectNoBypassReads();
-  });
-
-  it("keeps the legacy default for corrupt user and org rows when the flag is omitted", async () => {
-    const scopes = [
-      { label: "user", context: legacyUserContext, key: USER_SETTING_KEY },
-      { label: "org", context: legacyOrgContext, key: ORG_SETTING_KEY },
-    ];
-
-    for (const scoped of scopes) {
-      mocks.getSetting.mockClear();
-      makeCorruptEncryptedRow(scoped.key);
-      mocks.decryptSecretValue.mockClear();
-
-      await expect(
-        readStrict(scoped.context),
-        scoped.label,
-      ).resolves.toBeUndefined();
-
-      expect(mocks.getSetting.mock.calls, scoped.label).toEqual([[scoped.key]]);
-      expect(mocks.decryptSecretValue, scoped.label).toHaveBeenCalledTimes(1);
-      expect(mocks.decryptSecretValue, scoped.label).toHaveBeenCalledWith(
-        SEALED_CIPHERTEXT,
-      );
-      expectNoBypassReads();
-    }
-  });
-
-  it("keeps the legacy default for corrupt user and org rows when the flag is explicitly false", async () => {
-    const scopes = [
-      {
-        label: "user",
-        context: explicitFalseUserContext,
-        key: USER_SETTING_KEY,
-      },
-      { label: "org", context: explicitFalseOrgContext, key: ORG_SETTING_KEY },
-    ];
-
-    for (const scoped of scopes) {
-      mocks.getSetting.mockClear();
-      makeCorruptEncryptedRow(scoped.key);
-      mocks.decryptSecretValue.mockClear();
-
-      await expect(
-        readStrict(scoped.context),
-        scoped.label,
-      ).resolves.toBeUndefined();
-
-      expect(mocks.getSetting.mock.calls, scoped.label).toEqual([[scoped.key]]);
-      expect(mocks.decryptSecretValue, scoped.label).toHaveBeenCalledTimes(1);
-      expectNoBypassReads();
-    }
   });
 
   it("returns undefined without decrypting for missing, null, or non-string rows in both scopes", async () => {
@@ -422,14 +324,14 @@ describe("strict scoped credential read", () => {
     ];
 
     for (const probe of probes) {
-      for (const scoped of strictScopes) {
+      for (const scoped of scopes) {
         probe.apply(scoped.key);
         mocks.getSetting.mockClear();
         mocks.isEncryptedSecretValue.mockClear();
         mocks.decryptSecretValue.mockClear();
 
         await expect(
-          readStrict(scoped.context),
+          readScoped(scoped.context),
           `${scoped.label} ${probe.label}`,
         ).resolves.toBeUndefined();
 
@@ -454,13 +356,13 @@ describe("strict scoped credential read", () => {
     const plaintexts = [SEALED_PLAINTEXT, "  padded fixture  ", "", "  "];
 
     for (const plaintext of plaintexts) {
-      for (const scoped of strictScopes) {
+      for (const scoped of scopes) {
         seedRow(scoped.key, plaintext);
         mocks.getSetting.mockClear();
         mocks.decryptSecretValue.mockClear();
 
         await expect(
-          readStrict(scoped.context),
+          readScoped(scoped.context),
           `${scoped.label} ${JSON.stringify(plaintext)}`,
         ).resolves.toBe(plaintext);
 
@@ -482,15 +384,13 @@ describe("strict scoped credential read", () => {
   });
 
   it("returns the exact decrypted value for a readable encrypted row in both scopes", async () => {
-    for (const scoped of strictScopes) {
+    for (const scoped of scopes) {
       seedRow(scoped.key, SEALED_CIPHERTEXT);
       mocks.getSetting.mockClear();
       mocks.isEncryptedSecretValue.mockClear();
       mocks.decryptSecretValue.mockClear();
 
-      await expect(readStrict(scoped.context), scoped.label).resolves.toBe(
-        SEALED_PLAINTEXT,
-      );
+      await expect(readScoped(scoped.context)).resolves.toBe(SEALED_PLAINTEXT);
 
       expect(mocks.getSetting.mock.calls, scoped.label).toEqual([[scoped.key]]);
       expect(mocks.isEncryptedSecretValue, scoped.label).toHaveBeenCalledWith(
@@ -505,7 +405,7 @@ describe("strict scoped credential read", () => {
   });
 
   it("propagates a store read failure unchanged instead of reporting the row missing", async () => {
-    for (const scoped of strictScopes) {
+    for (const scoped of scopes) {
       const failure = new Error(STORE_FAILURE_MESSAGE);
       mocks.getSetting.mockClear();
       mocks.getSetting.mockImplementation(async () => {
@@ -513,9 +413,7 @@ describe("strict scoped credential read", () => {
       });
       mocks.decryptSecretValue.mockClear();
 
-      await expect(readStrict(scoped.context), scoped.label).rejects.toBe(
-        failure,
-      );
+      await expect(readScoped(scoped.context)).rejects.toBe(failure);
 
       expect(mocks.decryptSecretValue, scoped.label).not.toHaveBeenCalled();
       expectNoBypassReads();
@@ -529,9 +427,7 @@ describe("strict scoped credential read", () => {
       throw recognitionFailure;
     });
 
-    await expect(readStrict(strictUserContext)).rejects.toBe(
-      recognitionFailure,
-    );
+    await expect(readScoped(userContext)).rejects.toBe(recognitionFailure);
 
     expect(mocks.decryptSecretValue).not.toHaveBeenCalled();
     expectNoBypassReads();
@@ -539,26 +435,24 @@ describe("strict scoped credential read", () => {
 
   it("refuses missing identity before touching the store, decrypting, or falling back", async () => {
     const invalidContexts: ScopedReadContext[] = [
-      { userEmail: "", scope: "user", throwOnUnreadable: true },
-      { userEmail: "", scope: "org", orgId: ORG_ID, throwOnUnreadable: true },
-      { userEmail: USER_EMAIL, scope: "org", throwOnUnreadable: true },
+      { userEmail: "", scope: "user" },
+      { userEmail: "", scope: "org", orgId: ORG_ID },
+      { userEmail: USER_EMAIL, scope: "org" },
       {
         userEmail: USER_EMAIL,
         scope: "org",
         orgId: null,
-        throwOnUnreadable: true,
       },
       {
         userEmail: USER_EMAIL,
         scope: "org",
         orgId: "",
-        throwOnUnreadable: true,
       },
     ];
 
     for (const context of invalidContexts) {
       await expect(
-        readStrict(context),
+        readScoped(context),
         `${context.scope}:${JSON.stringify(context.orgId ?? null)}:${context.userEmail}`,
       ).resolves.toBeUndefined();
     }
@@ -570,11 +464,11 @@ describe("strict scoped credential read", () => {
   });
 
   it("keeps the decryption cause out of both scopes' string, message, stack, JSON, and enumerable payload", async () => {
-    for (const scoped of strictScopes) {
+    for (const scoped of scopes) {
       makeCorruptEncryptedRow(scoped.key);
       mocks.decryptSecretValue.mockClear();
 
-      const error = await captureStrictError(scoped.context);
+      const error = await captureUnreadableError(scoped.context);
       const serialized = JSON.stringify(error);
       const enumerable = Object.entries(error as object)
         .map(([name, value]) => `${name}:${String(value)}`)
@@ -583,6 +477,11 @@ describe("strict scoped credential read", () => {
       expect(error.name, scoped.label).toBe("AppSecretDecryptionError");
       expect(error.errorCode, scoped.label).toBe("app_secret_unreadable");
       expect(error.message, scoped.label).toBe(STABLE_ERROR_MESSAGE);
+      expect(error.credential).toBe(CREDENTIAL_KEY);
+      expect(error.details).toEqual({
+        reason: "unreadable",
+        credential: CREDENTIAL_KEY,
+      });
       // Intentional, authorized getters still report the exact reference.
       expect(error.scope, scoped.label).toBe(scoped.context.scope);
       expect(error.scopeId, scoped.label).toBe(scoped.scopeId);
@@ -603,11 +502,10 @@ describe("strict scoped credential read", () => {
     const frozenUserContext = Object.freeze({
       userEmail: USER_EMAIL,
       scope: "user" as const,
-      throwOnUnreadable: true,
     });
     makeCorruptEncryptedRow(USER_SETTING_KEY);
 
-    const userError = await captureStrictError(frozenUserContext);
+    const userError = await captureUnreadableError(frozenUserContext);
 
     expect(Object.isFrozen(frozenUserContext)).toBe(true);
     expect(frozenUserContext.userEmail).toBe(USER_EMAIL);
@@ -628,13 +526,12 @@ describe("strict scoped credential read", () => {
       userEmail: USER_EMAIL,
       orgId: ORG_ID,
       scope: "org" as const,
-      throwOnUnreadable: true,
     });
     mocks.getSetting.mockClear();
     makeCorruptEncryptedRow(ORG_SETTING_KEY);
     mocks.decryptSecretValue.mockClear();
 
-    const orgError = await captureStrictError(frozenOrgContext);
+    const orgError = await captureUnreadableError(frozenOrgContext);
 
     expect(Object.isFrozen(frozenOrgContext)).toBe(true);
     expect(frozenOrgContext.orgId).toBe(ORG_ID);

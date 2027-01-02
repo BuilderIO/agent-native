@@ -14,6 +14,7 @@ import {
   type ProviderApiAuthKind,
   type ProviderApiId,
 } from "../provider-api/index.js";
+import { AppSecretDecryptionError } from "../secrets/errors.js";
 import { getMcpManagerForCurrentRequest } from "../server/agent-chat/mcp-glue.js";
 import {
   getRequestContext,
@@ -233,6 +234,15 @@ export async function isAgentKitFigmaSourceAvailable(
   );
 }
 
+/**
+ * An unreadable key makes one provider unusable, and Settings shows it as
+ * Unreadable; the rest of the catalog still lists.
+ */
+function unreadableAsUnavailable(error: unknown): false {
+  if (error instanceof AppSecretDecryptionError) return false;
+  throw error;
+}
+
 export async function listAgentKitCapabilities(
   appId: AgentKitCapabilityAppId,
   context: CredentialContext,
@@ -241,7 +251,10 @@ export async function listAgentKitCapabilities(
     const supported = (
       getRegisteredProviderApiRuntimeOptions(appId)?.providerIds ?? []
     ).filter(isProviderApiId);
-    const figmaAvailable = await isAgentKitFigmaSourceAvailable(context, appId);
+    const figmaAvailable = await isAgentKitFigmaSourceAvailable(
+      context,
+      appId,
+    ).catch(unreadableAsUnavailable);
     const integrations = await Promise.all(
       supported.map(
         async (id): Promise<AgentKitIntegrationCapability | null> => {
@@ -249,7 +262,9 @@ export async function listAgentKitCapabilities(
             id,
             getRegisteredProviderApiRuntimeOptions(appId)?.providerOverrides,
           );
-          return (await isIntegrationAvailable(appId, id, context))
+          return (await isIntegrationAvailable(appId, id, context).catch(
+            unreadableAsUnavailable,
+          ))
             ? {
                 id,
                 label: displayLabel(config.label),

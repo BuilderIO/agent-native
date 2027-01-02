@@ -283,10 +283,18 @@ function ConnectedServerTile({
       ? t("mcpIntegrations.connectionErrorReason", { reason: serverError })
       : null;
   const hasError = server.status.state === "error" || Boolean(error);
-  const scope =
+  const scope = [
+    server.authMode === "oauth"
+      ? t("agentChat.credentials.method.oauth")
+      : server.authMode === "headers"
+        ? t("agentChat.credentials.method.apiKey")
+        : undefined,
     server.scope === "user"
       ? t("mcpIntegrations.personal")
-      : t("mcpIntegrations.sharedWithWorkspace");
+      : t("mcpIntegrations.sharedWithWorkspace"),
+  ]
+    .filter(Boolean)
+    .join(" · ");
   const detail =
     server.status.state === "connected"
       ? `${scope} · ${t("mcpIntegrations.toolsAvailable", {

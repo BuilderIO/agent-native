@@ -3044,9 +3044,16 @@ describe("provider API runtime", () => {
         connectionId: "fake-connection",
       });
 
-    await expect(request()).rejects.toThrow(
-      "ZOOM_CLIENT_ID and ZOOM_CLIENT_SECRET are required",
+    resolveSecret.mockImplementation(async (key: string) =>
+      key === "ZOOM_CLIENT_ID" ? "fake-client-id" : undefined,
     );
+    // oracle-change: names the half of the pair that is actually missing.
+    await expect(request()).rejects.toMatchObject({
+      reason: "missing",
+      method: "oauth-client",
+      secretScope: "org",
+      credential: "ZOOM_CLIENT_SECRET",
+    });
     expect(fetchMock).not.toHaveBeenCalled();
     resolveSecret.mockResolvedValue("fake-credential");
     fetchMock.mockResolvedValueOnce(
@@ -3415,10 +3422,22 @@ describe("provider API runtime", () => {
       getCredentialContext: () => credentialContext,
     });
 
-    await runtime.executeRequest({
+    const result = await runtime.executeRequest({
       provider: "jira",
       path: "/rest/api/3/project",
       connectionId: "jira-connection",
+    });
+    expect(result).toMatchObject({
+      request: {
+        credentialSources: [
+          {
+            source: "oauth_token",
+            method: "oauth",
+            grantType: "user",
+            secretScope: "org",
+          },
+        ],
+      },
     });
 
     expect(fetchMock).toHaveBeenCalledWith(
@@ -3990,6 +4009,78 @@ describe("provider API runtime", () => {
       }),
       "ada@example.com",
     );
+  });
+
+  it("names the missing Salesforce OAuth app key only when one is half saved", async () => {
+    listOAuthAccountsByOwner.mockResolvedValue([
+      {
+        accountId: "00Dexample::scoped-owner",
+        displayName: "acme.my.salesforce.com",
+        tokens: {
+          access_token: "expired-salesforce-access",
+          refresh_token: "salesforce-refresh-old",
+          expiry_date: Date.now() - 60_000,
+        },
+      },
+    ]);
+    resolveWorkspaceConnectionForApp.mockResolvedValue({
+      available: true,
+      connection: {
+        id: "salesforce-connection",
+        label: "acme.my.salesforce.com",
+        accountId: "00Dexample::scoped-owner",
+        ownerEmail: "ada@example.com",
+        orgId: "org-1",
+        config: {
+          credentialMode: "oauth",
+          salesforceInstanceUrl: "https://acme.my.salesforce.com",
+        },
+      },
+      appAccess: { available: true },
+      reason: "Available.",
+    });
+    const fetchMock = vi.spyOn(globalThis, "fetch");
+    const runtime = createProviderApiRuntime({
+      appId: "crm",
+      providerIds: ["salesforce"],
+      getCredentialContext: () => credentialContext,
+    });
+    const request = () =>
+      runtime.executeRequest({
+        provider: "salesforce",
+        path: "/services/data/v60.0/query",
+        connectionId: "salesforce-connection",
+      });
+    const missing = {
+      reason: "missing",
+      method: "oauth-client",
+      secretScope: "org",
+    };
+
+    resolveSecret.mockResolvedValue(null);
+    await expect(request()).rejects.toMatchObject({
+      ...missing,
+      credential: undefined,
+    });
+
+    resolveSecret.mockImplementation(async (key: string) =>
+      key === "SALESFORCE_CONSUMER_KEY" ? "fake-consumer-key" : null,
+    );
+    await expect(request()).rejects.toMatchObject({
+      ...missing,
+      credential: "SALESFORCE_CONSUMER_SECRET",
+    });
+
+    resolveSecret.mockImplementation(async (key: string) =>
+      key === "SALESFORCE_CONSUMER_KEY" || key === "SALESFORCE_CLIENT_SECRET"
+        ? "fake-half"
+        : null,
+    );
+    await expect(request()).rejects.toMatchObject({
+      ...missing,
+      credential: undefined,
+    });
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it("refreshes Salesforce OAuth using Consumer Key/Secret when CLIENT_ID/SECRET are unset", async () => {
@@ -4924,7 +5015,9 @@ describe("provider API runtime", () => {
         (err: Error) => err,
       );
 
-    expect(error?.message).toBe("APOLLO_API_KEY not configured");
+    expect(error?.message).toBe(
+      "APOLLO_API_KEY isn't set up. Add it in Settings.",
+    );
   });
 
   it("gives no shared-key advice when the selected connection lacks the key", async () => {

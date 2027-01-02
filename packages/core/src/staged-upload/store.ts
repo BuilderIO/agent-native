@@ -16,6 +16,7 @@ import {
   readPrivateBlob,
   type PrivateBlobHandle,
 } from "../private-blob/index.js";
+import { CredentialUnavailableError } from "../secrets/errors.js";
 import { getRequestUserEmail } from "../server/request-context.js";
 import {
   STAGED_UPLOAD_HANDLE_PREFIX,
@@ -413,7 +414,18 @@ function validateStart(
 }
 
 async function assertStorageConfigured(): Promise<void> {
-  if (!(await isPrivateBlobConfiguredForRequest())) {
+  let configured: boolean;
+  try {
+    configured = await isPrivateBlobConfiguredForRequest();
+  } catch (error) {
+    if (error instanceof CredentialUnavailableError) {
+      throw new StagedUploadError("storage_unavailable", error.message, {
+        cause: error,
+      });
+    }
+    throw error;
+  }
+  if (!configured) {
     throw new StagedUploadError(
       "storage_unavailable",
       STORAGE_UNAVAILABLE_MESSAGE,

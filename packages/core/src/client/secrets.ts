@@ -14,9 +14,14 @@ export interface SecretStatus {
    * "set" = a value is in effect; "unset" = not configured; "invalid" = the
    * provider rejected the value in effect, which is still rendered like a set
    * one so it can be rotated or removed; "unknown" = the credential store
-   * could not be read.
+   * could not be read; "unreadable" = a value is saved but this deployment
+   * can't decrypt it.
    */
-  status: "set" | "unset" | "invalid" | "unknown";
+  status: "set" | "unset" | "invalid" | "unknown" | "unreadable";
+  /** How the credential authenticates, e.g. "oauth" or "api-key". */
+  method?: string;
+  /** Whose value is in effect: the caller's own, or the organization's. */
+  secretScope?: "user" | "org";
   /** When the provider last rejected the value in effect (ms). */
   rejectedAt?: number;
   source?: SecretSource;

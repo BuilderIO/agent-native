@@ -270,13 +270,47 @@ describe("workspace OAuth runtime", () => {
     },
   );
 
+  it.each([
+    [
+      "token_revoked",
+      "Your Slack OAuth connection was revoked. Reconnect Slack.",
+    ],
+    [
+      "token_expired",
+      "Your Slack OAuth connection has expired. Reconnect Slack.",
+    ],
+    [
+      "invalid_auth",
+      "Your Slack OAuth connection was rejected. Reconnect Slack.",
+    ],
+  ])("names why Slack refused the token (%s)", async (code, message) => {
+    const { resolve } = setup("slack");
+    fetchMock.mockResolvedValueOnce(
+      Response.json({ ok: false, error: code }, { status: 200 }),
+    );
+    await expect(resolve()).rejects.toMatchObject({
+      message,
+      details: { cause: `slack: ${code}` },
+    });
+  });
+
+  it("asks for more access, not a fresh sign-in, when a required scope is missing", async () => {
+    const { resolve, tokens } = setup("slack");
+    tokens.scope = slackScopes.slice(1).join(" ");
+    await expect(resolve()).rejects.toThrow(
+      "Your Slack OAuth connection doesn't have the access this needs. Reconnect Slack.",
+    );
+  });
+
   it("rejects expired credentials when the refresh token is absent", async () => {
     const { resolve, tokens } = setup("zoom", Date.now() - 1);
     mocks.resolveOAuthTokenBundleAccess.mockImplementation(
       async (_identity, { refresh }) =>
         refresh({ ...tokens, refresh_token: undefined }),
     );
-    await expect(resolve()).rejects.toThrow("Zoom OAuth token has expired");
+    await expect(resolve()).rejects.toThrow(
+      "Your Zoom OAuth connection has expired. Reconnect Zoom.",
+    );
     expect(fetchMock).not.toHaveBeenCalled();
   });
 });

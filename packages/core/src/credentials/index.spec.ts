@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
 
 import { AppSecretDecryptionError } from "../secrets/errors.js";
+import type { SecretRef } from "../secrets/storage.js";
 
 const store = new Map<string, { value: unknown }>();
 const readAppSecret = vi.fn();
@@ -790,14 +791,18 @@ describe("credentials encryption at rest", () => {
     ]);
   });
 
-  it("returns undefined when the encryption key rotated (cannot decrypt)", async () => {
+  it("throws the unreadable-credential error when the encryption key rotated", async () => {
     process.env.SECRETS_ENCRYPTION_KEY = "key-A";
     const { saveCredential, resolveCredential } = await import("./index.js");
     await saveCredential("ROTATED", "v", { userEmail: "a@x.com" });
     process.env.SECRETS_ENCRYPTION_KEY = "key-B";
-    expect(
-      await resolveCredential("ROTATED", { userEmail: "a@x.com" }),
-    ).toBeUndefined();
+    await expect(
+      resolveCredential("ROTATED", { userEmail: "a@x.com" }),
+    ).rejects.toMatchObject({
+      errorCode: "app_secret_unreadable",
+      credential: "ROTATED",
+      cause: expect.any(Error),
+    });
   });
 
   it("round-trips through delete", async () => {
@@ -861,6 +866,45 @@ describe("deleteResolvedCredential", () => {
       deleteResolvedCredential("STRIPE_KEY", member),
     ).rejects.toBeInstanceOf(CredentialDeleteForbiddenError);
     expect(store.has("o:org-1:credential:STRIPE_KEY")).toBe(true);
+  });
+
+  it("removes a row it can't decrypt, from the scope that holds it", async () => {
+    appSecrets.set("user:member@example.test:STRIPE_KEY", "unreadable");
+    readAppSecret.mockImplementation(async (ref: SecretRef) => {
+      if (ref.scope === "user") {
+        throw new AppSecretDecryptionError({
+          key: ref.key,
+          scope: ref.scope,
+          scopeId: ref.scopeId,
+        });
+      }
+      return null;
+    });
+    const { deleteResolvedCredential } = await import("./index.js");
+
+    await deleteResolvedCredential("STRIPE_KEY", member);
+
+    expect(appSecrets.has("user:member@example.test:STRIPE_KEY")).toBe(false);
+  });
+
+  it("still refuses a member's removal of an organization row it can't decrypt", async () => {
+    readAppSecret.mockImplementation(async (ref: SecretRef) => {
+      if (ref.scope === "org") {
+        throw new AppSecretDecryptionError({
+          key: ref.key,
+          scope: ref.scope,
+          scopeId: ref.scopeId,
+        });
+      }
+      return null;
+    });
+    const { deleteResolvedCredential, CredentialDeleteForbiddenError } =
+      await import("./index.js");
+
+    await expect(
+      deleteResolvedCredential("STRIPE_KEY", member),
+    ).rejects.toBeInstanceOf(CredentialDeleteForbiddenError);
+    expect(deleteAppSecret).not.toHaveBeenCalled();
   });
 
   it("removes a member's own pre-organization solo row", async () => {

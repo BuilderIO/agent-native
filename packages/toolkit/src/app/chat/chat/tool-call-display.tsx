@@ -79,6 +79,10 @@ import {
   workedForRowSummaryStyle,
   type AgentChatWorkedForRowLayout,
 } from "../../agentkit/react/transcript-layout.js";
+import {
+  type CredentialLabelSource,
+  useCredentialLabel,
+} from "../../shared/credential-label.js";
 import { AgentTaskCard } from "../AgentTaskCard.js";
 import { ConnectBuilderCard } from "../ConnectBuilderCard.js";
 import { FileStorageSetupPopover } from "../FileStorageSetupPopover.js";
@@ -838,6 +842,7 @@ function ToolCallDisplayGeneric({
   const [expanded, setExpanded] = useState(false);
   const [outputOpen, setOutputOpen] = useState(false);
   const contentId = useId();
+  const credentialLabel = useCredentialLabel();
   const agentName = toolName.startsWith("agent:")
     ? toolName.slice(6)
     : typeof args.agent === "string"
@@ -994,6 +999,15 @@ function ToolCallDisplayGeneric({
   const integration = resolveToolIntegration(toolName, args);
   const ToolIcon = resolveToolIcon(toolName);
   const outputTitle = t("agentChat.tool.rawOutput", { tool: toolName });
+  const credentialSources = Array.isArray(structuredMeta?.credentialSources)
+    ? (structuredMeta.credentialSources as CredentialLabelSource[])
+    : [];
+  const ranWith =
+    credentialSources.length > 0
+      ? t("agentChat.credentials.ranWith", {
+          sources: credentialSources.map(credentialLabel).join(", "),
+        })
+      : undefined;
 
   if (isAgentCall) {
     return (
@@ -1102,6 +1116,7 @@ function ToolCallDisplayGeneric({
         }
       >
         <div className={cn("mt-1 space-y-2", !embeddedInWorkSummary && "ps-6")}>
+          {ranWith && <p className="text-xs text-fg-muted">{ranWith}</p>}
           {inputPayload && (
             <SimpleCodeViewer
               text={inputPayload.text}

@@ -4372,12 +4372,15 @@ function agentNativeStructuredMeta(
   const raw = event as SSEEvent & {
     metadata?: unknown;
     structuredMeta?: unknown;
+    credentialSources?: unknown;
   };
-  return (
+  const meta =
     asRecord(raw.structuredMeta) ??
     asRecord(asRecord(raw.metadata)?.structuredMeta) ??
-    undefined
-  );
+    undefined;
+  return Array.isArray(raw.credentialSources)
+    ? { ...meta, credentialSources: raw.credentialSources }
+    : meta;
 }
 
 function agentNativeToolResultText(value: unknown): string {

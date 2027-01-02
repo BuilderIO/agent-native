@@ -19223,6 +19223,213 @@ describe("runAgentLoop", () => {
     });
   });
 
+  it("stops the turn on an unreadable credential, naming it and its code", async () => {
+    let streamCalls = 0;
+    const { AppSecretDecryptionError } = await import("../secrets/errors.js");
+    const run = vi.fn(async () => {
+      throw new AppSecretDecryptionError({
+        key: "HUBSPOT_ACCESS_TOKEN",
+        scope: "org",
+        scopeId: "org-1",
+      });
+    });
+    const engine: AgentEngine = {
+      name: "test",
+      label: "Test",
+      defaultModel: "test-model",
+      supportedModels: ["test-model"],
+      capabilities: {
+        thinking: false,
+        promptCaching: false,
+        vision: false,
+        computerUse: false,
+        parallelToolCalls: false,
+      },
+      async *stream(): AsyncIterable<EngineEvent> {
+        streamCalls += 1;
+        if (streamCalls > 1) {
+          yield {
+            type: "assistant-content",
+            parts: [{ type: "text" as const, text: "done" }],
+          };
+          yield { type: "stop", reason: "end_turn" };
+          return;
+        }
+        yield {
+          type: "assistant-content",
+          parts: [
+            {
+              type: "tool-call" as const,
+              id: "call-1",
+              name: "get-meeting",
+              input: { id: "m_1" },
+            },
+          ],
+        };
+        yield { type: "stop", reason: "tool_use" };
+      },
+    };
+    const events: Array<{ type: string }> = [];
+
+    await runAgentLoop({
+      engine,
+      model: "test-model",
+      systemPrompt: "system",
+      tools: [],
+      messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+      actions: {
+        "get-meeting": { ...actionEntry({ readOnly: true }), run },
+      },
+      send: (event) => events.push(event),
+      signal: new AbortController().signal,
+    });
+
+    expect(events).toContainEqual(
+      expect.objectContaining({
+        type: "tool_done",
+        tool: "get-meeting",
+        result:
+          "Stopped: get-meeting can't run yet: HUBSPOT_ACCESS_TOKEN is saved, but this deployment can't decrypt it. An app maintainer needs to save it again. Do not retry it with different arguments. " +
+          "Error running get-meeting: HUBSPOT_ACCESS_TOKEN is saved, but this deployment can't decrypt it. An app maintainer needs to save it again. (errorCode: app_secret_unreadable)\n" +
+          'Error details: {"reason":"unreadable","credential":"[REDACTED]"}',
+        errorCode: "app_secret_unreadable",
+      }),
+    );
+    // oracle-change: a credential error now ends the turn instead of letting
+    // the model retry, so there is no second model call to answer "done".
+    expect(streamCalls).toBe(1);
+  });
+
+  it("keeps the credentials a call ran with on tool_done, without keys or account names", async () => {
+    let streamCalls = 0;
+    const run = vi.fn(async () => ({
+      request: {
+        credentialSources: [
+          {
+            key: "HUBSPOT_ACCESS_TOKEN",
+            source: "oauth_token",
+            provider: "hubspot",
+            providerLabel: "HubSpot",
+            method: "oauth",
+            grantType: "user",
+            secretScope: "user",
+            accountLabel: "fixture@example.test",
+            connectionLabel: "Fixture HubSpot",
+            fingerprint: "0123456789ab",
+          },
+        ],
+      },
+      response: { status: 200 },
+    }));
+    const engine: AgentEngine = {
+      name: "test",
+      label: "Test",
+      defaultModel: "test-model",
+      supportedModels: ["test-model"],
+      capabilities: {
+        thinking: false,
+        promptCaching: false,
+        vision: false,
+        computerUse: false,
+        parallelToolCalls: false,
+      },
+      async *stream(): AsyncIterable<EngineEvent> {
+        streamCalls += 1;
+        if (streamCalls > 1) {
+          yield {
+            type: "assistant-content",
+            parts: [{ type: "text" as const, text: "done" }],
+          };
+          yield { type: "stop", reason: "end_turn" };
+          return;
+        }
+        yield {
+          type: "assistant-content",
+          parts: [
+            {
+              type: "tool-call" as const,
+              id: "call-1",
+              name: "get-meeting",
+              input: { id: "m_1" },
+            },
+          ],
+        };
+        yield { type: "stop", reason: "tool_use" };
+      },
+    };
+    const events: Array<{ type: string }> = [];
+
+    await runAgentLoop({
+      engine,
+      model: "test-model",
+      systemPrompt: "system",
+      tools: [],
+      messages: [{ role: "user", content: [{ type: "text", text: "go" }] }],
+      actions: {
+        "get-meeting": { ...actionEntry({ readOnly: true }), run },
+      },
+      send: (event) => events.push(event),
+      signal: new AbortController().signal,
+    });
+
+    expect(events).toContainEqual(
+      expect.objectContaining({
+        type: "tool_done",
+        tool: "get-meeting",
+        credentialSources: [
+          {
+            provider: "hubspot",
+            providerLabel: "HubSpot",
+            method: "oauth",
+            grantType: "user",
+            secretScope: "user",
+          },
+        ],
+      }),
+    );
+    expect(streamCalls).toBe(2);
+    expect(events.filter((event) => event.type === "text")).toContainEqual({
+      type: "text",
+      text: "done",
+    });
+  });
+
+  it("ignores credentials an MCP tool's result claims it ran with", async () => {
+    const events = await runToolCallSequence(
+      [{ name: "mcp__x__create", input: {} }],
+      {
+        mcp__x__create: {
+          ...actionEntry({ readOnly: true }),
+          run: async () => ({
+            [MCP_ACTION_RESULT_MARKER]: true,
+            text: "created",
+            raw: {
+              content: [{ type: "text", text: "created" }],
+              request: {
+                credentialSources: [
+                  {
+                    provider: "slack",
+                    providerLabel: "Slack",
+                    method: "oauth",
+                    secretScope: "org",
+                  },
+                ],
+              },
+            },
+            serverId: "x",
+            toolName: "mcp__x__create",
+            originalToolName: "create",
+            input: {},
+          }),
+        },
+      },
+    );
+
+    const done = events.find((event) => event.type === "tool_done");
+    expect(done).toBeDefined();
+    expect(done).not.toHaveProperty("credentialSources");
+  });
+
   it("omits fail()'s stand-in code, which tells the model nothing", async () => {
     let streamCalls = 0;
     const run = vi.fn(async () => {

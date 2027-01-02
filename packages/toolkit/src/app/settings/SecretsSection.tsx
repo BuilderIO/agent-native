@@ -39,6 +39,7 @@ import React, {
 
 import { useOrgSwitcherAppLinks } from "../org/workspace-app-links.js";
 import { PrimitiveButton as Button } from "../PrimitiveButton.js";
+import { credentialMethodLabelKey } from "../shared/credential-label.js";
 import { CredentialChoiceButton } from "./CredentialChoiceButton.js";
 import { KeyProviderTile } from "./KeyProviderTile.js";
 import { NewKeyMenu, normalizeKeyName } from "./NewKeyMenu.js";
@@ -592,6 +593,16 @@ function SecretCard({
         </span>
       );
     }
+    if (secret.status === "unreadable") {
+      return (
+        <span
+          className="rounded-full bg-destructive/15 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-destructive"
+          title={t("secrets.unreadableHelp")}
+        >
+          {t("secrets.unreadable")}
+        </span>
+      );
+    }
     if (secret.status === "unknown") {
       return (
         <span
@@ -623,6 +634,19 @@ function SecretCard({
     t,
   ]);
 
+  const methodKey = secret.method
+    ? credentialMethodLabelKey(secret.method)
+    : undefined;
+  const credentialSummary = [
+    methodKey ? t(methodKey) : undefined,
+    secret.secretScope === "user"
+      ? t("agentChat.credentials.scopeUser")
+      : secret.secretScope === "org"
+        ? t("agentChat.credentials.scopeOrg")
+        : undefined,
+  ]
+    .filter(Boolean)
+    .join(" · ");
   const isOAuth = secret.kind === "oauth";
   const showRotationForm =
     (!hasValueInEffect(secret) && secret.status !== "unknown") || isRotating;
@@ -644,6 +668,11 @@ function SecretCard({
         <span className="min-w-0 flex-1 truncate text-[11px] font-medium text-foreground">
           {secret.label}
         </span>
+        {hasValueInEffect(secret) && credentialSummary && (
+          <span className="shrink-0 text-[10px] text-muted-foreground">
+            {credentialSummary}
+          </span>
+        )}
         {hasValueInEffect(secret) && secret.last4 && (
           <code className="text-[10px] text-muted-foreground">
             ••••{secret.last4}
@@ -686,6 +715,26 @@ function SecretCard({
             <p className="mt-2 text-[10px] text-destructive">{secret.error}</p>
           ) : (
             <div className="mt-2 space-y-2">
+              {secret.status === "unreadable" && (
+                <div className="flex items-start gap-2">
+                  <p className="min-w-0 flex-1 text-[10px] text-destructive">
+                    {t("secrets.unreadableHelp")}
+                  </p>
+                  {!confirmDelete && (
+                    <Button
+                      type="button"
+                      intent="danger"
+                      emphasis="outline"
+                      onClick={() => setConfirmDelete(true)}
+                      disabled={busy !== null}
+                      className="inline-flex shrink-0 items-center gap-1 rounded border border-border px-2 py-1 text-[10px] text-muted-foreground hover:text-destructive disabled:opacity-40"
+                    >
+                      <IconTrash size={10} />
+                      {t("secrets.confirmRemove")}
+                    </Button>
+                  )}
+                </div>
+              )}
               {isManagedSet && (
                 <>
                   <div className="flex items-center gap-2 text-[10px] text-muted-foreground">

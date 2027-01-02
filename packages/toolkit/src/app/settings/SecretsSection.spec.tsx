@@ -675,6 +675,59 @@ describe("SecretsSection", () => {
     );
   });
 
+  it("shows how a key authenticates and whose value is in use", async () => {
+    mockFetchWithSecrets([
+      {
+        key: "STRIPE_SECRET_KEY",
+        label: "Stripe secret key",
+        scope: "user",
+        kind: "api-key",
+        required: false,
+        status: "set",
+        source: "workspace",
+        managedHere: false,
+        method: "api-key",
+        secretScope: "org",
+        last4: "1234",
+      },
+    ]);
+
+    await act(async () => {
+      renderSecretsSection(root);
+    });
+
+    expect(container.textContent).toContain("API key · Organization's");
+  });
+
+  it("explains an unreadable key and offers to remove it", async () => {
+    mockFetchWithSecrets([
+      {
+        key: "STRIPE_SECRET_KEY",
+        label: "Stripe secret key",
+        scope: "user",
+        kind: "api-key",
+        required: false,
+        status: "unreadable",
+        source: "workspace",
+        error:
+          "STRIPE_SECRET_KEY is saved, but this deployment can't decrypt it.",
+      },
+    ]);
+
+    await act(async () => {
+      renderSecretsSection(root, "STRIPE_SECRET_KEY");
+    });
+
+    expect(container.textContent).toContain(
+      "Saved, but this deployment can't decrypt it. Save it again or remove it.",
+    );
+    const remove = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent === "Remove",
+    );
+    await act(async () => remove?.click());
+    expect(container.textContent).toContain("Remove this saved value?");
+  });
+
   it("draws the Set status in a shade that stays legible on a light card", async () => {
     mockFetchWithSecrets([
       {

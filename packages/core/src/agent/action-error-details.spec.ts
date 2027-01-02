@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { fail } from "../action.js";
+import { CredentialUnavailableError } from "../secrets/errors.js";
 import {
   agentErrorDetails,
   MAX_AGENT_ERROR_DETAILS_CHARS,
@@ -30,6 +31,22 @@ describe("agentErrorDetails", () => {
     expect(agentErrorDetails(error)).toEqual({
       details: { importId: "imp_1", startedAt: "2026-10-16T12:00:00.000Z" },
       line: 'Error details: {"importId":"imp_1","startedAt":"2026-10-16T12:00:00.000Z"}',
+    });
+  });
+
+  it("returns a credential error's details so the agent knows who can fix it", () => {
+    const error = new CredentialUnavailableError(
+      "revoked",
+      { provider: "slack", method: "oauth", secretScope: "user" },
+      undefined,
+      { causeCode: "slack: token_revoked" },
+    );
+    expect(agentErrorDetails(error)?.details).toEqual({
+      reason: "revoked",
+      provider: "slack",
+      method: "oauth",
+      secretScope: "user",
+      cause: "slack: token_revoked",
     });
   });
 
