@@ -791,7 +791,7 @@ const messages = {
   "errorMessages.providerNetwork":
     "The model provider could not be reached. Check your connection and retry.",
   "errorMessages.emailVerificationRequired":
-    "Verify an eligible email address with the connected AI provider account or space, then retry.",
+    "AI is paused because no one in the connected Builder space has a verified email. Verify one in Builder, then retry. It can take a few minutes to update.",
   "errorMessages.providerRateLimit":
     "The model provider is rate-limiting this chat right now. Wait a moment, then retry.",
   "errorMessages.providerTransientRejection":
@@ -1338,12 +1338,7 @@ const messages = {
     "This run can't be continued anymore. Send a message to keep going.",
   "errorMessages.invalidAttachmentNamed":
     "The model provider couldn't read {{name}}. For images, use a smaller PNG, JPEG, GIF, or WebP; for documents, use a supported format or paste the relevant text. If it's a URL, make sure it's publicly accessible and hasn't expired, then attach it again.",
-  "recovery.resendVerificationEmail": "Resend app account verification email",
-  "recovery.sendingVerificationEmail": "Sending...",
-  "recovery.verificationEmailRequested":
-    "Verification email requested. Check your inbox and spam folder.",
-  "recovery.verificationEmailFailed":
-    "Couldn't request the verification email. Please try again.",
+  "recovery.verifyInBuilder": "Verify in Builder",
   "recovery.retryWithoutAttachment": "Retry without attachment",
   "recovery.retryAttachmentUnavailable":
     "This request included a file that can’t be retried. Attach it again in the message box, then try again.",

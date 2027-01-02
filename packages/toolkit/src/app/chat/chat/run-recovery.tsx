@@ -13,7 +13,6 @@ import {
   commercialSurfacesHidden,
   injectedAgentNativeAppId,
 } from "@agent-native/core/client/app-config";
-import { resendVerificationEmail as requestVerificationEmail } from "@agent-native/core/client/auth/resend-verification-email";
 import { formatClientFailureReport } from "@agent-native/core/client/failure-report";
 import { useFeatureFlagState } from "@agent-native/core/client/feature-flags";
 import { useFormatters, useT } from "@agent-native/core/client/i18n";
@@ -78,7 +77,10 @@ import { Link } from "react-router";
 import { isPeerEndpointBlocked } from "../../agentkit/react/work-failure.js";
 import { DeferredBuilderConnectPopover } from "../../settings/deferred-builder-connect-popover.js";
 import { currentTemplateId } from "../../settings/shell/app-identity.js";
-import { useBuilderConnectFlow } from "../../settings/useBuilderStatus.js";
+import {
+  useBuilderConnectFlow,
+  useBuilderStatus,
+} from "../../settings/useBuilderStatus.js";
 import { BuilderReferralInviteRow } from "../BuilderReferralInviteRow.js";
 import { SESSION_REPLAY_MASK_PROPS } from "../session-replay-privacy.js";
 
@@ -874,8 +876,6 @@ export function BuilderSetupCard({
 
 export function RunErrorRecoveryCard({
   info,
-  verificationEmail,
-  verificationCallbackURL,
   onContinue,
   onStartSuccessor,
   onRetry,
@@ -891,8 +891,6 @@ export function RunErrorRecoveryCard({
 }: {
   info: RunErrorInfo;
   compact?: boolean;
-  verificationEmail?: string | null;
-  verificationCallbackURL?: string;
   /** Absent when the stopped run can no longer be continued. */
   onContinue?: () => void;
   /** User action only. A fenced execution must never be resumed or retried. */
@@ -930,9 +928,6 @@ export function RunErrorRecoveryCard({
   );
   const [forking, setForking] = useState(false);
   const [forkError, setForkError] = useState<string | null>(null);
-  const [verificationEmailStatus, setVerificationEmailStatus] = useState<
-    "idle" | "sending" | "sent" | "failed"
-  >("idle");
   const retryRequestedRef = useRef(false);
   const builderReconnect = useBuilderConnectFlow({
     provisionAccount: true,
@@ -967,26 +962,23 @@ export function RunErrorRecoveryCard({
       (isProviderAuthError && !shouldShowBuilderReconnect));
   const isUnblockableExternally =
     info.errorCode === "email_verification_required";
-  const requestVerification = useCallback(async () => {
-    if (
-      !verificationEmail ||
-      verificationEmailStatus === "sending" ||
-      verificationEmailStatus === "sent"
-    ) {
-      return;
-    }
-    setVerificationEmailStatus("sending");
-    try {
-      await requestVerificationEmail(
-        verificationEmail,
-        verificationCallbackURL ??
-          `${window.location.origin}${window.location.pathname}`,
-      );
-      setVerificationEmailStatus("sent");
-    } catch {
-      setVerificationEmailStatus("failed");
-    }
-  }, [verificationCallbackURL, verificationEmail, verificationEmailStatus]);
+  // When the site's own key pays for AI, the server sends visitors a different
+  // message. They can't fix that space, so they get no link.
+  const readerCanVerify =
+    isUnblockableExternally &&
+    message.includes(t("agentChat.errorMessages.emailVerificationRequired"));
+  const { status: builderStatus } = useBuilderStatus({
+    enabled: readerCanVerify,
+  });
+  const verifyEmailUrl =
+    readerCanVerify &&
+    (builderStatus?.effective === "personal" ||
+      (builderStatus?.effective === "org" && builderStatus.canConnect?.org))
+      ? withBuilderUtmTrackingParams(
+          new URL("/app/verify-email", builderStatus.appHost).toString(),
+          { content: "chat_email_verification" },
+        )
+      : null;
   // Rejected provider keys keep their setup path below — update/connect the
   // credential and the setup callback re-runs the turn. They ALSO get a retry
   // now, which the old comment here ruled out because "retry replays the same
@@ -1082,15 +1074,6 @@ export function RunErrorRecoveryCard({
       onDismiss();
     }
   }, [builderReconnectResolved, onDismiss]);
-
-  useEffect(() => {
-    if (verificationEmailStatus !== "sent") return;
-    const timeout = window.setTimeout(
-      () => setVerificationEmailStatus("idle"),
-      60_000,
-    );
-    return () => window.clearTimeout(timeout);
-  }, [verificationEmailStatus]);
 
   if (shouldShowProviderSetup) {
     return (
@@ -1226,6 +1209,8 @@ export function RunErrorRecoveryCard({
       ? onContinue
       : undefined;
   const canContinue = Boolean(continueAction);
+  const retryIsSecondary =
+    canContinue || reconnectBuilder || verifyEmailUrl !== null;
   const retryLabel = isQueryError
     ? t("agentChat.recovery.diagnoseRetry")
     : t("agentChat.common.retry");
@@ -1282,35 +1267,6 @@ export function RunErrorRecoveryCard({
           {t("agentChat.recovery.retryAttachmentUnavailable")}
         </CalloutText>
       )}
-      {isUnblockableExternally && verificationEmail && (
-        <div className="flex flex-col items-start gap-2">
-          <Button
-            type="button"
-            size="md"
-            variant="outline"
-            color="gray"
-            loading={verificationEmailStatus === "sending"}
-            disabled={verificationEmailStatus === "sent"}
-            onClick={() => void requestVerification()}
-          >
-            {t(
-              verificationEmailStatus === "sending"
-                ? "agentChat.recovery.sendingVerificationEmail"
-                : "agentChat.recovery.resendVerificationEmail",
-            )}
-          </Button>
-          {verificationEmailStatus === "sent" && (
-            <p role="status" className="text-fg-muted">
-              {t("agentChat.recovery.verificationEmailRequested")}
-            </p>
-          )}
-          {verificationEmailStatus === "failed" && (
-            <p role="alert" className="text-fg-danger">
-              {t("agentChat.recovery.verificationEmailFailed")}
-            </p>
-          )}
-        </div>
-      )}
       <div className="flex min-w-0 flex-wrap items-center gap-1">
         {reconnectBuilder && (
           <DeferredBuilderConnectPopover flow={builderReconnect}>
@@ -1324,6 +1280,18 @@ export function RunErrorRecoveryCard({
                 : t("agentChat.recovery.reconnectBuilder")}
             </Button>
           </DeferredBuilderConnectPopover>
+        )}
+        {verifyEmailUrl && (
+          <ButtonLink
+            size="md"
+            color="accent"
+            href={verifyEmailUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {t("agentChat.recovery.verifyInBuilder")}
+            <IconArrowUpRight aria-hidden="true" />
+          </ButtonLink>
         )}
         {canContinue && (
           <Button
@@ -1351,8 +1319,8 @@ export function RunErrorRecoveryCard({
           <Button
             type="button"
             size="md"
-            variant={canContinue || reconnectBuilder ? "outline" : "solid"}
-            color={canContinue || reconnectBuilder ? "gray" : "accent"}
+            variant={retryIsSecondary ? "outline" : "solid"}
+            color={retryIsSecondary ? "gray" : "accent"}
             onClick={onRetry}
             aria-label={retryLabel}
           >

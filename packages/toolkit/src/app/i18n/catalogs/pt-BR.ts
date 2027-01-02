@@ -985,13 +985,7 @@ const messages: ToolkitAgentChatTranslation = {
     "Esta execução não pode mais ser continuada. Envie uma mensagem para seguir.",
   "errorMessages.invalidAttachmentNamed":
     "O provedor do modelo não conseguiu ler {{name}}. Para imagens, use um PNG, JPEG, GIF ou WebP menor; para documentos, use um formato compatível ou cole o texto relevante. Se for uma URL, confira se ela está acessível publicamente e não expirou antes de anexá-la novamente.",
-  "recovery.resendVerificationEmail":
-    "Reenviar e-mail de verificação da conta do aplicativo",
-  "recovery.sendingVerificationEmail": "Enviando...",
-  "recovery.verificationEmailRequested":
-    "E-mail de verificação solicitado. Confira sua caixa de entrada e a pasta de spam.",
-  "recovery.verificationEmailFailed":
-    "Não foi possível solicitar o e-mail de verificação. Tente novamente.",
+  "recovery.verifyInBuilder": "Verificar no Builder",
   "recovery.retryWithoutAttachment": "Tentar novamente sem o anexo",
   "recovery.retryAttachmentUnavailable":
     "Esta solicitação incluía um arquivo que não pode ser reenviado. Anexe-o novamente no campo de mensagem e tente outra vez.",
@@ -1552,7 +1546,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerNetwork":
     "Não foi possível acessar o provedor do modelo. Verifique sua conexão e tente novamente.",
   "errorMessages.emailVerificationRequired":
-    "Verifique um endereço de e-mail elegível na conta ou no espaço do provedor de IA conectado e tente novamente.",
+    "A IA está pausada porque ninguém no espaço do Builder conectado tem um e-mail verificado. Verifique um no Builder e tente novamente. A atualização pode levar alguns minutos.",
   "errorMessages.providerRateLimit":
     "O provedor do modelo está limitando temporariamente este chat. Aguarde um momento e tente novamente.",
   "errorMessages.providerTransientRejection":

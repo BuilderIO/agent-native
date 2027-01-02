@@ -1653,6 +1653,8 @@ export default {
       "파일을 만들기 전에 생성이 중지되었습니다. 같은 프롬프트에서 계속하려면 다시 시도하세요.",
     generationStoppedCheckAgent:
       "파일을 만들기 전에 생성이 중지되었습니다. 에이전트 메시지를 확인하거나 다시 시도하세요.",
+    generationStoppedVerifyEmail:
+      "연결된 Builder 스페이스에 인증된 이메일을 가진 사용자가 없어 생성이 중지되었습니다. Builder에서 이메일을 하나 인증한 다음 다시 시도하세요. 업데이트되는 데 몇 분 정도 걸릴 수 있습니다.",
     invalidCanvasDimensions:
       "요청한 캔버스 크기는 지원되지 않습니다. 편집기 제한 내의 양수 픽셀 크기를 사용하세요.",
     notFound: "디자인을 찾을 수 없음",
@@ -1899,6 +1901,8 @@ export default {
       openChat: "채팅 열기",
       sendFailed:
         "에이전트에 보내지 못했습니다. 프롬프트가 입력창에 다시 돌아와 있습니다.",
+      runFailed:
+        "에이전트가 작업을 끝내지 못했습니다. 이유를 보려면 채팅을 여세요.",
     },
     textCommands: {
       alignLeft: "텍스트 왼쪽 정렬",
@@ -3350,6 +3354,8 @@ export default {
       busy: "이 스레드에서 이미 에이전트가 작업 중입니다",
       error: {
         engineNotConfigured: "연결된 AI 모델이 없습니다",
+        emailVerificationRequired:
+          "연결된 Builder 스페이스에 인증된 이메일을 가진 사용자가 없습니다",
         noResult: "에이전트가 응답 없이 끝났습니다",
         timeout: "에이전트가 제때 응답하지 않았습니다",
         permission: "더 이상 편집 권한이 없습니다",

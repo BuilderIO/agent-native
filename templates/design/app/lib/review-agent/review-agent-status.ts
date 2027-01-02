@@ -120,6 +120,7 @@ const ERROR_TOOLTIP_KEYS: Record<ReviewAgentErrorCode, string> = {
   engine_not_configured: "review.agent.error.engineNotConfigured",
   dispatch_failed: "review.agent.error.generic",
   run_failed: "review.agent.error.generic",
+  email_verification_required: "review.agent.error.emailVerificationRequired",
   no_result: "review.agent.error.noResult",
   run_timeout: "review.agent.error.timeout",
   permission_changed: "review.agent.error.permission",

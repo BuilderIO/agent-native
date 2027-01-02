@@ -1688,6 +1688,8 @@ export default {
       "La generación se detuvo antes de crear archivos. Inténtalo de nuevo para continuar desde el mismo prompt.",
     generationStoppedCheckAgent:
       "La generación se detuvo antes de crear archivos. Revisa el mensaje del agente o inténtalo de nuevo.",
+    generationStoppedVerifyEmail:
+      "La generación se detuvo porque nadie del espacio de Builder conectado tiene un correo electrónico verificado. Verifica uno en Builder e inténtalo de nuevo. La actualización puede tardar unos minutos.",
     invalidCanvasDimensions:
       "El tamaño de lienzo solicitado no es compatible. Usa dimensiones en píxeles positivas dentro de los límites del editor.",
     notFound: "Diseño no encontrado",
@@ -1947,6 +1949,7 @@ export default {
       openChat: "Abrir chat",
       sendFailed:
         "No se pudo enviar eso al agente. Tu mensaje sigue en la barra.",
+      runFailed: "El agente no pudo terminar. Abre el chat para ver el motivo.",
     },
     textCommands: {
       alignLeft: "Alinear texto a la izquierda",
@@ -3430,6 +3433,8 @@ export default {
       busy: "Ya hay un agente trabajando en este hilo",
       error: {
         engineNotConfigured: "No hay ningún modelo de IA conectado",
+        emailVerificationRequired:
+          "Nadie del espacio de Builder conectado tiene un correo electrónico verificado",
         noResult: "El agente terminó sin responder",
         timeout: "El agente no respondió a tiempo",
         permission: "Ya no tienes acceso de edición",

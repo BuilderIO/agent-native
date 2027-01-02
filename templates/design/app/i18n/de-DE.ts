@@ -1691,6 +1691,8 @@ export default {
       "Die Generierung wurde vor dem Erstellen von Dateien gestoppt. Versuchen Sie es erneut, um mit demselben Prompt fortzufahren.",
     generationStoppedCheckAgent:
       "Die Generierung wurde vor dem Erstellen von Dateien gestoppt. Prüfen Sie die Agentenmeldung oder versuchen Sie es erneut.",
+    generationStoppedVerifyEmail:
+      "Die Generierung wurde gestoppt, weil im verbundenen Builder-Space niemand eine verifizierte E-Mail-Adresse hat. Verifizieren Sie eine in Builder und versuchen Sie es dann erneut. Die Aktualisierung kann einige Minuten dauern.",
     invalidCanvasDimensions:
       "Die angeforderte Leinwandgröße wird nicht unterstützt. Verwenden Sie positive Pixelmaße innerhalb der Editorgrenzen.",
     notFound: "Design nicht gefunden",
@@ -1947,6 +1949,8 @@ export default {
       openChat: "Chat öffnen",
       sendFailed:
         "Das konnte nicht an den Agenten gesendet werden. Dein Prompt ist zurück in der Leiste.",
+      runFailed:
+        "Der Agent konnte nicht fertig werden. Öffne den Chat, um den Grund zu sehen.",
     },
     textCommands: {
       alignLeft: "Text linksbündig",
@@ -3443,6 +3447,8 @@ export default {
       busy: "Ein Agent arbeitet bereits an diesem Thread",
       error: {
         engineNotConfigured: "Kein KI-Modell verbunden",
+        emailVerificationRequired:
+          "Im verbundenen Builder-Space hat niemand eine verifizierte E-Mail-Adresse",
         noResult: "Der Agent ist beendet, ohne zu antworten",
         timeout: "Der Agent hat nicht rechtzeitig reagiert",
         permission: "Du hast keinen Bearbeitungszugriff mehr",

@@ -52,6 +52,8 @@ vi.mock("../../actions/edit-design.js", () => ({
   applySearchReplaceEdits: vi.fn(),
 }));
 
+import { GATEWAY_UNAVAILABLE_VISITOR_MESSAGE } from "@agent-native/core/server";
+
 import {
   allowedActionNamesFor,
   finalizeReviewAgentRun,
@@ -492,6 +494,62 @@ describe("the review agent action surface", () => {
         .from(schema.designReviewAgentRequests)
         .limit(1);
       expect(row.status).toBe("running");
+    });
+
+    describe("an error the run reported", () => {
+      const errorRun = (errorCode: string, error: string) =>
+        run(REQUEST_ID, "errored", {
+          events: [{ event: { type: "error", error, errorCode } }],
+        });
+      const finalize = (errorCode: string, error = "The run failed.") =>
+        finalizeReviewAgentRun(
+          { type: AGENT_KIND, id: REQUEST_ID },
+          errorRun(errorCode, error),
+          { turnContinues: false },
+        );
+      const storedRow = async () => {
+        const [row] = await mocks.db
+          .select()
+          .from(schema.designReviewAgentRequests)
+          .limit(1);
+        return row;
+      };
+
+      it("stores email_verification_required when the requester's own connection was used", async () => {
+        await insertRow(REQUEST_ID, { status: "running" });
+
+        await finalize("email_verification_required");
+
+        expect(await storedRow()).toMatchObject({
+          status: "failed",
+          errorCode: "email_verification_required",
+        });
+      });
+
+      it("stores run_failed for the same error when the site's Builder key was used", async () => {
+        await insertRow(REQUEST_ID, { status: "running" });
+
+        await finalize(
+          "email_verification_required",
+          GATEWAY_UNAVAILABLE_VISITOR_MESSAGE,
+        );
+
+        expect(await storedRow()).toMatchObject({
+          status: "failed",
+          errorCode: "run_failed",
+        });
+      });
+
+      it("stores run_failed for any other error", async () => {
+        await insertRow(REQUEST_ID, { status: "running" });
+
+        await finalize("rate_limited");
+
+        expect(await storedRow()).toMatchObject({
+          status: "failed",
+          errorCode: "run_failed",
+        });
+      });
     });
 
     it("does nothing for a chat that is not a review agent run", async () => {

@@ -1000,13 +1000,7 @@ const messages: ToolkitAgentChatTranslation = {
     "Cette exécution ne peut plus être poursuivie. Envoyez un message pour continuer.",
   "errorMessages.invalidAttachmentNamed":
     "Le fournisseur du modèle n’a pas pu lire {{name}}. Pour les images, utilisez un fichier PNG, JPEG, GIF ou WebP plus petit ; pour les documents, utilisez un format pris en charge ou collez le texte pertinent. S’il s’agit d’une URL, vérifiez qu’elle est accessible publiquement et qu’elle n’a pas expiré, puis joignez-la à nouveau.",
-  "recovery.resendVerificationEmail":
-    "Renvoyer l’e-mail de vérification du compte de l’application",
-  "recovery.sendingVerificationEmail": "Envoi...",
-  "recovery.verificationEmailRequested":
-    "E-mail de vérification demandé. Vérifiez votre boîte de réception et vos courriers indésirables.",
-  "recovery.verificationEmailFailed":
-    "Impossible de demander l’e-mail de vérification. Réessayez.",
+  "recovery.verifyInBuilder": "Vérifier dans Builder",
   "recovery.retryWithoutAttachment": "Réessayer sans pièce jointe",
   "recovery.retryAttachmentUnavailable":
     "Cette demande incluait un fichier qui ne peut pas être réessayé. Joignez-le de nouveau dans le champ de message, puis réessayez.",
@@ -1580,7 +1574,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerNetwork":
     "Le fournisseur du modèle est injoignable. Vérifiez votre connexion et réessayez.",
   "errorMessages.emailVerificationRequired":
-    "Vérifiez une adresse e-mail éligible auprès du compte ou de l’espace du fournisseur d’IA connecté, puis réessayez.",
+    "L’IA est en pause, car personne dans l’espace Builder connecté n’a d’adresse e-mail vérifiée. Vérifiez-en une dans Builder, puis réessayez. La mise à jour peut prendre quelques minutes.",
   "errorMessages.providerRateLimit":
     "Le fournisseur du modèle limite temporairement cette discussion. Patientez un instant, puis réessayez.",
   "errorMessages.providerTransientRejection":

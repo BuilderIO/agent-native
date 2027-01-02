@@ -1195,6 +1195,64 @@ describe("review agent requests against PGlite", () => {
       });
     });
 
+    describe("an error the browser reports", () => {
+      const reportError = (
+        requestId: string,
+        terminalReason: string,
+        deploymentPaid = false,
+      ) =>
+        reconcileReviewAgentRun({
+          requestId,
+          phase: "execution",
+          status: "errored",
+          terminalReason,
+          deploymentPaid,
+        });
+
+      it("stores email_verification_required for the email error", async () => {
+        const row = await insertRow({ status: "running" });
+
+        const result = await reportError(
+          row.id,
+          "error:email_verification_required",
+        );
+
+        expect(result).toMatchObject({
+          status: "failed",
+          errorCode: "email_verification_required",
+        });
+        expect((await readRow(row.id)).errorCode).toBe(
+          "email_verification_required",
+        );
+      });
+
+      it("stores run_failed for the email error when the site's Builder key paid for the run", async () => {
+        const row = await insertRow({ status: "running" });
+
+        const result = await reportError(
+          row.id,
+          "error:email_verification_required",
+          true,
+        );
+
+        expect(result).toMatchObject({
+          status: "failed",
+          errorCode: "run_failed",
+        });
+      });
+
+      it("stores run_failed for any other error", async () => {
+        const row = await insertRow({ status: "running" });
+
+        const result = await reportError(row.id, "error:rate_limited");
+
+        expect(result).toMatchObject({
+          status: "failed",
+          errorCode: "run_failed",
+        });
+      });
+    });
+
     it("records the run that ended", async () => {
       const row = await insertRow({ status: "running", runId: null });
       const result = await reconcileReviewAgentRun({

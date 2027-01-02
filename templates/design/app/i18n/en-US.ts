@@ -1594,6 +1594,8 @@ export default {
       "Generation stopped before creating files. Try again to continue from the same prompt.",
     generationStoppedCheckAgent:
       "Generation stopped before creating files. Check the agent message or try again.",
+    generationStoppedVerifyEmail:
+      "Generation stopped because no one in the connected Builder space has a verified email. Verify one in Builder, then try again. It can take a few minutes to update.",
     invalidCanvasDimensions:
       "The requested canvas size isn't supported. Use positive pixel dimensions within the editor limits.",
     notFound: "Design not found",
@@ -1843,6 +1845,7 @@ export default {
       openChat: "Open chat",
       sendFailed:
         "Couldn't send that to the agent. Your prompt is back in the bar.",
+      runFailed: "The agent couldn't finish. Open the chat to see why.",
     },
     textCommands: {
       alignLeft: "Align text left",
@@ -3301,6 +3304,8 @@ export default {
       busy: "An agent is already working on this thread",
       error: {
         engineNotConfigured: "No AI model is connected",
+        emailVerificationRequired:
+          "No one in the connected Builder space has a verified email",
         noResult: "The agent finished without answering",
         timeout: "The agent did not respond in time",
         permission: "You no longer have edit access",

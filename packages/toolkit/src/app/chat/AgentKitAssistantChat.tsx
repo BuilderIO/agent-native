@@ -96,7 +96,6 @@ import {
   isClientAppStateMutationPending,
   readClientAppState,
 } from "@agent-native/core/client/application-state";
-import { identityBootstrapCallbackHref } from "@agent-native/core/client/auth/auth-page-helpers";
 import { signOut } from "@agent-native/core/client/hooks";
 import { callAction } from "@agent-native/core/client/hooks";
 import { isInBuilderFrame } from "@agent-native/core/client/host";
@@ -7416,7 +7415,6 @@ function AgentKitRunFailureCard({
   threadId,
   compact = false,
 }: AgentKitRunFailureProps & { compact?: boolean }) {
-  const { session } = useSession();
   const control = useAgentKitControl(threadId);
   const thread = useAgentThread(threadId);
   const surface = useAgentKitSurface();
@@ -7616,22 +7614,6 @@ function AgentKitRunFailureCard({
       <RunErrorRecoveryCard
         info={info}
         compact={compact || (timedOut && superseded)}
-        verificationEmail={
-          session?.emailVerified === true ? null : session?.email
-        }
-        verificationCallbackURL={
-          session?.email &&
-          session.emailVerified !== true &&
-          typeof window !== "undefined"
-            ? identityBootstrapCallbackHref(window.location.pathname, {
-                enabled: session.identitySsoEnabled === true,
-                bootstrapPath: agentNativePath(
-                  "/_agent-native/identity/bootstrap",
-                ),
-                origin: window.location.origin,
-              })
-            : undefined
-        }
         onContinue={leaseLost ? undefined : continueStoppedRun}
         {...(leaseLost &&
         control.canContinueRun &&

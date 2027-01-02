@@ -747,10 +747,10 @@ describe("interactive agent run options — wiring guards", () => {
     });
 
     expect(source).toMatch(
-      /terminalReason: run\.terminalReason \?\? null,\s*(?:\/\/[^\n]*\n\s*)*deploymentPaysForAi: isBuilderGatewayDeployConfigured\(\),/,
+      /terminalReason: run\.terminalReason \?\? null,\s*(?:\/\/[^\n]*\n\s*)*deploymentPaysForAi: await didDeploymentPayForRun\(run\),/,
     );
     expect(source).toContain(
-      'const { isBuilderGatewayDeployConfigured } =\n              await import("./credential-provider.js");',
+      'const { didDeploymentPayForRun } =\n              await import("./deployment-paid-run.js");',
     );
   });
 

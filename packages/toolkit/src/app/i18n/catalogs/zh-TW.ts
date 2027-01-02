@@ -743,7 +743,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerNetwork":
     "無法連線至模型供應商。請檢查網路連線後重試。",
   "errorMessages.emailVerificationRequired":
-    "請在已連線的 AI 供應商帳戶或空間中驗證一個符合條件的電子郵件地址，然後重試。",
+    "由於已連線的 Builder 空間中沒有人驗證過電子郵件，AI 已暫停。請在 Builder 中驗證一個電子郵件，然後重試。更新可能需要幾分鐘。",
   "errorMessages.providerRateLimit":
     "模型供應商目前正在限制這個聊天的要求頻率。請稍候再試。",
   "errorMessages.providerTransientRejection":
@@ -1255,11 +1255,7 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.continueUnavailable": "此執行已無法繼續。傳送訊息以繼續。",
   "errorMessages.invalidAttachmentNamed":
     "模型供應商無法讀取 {{name}}。圖片請使用較小的 PNG、JPEG、GIF 或 WebP；文件請使用支援的格式，或貼上相關文字。如果這是 URL，請確認它可公開存取且尚未過期，然後重新附加。",
-  "recovery.resendVerificationEmail": "重新傳送應用程式帳戶驗證郵件",
-  "recovery.sendingVerificationEmail": "正在傳送...",
-  "recovery.verificationEmailRequested":
-    "已要求傳送驗證郵件。請檢查收件匣和垃圾郵件資料夾。",
-  "recovery.verificationEmailFailed": "無法要求傳送驗證郵件。請再試一次。",
+  "recovery.verifyInBuilder": "在 Builder 中驗證",
   "recovery.retryWithoutAttachment": "不附帶附件重試",
   "recovery.retryAttachmentUnavailable":
     "此要求包含無法重試的檔案。請在訊息輸入框中重新附加檔案，然後再試一次。",

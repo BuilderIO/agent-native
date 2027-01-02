@@ -1674,6 +1674,8 @@ export default {
       "ファイルを作成する前に生成が停止しました。同じプロンプトから続行するには、もう一度お試しください。",
     generationStoppedCheckAgent:
       "ファイルを作成する前に生成が停止しました。エージェントのメッセージを確認するか、もう一度お試しください。",
+    generationStoppedVerifyEmail:
+      "接続されている Builder スペースに確認済みのメールアドレスを持つ人がいないため、生成が停止しました。Builder でメールアドレスを認証してから、もう一度お試しください。反映までに数分かかることがあります。",
     invalidCanvasDimensions:
       "指定されたキャンバスサイズには対応していません。エディターの上限内で、正のピクセル寸法を指定してください。",
     notFound: "デザインが見つかりません",
@@ -1920,6 +1922,8 @@ export default {
       openChat: "チャットを開く",
       sendFailed:
         "エージェントに送信できませんでした。プロンプトはバーに戻っています。",
+      runFailed:
+        "エージェントは完了できませんでした。理由を確認するにはチャットを開いてください。",
     },
     textCommands: {
       alignLeft: "テキストを左揃え",
@@ -3384,6 +3388,8 @@ export default {
       busy: "このスレッドではすでにエージェントが作業中です",
       error: {
         engineNotConfigured: "AI モデルが接続されていません",
+        emailVerificationRequired:
+          "接続されている Builder スペースに、確認済みのメールアドレスを持つ人がいません",
         noResult: "エージェントが応答せずに終了しました",
         timeout: "エージェントが時間内に応答しませんでした",
         permission: "編集権限がなくなりました",

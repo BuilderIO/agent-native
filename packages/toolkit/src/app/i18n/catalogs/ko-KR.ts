@@ -785,7 +785,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerNetwork":
     "모델 제공업체에 연결할 수 없습니다. 연결을 확인한 후 다시 시도하세요.",
   "errorMessages.emailVerificationRequired":
-    "연결된 AI 제공업체 계정 또는 스페이스에서 조건에 맞는 이메일 주소를 인증한 후 다시 시도하세요.",
+    "연결된 Builder 스페이스에 인증된 이메일을 가진 사용자가 없어 AI가 일시 중지되었습니다. Builder에서 이메일을 하나 인증한 다음 다시 시도하세요. 업데이트되는 데 몇 분 정도 걸릴 수 있습니다.",
   "errorMessages.providerRateLimit":
     "현재 모델 제공업체가 이 채팅의 요청 속도를 제한하고 있습니다. 잠시 후 다시 시도하세요.",
   "errorMessages.providerTransientRejection":
@@ -1331,12 +1331,7 @@ const messages: ToolkitAgentChatTranslation = {
     "이 실행은 더 이상 계속할 수 없습니다. 계속하려면 메시지를 보내세요.",
   "errorMessages.invalidAttachmentNamed":
     "모델 제공업체가 {{name}}을(를) 읽지 못했습니다. 이미지는 더 작은 PNG, JPEG, GIF 또는 WebP를 사용하고, 문서는 지원되는 형식을 사용하거나 관련 텍스트를 붙여 넣으세요. URL인 경우 공개적으로 접근할 수 있고 만료되지 않았는지 확인한 뒤 다시 첨부하세요.",
-  "recovery.resendVerificationEmail": "앱 계정 인증 이메일 다시 보내기",
-  "recovery.sendingVerificationEmail": "보내는 중...",
-  "recovery.verificationEmailRequested":
-    "인증 이메일을 요청했습니다. 받은편지함과 스팸 폴더를 확인하세요.",
-  "recovery.verificationEmailFailed":
-    "인증 이메일을 요청하지 못했습니다. 다시 시도하세요.",
+  "recovery.verifyInBuilder": "Builder에서 인증",
   "recovery.retryWithoutAttachment": "첨부 파일 없이 다시 시도",
   "recovery.retryAttachmentUnavailable":
     "이 요청에는 다시 시도할 수 없는 파일이 포함되어 있습니다. 메시지 입력란에 파일을 다시 첨부한 다음 다시 시도하세요.",

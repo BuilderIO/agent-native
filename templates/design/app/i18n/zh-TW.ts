@@ -312,6 +312,8 @@ export default {
       busy: "已有代理正在處理此討論串",
       error: {
         engineNotConfigured: "未連接 AI 模型",
+        emailVerificationRequired:
+          "已連接的 Builder 空間中沒有人驗證過電子郵件",
         noResult: "代理未作答即已結束",
         timeout: "代理未及時回應",
         permission: "你已沒有編輯權限",
@@ -1849,6 +1851,8 @@ export default {
     generationMayHaveStoppedToast: "生成可能在建立檔案前停止。",
     generationStoppedRetry: "生成在建立檔案前停止。請重試以從同一提示繼續。",
     generationStoppedCheckAgent: "生成在建立檔案前停止。請檢視代理訊息或重試。",
+    generationStoppedVerifyEmail:
+      "由於已連接的 Builder 空間中沒有人驗證過電子郵件，生成已停止。請在 Builder 中驗證一個電子郵件，然後重試。更新可能需要幾分鐘。",
     invalidCanvasDimensions:
       "不支援所要求的畫布尺寸。請使用編輯器限制範圍內的正像素尺寸。",
     notFound: "未找到設計",
@@ -2387,6 +2391,7 @@ export default {
       onItWithLayers: "代理正在處理 · {{layers}}",
       openChat: "開啟聊天",
       sendFailed: "無法將其傳送給代理。你的提示已放回輸入列。",
+      runFailed: "代理無法完成。請開啟聊天查看原因。",
     },
     textCommands: {
       alignLeft: "文字靠左對齊",

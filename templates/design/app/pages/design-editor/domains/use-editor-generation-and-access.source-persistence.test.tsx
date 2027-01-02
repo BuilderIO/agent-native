@@ -51,7 +51,16 @@ const mocks = vi.hoisted(() => ({
   agentGenerating: {
     current: undefined as
       | undefined
-      | { onComplete?: () => void; onFailed?: (tabId: string | null) => void },
+      | {
+          onComplete?: () => void;
+          onFailed?: (
+            tabId: string | null,
+            failure?: {
+              retryable: boolean;
+              emailVerificationRequired?: boolean;
+            },
+          ) => void;
+        },
   },
   outputStatus: { current: "no_output" as string },
   toast: {
@@ -160,7 +169,10 @@ vi.mock("@/hooks/use-agent-generating", () => {
   return {
     useAgentGenerating: (options?: {
       onComplete?: () => void;
-      onFailed?: (tabId: string | null) => void;
+      onFailed?: (
+        tabId: string | null,
+        failure?: { retryable: boolean; emailVerificationRequired?: boolean },
+      ) => void;
     }) => {
       if (options?.onComplete) mocks.agentGenerating.current = options;
       return generation;
@@ -1253,6 +1265,34 @@ describe("a generation run that completes with nothing saved", () => {
       "designEditor.generationMayHaveStopped",
     );
     expect(mocks.toast.error).toHaveBeenCalledTimes(1);
+  });
+
+  it("names the unverified Builder email and keeps the prompt retryable when the run fails for that reason", async () => {
+    const { access } = await mountAccess(
+      { isSignedIn: true, isVisualEditSurface: false },
+      designData({}),
+    );
+    access().generationOutputReadyRef.current = false;
+    writePendingGeneration(DESIGN_ID, {
+      prompt: "Make a pricing page",
+      files: [],
+      ...RUN,
+      startedAt: Date.now(),
+    });
+    await act(async () => {
+      required(mocks.agentGenerating.current?.onFailed)("tab-run", {
+        retryable: true,
+        emailVerificationRequired: true,
+      });
+      await vi.advanceTimersByTimeAsync(0);
+    });
+
+    expect(access().generationIssue).toBe(
+      "designEditor.generationStoppedVerifyEmail",
+    );
+    expect(access().retryablePrompt).toMatchObject({
+      prompt: "Make a pricing page",
+    });
   });
 
   it("keeps an attachment-only turn retryable when the run fails", async () => {

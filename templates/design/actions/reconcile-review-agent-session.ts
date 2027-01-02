@@ -1,4 +1,5 @@
 import { defineAction, defineActionErrors } from "@agent-native/core/action";
+import { didDeploymentPayForRun } from "@agent-native/core/server";
 import { z } from "zod";
 
 import {
@@ -27,7 +28,7 @@ export default defineAction({
       .string()
       .max(500)
       .optional()
-      .describe("Accepted for diagnostics; not stored."),
+      .describe("Why the run ended. Sets the stored error code; not stored."),
     errorCode: z
       .enum(["engine_not_configured", "dispatch_failed"])
       .optional()
@@ -38,12 +39,17 @@ export default defineAction({
   outputSchema: z.object({ request: reviewAgentRequestSchema }),
   run: async (args) => {
     const email = requireRequesterEmail();
+    const { runId, terminalReason } = args;
     const row = await reconcileReviewAgentRun({
       requestId: args.requestId,
       phase: args.phase,
       status: args.status,
-      runId: args.runId,
+      runId,
       clientErrorCode: args.errorCode,
+      terminalReason,
+      deploymentPaid:
+        runId !== undefined &&
+        (await didDeploymentPayForRun({ runId, terminalReason })),
       requesterEmail: email,
     });
     return { request: serializeReviewAgentRequest(row, email) };

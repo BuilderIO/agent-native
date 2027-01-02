@@ -346,7 +346,7 @@ describe("formatChatErrorText", () => {
     const normalized = normalizeChatError(raw, "email_verification_required");
 
     expect(normalized.message).toBe(
-      "AI is paused until an email address in this workspace is verified. Check the inbox for the verification link, then retry.",
+      "AI is paused because no one in the connected Builder space has a verified email. Verify one in Builder, then retry. It can take a few minutes to update.",
     );
     expect(normalized.details).toBe(raw);
   });

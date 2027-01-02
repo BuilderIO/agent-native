@@ -741,7 +741,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerHtml": "提供商返回了 HTML 错误页面。",
   "errorMessages.providerNetwork": "无法连接模型提供商。请检查网络连接后重试。",
   "errorMessages.emailVerificationRequired":
-    "请在已连接的 AI 提供商账户或空间中验证一个符合条件的电子邮箱地址，然后重试。",
+    "由于已连接的 Builder 空间中没有人验证过电子邮箱，AI 已暂停。请在 Builder 中验证一个邮箱，然后重试。更新可能需要几分钟。",
   "errorMessages.providerRateLimit":
     "模型提供商目前正在限制此聊天的请求频率。请稍等片刻后重试。",
   "errorMessages.providerTransientRejection":
@@ -1251,11 +1251,7 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.continueUnavailable": "此运行已无法继续。发送消息以继续。",
   "errorMessages.invalidAttachmentNamed":
     "模型提供商无法读取 {{name}}。图片请使用更小的 PNG、JPEG、GIF 或 WebP；文档请使用支持的格式，或粘贴相关文本。如果这是一个 URL，请确认它可公开访问且尚未过期，然后重新附加。",
-  "recovery.resendVerificationEmail": "重新发送应用账户验证邮件",
-  "recovery.sendingVerificationEmail": "正在发送...",
-  "recovery.verificationEmailRequested":
-    "已请求发送验证邮件。请检查收件箱和垃圾邮件文件夹。",
-  "recovery.verificationEmailFailed": "无法请求发送验证邮件。请重试。",
+  "recovery.verifyInBuilder": "在 Builder 中验证",
   "recovery.retryWithoutAttachment": "不带附件重试",
   "recovery.retryAttachmentUnavailable":
     "此请求包含一个无法重试的文件。请在消息输入框中重新附加该文件，然后重试。",

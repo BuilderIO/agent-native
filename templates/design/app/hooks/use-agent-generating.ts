@@ -5,6 +5,7 @@ import {
 } from "@agent-native/core/client/agent-chat";
 import { agentNativePath } from "@agent-native/core/client/api-path";
 import { getHostChat } from "@agent-native/core/client/host-chat";
+import { EMAIL_VERIFICATION_TERMINAL_REASON } from "@shared/run-failure";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { sendToDesignAgentChat } from "@/lib/agent-chat";
@@ -54,6 +55,8 @@ export interface GenerationFailure {
   /** False when the server knows the same prompt would fail the same way. */
   retryable: boolean;
   setupRequired?: boolean;
+  /** Set only when the reader's own Builder connection was refused. */
+  emailVerificationRequired?: boolean;
 }
 
 const SETUP_REQUIRED_TERMINAL_REASONS = new Set([
@@ -395,6 +398,7 @@ export function useAgentGenerating(options: UseAgentGeneratingOptions = {}) {
             terminalReason?: unknown;
             awaitingRedispatch?: unknown;
             retryable?: unknown;
+            deploymentPaysForAi?: unknown;
           };
           if (
             typeof state.active !== "boolean" ||
@@ -671,6 +675,11 @@ export function useAgentGenerating(options: UseAgentGeneratingOptions = {}) {
                   ...(typeof state.terminalReason === "string" &&
                   SETUP_REQUIRED_TERMINAL_REASONS.has(state.terminalReason)
                     ? { setupRequired: true }
+                    : {}),
+                  ...(state.terminalReason ===
+                    EMAIL_VERIFICATION_TERMINAL_REASON &&
+                  state.deploymentPaysForAi !== true
+                    ? { emailVerificationRequired: true }
                     : {}),
                 });
               } else {

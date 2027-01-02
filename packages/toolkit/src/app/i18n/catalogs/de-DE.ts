@@ -996,13 +996,7 @@ const messages: ToolkitAgentChatTranslation = {
     "Dieser Lauf kann nicht mehr fortgesetzt werden. Sende eine Nachricht, um weiterzumachen.",
   "errorMessages.invalidAttachmentNamed":
     "Der Modellanbieter konnte {{name}} nicht lesen. Verwenden Sie für Bilder ein kleineres PNG, JPEG, GIF oder WebP; verwenden Sie für Dokumente ein unterstütztes Format oder fügen Sie den relevanten Text ein. Prüfen Sie bei einer URL, ob sie öffentlich zugänglich und noch gültig ist, und hängen Sie sie erneut an.",
-  "recovery.resendVerificationEmail":
-    "Bestätigungs-E-Mail für das App-Konto erneut senden",
-  "recovery.sendingVerificationEmail": "Wird gesendet...",
-  "recovery.verificationEmailRequested":
-    "Bestätigungs-E-Mail angefordert. Prüfe Posteingang und Spam-Ordner.",
-  "recovery.verificationEmailFailed":
-    "Bestätigungs-E-Mail konnte nicht angefordert werden. Bitte versuche es erneut.",
+  "recovery.verifyInBuilder": "In Builder verifizieren",
   "recovery.retryWithoutAttachment": "Ohne Anhang erneut versuchen",
   "recovery.retryAttachmentUnavailable":
     "Diese Anfrage enthielt eine Datei, die sich nicht erneut senden lässt. Füge sie im Nachrichtenfeld erneut hinzu und versuche es noch einmal.",
@@ -1568,7 +1562,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.providerNetwork":
     "Der Modellanbieter konnte nicht erreicht werden. Prüfe deine Verbindung und versuche es erneut.",
   "errorMessages.emailVerificationRequired":
-    "Verifiziere eine geeignete E-Mail-Adresse beim verbundenen KI-Anbieterkonto oder -Space und versuche es dann erneut.",
+    "KI ist pausiert, weil im verbundenen Builder-Space niemand eine verifizierte E-Mail-Adresse hat. Verifiziere eine in Builder und versuche es dann erneut. Die Aktualisierung kann einige Minuten dauern.",
   "errorMessages.providerRateLimit":
     "Der Modellanbieter begrenzt diesen Chat derzeit. Warte einen Moment und versuche es dann erneut.",
   "errorMessages.providerTransientRejection":
