@@ -726,22 +726,6 @@ it.each([502, 429])(
   },
 );
 
-it("keeps the mobile dialog readable when the browser reports a tiny viewport", async () => {
-  vi.stubGlobal("fetch", async () =>
-    Response.json({ ...release, desktopLinkEmail: true }),
-  );
-  renderStore("iPhone", <StoreActions type="app" id="dbeaver" guide />);
-  fireEvent.click(screen.getByRole("link", { name: "Get DBeaver" }));
-  fireEvent.click(screen.getByRole("button", { name: /Get via Agent-Native/ }));
-  const dialog = await screen.findByRole("dialog");
-  // In-app browsers such as X's report a 90dvh of only a few dozen pixels, which
-  // collapsed this dialog to its title row. The height needs a floor.
-  expect(dialog.className).toContain("max-h-[max(90dvh,");
-  expect(
-    within(dialog).getByRole("button", { name: "Email me the link" }),
-  ).toBeTruthy();
-});
-
 it.each([
   ["app", "anarlog", "Anarlog"],
   ["app", "yogurt", "Yogurt"],

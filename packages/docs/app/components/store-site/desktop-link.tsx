@@ -308,7 +308,7 @@ export function DesktopLinkDialog({
       >
         {label}
       </DialogTrigger>
-      <DialogContent className="builder-brand-tokens max-h-[max(90dvh,20rem)] overflow-y-auto rounded-2xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] px-6 pb-6 pt-10 text-[var(--b-text-primary)] shadow-xl">
+      <DialogContent className="builder-brand-tokens max-h-[90%] overflow-y-auto rounded-2xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] px-6 pb-6 pt-10 text-[var(--b-text-primary)] shadow-xl">
         <DialogClose
           className="absolute end-1 top-1 grid size-10 cursor-pointer place-items-center text-[var(--b-text-secondary)]"
           aria-label={t("search.close")}

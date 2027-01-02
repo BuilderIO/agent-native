@@ -644,7 +644,7 @@ export function StoreSetup(props: SetupProps) {
           trigger.current?.focus();
         }}
         className={
-          "builder-brand-tokens max-h-[max(90dvh,20rem)] overflow-y-auto rounded-2xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] text-[var(--b-text-primary)] shadow-xl" +
+          "builder-brand-tokens max-h-[90%] overflow-y-auto rounded-2xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] text-[var(--b-text-primary)] shadow-xl" +
           (props.publisher
             ? " max-w-[500px]! p-5 sm:p-7"
             : props.makeMod
