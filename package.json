@@ -298,7 +298,7 @@
     "parse5": "8.1.1",
     "prettier": "^3.10.3",
     "tsrs": "0.25.0-ts7.1.0-beta",
-    "tsx": "^4.20.3",
+    "tsx": "^4.23.16",
     "typescript": "catalog:",
     "typescript-7": "catalog:",
     "vitest": "catalog:",
