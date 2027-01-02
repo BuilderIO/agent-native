@@ -577,6 +577,26 @@ describe("useCollaborativeDoc connection registry", () => {
     expect(awarenessPosts(mock)).toHaveLength(before.length);
   });
 
+  it("clears its own presence during sign-out after the session is invalidated", async () => {
+    const { mock } = makeFetchMock();
+    vi.stubGlobal("fetch", mock);
+    recordSessionIdentity("ada@example.test");
+    const { result } = await mountPresence();
+    const before = awarenessPosts(mock);
+
+    recordSessionIdentity(null);
+    await act(async () => {
+      await runBeforeSignOutCleanups("ada@example.test");
+    });
+
+    expect(awarenessPosts(mock)).toHaveLength(before.length + 1);
+    expect(awarenessPosts(mock).at(-1)).toMatchObject({
+      clientId: result.ydoc!.clientID,
+      state: null,
+      keepalive: true,
+    });
+  });
+
   it.each([false, true])(
     "clears pagehide presence (persisted=%s) and cancels queued posts",
     async (persisted) => {

@@ -786,11 +786,11 @@ class CollabDocConnection {
     }
   }
 
-  async clearPresenceBeforeSignOut(): Promise<void> {
+  async clearPresenceBeforeSignOut(identity?: string | null): Promise<void> {
     if (this.disposed) return;
     this.signedOut = true;
     this.stopSync();
-    const clear = this.clearPresence();
+    const clear = this.clearPresence(identity);
     this.awareness.setLocalState(null);
     if (collabConnectionRegistry.get(this.registryKey) === this) {
       collabConnectionRegistry.delete(this.registryKey);
@@ -803,9 +803,11 @@ class CollabDocConnection {
     }
   }
 
-  private clearPresence(): Promise<Response> | null {
+  private clearPresence(identity?: string | null): Promise<Response> | null {
     cancelAwarenessPush(this.baseUrl, this.docId, this.ydoc.clientID);
-    if (this.tabLeftThisAccount()) return null;
+    const clearingOwnSignOut =
+      typeof identity === "string" && this.sessionIdentity === identity;
+    if (this.tabLeftThisAccount() && !clearingOwnSignOut) return null;
     if (!this.presenceClear && this.awareness.getLocalState()) {
       this.presenceClear = postAwarenessState(
         this.baseUrl,
@@ -2743,10 +2745,10 @@ registerBeforeSignOutCleanup(async () => {
   }
 });
 
-registerBeforeSignOutCleanup(async () => {
+registerBeforeSignOutCleanup(async (identity) => {
   const results = await Promise.allSettled(
     Array.from(new Set(collabConnectionRegistry.values()), (connection) =>
-      connection.clearPresenceBeforeSignOut(),
+      connection.clearPresenceBeforeSignOut(identity),
     ),
   );
   const failures = results.flatMap((result) =>
