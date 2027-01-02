@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, fail } from "@agent-native/core/action";
 import { z } from "zod";
 
 import { dispatchCreativeContextImportJob } from "../jobs/index.js";
@@ -20,7 +20,11 @@ export default defineAction({
   mcpTool: "search",
   run: async (args) => {
     const source = await getContextSource(args.sourceId);
-    if (!source) throw new Error("Context source not found or not accessible");
+    if (!source)
+      fail("Context source not found or not accessible", {
+        errorCode: "not_found",
+        statusCode: 404,
+      });
     const job = await createJob({
       sourceId: args.sourceId,
       kind: "import",

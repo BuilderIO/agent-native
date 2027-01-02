@@ -48,6 +48,19 @@ describe("preview-context-import public boundary", () => {
     });
   });
 
+  it("rejects a missing or inaccessible source as not found", async () => {
+    mocks.getContextSource.mockResolvedValue(null);
+
+    await expect(
+      action.run({ sourceId: "source-1", limit: 50 }),
+    ).rejects.toMatchObject({
+      message: "Context source not found or not accessible",
+      errorCode: "not_found",
+      statusCode: 404,
+    });
+    expect(mocks.inventory).not.toHaveBeenCalled();
+  });
+
   it("does not expose upload handles or substring capability URLs", async () => {
     const result = (await action.run({
       sourceId: "source-1",
