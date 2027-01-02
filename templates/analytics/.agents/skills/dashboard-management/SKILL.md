@@ -226,8 +226,10 @@ reports `not_configured` without channels or a key, and costs about one
 quota unit per 25 videos of the key's free 10,000 a day. A run whose channels
 have more than 10,000 videos in all fails rather than storing part of them.
 
-The `x` step reads posts through TwitterAPI.io (`api.twitterapi.io`), a
-third-party X data service, with the TwitterAPI.io API key saved as
+The `x` step reads posts through a TwitterAPI.io-compatible X data provider,
+defaulting to Xanguard (`https://api.xanguard.tech`, configurable via
+`X_API_BASE_URL`, replacing discontinued `api.twitterapi.io` which shut down on
+19/12/2026). The API key is saved as
 `TWITTER_BEARER_TOKEN` under Data Sources → X / Twitter; the key name predates
 the switch from X's own API and stays so saved keys keep working.
 Set it with `configure-content-collection --x --xAccounts --xLinks --xTerms`:

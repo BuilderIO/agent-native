@@ -1,7 +1,13 @@
 import { resolveCredential } from "./credentials";
 import { requireRequestCredentialContext } from "./credentials-context";
 
-const API_BASE = "https://api.twitterapi.io";
+export const DEFAULT_X_API_BASE_URL = "https://api.xanguard.tech";
+
+export function xApiBaseUrl(): string {
+  const configured = process.env.X_API_BASE_URL?.trim();
+  if (!configured) return DEFAULT_X_API_BASE_URL;
+  return configured.replace(/\/+$/, "");
+}
 export const X_POST_READ_USD = 0.00015;
 export const X_USER_READ_USD = 0.00018;
 export const X_TIMELINE_PAGE_SIZE = 20;
@@ -120,7 +126,7 @@ async function send(
   params: Record<string, string>,
   signal?: AbortSignal,
 ): Promise<Record<string, unknown>> {
-  const url = new URL(`${API_BASE}${path}`);
+  const url = new URL(`${xApiBaseUrl()}${path}`);
   for (const [name, value] of Object.entries(params)) {
     url.searchParams.set(name, value);
   }
