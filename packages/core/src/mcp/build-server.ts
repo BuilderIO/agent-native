@@ -214,6 +214,7 @@ import {
   mcpResponseOutputCheck,
   type McpResponseOutputCheck,
 } from "./output-contract.js";
+import { withMcpProgress, type McpProgressUpdate } from "./progress.js";
 import {
   pauseScriptRun,
   resumeScriptRun,
@@ -1494,9 +1495,9 @@ function explicitlyRequestsFullMcpCatalog(
 ): boolean {
   // Full catalog is a deliberate, rare opt-in — NEVER a default, and NEVER
   // inferred from the client name / user-agent. It is reached only by an
-  // explicit deployment env or a token minted with
-  // `agent-native connect --full-catalog` (which embeds `catalog_scope: "full"`,
-  // surfaced here as requestMeta.fullCatalog). Dumping ~105 tool schemas
+  // explicit deployment env, the `X-Agent-Native-MCP-Full-Catalog` header, or a
+  // token minted with `agent-native connect --full-catalog` (which embeds
+  // `catalog_scope: "full"`); the last two set requestMeta.fullCatalog. Dumping ~105 tool schemas
   // (100k+ tokens) into a context window just because a client called itself
   // "code"/"cursor"/"codex" was a recurring footgun. Everything else gets the
   // connector/compact catalog plus `tool-search`, which keeps every tool
@@ -3901,18 +3902,15 @@ export async function createMCPServerForRequest(
     advertisable,
     inputSchema: advertisedInputSchema,
   } = advertisedInputSchemas(actions);
-  const scopeVisibleActions = Object.fromEntries(
-    Object.entries(actions).filter(([, entry]) =>
-      isActionVisibleForOAuthScope(entry, effectiveIdentity?.oauthScopes),
-    ),
-  );
   const orgIdPromise = resolveMcpIdentityOrgId(effectiveIdentity);
   const orgId = await orgIdPromise;
   const verifiedServiceIdentity = verifiedServiceIdentityForRequest(
     effectiveIdentity,
     orgId,
   );
-  const visibleActions = await runWithRequestContext(
+  // Not scope-filtered yet: a full-catalog call outside its scope gets the
+  // scope refusal, not "unknown tool".
+  const availableActions = await runWithRequestContext(
     {
       userEmail: effectiveIdentity?.userEmail,
       orgId,
@@ -3925,11 +3923,18 @@ export async function createMCPServerForRequest(
         : {}),
     },
     () =>
-      filterActionsAvailableForDiscovery(scopeVisibleActions, {
+      filterActionsAvailableForDiscovery(actions, {
         caller: "mcp",
-        userEmail: effectiveIdentity?.userEmail,
+        ...(effectiveIdentity?.userEmail
+          ? { userEmail: effectiveIdentity.userEmail }
+          : {}),
         orgId: orgId ?? null,
       }),
+  );
+  const visibleActions = Object.fromEntries(
+    Object.entries(availableActions).filter(([, entry]) =>
+      isActionVisibleForOAuthScope(entry, effectiveIdentity?.oauthScopes),
+    ),
   );
   const scriptCatalogOffered =
     !directoryCatalog && mcpScriptCatalogOfferedToOrg(orgId);
@@ -3981,7 +3986,7 @@ export async function createMCPServerForRequest(
           ),
         )
       : entries;
-  const fullCatalogActions = honorsAskAppOnly(actions);
+  const fullCatalogActions = honorsAskAppOnly(availableActions);
   const preserveCompactActions =
     config.connectorCatalog === undefined && !automaticConnectorPolicyActive;
   const advertisedActionsBeforeToolSearchScope = appCatalog
@@ -5124,6 +5129,7 @@ export async function createMCPServerForRequest(
       : undefined;
     const runScript = (
       writes: ReturnType<typeof writesFor>,
+      reportProgress: ((update: McpProgressUpdate) => void) | undefined,
       resume?: McpScriptResume,
     ) =>
       runMcpScript({
@@ -5150,7 +5156,12 @@ export async function createMCPServerForRequest(
               name: action,
               args: callArgs,
               callable: catalog.actions,
-              actionRunContext: { ...attribution, runId, ...write?.runContext },
+              actionRunContext: {
+                ...attribution,
+                runId,
+                ...write?.runContext,
+                ...(reportProgress ? { reportProgress } : {}),
+              },
               ...(write ? { prepared: write.prepared } : {}),
               ...(approved ? { scriptApproval: approved } : {}),
             });
@@ -5167,9 +5178,10 @@ export async function createMCPServerForRequest(
             ...attribution,
           }),
       });
-    let payload =
+    // Started before a resume's approval rechecks, which can be slow too.
+    let payload = await withMcpProgress(ctx, (reportProgress) =>
       resumed && approvalCaller
-        ? await resumeScriptRun({
+        ? resumeScriptRun({
             requestState: resumed,
             reply: inputResponse(
               ctx.mcpReq.inputResponses,
@@ -5196,9 +5208,11 @@ export async function createMCPServerForRequest(
               Object.hasOwn(catalog.actions, action)
                 ? catalog.actions[action]
                 : undefined,
-            run: (resume, restore) => runScript(writesFor(restore), resume),
+            run: (resume, restore) =>
+              runScript(writesFor(restore), reportProgress, resume),
           })
-        : await runScript(writesFor());
+        : runScript(writesFor(), reportProgress),
+    );
     if (payload.paused && approvalCaller) {
       const paused = await pauseScriptRun({
         payload,

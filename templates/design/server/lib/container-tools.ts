@@ -38,12 +38,15 @@ function deployHost(): string | null {
   return url && URL.canParse(url) ? new URL(url).host : null;
 }
 
-export function isContainerToolsEnabled(): Promise<boolean> {
+/** A flag-service failure reads as off; only a missing LaunchDarkly peer dependency throws. Also the actions' `agentDiscoveryAvailable`, so one shared predicate checks the flag once per tool list. */
+export function isContainerToolsEnabled(
+  ctx?: Pick<ActionRunContext, "userEmail" | "orgId">,
+): Promise<boolean> {
   return isLaunchDarklyFlagEnabled(
     CONTAINER_TOOLS_FLAG_KEY,
     {
-      userEmail: getRequestUserEmail() ?? null,
-      orgId: getRequestOrgId() ?? null,
+      userEmail: ctx?.userEmail ?? getRequestUserEmail() ?? null,
+      orgId: ctx?.orgId ?? getRequestOrgId() ?? null,
       deployHost: deployHost(),
     },
     false,
@@ -60,6 +63,8 @@ export const toolResultSchema = z.object({
 
 const BUSY_RETRY_MS = 3_000;
 const BUSY_DEADLINE_MS = 3 * 60_000;
+// Direct MCP calls carry no turn or run id, so a quiet gap ends their session; matches the socket's own idle close.
+const TURNLESS_IDLE_MS = 5 * 60_000;
 
 interface TurnSocket {
   turn: string;
@@ -68,10 +73,21 @@ interface TurnSocket {
   ready: Promise<string>;
   // Held until a call succeeds, so a failed first call does not lose them.
   instructions?: string | undefined;
+  activeCalls: number;
+  // A commit waits for these, so an edit sent just before it lands in the commit.
+  pendingCalls: Set<Promise<unknown>>;
+  lastUsedAt: number;
+  retired?: boolean;
 }
 
-// One socket per user and design, replaced each turn so each turn's first call takes the branch lock with `context`.
+// One socket per user and design, replaced each session so its first call takes the branch lock with `context`.
 const sockets = new Map<string, TurnSocket>();
+
+// Closing rejects a socket's pending calls, so a busy session closes when its last call ends.
+function retire(entry: TurnSocket) {
+  entry.retired = true;
+  if (entry.activeCalls === 0) entry.socket.close();
+}
 
 async function loadProjectContext(socket: FusionToolSocket): Promise<string> {
   const deadline = Date.now() + BUSY_DEADLINE_MS;
@@ -126,8 +142,10 @@ async function requireBranch(designId: string) {
 }
 
 /**
- * Calls a dev-tools method in the design's branch container. The turn's first
+ * Calls a dev-tools method in the design's branch container. A session's first
  * call also returns the project's own instructions (AGENTS.md, rules, skills).
+ * A session is one in-app agent turn or one MCP run-script; direct MCP calls
+ * share one until they go idle. A commit or a branch change also ends it.
  */
 export async function callContainerTool<T extends z.ZodType>(
   designId: string,
@@ -135,41 +153,82 @@ export async function callContainerTool<T extends z.ZodType>(
   params: Record<string, unknown>,
   resultSchema: T,
   ctx: ActionRunContext | undefined,
-): Promise<{ result: z.output<T>; projectInstructions?: string }> {
+  options: { afterPendingCalls?: boolean } = {},
+): Promise<{
+  result: z.output<T>;
+  projectInstructions?: string;
+  endSession: () => void;
+}> {
   const { app, key } = await requireBranch(designId);
   const turn = ctx?.turnId ?? ctx?.runId ?? "";
   let entry = sockets.get(key);
-  if (!entry || entry.turn !== turn || entry.branchName !== app.branchName) {
-    entry?.socket.close();
+  const idle =
+    turn === "" &&
+    entry?.activeCalls === 0 &&
+    Date.now() - entry.lastUsedAt > TURNLESS_IDLE_MS;
+  const open =
+    !entry ||
+    idle ||
+    entry.turn !== turn ||
+    entry.branchName !== app.branchName;
+  if (!entry || open) {
+    if (entry) retire(entry);
     const socket = openFusionToolSocket({
       projectId: app.projectId,
       branchName: app.branchName,
     });
-    const created: TurnSocket = {
+    entry = {
       turn,
       branchName: app.branchName,
       socket,
       ready: loadProjectContext(socket),
+      activeCalls: 0,
+      pendingCalls: new Set(),
+      lastUsedAt: Date.now(),
     };
-    sockets.set(key, created);
-    entry = created;
-    try {
-      created.instructions = await created.ready;
-    } catch (error) {
-      socket.close();
-      if (sockets.get(key) === created) sockets.delete(key);
-      throw error;
-    }
-  } else {
-    await entry.ready;
+    sockets.set(key, entry);
   }
-  const result = resultSchema.parse(await entry.socket.call(method, [params]));
-  const projectInstructions = entry.instructions;
-  entry.instructions = undefined;
-  return {
-    result,
-    ...(projectInstructions ? { projectInstructions } : {}),
-  };
+  const current = entry;
+  current.activeCalls += 1;
+  try {
+    if (open) {
+      try {
+        current.instructions = await current.ready;
+      } catch (error) {
+        current.socket.close();
+        if (sockets.get(key) === current) sockets.delete(key);
+        throw error;
+      }
+    } else {
+      await current.ready;
+    }
+    if (options.afterPendingCalls) {
+      await Promise.allSettled([...current.pendingCalls]);
+    }
+    const call = current.socket.call(method, [params]);
+    current.pendingCalls.add(call);
+    let raw: unknown;
+    try {
+      raw = await call;
+    } finally {
+      current.pendingCalls.delete(call);
+    }
+    const result = resultSchema.parse(raw);
+    const projectInstructions = current.instructions;
+    current.instructions = undefined;
+    return {
+      result,
+      ...(projectInstructions ? { projectInstructions } : {}),
+      endSession: () => {
+        if (sockets.get(key) === current) sockets.delete(key);
+        retire(current);
+      },
+    };
+  } finally {
+    current.activeCalls -= 1;
+    current.lastUsedAt = Date.now();
+    if (current.retired) retire(current);
+  }
 }
 
 const commitResultSchema = z.discriminatedUnion("status", [
@@ -184,18 +243,17 @@ export async function commitContainerTurn(
   summary: string,
   ctx: ActionRunContext | undefined,
 ) {
-  const { result } = await callContainerTool(
+  const { result, endSession } = await callContainerTool(
     designId,
     "commit",
     { summary },
     commitResultSchema,
     ctx,
+    { afterPendingCalls: true },
   );
   if (result.status !== "failed") {
     await markRunFinished(designId);
-    const { key } = await requireBranch(designId);
-    sockets.get(key)?.socket.close();
-    sockets.delete(key);
+    endSession();
   }
   return result;
 }

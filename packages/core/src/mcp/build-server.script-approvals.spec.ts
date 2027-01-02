@@ -24,6 +24,7 @@ import {
   type MCPConfig,
 } from "./build-server.js";
 import { handleMcpFetchRequest } from "./framework-fetch-handler.js";
+import { MCP_PROGRESS_HEARTBEAT_MS } from "./progress.js";
 import { ensureScriptApprovalTables } from "./script-approval-store.js";
 import { ensureScriptLedgerTables } from "./script-ledger.js";
 
@@ -86,6 +87,7 @@ vi.mock("../server/better-auth-instance.js", async (importOriginal) => ({
   findBetterAuthUserIdForEmail: async () => undefined,
 }));
 
+let onRecheck: (() => void) | undefined;
 const owners = new Map<string, string>();
 const receipts = new Set<string>();
 const notes = new Set<string>();
@@ -127,8 +129,13 @@ function app(): MCPConfig {
             return [{ key: row.key, label: row.key, revision: "1" }];
           },
         },
-        recheck: async (noted: readonly McpScriptReadNote[]) =>
-          noted.map((note) => ({ key: note.key, revision: note.revision })),
+        recheck: async (noted: readonly McpScriptReadNote[]) => {
+          onRecheck?.();
+          return noted.map((note) => ({
+            key: note.key,
+            revision: note.revision,
+          }));
+        },
       },
     },
     run: async (args) => {
@@ -435,6 +442,34 @@ describe("script approvals over MCP", () => {
         ],
       },
     ]);
+  });
+
+  it("sends progress while a resumed run rechecks what it read", async () => {
+    vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] });
+    onRecheck = () => vi.advanceTimersByTime(MCP_PROGRESS_HEARTBEAT_MS);
+    try {
+      const client = await clientFor({
+        answer: () => ({ action: "accept", content: { change_01: "approve" } }),
+      });
+      const events: string[] = [];
+      await client
+        .callTool(
+          {
+            name: "run-script",
+            arguments: {
+              code: `const row = await api.getRow({ key: "a" });
+                return await api.setOwner({ key: row.key, owner: "Grace" });`,
+            },
+          },
+          { onprogress: ({ message }) => events.push(`progress:${message}`) },
+        )
+        .then(() => events.push("result"));
+      expect(events).toEqual(["progress:still running", "result"]);
+      expect(owners.get("a")).toBe("Grace");
+    } finally {
+      onRecheck = undefined;
+      vi.useRealTimers();
+    }
   });
 
   it("closes an answer that reaches a rebuilt server after script writes go off or the org leaves the list, listing the earlier write", async () => {

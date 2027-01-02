@@ -2,6 +2,7 @@ import { defineAction } from "@agent-native/core/action";
 import { z } from "zod";
 
 import {
+  isContainerToolsEnabled,
   runContainerTool,
   toolResultSchema,
 } from "../server/lib/container-tools.js";
@@ -14,7 +15,7 @@ const logsResultSchema = toolResultSchema.extend({
 
 export default defineAction({
   description:
-    "Read the dev server's recent output in a Builder app design's branch container, with its state. Pass the returned cursor to read only newer lines.",
+    "Read the dev server's recent output and state from the container of the Builder app behind a Design (designId). Pass the returned cursor to read only newer lines.",
   schema: z.object({
     designId: z.string().describe("Design project ID backed by a Builder app."),
     stream: z.string().optional(),
@@ -23,7 +24,8 @@ export default defineAction({
   }),
   readOnly: true,
   http: false,
-  mcpTool: false,
+  mcpTool: true,
+  agentDiscoveryAvailable: isContainerToolsEnabled,
   outputSchema: z.object({
     output: z.string(),
     projectInstructions: z.string().optional(),

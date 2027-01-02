@@ -96,6 +96,19 @@ const mocks = vi.hoisted(() => {
   };
 });
 
+const containerTools = vi.hoisted(() => ({
+  enabled: false,
+  studioOwner: null as { email: string } | null,
+}));
+
+vi.mock("../server/lib/container-tools.js", () => ({
+  isContainerToolsEnabled: async () => containerTools.enabled,
+}));
+
+vi.mock("../server/lib/an-studio.js", () => ({
+  getAnStudioOwner: async () => containerTools.studioOwner,
+}));
+
 vi.mock("@agent-native/core/action", () => ({
   defineAction: (config: unknown) => config,
   fail: (message: string, options: Record<string, unknown> = {}) => {
@@ -158,6 +171,8 @@ const publisherId = "11111111-1111-4111-8111-111111111111";
 
 describe("visual-edit pending handoff", () => {
   beforeEach(() => {
+    containerTools.enabled = false;
+    containerTools.studioOwner = null;
     mocks.isSameOrigin.mockReset();
     mocks.assertAccess.mockReset();
     mocks.assertAccess.mockImplementation(async () => {
@@ -812,6 +827,38 @@ describe("visual-edit pending handoff", () => {
         'acknowledge-visual-edit-pending with { designId: "design_public", revision: 5 }',
       );
       expect(next).not.toContain("Move the CTA");
+    });
+
+    it.each(["ready", "suggested"] as const)(
+      "points a %s handoff at the container tools when the caller has them",
+      async (status) => {
+        containerTools.enabled = true;
+        mocks.designSelectChain.limit.mockResolvedValueOnce([
+          { data: fusionData },
+        ]);
+        mocks.selectChain.limit.mockResolvedValueOnce([pendingRow(status)]);
+        const { next } = await getPendingAction.run({
+          designId: "design_public",
+        });
+        expect(next).toContain(
+          'container-commit { designId: "design_public", summary, visualEditRevision: 5 }',
+        );
+        expect(next).not.toContain("send-builder-message");
+      },
+    );
+
+    it("keeps a Studio-owned design on send-builder-message", async () => {
+      containerTools.enabled = true;
+      containerTools.studioOwner = { email: "owner@example.com" };
+      mocks.designSelectChain.limit.mockResolvedValueOnce([
+        { data: fusionData },
+      ]);
+      mocks.selectChain.limit.mockResolvedValueOnce([pendingRow("ready")]);
+      const { next } = await getPendingAction.run({
+        designId: "design_public",
+      });
+      expect(next).toContain("send-builder-message");
+      expect(next).not.toContain("container-commit");
     });
 
     it("leaves a non-fusion ready handoff on the source-apply path", async () => {

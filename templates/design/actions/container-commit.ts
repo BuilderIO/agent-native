@@ -1,12 +1,15 @@
 import { defineAction } from "@agent-native/core/action";
 import { z } from "zod";
 
-import { commitContainerTurn } from "../server/lib/container-tools.js";
+import {
+  commitContainerTurn,
+  isContainerToolsEnabled,
+} from "../server/lib/container-tools.js";
 import { settleVisualEditHandoff } from "./send-builder-message.js";
 
 export default defineAction({
   description:
-    "Commit and push this turn's changes to a Builder app design's branch and reload its screens. Call it once at the end of every turn that touched the container. If it reports failed, fix the reason and call it again.",
+    "Commit and push your changes to the branch of the Builder app behind a Design (designId), and reload its screens. Call it once when you finish; without it container changes are not saved. If it reports failed, fix the reason and call it again. Never git push yourself.",
   schema: z.object({
     designId: z.string().describe("Design project ID backed by a Builder app."),
     summary: z.string().min(1).describe("One line describing the change."),
@@ -20,7 +23,8 @@ export default defineAction({
       ),
   }),
   http: false,
-  mcpTool: false,
+  mcpTool: true,
+  agentDiscoveryAvailable: isContainerToolsEnabled,
   outputSchema: z.object({
     status: z.enum(["committed", "nothing_to_commit", "failed"]),
     sha: z.string().optional(),

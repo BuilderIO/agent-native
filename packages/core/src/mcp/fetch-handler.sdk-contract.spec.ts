@@ -2,6 +2,7 @@ import { McpServer } from "@modelcontextprotocol/server";
 import { describe, expect, it, vi } from "vitest";
 
 import { handleMcpFetchRequest } from "./fetch-handler.js";
+import { withMcpProgress } from "./progress.js";
 
 const MODERN_VERSION = "2026-07-28";
 const LEGACY_VERSION = "2025-06-18";
@@ -240,4 +241,94 @@ describe("handleMcpFetchRequest with real MCP SDK 2.4.0", () => {
       expect(createServer).not.toHaveBeenCalled();
     },
   );
+});
+
+describe("handleMcpFetchRequest progress streaming", () => {
+  function createSlowServer(release: Promise<void>) {
+    const server = new McpServer({
+      name: "agent-native-test",
+      version: "1.0.0",
+    });
+    server.registerTool("slow_tool", { description: "Slow" }, async (ctx) =>
+      withMcpProgress(ctx as never, async (reportProgress) => {
+        reportProgress?.({ message: "starting" });
+        await release;
+        return { content: [{ type: "text" as const, text: "finished" }] };
+      }),
+    );
+    return server;
+  }
+
+  async function callSlowTool(progressToken: string | undefined) {
+    const release = Promise.resolve();
+    const request = new Request("https://example.com/mcp", {
+      method: "POST",
+      headers: {
+        accept: "application/json, text/event-stream",
+        "content-type": "application/json",
+        "mcp-protocol-version": MODERN_VERSION,
+        "mcp-method": "tools/call",
+        "mcp-name": "slow_tool",
+      },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 20,
+        method: "tools/call",
+        params: {
+          name: "slow_tool",
+          arguments: {},
+          _meta: {
+            ...modernEnvelopeMeta(),
+            ...(progressToken ? { progressToken } : {}),
+          },
+        },
+      }),
+    });
+    const response = await handleMcpFetchRequest(request, {
+      createServer: () => createSlowServer(release),
+    });
+    const raw = await response.text();
+    const isSse = (response.headers.get("content-type") ?? "").includes(
+      "text/event-stream",
+    );
+    const payloads = isSse
+      ? raw
+          .split(/\r?\n/)
+          .filter((line) => line.startsWith("data:"))
+          .map((line) => line.slice("data:".length).trim())
+      : [raw];
+    const frames = payloads.map(
+      (payload) =>
+        JSON.parse(payload) as {
+          method?: string;
+          params?: { progressToken?: string; message?: string };
+          result?: unknown;
+        },
+    );
+    return { response, frames };
+  }
+
+  it("streams a notifications/progress frame before the result when the call carries a progressToken", async () => {
+    const { response, frames } = await callSlowTool("tok-1");
+    expect(response.headers.get("content-type")).toContain("text/event-stream");
+    const progressAt = frames.findIndex(
+      (f) => f.method === "notifications/progress",
+    );
+    const resultAt = frames.findIndex((f) => f.result !== undefined);
+    expect(progressAt).toBeGreaterThanOrEqual(0);
+    expect(resultAt).toBeGreaterThan(progressAt);
+    expect(frames[progressAt]?.params).toMatchObject({
+      progressToken: "tok-1",
+      message: "starting",
+    });
+  });
+
+  it("sends no progress frame without a progressToken", async () => {
+    const { response, frames } = await callSlowTool(undefined);
+    expect(response.headers.get("content-type")).toContain("application/json");
+    expect(frames.some((f) => f.method === "notifications/progress")).toBe(
+      false,
+    );
+    expect(frames.some((f) => f.result !== undefined)).toBe(true);
+  });
 });

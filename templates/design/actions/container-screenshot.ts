@@ -4,6 +4,7 @@ import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { z } from "zod";
 
 import {
+  isContainerToolsEnabled,
   runContainerTool,
   toolResultSchema,
 } from "../server/lib/container-tools.js";
@@ -21,7 +22,7 @@ const screenshotResultSchema = toolResultSchema.extend({
 
 export default defineAction({
   description:
-    "Screenshot a page of a Builder app design's running dev server in its branch container, at one or more widths, to check a change.",
+    "Screenshot a route of the running Builder app behind a Design (designId), at one or more widths, to check a change. path is an app route such as /settings.",
   schema: z.object({
     designId: z.string().describe("Design project ID backed by a Builder app."),
     path: z.string().default("/").describe("App route, like / or /settings."),
@@ -29,7 +30,8 @@ export default defineAction({
   }),
   readOnly: true,
   http: false,
-  mcpTool: false,
+  mcpTool: true,
+  agentDiscoveryAvailable: isContainerToolsEnabled,
   outputSchema: z.object({
     output: z.string(),
     projectInstructions: z.string().optional(),

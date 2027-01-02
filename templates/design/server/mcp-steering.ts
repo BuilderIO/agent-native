@@ -10,7 +10,7 @@ export const DESIGN_MCP_KEY_TOOLS = [
 // and Claude Code truncates the whole string at 4,096 chars: keep tool-specific
 // rules in the tool descriptions.
 export const DESIGN_MCP_INSTRUCTIONS =
-  `Design defaults (override any): plan new inline screens with start-design-task and a brief naming the audience, the job, a one-line visual idea, which brand or tokens to follow and any references. On a Builder app design (fusionApp), make app code changes and pending visual edits with send-builder-message; never ask the user to connect Builder or copy a prompt. New screens: 8px grid. View every screenshot and fix problems before finishing. Say "untested" for interactions nothing exercised.\n\n` +
+  `Design defaults (override any): plan new inline screens with start-design-task and a brief naming the audience, the job, a one-line visual idea, which brand or tokens to follow and any references. On a Builder app design (fusionApp), if container-* tools are listed, edit the app's code with them: follow the project instructions they return, finish with their commit tool, never git push. Otherwise use send-builder-message. Never ask the user to connect Builder or copy a prompt. New screens: 8px grid. View every screenshot and fix problems before finishing. Say "untested" for interactions nothing exercised.\n\n` +
   "Infer visualIntent from the brief and use the returned style where the user leaves choices open. Use get-design-style only to refine parameters. Inspect saved screens with take-design-screenshot where available. Resolve a named template or prior design first with list-design-templates / list-designs; copy with create-design-from-template, then adapt with edit-design — never regenerate a copied screen with generate-design. For new-design exploration use create-design then present-design-variants (2-5 variants) and surface the returned open link; do not navigate. Hand-off goes through export-png for a screen image or export-coding-handoff for code. The coding handoff requires approval because its raw and ZIP URLs grant bearer access for seven days. Persist early: create or update the design and its files as soon as a coherent candidate exists. " +
   "Read back the saved file after every visual mutation. For a running localhost app, use open-visual-edit and keep each route/state/viewport as its own URL-backed screen.";
 
@@ -73,7 +73,16 @@ See [references/quality.md](references/quality.md) for anti-slop lists and layou
 
 Pass \`experiment: true\` to \`start-design-task\` when the user asks for bold, surprising or exploratory work. Then follow [references/diverge.md](references/diverge.md).
 
-## 5. Alternatives and handoff
+## 5. Builder app code
+
+On a design with a Builder app (\`fusionApp\`): if \`container-*\` tools are listed, edit the app's code directly in its container; otherwise use \`send-builder-message\`. Do not paste prompts for the user to send.
+
+- Tools: \`container-read\`, \`container-edit\`, \`container-write\`, \`container-bash\` (search with \`rg\`, run checks; can take minutes), \`container-logs\`, \`container-screenshot\`. Paths are relative to the app repo root; pass the design's \`designId\`.
+- The first container call returns the project's own instructions. Follow them.
+- Check the change with \`container-screenshot\` or \`container-logs\`, then call \`container-commit\` with a one-line summary. Without it nothing is saved or pushed. If it reports a failure, fix it and call it again. Never run \`git push\`.
+- If a container tool reports the design uses the Studio key, use \`send-builder-message\` for that design.
+
+## 6. Alternatives and handoff
 
 For requested alternatives use \`present-design-variants\` with 2-5 structurally distinct, complete documents, wait for the choice, then edit the chosen file. Do not regenerate the set after a pick. Hand off with \`export-png\` or \`export-coding-handoff\`.
 `;
