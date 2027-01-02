@@ -29,7 +29,7 @@ function createMockDb() {
             (row) =>
               row.owner_email === args[7] &&
               row.owner_scope === args[8] &&
-              row.idempotency_key === args[9],
+              row.idempotency_key === args[10],
           );
           if (existing) return { rows: [], rowsAffected: 0 };
         }
@@ -44,9 +44,10 @@ function createMockDb() {
           metadata: args[6],
           owner_email: args[7],
           owner_scope: args[8],
-          idempotency_key: args[9],
-          created_at: args[10],
-          updated_at: args[11],
+          agent_id: args[9],
+          idempotency_key: args[10],
+          created_at: args[11],
+          updated_at: args[12],
         };
         tables["a2a_tasks"].push(row);
         return { rows: [], rowsAffected: 1 };
@@ -402,9 +403,10 @@ describe("task-store (SQL)", () => {
           metadata: args[6],
           owner_email: args[7],
           owner_scope: args[8],
-          idempotency_key: args[9],
-          created_at: args[10],
-          updated_at: args[11],
+          agent_id: args[9],
+          idempotency_key: args[10],
+          created_at: args[11],
+          updated_at: args[12],
         });
       };
 

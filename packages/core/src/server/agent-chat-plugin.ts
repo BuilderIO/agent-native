@@ -44,6 +44,7 @@ import {
   createA2AApproval,
   a2aTaskLeaseThreadId,
   A2A_TASK_CLAIM_LOST_ERROR_CODE,
+  getA2AConversationHistory,
   updateTaskStatusMessage,
 } from "../a2a/task-store.js";
 import type {
@@ -2805,7 +2806,7 @@ export function createAgentChatPlugin(
           ),
         );
       const localA2AConfig: import("../a2a/types.js").A2AConfig = {
-        appId: options?.appId,
+        appId: runtimeAppId ?? appProfileAppId,
         name: options?.appId
           ? options.appId.charAt(0).toUpperCase() + options.appId.slice(1)
           : "Agent",
@@ -3276,9 +3277,58 @@ export function createAgentChatPlugin(
             }
           }
 
+          const priorA2ATasks = await getA2AConversationHistory(
+            context.taskId,
+            localA2AConfig.appId ?? localA2AConfig.name,
+          );
+          const priorA2AMessages = priorA2ATasks
+            .reverse()
+            .flatMap((taskHistory) =>
+              taskHistory.flatMap((priorMessage) => {
+                const text = priorMessage.parts
+                  .filter(
+                    (part): part is Extract<typeof part, { type: "text" }> =>
+                      part.type === "text",
+                  )
+                  .map((part) => part.text)
+                  .join("\n")
+                  .slice(-32_000);
+                if (!text.trim()) return [];
+                return [
+                  {
+                    role:
+                      priorMessage.role === "agent"
+                        ? ("assistant" as const)
+                        : ("user" as const),
+                    content: [{ type: "text" as const, text }],
+                  },
+                ];
+              }),
+            )
+            .slice(-12);
+          let priorTextChars = priorA2AMessages.reduce(
+            (sum, message) =>
+              sum +
+              message.content.reduce(
+                (contentSum, part) =>
+                  contentSum + (part.type === "text" ? part.text.length : 0),
+                0,
+              ),
+            0,
+          );
+          while (priorA2AMessages.length > 1 && priorTextChars > 32_000) {
+            const removed = priorA2AMessages.shift()!;
+            priorTextChars -= removed.content.reduce(
+              (sum, part) =>
+                sum + (part.type === "text" ? part.text.length : 0),
+              0,
+            );
+          }
+
           // Precise current time rides the user message (not the cached
           // system-prompt prefix) — same pattern as the interactive handler.
           const a2aMessages: EngineMessage[] = [
+            ...priorA2AMessages,
             {
               role: "user",
               content: buildUserContentWithAttachments({
