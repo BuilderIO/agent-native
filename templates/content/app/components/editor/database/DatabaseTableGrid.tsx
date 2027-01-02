@@ -39,6 +39,7 @@ export function DatabaseTableGrid({
   actions,
   actionWidth = 36,
   sizedToColumns = false,
+  positionedCells = false,
   ...props
 }: HTMLAttributes<HTMLElement> & {
   ref?: Ref<HTMLElement>;
@@ -54,6 +55,7 @@ export function DatabaseTableGrid({
   actions?: ReactNode;
   actionWidth?: number;
   sizedToColumns?: boolean;
+  positionedCells?: boolean;
 }) {
   const Cell = as === "button" ? "span" : "div";
   const order = databaseTableColumnIds(
@@ -120,6 +122,7 @@ export function DatabaseTableGrid({
           className={cn(
             "grid min-w-0 items-center border-r border-border/35",
             frozen && "sticky z-10 bg-inherit",
+            positionedCells && !frozen && "relative",
             freezeBoundary && "border-r border-border/60",
           )}
           style={frozen ? { insetInlineStart: left } : undefined}

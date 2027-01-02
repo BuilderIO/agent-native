@@ -122,6 +122,7 @@ describe("Content settings route", () => {
       "content.rules",
       "content.sub-items",
       "content.dependencies",
+      "content.keyboard-editing",
       "content.save-check",
       "content.slash.advanced-code",
       "content.slash.layouts",

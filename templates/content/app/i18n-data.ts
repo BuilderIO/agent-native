@@ -39,6 +39,13 @@ const databaseMessages = {
   failedToTurnOnSubItems: "Couldn’t turn on sub-items",
   searchForAParent: "Search for a parent",
   removeParent: "Remove parent",
+  keyboardCellLabel: "{{column}}: {{value}}",
+  keyboardCellEmpty: "Empty",
+  keyboardCellHint:
+    "Press Enter or type to change it, or {{open}} to open the page.",
+  keyboardCellReadOnlyHint: "Press {{open}} to open the page.",
+  keyboardSteppedOut:
+    "Rows. Press an arrow key to go back to the cells, or Tab to leave the table.",
   dependencies: "Dependencies",
   dependenciesBlockedByColumnName: "Blocked by",
   dependenciesBlockingColumnName: "Blocking",
@@ -1749,6 +1756,9 @@ const enUS = {
     labDependencies: "Dependencies",
     labDependenciesDescription:
       "Give a collection Blocked by and Blocking columns, so a row can say which rows it waits on.",
+    labKeyboardEditing: "Keyboard editing",
+    labKeyboardEditingDescription:
+      "Move through a collection's tables with the arrow keys, and change a cell by pressing Enter or just typing.",
     labSaveCheck: "Page saving check",
     labSaveCheckDescription:
       "Compare what Content saves as you type with what its new way of saving would save. Your pages save as usual, and the results never include your writing.",

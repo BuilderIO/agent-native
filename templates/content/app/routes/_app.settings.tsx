@@ -13,6 +13,7 @@ import {
 import {
   CONTENT_CREATIVE_CONTEXT,
   CONTENT_DEPENDENCIES,
+  CONTENT_KEYBOARD_EDITING,
   CONTENT_LABS,
   CONTENT_RULES,
   CONTENT_SAVE_CHECK,
@@ -107,14 +108,21 @@ export default function SettingsRoute() {
                               "settings.labDependenciesDescription",
                             ),
                           }
-                        : lab.key === CONTENT_SAVE_CHECK.key
+                        : lab.key === CONTENT_KEYBOARD_EDITING.key
                           ? {
-                              displayName: t("settings.labSaveCheck"),
+                              displayName: t("settings.labKeyboardEditing"),
                               description: t(
-                                "settings.labSaveCheckDescription",
+                                "settings.labKeyboardEditingDescription",
                               ),
                             }
-                          : {}),
+                          : lab.key === CONTENT_SAVE_CHECK.key
+                            ? {
+                                displayName: t("settings.labSaveCheck"),
+                                description: t(
+                                  "settings.labSaveCheckDescription",
+                                ),
+                              }
+                            : {}),
       })),
     [t],
   );

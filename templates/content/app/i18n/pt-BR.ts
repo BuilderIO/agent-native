@@ -17,6 +17,13 @@ const database = {
   failedToTurnOnSubItems: "Não foi possível ativar os subitens",
   searchForAParent: "Buscar um item pai",
   removeParent: "Remover item pai",
+  keyboardCellLabel: "{{column}}: {{value}}",
+  keyboardCellEmpty: "Vazio",
+  keyboardCellHint:
+    "Pressione Enter ou digite para alterá-la, ou {{open}} para abrir a página.",
+  keyboardCellReadOnlyHint: "Pressione {{open}} para abrir a página.",
+  keyboardSteppedOut:
+    "Linhas. Pressione uma seta para voltar às células ou Tab para sair da tabela.",
   dependencies: "Dependências",
   dependenciesBlockedByColumnName: "Bloqueado por",
   dependenciesBlockingColumnName: "Bloqueando",
@@ -2207,6 +2214,9 @@ const overrides = {
     labDependencies: "Dependências",
     labDependenciesDescription:
       "Dá a uma coleção as colunas “Bloqueado por” e “Bloqueando”, para que uma linha possa dizer por quais linhas ela espera.",
+    labKeyboardEditing: "Edição pelo teclado",
+    labKeyboardEditingDescription:
+      "Percorra as tabelas de uma coleção com as setas e altere uma célula pressionando Enter ou simplesmente digitando.",
     labSaveCheck: "Verificação do salvamento",
     labSaveCheckDescription:
       "Compara o que o Content salva enquanto você escreve com o que a nova forma de salvar salvaria. Suas páginas são salvas normalmente, e os resultados nunca incluem o que você escreve.",

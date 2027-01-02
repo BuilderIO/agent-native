@@ -4,6 +4,7 @@ import { useT } from "@agent-native/core/client/i18n";
 import { useLabState } from "@agent-native/core/client/labs";
 import { useFileUploadStatus } from "@agent-native/core/client/uploads";
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
+import { dataGridPrefixFirst } from "@agent-native/toolkit/data-grid";
 import {
   closestCenter,
   DndContext,
@@ -30,7 +31,11 @@ import type {
   DocumentPropertyRelationTarget,
 } from "@shared/api";
 import { databaseOptionsInRoom } from "@shared/database-table-column-sizing";
-import { CONTENT_DEPENDENCIES, CONTENT_SUB_ITEMS } from "@shared/labs";
+import {
+  CONTENT_DEPENDENCIES,
+  CONTENT_KEYBOARD_EDITING,
+  CONTENT_SUB_ITEMS,
+} from "@shared/labs";
 import { privateMediaIdFromSrc } from "@shared/private-media";
 import {
   CONTENT_FORM_RESPONSE_ANONYMOUS,
@@ -183,6 +188,10 @@ import { cn } from "@/lib/utils";
 import { ContentIcon } from "../icons/ContentIcon";
 import { BuilderArticleAutosavePanel } from "./database-sources/BuilderArticleAutosave";
 import { useShownChoice } from "./database/after-next-paint";
+import {
+  readCellEditText,
+  useCellEditTextListener,
+} from "./database/cell-edit-intent";
 import {
   ColumnFillCellActions,
   columnFillCellLabel,
@@ -3203,7 +3212,10 @@ function PersonValueEditor({
   );
   const { session } = useSession();
   const [people, setPeople] = useState(() => personItems(property.value));
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(
+    () => readCellEditText(documentId, property.definition.id) ?? "",
+  );
+  useCellEditTextListener(documentId, property.definition.id, setQuery);
   const inputRef = useRef<HTMLInputElement>(null);
   const currentUserEmail = session?.email?.trim() ?? "";
 
@@ -3416,7 +3428,10 @@ function RelationValueEditor({
   const saveQueueRef = useRef<Promise<void>>(Promise.resolve());
   const changeSeqRef = useRef(0);
   const savingRef = useRef(false);
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(
+    () => readCellEditText(documentId, property.definition.id) ?? "",
+  );
+  useCellEditTextListener(documentId, property.definition.id, setQuery);
   const [debouncedQuery, setDebouncedQuery] = useState("");
   const [known, setKnown] = useState(
     () =>
@@ -4444,7 +4459,10 @@ function ScalarValueEditor({
       : property.value === null || Array.isArray(property.value)
         ? ""
         : propertyText(property.value);
-  const [value, setValue] = useState(initialValue);
+  const [value, setValue] = useState(
+    () => readCellEditText(documentId, property.definition.id) ?? initialValue,
+  );
+  useCellEditTextListener(documentId, property.definition.id, setValue);
   const errorId = useId();
   const invalidNumber =
     type === "number" && value.trim() !== "" && !Number.isFinite(Number(value));
@@ -4457,11 +4475,16 @@ function ScalarValueEditor({
       const control = isMultilineText
         ? scalarValueTextareaRef.current
         : scalarValueInputRef.current;
-      control?.focus();
-      control?.select();
+      if (!control) return;
+      control.focus();
+      if (readCellEditText(documentId, property.definition.id) === null) {
+        control.select();
+      } else {
+        control.setSelectionRange(control.value.length, control.value.length);
+      }
     });
     return () => cancelAnimationFrame(frame);
-  }, [isMultilineText]);
+  }, [documentId, isMultilineText, property.definition.id]);
 
   async function save(nextValue = value) {
     if (saveInFlightRef.current) return;
@@ -4657,10 +4680,32 @@ function OptionValueEditor({
     property.definition.databaseId!,
     databaseDocumentId,
   );
+  const keyboardLab = useLabState(CONTENT_KEYBOARD_EDITING).enabled;
   const options = property.definition.options.options ?? [];
-  const [optionQuery, setOptionQuery] = useState("");
-  const filteredOptions = filterPropertyOptions(options, optionQuery);
-  const firstFilteredOption = firstMatchingPropertyOption(options, optionQuery);
+  const [optionQuery, setOptionQuery] = useState(
+    () => readCellEditText(documentId, property.definition.id) ?? "",
+  );
+  useCellEditTextListener(documentId, property.definition.id, setOptionQuery);
+  const [highlightedOptionId, setHighlightedOptionId] = useState<string | null>(
+    null,
+  );
+  const filteredOptions = keyboardLab
+    ? dataGridPrefixFirst(
+        filterPropertyOptions(options, optionQuery),
+        optionQuery,
+        (option) => option.name,
+      )
+    : filterPropertyOptions(options, optionQuery);
+  const highlightedOption = keyboardLab
+    ? (filteredOptions.find((option) => option.id === highlightedOptionId) ??
+      (optionQuery.trim() && filteredOptions.length > 0
+        ? filteredOptions[0]
+        : null))
+    : null;
+  const firstFilteredOption = keyboardLab
+    ? highlightedOption
+    : firstMatchingPropertyOption(options, optionQuery);
+  const optionListRef = useRef<HTMLDivElement>(null);
   const canCreateOption =
     !property.sourceWriteback && canCreatePropertyOption(options, optionQuery);
   const optionSearchInputRef = useRef<HTMLInputElement>(null);
@@ -4681,9 +4726,41 @@ function OptionValueEditor({
   }
 
   useEffect(() => {
-    const frame = queueOptionSearchFocus();
+    const typed = readCellEditText(documentId, property.definition.id) !== null;
+    const frame = requestAnimationFrame(() => {
+      const input = optionSearchInputRef.current;
+      if (!input) return;
+      input.focus();
+      if (typed) {
+        input.setSelectionRange(input.value.length, input.value.length);
+      } else {
+        input.select();
+      }
+    });
     return () => cancelAnimationFrame(frame);
-  }, []);
+  }, [documentId, property.definition.id]);
+
+  useEffect(() => {
+    if (!highlightedOption) return;
+    optionListRef.current
+      ?.querySelector(`[data-option-highlighted]`)
+      ?.scrollIntoView({ block: "nearest" });
+  }, [highlightedOption]);
+
+  function moveOptionHighlight(step: 1 | -1) {
+    if (filteredOptions.length === 0) return;
+    const index = highlightedOption
+      ? filteredOptions.indexOf(highlightedOption)
+      : -1;
+    const next =
+      index === -1
+        ? step === 1
+          ? 0
+          : filteredOptions.length - 1
+        : Math.min(Math.max(index + step, 0), filteredOptions.length - 1);
+    const option = filteredOptions.find((_, index) => index === next);
+    if (option) setHighlightedOptionId(option.id);
+  }
 
   async function setSelected(next: string | string[]) {
     setSelectedIds(Array.isArray(next) ? next : next ? [next] : []);
@@ -4743,8 +4820,38 @@ function OptionValueEditor({
           aria-label={t("editor.properties.searchPropertyOptions", {
             name: property.definition.name,
           })}
-          onChange={(event) => setOptionQuery(event.target.value)}
+          onChange={(event) => {
+            setOptionQuery(event.target.value);
+            setHighlightedOptionId(null);
+          }}
           onKeyDown={(event) => {
+            if (keyboardLab && event.nativeEvent.isComposing) return;
+            if (keyboardLab) {
+              if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                event.preventDefault();
+                moveOptionHighlight(event.key === "ArrowDown" ? 1 : -1);
+                return;
+              }
+              if (event.key === "Tab") {
+                event.preventDefault();
+                if (highlightedOption) {
+                  void chooseOption(highlightedOption);
+                  if (property.definition.type === "multi_select") onDone();
+                  return;
+                }
+                onDone();
+                return;
+              }
+              if (
+                event.key === "Enter" &&
+                !highlightedOption &&
+                !canCreateOption
+              ) {
+                event.preventDefault();
+                onDone();
+                return;
+              }
+            }
             if (event.key === "Enter") {
               event.preventDefault();
               if (firstFilteredOption) {
@@ -4761,7 +4868,7 @@ function OptionValueEditor({
           className="h-7 border-0 bg-transparent px-0 text-sm shadow-none focus-visible:ring-0"
         />
       </div>
-      <div className="max-h-52 overflow-auto">
+      <div ref={optionListRef} className="max-h-52 overflow-auto">
         {filteredOptions.length === 0 && !canCreateOption ? (
           <div className="px-2 py-3 text-sm text-muted-foreground">
             {t("editor.properties.noMatchingOptions")}
@@ -4769,11 +4876,16 @@ function OptionValueEditor({
         ) : null}
         {filteredOptions.map((option) => {
           const checked = selectedIds.includes(option.id);
+          const highlighted = option === highlightedOption;
           return (
             <button
               key={option.id}
               type="button"
-              className="flex w-full items-center justify-between gap-2 rounded px-2 py-1.5 text-left text-sm hover:bg-accent"
+              data-option-highlighted={highlighted ? "" : undefined}
+              className={cn(
+                "flex w-full items-center justify-between gap-2 rounded px-2 py-1.5 text-left text-sm hover:bg-accent",
+                highlighted && "bg-accent",
+              )}
               onClick={() => void chooseOption(option)}
             >
               <span className="min-w-0 flex-1">

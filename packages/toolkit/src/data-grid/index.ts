@@ -15,3 +15,15 @@ export {
   type DataGridSelectionMode,
   type DataGridSlotContext,
 } from "./DataGrid.js";
+export {
+  dataGridKeyIntent,
+  dataGridPrefixFirst,
+  dataGridRevealCell,
+  dataGridStep,
+  dataGridTabbableBeyond,
+  type DataGridKeyInput,
+  type DataGridKeyIntent,
+  type DataGridMoveDirection,
+  type DataGridPosition,
+  type DataGridStep,
+} from "./keyboard.js";

@@ -6,7 +6,7 @@ name: "Fast keyboard capture"
 user_promise: "Keyboard-fluent List and Table capture"
 primary_user_job: "Capture and revise a record at keyboard speed without leaving the current authorized View."
 kind: "surface"
-state: "approved_shape"
+state: "in_progress"
 publicness: "public"
 availability: "universal"
 dependencies: ["content.view.query", "content.agent.action-parity"]
@@ -25,7 +25,7 @@ proof_requirements:
   ]
 evidence: []
 superseded_by: null
-last_reviewed: "2026-12-01"
+last_reviewed: "2026-12-15"
 ---
 
 # Fast keyboard capture
@@ -67,7 +67,7 @@ the rendered value rolls back, focus remains useful, and the failure is announce
 
 ## Current evidence
 
-Collection tables accept new rows, inline cell edits, and bulk edits across a Shift-clicked range of rows, applied before the save answers and rolled back for any row the server refuses. There is no keyboard grid navigation between cells, no keyboard-only row creation with View-derived defaults, and no proof of Action parity, rollback, accessibility, or recovery for capture. This Capability remains `approved_shape`.
+Collection tables accept new rows, inline cell edits, and bulk edits across a Shift-clicked range of rows, applied before the save answers and rolled back for any row the server refuses. Behind the Keyboard editing Lab, a Table moves one cell per arrow key, edits a cell on Enter or the first typed character (accents and input-method text included), saves with Enter or Tab, restores the old value on Escape, opens a row with Ctrl or ⌘ Enter, and leaves on Escape then Tab; select lists keep their value on an untouched Enter and put choices that start with the typed text first. The key handling lives in the toolkit data grid. There is still no keyboard-only row creation with View-derived defaults, no List capture, and no proof of rollback or recovery for refused capture. This Capability is `in_progress`.
 
 ## Proof plan
 
@@ -77,4 +77,4 @@ Collection tables accept new rows, inline cell edits, and bulk edits across a Sh
 
 ## Open questions
 
-The compact editor's exact escape and multi-cell paste semantics need interaction design.
+Multi-cell paste and block selection need interaction design.
