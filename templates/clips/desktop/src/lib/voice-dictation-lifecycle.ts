@@ -1,6 +1,7 @@
 export type DictationLifecyclePhase =
   | "initializing"
   | "capturing"
+  | "release-tail"
   | "finalizing"
   | "transcribing"
   | "processing"
@@ -224,7 +225,8 @@ const allowedTransitions: Record<
   readonly DictationLifecyclePhase[]
 > = {
   initializing: ["capturing", "failed", "cancelled"],
-  capturing: ["finalizing", "failed", "cancelled"],
+  capturing: ["release-tail", "finalizing", "failed", "cancelled"],
+  "release-tail": ["finalizing", "failed", "cancelled"],
   finalizing: [
     "transcribing",
     "processing",
@@ -256,14 +258,30 @@ export function isCurrentDictationRun(
   return eventRunId === activeRunId && lifecycle.isActive(activeRunId);
 }
 
-export function createVoiceDictationLifecycle() {
+const listeningPhases = new Set<DictationLifecyclePhase>([
+  "initializing",
+  "capturing",
+  "release-tail",
+]);
+
+export function createVoiceDictationLifecycle(
+  options: { onListeningChange?: (listening: boolean) => void } = {},
+) {
   let current: DictationLifecycleSnapshot | null = null;
+
+  const enter = (next: DictationLifecycleSnapshot) => {
+    const wasListening = !!current && listeningPhases.has(current.phase);
+    current = next;
+    const listening = listeningPhases.has(next.phase);
+    if (listening !== wasListening) options.onListeningChange?.(listening);
+  };
 
   return {
     begin(): number | null {
       if (current && !terminalPhases.has(current.phase)) return null;
-      current = { runId: allocateVoiceRunId(), phase: "initializing" };
-      return current.runId;
+      const runId = allocateVoiceRunId();
+      enter({ runId, phase: "initializing" });
+      return runId;
     },
 
     transition(runId: number, phase: DictationLifecyclePhase): boolean {
@@ -274,7 +292,7 @@ export function createVoiceDictationLifecycle() {
       const allowed =
         allowedTransitions[current.phase as keyof typeof allowedTransitions];
       if (!allowed?.includes(phase)) return false;
-      current = { runId, phase };
+      enter({ runId, phase });
       return true;
     },
 
@@ -288,13 +306,13 @@ export function createVoiceDictationLifecycle() {
       if (current?.runId !== runId || terminalPhases.has(current.phase)) {
         return false;
       }
-      current = { runId, phase };
+      enter({ runId, phase });
       return true;
     },
 
     retryHistory(runId: number): boolean {
       if (current?.runId !== runId || current.phase !== "failed") return false;
-      current = { runId, phase: "saving-history" };
+      enter({ runId, phase: "saving-history" });
       return true;
     },
 

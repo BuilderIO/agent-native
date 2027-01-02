@@ -10,6 +10,7 @@ mod capture_graph;
 mod clips;
 mod config;
 mod debug;
+mod dictation_duck;
 mod echo_guard;
 mod eventkit;
 mod logfile;
@@ -196,7 +197,15 @@ pub fn run() {
         .plugin(tauri_plugin_single_instance::init(|app, _argv, _cwd| {
             present_popover(app);
         }))
+        .on_page_load(|webview, payload| {
+            if matches!(payload.event(), tauri::webview::PageLoadEvent::Started) {
+                dictation_duck::webview_gone(webview.label());
+            }
+        })
         .on_window_event(|window, event| {
+            if matches!(event, tauri::WindowEvent::Destroyed) {
+                dictation_duck::webview_gone(window.label());
+            }
             if window.label() == "toolbar" {
                 match event {
                     tauri::WindowEvent::Moved(position) => {
@@ -392,6 +401,7 @@ pub fn run() {
             shortcuts::set_custom_shortcuts,
             shortcuts::set_fn_shortcut_enabled,
             shortcuts::set_dictation_escape_active,
+            dictation_duck::set_dictation_listening,
             whisper_model::whisper_models,
             whisper_model::whisper_model_status,
             whisper_model::whisper_model_download,
@@ -453,6 +463,7 @@ pub fn run() {
             if let Err(err) = rewind_clip::clear_preview_artifacts(app.handle()) {
                 eprintln!("[clips-tray] launch preview cleanup failed: {err}");
             }
+            dictation_duck::init(app.handle());
             #[cfg(target_os = "macos")]
             native_screen::remove_leftover_rich_tracks(app.handle());
 
@@ -632,6 +643,7 @@ pub fn run() {
                 }
             }
             if let tauri::RunEvent::Exit = _event {
+                dictation_duck::restore_now();
                 parakeet_model::shutdown();
                 whisper_speech::shutdown(_app_handle);
                 #[cfg(target_os = "macos")]
