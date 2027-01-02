@@ -564,6 +564,9 @@ describe("useCollaborativeDoc connection registry", () => {
     expect(before.some(({ state }) => state !== null)).toBe(true);
 
     recordSessionIdentity("bob@example.test");
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(2000);
+    });
     window.dispatchEvent(new Event("pagehide"));
 
     expect(awarenessPosts(mock)).toHaveLength(before.length);

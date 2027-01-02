@@ -822,6 +822,7 @@ class CollabDocConnection {
       !this.disposed &&
       !this.signedOut &&
       !this.pageHidden &&
+      !this.tabLeftThisAccount() &&
       this.presenceClear === null
     );
   }
