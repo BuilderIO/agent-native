@@ -1,3 +1,4 @@
+import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
@@ -283,6 +284,42 @@ describe("resolveAcpWorkspacePath", () => {
 
   it("rejects empty paths", () => {
     expect(() => resolveAcpWorkspacePath(root, "")).toThrow(/non-empty string/);
+  });
+
+  it("refuses symlinks inside the workspace that resolve outside it", async () => {
+    const workspace = await fs.mkdtemp(
+      path.join(os.tmpdir(), "acp-workspace-"),
+    );
+    const outside = await fs.mkdtemp(path.join(os.tmpdir(), "acp-outside-"));
+    try {
+      const outsideFile = path.join(outside, "secret.txt");
+      await fs.writeFile(outsideFile, "secret");
+      await fs.symlink(outsideFile, path.join(workspace, "leak.txt"));
+      await fs.symlink(outside, path.join(workspace, "outside-dir"));
+      await fs.symlink(
+        path.join(outside, "missing.txt"),
+        path.join(workspace, "dangling.txt"),
+      );
+
+      expect(() => resolveAcpWorkspacePath(workspace, "leak.txt")).toThrow(
+        /outside the session workspace/,
+      );
+      expect(() =>
+        resolveAcpWorkspacePath(workspace, "outside-dir/secret.txt"),
+      ).toThrow(/outside the session workspace/);
+      expect(() =>
+        resolveAcpWorkspacePath(workspace, "outside-dir/new.txt"),
+      ).toThrow(/outside the session workspace/);
+      expect(() => resolveAcpWorkspacePath(workspace, "dangling.txt")).toThrow(
+        /outside the session workspace/,
+      );
+      expect(resolveAcpWorkspacePath(workspace, "src/new.ts")).toBe(
+        path.join(workspace, "src/new.ts"),
+      );
+    } finally {
+      await fs.rm(workspace, { recursive: true, force: true });
+      await fs.rm(outside, { recursive: true, force: true });
+    }
   });
 });
 
