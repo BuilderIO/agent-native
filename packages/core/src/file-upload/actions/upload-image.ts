@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 
 import { z } from "zod";
 
-import { defineAction } from "../../action.js";
+import { defineAction, defineActionErrors } from "../../action.js";
 import {
   compareAndSetAppState,
   readAppState,
@@ -22,6 +22,7 @@ import { parseDataUrl as parseSharedDataUrl } from "../../shared/data-url.js";
 import { deleteUploadedFile, uploadFile } from "../registry.js";
 
 const MAX_REMOTE_FETCH_BYTES = 25 * 1024 * 1024;
+const uploadImageErrors = defineActionErrors("unsafe_url");
 
 const SUPPORTED_IMAGE_MIME_TYPES = new Set([
   "image/png",
@@ -433,7 +434,19 @@ async function fetchRemote(url: string): Promise<{
     throw new Error("url must use http(s)");
   }
 
-  const response = await ssrfSafeFetch(url, {}, { maxRedirects: 3 });
+  let response: Response;
+  try {
+    response = await ssrfSafeFetch(url, {}, { maxRedirects: 3 });
+  } catch (error) {
+    if (error instanceof Error && error.message.startsWith("SSRF blocked:")) {
+      uploadImageErrors.fail(
+        "This image URL is blocked by the server's network safety policy.",
+        "unsafe_url",
+        { statusCode: 400 },
+      );
+    }
+    throw error;
+  }
   if (!response.ok) {
     throw new Error(
       `Failed to fetch image (${response.status} ${response.statusText})`,
@@ -536,6 +549,7 @@ export default defineAction({
     openWorldHint: true,
   },
   mcpTool: "search",
+  errors: uploadImageErrors,
   run: async (args) => {
     const idempotencyKey = args.idempotencyKey?.trim();
     if (args.cleanup && idempotencyKey) {
