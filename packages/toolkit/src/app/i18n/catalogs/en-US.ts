@@ -1453,6 +1453,8 @@ const messages = {
   "setup.builderOrOwnKeys":
     "Use Builder.io (free credits), or add your own provider keys.",
   "setup.reconnectBuilder": "Reconnect Builder.io",
+  "setup.askAdminReconnectBuilder":
+    "Ask a workspace admin to reconnect Builder.io",
   "setup.connectAi": "Connect AI",
   "setup.connectBuilder": "Use Builder.io",
   "setup.connectionsDescription":
@@ -2456,6 +2458,7 @@ const messages = {
     "Uploads fail until you set up storage.",
   "settingsShell.builder.manage": "Manage",
   "settingsShell.builder.needsReconnect": "Needs to be reconnected.",
+  "settingsShell.integrations.reconnectRequired": "Reconnect required",
   "settingsShell.builder.orgFallback": "your organization",
   "settingsShell.builder.orgNotConnectedAdmin":
     "Not connected. Use Builder.io to enable access for everyone in {{org}}.",

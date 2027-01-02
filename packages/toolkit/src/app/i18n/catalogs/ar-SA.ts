@@ -1459,6 +1459,8 @@ const messages: ToolkitAgentChatTranslation = {
   "setup.builderOrOwnKeys":
     "استخدم Builder.io (بأرصدة مجانية)، أو أضف مفاتيح مزوّديك الخاصة.",
   "setup.reconnectBuilder": "إعادة الاتصال بـ Builder.io",
+  "setup.askAdminReconnectBuilder":
+    "اطلب من مسؤول مساحة العمل إعادة الاتصال بـ Builder.io",
   "setup.connectAi": "اتصال بالذكاء الاصطناعي",
   "setup.connectBuilder": "استخدم Builder.io",
   "setup.connectionsDescription":
@@ -2602,6 +2604,7 @@ const messages: ToolkitAgentChatTranslation = {
     "يفشل الرفع إلى أن تُعدّ مساحة التخزين.",
   "settingsShell.builder.manage": "إدارة",
   "settingsShell.builder.needsReconnect": "يجب إعادة ربطه.",
+  "settingsShell.integrations.reconnectRequired": "إعادة الاتصال مطلوبة",
   "settingsShell.builder.orgFallback": "مؤسستك",
   "settingsShell.builder.orgNotConnectedAdmin":
     "غير متصل. استخدم Builder.io لتمكين الجميع في {{org}} من الوصول.",

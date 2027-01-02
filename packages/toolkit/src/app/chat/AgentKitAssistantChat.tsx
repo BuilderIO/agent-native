@@ -6618,7 +6618,7 @@ function AgentKitComposerSurface({
           ) : null}
         </div>
       ) : null}
-      <div className="relative">
+      <div className="relative z-[2]">
         <AgentKitComposer
           threadId={threadId}
           isReferenceTarget={props.isReferenceTarget !== false}

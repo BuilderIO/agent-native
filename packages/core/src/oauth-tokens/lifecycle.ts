@@ -31,6 +31,10 @@ const deleteOAuthTokensIfRevision: typeof deleteOAuthTokensIfRevisionGuarded = (
 
 const DEFAULT_EXPIRY_SKEW_MS = 60_000;
 const DEFAULT_LEASE_MS = 15_000;
+// Wait longer than an in-flight provider refresh timeout before taking over an
+// expired same-revision lease, so a live holder whose heartbeat failed cannot
+// overlap with a new holder and double-redeem a rotating refresh token.
+const DEFAULT_EXPIRED_TAKEOVER_GRACE_MS = 30_000;
 const DEFAULT_WAIT_MS = 50;
 const DEFAULT_MAX_WAIT_MS = 20_000;
 const LIFECYCLE_VERSION = 1;
@@ -143,7 +147,7 @@ interface LifecycleDependencies {
   holderId: () => string;
 }
 
-type LeaseAcquisition = "acquired" | "held" | "abandoned";
+type LeaseAcquisition = "acquired" | "held";
 
 const defaultDependencies: LifecycleDependencies = {
   now: () => Date.now(),
@@ -241,7 +245,7 @@ async function acquireLease(
   legacyCredential: boolean,
   leaseMs: number,
   now: number,
-  allowExpiredTakeover = false,
+  expiredTakeoverGraceMs = Number.POSITIVE_INFINITY,
 ): Promise<LeaseAcquisition> {
   const next = await mutateSetting(leaseKey(identity), (current) => {
     const currentHolder =
@@ -250,27 +254,22 @@ async function acquireLease(
       typeof current?.expiresAt === "number" ? current.expiresAt : 0;
     const currentRevision =
       typeof current?.revision === "number" ? current.revision : -1;
+    const sameRevision =
+      currentRevision === revision ||
+      (currentRevision === -1 && legacyCredential);
     if (currentHolder && currentHolder !== holder) {
       if (
         expiresAt > now ||
-        (!allowExpiredTakeover &&
-          (currentRevision === revision ||
-            (currentRevision === -1 && legacyCredential)))
+        (sameRevision && expiresAt + expiredTakeoverGraceMs > now)
       ) {
         return current!;
       }
     }
     return { holder, revision, expiresAt: now + leaseMs };
   });
-  if (next.holder === holder && next.revision === revision) return "acquired";
-  if (
-    (next.revision === revision || typeof next.revision !== "number") &&
-    typeof next.expiresAt === "number" &&
-    next.expiresAt <= now
-  ) {
-    return "abandoned";
-  }
-  return "held";
+  return next.holder === holder && next.revision === revision
+    ? "acquired"
+    : "held";
 }
 
 async function releaseLease(
@@ -289,7 +288,7 @@ function startLeaseHeartbeat(
   legacyCredential: boolean,
   leaseMs: number,
   dependencies: LifecycleDependencies,
-  allowExpiredTakeover = false,
+  expiredTakeoverGraceMs = Number.POSITIVE_INFINITY,
 ): () => Promise<void> {
   let renewal: Promise<void> | undefined;
   const timer = setInterval(
@@ -302,7 +301,7 @@ function startLeaseHeartbeat(
         legacyCredential,
         leaseMs,
         dependencies.now(),
-        allowExpiredTakeover,
+        expiredTakeoverGraceMs,
       )
         .then(() => undefined)
         .catch(() => undefined)
@@ -566,6 +565,7 @@ export async function resolveOAuthCredentialAccess<
      */
     forceRefresh?: boolean;
     leaseMs?: number;
+    expiredTakeoverGraceMs?: number;
     waitMs?: number;
     maxWaitMs?: number;
     dependencies?: Partial<LifecycleDependencies>;
@@ -575,6 +575,8 @@ export async function resolveOAuthCredentialAccess<
   const dependencies = { ...defaultDependencies, ...options.dependencies };
   const expirySkewMs = options.expirySkewMs ?? DEFAULT_EXPIRY_SKEW_MS;
   const leaseMs = options.leaseMs ?? DEFAULT_LEASE_MS;
+  const expiredTakeoverGraceMs =
+    options.expiredTakeoverGraceMs ?? DEFAULT_EXPIRED_TAKEOVER_GRACE_MS;
   const waitMs = options.waitMs ?? DEFAULT_WAIT_MS;
   const maxWaitMs = options.maxWaitMs ?? DEFAULT_MAX_WAIT_MS;
   const startedAt = dependencies.now();
@@ -642,6 +644,10 @@ export async function resolveOAuthCredentialAccess<
   const baselineRevision = state.revision;
   const holder = dependencies.holderId();
   while (dependencies.now() - startedAt <= maxWaitMs) {
+    // Take over an expired lease only after expiredTakeoverGraceMs (past any
+    // in-flight refresh timeout): a live holder with failed heartbeats still
+    // owns the lease and saves its rotated tokens, while a crashed/redeployed
+    // holder no longer causes a permanent lockout.
     const lease = await acquireLease(
       identity,
       holder,
@@ -649,35 +655,14 @@ export async function resolveOAuthCredentialAccess<
       !state.credential.oauthLifecycle,
       leaseMs,
       dependencies.now(),
+      expiredTakeoverGraceMs,
     );
-    if (lease === "abandoned") {
-      await markReconnectRequired(
-        identity,
-        state,
-        options.legacyAccountKey === true,
-      );
-      const reconnect = await readStoredOAuthCredentialState<T>(identity, {
-        allowLegacy: options.allowLegacy,
-        legacyAccountKey: options.legacyAccountKey,
-        now: dependencies.now(),
-        validateCredential: options.validateCredential,
-      });
-      return {
-        state: reconnect,
-        accessToken:
-          reconnect.kind === "connected"
-            ? reconnect.credential.tokens.access_token
-            : null,
-      };
-    }
     if (lease === "held") {
       await dependencies.sleep(waitMs);
-      state = await readStoredOAuthCredentialState<T>(identity, {
-        allowLegacy: options.allowLegacy,
-        legacyAccountKey: options.legacyAccountKey,
-        now: dependencies.now(),
-        validateCredential: options.validateCredential,
-      });
+      state = await readStoredOAuthCredentialState<T>(
+        identity,
+        stateReadOptions(options, dependencies.now()),
+      );
       if (
         state.kind === "connected" &&
         (state.revision !== baselineRevision ||
@@ -696,12 +681,10 @@ export async function resolveOAuthCredentialAccess<
     }
 
     try {
-      state = await readStoredOAuthCredentialState<T>(identity, {
-        allowLegacy: options.allowLegacy,
-        legacyAccountKey: options.legacyAccountKey,
-        now: dependencies.now(),
-        validateCredential: options.validateCredential,
-      });
+      state = await readStoredOAuthCredentialState<T>(
+        identity,
+        stateReadOptions(options, dependencies.now()),
+      );
       if (
         state.kind === "missing" ||
         state.kind === "malformed" ||
@@ -981,7 +964,7 @@ export async function resolveOAuthTokenBundleAccess<T = OAuthCredentialTokens>(
       false,
       leaseMs,
       dependencies.now(),
-      true,
+      0,
     );
     if (lease === "held") {
       await dependencies.sleep(waitMs);
@@ -1004,7 +987,7 @@ export async function resolveOAuthTokenBundleAccess<T = OAuthCredentialTokens>(
         false,
         leaseMs,
         dependencies.now(),
-        true,
+        0,
       );
       if (alignedLease !== "acquired") continue;
 
@@ -1015,7 +998,7 @@ export async function resolveOAuthTokenBundleAccess<T = OAuthCredentialTokens>(
         false,
         leaseMs,
         dependencies,
-        true,
+        0,
       );
       const refreshed = await options
         .refresh(snapshot.tokens)
@@ -1036,7 +1019,7 @@ export async function resolveOAuthTokenBundleAccess<T = OAuthCredentialTokens>(
         false,
         leaseMs,
         dependencies.now(),
-        true,
+        0,
       );
       if (stillOwnsLease !== "acquired") {
         snapshot = await readStoredTokenBundleAfterRefresh<T>(

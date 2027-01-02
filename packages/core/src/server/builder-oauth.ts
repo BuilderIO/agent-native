@@ -328,11 +328,46 @@ function isBuilderCredential(
   );
 }
 
+const ALLOWED_BUILDER_OAUTH_APP_ORIGINS = new Set([
+  "https://builder.io",
+  "https://beta.builder.io",
+  "https://qa.builder.io",
+]);
+
+function normalizeAllowedBuilderAppOrigin(
+  raw: string | undefined,
+): string | null {
+  const trimmed = raw?.trim();
+  if (!trimmed) return null;
+  try {
+    const origin = new URL(trimmed).origin;
+    return ALLOWED_BUILDER_OAUTH_APP_ORIGINS.has(origin) ? origin : null;
+  } catch {
+    // coercion-ok: malformed optional Builder app origin is ignored.
+    return null;
+  }
+}
+
+function resolveConfiguredBuilderAppOrigin(): string | null {
+  for (const key of [
+    "BUILDER_APP_HOST",
+    "BUILDER_PUBLIC_APP_HOST",
+    "BUILDER_APP_URL",
+    "BUILDER_ORIGIN",
+  ] as const) {
+    const raw = process.env[key]; // config-ok: matches Builder host env resolution in builder-browser.ts.
+    const origin = normalizeAllowedBuilderAppOrigin(raw);
+    if (origin) return origin;
+  }
+  return null;
+}
+
 export async function startBuilderOAuthAuthorization(input: {
   ownerEmail: string;
   redirectUri: string;
   state: string;
   scopes?: readonly string[];
+  appOrigin?: string;
 }): Promise<{ authorizationUrl: string; pending: BuilderOAuthPendingFlow }> {
   normalizeOwnerEmail(input.ownerEmail);
   return startBuilderOAuthSignIn(input);
@@ -342,6 +377,7 @@ export async function startBuilderOAuthSignIn(input: {
   redirectUri: string;
   state: string;
   scopes?: readonly string[];
+  appOrigin?: string;
 }): Promise<{ authorizationUrl: string; pending: BuilderOAuthPendingFlow }> {
   const started = await startMcpOAuthAuthorization({
     serverUrl: BUILDER_OAUTH_RESOURCE,
@@ -350,8 +386,15 @@ export async function startBuilderOAuthSignIn(input: {
     scope: (input.scopes ?? BUILDER_OAUTH_SCOPES).join(" "),
     resourceMetadataUrl: BUILDER_OAUTH_PROTECTED_RESOURCE_METADATA,
   });
+  const authorizationUrl = new URL(started.authorizationUrl.toString());
+  const appOrigin =
+    normalizeAllowedBuilderAppOrigin(input.appOrigin) ??
+    resolveConfiguredBuilderAppOrigin();
+  if (appOrigin) {
+    authorizationUrl.searchParams.set("app_origin", appOrigin);
+  }
   return {
-    authorizationUrl: started.authorizationUrl.toString(),
+    authorizationUrl: authorizationUrl.toString(),
     pending: {
       codeVerifier: started.codeVerifier,
       clientInformation: started.clientInformation,

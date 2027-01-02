@@ -1427,6 +1427,8 @@ const messages: ToolkitAgentChatTranslation = {
   "setup.builderOrOwnKeys":
     "Builder.io (मुफ़्त क्रेडिट) का उपयोग करें या अपनी प्रदाता कुंजियाँ जोड़ें।",
   "setup.reconnectBuilder": "Builder.io फिर से कनेक्ट करें",
+  "setup.askAdminReconnectBuilder":
+    "Builder.io को फिर से कनेक्ट करने के लिए किसी वर्कस्पेस एडमिन से कहें",
   "setup.connectAi": "AI कनेक्ट करें",
   "setup.connectBuilder": "Builder.io इस्तेमाल करें",
   "setup.connectionsDescription":
@@ -2412,6 +2414,7 @@ const messages: ToolkitAgentChatTranslation = {
     "स्टोरेज सेट अप करने तक अपलोड विफल होते हैं।",
   "settingsShell.builder.manage": "प्रबंधित करें",
   "settingsShell.builder.needsReconnect": "फिर से कनेक्ट करना होगा।",
+  "settingsShell.integrations.reconnectRequired": "फिर से कनेक्ट करना आवश्यक है",
   "settingsShell.builder.orgFallback": "आपका संगठन",
   "settingsShell.builder.orgNotConnectedAdmin":
     "कनेक्ट नहीं है। {{org}} में सभी को पहुँच देने के लिए Builder.io का उपयोग करें।",

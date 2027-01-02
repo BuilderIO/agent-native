@@ -641,6 +641,18 @@ describe("BuilderIntegrationPage", () => {
     });
   });
 
+  it("shows non-actionable admin guidance on an expired org grant for non-admin members", async () => {
+    flowMock.current = flow({
+      grants: { org: { connectedAt: 1, needsReconnect: true } },
+      canConnect: { org: false, personal: false },
+    });
+    await render(member);
+    expect(row("builder-organization")?.textContent).toContain(
+      "Ask a workspace admin to reconnect Builder.io",
+    );
+    expect(button("Reconnect Builder.io")).toBeUndefined();
+  });
+
   it("says the connections couldn't be read instead of showing Not connected", async () => {
     flowMock.current = flow({ grants: null });
     await render(member);

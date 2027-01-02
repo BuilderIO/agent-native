@@ -75,6 +75,10 @@ vi.mock("@agent-native/core/client/i18n", () => ({
       "integrations.connectedSection": "Connected",
       "integrations.availableSection": "Available integrations",
       "agentChat.setup.reconnectBuilder": "Reconnect Builder.io",
+      "agentChat.setup.askAdminReconnectBuilder":
+        "Ask a workspace admin to reconnect Builder.io",
+      "agentChat.settingsShell.integrations.reconnectRequired":
+        "Reconnect required",
     };
     return (messages[key] ?? String(options?.defaultValue ?? key)).replace(
       /\{\{(\w+)\}\}/g,
@@ -252,6 +256,145 @@ describe("IntegrationsPanel MCP connection errors", () => {
         body: JSON.stringify({ disconnect: "org" }),
       }),
     );
+  });
+
+  it("shows an expired org Builder.io connection under Connected with admin guidance for non-admin members", async () => {
+    mcpMocks.useMcpServers.mockReturnValue({
+      data: { user: [], org: [], orgId: "acme", role: "member" },
+      isError: false,
+      isLoading: false,
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) =>
+        String(input).includes("connection-status/builder")
+          ? Response.json({
+              configured: false,
+              builderEnabled: true,
+              effective: null,
+              grants: { org: { connectedAt: 1, needsReconnect: true } },
+              canConnect: { org: false, personal: false },
+              builderReauthorizationRequired: true,
+            })
+          : Response.json({}),
+      ),
+    );
+    await act(async () => root.render(<IntegrationsPanel />));
+    await vi.waitFor(() =>
+      expect(container.textContent).toContain("Reconnect required"),
+    );
+
+    const connectedSection = Array.from(
+      container.querySelectorAll("section"),
+    ).find(
+      (section) => section.querySelector("h2")?.textContent === "Connected",
+    );
+    if (!connectedSection) throw new Error("Missing Connected section");
+    expect(connectedSection.textContent).toContain("Builder.io");
+    expect(connectedSection.textContent).toContain("Reconnect required");
+    expect(connectedSection.textContent).toContain(
+      "Ask a workspace admin to reconnect Builder.io",
+    );
+    expect(
+      Array.from(connectedSection.querySelectorAll("button")).find(
+        (button) => button.textContent.trim() === "Reconnect",
+      ),
+    ).toBeUndefined();
+  });
+
+  it("shows admin guidance when authError is set without flagged grants and canConnect denies both scopes", async () => {
+    mcpMocks.useMcpServers.mockReturnValue({
+      data: { user: [], org: [], orgId: "acme", role: "member" },
+      isError: false,
+      isLoading: false,
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) =>
+        String(input).includes("connection-status/builder")
+          ? Response.json({
+              configured: false,
+              builderEnabled: true,
+              effective: null,
+              canConnect: { org: false, personal: false },
+              builderReauthorizationRequired: true,
+              authError: { message: "Connection expired", at: Date.now() },
+            })
+          : Response.json({}),
+      ),
+    );
+    await act(async () => root.render(<IntegrationsPanel />));
+    await vi.waitFor(() =>
+      expect(container.textContent).toContain("Reconnect required"),
+    );
+
+    const connectedSection = Array.from(
+      container.querySelectorAll("section"),
+    ).find(
+      (section) => section.querySelector("h2")?.textContent === "Connected",
+    );
+    if (!connectedSection) throw new Error("Missing Connected section");
+    expect(connectedSection.textContent).toContain(
+      "Ask a workspace admin to reconnect Builder.io",
+    );
+    expect(
+      Array.from(connectedSection.querySelectorAll("button")).find(
+        (button) => button.textContent.trim() === "Reconnect",
+      ),
+    ).toBeUndefined();
+  });
+
+  it("scopes the Manage menu reconnect to personal when an admin's personal grant needs reconnect", async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) =>
+        String(input).includes("connection-status/builder")
+          ? Response.json({
+              configured: false,
+              builderEnabled: true,
+              effective: null,
+              grants: {
+                personal: {
+                  connectedAt: 1,
+                  needsReconnect: true,
+                  restricted: false,
+                },
+              },
+              canConnect: { org: true, personal: true },
+              builderReauthorizationRequired: true,
+            })
+          : Response.json({}),
+      ),
+    );
+    const popup = {
+      closed: false,
+      close: vi.fn(),
+      document: document.implementation.createHTMLDocument(),
+      location: { href: "" },
+    };
+    const openPopup = vi.fn(() => popup);
+    vi.stubGlobal("open", openPopup);
+
+    await act(async () => root.render(<IntegrationsPanel />));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(250);
+    });
+    const manage = container.querySelector<HTMLButtonElement>(
+      'button[aria-label="Manage Builder.io connection"]',
+    );
+    expect(manage).not.toBeNull();
+    act(() => manage?.click());
+    const reconnect = [...document.body.querySelectorAll("button")].find(
+      (button) => button.textContent === "Reconnect Builder.io",
+    );
+    expect(reconnect).toBeDefined();
+    await act(async () => reconnect?.click());
+
+    expect(openPopup).toHaveBeenCalledOnce();
+    const url = new URL(popup.location.href);
+    expect(url.pathname).toBe("/_agent-native/builder/connect");
+    expect(url.searchParams.get("scope")).toBe("personal");
   });
 
   it("shows the connection cause and reconnects the saved server", async () => {

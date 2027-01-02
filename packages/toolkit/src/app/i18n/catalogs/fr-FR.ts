@@ -1119,6 +1119,8 @@ const messages: ToolkitAgentChatTranslation = {
   "setup.builderOrOwnKeys":
     "Utilisez Builder.io (crédits gratuits) ou ajoutez les clés de votre propre fournisseur.",
   "setup.reconnectBuilder": "Reconnecter Builder.io",
+  "setup.askAdminReconnectBuilder":
+    "Demandez à un administrateur de l'espace de travail de reconnecter Builder.io",
   "setup.connectAi": "Connecter l’IA",
   "setup.connectBuilder": "Utiliser Builder.io",
   "setup.connectionsDescription":
@@ -2638,6 +2640,7 @@ const messages: ToolkitAgentChatTranslation = {
     "Les importations échouent tant que le stockage n’est pas configuré.",
   "settingsShell.builder.manage": "Gérer",
   "settingsShell.builder.needsReconnect": "Doit être reconnecté.",
+  "settingsShell.integrations.reconnectRequired": "Reconnexion requise",
   "settingsShell.builder.orgFallback": "votre organisation",
   "settingsShell.builder.orgNotConnectedAdmin":
     "Non connecté. Utilisez Builder.io pour donner accès à toutes les personnes de {{org}}.",

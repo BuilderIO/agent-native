@@ -1446,6 +1446,8 @@ const messages: ToolkitAgentChatTranslation = {
   "setup.builderOrOwnKeys":
     "Builder.io(무료 크레딧)를 사용하거나 직접 제공업체 키를 추가하세요.",
   "setup.reconnectBuilder": "Builder.io 다시 연결",
+  "setup.askAdminReconnectBuilder":
+    "워크스페이스 관리자에게 Builder.io 다시 연결을 요청하세요",
   "setup.connectAi": "AI 연결",
   "setup.connectBuilder": "Builder.io 사용",
   "setup.connectionsDescription":
@@ -2416,6 +2418,7 @@ const messages: ToolkitAgentChatTranslation = {
     "스토리지를 설정할 때까지 업로드가 실패합니다.",
   "settingsShell.builder.manage": "관리",
   "settingsShell.builder.needsReconnect": "다시 연결해야 합니다.",
+  "settingsShell.integrations.reconnectRequired": "다시 연결 필요",
   "settingsShell.builder.orgFallback": "조직",
   "settingsShell.builder.orgNotConnectedAdmin":
     "연결되지 않았습니다. Builder.io를 사용하면 {{org}}의 모든 사용자가 이용할 수 있습니다.",

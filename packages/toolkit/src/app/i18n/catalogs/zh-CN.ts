@@ -1358,6 +1358,7 @@ const messages: ToolkitAgentChatTranslation = {
   "setup.builderOrOwnKeys":
     "使用 Builder.io（含免费额度），或添加您自己的提供商密钥。",
   "setup.reconnectBuilder": "重新连接 Builder.io",
+  "setup.askAdminReconnectBuilder": "请联系工作区管理员重新连接 Builder.io",
   "setup.connectAi": "连接 AI",
   "setup.connectBuilder": "使用 Builder.io",
   "setup.connectionsDescription":
@@ -2266,6 +2267,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.builder.loss.uploadsFail": "在你设置存储之前，上传会失败。",
   "settingsShell.builder.manage": "管理",
   "settingsShell.builder.needsReconnect": "需要重新连接。",
+  "settingsShell.integrations.reconnectRequired": "需要重新连接",
   "settingsShell.builder.orgFallback": "你的组织",
   "settingsShell.builder.orgNotConnectedAdmin":
     "未连接。使用 Builder.io 即可让 {{org}} 中的所有人使用。",

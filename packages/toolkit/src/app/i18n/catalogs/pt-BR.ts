@@ -1099,6 +1099,8 @@ const messages: ToolkitAgentChatTranslation = {
   "setup.builderOrOwnKeys":
     "Use o Builder.io (créditos gratuitos) ou adicione as chaves do seu próprio provedor.",
   "setup.reconnectBuilder": "Reconectar Builder.io",
+  "setup.askAdminReconnectBuilder":
+    "Peça a um administrador do workspace para reconectar o Builder.io",
   "setup.connectAi": "Conectar IA",
   "setup.connectBuilder": "Usar Builder.io",
   "setup.connectionsDescription":
@@ -2599,6 +2601,7 @@ const messages: ToolkitAgentChatTranslation = {
     "Os envios falham até você configurar o armazenamento.",
   "settingsShell.builder.manage": "Gerenciar",
   "settingsShell.builder.needsReconnect": "Precisa ser reconectado.",
+  "settingsShell.integrations.reconnectRequired": "Reconexão necessária",
   "settingsShell.builder.orgFallback": "sua organização",
   "settingsShell.builder.orgNotConnectedAdmin":
     "Não conectado. Use o Builder.io para habilitar o acesso de todas as pessoas em {{org}}.",

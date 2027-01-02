@@ -1453,6 +1453,42 @@ export function IntegrationsPanel() {
         description={BUILDER_ROW_DESCRIPTION}
         render={({ viewModel }) => {
           const builderConnected = viewModel.status.kind === "connected";
+          const builderOrgNeedsReconnect = Boolean(
+            viewModel.connectFlow?.grants?.org?.needsReconnect,
+          );
+          const builderPersonalNeedsReconnect = Boolean(
+            viewModel.connectFlow?.grants?.personal?.needsReconnect,
+          );
+          const builderNeedsReconnect =
+            !builderConnected &&
+            Boolean(
+              viewModel.connectFlow?.authError ||
+              builderOrgNeedsReconnect ||
+              builderPersonalNeedsReconnect,
+            );
+          const builderInConnected = builderConnected || builderNeedsReconnect;
+          const builderCanConnect = viewModel.connectFlow?.canConnect;
+          const builderReconnectScope = !builderNeedsReconnect
+            ? undefined
+            : builderOrgNeedsReconnect && builderCanConnect?.org === true
+              ? ("org" as const)
+              : builderPersonalNeedsReconnect &&
+                  builderCanConnect?.personal === true
+                ? ("personal" as const)
+                : !builderOrgNeedsReconnect && !builderPersonalNeedsReconnect
+                  ? builderCanConnect?.org === true
+                    ? ("org" as const)
+                    : builderCanConnect?.personal === true
+                      ? ("personal" as const)
+                      : undefined
+                  : undefined;
+          const builderOrgReconnectRequiresAdmin =
+            builderNeedsReconnect && builderReconnectScope === undefined;
+          const builderFlaggedScope = builderOrgNeedsReconnect
+            ? ("org" as const)
+            : builderPersonalNeedsReconnect
+              ? ("personal" as const)
+              : undefined;
           const builderManageable =
             viewModel.configured ||
             Boolean(
@@ -1462,8 +1498,18 @@ export function IntegrationsPanel() {
           const builderItem: IntegrationGridItem = {
             id: "builder-cms",
             name: "Builder.io",
-            badge: builderConnected ? undefined : t("integrations.recommended"),
-            description: viewModel.description,
+            badge: builderInConnected
+              ? undefined
+              : t("integrations.recommended"),
+            status: builderNeedsReconnect
+              ? t("agentChat.settingsShell.integrations.reconnectRequired")
+              : undefined,
+            statusClassName: builderNeedsReconnect
+              ? "text-amber-600 dark:text-amber-400"
+              : undefined,
+            description: builderOrgReconnectRequiresAdmin
+              ? t("agentChat.setup.askAdminReconnectBuilder")
+              : viewModel.description,
             logo: (
               <McpIntegrationLogo
                 name="Builder.io"
@@ -1476,11 +1522,41 @@ export function IntegrationsPanel() {
               ? t("integrations.manage")
               : t("mcpIntegrations.connect"),
             action:
-              builderManageable && viewModel.connectFlow ? (
+              builderNeedsReconnect &&
+              builderReconnectScope &&
+              viewModel.connectFlow ? (
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <button
+                    type="button"
+                    disabled={viewModel.connectFlow.connecting}
+                    onClick={() =>
+                      viewModel.connectFlow?.start({
+                        provisionAccount: false,
+                        trackingSource: "settings_connections",
+                        scope: builderReconnectScope,
+                      })
+                    }
+                    className="inline-flex h-8 shrink-0 items-center justify-center gap-1 rounded-md border border-border bg-background px-2.5 text-xs font-medium text-foreground transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    {t("mcpIntegrations.reconnect")}
+                  </button>
+                  {builderManageable ? (
+                    <BuilderConnectionMenu
+                      flow={viewModel.connectFlow}
+                      trackingSource="settings_connections"
+                      variant="text"
+                      scope={builderReconnectScope}
+                    />
+                  ) : null}
+                </div>
+              ) : builderManageable && viewModel.connectFlow ? (
                 <BuilderConnectionMenu
                   flow={viewModel.connectFlow}
                   trackingSource="settings_connections"
                   variant="text"
+                  {...(builderNeedsReconnect && builderFlaggedScope
+                    ? { scope: builderFlaggedScope }
+                    : {})}
                 />
               ) : viewModel.connectFlow && viewModel.action ? (
                 <DeferredBuilderConnectPopover
@@ -1497,10 +1573,10 @@ export function IntegrationsPanel() {
                 </DeferredBuilderConnectPopover>
               ) : null,
           };
-          const connectedItems = builderConnected
+          const connectedItems = builderInConnected
             ? [builderItem, ...connectedPlatformAndEmailItems]
             : connectedPlatformAndEmailItems;
-          const availableItemsWithBuilder = builderConnected
+          const availableItemsWithBuilder = builderInConnected
             ? availableItems
             : [builderItem, ...availableItems];
           const matchingMcpServers = normalizedQuery

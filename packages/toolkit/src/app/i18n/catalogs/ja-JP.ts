@@ -1471,6 +1471,8 @@ const messages: ToolkitAgentChatTranslation = {
   "setup.builderOrOwnKeys":
     "Builder.io（無料クレジット付き）を使用するか、独自のプロバイダーキーを追加します。",
   "setup.reconnectBuilder": "Builder.io に再接続",
+  "setup.askAdminReconnectBuilder":
+    "ワークスペース管理者に Builder.io の再接続を依頼してください",
   "setup.connectAi": "AI に接続",
   "setup.connectBuilder": "Builder.io を使用",
   "setup.connectionsDescription":
@@ -2461,6 +2463,7 @@ const messages: ToolkitAgentChatTranslation = {
     "ストレージを設定するまでアップロードに失敗します。",
   "settingsShell.builder.manage": "管理",
   "settingsShell.builder.needsReconnect": "再接続が必要です。",
+  "settingsShell.integrations.reconnectRequired": "再接続が必要",
   "settingsShell.builder.orgFallback": "組織",
   "settingsShell.builder.orgNotConnectedAdmin":
     "未接続です。Builder.io を使用すると、{{org}} の全員がアクセスできます。",

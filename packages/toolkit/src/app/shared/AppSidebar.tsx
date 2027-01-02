@@ -35,21 +35,35 @@ function matchedPattern(routes: RouteObject[], path: string): string[] | null {
 // `appPath("/home")` would land on `/<app>/<app>/home`. Keep the path as given
 // only when a static route segment names the mount (Tasks at /tasks has a
 // `/tasks` route); a dynamic `:id` or splat route also matches the mount name,
-// so it does not count.
+// so it does not count. In non-data routers (BrowserRouter/MemoryRouter) where
+// the route table is unavailable, strip an already-applied mount prefix directly.
 function useRouterRelativeDestination(destination: string): string {
   const base = useHref("/").replace(/\/+$/, "");
   const routes = useContext(UNSAFE_DataRouterContext)?.router.routes;
-  if (!base || !routes) return destination;
-  const pathname = destination.split(/[?#]/, 1)[0] ?? destination;
-  if (pathname !== base && !pathname.startsWith(`${base}/`)) {
+  if (!base) return destination;
+  let candidate = destination;
+  for (let depth = 0; depth < 4; depth += 1) {
+    const pathname = candidate.split(/[?#]/, 1)[0] ?? candidate;
+    if (pathname !== base && !pathname.startsWith(`${base}/`)) {
+      break;
+    }
+    if (routes) {
+      const head = matchedPattern(routes, candidate)?.[0];
+      if (head && !head.startsWith(":") && head !== "*") break;
+    }
+    const rest = candidate.slice(base.length);
+    candidate = rest.startsWith("/") ? rest : `/${rest}`;
+  }
+  if (candidate === destination || !routes) return candidate;
+  const candidatePath = candidate.split(/[?#]/, 1)[0] || "/";
+  const candidatePattern = matchedPattern(routes, candidate);
+  if (
+    candidatePath !== "/" &&
+    (!candidatePattern || candidatePattern[0] === "*")
+  ) {
     return destination;
   }
-  const head = matchedPattern(routes, destination)?.[0];
-  if (head && !head.startsWith(":") && head !== "*") return destination;
-  const rest = destination.slice(base.length);
-  const stripped = rest.startsWith("/") ? rest : `/${rest}`;
-  const strippedPattern = matchedPattern(routes, stripped);
-  return strippedPattern && strippedPattern[0] !== "*" ? stripped : destination;
+  return candidate;
 }
 
 export const RouterSidebarLink = forwardRef<
@@ -129,6 +143,7 @@ export const AppSidebarHeader = forwardRef<
         brandIcon={resolvedBrandIcon}
         badge={resolvedBadge}
         collapsed={collapsed}
+        brandLink={brandLink}
         brandHref={brandHref}
         {...props}
       />

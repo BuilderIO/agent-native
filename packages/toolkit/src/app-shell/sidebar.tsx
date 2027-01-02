@@ -82,6 +82,10 @@ export function useAppSidebar(): AppSidebarContextValue {
   return context ?? defaultSidebarContextValue;
 }
 
+export function useOptionalAppSidebar(): AppSidebarContextValue | null {
+  return useContext(AppSidebarContext);
+}
+
 function renderSidebarIcon(
   icon?: ComponentType<{ className?: string }> | ReactNode,
   className = "size-4 shrink-0 text-primary",

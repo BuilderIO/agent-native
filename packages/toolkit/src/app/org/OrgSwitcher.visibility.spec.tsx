@@ -278,4 +278,43 @@ describe("OrgSwitcher app-owned menu visibility", () => {
     expect(() => render(<OrgSwitcher />)).not.toThrow();
     expect(container.querySelector("button")).not.toBeNull();
   });
+
+  it("hides Create organization on Builder-managed *.builder.cloud workspaces even when hideCreateOrganization is false", () => {
+    const previousUrl = window.location.href;
+    window.happyDOM?.setURL(
+      "https://ben-swarm-space.builder.cloud/dispatch/overview",
+    );
+    try {
+      mocks.useOrg.mockReturnValue({
+        data: {
+          ...ownerOrg,
+          role: "member",
+          access: { signup: "open", orgCreation: "open" },
+        },
+        isLoading: false,
+      });
+      render(<OrgSwitcher hideCreateOrganization={false} />);
+      openMenu();
+      const labels = menuItemLabels();
+      expect(labels).not.toContain("Create organization");
+      expect(labels).toContain("Acme");
+      expect(labels).toContain("Log out");
+    } finally {
+      window.happyDOM?.setURL(previousUrl);
+    }
+  });
+
+  it("hides Create organization when org.workspaceUrl points at a Builder-managed *.builder.cloud host", () => {
+    mocks.useOrg.mockReturnValue({
+      data: {
+        ...ownerOrg,
+        workspaceUrl: "https://ben-swarm-space.builder.cloud",
+        access: { signup: "open", orgCreation: "open" },
+      },
+      isLoading: false,
+    });
+    render(<OrgSwitcher />);
+    openMenu();
+    expect(menuItemLabels()).not.toContain("Create organization");
+  });
 });

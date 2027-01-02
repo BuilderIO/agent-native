@@ -29,6 +29,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@agent-native/toolkit/ui/alert-dialog";
+import { Badge } from "@agent-native/toolkit/ui/badge";
 import { Button } from "@agent-native/toolkit/ui/button";
 import {
   DropdownMenu,
@@ -79,7 +80,11 @@ import {
   useSettingsShell,
 } from "../settings/shell/context.js";
 import { settingsPageHref } from "../settings/shell/routing.js";
-import { useBuilderStatus } from "../settings/useBuilderStatus.js";
+import {
+  useBuilderConnectFlow,
+  useBuilderStatus,
+  type BuilderConnectionScope,
+} from "../settings/useBuilderStatus.js";
 import { connectedServerIntegrationId } from "./connected-server-id.js";
 import {
   shouldStartMcpOAuthReconnect,
@@ -130,6 +135,123 @@ function isModifiedClick(event: MouseEvent<HTMLAnchorElement>): boolean {
     event.ctrlKey ||
     event.shiftKey ||
     event.altKey
+  );
+}
+
+/**
+ * Pick an authorized scope to reconnect when Builder.io needs re-authorization.
+ * Returns undefined unless the caller has `canConnect[scope] === true` for the
+ * scope that needs reconnect, so non-admins and missing-permission payloads
+ * fall back to admin guidance instead of rendering a dead or unscoped CTA.
+ */
+function resolveBuilderReconnectScope(
+  orgNeedsReconnect: boolean,
+  personalNeedsReconnect: boolean,
+  canConnect?: Partial<Record<BuilderConnectionScope, boolean>> | null,
+): BuilderConnectionScope | undefined {
+  if (orgNeedsReconnect && canConnect?.org === true) return "org";
+  if (personalNeedsReconnect && canConnect?.personal === true) {
+    return "personal";
+  }
+  if (!orgNeedsReconnect && !personalNeedsReconnect) {
+    if (canConnect?.org === true) return "org";
+    if (canConnect?.personal === true) return "personal";
+  }
+  return undefined;
+}
+
+/**
+ * Builder.io tile when a stored grant has expired or needs re-authorization.
+ * Shown under Connected so Settings matches the chat reconnect banner, with a
+ * Reconnect CTA for callers allowed to reconnect and plain admin guidance for
+ * non-admin members.
+ */
+function BuilderReconnectButton({ scope }: { scope: BuilderConnectionScope }) {
+  const t = useT();
+  const flow = useBuilderConnectFlow({
+    provisionAccount: false,
+    trackingSource: "settings_integrations_page",
+  });
+  return (
+    <Button
+      type="button"
+      variant="outline"
+      size="sm"
+      disabled={flow.connecting}
+      onClick={() =>
+        flow.start({
+          provisionAccount: false,
+          trackingSource: "settings_integrations_page",
+          scope,
+        })
+      }
+    >
+      {flow.connecting ? <Spinner aria-hidden="true" /> : null}
+      {t("mcpIntegrations.reconnect")}
+    </Button>
+  );
+}
+
+function BuilderNeedsReconnectTile({
+  description,
+  href,
+  onOpen,
+  reconnectScope,
+}: {
+  description?: string | undefined;
+  href: string;
+  onOpen: () => void;
+  reconnectScope?: BuilderConnectionScope | undefined;
+}) {
+  const t = useT();
+  const requiresAdmin = reconnectScope === undefined;
+  const statusLabel = t(`${K}.reconnectRequired`);
+  const detailText = requiresAdmin
+    ? t("agentChat.setup.askAdminReconnectBuilder")
+    : description;
+  return (
+    <div
+      className="flex min-w-0 items-center gap-3 rounded-lg p-2.5"
+      data-integration-tile="Builder.io"
+      data-builder-needs-reconnect="true"
+    >
+      <a
+        href={href}
+        onClick={(event) => {
+          if (isModifiedClick(event)) return;
+          event.preventDefault();
+          onOpen();
+        }}
+        className="flex min-w-0 flex-1 items-center gap-3 rounded-md text-start transition-colors hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        <McpIntegrationLogo
+          name="Builder.io"
+          logoUrl={mcpIntegrationLogo(BUILDER_LOGO_ID)}
+          integrationId={BUILDER_LOGO_ID}
+        />
+        <span className="min-w-0 flex-1">
+          <span className="flex min-w-0 flex-wrap items-center gap-1.5">
+            <span className="truncate text-sm font-medium text-foreground">
+              Builder.io
+            </span>
+            <Badge
+              variant="outline"
+              className="shrink-0 border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300"
+            >
+              {statusLabel}
+            </Badge>
+          </span>
+          {detailText ? (
+            <span className="block truncate text-xs leading-5 text-muted-foreground">
+              {detailText}
+            </span>
+          ) : null}
+        </span>
+      </a>
+      {reconnectScope ? (
+        <BuilderReconnectButton scope={reconnectScope} />
+      ) : null}
+    </div>
   );
 }
 
@@ -531,10 +653,39 @@ export function IntegrationsPage({
 
   const normalizedQuery = query.trim().toLowerCase();
   const builderConnected = builder.status?.configured === true;
+  const builderOrgNeedsReconnect = Boolean(
+    builder.status?.grants?.org?.needsReconnect,
+  );
+  const builderPersonalNeedsReconnect = Boolean(
+    builder.status?.grants?.personal?.needsReconnect,
+  );
+  const builderNeedsReconnect =
+    !builderConnected &&
+    Boolean(
+      builder.status?.builderReauthorizationRequired ||
+      builderOrgNeedsReconnect ||
+      builderPersonalNeedsReconnect,
+    );
+  const builderInConnected = builderConnected || builderNeedsReconnect;
+  const builderReconnectScope = builderNeedsReconnect
+    ? resolveBuilderReconnectScope(
+        builderOrgNeedsReconnect,
+        builderPersonalNeedsReconnect,
+        builder.status?.canConnect,
+      )
+    : undefined;
   const builderDescription = t(`${K}.builderDescription`);
   const openBuilder = () =>
     navigate("integrations", BUILDER_INTEGRATION_SUBPAGE);
-  const builderTile = (
+  const builderTile = builderNeedsReconnect ? (
+    <BuilderNeedsReconnectTile
+      key="builder"
+      description={builderDescription}
+      href={settingsPageHref("integrations", BUILDER_INTEGRATION_SUBPAGE)}
+      onOpen={openBuilder}
+      reconnectScope={builderReconnectScope}
+    />
+  ) : (
     <IntegrationTile
       key="builder"
       name="Builder.io"
@@ -667,7 +818,7 @@ export function IntegrationsPage({
   const builderLoading = builder.loading && !builder.status;
   const builderUnreadable = !builder.status && !builder.loading;
   const showBuilderInConnected =
-    builderConnected && builderMatches && !normalizedQuery;
+    builderInConnected && builderMatches && !normalizedQuery;
   const hasConnected =
     showBuilderInConnected ||
     serverTiles.length > 0 ||
@@ -731,7 +882,7 @@ export function IntegrationsPage({
           </TileGrid>
         </TileGroup>
       ) : !normalizedQuery &&
-        (!builderConnected || availableAppTiles.length > 0) ? (
+        (!builderInConnected || availableAppTiles.length > 0) ? (
         <TileGroup
           title={
             builderUnreadable && availableAppTiles.length === 0
@@ -740,7 +891,7 @@ export function IntegrationsPage({
           }
         >
           <TileGrid>
-            {builderConnected ? null : builderTile}
+            {builderInConnected ? null : builderTile}
             {availableAppTiles}
           </TileGrid>
           {builderUnreadable ? (
