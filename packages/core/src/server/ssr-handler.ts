@@ -20,6 +20,7 @@ import {
   CHUNK_RECOVERY_PATH_SUFFIX,
   isLegacyChunkRecoveryRequest,
 } from "../shared/route-chunk-recovery-bootstrap.js";
+import { APP_LOCAL_REDIRECT_HEADER } from "../shared/sign-in-journey.js";
 import {
   AGENT_NATIVE_SOCIAL_IMAGE_ALT,
   AGENT_NATIVE_SOCIAL_IMAGE_HEIGHT,
@@ -514,8 +515,14 @@ async function rewriteMountedResponse(
 
   const location = headers.get("location");
   if (location?.startsWith("/") && !location.startsWith("//")) {
-    headers.set("location", prefixMountedPath(location, basePath));
+    headers.set(
+      "location",
+      headers.has(APP_LOCAL_REDIRECT_HEADER)
+        ? `${basePath}${location}`
+        : prefixMountedPath(location, basePath),
+    );
   }
+  headers.delete(APP_LOCAL_REDIRECT_HEADER);
 
   const contentType = headers.get("content-type") ?? "";
   if (!contentType.toLowerCase().includes("text/html")) {

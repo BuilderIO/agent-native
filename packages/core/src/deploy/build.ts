@@ -93,6 +93,7 @@ import {
   CHUNK_RECOVERY_QUERY_VALUE,
 } from "../shared/route-chunk-recovery-bootstrap.js";
 import { isTruthyRuntimeValue } from "../shared/runtime-config.js";
+import { APP_LOCAL_REDIRECT_HEADER } from "../shared/sign-in-journey.js";
 import {
   AGENT_NATIVE_SOCIAL_IMAGE_ALT,
   AGENT_NATIVE_SOCIAL_IMAGE_CACHE_BUSTER,
@@ -2478,8 +2479,9 @@ async function rewriteMountedResponse(response, basePath, pathname, request, isR
 
   const location = headers.get("location");
   if (location?.startsWith("/") && !location.startsWith("//")) {
-    headers.set("location", prefixMountedPath(location, basePath));
+    headers.set("location", headers.has('${APP_LOCAL_REDIRECT_HEADER}') ? basePath + location : prefixMountedPath(location, basePath));
   }
+  headers.delete('${APP_LOCAL_REDIRECT_HEADER}');
 
   const contentType = headers.get("content-type") || "";
   if (!contentType.toLowerCase().includes("text/html") || !response.body) {
