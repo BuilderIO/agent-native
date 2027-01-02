@@ -838,10 +838,11 @@ describe("docs agent web generation", () => {
       expect(
         listed.filter((page) => wanted.has(page.path) && page.markdown),
       ).toEqual([]);
-      if (
-        process.env.AGENT_NATIVE_DOCS_PRERENDER_DEFAULT_LOCALE_ONLY !== "true"
-      )
-        expect(translated(buildPrerenderPaths())).toEqual(expected);
+      const defaultLocaleOnly =
+        process.env.AGENT_NATIVE_DOCS_PRERENDER_DEFAULT_LOCALE_ONLY === "true";
+      expect(translated(buildPrerenderPaths())).toEqual(
+        defaultLocaleOnly ? [] : expected,
+      );
       vi.stubEnv("VITE_STORE_SITE", "false");
       try {
         expect(
