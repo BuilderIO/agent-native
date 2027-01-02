@@ -193,12 +193,12 @@
       "t": "OpenClaw 左侧显示一段关于逾期发票的聊天，右侧显示包含图表和客户列表的仪表板"
     },
     "alt:manus:app:openclaw.rev.intro": {
-      "h": "c7896c14db36",
-      "t": "如果您愿意动手折腾，OpenClaw 可以低成本处理一些小型重复事务，不过**通过 Get 安装的版本不包含它的聊天应用和定时任务功能**。"
+      "h": "2cb18d6efb55",
+      "t": "如果您愿意动手折腾，OpenClaw 可以低成本处理一些小型重复事务，不过**您在此处安装的版本不包含它的聊天应用和定时任务功能**。"
     },
     "alt:manus:app:openclaw.rev.clip.alt": {
-      "h": "42cbd0053570",
-      "t": "虚构演示工作区的 Linux 终端中，cat 显示 demo-notes SKILL.md 文件，openclaw skills info demo-notes 在本地识别该技能且不执行任何内容，然后 clear 回到干净的提示符"
+      "h": "dc225d90d49a",
+      "t": "虚构演示工作区的 Linux 终端中，cat 显示 demo-notes SKILL.md 文件，openclaw skills info demo-notes 在本地识别该技能且不执行任何内容。"
     },
     "alt:manus:app:openclaw.rev.good[0]": {
       "h": "a0986c2dd412",
@@ -699,6 +699,10 @@
     "cmp:manus:add[0].summary": {
       "h": "decde1570675",
       "t": "启动、重新打开长对话、显示一个问题的回答，OpenClaw 都更早完成。我们使用了立即回复的替身模型，因此这些时间并不代表真实模型的回复速度。"
+    },
+    "rev:openclaw:story:skills.clip.alt": {
+      "h": "dc225d90d49a",
+      "t": "虚构演示工作区的 Linux 终端中，cat 显示 demo-notes SKILL.md 文件，openclaw skills info demo-notes 在本地识别该技能且不执行任何内容。"
     }
   }
 }

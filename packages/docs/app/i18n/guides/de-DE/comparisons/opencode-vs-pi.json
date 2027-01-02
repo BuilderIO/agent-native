@@ -153,8 +153,8 @@
       "t": "Desktop-App mit Diff-Ansicht"
     },
     "vs:opencode-vs-pi.grid.rows[1].note": {
-      "h": "e685bb33445a",
-      "t": "OpenCode bietet eine plattformübergreifende Desktop-App mit integriertem Review-Bereich. Die Pi CLI bleibt im Terminal. Earendils eigene [Erweiterung pi-review-loop](https://github.com/earendil-works/pi-review-loop) öffnet mit /diff-review ein natives Fenster zum Prüfen von Diffs. Außerdem gibt es [Pi Roam](https://pi.dev/roam) als Alphaversion für macOS und den Browser mit eigener Diff-Ansicht."
+      "h": "cf60b7894353",
+      "t": "OpenCode bietet eine plattformübergreifende Desktop-App mit integriertem Review-Bereich. Die Pi CLI bleibt im Terminal, und Earendils eigene [Erweiterung pi-review-loop](https://github.com/earendil-works/pi-review-loop) öffnet über /diff-review ein natives Fenster zum Prüfen von Diffs. Außerdem ist [Pi Roam](https://pi.dev/roam) eine Alpha-App für macOS und den Browser mit eigener Diff-Ansicht."
     },
     "vs:opencode-vs-pi.grid.rows[2].name": {
       "h": "9e1112824591",

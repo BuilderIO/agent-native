@@ -128,7 +128,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**There’s no drawing scale or formal polish.** You get no rulers or real-world units for floor plans, and one user warns its sketchy look feels unprofessional for customer-facing diagrams.",
-          "**Existing OmniGraffle drawings don’t come over.** Excalidraw can’t open OmniGraffle files, and an exported SVG can arrive as one flat, uneditable picture (ours did).",
+          "**Existing OmniGraffle drawings don’t come over.** Excalidraw can’t open OmniGraffle files, and an exported SVG can arrive as one flat picture you can’t edit.",
           "**Managing multiple drawings is clumsy.** The free editor keeps one drawing in browser storage, which clearing browser data can erase.",
         ],
         quotes: [
@@ -252,7 +252,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I make a Graphviz map from a spreadsheet?",
-            a: 'Yes, a spreadsheet can write the connection list for you. Two columns name the linked places and a third joins them, like "London" -> "Rome"; wrapped in digraph { … } that is a DOT map you can paste into Graphviz Online.',
+            a: 'Yes, a spreadsheet can write the connection list for you. Two columns name the linked places and a third joins them, like "London" -> "Rome". Wrap the lines in digraph { … } to get a DOT map you can paste into Graphviz Online.',
             sources: [
               [
                 "Graphviz on its language",
@@ -285,7 +285,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
     heading: "Can I keep editing my OmniGraffle drawings?",
     table: {
       takeaway:
-        "**Keep the OmniGraffle file if the drawing still needs to change**; treat the move as a redraw.",
+        "**Keep the OmniGraffle file if the drawing still needs to change.** Treat the move as a redraw.",
       columns: [
         "OmniGraffle file",
         "Exported drawing / DOT list",
@@ -305,7 +305,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "Cannot open OmniGraffle files" },
             { status: "partial", text: "Takes DOT text only" },
-            "You can’t drag boxes in Graphviz Online, so edit the DOT text or switch layouts. OmniGraffle 7.26.1 imported our DOT file with its labels, though it reads only part of the language.",
+            "You can’t drag boxes in Graphviz Online, so edit the DOT text or switch layouts. OmniGraffle imported our DOT file with its labels, though it reads only part of the language.",
           ],
         },
       ],

@@ -149,8 +149,8 @@
       "t": "Wir ließen den Web-Editor von Graphviz Online (ecaf161a) lokal in Chrome 159 auf einem Mac laufen. Sein Code sendet den eingegebenen Text an den DOT-Parser. Wir gaben den vollständigen Text von zwei öffentlichen .graffle-Dateien ein. Beide gaben in der ersten Zeile einen Syntaxfehler. Ein DOT-Diagramm funktionierte vor und nach jedem Versuch. In derselben Offline-Browserkopie löschte das Neuladen, während ein Syntaxfehler angezeigt wurde, ungespeicherte Bearbeitungen ohne Warnung; andere Browser oder die Agent-Native-Mac-Edition testeten wir nicht."
     },
     "rev:graphviz:method[3][0]": {
-      "h": "338752ee6ef5",
-      "t": "Wir haben acht Layouts mit denselben 18 Orten und 51 Routen verglichen. Patchwork zeigte alle 18 Orte, aber keine der Routen. Die anderen sieben zeigten jede Route."
+      "h": "60e8a29d672b",
+      "t": "Wir haben acht Layouts mit denselben 18 Orten und 51 Routen verglichen. Patchwork zeigte alle 18 Orte, aber keine der Routen. Die anderen sieben zeigten jede Route. Unabhängig davon importierte OmniGraffle 7.26.1 unsere DOT-Datei samt Beschriftungen."
     },
     "rev:graphviz:compat.heading": {
       "h": "75fa7d4c15cf",
@@ -193,8 +193,8 @@
       "t": "Unsere DOT-Datei wurde importiert"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "9f6282664aa9",
-      "t": "OmniGraffle führt nur teilweise Unterstützung für die DOT-Sprache auf. OmniGraffle 7.26.1 importierte unsere DOT-Datei samt Beschriftungen."
+      "h": "c9ee280578b5",
+      "t": "OmniGraffle gibt Unterstützung nur für einen Teil der DOT-Sprache an, importierte unsere DOT-Datei jedoch samt Beschriftungen."
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -229,8 +229,8 @@
       "t": "Sie können im Menü Engine zwischen Layouts wechseln, ohne die DOT-Liste zu bearbeiten."
     },
     "rev:graphviz:story:arrange.b[3].t[0]": {
-      "h": "5882e73761d2",
-      "t": "**Patchwork behielt alle 18 Städte, ließ aber alle 51 Routen weg.** Die anderen sieben Layouts, die wir ausprobierten, zeigten jede Verbindung."
+      "h": "f79d0f62e31e",
+      "t": "**Überspringen Sie das Patchwork-Layout, wenn Sie Verbindungen sehen müssen.** Es platzierte die Formen, ließ aber jeden Pfeil weg, während die anderen sieben Layouts sie behielten."
     },
     "rev:graphviz:story:arrange.credit[0]": {
       "h": "949b2bad4e06",

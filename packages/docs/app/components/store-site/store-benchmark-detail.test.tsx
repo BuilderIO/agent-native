@@ -354,7 +354,8 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
       if (slug === "premiere-pro" && ["kdenlive", "shotcut"].includes(row.id)) {
         ok(guideEntry);
         // oracle-change: Premiere Pro’s page now shows FilmCraft’s web edition grade, the same one the ranking uses.
-        const speed = row.id === "shotcut" ? 32 : 21.7;
+        // oracle-change: The December 31 rerun of the Premiere Pro test no longer counts self-closing messages.
+        const speed = row.id === "shotcut" ? 62.3 : 31.4;
         ok(Math.abs((guideEntry.performance ?? -1) - speed) < 0.051);
         Object.assign(expected, { performance: guideEntry.performance });
         for (const key of [
@@ -382,16 +383,18 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
     pages.set(slug, html);
   }
   expect(rows.find((row) => row.id === "materialcraft")?.performance).toBe(
-    18.60989511802,
+    // oracle-change: A four-job Mac test replaces the three-job Linux test of the web edition.
+    26.55518873282,
   );
   expect(decodeHtml(pages.get("substance-3d-designer") ?? "")).toContain(
-    "The D beside Designer is for the MaterialCraft Mac app. Get installs the slower web edition, which also earned a D against Material Maker.",
+    "The D beside Designer is for the MaterialCraft Mac app. The version you install here is the slower web edition, which also earned a D against Material Maker.",
   );
   expect(rows.find((row) => row.id === "texturecraft")?.performance).toBe(
-    8.17523358689,
+    // oracle-change: The faster-bake web build was timed against the Mac app on December 31, 2026.
+    21.18489876096,
   );
   expect(decodeHtml(pages.get("substance-3d-painter") ?? "")).toContain(
-    "The B beside Painter is for the TextureCraft Mac app. Get installs the slower web edition, which earned a D against the Mac app.",
+    "The B beside Painter is for the TextureCraft Mac app. The version you install here is the slower web edition, which earned a D against the Mac app.",
   );
   const photo = pages.get("photoshop");
   expect(photo).toContain('id="file-compatibility"');

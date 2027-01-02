@@ -100,12 +100,12 @@ faqs:
 
 작업 항목은 이름이 정해진 한 사람이 맡고 기한을 알 때 처리됩니다. **각 항목을 작업, 이름, 날짜로 쓰세요.** 예를 들면 "결제 업체에 5월 20일 일정 확인(Marcus, 금요일)"입니다. 담당자로 "우리"나 "팀"을 쓰지 마세요.
 
-노트에 누가 맡았는지 나와 있지 않다면 보내기 전에 물어보세요. 날짜가 나오지 않았다면 비워 두지 말고 "다음 회의까지"라고 쓰세요. 미해결 질문에도 답을 알아올 참석자를 담당자로 정하세요. 이제 Fernhill 목록은 다음과 같습니다.
+노트에 누가 맡았는지 나와 있지 않다면 보내기 전에 물어보세요. 정해진 날짜가 없다면 "날짜 확인 필요"라고 쓰고 담당자에게 물어보세요. 미해결 질문에도 답을 알아올 참석자를 담당자로 정하세요. 이제 Fernhill 목록은 다음과 같습니다.
 
 - 결제 업체에 5월 20일 일정 확인(Marcus, 금요일)
 - Marcus에게 최종 홈페이지 사진 파일 전달(Dana, 수요일)
 - 출시 이메일은 누가 쓰나?(Theo가 회의에 빠진 Lena에게 금요일까지 확인)
-- 기존 블로그 링크를 새 사이트로 리디렉션하나?(Marcus가 다음 회의까지 확인)
+- 기존 블로그 링크를 새 사이트로 리디렉션하나?(Marcus, 날짜 확인 필요)
 
 ### 4. 두 문장짜리 개요 쓰기
 
@@ -163,8 +163,8 @@ Action items
 
 Open questions
 - Who writes the launch email? Theo asks Lena by Friday.
-- Do old blog links redirect to the new site? Marcus checks
-  by next sync.
+- Do old blog links redirect to the new site? Marcus, date to
+  confirm.
 
 Next sync: Tuesday, May 9
 ```
@@ -178,7 +178,7 @@ testing the new checkout.
 - @Marcus: confirm May 20 with the payments vendor, Fri
 - @Dana: send final photo files to Marcus, Wed
 - Open: launch email owner (@Theo asks Lena, Fri), old blog
-  links (@Marcus, next sync)
+  links (@Marcus, date to confirm)
 ```
 
 ## Agent-Native Clips로 회의 요약 작성하는 방법

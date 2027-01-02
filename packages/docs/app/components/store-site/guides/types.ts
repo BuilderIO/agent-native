@@ -275,6 +275,8 @@ export type AppGuide = {
   performance?: string;
   /** Replaces parts of the original’s performance notes. */
   performanceText?: Partial<PerformanceText>;
+  /** Shown under the review’s grade table. */
+  gradeNote?: string;
   compatibility: Compatibility;
   /** This review’s own examples, shown after the shared image comparisons. */
   stories?: (ImageStudy | StoryStudy)[];
@@ -341,6 +343,8 @@ export type AlternativesGuide = {
   heroNote?: string;
   /** Example agent prompt shown under the guide’s mod list. */
   modPrompt?: string;
+  /** Related Store apps discussed in the guide, shown only in its mod section. */
+  modHosts?: string[];
   original: ProductSection;
   apps: Record<string, ProductSection>;
   outside?: OutsideApp[];

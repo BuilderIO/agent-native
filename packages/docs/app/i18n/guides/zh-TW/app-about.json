@@ -1713,20 +1713,20 @@
       "t": "新增字幕"
     },
     "app:anarlog:overview": {
-      "h": "2a38be3d3018",
-      "t": "在執行 macOS 26 或更新版本的 Apple 晶片 Mac 上對照會議逐字稿撰寫筆記。"
+      "h": "5ff160fc82c5",
+      "t": "在執行 macOS 26 或以上版本的 Apple 晶片 Mac 上，無需帳號即可錄音。按一下「取得」會安裝 Anarlog 2.0.23。\n\n首次設定時，必須允許 Anarlog 使用麥克風錄下你的聲音、錄製系統音訊以收錄其他人的聲音，並透過輔助使用讀取會議控制項和畫面上的聊天內容。如果設定卡住，請結束 Anarlog 後重新開啟。\n\n在我們測試的 Mac 上，使用 Apple Speech 必須先下載。我們未能確認能否將語音轉成文字。\n\n透過「取得」安裝的 Anarlog 2.0.23 會阻擋與 Ollama 和 LM Studio 等本機模型伺服器的連線。我們未能在本機產生摘要。開發者提供的版本可以用 Pro 或自己的 API 金鑰產生摘要。在其他 App 中聽寫需要 Pro。"
     },
     "app:anarlog:features.0": {
       "h": "f775ebad5697",
       "t": "錄音時輸入筆記"
     },
     "app:anarlog:features.1": {
-      "h": "bc649e1cf2b3",
-      "t": "閱讀逐字稿"
+      "h": "10da5852e506",
+      "t": "重新開啟已儲存的錄音"
     },
     "app:anarlog:features.2": {
-      "h": "2b49de5edeff",
-      "t": "摘要會議內容"
+      "h": "d11c0d31900a",
+      "t": "匯入逐字稿"
     }
   }
 }

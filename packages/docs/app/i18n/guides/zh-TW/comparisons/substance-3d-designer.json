@@ -5,8 +5,8 @@
       "t": "下一位美術人員需要**調整材質參數**，還是只需要使用成品貼圖？"
     },
     "alt:substance-3d-designer:quickTake": {
-      "h": "27eb9eed9d3c",
-      "t": "需要在 Painter 中調整 SBSAR 滑桿時請保留 **Substance 3D Designer**。\n想要熟悉的控制項與圖片匯出功能可選 **MaterialCraft**。\n製作遊戲材質可試試 **Material Maker**。"
+      "h": "05017e4f6137",
+      "t": "如果藝術家需要在 Painter 裡用你的滑桿，請保留 **Substance 3D Designer**。\n想要熟悉的控制和成品圖像，可以試試 **MaterialCraft**。請妥善保留原始 SBS 檔案，因為編輯可能會消失。\n新的遊戲材質請選 **Material Maker**。它打不開 Designer 專案。"
     },
     "alt:substance-3d-designer:overview": {
       "h": "a5666d730b5e",
@@ -33,16 +33,16 @@
       "t": "Substance 3D Designer 透過連接方塊來製作材質，而不是用筆刷描繪，因此**修改前面的步驟，就會更新後續所有內容**。複雜的節點圖需要仔細整理，才容易閱讀。"
     },
     "alt:substance-3d-designer:orig.rev.good[0]": {
-      "h": "3eeadb1421af",
-      "t": "**你做的任何東西都不會是定案。**一週後縮小圖案尺寸，上面加的磨損效果仍然保留。"
+      "h": "2357b5d12dac",
+      "t": "**事後再改圖案。** 你可以不重做上面加的磨損細節，就能調整它的大小。"
     },
     "alt:substance-3d-designer:orig.rev.good[1]": {
       "h": "228b323969d3",
       "t": "**你的材質在 Painter 中仍保留控制項。**使用你材質的人仍可移動你選擇分享的滑桿。"
     },
     "alt:substance-3d-designer:orig.rev.bad[0]": {
-      "h": "5a3035947bd0",
-      "t": "**大型材質需要下功夫。**一位藝術家說，複雜材質要花很多心力製作。請從一開始就為你的區塊命名並分組。"
+      "h": "f2e490e6d689",
+      "t": "**給區塊命名並分組**，邊做邊整理。複雜的材質做起來費時，也很容易弄丟連接關係。"
     },
     "alt:substance-3d-designer:orig.rev.bad[1]": {
       "h": "8886fef55514",
@@ -89,8 +89,8 @@
       "t": "**你可以從圖案和噪聲開始，不必自己製作。**它的函式庫把這些項目列在你的區塊旁邊，預覽會同時顯示平面影像和模型上的效果。它可匯出給 Unity、Unreal 和 Godot，也能把你的材質畫到 3D 模型上。"
     },
     "alt:substance-3d-designer:app:material-maker.bad": {
-      "h": "5b4e83a3527a",
-      "t": "**你得重新開始你的 Designer 材質。**它的文件沒有把 Designer 的檔案列在它能開啟的檔案之中。至於 Blender，它的手冊說它匯出影像，由你自己連接。"
+      "h": "f5a5bc25cd97",
+      "t": "**做好重建 Designer 材質的準備。** Material Maker 只能開啟它自己的專案格式。若要供 Blender 使用，請匯出圖像並自行連接。"
     },
     "alt:substance-3d-designer:app:material-maker.slides[0].alt": {
       "h": "53bfcb5bc307",
@@ -189,8 +189,8 @@
       "t": "即使能在 MaterialCraft 中開啟的 Designer 專案，在存回時也可能遺失你的編輯並封鎖連接。"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.good[0]": {
-      "h": "5ee48c1623d9",
-      "t": "**操作習慣也能沿用。**MaterialCraft 描述的流程相同：按空白鍵搜尋方塊，將它連接起來，再到右側面板調整。"
+      "h": "6ab6543640dd",
+      "t": "**快速找到區塊。** MaterialCraft 的指南說，你可以按空白鍵搜尋區塊，連接它，然後在右側面板裡調整。"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.good[1]": {
       "h": "583646539698",
@@ -221,8 +221,8 @@
       "t": "MaterialCraft 中出現亮粉紅色區塊是我的錯嗎？"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[0].a": {
-      "h": "a60def8ce0fe",
-      "t": "**不，它表示該區塊撞到了內建限制。** 一位使用者回報 Dirt 4 在 512 像素時可運作，在 1024 時失敗，因此降低大小或切換噪聲可以避開錯誤。"
+      "h": "7e9b12c2574d",
+      "t": "**大概不是。** 你可能碰到了內建限制。一位使用者回報 Dirt 4 在 512 像素時可用，在 1024 時失敗。請試試降低解析度或換一種雜訊。較小的尺寸並不總是能解決。"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[0].sources[0]": {
       "h": "d788b854fea3",
@@ -257,16 +257,16 @@
       "t": "我可以帶入我的 Designer 專案嗎？"
     },
     "alt:substance-3d-designer:compat.body": {
-      "h": "7bd6f33e0d15",
-      "t": "**MaterialCraft 可提高已儲存紋理的解析度。** 我們的兩個複本回到 Designer 時細節更精細，因為 MaterialCraft 在原始檔案未設定尺寸時儲存了 1024 像素 (Designer 預設為 256 像素)。"
+      "h": "372d00a0fed4",
+      "t": "如果材質在 Designer 裡看起來不一樣，請**檢查它的解析度**。當原始專案把尺寸留空時，MaterialCraft 儲存的尺寸比 Designer 的默認尺寸更大。我們的石頭和鏽跡回來時細節更細了。"
     },
     "alt:substance-3d-designer:compat.evidence": {
       "h": "681317bd2c7b",
       "t": "Adobe 的 SBSAR 檔案說明"
     },
     "alt:substance-3d-designer:compat.table.takeaway": {
-      "h": "26ab3c2b2e6f",
-      "t": "**12 個 Designer 專案中，只有 4 個自 MaterialCraft 存回後外觀正確。** 五個遺失了編輯和區塊連接，Material Maker 則無法開啟 SBS 檔案。"
+      "h": "f6e76e6685f4",
+      "t": "**保留你的原始 SBS 檔案。** MaterialCraft 開啟了我們試過的每個專案，但近一半在回到 Designer 後遺失了編輯內容和區塊連接。Material Maker 打不開 SBS 檔案。"
     },
     "alt:substance-3d-designer:compat.table.col[0]": {
       "h": "d10f2545fa08",
@@ -301,8 +301,8 @@
       "t": "12 筆中有 7 筆保留了編輯"
     },
     "alt:substance-3d-designer:compat.table.row[1].c[2]": {
-      "h": "52e9fd401e28",
-      "t": "12 個專案全部開啟，其中七個帶著編輯完好地傳回 Designer（四個與原稿外觀相符）。另外五個**遺失了編輯內容，以及區塊之間的連線**。"
+      "h": "ae9124c64589",
+      "t": "遺失編輯內容和區塊連接的那些檔案，都是用同一批區塊做出的金屬材質。即使編輯保留了下來，在 Designer 裡外觀也可能不同。"
     },
     "alt:substance-3d-designer:compat.table.row[2].c[0]": {
       "h": "6a3d19ed8004",
@@ -329,8 +329,8 @@
       "t": "Substance 3D Designer 中的石材質，呈現為相連區塊、圓柱體上的材質和扁平圖片"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "e475e3e16be5",
-      "t": "**在 Mac 上，Material Maker 開啟節點圖並顯示變更的速度最快。** Designer 儲存三張貼圖最快，領先 MaterialCraft，而 Material Maker 遠遠落後。\n\nDesigner 旁邊的 D 評級針對 MaterialCraft 的 Mac 應用程式。Get 安裝的是較慢的網頁版，與 Material Maker 相比同樣獲得 D 評級。"
+      "h": "c2dad194a97a",
+      "t": "**Material Maker 在這個材質上顯示編輯最快**，但匯出花的時間最長。Designer 最先完成匯出，其次是 MaterialCraft。Material Maker 也最先開啟，不過它只畫了 3D 預覽，其他則連平面圖也一起畫了。\n\nDesigner 旁邊的 D 指的是 MaterialCraft 的 Mac 應用程式。你在這裡安裝的是更慢的網頁版，與 Material Maker 相比也是 D。"
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "57ca47ea60a2",
@@ -353,12 +353,12 @@
       "t": "MaterialCraft 有大部分日常會用到的工具，也有大型圖案庫。**Designer 的 SBSAR 檔案能將滑桿設定帶到其他應用程式。** Material Maker 也有大部分建材質的工具，但它列出的專案類型中沒有 SBS。"
     },
     "cmp:substance-3d-designer:takeaway": {
-      "h": "58fb405db16d",
-      "t": "**若其他人透過 SBSAR 檔案在 Painter 中調整你的材質**，或你依賴其資料庫，請繼續使用 Substance 3D Designer。\n\n**若你想為遊戲 (Unity、Unreal 或 Godot) 製作材質**，且沒有 Designer 專案需要一併帶入，可查看 Material Maker。它曾在重試前當機一次。\n\n**若想以類似 Designer 的版面建立材質**，且只需要完成的圖片，可試用 MaterialCraft。"
+      "h": "8aea6ed42b94",
+      "t": "如果藝術家依賴它的庫，或需要把可調整的 SBSAR 材質傳到 Painter，請保留 **Substance 3D Designer**。\n\nUnity、Unreal 或 Godot 中的新遊戲材質請選 **Material Maker**。既有的 Designer 專案需要重建。我們在 Linux 上重新連接一個顏色控制時它當機過一次，再試一次就好了。\n\n如果你喜歡 Designer 的版面配置，只需要成品紋理，可以試試 **MaterialCraft**。在確定之前，請確認圖案能在你的最終尺寸下渲染。"
     },
     "cmp:substance-3d-designer:method": {
-      "h": "20e4b4ca7e20",
-      "t": "我們從 Adobe 的文件取得 Substance 3D Designer 的功能資訊。SBS 是 Designer 自己的格式，因此其相容性顯示為 Native。整體分數不計入此項。\n\n「取得」會安裝 MaterialCraft 的網頁版。我們使用 Mac 應用程式與命令列工具來檢查圖磚、圖片匯出與 FX-Map。我們也查閱了開發者的文件與原始碼。\n\n我們在 Mac 上以 MaterialCraft 網頁版（0.5.0）與 Designer 16.1.2 試用了 12 個 Designer 專案。12 個專案全都由其他人製作並發布。其中五個是使用相同六個區塊、但數值不同的金屬材質。\n\n我們在 15 分鐘內逐一在 MaterialCraft 中開啟每個專案，更改一個數值，存為 SBS，再將副本與套用相同更改的原稿並排在 Designer 中開啟。過程中，我們為更改後的重新計算設定了 30 分鐘上限。\n\n其中兩個專案第一次嘗試時沒有結果，因此獲得第二次機會，且只計算第二次的結果。12 個專案全都在 MaterialCraft 中成功開啟；12 個存檔副本中，有 7 個能在 Designer 中開啟，套用的更改仍在，且不需要修復；這 7 個副本中有 4 個經我們兩位 AI 讀者（由兩個 AI 模型判斷存檔副本，而非人工判斷）判斷為正確。這 7 個副本中，有兩個（一個石材、一個鏽蝕材質）顯示出比原稿更細緻的細節。MaterialCraft 會將 1024 px 的圖片尺寸存入副本。原稿未設定尺寸，因此 Designer 以 256 px 繪製。讀者對最後一個副本意見不一致，該副本是一組木板。其餘五個副本是金屬材質。它們在 Designer 中開啟時，區塊之間的連接遺失了，我們的更改也沒有保留下來。在 MaterialCraft 中，它們的鏡面反射與光澤貼圖是黑色的，但在 Designer 中，原稿卻顯示有色彩。我們沒有評分其餘七個副本在 MaterialCraft 中的外觀，因為我們沒有將兩個應用程式設定為相同的圖片尺寸或相同的 3D 光源。這是我們的失誤，在看到讀者的判斷結果後，我們決定不將這項比較納入。\n\n在 Mac 上，MaterialCraft 的命令列工具以 1024 像素渲染了 180 個圖案、噪聲與材質中的 163 個。其餘 17 個失敗，包括 Dirt 4。\n\n我們在 Linux 與 Mac 上測試了 Material Maker 1.8。其 Blender 匯出的六張圖片全都成功開啟。在 Linux 上，我們檢查了已連接的區塊、資料庫、3D 預覽、SVG 圖案、匯出功能、SBSAR 發布與可調整材質；Material Maker 曾在重新連接色彩控制時於 Linux 上當機一次，但重試後恢復正常。\n\n在 Mac 上，我們尋找圖表書籤。我們也嘗試開啟一個用 MaterialCraft 自行製作的 SBS 檔案，但沒有任何檔案開啟成功。Material Maker 的程式碼只載入其自身的兩種專案檔案類型，因此其相容性分數為 0。每一列記錄了我們嘗試的內容，其餘資訊來自其文件與原始碼。\n\n我們計算兩次功能分數：第一次跳過未知項，第二次將未知項計算為缺失。若兩次的等級相同，我們採用較低的分數。若等級不同，或未知功能超過五分之一，我們不給予成績等級。\n\n我們在一台 Mac 上以 4,096 × 4,096 像素測量了 Designer、MaterialCraft 和 Material Maker。我們也在配備 NVIDIA L4 顯示卡的 Linux 上測量了 MaterialCraft 和 Material Maker。"
+      "h": "154ccd0e1a25",
+      "t": "我們從 Adobe 的文件取得 Substance 3D Designer 的功能資訊。SBS 是 Designer 自己的格式，因此其相容性顯示為 Native。整體分數不計入此項。\n\n「取得」會安裝 MaterialCraft 的網頁版。我們使用 Mac 應用程式與命令列工具來檢查圖磚、圖片匯出與 FX-Map。我們也查閱了開發者的文件與原始碼。\n\n我們在 Mac 上以 MaterialCraft 網頁版（0.5.0）與 Designer 16.1.2 試用了 12 個 Designer 專案。12 個專案全都由其他人製作並發布。其中五個是使用相同六個區塊、但數值不同的金屬材質。\n\n我們在 15 分鐘內逐一在 MaterialCraft 中開啟每個專案，更改一個數值，存為 SBS，再將副本與套用相同更改的原稿並排在 Designer 中開啟。過程中，我們為更改後的重新計算設定了 30 分鐘上限。\n\n其中兩個專案第一次嘗試時沒有結果，因此獲得第二次機會，且只計算第二次的結果。12 個專案全都在 MaterialCraft 中成功開啟；12 個存檔副本中，有 7 個能在 Designer 中開啟，套用的更改仍在，且不需要修復；這 7 個副本中有 4 個經我們兩位 AI 讀者（由兩個 AI 模型判斷存檔副本，而非人工判斷）判斷為正確。這 7 個副本中，有兩個（一個石材、一個鏽蝕材質）顯示出比原稿更細緻的細節。MaterialCraft 會將 1024 px 的圖片尺寸存入副本。原稿未設定尺寸，因此 Designer 以 256 px 繪製。讀者對最後一個副本意見不一致，該副本是一組木板。其餘五個副本是金屬材質。它們在 Designer 中開啟時，區塊之間的連接遺失了，我們的更改也沒有保留下來。在 MaterialCraft 中，它們的鏡面反射與光澤貼圖是黑色的，但在 Designer 中，原稿卻顯示有色彩。我們沒有評分其餘七個副本在 MaterialCraft 中的外觀，因為我們沒有將兩個應用程式設定為相同的圖片尺寸或相同的 3D 光源。這是我們的失誤，在看到讀者的判斷結果後，我們決定不將這項比較納入。\n\n在 Mac 上，MaterialCraft 的命令列工具以 1024 像素渲染了 180 個圖案、噪聲與材質中的 163 個。其餘 17 個失敗，包括 Dirt 4。\n\n我們在 Linux 與 Mac 上測試了 Material Maker 1.8。其 Blender 匯出的六張圖片全都成功開啟。在 Linux 上，我們檢查了已連接的區塊、資料庫、3D 預覽、SVG 圖案、匯出功能、SBSAR 發布與可調整材質；Material Maker 曾在重新連接色彩控制時於 Linux 上當機一次，但重試後恢復正常。\n\n在 Mac 上，我們尋找圖表書籤。我們也嘗試開啟一個用 MaterialCraft 自行製作的 SBS 檔案，但沒有任何檔案開啟成功。Material Maker 的程式碼只載入其自身的兩種專案檔案類型，因此其相容性分數為 0。每一列記錄了我們嘗試的內容，其餘資訊來自其文件與原始碼。\n\n我們計算兩次功能分數：第一次跳過未知項，第二次將未知項計算為缺失。若兩次的等級相同，我們採用較低的分數。若等級不同，或未知功能超過五分之一，我們不給予成績等級。\n\n我們在一台 Mac 上以 4,096 × 4,096 像素測量了 Designer、MaterialCraft 和 Material Maker。我們也於 2026 年 12 月 30 日在配備 M1 晶片的 Mac mini 上，對 MaterialCraft 網頁版與 Material Maker 1.8 做了五輪新測試。"
     },
     "cmp:substance-3d-designer:row:connected-blocks.note": {
       "h": "e60dfcbba702",
@@ -369,12 +369,12 @@
       "t": "三款都會在工作時在模型上顯示材質。在 Linux 上重新開啟一個 Material Maker 專案時，模型變成粉紅色，平面影像卻保持正確。我們不知道原因。"
     },
     "cmp:substance-3d-designer:row:sbs-projects.note": {
-      "h": "0fb8a6b9cf73",
-      "t": "12 個 Designer 專案全部在 MaterialCraft 中開啟，7 個存回 Designer 時編輯完整，4 個與原始外觀一致 (五個遺失了編輯和區塊連接)。MaterialCraft 的開發團隊不保證每項更改都能存回。Material Maker 列出的專案類型中不包含 SBS。"
+      "h": "85ca1c074564",
+      "t": "MaterialCraft 開啟了我們試過的每個 SBS 專案，但近一半在回到 Designer 後遺失了編輯內容和區塊連接。開發商並不保證每次更改都能完整保留。Material Maker 只能開啟它自己的專案格式。"
     },
     "cmp:substance-3d-designer:row:ready-made-blocks.note": {
-      "h": "eea2da0ace02",
-      "t": "MaterialCraft 有大型素材庫。在 180 個圖樣、噪聲和完成材質中，有 163 個能在 Mac 上以 1024 像素順利渲染，17 個渲染失敗。我們在 Linux 上修改了 Material Maker 的磚塊圖樣。"
+      "h": "47900631694a",
+      "t": "請按最終解析度試試 MaterialCraft 的庫圖案。大多數在 Mac 上都能渲染，但有些失敗了。在 Linux 的 Material Maker 裡，我們可以自訂內建的磚塊圖案。"
     },
     "cmp:substance-3d-designer:row:image-export.note": {
       "h": "d4fa60aa6745",
@@ -393,8 +393,8 @@
       "t": "除非先把文字轉為形狀，否則 Designer 和 MaterialCraft 都會省略 SVG 的文字。Designer 也不支援漸層，MaterialCraft 則會省略連結圖片。在 Linux 上，Material Maker 保留了我們圖片的三角形和漸層，但失去了文字。"
     },
     "cmp:substance-3d-designer:row:adjust-in-painter.note": {
-      "h": "8e231ab4fbe5",
-      "t": "Designer 的滑桿在 Substance 3D Painter 中可用。MaterialCraft 的滑桿在兩個應用程式都安裝時，可在 TextureCraft 桌面應用程式中使用，但 TextureCraft 瀏覽器版只顯示它們。在 Material Maker 中重新連接顏色控制後，磚塊從黃色變成藍色。它在 Linux 上當機一次，重新執行後就成功了。我們還沒有把 Material Maker 的可調整材質移到其他應用程式。"
+      "h": "528d8bd807b4",
+      "t": "Designer 的滑桿在 Painter 中可用。要在 TextureCraft 中調整連結的材質，請在同一台電腦上安裝 MaterialCraft 和 TextureCraft。TextureCraft 網頁版只顯示控制。我們在 Linux 上當機並重試後，能在 Material Maker 裡改磚塊顏色。我們還沒核實那些控制在其他應用程式中是否可用。"
     },
     "cmp:substance-3d-designer:row:blur.note": {
       "h": "ff022012d450",
@@ -457,8 +457,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:substance-3d-designer:trial.summary": {
-      "h": "e475e3e16be5",
-      "t": "**在 Mac 上，Material Maker 開啟節點圖並顯示變更的速度最快。** Designer 儲存三張貼圖最快，領先 MaterialCraft，而 Material Maker 遠遠落後。\n\nDesigner 旁邊的 D 評級針對 MaterialCraft 的 Mac 應用程式。Get 安裝的是較慢的網頁版，與 Material Maker 相比同樣獲得 D 評級。"
+      "h": "c2dad194a97a",
+      "t": "**Material Maker 在這個材質上顯示編輯最快**，但匯出花的時間最長。Designer 最先完成匯出，其次是 MaterialCraft。Material Maker 也最先開啟，不過它只畫了 3D 預覽，其他則連平面圖也一起畫了。\n\nDesigner 旁邊的 D 指的是 MaterialCraft 的 Mac 應用程式。你在這裡安裝的是更慢的網頁版，與 Material Maker 相比也是 D。"
     },
     "cmp:substance-3d-designer:trial.method": {
       "h": "a9ea93d03b0f",
@@ -469,8 +469,8 @@
       "t": "別人可以調整我製作的材質嗎？"
     },
     "cmp:substance-3d-designer:qa[0][1]": {
-      "h": "9d1dd9eece2d",
-      "t": "**如果你的團隊使用 SBSAR 檔案，請繼續使用 Designer。**它可以發布只包含你選定控制項的檔案。\n\nMaterial Maker 會匯出完成的圖片（以及即時著色器，但在 Godot 和 Unity 中，著色器本身的滑桿會固定不變）；MaterialCraft 的格式則只會在同時安裝 TextureCraft 和 MaterialCraft 桌面 App 時保留可用的滑桿。"
+      "h": "99970cd71dbf",
+      "t": "如果你的團隊需要 SBSAR 檔案，請保留 **Designer**。下一個藝術家能調整哪些控制，由你來選。\n\n隊友能在瀏覽器中編輯 MaterialCraft 專案。要在 TextureCraft 中調整連結的材質，他們需要在同一台電腦上安裝兩個桌面應用程式。\n\nMaterial Maker 匯出成品圖像和即時著色器。在 Godot 和 Unity 中，著色器滑桿保持匯出時的值，所以你在那裡無法調整。"
     },
     "cmp:substance-3d-designer:qa[0][2]": {
       "h": "2606bd6df946",
@@ -481,8 +481,8 @@
       "t": "哪款免費應用程式最接近 Designer？"
     },
     "cmp:substance-3d-designer:qa[1][1]": {
-      "h": "81e62bd23477",
-      "t": "**MaterialCraft 的外觀最接近，也列出 SBS 匯入功能**；Material Maker 使用相同的節點方式，且歷史更久。"
+      "h": "b48d6c75d7e0",
+      "t": "**MaterialCraft** 最像 Designer。請用 SBS 專案的副本來試，因為回到 Designer 時編輯可能會消失。Material Maker 也用連接的區塊，歷史也更長，但你得重建材質。"
     },
     "cmp:substance-3d-designer:qa[1][2]": {
       "h": "180621b9b135",
@@ -493,8 +493,8 @@
       "t": "我可以在免費應用程式中編輯 SBSAR 嗎？"
     },
     "cmp:substance-3d-designer:qa[2][1]": {
-      "h": "7e57600596b9",
-      "t": "**不行；如果你需要修改圖樣本身，請索取原始 SBS 專案**。SBSAR 只會提供作者選定的控制項。"
+      "h": "2161f1e3a9d9",
+      "t": "不行。SBSAR 不包含編輯所需的區塊。如果你需要改圖案，請**索取 SBS 專案**。SBSAR 只公開作者選的那些控制。"
     },
     "cmp:substance-3d-designer:qa[2][2]": {
       "h": "681317bd2c7b",
@@ -585,16 +585,16 @@
       "t": "Material Maker 1.8 正在建立木紋材質，中間連接著 Warp 和 Blend 方塊，左側是方塊庫，右下角的 3D 預覽中可以看到圓角立方體上的木紋"
     },
     "cmp:substance-3d-designer:add[0].summary": {
-      "h": "116558a32946",
-      "t": "**一次只改一個數值時，尤其是調整階層，Material Maker 的反應遠快於 MaterialCraft 網頁版。**\n\nMaterial Maker 開啟專案和匯出完成材質的速度也較快。此處未包含 Substance 3D Designer，在其他節點圖上結果可能不同。"
+      "h": "e7a7f2d33575",
+      "t": "**Material Maker 更早更新了預覽。** 在這個材質上，不到一秒你就能看到 Levels 或混合的變化。MaterialCraft 網頁版每次都要幾秒。Material Maker 開啟和匯出材質也更快。\n\n我們在這次測試中沒有給 Designer 計時。別的材質結果可能不同。"
     },
     "cmp:substance-3d-designer:trial.scope": {
       "h": "57ca47ea60a2",
       "t": "在一台 Mac 上以 4,096 × 4,096 像素進行三輪測試 · 2026年12月30日"
     },
     "cmp:substance-3d-designer:add[0].method": {
-      "h": "fc5c17e5c071",
-      "t": "我們於 2026 年 12 月 26 日，在同一台 Ubuntu 24.04 Linux 機器（16 個虛擬 CPU、64 GB 記憶體、NVIDIA L4 GPU）上測試 Material Maker 1.8（使用 Vulkan 並在 NVIDIA L4 上運行的原生 Linux 版本）與 MaterialCraft web 0.5.0（在 Chrome for Testing 159.0.8154.112 中，透過 --use-angle=gl 在同一個 NVIDIA L4 上使用硬體 OpenGL）。兩個應用程式都執行同一個自製圖表，該圖表由兩張 4096x4096 的 8 位元 PNG 點陣圖組成，經過 Levels/Tones 與 Multiply 混合後，產生 BaseColour、Height 與 Roughness 貼圖。MaterialCraft 內部以每通道 16 位元、在單一 CPU 執行緒上透過 WebAssembly 運算，並將 8 位元 Raw PNG 匯出到一個未壓縮的 ZIP 檔案中；Material Maker 預設在 GPU 上以每通道 16 位元浮點（rgba16f）渲染節點圖，並匯出三個獨立的 8 位元 PNG 檔案。每個應用程式都以交替順序將三項工作各執行五次，每次只開啟一個應用程式並使用全新程序，取中間的時間。每項工作每個應用程式可獲得 0.1 秒免扣額度，只有至少一個應用程式耗時超過 1 秒的工作才計入成績。開啟檔案的計時從確認專案檔案開始，直到 512 像素預覽完成繪製並停止變更 2 秒為止。更改一個 Levels 界限，會將色彩輸入的 Red 輸出最大值從 0.90 設為 0.00，以 2048 像素預覽進行，直到預覽在重新著色的結果上穩定 2 秒為止。匯出的計時從點擊 Export/Open 開始，直到輸出檔案停止變更 2 秒為止，測試在沒有先前匯出記錄的全新工作階段中進行。我們在配備 NVIDIA L4 顯示卡的 Linux 上測試，並未在 macOS 或 Windows 上測試。這項 Linux 測試比較 Material Maker 與 Get 安裝的 MaterialCraft 網頁版。我們也在一台 Mac 上使用相同專案，以三輪交替測試比較 MaterialCraft 0.5.0 的兩個版本。開啟在網頁版耗時 7.7 秒，在 Mac 應用程式為 4.0 秒；編輯分別為 6.2 秒與 1.5 秒；匯出分別為 17.6 秒與 2.2 秒。本測試涵蓋一個以點陣圖為基礎、包含 Levels 與 Multiply 的圖表；程序化噪聲、FX-Maps 與更大的多圖表專案可能得出不同結果。"
+      "h": "d039b1d22be3",
+      "t": "我們於 2026 年 12 月 30 日在一台配備 M1 晶片、16 GB 記憶體、執行 macOS 26.7.1 的 Mac mini 上做了新測試：Material Maker 1.8（Mac 應用程式）與 MaterialCraft web 0.5.0（即「Get」安裝的版本，在 Google Chrome 159.0.8154.113 中執行）。兩者執行同一個自製節點圖：兩張 4096x4096 的 8 位元 PNG 圖片經過 Levels 與 Multiply 混合，產生顏色、高度與粗糙度貼圖。兩者都用 M1 繪圖晶片繪製畫面。MaterialCraft 在處理器的單一執行緒上計算節點圖；Material Maker 在繪圖晶片上計算。每個應用程式把四項工作各做五次，輪流先做，每次只在新的處理程序中開啟一個應用程式，取中間值。每個應用程式在每項工作上有 0.1 秒不扣分，只有至少一個應用程式花費 1 秒以上的工作才列入計算。開啟工作從在檔案視窗中按下「Open」起，到 512 像素預覽完成為止。修改 Levels 數值時，在 2048 像素預覽下把顏色圖片的紅色輸出最大值從 0.90 改為 0.00。計時在 MaterialCraft 中從按下按鍵開始，在 Material Maker 中從拖曳開始移動時開始。修改混合模式時，在 2048 像素預覽下把 Multiply 換成 Screen。兩項修改都計到畫面上最後一次變化為止。匯出從最後一次按下開始，到三個 4096 像素檔案全部完成為止，本次工作階段先前沒有匯出過。 測試在配備 M1 晶片的 Mac mini 上進行，而非 Linux 或 Windows。本測試比較 Material Maker 與「Get」安裝的 MaterialCraft 網頁版。開啟節點圖時，Material Maker 只繪製 3D 預覽；MaterialCraft 還會繪製平面圖片。匯出時，依兩個應用程式各自開啟後的狀態，Material Maker 的文件已設為 4096 像素，而 MaterialCraft 顯示的是 512 像素預覽。我們也在另一台 Mac 上用同一個專案，對 MaterialCraft 0.5.0 的兩個版本做了三輪交替比較。開啟在網頁版花 7.7 秒，在 Mac 應用程式中花 4.0 秒，編輯為 6.2 秒與 1.5 秒，匯出為 17.6 秒與 2.2 秒。本測試只涵蓋一個由圖片組成的節點圖；雜訊圖樣、FX-Maps 與更大的專案可能得到不同結果。"
     }
   }
 }

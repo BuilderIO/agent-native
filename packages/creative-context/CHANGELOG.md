@@ -1,5 +1,19 @@
 # @agent-native/creative-context
 
+## 0.8.111
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.8.110
+
+### Patch Changes
+
+- eb9837d: Return an intentional not-found error when an approved creative-context purge job is unavailable.
+- 1b52b88: Return a typed not-found response when a context item is missing or inaccessible.
+- Release all public npm packages with a patch version bump.
+
 ## 0.8.109
 
 ### Patch Changes
@@ -607,18 +621,6 @@
 - Release all public npm packages with a patch version bump.
 
 ## 0.8.12
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.8.11
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-
-## 0.8.10
 
 ### Patch Changes
 

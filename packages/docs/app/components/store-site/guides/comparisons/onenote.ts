@@ -109,7 +109,7 @@ export const onenote: GuideData = {
           "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/gaps.md",
           "https://github.com/toeverything/AFFiNE/blob/v0.27.4/blocksuite/affine/gfx/brush/src/adapter/plain-text/index.ts#L3-L10",
         ],
-        note: "OneNote’s desktop app can turn pen strokes into typed text. Choosing Ink to Text crashed NoteCraft 0.0.42 in Agent-Native on a Mac both times. Our saved pen strokes survived, but they didn’t turn into text. AFFiNE’s whiteboard brush toolbar only changes stroke width and color, and converting strokes to plain text outputs “Brush Stroke” without reading handwriting.",
+        note: "OneNote’s desktop app can turn pen strokes into typed text. Choosing Ink to Text crashed NoteCraft in Agent-Native on a Mac, leaving saved strokes unconverted. AFFiNE’s whiteboard brush toolbar only changes stroke width and color, and converting strokes to plain text outputs “Brush Stroke” without reading handwriting.",
       },
       {
         id: "history",
@@ -121,7 +121,7 @@ export const onenote: GuideData = {
           "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/feature-parity.md",
           "https://affine.pro/pricing",
         ],
-        note: "In NoteCraft 0.0.42 in Agent-Native, our edits survived a restart, but Page Versions listed only the current page. We couldn’t restore an earlier copy. AFFiNE’s free cloud keeps seven days.",
+        note: "In NoteCraft inside Agent-Native, edits survive a restart, but Page Versions lists only the current page, so you can’t restore an earlier copy. AFFiNE’s free cloud keeps seven days.",
       },
       {
         id: "search-pictures",
@@ -133,7 +133,7 @@ export const onenote: GuideData = {
           "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/feature-parity.md",
           "https://github.com/toeverything/AFFiNE/blob/v0.27.4/packages/common/reader/src/reader.ts#L719-L725",
         ],
-        note: "NoteCraft 0.0.42 in Agent-Native couldn’t read text in our picture because the files its text reader needs were missing. AFFiNE searches picture captions only.",
+        note: "NoteCraft in Agent-Native couldn’t read text inside pictures because its text-reader files were missing. AFFiNE searches picture captions only.",
       },
       {
         id: "password",
@@ -155,7 +155,7 @@ export const onenote: GuideData = {
           "https://github.com/AlienTechSoftware/notecraft",
           "https://github.com/toeverything/AFFiNE/blob/v0.27.4/packages/frontend/core/src/desktop/dialogs/import/index.tsx#L374-L376",
         ],
-        note: "NoteCraft 0.0.42 in Agent-Native couldn’t import files on our Macs. The file picker never opened. NoteCraft’s separate Mac import tool converted all five notebooks we gave it but warned of missing pictures or files in two. Pen marks sat about two lines too high on both pages we checked. AFFiNE lists OneNote import as experimental in its desktop app. We haven’t tried it.",
+        note: "NoteCraft in Agent-Native couldn’t open a file picker to import notebooks on Mac. NoteCraft’s separate Mac import tool converted every notebook we tried, though it warned of missing pictures or files in some, and pen marks sat about two lines too high. AFFiNE lists OneNote import as experimental in its desktop app. We haven’t tried it.",
         tested: [1],
       },
       {
@@ -298,7 +298,7 @@ export const onenote: GuideData = {
     ],
     [
       "Can any free app open OneNote files?",
-      "**Yes, NoteCraft’s desktop app** opens OneNote sections and whole notebooks, though pen marks can shift. NoteCraft 0.0.42 in Agent-Native couldn’t import files on our Macs. The file picker never opened.",
+      "**Yes, NoteCraft’s desktop app** opens OneNote sections and whole notebooks, though pen marks can shift. NoteCraft in Agent-Native couldn’t open a file picker to import files on Mac.",
       "NoteCraft on GitHub",
       "https://github.com/AlienTechSoftware/notecraft",
     ],
@@ -316,13 +316,13 @@ export const onenote: GuideData = {
     ],
     [
       "Is NoteCraft safe for important notes?",
-      "**NoteCraft’s makers recommend a backup.** Its own desktop app saves pages into folders you can copy yourself; exporting from Agent-Native failed for us.",
+      "**NoteCraft’s makers recommend a backup.** Its own desktop app saves pages into folders you can copy yourself. Exporting failed in the Agent-Native version.",
       "NoteCraft on what’s missing",
       "https://github.com/AlienTechSoftware/notecraft#status-and-what-is-missing",
     ],
   ],
   takeaway:
-    "**Download NoteCraft’s desktop app from its maker to open old notebooks** and keep pages in folders you can back up. Exporting failed in the version Get installs. **Choose AFFiNE for a fresh start** that mixes writing and sketches. Keep OneNote for shared notebooks or when pen marks must stay exactly where you put them.\n\nCheck with your school or employer before taking a copy of a notebook that belongs to them.",
+    "**Download NoteCraft’s desktop app from its maker to open old notebooks** and keep pages in folders you can back up. Exporting failed in the version you install here. **Choose AFFiNE for a fresh start** that mixes writing and sketches. Keep OneNote for shared notebooks or when pen marks must stay exactly where you put them.\n\nCheck with your school or employer before taking a copy of a notebook that belongs to them.",
   method:
     "In Agent-Native Desktop 0.2.2439 on two Macs, NoteCraft 0.0.42 opened no picker for a OneNote file. We also tried a notebook folder and an Obsidian vault without reaching a picker. The separate importer results below cover a different tool.\n\nWe used university guides and documentation for importing OneNote notebooks.\n\nOn December 26, 2026, we opened a fresh installation of OneNote 16.118.1 for Mac while signed out. The welcome screen offered only “Sign up for free” and “Sign in”.\n\nThe commands to open or create a notebook and add a page were disabled. We stopped there, so we didn’t check saving or reopening notes that day. On December 27 we signed in to version 16.118 for the speed test.\n\nNoteCraft gets a C for Features. In Agent-Native Desktop, NoteCraft 0.0.34 gave an error when we tried to export from Send Page, so we couldn’t get a notebook out. The edition we offer also lacks audio recording and section locks.\n\nWe used NoteCraft 0.0.42 on a Mac with notes of our own. We also ran its import tool on five real course notebooks that students had shared publicly, and opened one of the five in NoteCraft. Because those notebooks belong to other people, we don’t show them. For AFFiNE we used its published 0.27.4 code and documentation. We made the AFFiNE board and page in the pictures ourselves, in version 0.27.4 on a Mac. On December 24, 2026, we tried NoteCraft 0.0.34 in Agent-Native Desktop 0.2.2099 on a Mac. We quit and reopened it, clicked File and tried to export a notebook. We didn’t check sorting notes into notebooks and sections in OneNote. The OneNote picture is Microsoft’s own.\n\nEach report is one person describing their own use. Each app’s user feedback sources are listed with its reports. The score counts praise as one and mixed feelings as half, so 100 would mean praise from everyone. An app only gets a grade once we have 3 reports about it, and lists of bug reports never count, because people go there when something breaks.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
 };

@@ -149,16 +149,16 @@
       "t": "**按比例显示平面图。** CADCraft 的指南说明了如何设定图纸上视图的比例。你可以让图纸本身保持全尺寸。"
     },
     "alt:autocad:app:cadcraft.rev.good[1]": {
-      "h": "3b0dbc504866",
-      "t": "**填满面板而不盖住孔洞。** 我们面板上的图案以黑色打印，并在保存的 DXF 中保持可编辑。"
+      "h": "0144e84dd558",
+      "t": "**填满面板而不盖住孔洞。**填充图案可打印成黑色，在 DXF 中仍可编辑。"
     },
     "alt:autocad:app:cadcraft.rev.bad[0]": {
       "h": "59c179a0cf89",
       "t": "**目前仍处于 pre-alpha 阶段，2026 年 10 月才首次发布。** 开发者不建议将其用于客户项目。"
     },
     "alt:autocad:app:cadcraft.rev.bad[1]": {
-      "h": "d91eb9341d58",
-      "t": "**在这里你拿到的版本处理 AutoCAD 图纸需要 DXF。** 它打不开 DWG，也没有自动保存，因此关闭标签页可能丢失未保存的工作。"
+      "h": "66cd263de147",
+      "t": "**在这里你拿到的版本处理 AutoCAD 图纸需要 DXF。** 它打不开 DWG。关闭标签页或崩溃后，它会恢复未保存的工作，但不会替你保存 DXF。"
     },
     "alt:autocad:app:cadcraft.rev.bad[2]": {
       "h": "f7c73f1d03b6",
@@ -245,8 +245,8 @@
       "t": "**用 DXF 按单个图层工作。** 我们的房屋平面图保留了单独的玻璃图层。"
     },
     "alt:autocad:app:librecad.bad": {
-      "h": "3c5779aa4e98",
-      "t": "**我们的五份 DWG 无一能在 LibreCAD 基础导入器中打开**，包括两份较旧的 R14 图纸。"
+      "h": "01fb4fa9540c",
+      "t": "**旧版 DWG 也可能打不开。** 请对方提供 DXF 副本。"
     },
     "alt:autocad:app:librecad.slides[0].alt": {
       "h": "96644ed64e72",
@@ -269,16 +269,16 @@
       "t": "**用 DXF 按单个图层工作。** 我们的房屋平面图保留了单独的玻璃图层。"
     },
     "alt:autocad:app:librecad.rev.good[1]": {
-      "h": "7fa4d48558c2",
-      "t": "**修改一次符号即可更新所有副本。** 我们植物符号的三个副本在保存的图纸中都保留了新圆环。"
+      "h": "1e1b50d5ba3e",
+      "t": "**修改一次符号即可更新所有副本。**从块列表插入副本，让它们共用同一个块。"
     },
     "alt:autocad:app:librecad.rev.bad[0]": {
-      "h": "3c5779aa4e98",
-      "t": "**我们的五份 DWG 无一能在 LibreCAD 基础导入器中打开**，包括两份较旧的 R14 图纸。"
+      "h": "01fb4fa9540c",
+      "t": "**旧版 DWG 也可能打不开。** 请对方提供 DXF 副本。"
     },
     "alt:autocad:app:librecad.rev.bad[1]": {
-      "h": "8a0643c4b74c",
-      "t": "**两个命名图纸都消失了。** LibreCAD 保留了平面图，但把图纸替换成了一个空布局。"
+      "h": "f6f519da57ea",
+      "t": "**平面图还在，图纸却可能消失。** 两张已命名的图纸变成了一个空布局。"
     },
     "alt:autocad:app:librecad.rev.q[0].text": {
       "h": "44f15dd0b33c",
@@ -345,8 +345,8 @@
       "t": "我能从 LibreCAD 按比例打印吗？"
     },
     "alt:autocad:app:librecad.rev.qa[2].a": {
-      "h": "2aa71e98ba18",
-      "t": "**可以导出 PDF。** 图纸单位设置正确时，我们的 1:50 PDF 精确到毫米。\n\n我们没有测量纸质打印件。"
+      "h": "fe8c57fd6283",
+      "t": "**可以导出 PDF。**在 1:50 的 PDF 中，13.5 米这段距离的长度四舍五入到毫米后与预期一致。请在纸上复核比例。"
     },
     "alt:autocad:app:librecad.rev.qa[2].sources[0]": {
       "h": "e4c00d2e6f2a",
@@ -409,8 +409,8 @@
       "t": "**Professional 试用结束后 DWG 导入功能消失。** 我们的三份 R14 图纸都无法在 Community 版中打开。"
     },
     "alt:autocad:app:qcad.rev.bad[1]": {
-      "h": "eaecbc9dd664",
-      "t": "**我们保存的 DXF 中两张图纸都丢失了平面图图像。** 图纸视口和链接图纸需要 QCAD Professional。"
+      "h": "28922cbeba84",
+      "t": "保存 DXF 时，**图纸上的图片可能消失**。图纸视口和链接图纸需要 QCAD Professional。"
     },
     "alt:autocad:app:qcad.rev.q[0].text": {
       "h": "eb76f137959c",
@@ -497,8 +497,8 @@
       "t": "**编辑后的 DXF 看起来正确，仍可能丢失数据。** 在我们的测试集中，三款免费应用没有一款能完整返回全部图纸细节。"
     },
     "alt:autocad:compat.table.caption": {
-      "h": "340ba39e68b0",
-      "t": "三款应用都从同一批 20 张公开图纸开始。一张图纸哪怕单位或图层变了，在 AutoCAD 里看起来也可能正确。"
+      "h": "36259b6eaf2c",
+      "t": "多出未使用的线型和丢失图纸都算改动。发送前请在 AutoCAD 中核对图纸。"
     },
     "alt:autocad:compat.table.col[0]": {
       "h": "bb90152769d2",
@@ -517,36 +517,36 @@
       "t": "桌面应用有文档支持；网页版需要 DXF"
     },
     "alt:autocad:compat.table.row[0].c[1]": {
-      "h": "14f50feaae0a",
-      "t": "20 张图纸打开了 18 张"
+      "h": "737a9ac7b84c",
+      "t": "所有 DXF 均能打开"
     },
     "alt:autocad:compat.table.row[0].c[2]": {
-      "h": "40cf319e53b2",
-      "t": "**AutoCAD 打不开一份已保存的副本。** CADCraft 在一份图纸的钻孔备注下方截短了两条线，并给 18 份副本中的 17 份添加了一个空图层。"
+      "h": "6b21f731f226",
+      "t": "**AutoCAD 打不开一份已保存的副本。**大部分副本多了一个空图层。有一张图的钻孔说明下方有两条线变短了。"
     },
     "alt:autocad:compat.table.row[1].c[0]": {
       "h": "15bf4a1d94b3",
       "t": "我们在 Linux 上没有一张 DWG 能打开"
     },
     "alt:autocad:compat.table.row[1].c[1]": {
-      "h": "14f50feaae0a",
-      "t": "20 张图纸打开了 18 张"
+      "h": "737a9ac7b84c",
+      "t": "所有 DXF 均能打开"
     },
     "alt:autocad:compat.table.row[1].c[2]": {
-      "h": "e7aa02d1fc73",
-      "t": "**三份看起来正确的图纸改变了单位**，四份副本丢失了页面标签。全部 18 份副本都多出了未使用的线型，AutoCAD 打不开其中一份。"
+      "h": "1dcde4f2ca6e",
+      "t": "**单位可能改变，布局选项卡也可能消失。** 有一个副本在 AutoCAD 中打不开。"
     },
     "alt:autocad:compat.table.row[2].c[0]": {
       "h": "15bf4a1d94b3",
       "t": "我们在 Linux 上没有一张 DWG 能打开"
     },
     "alt:autocad:compat.table.row[2].c[1]": {
-      "h": "14f50feaae0a",
-      "t": "20 张图纸打开了 18 张"
+      "h": "737a9ac7b84c",
+      "t": "所有 DXF 均能打开"
     },
     "alt:autocad:compat.table.row[2].c[2]": {
-      "h": "69c36fc64170",
-      "t": "**AutoCAD 打不开一份已保存的副本。** QCAD 给 18 份副本中的 14 份添加了空页面标签，给 17 份添加了未使用的线型。"
+      "h": "d3c7035dfdd5",
+      "t": "**AutoCAD 打不开一份已保存的副本。**连看起来正常的图纸也多了空白选项卡和未使用的线型。"
     },
     "orig:autocad:win.alt": {
       "h": "8c287fe57078",
@@ -593,8 +593,8 @@
       "t": "更改测量值后，这个部件还合适吗？"
     },
     "orig:autocad:st:librecad-stretch-dimensions.body": {
-      "h": "0241eeea2a4a",
-      "t": "**尺寸已更新，但零件形状变了。** 我们在 LibreCAD 中的第一次拉伸把旧的测量值留在了原处。\n\n当我们把标注点也包含进去时，测量值从 37 变成了 47，但竖直边缘开始倾斜。"
+      "h": "a6baf1cfad9b",
+      "t": "**除了数值，还要核对形状。** 在 LibreCAD 里拉伸后可能仍显示原尺寸。选中尺寸点后，数值可能更新了，直角边却变斜了。"
     },
     "orig:autocad:st:librecad-stretch-dimensions.img[0].alt": {
       "h": "ff59c1498ae5",
@@ -609,12 +609,12 @@
       "t": "**Agent-Native 中的 CADCraft 打不开 DWG，也加载不了链接图纸。** CADCraft 自带的桌面应用支持这两项，但保存 DWG 可能会丢失对象。\n\nQCAD 对 DWG 文件、沿路径复制、标注样式、图纸视口和链接图纸需要 Professional。QCAD Community 缺少这五项工具。\n\n对于简单2D平面图，请从图层、图块、捕捉和 DXF 开始。"
     },
     "cmp:autocad:takeaway": {
-      "h": "890fe60cf91a",
-      "t": "**如果客户需要可编辑的 DWG**，你做 3D 建模，或者你跨图管理图纸，请保留 AutoCAD。即使 DXF 看起来正确，返回时也可能单位变化、多出图层或缺少页面标签。\n\n个人 2D 计划不需要传回 AutoCAD 时，可以试试 CADCraft。从浏览器载入用 DXF，且没有自动保存，关闭标签页可能丢失未保存的编辑。\n\n单图 DXF 工作，尤其是要复用符号或需要按比例 PDF 时，可以试试 LibreCAD。在我们的计划中，一个空布局替换了两个命名图纸。\n\n团队接受 DXF 2000 时，可以试试 QCAD Community 做键盘出图。我们保存的 DXF 中两张图纸都丢失了平面图图像。"
+      "h": "ae69209373fc",
+      "t": "**如果客户需要可编辑的 DWG**，你做 3D 建模，或者你跨图管理图纸，请保留 AutoCAD。即使 DXF 看起来正确，返回时也可能单位变化、多出图层或缺少页面标签。\n\n个人 2D 计划不需要传回 AutoCAD 时，可以试试 CADCraft。从浏览器载入用 DXF。关闭标签页或崩溃后，未保存的编辑会恢复，但 DXF 需要你自己保存。\n\n单图 DXF 工作，尤其是要复用符号或需要按比例 PDF 时，可以试试 LibreCAD。在我们的计划中，一个空布局替换了两个命名图纸。\n\n团队接受 DXF 2000 时，可以试试 QCAD Community 做键盘出图。我们保存的 DXF 中两张图纸都丢失了平面图图像。"
     },
     "cmp:autocad:method": {
-      "h": "48907c18778f",
-      "t": "除了查阅 Autodesk 文档，我们还在 Mac 版 AutoCAD 2027 中主要用脚本检查了图形数据。编辑并重新打开一个 DWG 文件后，我们比较了对象数量，没有逐一检查每个对象是否发生变化。我们用 CADCraft 网页版0.21.0 填充了 Joshua Vasquez（CC BY 4.0）的 Jubilee 后面板，在一张 A4 页上以黑色打印带青色填充图案的单色 PDF，并在重新打开 DXF 后编辑了填充图案。我们还试了把 DWG 和 DXF 作为参照附加。我们用网页版0.21.0 的来源核对 DWG、填充图案、绘图样式、3D建模、工作表布局和 DXF。在装有 Agent-Native Desktop 0.2.2508 的 Mac 上，我们通过 Get 安装了 CADCraft，创建了一个两列表格，并在 Mac 文件选择器中选择了一个 CSV 文件。我们还阅读了0.22.1桌面版文档，核对 DWG、CSV 链接和链接图纸。其余各行使用0.22.1的来源。\n\n我们在 Linux 的窗口里测试了 LibreCAD 2.2.1.6 和 QCAD Community 27.1.0.0。我们用少量代码改动适配 Linux 和 Qt，从源代码构建了免费的 QCAD 版本。\n\n做 Linux 功能检查时，我们每个 DWG 至少试了两次。LibreCAD 打不开五个 DWG 中的任何一个，包括两幅 R14 图纸。QCAD Community 打不开我们试的三个 R14 文件中的任何一个。我们在每款应用里检查了保存的 DXF，并用脚本查看工作表内容。在两款里我们也试了捕捉、图层、图块、填充图案、格式化说明、黑白 PDF 和环形复制。\n\nLibreCAD 在一幅三居室房屋平面图中列出了玻璃图层。我们给植物符号加的圆环在重新打开后三个副本里都出现了。其他功能细节来自各厂商的文档和公开源代码。\n\n每项功能权重相同，部分支持计半分。对于 LibreCAD 和 QCAD Community，如果在所测版本厂商的文档或公开源代码里找不到某项功能，我们就标为缺失。需要 QCAD Professional 的工具在 Community 版中不得分。\n\n测兼容性时，我们对 CADCraft 网页版0.21.0、QCAD Community 和 LibreCAD 用了同一组20幅图纸。这20幅是公开文件，展示机器零件、面板和建筑构件，由七家公司和开源硬件项目发布。大多数只展示一个零件，其中八幅的图形少于20个。它们展示不了应用处理一整套施工图时的表现。一幅图纸必须在所测应用里看起来正确，再回 AutoCAD 也正确才算数。我们只计那些保留了我们的编辑且没有其他变化的副本。应用添加或舍弃的未使用条目（例如空图层或多余线型）也算变化。LibreCAD 给它保存的全部18个副本都添加了未使用的线型，且打不开两幅 DWG，因此20幅没有一幅通过。其中12幅的图纸本身在两个应用里看起来正确。LibreCAD 还在那12幅中的3幅里改了单位，在18个副本中的4个里丢失了页面标签。另外两幅我们第一次看只看到一角，因此无法判断外观。QCAD Community 同样打不开两幅 DWG，20幅没有一幅通过。其中12幅图纸本身在两个应用里看起来正确。QCAD Community 给14个副本（包括那12个）添加了空页面标签，给它保存的18个副本中的17个添加了未使用的线型。CADCraft 给17个副本添加了空图层。另一幅里，钻孔说明下两条线被截短。它打不开两幅 DWG，20幅没有一幅通过。其中14幅图纸本身在两个应用里看起来正确。AutoCAD 打不开这三款应用各一份副本。AutoCAD 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。\n\n错误报告不计入用户反馈。最后更新于2026年12月。"
+      "h": "fa146eb3825a",
+      "t": "除了查阅 Autodesk 文档，我们还在 Mac 版 AutoCAD 2027 中主要用脚本检查了图形数据。编辑并重新打开一个 DWG 文件后，我们比较了对象数量，没有逐一检查每个对象是否发生变化。我们用 CADCraft 网页版0.21.0 填充了 Joshua Vasquez（CC BY 4.0）的 Jubilee 后面板，在一张 A4 页上以黑色打印带青色填充图案的单色 PDF，并在重新打开 DXF 后编辑了填充图案。我们还试了把 DWG 和 DXF 作为参照附加。我们用网页版0.21.0 的来源核对 DWG、填充图案、绘图样式、3D建模、工作表布局和 DXF。在装有 Agent-Native Desktop 0.2.2508 的 Mac 上，我们通过 Get 安装了 CADCraft，创建了一个两列表格，并在 Mac 文件选择器中选择了一个 CSV 文件。我们还阅读了0.22.1桌面版文档，核对 DWG、CSV 链接和链接图纸。其余各行使用0.22.1的来源。\n\n我们在 Linux 的窗口里测试了 LibreCAD 2.2.1.6 和 QCAD Community 27.1.0.0。我们用少量代码改动适配 Linux 和 Qt，从源代码构建了免费的 QCAD 版本。\n\n做 Linux 功能检查时，我们每个 DWG 至少试了两次。LibreCAD 打不开五个 DWG 中的任何一个，包括两幅 R14 图纸。QCAD Community 打不开我们试的三个 R14 文件中的任何一个。我们在每款应用里检查了保存的 DXF，并用脚本查看工作表内容。在两款里我们也试了捕捉、图层、图块、填充图案、格式化说明、黑白 PDF 和环形复制。\n\nLibreCAD 在一幅三居室房屋平面图中列出了玻璃图层。我们给植物符号加的圆环在重新打开后三个副本里都出现了。其他功能细节来自各厂商的文档和公开源代码。\n\n每项功能权重相同，部分支持计半分。对于 LibreCAD 和 QCAD Community，如果在所测版本厂商的文档或公开源代码里找不到某项功能，我们就标为缺失。需要 QCAD Professional 的工具在 Community 版中不得分。\n\n测兼容性时，我们对 CADCraft 网页版0.21.0、QCAD Community 和 LibreCAD 用了同一组20幅图纸。这20幅是公开文件，展示机器零件、面板和建筑构件，由七家公司和开源硬件项目发布。大多数只展示一个零件，其中八幅的图形少于20个。它们展示不了应用处理一整套施工图时的表现。一幅图纸必须在所测应用里看起来正确，再回 AutoCAD 也正确才算数。我们只计那些保留了我们的编辑且没有其他变化的副本。应用添加或舍弃的未使用条目（例如空图层或多余线型）也算变化。LibreCAD 给它保存的全部18个副本都添加了未使用的线型，且打不开两幅 DWG，因此20幅没有一幅通过。其中12幅的图纸本身在两个应用里看起来正确。LibreCAD 还在那12幅中的3幅里改了单位，在18个副本中的4个里丢失了页面标签。另外两幅我们第一次看只看到一角，因此无法判断外观。QCAD Community 同样打不开两幅 DWG，20幅没有一幅通过。其中12幅图纸本身在两个应用里看起来正确。QCAD Community 给14个副本（包括那12个）添加了空页面标签，给它保存的18个副本中的17个添加了未使用的线型。CADCraft 给17个副本添加了空图层。另一幅里，钻孔说明下两条线被截短。它打不开两幅 DWG，20幅没有一幅通过。其中14幅图纸本身在两个应用里看起来正确。AutoCAD 打不开这三款应用各一份副本。AutoCAD 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。\n\n错误报告不计入用户反馈。最后更新于2026年12月。\n\n在 LibreCAD 中第一次拉伸后尺寸没变。选中尺寸点后从 37 变成了 47。1:50 的 PDF 中，13.5 米这段距离实测为 270.065 毫米，预期为 270 毫米。未测量纸质打印件。"
     },
     "cmp:autocad:row:dwg-files.note": {
       "h": "89f3a5191ad4",
@@ -657,8 +657,8 @@
       "t": "CADCraft 的文字编辑器在输入时不显示制表符、缩进和列的最终位置。LibreCAD 和 QCAD Community 能改字体和行距，但两款编辑器都没有制表符、缩进或列的控件。"
     },
     "cmp:autocad:row:dxf-files.note": {
-      "h": "4413c53603bd",
-      "t": "我们在 CADCraft 中重新打开保存的 DXF，选中填充并将比例更改为 3。CADCraft 文档说明支持保存 DXF 2000 至 2018 格式。它无法保存为 R12，而且连接多个箭头与一条注释的独立线条可能会合并。在 Linux 上，LibreCAD 保存了 DXF 2007 副本。QCAD Community 能打开部分 DXF 2018 图纸，但保存时只提供 DXF 2000 (R15)。两款 Linux 应用都丢失了图纸页上的内容。"
+      "h": "db4d598134d6",
+      "t": "CADCraft 文档说明支持保存 DXF 2000 至 2018 格式。它无法保存为 R12，而且连接多个箭头与一条注释的独立线条可能会合并。在 Linux 上，LibreCAD 保存了 DXF 2007 副本。QCAD Community 能打开部分 DXF 2018 图纸，但保存时只提供 DXF 2000 (R15)。两款 Linux 应用都丢失了图纸页上的内容。"
     },
     "cmp:autocad:row:plot-styles.note": {
       "h": "f85c44805fe2",
@@ -685,8 +685,8 @@
       "t": "CADCraft 缺少 AutoCAD 的 Trace 工具，那个工具能在不改原图的情况下标注图纸。LibreCAD 和 QCAD Community 也缺少。在单独图层上标注仍然改了图纸。"
     },
     "cmp:autocad:row:linked-tables.note": {
-      "h": "8dc288e55588",
-      "t": "刷新链接后，AutoCAD 图纸中的表格显示了 Excel 的新值。在 CADCraft 中，选中表格边框并选择 Insert → Data Link。选择一个 CSV 文件后，表格中填入了姓名和城市。我们没有检查后续对文件的更改是否会同步过去。你无法链接 Excel 区域，也无法将更改写回文件。LibreCAD 可以从文本文件导入点，QCAD Community 可以根据 CSV 绘图。我们没有找到在这两款应用中将表格与文件保持链接的方法。"
+      "h": "cc3045ccbe0b",
+      "t": "刷新链接后，AutoCAD 图纸中的表格显示了 Excel 的新值。在 CADCraft 中，选中表格边框并选择 Insert → Data Link。选择 CSV 文件来填充表格。我们没有检查后续对文件的更改是否会同步过去。你无法链接 Excel 区域，也无法将更改写回文件。LibreCAD 可以从文本文件导入点，QCAD Community 可以根据 CSV 绘图。我们没有找到在这两款应用中将表格与文件保持链接的方法。"
     },
     "cmp:autocad:row:geometric-constraints.note": {
       "h": "0a58faed190b",

@@ -337,8 +337,8 @@
       "t": "可以使用 Chrome 擴充功能嗎？"
     },
     "rev:zen:qa[3][1]": {
-      "h": "885c4c8976d0",
-      "t": "**無法原樣使用，因為 Zen 使用 Firefox 附加元件。** 從 Chrome 匯入時，它可能會重新提供其中某個：Dark Reader 按一次就裝好了。請確認你的密碼管理器有 Firefox 附加元件。"
+      "h": "682882dc28f3",
+      "t": "**Chrome 擴充功能在 Zen 裡無法執行。** 匯入程式提供了 Dark Reader 的 Firefox 版本，按一下就能安裝。切換之前，請確認你的密碼管理程式有 Firefox 附加元件。"
     },
     "rev:zen:qa[3][2]": {
       "h": "f93ac185fd14",

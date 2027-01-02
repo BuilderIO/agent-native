@@ -193,8 +193,8 @@
       "t": "**Las comparaciones gratuitas se detienen en la estructura.** Community puede enumerar diferencias entre esquemas. Comparar las filas de dos tablas completas requiere Enterprise o Ultimate."
     },
     "alt:datagrip:app:dbeaver.rev.bad[2]": {
-      "h": "dc95d02470b8",
-      "t": "**Un cambio de nombre no actualiza el SQL guardado.** DataGrip lista las consultas que usan una columna antes de renombrarla. DBeaver 26.3.1 no mostró ninguna lista así en nuestra prueba con SQLite."
+      "h": "500a77f0928f",
+      "t": "**Un cambio de nombre no actualiza el SQL guardado.** DataGrip lista las consultas que usan una columna antes de renombrarla. DBeaver no mostró ninguna lista así en SQLite, así que busca en tus consultas guardadas antes de renombrar una columna."
     },
     "alt:datagrip:app:dbeaver.rev.q[0].text": {
       "h": "2175fe278c1e",
@@ -429,8 +429,8 @@
       "t": "**Importa la carpeta del proyecto de DataGrip**, vuelve a introducir las contraseñas y configura de nuevo los túneles SSH. Generar un script para igualar esquemas o comparar tablas completas requiere Enterprise o Ultimate."
     },
     "alt:datagrip:compat.table.row[2].c[0]": {
-      "h": "f02a9ee342da",
-      "t": "Abre archivos SQL; no importa conexiones"
+      "h": "d3db9c540089",
+      "t": "Abre archivos SQL, sin importación de conexiones"
     },
     "alt:datagrip:compat.table.row[2].c[1]": {
       "h": "8f19e9cb65d3",
@@ -506,7 +506,7 @@
     },
     "orig:datagrip:perf.short[a3a0b2397fe2]": {
       "h": "a3a0b2397fe2",
-      "t": "Cargar 50,000 filas"
+      "t": "Cargar 50.000 filas"
     },
     "orig:datagrip:perf.short[73194761249a]": {
       "h": "73194761249a",
@@ -514,7 +514,7 @@
     },
     "orig:datagrip:perf.short[5731ce858107]": {
       "h": "5731ce858107",
-      "t": "Mostrar 5,000 tablas"
+      "t": "Mostrar 5.000 tablas"
     },
     "orig:datagrip:st:everyday-query.heading": {
       "h": "fc574aa632e5",
@@ -697,8 +697,8 @@
       "t": "Cámbiate a DBeaver si trabajas con muchos tipos de bases de datos y quieres una sola aplicación gratuita.\n\nDbGate Community también es gratis para trabajar e incluye MongoDB.\n\nQuédate con DataGrip si pasas la mayor parte del día escribiendo consultas SQL complejas. **Su autocompletado, el cambio de nombre seguro y las comparaciones son funciones que las aplicaciones gratuitas no reúnen a la vez.**\n\nDataGrip muestra a qué consultas afecta un cambio de nombre y crea un script para igualar dos esquemas. Necesitas una suscripción para el trabajo remunerado, pero los proyectos personales son gratis."
     },
     "cmp:datagrip:method": {
-      "h": "a58df6eb1851",
-      "t": "Las funciones que requieren una edición de pago independiente no obtienen puntos. DBeaver Community recibe medio punto en comparación de datos porque el mod Compare results solo comprueba las filas cargadas en dos resultados abiertos."
+      "h": "75297c3afee4",
+      "t": "Las funciones que requieren una edición de pago independiente no obtienen puntos. DBeaver Community recibe medio punto en comparación de datos porque el mod Compare results solo comprueba las filas cargadas en dos resultados abiertos. Incluimos DBeaver en Apps y mods y creamos nuestros propios mods para él."
     },
     "cmp:datagrip:row:browse-tables.note": {
       "h": "1d9351da7011",
@@ -733,8 +733,8 @@
       "t": "DataGrip y DBeaver exportan una tabla o un resultado de consulta. DbGate también exporta CSV y JSON."
     },
     "cmp:datagrip:row:safe-rename.note": {
-      "h": "e869ec24fbee",
-      "t": "DataGrip actualiza los lugares que usan el nombre antiguo y te muestra antes la lista. DBeaver no tiene arreglo para renombrar un alias en un script guardado; sigue siendo una petición abierta. DbGate puede renombrar una columna, pero no encontramos forma de actualizar consultas guardadas que usan el nombre antiguo."
+      "h": "176f0b3c1671",
+      "t": "DataGrip actualiza los lugares que usan el nombre antiguo y te muestra antes la lista. DBeaver no tiene arreglo para renombrar un alias en un script guardado, y sigue siendo una petición abierta. DbGate puede renombrar una columna, pero no encontramos forma de actualizar consultas guardadas que usan el nombre antiguo."
     },
     "cmp:datagrip:row:join-completion.note": {
       "h": "0f36ab16e589",

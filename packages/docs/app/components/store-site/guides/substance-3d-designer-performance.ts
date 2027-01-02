@@ -1,16 +1,16 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**Material Maker responds far faster than MaterialCraft’s web version** when you change one value at a time, especially when adjusting levels.\n\nMaterial Maker also opens projects and exports finished textures faster. Substance 3D Designer isn’t included here, and results can differ on other graphs.";
+  "**Material Maker updated the preview sooner.** On this material, you could see a Levels or blend change in under a second. MaterialCraft’s web edition took several seconds each time. Material Maker also opened and exported the material faster.\n\nWe didn’t time Designer in this test. Other materials may give different results.";
 const method =
-  "We timed Material Maker 1.8 (native Linux build using Vulkan on the NVIDIA L4) and MaterialCraft web 0.5.0 (in Chrome for Testing 159.0.8154.112 with hardware OpenGL via --use-angle=gl on the same NVIDIA L4) on December 26, 2026, on the same Ubuntu 24.04 Linux machine (16 virtual CPUs, 64 GB of memory, NVIDIA L4 GPU). Both apps ran the same self-made graph built from two 4096x4096 8-bit PNG bitmaps through Levels/Tones and a Multiply blend to produce BaseColour, Height and Roughness maps. MaterialCraft computes internally at 16 bits per channel on one CPU thread in WebAssembly and exports 8-bit Raw PNGs inside one uncompressed ZIP file; Material Maker renders node graphs on the GPU in 16-bit floating point per channel (rgba16f) by default and exports three separate 8-bit PNG files. Each app ran all three jobs five times in alternating order, one app open at a time in a fresh process, and the middle time counts. Each app gets a tenth of a second per job without a deduction, and a job counts only if at least one app needed a second or more. Opening runs from confirming the project file until the 512-pixel preview finishes drawing and stops changing for two seconds. Changing one Levels bound sets the color input’s Red output maximum from 0.90 to 0.00 at 2048-pixel preview until the preview settles on the recolored result for two seconds. Exporting runs from clicking Export/Open until the output files stop changing for two seconds, in a fresh session with no prior export.";
+  "We ran a new test on December 30, 2026 on one Mac mini with an M1 chip, 16 GB of memory and macOS 26.7.1: Material Maker 1.8 (Mac app) and MaterialCraft web 0.5.0, the edition Get installs, in Google Chrome 159.0.8154.113. Both ran the same self-made graph built from two 4096x4096 8-bit PNG pictures through Levels and a Multiply blend to color, height and roughness maps. Both drew with the M1 graphics chip. MaterialCraft calculates its graph on one processor thread; Material Maker calculates on the graphics chip. Each app ran four jobs five times, taking turns to go first, one app open at a time in a fresh process, and the middle time counts. Each app gets a tenth of a second per job without a deduction, and a job counts only if at least one app needed a second or more. Opening runs from clicking Open in the file window until the 512-pixel preview is finished. Changing one Levels bound sets the color picture’s red output maximum from 0.90 to 0.00 at a 2048-pixel preview. Its clock starts at the key press in MaterialCraft and at the first movement of a drag in Material Maker. Changing the blend mode switches Multiply to Screen at a 2048-pixel preview. Both changes run until the last change on screen. Exporting runs from the final click until all three 4096-pixel files are complete, with no earlier export in that session.";
 const limits =
-  "We tested on Linux with an NVIDIA L4 graphics card, not on macOS or Windows. This Linux test compares Material Maker with the MaterialCraft web edition that Get installs. On a Mac we also compared the two editions of MaterialCraft 0.5.0 over three alternating rounds with the same project. Opening took 7.7 seconds on the web and 4.0 in the Mac app, editing 6.2 and 1.5, and exporting 17.6 and 2.2. This test covers one bitmap-based Levels and Multiply graph; procedural noises, FX-Maps and larger multi-graph projects may give different results.";
+  "We tested on a Mac mini with an M1 chip, not on Linux or Windows. This test compares Material Maker with the MaterialCraft web edition that Get installs. When it opens the graph, Material Maker draws only its 3D preview; MaterialCraft also draws the flat picture. For the export, Material Maker’s document was already set to 4096 pixels while MaterialCraft showed a 512-pixel preview, as each app opens it. On another Mac we also compared the two editions of MaterialCraft 0.5.0 over three alternating rounds with the same project. Opening took 7.7 seconds on the web and 4.0 in the Mac app, editing 6.2 and 1.5, and exporting 17.6 and 2.2. This test covers one graph built from pictures; noise patterns, FX-Maps and larger projects may give different results.";
 
-export const linuxMaterialTrial: Trial = {
+export const webMaterialTrial: Trial = {
   graded: true,
   apart: true,
-  platform: "linux",
+  platform: "mac",
   fullGroup: true,
   summary,
   method: method + " " + limits,
@@ -24,17 +24,22 @@ export const linuxMaterialTrial: Trial = {
       tasks: [
         {
           task: "Open a 4096-pixel material graph (512 px preview)",
-          ms: [3856.5, 3855.6, 3836.7, 3837.6, 3875.3],
+          ms: [2251, 2237, 2235, 2298, 2291],
           rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Change one Levels output bound at 2048 px preview",
-          ms: [35.2, 36, 55.7, 36.8, 55.7],
+          ms: [122, 119, 134, 133, 120],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Change the Blend mode from Multiply to Screen at 2048 px preview",
+          ms: [505, 515, 511, 512, 506],
           rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Export three 4096-pixel maps as 8-bit PNG",
-          ms: [25393.6, 25606.3, 25277.9, 25282.8, 25495.7],
+          ms: [14941, 14924, 14955, 15013, 14995],
           rounds: [1, 2, 3, 4, 5],
         },
       ],
@@ -44,17 +49,22 @@ export const linuxMaterialTrial: Trial = {
       tasks: [
         {
           task: "Open a 4096-pixel material graph (512 px preview)",
-          ms: [6516.6, 6495.2, 6617.1, 6536.2, 6496],
+          ms: [3363, 3354, 3371, 3352, 3370],
           rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Change one Levels output bound at 2048 px preview",
-          ms: [8716.1, 8695.4, 8676.6, 8696.1, 8675.5],
+          ms: [3890, 3891, 3910, 3907, 3890],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Change the Blend mode from Multiply to Screen at 2048 px preview",
+          ms: [3870, 3841, 3841, 3857, 3874],
           rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Export three 4096-pixel maps as 8-bit PNG",
-          ms: [37720.1, 37869.2, 37697.4, 37773.5, 37780.3],
+          ms: [19132, 19129, 19115, 19117, 19131],
           rounds: [1, 2, 3, 4, 5],
         },
       ],
@@ -63,7 +73,7 @@ export const linuxMaterialTrial: Trial = {
 };
 
 const macSummary =
-  "**Material Maker opened the graph and showed a change soonest on a Mac.** Designer saved the three maps soonest, ahead of MaterialCraft, with Material Maker far behind.\n\nThe D beside Designer is for the MaterialCraft Mac app. Get installs the slower web edition, which also earned a D against Material Maker.";
+  "**Material Maker showed edits fastest** on this material, but it took the longest to export. Designer finished the export first, followed by MaterialCraft. Material Maker also opened first, though it only drew the 3D preview while the others drew the flat image too.\n\nThe D beside Designer is for the MaterialCraft Mac app. The version you install here is the slower web edition, which also earned a D against Material Maker.";
 
 export const substance3dDesignerPerformance = {
   summary: macSummary,

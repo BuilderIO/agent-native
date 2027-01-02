@@ -216,7 +216,7 @@ export const appleNotes: GuideData = {
           "https://affine.pro/download",
           "https://github.com/usememos/memos",
         ],
-        note: "Apple Notes: No Windows or Linux app. Use Notes at iCloud.com in a browser; changes sync back to Apple devices.",
+        note: "Apple Notes: No Windows or Linux app. Use Notes at iCloud.com in a browser, and changes sync back to Apple devices.",
       },
       {
         id: "no-server",
@@ -329,7 +329,7 @@ export const appleNotes: GuideData = {
     ],
     [
       "Do I need a server for Memos?",
-      "**You can run Memos on your own computer.** The version Get installs works on one Mac without a server to manage.\n\nCheck Downloads after exporting because the ZIP file may not arrive.",
+      "**You can run Memos on your own computer.** The version you install here works on one Mac without a server to manage.\n\nCheck Downloads after exporting because the ZIP file may not arrive.",
       "Memos in Apps & Mods",
       "https://www.agent-native.com/apps/store/memos/",
     ],

@@ -89,16 +89,16 @@
       "t": "Photo d’un lac alpin ouverte dans Compositor, avec la barre d’outils et le panneau Calques visibles"
     },
     "rev:compositor:perf": {
-      "h": "8239a45acc2a",
-      "t": "Sur le même Mac, **Compositor a ouvert et enregistré un gros fichier Photoshop plus tôt que PhotoCraft.** PhotoCraft a exporté le PNG plus tôt. Pixelmator Pro a ouvert le fichier avant les deux."
+      "h": "e26f07de66b7",
+      "t": "Sur le même Mac, **Compositor a ouvert un gros fichier Photoshop et exporté un PNG plus tôt que PhotoCraft.** Leurs temps d’enregistrement d’un PSD multicouche étaient proches."
     },
     "rev:compositor:method[0][0]": {
       "h": "3cbe3aa032c0",
       "t": "Photoshop sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:compositor:method[1][0]": {
-      "h": "642d5e7ac61a",
-      "t": "PhotoCraft a conservé les Smart Objects dans les deux petits échantillons essayés."
+      "h": "31a4017ed98d",
+      "t": "PhotoCraft a conservé les Smart Objects dans les deux petits échantillons essayés. Dans Compositor 2.2.1 pour Mac, un calque de filtre Flou gaussien est resté modifiable après avoir enregistré, quitté et rouvert le fichier."
     },
     "rev:compositor:method[2][0]": {
       "h": "9752c70f88af",
@@ -113,8 +113,8 @@
       "t": "Nous avons utilisé des modèles Photoshop gratuits provenant de deux sites de design avec la version web de PhotoCraft, version 0.24.6, et Compositor 1.9.5. Nous avons comparé l’apparence de chaque modèle dans l’application et dans Photoshop. Nous avons ensuite effectué une retouche dans l’application, enregistré un PSD et l’avons comparé dans Photoshop au même fichier retouché directement dans Photoshop. Un script a vérifié que chaque retouche était présente. Deux évaluateurs IA ont comparé les images sans savoir quelle application les avait produites. En cas de désaccord, un troisième a tranché. Nous voulions utiliser 20 modèles, mais seulement 19 ont été retenus pour le test. Un téléchargement dépassait notre limite habituelle de 100 MB. Après le retrait d’autres fichiers, nous avons relevé la limite à 250 MB pour l’inclure. Principaux problèmes des modèles qui n’ont pas fonctionné dans Compositor : texture, lumière ou ombrage absent ou plus plat (7) et couleurs nettement différentes (2)."
     },
     "rev:compositor:method[5][0]": {
-      "h": "13bf3a279762",
-      "t": "Les petits fichiers d’exemple ne comptent pas dans la note. Compositor a ouvert 23 des 26 PSD d’exemple. Nous avons exclu les trois fichiers 32 bits qu’il a refusés et un plan de travail. Sur les 22 fichiers comparés, dix avaient le bon rendu dans Compositor. Nous avons ajouté un calque vide à ces dix fichiers et exporté des PSD. Un script les a rouverts dans Photoshop. Neuf avaient toujours le bon rendu avec la retouche, mais cinq étaient devenus moins faciles à modifier. Nous avons accepté un écart allant jusqu’à huit niveaux par canal de couleur, sur une échelle de 0 à 255."
+      "h": "a06686ed912c",
+      "t": "Dans le test des modèles, 10 sur 19 ont réussi.\n\nLes petits fichiers d’exemple ne comptent pas dans la note. Compositor a ouvert 23 des 26 PSD d’exemple. Nous avons exclu les trois fichiers 32 bits qu’il a refusés et un plan de travail. Sur les 22 comparés, dix avaient le bon rendu dans Compositor. Nous avons ajouté un calque vide à ces dix et exporté des PSD. Un script les a rouverts dans Photoshop. Neuf avaient toujours le bon rendu avec la retouche, même si cinq sont revenus moins modifiables. Nous avons accepté un écart allant jusqu’à huit niveaux par canal de couleur, sur une échelle de 0 à 255."
     },
     "rev:compositor:compat.heading": {
       "h": "b3f2789b3fa8",
@@ -137,8 +137,8 @@
       "t": "**Un PSD peut sembler correct et perdre quand même des calques modifiables.** Le format de projet propre à Compositor conserve le texte modifiable."
     },
     "rev:compositor:compat.table.caption": {
-      "h": "0a0bf2aa3b9c",
-      "t": "Chacun des 22 petits fichiers PSD isole une seule fonctionnalité de Photoshop. Nous avons exclu trois fichiers 32 bits et un plan de travail parmi les 26 d’origine."
+      "h": "20e7f6e310cc",
+      "t": "Chaque petit PSD d’exemple teste une seule fonctionnalité de Photoshop."
     },
     "rev:compositor:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -149,28 +149,28 @@
       "t": "À quoi s’attendre"
     },
     "rev:compositor:compat.table.row[0].c[0]": {
-      "h": "7037899c0741",
-      "t": "10 sur 19 réussis"
+      "h": "69420197e01e",
+      "t": "Environ la moitié avaient le bon rendu"
     },
     "rev:compositor:compat.table.row[0].c[1]": {
-      "h": "5cc0634f7def",
-      "t": "**Sept modèles ont perdu leur texture ou leurs ombres** et deux ont changé de couleur. Dix sur 19 ont conservé leur apparence et notre modification dans les deux applications."
+      "h": "39a409d3aec7",
+      "t": "La plupart des autres **ont perdu leur texture ou leurs ombres**, et quelques-uns ont changé de couleur. Ceux qui avaient le bon rendu ont aussi conservé notre retouche de retour dans Photoshop."
     },
     "rev:compositor:compat.table.row[1].c[0]": {
-      "h": "997503d55a90",
-      "t": "10 sur 22 avaient le bon rendu"
+      "h": "1498007426e2",
+      "t": "Moins de la moitié avaient le bon rendu"
     },
     "rev:compositor:compat.table.row[1].c[1]": {
       "h": "d2be943d7419",
       "t": "**Certains réglages n’avaient aucun effet.** Compositor a ignoré les calques Brightness/Contrast, Exposure, Invert et Threshold, et Curves n’a produit aucune différence visible."
     },
     "rev:compositor:compat.table.row[2].c[0]": {
-      "h": "d3405af2f065",
-      "t": "9 sur 10 avaient le bon rendu"
+      "h": "46fe953ce3f6",
+      "t": "Presque tous avaient le bon rendu"
     },
     "rev:compositor:compat.table.row[2].c[1]": {
-      "h": "ddaeb00b6d86",
-      "t": "Cinq des neuf copies qui semblaient correctes dans Photoshop étaient plus difficiles à modifier, même si nous n'avions ajouté qu'un calque vide. Sur une autre affiche, Compositor **a transformé le texte en pixels**."
+      "h": "b7551e8b139f",
+      "t": "Avoir le bon rendu ne veut pas dire rester modifiable. Environ la moitié de ces copies étaient plus difficiles à modifier dans Photoshop, même si nous n’avions ajouté qu’un calque vide. Sur une autre affiche, Compositor **a transformé le texte en pixels**."
     },
     "rev:compositor:compat.table.row[3].c[0]": {
       "h": "8cd8a2e671f9",
@@ -181,8 +181,8 @@
       "t": "Nous avons pu modifier les titres et les calques après avoir rouvert le projet."
     },
     "rev:compositor:compat.table.row[4].c[0]": {
-      "h": "2f749ee83f42",
-      "t": "Aucun des 10 fichiers testés n’a été accepté"
+      "h": "78b561e27de8",
+      "t": "Ne s’ouvre pas"
     },
     "rev:compositor:compat.table.row[4].c[1]": {
       "h": "a9997fbb5ce1",
@@ -385,8 +385,8 @@
       "t": "Hacker News, 8 juillet 2024"
     },
     "rev:compositor:note:open-psd": {
-      "h": "ab7a780f43a3",
-      "t": "Compositor a ouvert 23 de nos 26 PSD d’exemple et refusé les trois fichiers 32-bit. Il a ignoré certains réglages colorimétriques et en a rendu d’autres différemment de Photoshop."
+      "h": "b66690f42def",
+      "t": "Compositor ouvre la plupart des PSD, mais pas ceux en 32 bits. Dans nos fichiers, il a ignoré certains réglages colorimétriques et en a rendu d’autres différemment de Photoshop."
     },
     "rev:compositor:note:masks": {
       "h": "a0236c4642f3",
@@ -397,8 +397,8 @@
       "t": "Le code de Compositor lit les réglages Courbes, mais ils n’ont produit aucune différence visible dans notre fichier d’exemple. L’application exclut aussi les calques de réglage des PSD exportés."
     },
     "rev:compositor:note:smart-filters": {
-      "h": "cbbdae994797",
-      "t": "Un calque de filtre Flou gaussien est resté modifiable après avoir enregistré, quitté puis rouvert le fichier dans Compositor 2.2.1 pour Mac. Nous n’avons essayé que ce filtre. Les objets dynamiques Photoshop importés deviennent des calques de pixels."
+      "h": "e976ddc44f2a",
+      "t": "Vous pouvez revenir à un Flou gaussien et le modifier plus tard. Nous n’avons pas essayé les autres filtres. Les Smart Objects importés depuis Photoshop deviennent des calques de pixels."
     },
     "rev:compositor:note:history": {
       "h": "ef4a7290d06a",

@@ -7,17 +7,20 @@ import { expect, it } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
+import { storeFieldwork } from "../../lib/store-fieldwork.server";
 import { buildReviewPages } from "../../lib/store-review.server";
 import {
   abletonLivePerformance,
   abletonLiveTrial,
 } from "./guides/ableton-live-performance";
 import { cloudPerformance, cloudTrial } from "./guides/amplitude-cloud";
+import { finalCutProPerformance } from "./guides/final-cut-pro-performance";
 import {
   onenoteOpenTrial,
   onenotePerformance,
   onenoteTrial,
 } from "./guides/onenote-performance";
+import { photoshopPerformance } from "./guides/photoshop-performance";
 import {
   solidworksPerformance,
   solidworksTrial,
@@ -29,7 +32,7 @@ import {
 } from "./guides/word-performance";
 import { EditorLabel } from "./store-editor-label";
 import { EditorPerformance } from "./store-editor-performance";
-import { TimingChart } from "./store-editor-timing";
+import { TimingChart, timingColors } from "./store-editor-timing";
 import { guideScore } from "./store-file-results";
 import { taskTimes } from "./store-performance-reading";
 
@@ -235,6 +238,87 @@ it("draws shorter bars for faster times and names each one", () => {
   fireEvent.keyDown(slow, { key: "Escape" });
   expect(tip()).toBeUndefined();
   expect(document.activeElement).toBe(slow);
+});
+
+// oracle-change: Colors now belong to the whole comparison, not to each chart in it.
+it("keeps an app’s color when a chart reorders the apps or adds one", () => {
+  const legend = ["Photoshop", "Compositor", "PhotoCraft", "GIMP"];
+  const photoshop = timingColors(legend, ["GIMP", "PhotoCraft"]);
+  expect(legend.map(photoshop)).toEqual([
+    "bg-sky-300",
+    "bg-amber-200",
+    "bg-emerald-300",
+    "bg-violet-300",
+  ]);
+  // Apps the legend leaves out take the colors it doesn’t use.
+  const added = ["Compositor", "D", "E"];
+  const six = ["A", "B", "C", ...added];
+  const color = timingColors(six.slice(0, 3), ["B", ...added]);
+  expect(six.slice(0, 3).map(color)).toEqual(
+    six.slice(0, 3).map(timingColors(six.slice(0, 3))),
+  );
+  expect(new Set(six.map(color)).size).toBe(6);
+});
+
+it("gives each app one color in the legend, the summary and all timings", () => {
+  for (const [slug, text] of [
+    ["photoshop", photoshopPerformance],
+    ["final-cut-pro", finalCutProPerformance],
+  ] as const) {
+    const data = storeFieldwork("en-US", slug);
+    if (!data?.trial) throw new Error("Missing timings: " + slug);
+    const extras = data.additionalTrials ?? [];
+    const view = render(
+      <MemoryRouter>
+        <AgentNativeI18nProvider
+          catalog={docsI18nCatalog}
+          initialLocale="en-US"
+        >
+          <EditorPerformance
+            trial={data.trial}
+            extras={extras}
+            slug={slug}
+            text={text}
+            summary={text.summary}
+          />
+        </AgentNativeI18nProvider>
+      </MemoryRouter>,
+    );
+    const apps = new Set(
+      [data.trial, ...extras].flatMap((trial) =>
+        trial.runs.map((run) => run.app),
+      ),
+    );
+    const colors = new Map<string, Set<string>>();
+    const add = (app: string, mark: Element | null) => {
+      const color = mark?.className.split(" ").at(-1) ?? "";
+      expect(color).toMatch(/^bg-/);
+      colors.set(app, (colors.get(app) ?? new Set<string>()).add(color));
+    };
+    for (const swatch of view.container.querySelectorAll("li > .size-3"))
+      add(swatch.nextElementSibling?.textContent ?? "", swatch);
+    const bars = [...view.container.querySelectorAll("[data-chart-mark]")].map(
+      (bar) => {
+        const label = bar.getAttribute("aria-label") ?? "";
+        const app =
+          [...apps].find((name) => label.includes(`, ${name}: `)) ?? "";
+        return { bar, app, time: label.split(": ").at(-1) ?? "" };
+      },
+    );
+    for (const { bar, app } of bars)
+      add(app, bar.querySelector("[style*='%']"));
+    // A summary bar has no row around it, so it says its own name and time.
+    const summary = bars.filter(({ bar }) => !bar.closest("details"));
+    expect(summary.length).toBeGreaterThan(0);
+    expect(summary.map(({ bar }) => bar.textContent)).toEqual(
+      summary.map(({ app, time }) => app + time),
+    );
+    expect(colors.size).toBeGreaterThan(3);
+    const used = [...colors.values()].flatMap((set) => [...set]);
+    expect(used).toHaveLength(colors.size);
+    expect(new Set(used).size).toBe(colors.size);
+    view.unmount();
+  }
 });
 
 it("uses one unit for each task, and decimals only where they help", () => {

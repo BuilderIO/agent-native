@@ -35,7 +35,7 @@ const frFR = {
       "wispr-flow":
         "Hex a collé au curseur et supprimé les mots de remplissage dans notre test Linux, et a continué hors ligne. Handy est une dictée hors ligne simple et OpenWhispr ajoute le nettoyage et la traduction. Quel que soit ton choix, dis le même nom et la même phrase dans chaque app et vérifie les noms écrits, même ceux que tu as ajoutés au vocabulaire.",
       "openai-skydive":
-        "Freefall, Opensky, DeskDive et LocalDive fonctionnent en local avec les modèles de votre choix. Lors de nos tests sous Linux, aucun n’a modifié notre cellule de test : lancez donc une petite tâche vous-même avant de vous y fier.",
+        "Sur Mac, Freefall se rapproche le plus de Skydive gratuitement. Opensky, DeskDive et LocalDive demandent plus de vérification. Quelle que soit celle que vous essayez, commencez par quelque chose de petit et ouvrez le fichier pour vous assurer qu’il est juste.",
       tldraw:
         "Pour esquisser une idée à plusieurs, Excalidraw propose une session en temps réel chiffrée de bout en bout. Si vous préférez répartir vos schémas sur plusieurs pages d’un même fichier, choisissez tldraw.",
       "google-docs":
@@ -250,6 +250,55 @@ const frFR = {
           "Faites un clic droit sur un fil et choisissez Compaction → Loop. Chaque tour commence avec la note du fil. Cliquez sur l’icône de boucle pour la modifier. L’historique reste visible.",
         alt: "Le menu Compaction affiche Standard, Eager, Stateless et Loop. Loop est sélectionné.",
       },
+      captains: {
+        task: "Confiez un rôle à chaque agent",
+        workflow:
+          "Créez un capitaine dans la barre latérale et décrivez sa mission. Ouvrez son profil pour reprendre la conversation ou retrouver ses fils.",
+        alt: "Les portraits pixelisés des capitaines au-dessus des fils dans T3 Code.",
+        link: "Captains · @be_arsh",
+      },
+      foyer: {
+        link: "Foyer · @_spacepi",
+        task: "Repérez les demandes en attente",
+        workflow:
+          "Depuis l’accueil, répondez aux questions, consultez les échecs et reprenez un chat. Choisissez vos cartes et votre fond dans Customize Foyer. Fleet et Activité en direct sont inclus.",
+        alt: "Accueil avec boîte de réception et chats récents",
+      },
+      "foyer-fleet": {
+        link: "Foyer · @_spacepi",
+        task: "Disposez vos chats sur un canevas",
+        workflow:
+          "Ouvrez Fleet à côté de la recherche. Rapprochez les cartes, filtrez avec Live ou cliquez sur un titre pour ouvrir le chat.",
+        alt: "Six cartes de chat reliées à un ordinateur",
+      },
+      "foyer-activity": {
+        link: "Foyer · @_spacepi",
+        task: "Suivez les fichiers lus et modifiés par l’agent",
+        workflow:
+          "Cliquez sur l’icône de pulsation dans le chat. Dans Touched, ouvrez l’historique d’un fichier. Activez Follow dans Files pour suivre l’agent de dossier en dossier.",
+        alt: "Trois fichiers modifiés à côté du chat",
+      },
+      "j3-code": {
+        link: "J3 Code · @worlz_",
+        task: "Offrez à T3 Code un espace compact effet verre",
+        workflow:
+          "Affichez les discussions sur une seule ligne par défaut, placez les compétences en tête du menu / et archivez les discussions terminées après confirmation. Inclut Panneau d’espace de travail et Sélecteur d’images.",
+        alt: "Discussion de liste de lancement et fils compacts avec détails de l’espace de travail.",
+      },
+      "workspace-panel": {
+        link: "J3 Code · @worlz_",
+        task: "Rassemblez détails de l’espace de travail et utilisation dans un panneau latéral",
+        workflow:
+          "Ouvrez le panneau latéral droit compact inspiré de J3 via le contrôle natif des détails du fil pour consulter l’espace de travail et l’utilisation ensemble. Repliez les sections au besoin.",
+        alt: "Espace de travail et utilisation dans le panneau latéral.",
+      },
+      "image-switcher": {
+        link: "J3 Code · @worlz_",
+        task: "Passez directement d’une image à l’autre dans un groupe",
+        workflow:
+          "Ouvrez un groupe d’images dans T3 Code sur ordinateur et cliquez sur les boutons nommés sous l’aperçu pour basculer directement entre elles. Les touches fléchées fonctionnent toujours.",
+        alt: "Glacier.png sélectionnée entre Dusk.png et Sunrise.png.",
+      },
       "actual-budget-check-balances": {
         task: "Vérifie un export YNAB avant de l’importer",
         workflow:
@@ -321,6 +370,16 @@ const frFR = {
         alt: "Dans PhotoCraft, une fioriture cursive noire dessinée rapidement avec un petit pinceau dans le ciel de la photo du phare de Montara. Avec Smooth brush, la courbe est plus arrondie.",
         beforeAlt:
           "Dans PhotoCraft sans Smooth brush, la même fioriture noire montre des angles aux jonctions des positions de la souris.",
+      },
+      "photocraft-turbo": {
+        task: "Ouverture de PSD, export PNG et redimensionnement plus rapides",
+        workflow:
+          "Accélérez l’ouverture des PSD, la composition des calques, l’export PNG et le redimensionnement bicubique. Le graphique porte sur une autre image. Turbo réutilise les lignes de pixels identiques, ce qui favorise les motifs répétitifs davantage que la plupart des photos.",
+        alt: "Photo de 44 Mpx redimensionnée dans Chrome en 2,29 s avec PhotoCraft et 1,06 s avec Turbo.",
+        detailAlt:
+          "Motif répétitif, PhotoCraft et Turbo en secondes. Ouverture PSD 1,75 et 0,73, export PNG 2,04 et 0,53, redimensionnement 2,22 et 0,51.",
+        actionAlt:
+          "Option Bicubique dans Taille de l’image, proportions liées à 3 840 × 2 880 pixels.",
       },
       "photocraft-check-fringes": {
         task: "Repère les franges de halo autour d’un détourage",
@@ -743,6 +802,15 @@ const frFR = {
       },
     },
     listing: {
+      drawio: {
+        features: {
+          "0": "Bibliothèques de formes pour organigrammes et réseaux",
+          "1": "Des connecteurs qui suivent les formes quand vous les déplacez",
+          "2": "Plusieurs pages dans un même diagramme",
+          "3": "Import depuis Visio (.vsdx)",
+          "4": "Export en PNG, SVG et PDF",
+        },
+      },
       handy: {
         overview:
           "Appuyez sur un raccourci, parlez, et Handy colle vos mots là où vous écrivez. Le modèle vocal s’exécute sur votre ordinateur.\n\nGet installe Handy sur les Mac avec puce Apple. Handy demande l’accès au micro et à l’accessibilité, puis télécharge le modèle vocal choisi avant votre première dictée.\n\nLes extraits vocaux et la mise en forme dictée travaillent sur une copie du texte que vous collez depuis l’historique de Handy. Les extraits remplacent une expression enregistrée. La mise en forme transforme « new line » et « new paragraph » en sauts. Aucun des deux ne modifie ce que Handy écrit pendant la dictée.",
@@ -826,6 +894,13 @@ const frFR = {
       "figcraft-pdf-page-order": "Ordre des pages PDF",
       "thread-notifications": "Notifications par fil",
       "thread-compaction": "Mode de compactage des fils",
+      captains: "Captains",
+      foyer: "Foyer",
+      "foyer-fleet": "Foyer Fleet",
+      "foyer-activity": "Activité en direct",
+      "j3-code": "J3 Code",
+      "workspace-panel": "Panneau d’espace de travail",
+      "image-switcher": "Sélecteur d’images",
       "excalidraw-run-diagram": "Lire le diagramme",
       "drawdb-copy-join": "Copier la jointure",
       "drawdb-find-unindexed-keys": "Trouver les clés sans index",
@@ -892,6 +967,7 @@ const frFR = {
       "texturecraft-check-seams": "Vérifier les coutures",
       "texturecraft-budget-maps": "Budget des textures",
       "photocraft-keep-the-warp": "Garder la courbure",
+      "photocraft-turbo": "PhotoCraft Turbo",
       "photocraft-check-fringes": "Vérifier les franges",
       "photocraft-smooth-brush": "Pinceau lisse",
       "posthog-rotate-dashboards": "Faire défiler les tableaux de bord",
@@ -1055,6 +1131,17 @@ const frFR = {
         "Faites un clic droit sur un fil pour activer les alertes, le son ou le mode silencieux pour ce fil.",
       "thread-compaction":
         "Choisissez l’historique à conserver dans chaque fil T3 Code. Lancez chaque boucle avec une courte note.",
+      captains:
+        "Gardez vos agents et leurs fils en haut de la barre latérale. Par @be_arsh.",
+      foyer: "Repérez les demandes en attente",
+      "foyer-fleet": "Disposez vos chats sur un canevas",
+      "foyer-activity": "Suivez les fichiers lus et modifiés par l’agent",
+      "j3-code":
+        "Discussions sur une ligne par défaut, espace effet verre, compétences en premier dans le menu / et archivage des discussions terminées après confirmation. Inclut Panneau d’espace de travail et Sélecteur d’images.",
+      "workspace-panel":
+        "Panneau latéral droit compact inspiré de J3 regroupant les détails de l’espace de travail et l’utilisation avec sections repliables, ouvert via le contrôle natif des détails du fil.",
+      "image-switcher":
+        "Ouvrez un groupe d’images dans T3 Code sur ordinateur et passez directement de l’une à l’autre grâce aux boutons nommés sous l’aperçu, tout en gardant les touches fléchées.",
       "excalidraw-run-diagram":
         "Appuyez sur le bouton de lecture pour suivre une impulsion le long des flèches.",
       "mailspring-check-recipients":
@@ -1195,6 +1282,8 @@ const frFR = {
         "Comparez la mémoire graphique estimée de vos textures en pleine résolution et en demi-résolution.",
       "photocraft-keep-the-warp":
         "Gardez une déformation 4 × 2, 2 × 4 ou 4 × 4 quand vous utilisez Replace Contents sur un objet dynamique.",
+      "photocraft-turbo":
+        "Accélérez l’ouverture des PSD, la composition des calques, l’export PNG et le redimensionnement bicubique.",
       "photocraft-check-fringes":
         "Trouvez les halos clairs ou sombres autour d’un détourage et accédez à chacun dans Select and Mask.",
       "photocraft-smooth-brush":
@@ -1695,8 +1784,7 @@ const frFR = {
       presenton:
         "Préparez des diapositives à la main ou avec le modèle d’IA de votre choix.",
 
-      anarlog:
-        "Prenez des notes de réunion et transcrivez la parole sur un Mac Apple Silicon sous macOS 26 ou ultérieur.",
+      anarlog: "Enregistrez vos réunions et prenez des notes.",
       kdenlive:
         "Montez vos vidéos sur une timeline multipiste sur un Mac Apple Silicon.",
       audacity: "Nettoyez et montez podcasts, interviews et voix off.",
@@ -1841,7 +1929,7 @@ const frFR = {
       "Choisissez le travail que vous faites encore et encore, ou parcourez les {{articles}} pour trouver des modèles et des tutoriels.",
     articles: "Articles",
     articlesIntro:
-      "Des guides et des explications pour le travail récurrent avec des agents IA.",
+      "Des expériences avec des outils de codage IA, et une aide pas à pas pour les réunions, rapports et présentations que vous faites chaque semaine.",
     articleCount_one: "{{count}} article",
     articleCount_many: "{{count}} d’articles",
     articleCount_other: "{{count}} articles",
@@ -4915,12 +5003,16 @@ const frFR = {
     sourceLink: "gratuit et open source",
   },
   speed: {
+    timedApart:
+      "{{app}} et {{original}} ont été chronométrés dans des tests distincts : leurs notes de vitesse ne sont donc pas directement comparables.",
+    stepsOnly:
+      "Ces temps ne couvrent que les étapes indiquées. De petits écarts peuvent venir de l’activité en arrière-plan.",
     linkedTests:
       "{{shared}} a participé à deux tests et nous l’avons utilisé pour placer {{extra}} sur la même échelle que le test avec {{other}}. Cela suppose que l’écart entre {{extra}} et {{shared}} serait le même sur ces tâches.",
     separateTests:
       "{{shared}} figure dans deux comparaisons. Sa note vient du test avec {{other}}. La note pour {{extra}} vient d'un test distinct contre {{shared}}.",
     timedVersion:
-      "Nous avons chronométré {{app}} {{timed}}. Nous n’avons pas chronométré la version {{checked}}, utilisée pour la plupart des vérifications de cette page.",
+      "Les temps de {{app}} concernent {{timed}}. Nous n’avons pas chronométré {{checked}}, la version couverte par la majeure partie de cette page.",
     timedMacDocs:
       "Nous avons chronométré {{app}} {{timed}} sur Mac. La plupart des autres vérifications de cette page proviennent de sa documentation pour la version {{checked}}.",
     lightroomClassicTimed:
@@ -4935,28 +5027,18 @@ const frFR = {
       "Nous avons testé uniquement tldraw et Excalidraw dans nos propres pages de test locales, avec 3 240 places par plan de salle. AFFiNE ne faisait pas partie du test.",
     drawioTimed:
       "draw.io a obtenu un B, tout près d’un A. Il a marqué 89,9 points et le A commence à 90. En écartant un tour à la fois, nous avons obtenu des scores de 89,79 à 90,15. Il est donc juste à la limite entre B et A. Nous avons évalué draw.io face à Excalidraw sur huit plans de salle de 3 240 places chacun. Les deux éditeurs fonctionnaient en local, hors ligne. Lucidchart ne faisait pas partie du test. La note A d’Excalidraw vient d’un autre test avec tldraw.",
-    retimingSpreadsheets:
-      "Nous chronométrons de nouveau le recalcul, le collage et le tri dans ces tableurs : ces notes de vitesse peuvent donc changer.",
-    retimingPhotos:
-      "Nous chronométrons de nouveau l’envoi de photos et la création d’albums dans ces deux applications photo : ces notes de vitesse peuvent donc changer.",
-    retimingOpen:
-      "Nous chronométrons de nouveau l’ouverture dans ces applications : ces notes de vitesse peuvent donc changer.",
-    retimingTest:
-      "Nous rechronométrons ce test ; ces notes de vitesse peuvent donc changer.",
-    retimingCopies:
-      "Nous rechronométrons ce test ; ces notes de vitesse peuvent donc changer. Les temps de copie sont en cours de nouvelle mesure, car nous ne pouvons pas confirmer qu’il s’agissait toujours de copies.",
-    retimingMonth:
-      "Nous rechronométrons le changement de mois dans ces deux calendriers. Les notes de vitesse n’ont pas changé.",
-    retimingPainting:
-      "Nous rechronométrons ArmorPaint face à TextureCraft ; les notes de vitesse issues de ce test peuvent donc changer.",
-    retimingSlides:
-      "Nous rechronométrons l’ouverture de présentations, le remplacement d’images et l’export PDF dans ces trois applications de diapositives. Leurs notes de vitesse peuvent donc changer.",
-    retimingViewing:
-      "Nous rechronométrons l’affichage d’un design dans ces deux applications. Leurs notes de vitesse peuvent donc changer.",
+    noteAudioCheck:
+      "Le A d’Audacity est incertain. Ces notes viennent de Mac distincts du même modèle. Une vérification des trois applications sur un seul Mac, le 31 décembre, a donné un B à Audacity (89,0 contre 92,8 ici). Pendant ses cinq tours, une reconnaissance de texte sans rapport tournait en occupant en moyenne environ un cœur de processeur, avec un effet inconnu. Les notes publiées ne changent pas.",
+    noteHalfSizeRecordings:
+      "Pour Final Cut Pro, Kdenlive, FilmCraft et Shotcut, les enregistrements en demi-taille ont pu manquer de petits changements à la fin de l’ouverture et des sauts ; leurs notes de vitesse peuvent donc changer.",
     mailAppsTimed:
       "Nos notes de vitesse pour MailCraft et Thunderbird ne comparent que ces deux applications, sur Linux, avec 100 000 messages fictifs. Nous avons chronométré l'application de bureau de MailCraft sur Linux. Outlook ne faisait pas partie de ce test.",
   },
   grades: {
+    noScores: "Ces applications n’ont pas de score dans ce comparatif.",
+    seeResults: "Voir les résultats d’édition",
+    notGradedWeighted:
+      "Non noté : {{columns}}. Ce score est une moyenne pondérée des autres notes.",
     app: "Application",
     tableLabel: "Notes pour chaque application",
     about: "À propos de ces notes",
@@ -5080,6 +5162,7 @@ const frFR = {
       "Décrivez dans Agent-Native la fonctionnalité à **ajouter à {{name}}**. Les mods ci-dessous ne sont pas encore disponibles à l’installation.",
   },
   guideSections: {
+    switchHeading: "Que puis-je emporter de {{from}} vers {{apps}} ?",
     chartScale:
       "Chaque graphique a sa propre échelle : comparez les chiffres, pas la hauteur des barres. « En général » désigne la valeur médiane des semaines ou des mois où il y en a eu.",
     downloadMeasurements: "Télécharger les {{count}} mesures (CSV)",
@@ -5128,14 +5211,14 @@ const frFR = {
   },
   gradePreview: {
     takeaway: {
-      weekAll:
-        "Des changements sont arrivés pendant chacune des {{total}} semaines, en général environ {{usual}} par semaine.",
-      weekNew:
-        "Des changements sont arrivés pendant chacune des {{total}} semaines depuis ses débuts, en général environ {{usual}} par semaine.",
-      weekSome:
-        "Des changements sont arrivés pendant {{busy}} semaines sur {{total}}, en général environ {{usual}} à chaque fois.",
+      weekAll: "Le code change chaque semaine.",
+      weekNew: "Le code a changé chaque semaine depuis ses débuts.",
+      weekAlmost: "Le code change presque chaque semaine.",
+      weekMost: "Le code change la plupart des semaines.",
+      weekHalf: "Le code change environ une semaine sur deux.",
+      weekRare: "Le code ne change que de temps en temps.",
       weekFew:
-        "Semaines avec des changements : seulement {{busy}} sur {{total}}.",
+        "Le code n’a changé que pendant {{busy}} semaines sur {{total}}.",
       weekNone: "Aucun changement compté pendant ces {{total}} semaines.",
       monthAll:
         "Des améliorations sont arrivées chaque mois, en général environ {{usual}} par mois.",
@@ -5336,11 +5419,11 @@ const frFR = {
     omegaOriginal: "Original",
     omegaPhotoCraftMac: "PhotoCraft pour Mac",
     templateMethod:
-      "Nous avons utilisé des modèles Photoshop gratuits provenant de deux sites de design avec l’édition web de PhotoCraft, version 0.24.6, et Compositor 1.9.5. Nous avons comparé l’aspect de chaque modèle dans l’application et dans Photoshop. Nous avons ensuite effectué une modification dans l’application, enregistré un fichier PSD et comparé le résultat dans Photoshop avec la même modification effectuée directement dedans. Un script a vérifié que chaque modification était bien présente. Deux évaluateurs IA ont comparé les images sans savoir quelle application les avait générées. En cas de désaccord, un troisième a tranché. Nous avions prévu 20 modèles, mais seuls 19 ont passé nos vérifications. Un téléchargement dépassait notre limite habituelle de 100 Mo. Après le retrait d’autres modèles, nous avons relevé la limite à 250 Mo pour l’inclure. Principaux problèmes dans les modèles ayant échoué dans PhotoCraft : texture, brillance ou ombrage manquant ou plus plat à l’ouverture du fichier (3). Dans les trois cas, la copie enregistrée s’affichait correctement dans Photoshop. Principaux problèmes dans les modèles ayant échoué dans Compositor : texture, lumière ou ombrage manquant ou plus plat (7) et couleurs nettement différentes (2).",
+      "Les modèles sont des fichiers Photoshop gratuits provenant de deux sites de design. Les applications étaient l’édition web de PhotoCraft 0.24.6 et Compositor 1.9.5. Nous avons comparé l’apparence de chaque modèle dans l’application et dans Photoshop. Nous avons ensuite fait une retouche dans l’application, enregistré un PSD et comparé le résultat dans Photoshop avec la même retouche faite directement dedans. Un script a vérifié que chaque retouche était bien présente. Deux évaluateurs IA ont comparé les images sans savoir quelle application les avait générées. En cas de désaccord, un troisième a tranché. Nous avions prévu 20 modèles, mais seuls 19 ont passé nos vérifications. Un téléchargement dépassait notre limite habituelle de 100 Mo. Après le retrait d’autres modèles, nous avons relevé la limite à 250 Mo pour l’inclure. Principaux problèmes dans les modèles ayant échoué dans PhotoCraft : texture, brillance ou ombrage manquant ou plus plat à l’ouverture du fichier (3). Dans les trois cas, la copie enregistrée avait le bon rendu dans Photoshop. Principaux problèmes dans les modèles ayant échoué dans Compositor : texture, lumière ou ombrage manquant ou plus plat (7) et couleurs nettement différentes (2).",
     gradeLabel:
       "PhotoCraft a réussi 17 des 22 fichiers éligibles à la comparaison. Compositor en a réussi neuf. Cinq de ces neuf fichiers sont revenus moins modifiables : un réglage de couleur a été supprimé, ou des objets dynamiques, des formes ou des calques de remplissage ont été convertis en simples pixels. Ces {{total}} petits fichiers exemples ne comptent pas pour la note.",
     soloGrade:
-      "Ces {{total}} petits fichiers d’exemple ne comptent pas dans la note. Lors de notre test initial, un réglage Teinte/Saturation avait rendu grises les zones vertes. Le vert est revenu dans Agent-Native Desktop 0.2.2541, même si les couleurs à gauche différaient encore.",
+      "Ces {{total}} petits fichiers d’exemple ne comptent pas dans la note. Les modifications de teinte et de saturation peuvent toujours sembler différentes dans Photoshop.",
     soloHandoff:
       "Les 26 fichiers PSD de PhotoCraft se sont tous rouverts dans Photoshop avec leurs calques. La seule modification était un calque vide, donc ces résultats ne couvrent pas les modifications de masques, de texte ou de filtres.",
     handoff: "Comparaison des deux applications Mac",
@@ -5390,7 +5473,7 @@ const frFR = {
     switchOr: "{{a}} ou {{b}}",
     switchBring: "Ce que vous importez",
     switchLead:
-      "**Certains designs PSD perdent de la texture, de la brillance ou de l’ombrage dans un autre éditeur.** Ni PhotoCraft ni Compositor ne reproduit tous les effets de Photoshop.",
+      "**Vérifiez d’abord les ombres, la texture et la brillance.** Ni PhotoCraft ni Compositor ne reproduit tous les effets de Photoshop.",
     switchRowTemplates: "Modèles Photoshop",
     switchLookedRight: "{{passed}} sur {{total}} s’affichaient correctement",
     switchRowLayer: "Déplacer ou masquer un calque dedans",
@@ -5400,10 +5483,10 @@ const frFR = {
     switchOpenedSmall: "A ouvert notre petit fichier de test",
     switchDidntOpen: "Ne s’est pas ouvert",
     switchNoteWebSamples:
-      "**Dans l’édition web de PhotoCraft (0.24.6), 12 des 22 petits échantillons PSD correspondaient exactement aux couleurs de Photoshop.** Cinq autres étaient à moins de huit niveaux par canal de couleur (17 sur 22 dans cette plage), en excluant trois fichiers 32 bits et un fichier au recadrage différent ; ces échantillons sont distincts des modèles. ",
+      "**La plupart des couleurs correspondent ou s’en approchent.** Quelques-uns de nos petits fichiers d’exemple semblaient nettement différents, alors vérifiez toute couleur que vous ne pouvez pas vous permettre de rater. ",
     switchNoteResultsLink: "Résultats",
     switchNoteBackInPs:
-      "**Un fichier peut paraître différent dans PhotoCraft et pourtant s’afficher correctement de retour dans Photoshop.** Les 23 échantillons 8 bits correspondaient tous exactement aux originaux de retour dans Photoshop. Nous avons seulement ajouté un calque vide dans l’édition web. Les 26 fichiers se sont tous rouverts avec ce calque, les mêmes dimensions, la même profondeur de couleur et les mêmes types de calques. ",
+      "**Un fichier peut sembler différent dans PhotoCraft et pourtant s’afficher correctement de retour dans Photoshop.** Vérifiez vos propres retouches là-bas avant de renvoyer un fichier. ",
     switchNoteBackInPsLink: "Fichiers de retour dans Photoshop",
     photoshopVerdict:
       "**Choisissez PhotoCraft pour retrouver des calques et des raccourcis familiers.** Vous pouvez renvoyer un PSD avec calques pour révision, mais vérifiez-le d’abord dans Photoshop.\n\nChoisissez Compositor pour des retouches rapides sur Mac si vous préférez un espace de travail plus simple et livrez généralement une image finale. Optez pour GIMP pour les filtres et les scripts.\n\nGardez Photoshop lorsqu’un client a besoin que chaque élément d’un PSD reste modifiable ou que votre équipe dépend de modules externes, d’actions ou de maquettes réutilisables avec objets dynamiques.",

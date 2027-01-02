@@ -61,8 +61,8 @@
       "t": "Combien de détail une photo plus petite perdra-t-elle ? **Squoosh** vous laisse vérifier les bords par rapport à l'original avant l'enregistrement."
     },
     "rev:squoosh:v.good[0]": {
-      "h": "46df0738eaa8",
-      "t": "**Voyez ce que vous perdez avant d’enregistrer.** Ajustez la qualité et repérez les contours pixélisés. Avec les réglages que nous avons choisis, TinyPNG a produit les JPEG les plus petits. MAZANOKE a été le plus rapide, mais a produit les plus volumineux."
+      "h": "2ad38deae2f1",
+      "t": "**Voyez ce que vous perdez avant d’enregistrer.** Ajustez la qualité et surveillez les contours en blocs. Si seul le plus petit JPEG compte pour vous, TinyPNG l’a battu avec les réglages que nous avons choisis."
     },
     "rev:squoosh:v.good[1]": {
       "h": "d5fb294957f7",
@@ -81,8 +81,8 @@
       "t": "**Choisissez OxiPNG ou WebP pour conserver la transparence.** TinyPNG conserve le format PNG d’origine, tandis qu’un enregistrement en JPEG dans Squoosh supprime l’arrière-plan transparent."
     },
     "rev:squoosh:v.bad[2]": {
-      "h": "244295fddbdc",
-      "t": "**Les fichiers volumineux demandent parfois de la patience avec certains encodeurs.** OxiPNG s’est bloqué sur une très grande photo lors de notre test, et un utilisateur Android a signalé une erreur de mémoire en passant à AVIF."
+      "h": "7a7364c3bcf8",
+      "t": "**Les très grandes photos peuvent se bloquer.** OxiPNG n’avait toujours pas terminé l’une des nôtres après trois minutes, et un utilisateur Android a manqué de mémoire en passant à AVIF. Si OxiPNG se bloque, essayez Browser PNG."
     },
     "rev:squoosh:slides[0].alt": {
       "h": "0bc30fa99214",
@@ -93,8 +93,8 @@
       "t": "Redimensionner une photo de phare de 640 à 320 pixels de large fait passer le JPEG d’environ 21 kB à 8 kB."
     },
     "rev:squoosh:perf": {
-      "h": "dc54f3a4a082",
-      "t": "**Squoosh a compressé le JPEG bien plus vite que TinyPNG**, tandis que TinyPNG a été un peu plus rapide sur le PNG. MAZANOKE a été le plus rapide sur les trois tâches, mais a produit les JPEG les plus volumineux. TinyPNG a produit les plus petits. Les réglages de qualité étaient différents."
+      "h": "6d6540cbf6d4",
+      "t": "MAZANOKE a terminé en premier pour les trois tâches. Pour les JPEG, **TinyPNG a économisé le plus d’espace**, mais a mis le plus de temps, envoi et téléchargement compris. MAZANOKE a produit les JPEG les plus lourds. Les réglages de qualité différaient."
     },
     "rev:squoosh:method[0][0]": {
       "h": "40542c7c911c",
@@ -365,8 +365,8 @@
       "t": "**Squoosh a compressé le JPEG bien plus vite que TinyPNG**, tandis que TinyPNG a été un peu plus rapide sur le PNG. MAZANOKE a été le plus rapide sur les trois tâches, mais a produit les JPEG les plus volumineux. TinyPNG a produit les plus petits. Les réglages de qualité étaient différents."
     },
     "orig:tinypng:perf.scope": {
-      "h": "694dea681fb9",
-      "t": "Temps médians pour trois tâches, trois essais chacune · 25 décembre 2026"
+      "h": "5bf7b7385b8b",
+      "t": "Médiane de cinq passages par tâche · Mac · 30 décembre 2026"
     },
     "orig:tinypng:perf.method": {
       "h": "ee2479247349",
@@ -583,10 +583,6 @@
     "rev:squoosh:story:transparent.clip.alt": {
       "h": "d2b835b69998",
       "t": "MozJPEG rend noir le fond transparent d’une fleur (17,6 kB). WebP le garde transparent à 20,2 kB, ou à 133 kB sans perte."
-    },
-    "rev:squoosh:story:formats-and-limits.clip.alt": {
-      "h": "ef26d0b3880a",
-      "t": "Squoosh ajuste une photo sous la limite de 200 kB à 191 kB."
     },
     "rev:squoosh:method[4][0]": {
       "h": "d94a2359d79f",

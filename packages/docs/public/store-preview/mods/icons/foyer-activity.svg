@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Foyer Live Activity">
+  <defs>
+    <clipPath id="activity-tile">
+      <rect width="128" height="128" rx="30"/>
+    </clipPath>
+    <linearGradient id="activity-bg" x1="14" y1="4" x2="114" y2="124" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#24cd90"/>
+      <stop offset="0.52" stop-color="#0d8562"/>
+      <stop offset="1" stop-color="#063d34"/>
+    </linearGradient>
+    <radialGradient id="activity-glow" cx="76" cy="72" r="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a7f3d0" stop-opacity="0.36"/>
+      <stop offset="0.55" stop-color="#34d399" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#063d34" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="activity-pill" x1="76" y1="56" x2="76" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e8fdf4"/>
+    </linearGradient>
+    <linearGradient id="activity-edit" x1="92" y1="61" x2="110" y2="83" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffb642"/>
+      <stop offset="0.52" stop-color="#ff7a30"/>
+      <stop offset="1" stop-color="#e54828"/>
+    </linearGradient>
+    <linearGradient id="activity-rim" x1="64" y1="0" x2="64" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.36"/>
+      <stop offset="0.5" stop-color="#a7f3d0" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.16"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#activity-tile)">
+    <rect width="128" height="128" fill="url(#activity-bg)"/>
+    <rect width="128" height="128" fill="url(#activity-glow)"/>
+
+    <!-- Root project folder header (two-tone layered folder) -->
+    <path d="M17 19.5a3.8 3.8 0 0 1 3.8-3.8h7.2l3.1 3.1h5.9a3.8 3.8 0 0 1 3.8 3.8v2.4H17Z" fill="#a7f3d0"/>
+    <rect x="17" y="21" width="24" height="13" rx="3.6" fill="#ffffff" fill-opacity="0.96"/>
+    <rect x="47" y="21.8" width="46" height="6.8" rx="3.4" fill="#ecfdf5" fill-opacity="0.9"/>
+
+    <!-- Idle project tree branches -->
+    <g fill="none" stroke="#b7f7dc" stroke-opacity="0.62" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M27 40a5.5 5.5 0 0 0 5.5 5.5H41"/>
+      <path d="M27 68v29a5.5 5.5 0 0 0 5.5 5.5H41"/>
+    </g>
+
+    <!-- Illuminated active branch from root folder into edited file -->
+    <path d="M27 34.5v32a5.5 5.5 0 0 0 5.5 5.5H37" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Row 1: Idle file above -->
+    <rect x="45.5" y="40.5" width="9" height="10" rx="2.2" fill="#d1fae5" fill-opacity="0.56"/>
+    <rect x="58.5" y="42.2" width="38" height="6.6" rx="3.3" fill="#d1fae5" fill-opacity="0.48"/>
+
+    <!-- Row 2: HERO Illuminated actively edited file pill -->
+    <rect x="36" y="60.5" width="80" height="31.5" rx="10.2" fill="#042922" fill-opacity="0.44"/>
+    <rect x="36" y="56.5" width="80" height="31.5" rx="10.2" fill="url(#activity-pill)" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1"/>
+
+    <!-- Live pulse beacon on left of active row -->
+    <circle cx="50.5" cy="72.25" r="8.6" fill="#10b981" fill-opacity="0.22"/>
+    <circle cx="50.5" cy="72.25" r="4.6" fill="#059669"/>
+
+    <!-- Active filename & diff highlight lines -->
+    <rect x="63" y="65.5" width="25" height="5.6" rx="2.8" fill="#064e3b"/>
+    <rect x="63" y="74.8" width="18" height="4.4" rx="2.2" fill="#10b981" fill-opacity="0.82"/>
+
+    <!-- Warm amber-coral live edit badge (sculpted precision pencil) -->
+    <rect x="92" y="62" width="18.5" height="20.5" rx="6.2" fill="url(#activity-edit)"/>
+    <path d="M97 77.2l1.1-4.1 6.5-6.5a1.5 1.5 0 0 1 2.1 0l1.1 1.1a1.5 1.5 0 0 1 0 2.1l-6.5 6.5Z" fill="#ffffff"/>
+    <path d="M103.6 67.6l3.2 3.2" stroke="#ff7a30" stroke-width="1.2" stroke-linecap="round"/>
+
+    <!-- Row 3: Recently touched file below -->
+    <rect x="45.5" y="97.5" width="9" height="10" rx="2.2" fill="#d1fae5" fill-opacity="0.62"/>
+    <rect x="58.5" y="99.2" width="33" height="6.6" rx="3.3" fill="#d1fae5" fill-opacity="0.56"/>
+    <circle cx="102" cy="102.5" r="7.4" fill="#6ee7b7" fill-opacity="0.24"/>
+    <circle cx="102" cy="102.5" r="4.2" fill="#86efac"/>
+  </g>
+  <rect x="1" y="1" width="126" height="126" rx="29" fill="none" stroke="url(#activity-rim)" stroke-width="2"/>
+</svg>

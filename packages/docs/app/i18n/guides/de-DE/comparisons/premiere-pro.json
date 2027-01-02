@@ -169,8 +169,8 @@
       "t": "Kdenlive ist für **lange Projekte gemacht, die Sie selbst fertigstellen**, mit verschachtelten Sequenzen und Scopes, die Premiere-Nutzern vertraut sein dürften."
     },
     "alt:premiere-pro:app:kdenlive.rev.good[0]": {
-      "h": "4b7cedc2b044",
-      "t": "**Für Interviews mit zwei Kameras gibt es ein eigenes Werkzeug.** Klicken Sie während der Wiedergabe auf eine Einstellung, um dorthin zu schneiden. Beide Schnitte, die wir auf einem Mac gesetzt haben, wurden in das exportierte MP4 übernommen. Das Schneiden mit leichteren Kopien großer Clips haben wir nicht ausprobiert."
+      "h": "3dc4b4a88b92",
+      "t": "**Für Interviews mit zwei Kameras gibt es ein eigenes Werkzeug.** Klicken Sie während der Wiedergabe auf eine Einstellung, um dorthin zu schneiden."
     },
     "alt:premiere-pro:app:kdenlive.rev.good[1]": {
       "h": "89dd70fbf3a7",
@@ -181,12 +181,12 @@
       "t": "**Die Farbkorrektur wird gut unterstützt.** Farbräder befinden sich neben den Scopes. So sehen Sie, wo helle Bereiche Details zu verlieren drohen."
     },
     "alt:premiere-pro:app:kdenlive.rev.bad[0]": {
-      "h": "539b19c2e787",
-      "t": "**Ein Premiere-Schnitt lässt sich nur mit Nacharbeit übernehmen.** Kdenlive konnte unsere Premiere-Projekte nicht öffnen. Bei exportierten Timelines fehlten Titel oder Bilder waren verkleinert, daher eignet sich Kdenlive am besten für neue Projekte."
+      "h": "7e6406992ad1",
+      "t": "**Wechseln Sie nicht mitten im Projekt.** Zwischen Kdenlive und Premiere können sich Titel, Blenden und Bildausschnitt ändern."
     },
     "alt:premiere-pro:app:kdenlive.rev.bad[1]": {
-      "h": "be1fee21b14c",
-      "t": "**Spracherkennung erfordert Einrichtung.** Kdenlive exportierte Untertitel auf dem Mac, nachdem wir das Speech-to-Text-Plugin installiert und ein VOSK-Modell aus einer ZIP-Datei hinzugefügt hatten."
+      "h": "7ef75a4632f7",
+      "t": "**Die Transkription erfordert Einrichtung.** Installieren Sie auf dem Mac das Plugin Speech to Text und fügen Sie ein VOSK-Modell aus einer ZIP-Datei hinzu."
     },
     "alt:premiere-pro:app:kdenlive.rev.q[0].text": {
       "h": "c94c2a300795",
@@ -289,20 +289,20 @@
       "t": "FilmCraft **fühlt sich von den drei Programmen am ehesten wie Premiere an**, wird von den Entwicklern aber weiterhin als Alpha bezeichnet."
     },
     "alt:premiere-pro:app:filmcraft.rev.good[0]": {
-      "h": "4b9ff5bd88dc",
-      "t": "**Entlang der Timeline ziehen und das Bild folgt.** In der Mac-App warten Sie kaum auf das nächste Bild. Die Web-Edition, die Get installiert, haben wir nicht gemessen."
+      "h": "9d52193417c7",
+      "t": "**In FilmCraft für Mac springen Sie fast ohne Verzögerung durch einen HD-Schnitt.** Hier installieren Sie die Webversion."
     },
     "alt:premiere-pro:app:filmcraft.rev.good[1]": {
       "h": "e5604bd93f7a",
       "t": "**Schneiden Sie mit der Tastatur.** Q und W führen Ripple-Schnitte aus, und ein Monitor zeigt beide Seiten des Schnitts."
     },
     "alt:premiere-pro:app:filmcraft.rev.good[2]": {
-      "h": "138a1d5291ed",
-      "t": "**Lautstärkeänderungen beim Zuhören aufzeichnen.** In FilmCraft 0.21.1 für Mac haben wir den Spur-Fader während der Wiedergabe im Write-Modus bewegt. Nach dem erneuten Öffnen des Projekts wiederholte der Fader diese Bewegungen."
+      "h": "4365af553c16",
+      "t": "**Zeichnen Sie Lautstärkeänderungen beim Hören auf.** Bewegen Sie in FilmCraft für Mac während der Wiedergabe den Spurregler im Modus Write. Der Mix wird im Projekt gespeichert."
     },
     "alt:premiere-pro:app:filmcraft.rev.bad[0]": {
-      "h": "27a5b370e62f",
-      "t": "**Eine Premiere-Bearbeitung zu übernehmen bedeutet, ihre Einstellungen zu ersetzen.** Exportierte Timelines öffnen sich, aber jeder Clip fehlte in unserer, und Sie müssen sie von Hand zurücksetzen."
+      "h": "74f1b7a71e1a",
+      "t": "**Rechnen Sie damit, jede Aufnahme von Hand ersetzen zu müssen.** Bei allen Timelines aus Premiere blieben die Schnitte erhalten, aber die Verknüpfungen zum Material gingen verloren."
     },
     "alt:premiere-pro:app:filmcraft.rev.bad[1]": {
       "h": "a13362c0c748",
@@ -413,8 +413,8 @@
       "t": "**Text, Größe und Position sind alles Filter.** Ein Tester sagt, dass diese etwas Einarbeitung erfordern, und empfiehlt eine kurze YouTube-Suche für Aufgaben wie das Weichzeichnen eines Gesichts."
     },
     "alt:premiere-pro:app:shotcut.rev.bad[1]": {
-      "h": "034ced982e8f",
-      "t": "**Schließen Sie Ihr Projekt vor dem Beenden.** Shotcut stürzte jedes Mal ab, wenn wir das nicht taten."
+      "h": "271dc2ff62a4",
+      "t": "**Schließen Sie auf dem Mac das Projekt, bevor Sie Shotcut beenden.** Bei uns stürzte es jedes Mal ab, wenn ein Projekt offen blieb."
     },
     "alt:premiere-pro:app:shotcut.rev.q[0].text": {
       "h": "977b5d63b7e2",
@@ -489,8 +489,8 @@
       "t": "Lassen sich Ihre Premiere-Projekte öffnen?"
     },
     "alt:premiere-pro:compat.body": {
-      "h": "0122f440604d",
-      "t": "**Keiner der hier kostenlosen Editoren kann einen laufenden Premiere-Schnitt übernehmen.** Kdenlive und FilmCraft bringen dich mit einer exportierten Timeline teilweise weiter, und Shotcut startet ab einem fertigen Film.\n\n**Auch die eigenen Exporte von FilmCraft können Arbeit verlieren.** Ein Titel verschwand, als es einen Schnitt als XML oder AAF speicherte und wieder öffnete, und AAF verlor außerdem die Geschwindigkeitsänderung, den Zoom und die Farbkorrekturen."
+      "h": "a9ddab70dabb",
+      "t": "**Keiner der hier kostenlosen Editoren kann einen laufenden Premiere-Schnitt übernehmen.** Kdenlive und FilmCraft bringen dich mit einer exportierten Timeline teilweise weiter, und Shotcut startet ab einem fertigen Film.\n\n**Auch die eigenen Exporte von FilmCraft können Arbeit verlieren.** In Final Cut Pro 7 XML und AAF können Titel fehlen, bei AAF auch Tempoänderungen, Zoom und Farbkorrekturen."
     },
     "alt:premiere-pro:compat.evidence": {
       "h": "9dea34fb3229",
@@ -521,8 +521,8 @@
       "t": "0 von 12 fehlerfrei"
     },
     "alt:premiere-pro:compat.table.row[0].c[2]": {
-      "h": "0925a49a8f56",
-      "t": "Neun von unseren öffneten sich mit **fehlendem Titel, fehlender Überblendung** oder einem Bild in falscher Größe oder Position. Die anderen drei kamen mit kleineren Einstellungen zu Premiere zurück."
+      "h": "cdab30b25867",
+      "t": "Prüfen Sie beim Öffnen der Timeline in Kdenlive Titel, Blenden und Bildausschnitte. Selbst wenn alles stimmt, können manche Aufnahmen in Premiere wieder kleiner erscheinen."
     },
     "alt:premiere-pro:compat.table.row[1].c[0]": {
       "h": "74e8477e28e0",
@@ -533,8 +533,8 @@
       "t": "0 von 12 fehlerfrei"
     },
     "alt:premiere-pro:compat.table.row[1].c[2]": {
-      "h": "37eccdabcb4a",
-      "t": "Die Schnitte kamen an, aber **jede Einstellung fehlte** in allen 12 Timelines, die wir aus Premiere exportierten."
+      "h": "12f7699fceb7",
+      "t": "**Alle Aufnahmen fehlten.** Selbst mit Locate ließen sich die Clips nicht wieder verknüpfen."
     },
     "alt:premiere-pro:compat.table.row[2].c[0]": {
       "h": "4beec00edd4a",
@@ -637,12 +637,12 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "cmp:premiere-pro:takeaway": {
-      "h": "73b5f1245e2e",
-      "t": "**Behalte Premiere Pro, wenn ein Kunde ein bearbeitbares Projekt zurückerwartet** oder du Grafiken noch in After Effects überarbeitest. Ein laufender Schnitt lässt sich nicht intakt übertragen.\n\n**Wähle Kdenlive für ein neues Interview oder einen Dokumentarfilm, den du selbst fertigstellst.** Du kannst mit Farbrädern und Scopes nebeneinander graden, aber Spracherkennung braucht zusätzliche Einrichtung.\n\n**Probiere FilmCraft, wenn du das Layout von Premiere kennst und kurze Videos machst.** Seine Hersteller nennen es immer noch eine Alpha, und einer unserer 4K-Exporte stoppte, ohne eine Datei zu hinterlassen.\n\n**Wähle Shotcut für einen geradlinigen Schnitt aus gemischtem Filmmaterial.** Seine Schnittliste ist zu dünn zum Weitergeben, also erhalten andere von dir ein fertiges Video."
+      "h": "33a045a8fc0c",
+      "t": "**Behalte Premiere Pro, wenn ein Kunde ein bearbeitbares Projekt zurückerwartet** oder du Grafiken noch in After Effects überarbeitest. Ein laufender Schnitt lässt sich nicht intakt übertragen.\n\n**Wähle Kdenlive für ein neues Interview oder einen Dokumentarfilm, den du selbst fertigstellst.** Du kannst mit Farbrädern und Scopes nebeneinander graden, aber Spracherkennung braucht zusätzliche Einrichtung.\n\n**Probiere FilmCraft, wenn du das Layout von Premiere kennst und kurze Videos machst.** Der Hersteller bezeichnet FilmCraft noch als Alpha. In der Webversion kann ein 4K-Export abbrechen, ohne eine Datei zu speichern.\n\n**Wähle Shotcut für einen geradlinigen Schnitt aus gemischtem Filmmaterial.** Seine Schnittliste ist zu dünn zum Weitergeben, also erhalten andere von dir ein fertiges Video."
     },
     "cmp:premiere-pro:method": {
-      "h": "954701b0c4e3",
-      "t": "Wir haben dieselben skript-erstellten Bearbeitungen auf einem Mac in Premiere Pro 27.0.1, Kdenlive 26.12, der eigenständigen Mac-App FilmCraft 0.21.1 und Shotcut 26.11.15 geöffnet. Die Bilder verwenden die eigenen Untertitel des Films, und der FilmCraft-Clip und die Bilder zeigen die Mac-App.\n\nWir haben Stabilisierung, animierte Zooms und Farbsteuerungen separat in der Web-Edition von FilmCraft geprüft. Die Untertitel-Einstellung, die auf None zurückgesetzt wurde, war in der Mac-App. Wir haben Premiere-Projekte in Shotcut nur unter Linux ausprobiert, und es hat keinen Importer dafür.\n\nWir haben Sprachtranskription, SRT-Dateien, Farbsteuerungen, Keyframes und eine Maske für ein Einzelbild in Premiere, Farbsteuerungen in Kdenlive sowie die SRT-Bearbeitung und den Export in der eigenständigen FilmCraft-Mac-App ausprobiert. Get installiert die Web-Edition von FilmCraft 0.21.1.\n\nWir haben sie in Chrome auf einem Mac außerhalb der Desktop-App ausgeführt. Die Kompatibilitätsbewertung von FilmCraft deckt native Premiere-Projekte ab.\n\nWir haben den Importer in Web-Version 0.21.1 geprüft und drei öffentliche .prproj-Dateien auf macOS 26.6.2 ausprobiert. Das Format wird nicht unterstützt, und die App lehnte alle drei Dateien ab, bevor irgendwelche Clips erschienen.\n\nDie Bewertung von Kdenlive deckt ebenfalls native Premiere-Projekte ab. Kdenlive 26.12.0 lehnte dieselbe Art von Datei auf macOS 26.6.2 ab: drei für einen Dateikonverter veröffentlichte Projekte, mit unserem eigenen Ersatzmaterial.\n\nEin Kdenlive-Projekt und ein Film öffneten sich beide normal. Die unten stehenden Zeitleisten-Übertragungen zählen nicht für Kompatibilität.\n\nWir planten 20 verschiedene Zeitleisten mit öffentlichen Videoclips und bauten sie mit einem Skript. In einer vorher festgelegten Reihenfolge exportierten wir Zeitleisten aus Premiere Pro und testeten die ersten 12.\n\nFilmCraft und Kdenlive bekamen dieselben 12. Es sind keine von anderen Menschen heruntergeladenen Projekte.\n\nKeine der 12 öffnete sich in der Web-Edition von FilmCraft korrekt: Die Zeitleisten öffneten sich, aber ihre Clips blieben fehlend, selbst nachdem wir FilmCrafts Befehl Locate benutzt hatten, um sie zu finden. Du kannst eine fehlende Aufnahme von Hand ersetzen, eine nach der anderen.\n\nFilmCraft hat zwei Befehle dafür, und „From Bin“ startete die dritte Aufnahme eines Projekts am Anfang des Clips statt bei 16 Sekunden, während „Match Frame“ alle vier Aufnahmen richtig bekam, nachdem wir jede Position in der App eingestellt hatten. Für Kdenlive verglichen wir jede Zeitleiste mit dem Bild von Premiere, sobald sie sich öffnete.\n\nNeun sahen bereits falsch aus, sodass sie nicht bestanden und wir sie nicht erneut in Premiere öffneten. Bei den anderen verschoben wir einen Schnitt im Fenster von Kdenlive auf einem Mac, exportierten die Zeitleiste und öffneten sie erneut in Premiere.\n\nWenn wir dort irgendeine andere Änderung sehen konnten, bestand sie nicht. Ein Unterschied, den wir nur innerhalb der Datei finden konnten, zählte nicht.\n\nKI-Modelle verglichen die Bilder. Wir nahmen drei der Dateien von Kdenlive zurück nach Premiere.\n\nDie Clip-Speicherorte in den Dateien von Kdenlive funktionierten nicht, nicht einmal auf dem Mac, der sie erstellt hatte, sodass wir Premiere erneut auf die Clips zeigen mussten. Das zählten wir nicht als Fehlschlag.\n\nDies war der Import und Export von OpenTimelineIO in Kdenlive 26.12.0 mit unseren 12 Zeitleisten. Keine der 12 aus Premiere exportierten Zeitleisten kam nach einer kleinen Bearbeitung in Kdenlive richtig zurück.\n\nNeun sahen bereits falsch aus, als Kdenlive sie öffnete. Fünf fehlte ihr Titel, drei zeigten ein kleineres Bild an falscher Größe oder falschem Ort, und einer fehlte eine Ausblendung.\n\nDie anderen drei sahen in Kdenlive richtig aus, und ihre Aufnahmen, ihr Timing und unsere kleine Bearbeitung kamen richtig zurück. Zurück in Premiere waren ihre Aufnahmen jedoch kleiner als in der eigenen Version von Premiere: alle in zwei Zeitleisten und manche in der dritten.\n\nWir prüften, ob das Zeigen von Premiere auf die Clips das verursacht hatte. Das hatte es nicht: Mit von Anfang an gefundenen Clips waren die Bilder identisch.\n\nWir gaben FilmCraft einen halben Punkt für den Zeitleisten-Austausch. In unserer skriptbasierten Prüfung auf einem Mac importierten wir eine von uns selbst erstellte achtsekündige OpenTimelineIO-Datei.\n\nFilmCraft behielt den Schnitt bei vier Sekunden, konnte die beiden Clips aber nicht verknüpfen, selbst wenn wir sie zuerst geladen hatten. Wir haben in dieser Prüfung keinen Roundtrip nach Premiere getestet.\n\nDieser halbe Punkt statt eines vollen Punkts senkte die Funktionsbewertung von FilmCraft hier von B auf C. FilmCraft kann SRT-Untertitel importieren und sie als gesonderte SRT-Datei speichern.\n\nIn der Web-Edition behielten die exportierten MP4 und MOV sowohl die Untertitel als auch den Ton. Wir prüften die übrigen Funktionen in Menüs und Dokumentation.\n\nWir nutzten die Farbräder und Scopes im Web-Editor von FilmCraft und in Shotcut für Mac.\n\nPremiere importierte eine skript-erstellte XML-Datei und öffnete seine eigenen AAF- und OpenTimelineIO-Exporte erneut. Wir benutzten das Befehlszeilenwerkzeug von FilmCraft, um einen kurzen aus Kdenlive als OpenTimelineIO exportierten Film zu öffnen.\n\nEs meldete fehlende Titel und behandelte drei nicht erkannte Übergänge als Überblendungen. Kdenlive hatte die Farbanpassungen aus der Datei weggelassen.\n\nGesondert benutzten wir dasselbe Werkzeug, um eine FilmCraft-Bearbeitung als XML und AAF zu exportieren und beide Dateien erneut zu öffnen. Der Titel fehlte in beiden, und AAF verlor außerdem die Geschwindigkeitsänderung, den Zoom und die Farbanpassungen. Premiere Pro ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“.\n\nIn die Gesamtnote fließt sie nicht ein."
+      "h": "551fd02201d9",
+      "t": "Wir haben dieselben skript-erstellten Bearbeitungen auf einem Mac in Premiere Pro 27.0.1, Kdenlive 26.12, der eigenständigen Mac-App FilmCraft 0.21.1 und Shotcut 26.11.15 geöffnet. Die Bilder verwenden die eigenen Untertitel des Films, und der FilmCraft-Clip und die Bilder zeigen die Mac-App.\n\nWir haben Stabilisierung, animierte Zooms und Farbsteuerungen separat in der Web-Edition von FilmCraft geprüft. Die Untertitel-Einstellung, die auf None zurückgesetzt wurde, war in der Mac-App. Wir haben Premiere-Projekte in Shotcut nur unter Linux ausprobiert, und es hat keinen Importer dafür.\n\nWir haben Sprachtranskription, SRT-Dateien, Farbsteuerungen, Keyframes und eine Maske für ein Einzelbild in Premiere, Farbsteuerungen in Kdenlive sowie die SRT-Bearbeitung und den Export in der eigenständigen FilmCraft-Mac-App ausprobiert. Get installiert die Web-Edition von FilmCraft 0.21.1.\n\nWir haben sie in Chrome auf einem Mac außerhalb der Desktop-App ausgeführt. Die Kompatibilitätsbewertung von FilmCraft deckt native Premiere-Projekte ab.\n\nWir haben den Importer in Web-Version 0.21.1 geprüft und drei öffentliche .prproj-Dateien auf macOS 26.6.2 ausprobiert. Das Format wird nicht unterstützt, und die App lehnte alle drei Dateien ab, bevor irgendwelche Clips erschienen.\n\nDie Bewertung von Kdenlive deckt ebenfalls native Premiere-Projekte ab. Kdenlive 26.12.0 lehnte dieselbe Art von Datei auf macOS 26.6.2 ab: drei für einen Dateikonverter veröffentlichte Projekte, mit unserem eigenen Ersatzmaterial.\n\nEin Kdenlive-Projekt und ein Film öffneten sich beide normal. Die unten stehenden Zeitleisten-Übertragungen zählen nicht für Kompatibilität.\n\nWir planten 20 verschiedene Zeitleisten mit öffentlichen Videoclips und bauten sie mit einem Skript. In einer vorher festgelegten Reihenfolge exportierten wir Zeitleisten aus Premiere Pro und testeten die ersten 12.\n\nFilmCraft und Kdenlive bekamen dieselben 12. Es sind keine von anderen Menschen heruntergeladenen Projekte.\n\nKeine der 12 öffnete sich in der Web-Edition von FilmCraft korrekt: Die Zeitleisten öffneten sich, aber ihre Clips blieben fehlend, selbst nachdem wir FilmCrafts Befehl Locate benutzt hatten, um sie zu finden. Du kannst eine fehlende Aufnahme von Hand ersetzen, eine nach der anderen.\n\nFilmCraft hat zwei Befehle dafür, und „From Bin“ startete die dritte Aufnahme eines Projekts am Anfang des Clips statt bei 16 Sekunden, während „Match Frame“ alle vier Aufnahmen richtig bekam, nachdem wir jede Position in der App eingestellt hatten. Für Kdenlive verglichen wir jede Zeitleiste mit dem Bild von Premiere, sobald sie sich öffnete.\n\nNeun sahen bereits falsch aus, sodass sie nicht bestanden und wir sie nicht erneut in Premiere öffneten. Bei den anderen verschoben wir einen Schnitt im Fenster von Kdenlive auf einem Mac, exportierten die Zeitleiste und öffneten sie erneut in Premiere.\n\nWenn wir dort irgendeine andere Änderung sehen konnten, bestand sie nicht. Ein Unterschied, den wir nur innerhalb der Datei finden konnten, zählte nicht.\n\nKI-Modelle verglichen die Bilder. Wir nahmen drei der Dateien von Kdenlive zurück nach Premiere.\n\nDie Clip-Speicherorte in den Dateien von Kdenlive funktionierten nicht, nicht einmal auf dem Mac, der sie erstellt hatte, sodass wir Premiere erneut auf die Clips zeigen mussten. Das zählten wir nicht als Fehlschlag.\n\nDies war der Import und Export von OpenTimelineIO in Kdenlive 26.12.0 mit unseren 12 Zeitleisten. Keine der 12 aus Premiere exportierten Zeitleisten kam nach einer kleinen Bearbeitung in Kdenlive richtig zurück.\n\nNeun sahen bereits falsch aus, als Kdenlive sie öffnete. Fünf fehlte ihr Titel, drei zeigten ein kleineres Bild an falscher Größe oder falschem Ort, und einer fehlte eine Ausblendung.\n\nDie anderen drei sahen in Kdenlive richtig aus, und ihre Aufnahmen, ihr Timing und unsere kleine Bearbeitung kamen richtig zurück. Zurück in Premiere waren ihre Aufnahmen jedoch kleiner als in der eigenen Version von Premiere: alle in zwei Zeitleisten und manche in der dritten.\n\nWir prüften, ob das Zeigen von Premiere auf die Clips das verursacht hatte. Das hatte es nicht: Mit von Anfang an gefundenen Clips waren die Bilder identisch.\n\nWir gaben FilmCraft einen halben Punkt für den Zeitleisten-Austausch. In unserer skriptbasierten Prüfung auf einem Mac importierten wir eine von uns selbst erstellte achtsekündige OpenTimelineIO-Datei.\n\nFilmCraft behielt den Schnitt bei vier Sekunden, konnte die beiden Clips aber nicht verknüpfen, selbst wenn wir sie zuerst geladen hatten. Wir haben in dieser Prüfung keinen Roundtrip nach Premiere getestet.\n\nDieser halbe Punkt statt eines vollen Punkts senkte die Funktionsbewertung von FilmCraft hier von B auf C. FilmCraft kann SRT-Untertitel importieren und sie als gesonderte SRT-Datei speichern.\n\nIn der Web-Edition behielten die exportierten MP4 und MOV sowohl die Untertitel als auch den Ton. Wir prüften die übrigen Funktionen in Menüs und Dokumentation.\n\nWir nutzten die Farbräder und Scopes im Web-Editor von FilmCraft und in Shotcut für Mac.\n\nPremiere importierte eine skript-erstellte XML-Datei und öffnete seine eigenen AAF- und OpenTimelineIO-Exporte erneut. Wir benutzten das Befehlszeilenwerkzeug von FilmCraft, um einen kurzen aus Kdenlive als OpenTimelineIO exportierten Film zu öffnen.\n\nEs meldete fehlende Titel und behandelte drei nicht erkannte Übergänge als Überblendungen. Kdenlive hatte die Farbanpassungen aus der Datei weggelassen.\n\nGesondert benutzten wir dasselbe Werkzeug, um eine FilmCraft-Bearbeitung als XML und AAF zu exportieren und beide Dateien erneut zu öffnen. Der Titel fehlte in beiden, und AAF verlor außerdem die Geschwindigkeitsänderung, den Zoom und die Farbanpassungen. Premiere Pro ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“.\n\nIn die Gesamtnote fließt sie nicht ein.\n\nIn FilmCraft 0.21.1 für Mac haben wir den Spur-Fader während der Wiedergabe im Write-Modus bewegt. Nach dem erneuten Öffnen des Projekts wiederholte der Fader diese Bewegungen.\n\nKdenlive (Mac). Beide Schnitte, die wir auf einem Mac gesetzt haben, wurden in das exportierte MP4 übernommen."
     },
     "cmp:premiere-pro:row:multicam.note": {
       "h": "798784fe5ecd",
@@ -673,8 +673,8 @@
       "t": "Kdenlive hat einen Track-Mixer. Shotcut bietet Lautstärkeregler pro Spur und ermöglicht es, Lautstärkeänderungen punktweise festzulegen. In keiner der beiden Apps haben wir eine Möglichkeit gefunden, Faderbewegungen aufzuzeichnen."
     },
     "cmp:premiere-pro:row:nest.note": {
-      "h": "9b0c866203b3",
-      "t": "In Shotcut haben wir ein gespeichertes Projekt als einzelnen Clip zu einer anderen Timeline hinzugefügt. Beide Szenen überstanden das erneute Öffnen und erschienen in der exportierten MP4-Datei. Wir fanden keine Möglichkeit, ausgewählte Clips direkt an Ort und Stelle in eine Sequenz umzuwandeln."
+      "h": "c46a49f7e0d8",
+      "t": "In Shotcut können Sie ein gespeichertes Projekt als Clip verwenden. Speichern Sie für einen Ausschnitt zunächst ein eigenes Projekt."
     },
     "cmp:premiere-pro:row:srt.note": {
       "h": "853a7c70c58e",
@@ -921,24 +921,32 @@
       "t": "**Eine zuverlässige Möglichkeit, fehlendes Filmmaterial erneut zu verknüpfen.**"
     },
     "cmp:premiere-pro:trial.scope": {
-      "h": "eeb2145dde0d",
-      "t": "Premiere Pro lief fünf Runden, die drei anderen Editoren je drei. Für die Note zählt die mittlere Zeit."
+      "h": "8000d84ed11a",
+      "t": "Alle vier Editoren liefen je fünf Runden. Für die Note zählt die mittlere Zeit."
+    },
+    "cmp:premiere-pro:trial.tableNote": {
+      "h": "2bb6cca18c8e",
+      "t": "Die Geschwindigkeitsnote gilt für die hier installierte Webversion von FilmCraft. Das Diagramm zeigt die schnellere Mac-App. Mit leerem Cache beim Start würde Shotcut von C auf D (35,8) fallen."
     },
     "cmp:premiere-pro:trial.method": {
-      "h": "e15a075400fb",
-      "t": "Wir haben alle vier Editoren am 27. Dezember 2026 auf demselben Mac mit denselben Clips gemessen. KI-Modelle, die keine Zeiten sahen, haben geprüft, wo jeder Schritt endete. Die vierte Runde von Premiere Pro brach nach dem letzten gemessenen Schritt ab, und wir haben ihre Zeiten behalten. Die Web-Edition von FilmCraft lief auf einem anderen Mac. Sie öffnete das Projekt in 1,11 Sekunden, importierte das Material in 1,73, machte die acht Sprünge in 1,12 und brauchte für den Export 121,6 Sekunden. Die Noten für Premiere Pro, Kdenlive und Shotcut stammen aus dem Test, in dem Premiere Pro dabei war. Premiere Pro öffnete das Projekt in zwei Runden in etwa 1,5 Sekunden und in den anderen drei in etwa 6 Sekunden. Nur mit den ersten drei Runden bekäme es C (62,0)."
+      "h": "7999a88794f2",
+      "t": "Wir haben alle vier Editoren am 31. Dezember 2026 auf demselben Mac mit denselben Clips gemessen. Eine Meldung, die sich von selbst schließt, zählt nicht, und ein Doppelklick zählt ab dem zweiten Klick. Ein zweiter KI-Prüfer, der keine Zeiten sah, hat jedes Schrittende bestätigt. Premiere Pro öffnete das Projekt in zwei Runden in etwa 1,5 Sekunden und in den anderen drei in 5,6 bis 8,7 Sekunden. Die Web-Edition von FilmCraft lief auf einem anderen Mac. Sie öffnete das Projekt in 1,08 Sekunden, importierte das Material in 2,52, machte die acht Sprünge in 1,38 und brauchte für den Export 119,3 Sekunden. Die Noten für Premiere Pro, Kdenlive und Shotcut stammen aus dem Test, in dem Premiere Pro dabei war. Lässt man eine beliebige Runde weg, ändert sich bei keiner App die Note."
     },
     "cmp:premiere-pro:trial.gn[Premiere Pro]": {
-      "h": "978d6075de3c",
-      "t": "Das Symbol „Progress Dashboard“ in Premiere Pro ändert sich etwa fünf Sekunden nach dem Öffnen des Projekts ein zweites Mal. Diese zweite Änderung haben wir nicht mitgezählt. Mit ihr bekäme Premiere Pro D (38,1)."
+      "h": "70f03276c0b6",
+      "t": "Premiere Pro brauchte zum Öffnen des Projekts manchmal viel länger, während sich die Timeline noch füllte. Wäre jedes Öffnen so schnell gewesen wie seine schnellen, bekäme es C (59,1). Sein Statussymbol kehrt später in den Ruhezustand zurück, was wir nicht mitzählen. Mit diesem Wechsel bekäme Premiere Pro D (35,7)."
     },
     "cmp:premiere-pro:trial.gn[Kdenlive]": {
-      "h": "e47f44791987",
-      "t": "Die Zeiten von Kdenlive fürs Öffnen und Importieren enthalten kleine eigene Meldungen, die verschwinden, sobald alles geladen ist. Ohne sie bekäme Kdenlive D (30,1)."
+      "h": "d8cef18d1d61",
+      "t": "Kdenlive zeigt kleine eigene Meldungen, die verschwinden, sobald alles geladen ist. Wir zählen sie nicht. Mit denen beim Öffnen und Importieren bekäme Kdenlive D (18,4)."
+    },
+    "cmp:premiere-pro:trial.gn[Shotcut]": {
+      "h": "fb0869a7b1e6",
+      "t": "Shotcuts Note hängt davon ab, was zählt. Seine Meldung „Opening“ schließt sich von selbst, deshalb zählen wir sie nicht. Mit ihr bekäme Shotcut D (30,9). Die Note hängt außerdem von einem gefüllten Cache ab, wie der Hinweis über der Tabelle erklärt."
     },
     "cmp:premiere-pro:trial.summary": {
-      "h": "dd2ef975c07d",
-      "t": "**FilmCraft für Mac exportierte eine Minute Video in unter 10 Sekunden.** „Get“ installiert die Web-Edition von FilmCraft. Ihr Export dauerte auf einem anderen Mac deutlich länger, weil sie die Videohardware des Mac nicht nutzen konnte."
+      "h": "8c0c1dec978b",
+      "t": "**Für schnellere Exporte wählen Sie die Mac-App von FilmCraft.** Die hier installierte Webversion konnte die Videohardware des Mac nicht nutzen."
     },
     "orig:premiere-pro:perf.summary": {
       "h": "af5cc4a454eb",
@@ -953,24 +961,24 @@
       "t": "Premiere Pro lief fünf Runden, die drei anderen Editoren je drei. Für die Note zählt die mittlere Zeit."
     },
     "orig:premiere-pro:perf.method": {
-      "h": "e15a075400fb",
-      "t": "Wir haben alle vier Editoren am 27. Dezember 2026 auf demselben Mac mit denselben Clips gemessen. KI-Modelle, die keine Zeiten sahen, haben geprüft, wo jeder Schritt endete. Die vierte Runde von Premiere Pro brach nach dem letzten gemessenen Schritt ab, und wir haben ihre Zeiten behalten. Die Web-Edition von FilmCraft lief auf einem anderen Mac. Sie öffnete das Projekt in 1,11 Sekunden, importierte das Material in 1,73, machte die acht Sprünge in 1,12 und brauchte für den Export 121,6 Sekunden. Die Noten für Premiere Pro, Kdenlive und Shotcut stammen aus dem Test, in dem Premiere Pro dabei war. Premiere Pro öffnete das Projekt in zwei Runden in etwa 1,5 Sekunden und in den anderen drei in etwa 6 Sekunden. Nur mit den ersten drei Runden bekäme es C (62,0)."
+      "h": "0a3dc9747fbb",
+      "t": "Wir haben alle vier Editoren am 27. Dezember 2026 auf demselben Mac mit denselben Clips gemessen. KI-Modelle, die keine Zeiten sahen, haben geprüft, wo jeder Schritt endete. Die vierte Runde von Premiere Pro brach nach dem letzten gemessenen Schritt ab, und wir haben ihre Zeiten behalten. Die Web-Edition von FilmCraft lief auf einem anderen Mac. Sie öffnete das Projekt in 1,08 Sekunden, importierte das Material in 2,52, machte die acht Sprünge in 1,38 und brauchte für den Export 119,3 Sekunden. Die Noten für Premiere Pro, Kdenlive und Shotcut stammen aus dem Test, in dem Premiere Pro dabei war. Premiere Pro öffnete das Projekt in zwei Runden in etwa 1,5 Sekunden und in den anderen drei in etwa 6 Sekunden. Nur mit den ersten drei Runden bekäme es C (62,0)."
     },
     "orig:premiere-pro:perf.evidence": {
       "h": "807d499e54d6",
       "t": "So haben wir gemessen, alle Durchläufe"
     },
     "cmp:premiere-pro:speed[Premiere Pro]": {
-      "h": "0a671a6c3c2e",
-      "t": "Die Geschwindigkeitsnote von Premiere Pro stammt aus einem separaten Test mit FilmCraft, Kdenlive und Shotcut. Das Progress Dashboard-Symbol von Premiere Pro ändert sich etwa fünf Sekunden nach dem Öffnen des Projekts ein zweites Mal. Wir haben diese zweite Änderung ausgelassen. Mit ihr würde Premiere Pro ein D (38,1) erhalten."
+      "h": "21968b1af802",
+      "t": "Die Geschwindigkeitsnote von Premiere Pro ist mit der des anderen Editors nicht direkt vergleichbar. Premiere Pro brauchte zum Öffnen des Projekts manchmal viel länger, während sich die Timeline noch füllte. Wäre jedes Öffnen so schnell gewesen wie seine schnellen, bekäme es C (59,1). Sein Statussymbol kehrt später in den Ruhezustand zurück, was wir nicht mitzählen. Mit diesem Wechsel bekäme Premiere Pro D (35,7)."
     },
     "cmp:premiere-pro:speed[Kdenlive]": {
       "h": "1749257d0029",
       "t": "Kdenlive erhielt seinen Geschwindigkeitsbuchstaben in unserem Test mit CapCut. Premiere Pro war in diesem Test nicht enthalten."
     },
     "cmp:premiere-pro:speed[Shotcut]": {
-      "h": "4f698df3141d",
-      "t": "Shotcut erhielt seinen Geschwindigkeitsbuchstaben in unserem Test mit CapCut. Premiere Pro war in diesem Test nicht enthalten."
+      "h": "1298afe235d8",
+      "t": "Shotcut erhielt seinen Geschwindigkeitsbuchstaben in unserem Test mit CapCut. Premiere Pro war in diesem Test nicht enthalten. Knapp beim Gesamtergebnis: In den Reviews zu FilmCraft, Kdenlive und Shotcut kommt Shotcut auf 49,8 Punkte, für ein C braucht es 50."
     },
     "cmp:premiere-pro:speed[FilmCraft]": {
       "h": "90f2f9f5b897",
@@ -985,8 +993,8 @@
       "t": "zum Kürzen langer Aufnahmen ohne Qualitätsverlust"
     },
     "alt:premiere-pro:app:filmcraft.rev.bad[3]": {
-      "h": "ec8351968a80",
-      "t": "**Bei 4K-Arbeit kann es anhalten.** FilmCraft stoppte zweimal bei 4K-Clips, einmal am Ende eines Exports."
+      "h": "d55afa8edb11",
+      "t": "**Speichern Sie vor dem 4K-Export.** Die Webversion kann abbrechen, ohne das Video zu speichern."
     },
     "cmp:premiere-pro:add[0].scope": {
       "h": "6579396a856b",

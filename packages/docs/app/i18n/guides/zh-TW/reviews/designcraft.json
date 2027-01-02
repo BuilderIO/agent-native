@@ -9,8 +9,8 @@
       "t": "2026 年 12 月審查 · 預先測試版"
     },
     "rev:designcraft:intro": {
-      "h": "13ca3a14deed",
-      "t": "DesignCraft 讓你不必訂閱 Adobe 即可排版電子報、雜誌和書籍。分享可編輯的排版檔案需要比傳送 PDF 更加謹慎。"
+      "h": "5cfcf5215088",
+      "t": "你可以在 DesignCraft 裡免費排一份電子報。如果客戶除了 PDF 還要**可編輯的 InDesign 檔案**呢？"
     },
     "rev:designcraft:choice": {
       "h": "478375e0146a",
@@ -57,8 +57,8 @@
       "t": "DesignCraft 是製作電子報、雜誌和書籍的免費 InDesign 替代方案。它很適合發佈 PDF，但要分享可編輯的版面就比較麻煩。"
     },
     "rev:designcraft:v.intro": {
-      "h": "ef7e2cc3050e",
-      "t": "如果你交付的是已完成的 PDF，請使用 **DesignCraft**。如果會有另一位設計師編輯該檔案，交接前請先在 InDesign 中檢查排版。"
+      "h": "f33d20f638a7",
+      "t": "要以 PDF 交付的電子報，我們會用 **DesignCraft**。客戶需要可編輯的 .indd 檔案，就保留 **InDesign**。他們接受 IDML 的話，交接前先在 InDesign 裡檢查版面。"
     },
     "rev:designcraft:v.good[0]": {
       "h": "7db000aded2b",
@@ -73,16 +73,16 @@
       "t": "**快速匯出 PDF。**修正內容後，我們只花了幾秒鐘就重新校對完整本書。"
     },
     "rev:designcraft:v.bad[0]": {
-      "h": "b8f621041be6",
-      "t": "**重新載入網頁應用程式前請先儲存。**您可能會遺失未儲存的編輯。"
+      "h": "aadc90cc21d9",
+      "t": "**請自行儲存您的版面。**Agent-Native 安裝的版本會在重新載入或當機後恢復未儲存的編輯，但不會替您儲存檔案。"
     },
     "rev:designcraft:v.bad[1]": {
       "h": "cff3d08c10e3",
       "t": "**匯入的文字可能會消失。**缺少字型時，我們發現標題不見了；DesignCraft 也會略過尾註，且不會提醒您。"
     },
     "rev:designcraft:v.bad[2]": {
-      "h": "84dac5a861e2",
-      "t": "**交接給 InDesign 不可靠。**16 個版面中只有 5 個能完整回到 InDesign。"
+      "h": "c301ee34e92f",
+      "t": "**缺少頁面。**我們以 IDML 回傳 InDesign 的大多數版面都改變了。有些遺失了首頁。"
     },
     "rev:designcraft:v.bad[3]": {
       "h": "e1a97b05c534",
@@ -113,16 +113,16 @@
       "t": "InDesign 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:designcraft:method[2][0]": {
-      "h": "c77a78296f3b",
-      "t": "20 個 IDML 版面中，有 16 個可供比較。其中 3 個不適合公平比較，另有 1 個在測試前排除。\n\n我們在 DesignCraft 中修改一次文字，將版面儲存為 IDML，再用指令碼在 InDesign 中重新開啟。我們將每個匯出的頁面與 InDesign 自行重新開啟的版本逐一比較，只允許預定的修改。\n\n我們使用自動比對和兩個 AI 模型。若結果有分歧，則由第三次判讀定案，其中兩次使用了前兩個模型之一。\n\n有 5 個版面通過，其中 4 個來自同一個專案。9 個含有連結圖片的版面全都未通過，但問題不一定是圖片造成的。\n\n有 3 個版面的顏色改變且遺失色彩描述檔，但我們無法確認原因。另有 2 個遺失首頁，2 個的換行方式不同。\n\n其他版面則遺失斜體或段落間距，或是文字框、圖片位置跑掉。有 1 個版面在兩次嘗試中都讓 InDesign 當機。"
+      "h": "6383c06d23c4",
+      "t": "20 個 IDML 版面中，有 16 個可供比較。其中 3 個不適合公平比較，另有 1 個在測試前排除。\n\n我們在 DesignCraft 中修改一次文字，將版面儲存為 IDML，再用指令碼在 InDesign 中重新開啟。我們將每個匯出的頁面與 InDesign 自行重新開啟的版本逐一比較，只允許預定的修改。\n\n我們使用自動比對和兩個 AI 模型。若結果有分歧，則由第三次判讀定案，其中兩次使用了前兩個模型之一。\n\n16 個版面中有 5 個通過，其中 4 個來自同一個專案。9 個含有連結圖片的版面全都未通過，但問題不一定是圖片造成的。\n\n有 3 個版面的顏色改變且遺失色彩描述檔，但我們無法確認原因。另有 2 個遺失首頁，2 個的換行方式不同。\n\n其他版面則遺失斜體或段落間距，或是文字框、圖片位置跑掉。有 1 個版面在兩次嘗試中都讓 InDesign 當機。"
     },
     "rev:designcraft:compat.heading": {
       "h": "784d5bc876a8",
       "t": "可以把 DesignCraft 的作品交回 InDesign 嗎？"
     },
     "rev:designcraft:compat.body": {
-      "h": "298c21f2cac9",
-      "t": "**你可以寄出可編輯的副本，但無法儲存 InDesign 的 .indd 檔案。** DesignCraft 匯出 IDML，InDesign 可以開啟它。\n\n如果版面必須完全相符，請繼續在 InDesign 中編輯。即使顏色值相同，傳回來時顏色也可能偏掉。"
+      "h": "507d5c129d6f",
+      "t": "DesignCraft 能匯出可編輯的 IDML 複本，但**無法儲存 .indd**。版面必須完全相符，就繼續在 InDesign 裡編輯。即使顏色值相同，回傳時顏色也可能偏掉。"
     },
     "rev:designcraft:compat.evidence": {
       "h": "c42683ae1a25",
@@ -133,8 +133,8 @@
       "t": "您提供的檔案"
     },
     "rev:designcraft:compat.table.takeaway": {
-      "h": "e4614c12c0bf",
-      "t": "**16 個 IDML 版面中，只有 5 個回到 InDesign 時相符**，而九個含有連結圖片的版面沒有一個通過。"
+      "h": "ebc5f02a1d2a",
+      "t": "**別指望把版面完好地送回 InDesign。**大多數送回後都變了樣，有連結圖片的沒有一個完好。"
     },
     "rev:designcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -145,16 +145,16 @@
       "t": "預期狀況"
     },
     "rev:designcraft:compat.table.row[0].c[0]": {
-      "h": "531194bf8355",
-      "t": "16 種中有 5 種通過"
+      "h": "f13fb51e49b3",
+      "t": "大多數改變了"
     },
     "rev:designcraft:compat.table.row[0].c[1]": {
-      "h": "85d422b015cb",
-      "t": "顏色偏掉了，斷行移位了，**兩個版面遺失了第一頁**，一個匯出的檔案在開啟時讓 InDesign 當機。"
+      "h": "bea24fd96bf0",
+      "t": "顏色偏掉、換行移位，有些版面**遺失了第一頁**，還有一個檔案每次開啟都讓 InDesign 當機，兩次都這樣。"
     },
     "rev:designcraft:compat.table.row[1].c[0]": {
-      "h": "0855ed41239f",
-      "t": "9 種中有 0 種通過"
+      "h": "3ba1341a5c48",
+      "t": "沒有一個相符"
     },
     "rev:designcraft:compat.table.row[1].c[1]": {
       "h": "38700158ac15",
@@ -169,12 +169,12 @@
       "t": "**移動那幅畫時，欄位會重新排版。**它移入的那一側，文字行會變短；它離開的位置則會被填滿。"
     },
     "rev:designcraft:story:missing-text.b[1].t[0]": {
-      "h": "84f6295b13d9",
-      "t": "連結框架可以省去在頁面間剪下和貼上段落的麻煩。我們在頂端加了一行文字後，多出的文字就直接流入下一個框架。"
+      "h": "9838f8a640e8",
+      "t": "連結文字框後，就不用在頁面之間剪下貼上段落了。"
     },
     "rev:designcraft:story:missing-text.b[2].t[0]": {
-      "h": "dbd69370202f",
-      "t": "當頁數固定時，文章仍可能在最後一個文字框末尾放不下，導致結尾被截斷。"
+      "h": "b8cda8f6f730",
+      "t": "頁數固定時，移動圖片後**檢查最後一段**。分欄可以排得整整齊齊，但文章結尾可能被截掉。"
     },
     "rev:designcraft:story:missing-text.clip.alt": {
       "h": "045617fba3c2",
@@ -185,12 +185,12 @@
       "t": "我可以重複使用舊的 InDesign 版面嗎？"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "00a1d88574f3",
-      "t": "**在 Linux 上，我們開啟了一份 .indd 傳單並修改一處標題。** 重新開啟 DesignCraft 複本時修改仍保留，但缺少四種字型且文字溢出文字框。命令列工具在我們另外測試的全部四份 .indd 檔案中都遺失了文字。"
+      "h": "20ae5801bbc2",
+      "t": "**檢查文字在哪裡結束。**在 Linux 上，我們的標題修改在 .indd 傳單的 DesignCraft 複本裡保住了，但替換字型讓應用程式標示每個文字區塊都溢出了。"
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
-      "h": "3674253b0053",
-      "t": "缺少字型可能導致大量文字溢出，即使已安裝原始字型和圖片，文字仍可能被框架截斷。下面在未安裝字型的情況下開啟一本IDML小冊子時，每一行目錄都以粉紅色替換字型呈現，並標示出78個錯誤。"
+      "h": "47657006c62d",
+      "t": "DesignCraft 的獨立命令列工具在我們試過的每個 .indd 檔案裡都遺失了文字。即使已安裝原始字型和圖片，我們的小冊子仍有文字框截斷文字的情況。下面 IDML 範例中，粉紅色標示了目錄頁上缺少的字型。"
     },
     "rev:designcraft:story:open-indd.b[3].t[0]": {
       "h": "9d65bd36ba64",
@@ -225,8 +225,8 @@
       "t": "我可以用 DesignCraft 處理郵件嗎？"
     },
     "rev:designcraft:story:data-merge.b[0].t[0]": {
-      "h": "6fdd31700910",
-      "t": "**製作個人化信件或邀請函時，請繼續使用 InDesign。**我們無法在 DesignCraft 的 Data Merge 中選取地址清單，因此無法產生個別版本。"
+      "h": "2911f43baa3c",
+      "t": "個人化信件或邀請函，**繼續使用 InDesign**。透過 Agent-Native 安裝的 DesignCraft 網頁版裡，我們在 Data Merge 中選不了地址清單，做不出每人一份的副本。"
     },
     "rev:designcraft:story:data-merge.b[1].t[0]": {
       "h": "699983f561d9",
@@ -237,12 +237,12 @@
       "t": "DesignCraft 可以製作送印用的 PDF 嗎？"
     },
     "rev:designcraft:story:print-pdf.b[0].t[0]": {
-      "h": "33eab6c21876",
-      "t": "**可以，不過你得自己選擇 PDF/X-1a 或 PDF/X-4。** Commercial Printing 預設值不會自動挑選 PDF/X 標準。"
+      "h": "527c5b10dad4",
+      "t": "**可以，不過你得自己選擇 PDF/X-1a 或 PDF/X-4。**問你的印刷業者想要哪個。Commercial Printing 預設值不會替你選。"
     },
     "rev:designcraft:story:print-pdf.b[1].t[0]": {
-      "h": "46d16c132f37",
-      "t": "版面中置入的 PDF 或 RGB 色彩可能無法通過 PDF/X-4 檢查。PDF/X-1a 會自動轉換 RGB，不過有人回報藍色漸層出現了灰色或棕色色帶。"
+      "h": "3e1a53297f0f",
+      "t": "我們的 PDF/X 檢查只涵蓋命令列工具。置入的 PDF 或版面中的 RGB 色彩可能無法通過它的 PDF/X-4 檢查。PDF/X-1a 會自動轉換 RGB，不過有人回報藍色漸層出現了灰色或棕色色帶。"
     },
     "rev:designcraft:qa[0][0]": {
       "h": "64a65ac7793f",
@@ -273,8 +273,8 @@
       "t": "DesignCraft 適合付費印刷工作嗎？"
     },
     "rev:designcraft:qa[2][1]": {
-      "h": "50d02b6d8402",
-      "t": "**DesignCraft 仍處於 pre-alpha 階段。** 16 次 IDML 交付中只有 5 次完整返回，RGB 色彩可能無法通過 PDF/X-4 檢查，而且 PDF/X-1a 有已回報的漸層色帶問題。"
+      "h": "f4e7432efb23",
+      "t": "**DesignCraft 仍處於 pre-alpha 階段。**大多數 IDML 版面在回傳 InDesign 時都改變了。在我們的命令列檢查中，RGB 色彩可能無法通過 PDF/X-4 驗證。也有人回報使用 PDF/X-1a 時藍色漸層出現色帶問題。"
     },
     "rev:designcraft:qa[2][2]": {
       "h": "f7b8528380d0",
@@ -285,8 +285,8 @@
       "t": "取消 InDesign 後，我可以在 DesignCraft 中開啟舊版面嗎？"
     },
     "rev:designcraft:qa[3][1]": {
-      "h": "34d0665c483e",
-      "t": "**在取消前請先試用複本。** 在 Mac 上，DesignCraft 保留了我們對文字範本與八頁小冊子的修改。它在兩份檔案中都替換了缺少的字型。我們另外使用命令列工具測試的全部四份 .indd 檔案都遺失了文字，且 DesignCraft 會在未警告下丟棄章節附註。"
+      "h": "1c658f05c49b",
+      "t": "**取消訂閱前先拿複本試試。**網頁版在 DesignCraft 複本裡保住了我們對文字範本和小冊子的修改，但兩份檔案裡都替換了缺少的字型。我們用獨立命令列工具試過的每個 .indd 檔案都遺失了文字。DesignCraft 會在未警告下丟棄尾註。"
     },
     "rev:designcraft:qa[3][2]": {
       "h": "6e8cc8039d9e",
@@ -309,8 +309,8 @@
       "t": "DesignCraft 能可靠地儲存我的工作嗎？"
     },
     "rev:designcraft:qa[5][1]": {
-      "h": "02940ffc857e",
-      "t": "**在這裡提供的應用程式中，未儲存的編輯會遺失**，而且一名使用者回報，一份很長的文件雖然能開啟，卻無法儲存。"
+      "h": "6c4cf7fcd78b",
+      "t": "**Agent-Native 安裝的版本會在重新載入或當機後恢復未儲存的編輯**，但不會替您儲存檔案。一名使用者回報，一份很長的文件雖然能開啟，卻無法儲存。"
     },
     "rev:designcraft:qa[5][2]": {
       "h": "039cf9db6f6d",
@@ -377,8 +377,8 @@
       "t": "GitHub，2026"
     },
     "rev:designcraft:note:open-indd-files": {
-      "h": "9aac1fc85d08",
-      "t": "DesignCraft 會在開啟 InDesign 檔案時轉換格式，並靜默丟棄章節附註。我們以命令列工具開啟的全部四份檔案都遺失了文字，其中三份缺少字型。在 Linux 上，我們可以編輯匯入傳單中的標題並重新開啟 DesignCraft 複本。"
+      "h": "2e9ea7c697a1",
+      "t": "儲存一份 DesignCraft 複本，檢查有沒有遺失文字。我們的標題修改在 Linux 應用程式裡保住了，但傳單文字溢出了。我們用獨立命令列工具試過的每個 .indd 檔案都遺失了文字，連已安裝原始字型的也不例外。DesignCraft 也會在未警告下丟棄尾註。"
     },
     "rev:designcraft:note:paragraph-and-character-styles": {
       "h": "177a87bb8e9f",
@@ -413,12 +413,12 @@
       "t": "兩款應用程式都能一次預覽一種油墨，包括特別色。"
     },
     "rev:designcraft:note:epub-books": {
-      "h": "72d152ae2519",
-      "t": "在 DesignCraft 中，使用 File → Export EPUB → Choose 即可選取封面。我們的電子書保留了原始圖片。在 DesignCraft 中，我們將標題標記為 h1、啟用 Split Document，並依匯出標籤分割後，兩個章節都出現在目錄中。在 DesignCraft 中，固定頁面匯出的是圖片，而不是可編輯的即時文字。"
+      "h": "6fd0fab89f37",
+      "t": "在 DesignCraft 中，使用 File → Export EPUB → Choose 選取封面。我們的電子書保留了原始圖片。在網頁版裡，我們把標題樣式設為匯出為 h1、在該樣式開啟 Split Document，並依匯出標籤分割，就把章節標題放進了目錄。固定頁面匯出的是圖片，而不是即時文字。"
     },
     "rev:designcraft:note:contents-indexes-and-multi-file-books": {
-      "h": "6b2e04ea96a2",
-      "t": "在 DesignCraft 中，選擇 New Book、加入各個章節並使用 Update Numbering。我們的兩個章節分別排入同一份 PDF 的第 1–4 頁與第 5–8 頁。我們並未測試共用索引。"
+      "h": "67c169129f1f",
+      "t": "在 DesignCraft 中，選擇 New Book、加入各個章節並使用 Update Numbering。頁碼從一個章節延續到下一個，出現在我們的 PDF 裡。共用索引我們沒有測試。"
     },
     "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
       "h": "45e21744db44",
@@ -505,8 +505,8 @@
       "t": "IDML匯入"
     },
     "rev:designcraft:story:open-indd.b[4].t[0]": {
-      "h": "d1f92005b7aa",
-      "t": "請另外索取 IDML 複本。我們在 Mac 上開啟的兩份 .indd 檔案中，DesignCraft 都替換了缺少的字型。列印前請檢查換行情況。"
+      "h": "4a7836a1b9c5",
+      "t": "也索取一份 IDML 複本。列印前檢查字型和換行。網頁版在我們試過的兩份 .indd 版面裡都替換了字型。"
     },
     "rev:designcraft:story:print-pdf.clip.alt": {
       "h": "9306a3a3c589",

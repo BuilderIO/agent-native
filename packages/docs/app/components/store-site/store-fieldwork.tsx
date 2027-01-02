@@ -1,6 +1,7 @@
 import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 
 import { TimingChart, TimingSection } from "./store-editor-timing";
+import { useEvidenceLabel } from "./store-evidence-labels";
 import {
   Grade,
   letterCutoffs,
@@ -21,10 +22,12 @@ import { PictureCredit } from "./store-picture-credit";
 import { type Retiming, retimingFor, retimings } from "./store-scoring";
 
 export type Trial = {
-  /** Set while we’re timing this test again, so its speed grades carry a note. */
+  /** Set while this test has a limit that could move its speed grades. */
   retiming?: Retiming;
   /** Keep all participants together even when the page compares a subset. */
   fullGroup?: boolean;
+  /** Shown above the grade table. */
+  tableNote?: string;
   pairedGradeNotice?: string;
   /** The test details say which computer each app was timed on, so no line goes under the table. */
   noSeparateNote?: boolean;
@@ -73,6 +76,8 @@ export type Trial = {
   originalReviewExtra?: Record<string, string>;
   /** Apps whose times we show without a grade. Their times still count as the fastest. */
   timesOnly?: readonly string[];
+  /** Jobs whose times we show without a grade, because an app didn’t finish them. */
+  ungradedTasks?: readonly string[];
   /** Apps timed in a session of their own, so their rounds have their own numbers. */
   ownSession?: readonly string[];
   plannedRounds?: 5 | 7;
@@ -222,7 +227,7 @@ function matchedSeries(names: readonly string[], trial: Trial) {
     return runs.length === 1 ? runs[0]?.tasks : undefined;
   });
   return (tasks[0] ?? []).flatMap(({ task, actions = 1 }) => {
-    if (!task.trim()) return [];
+    if (!task.trim() || trial.ungradedTasks?.includes(task.trim())) return [];
     const series = tasks.flatMap((list) => {
       const matches = list?.filter(
         (entry) => entry.task.trim() === task.trim(),
@@ -905,6 +910,7 @@ export function ApartGrades({ trial }: { trial: Trial }) {
 
 // App-specific pictures already appear in the app galleries.
 export function TrialPictures({ trial }: { trial: Trial }) {
+  const translate = useEvidenceLabel();
   return trial.images
     .filter((image) => !image.app && image.caption)
     .map((image) => (
@@ -919,7 +925,7 @@ export function TrialPictures({ trial }: { trial: Trial }) {
           />
         </a>
         <figcaption className="text-sm text-[var(--b-text-secondary)]">
-          {image.caption} <PictureCredit src={image.src} />
+          {translate(image.caption ?? "")} <PictureCredit src={image.src} />
         </figcaption>
       </figure>
     ));
@@ -975,6 +981,10 @@ export function WorkflowTrial({
     ({ app, measurement }) =>
       !names.includes(app) ||
       !rows.some((row) => row.task === measurement.task),
+  );
+  // The summary already explains the jobs we show without a grade.
+  const extraTimes = separate.some(
+    ({ measurement }) => !trial.ungradedTasks?.includes(measurement.task),
   );
   const missing = missingTimings(names, trial);
   const singleApp = trial.runs.length === 1;
@@ -1043,7 +1053,9 @@ export function WorkflowTrial({
         <div className="text-sm leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
           {!singleApp &&
             (rows.length ? (
-              <p>{trial.scope ?? copy.matched}</p>
+              <p>
+                {trial.scope ?? (english ? copy.matched : t("speed.stepsOnly"))}
+              </p>
             ) : (
               trial.summary
                 .split("\n\n")
@@ -1078,7 +1090,7 @@ export function WorkflowTrial({
       {rows.length > 0 && (
         <TimingChart names={[...names]} rows={rows} taskLabels={taskLabels} />
       )}
-      {rows.length > 0 && separate.length > 0 && (
+      {rows.length > 0 && extraTimes && (
         <p className="text-sm text-[var(--b-text-secondary)]">{copy.extra}</p>
       )}
       {observations}

@@ -193,12 +193,12 @@
       "t": "OpenClaw mit einem Chat über überfällige Rechnungen links und einem Dashboard mit Diagramm und Kundenliste rechts"
     },
     "alt:manus:app:openclaw.rev.intro": {
-      "h": "c7896c14db36",
-      "t": "OpenClaw kann kleine, regelmäßig anfallende Aufgaben günstig erledigen, wenn Sie gern tüfteln. Allerdings fehlen in der Version, die Get installiert, **die Chat-Apps und Zeitpläne**."
+      "h": "2cb18d6efb55",
+      "t": "OpenClaw kann kleine, regelmäßig anfallende Aufgaben günstig erledigen, wenn Sie gern tüfteln, wobei **die Version, die Sie hier installieren, Chat-Apps und Zeitpläne weglässt**."
     },
     "alt:manus:app:openclaw.rev.clip.alt": {
-      "h": "42cbd0053570",
-      "t": "Ein Linux-Terminal in einem fiktiven Demo-Arbeitsbereich, bei dem cat die Datei demo-notes SKILL.md zeigt und openclaw skills info demo-notes die Fähigkeit lokal erkennt, ohne etwas auszuführen, und clear dann zur sauberen Eingabeaufforderung zurückkehrt"
+      "h": "dc225d90d49a",
+      "t": "Linux-Terminal in einem fiktiven Demo-Arbeitsbereich, in dem cat die Datei demo-notes SKILL.md zeigt und openclaw skills info demo-notes die Fähigkeit lokal erkennt, ohne etwas auszuführen."
     },
     "alt:manus:app:openclaw.rev.good[0]": {
       "h": "a0986c2dd412",
@@ -699,6 +699,10 @@
     "cmp:manus:add[0].summary": {
       "h": "decde1570675",
       "t": "OpenClaw startete, öffnete eine lange Unterhaltung erneut und zeigte die Antwort auf eine Frage früher. Wir haben ein Ersatzmodell verwendet, das sofort antwortet, deshalb zeigen diese Zeiten nicht, wie schnell ein echtes Modell antwortet."
+    },
+    "rev:openclaw:story:skills.clip.alt": {
+      "h": "dc225d90d49a",
+      "t": "Linux-Terminal in einem fiktiven Demo-Arbeitsbereich, in dem cat die Datei demo-notes SKILL.md zeigt und openclaw skills info demo-notes die Fähigkeit lokal erkennt, ohne etwas auszuführen."
     }
   }
 }

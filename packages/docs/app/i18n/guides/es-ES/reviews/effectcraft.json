@@ -5,8 +5,8 @@
       "t": "Reseña de EffectCraft: una alternativa gratuita a After Effects en 2027"
     },
     "rev:effectcraft:edition": {
-      "h": "d1f9475c3c70",
-      "t": "Diciembre de 2026 · Probamos archivos de proyecto y exportaciones en la versión que instalas aquí (0.26.0 para la web) y más exportaciones con la herramienta de línea de comandos para Mac 0.27.0"
+      "h": "aad728ff814c",
+      "t": "Diciembre de 2026 · Editor web y herramienta de línea de comandos para Mac"
     },
     "rev:effectcraft:choice": {
       "h": "ed08e203c1cf",
@@ -69,12 +69,12 @@
       "t": "**Un título puede conservar su fondo transparente.** Las exportaciones ProRes 4444 desde la línea de comandos pueden mantenerse transparentes sobre otro clip, aunque no lo hemos probado en la versión que instalas aquí."
     },
     "rev:effectcraft:v.bad[0]": {
-      "h": "01490ab5dc52",
-      "t": "**Prueba primero con una exportación corta.** EffectCraft exportó un MP4 de 12 segundos en 1080p en Chrome en un Mac. Tres intentos anteriores fallaron."
+      "h": "46ff3eea6364",
+      "t": "**Prueba primero con una exportación corta.** En Mac puede fallar la exportación a MP4 desde el editor web."
     },
     "rev:effectcraft:v.bad[1]": {
-      "h": "a0649cde7dc2",
-      "t": "**Tu trabajo de After Effects no se traslada limpiamente.** Volver a vincular el material y guardar eliminó capas de vídeo o dejó barras de colores al volver a After Effects en nuestros proyectos, y los plugins de After Effects y los ajustes preestablecidos .ffx no funcionan."
+      "h": "363e6299f6c6",
+      "t": "**Tu trabajo de After Effects no se traslada limpiamente.** Si vuelves a vincular clips, puedes perder el vídeo al guardar. Tampoco funcionan los complementos de After Effects ni los ajustes .ffx."
     },
     "rev:effectcraft:v.bad[2]": {
       "h": "cbbe80914aef",
@@ -153,8 +153,8 @@
       "t": "¿Puede EffectCraft intercambiar proyectos con After Effects?"
     },
     "rev:effectcraft:compat.body": {
-      "h": "6a8df2a0d3f7",
-      "t": "**Si After Effects muestra barras de color, poner los clips en la misma carpeta que el proyecto puede ayudar.** Eso recuperó el video en el único proyecto que probamos.\n\nLos títulos en Arial pueden verse ligeramente más anchos en EffectCraft que en After Effects, pero los archivos guardados conservaron Arial."
+      "h": "6e17f508dbf6",
+      "t": "**Si After Effects muestra barras de color, poner los clips en la misma carpeta que el proyecto puede ayudar.**\n\nLos títulos en Arial pueden verse ligeramente más anchos en EffectCraft que en After Effects, pero los archivos guardados conservaron Arial."
     },
     "rev:effectcraft:compat.evidence": {
       "h": "115f27adba93",
@@ -165,8 +165,8 @@
       "t": "Qué debes aportar"
     },
     "rev:effectcraft:compat.table.takeaway": {
-      "h": "672ba400674e",
-      "t": "Volver a vincular clips faltantes y guardar rompió el video en los 20 proyectos que probamos; dejar los clips faltantes en paz para una edición solo de títulos mantuvo el video intacto."
+      "h": "dfe09ac6837b",
+      "t": "Para cambiar un título, deja los clips sin vincular y guarda una copia. Al volver a vincularlos antes de guardar, el vídeo falló en todos los proyectos."
     },
     "rev:effectcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -189,16 +189,16 @@
       "t": "0 de 20 intactos"
     },
     "rev:effectcraft:compat.table.row[1].c[1]": {
-      "h": "023d1263f8f5",
-      "t": "Los clips ausentes deben elegirse de nuevo antes de guardar. **Ocho de nuestros 20 proyectos perdieron capas de vídeo al guardar.**"
+      "h": "6bc2aee001da",
+      "t": "**Ocho de nuestros 20 proyectos perdieron capas de vídeo al guardar.**"
     },
     "rev:effectcraft:compat.table.row[2].c[0]": {
       "h": "4313794497c3",
       "t": "En ninguno de los 12 se veía el vídeo"
     },
     "rev:effectcraft:compat.table.row[2].c[1]": {
-      "h": "aeff5fdca0ec",
-      "t": "En los 12 proyectos que conservaron sus capas de vídeo, After Effects mostraba **barras de color en lugar del vídeo**."
+      "h": "a1db8f05d85f",
+      "t": "After Effects mostró **barras de color en vez del vídeo**."
     },
     "rev:effectcraft:compat.table.row[3].c[0]": {
       "h": "75ec63744b00",
@@ -213,16 +213,16 @@
       "t": "¿Se puede devolver un proyecto a After Effects?"
     },
     "rev:effectcraft:story:back-to-after-effects.b[0].t[0]": {
-      "h": "430fc638e5a2",
-      "t": "**No es seguro si contiene vídeo.** Volver a conectar los clips ausentes y guardar eliminó capas de vídeo o dejó que After Effects mostrara barras de colores en nuestros proyectos."
+      "h": "f082a281d5b3",
+      "t": "**No es seguro si contiene vídeo.** Si vuelves a vincular los clips que faltan y guardas, puedes perder capas de vídeo o ver barras de color en After Effects."
     },
     "rev:effectcraft:story:back-to-after-effects.b[1].t[0]": {
-      "h": "ca3f97f08ded",
-      "t": "**Un pequeño cambio de título es más seguro.** Cuando editamos solo un título y un fotograma clave y dejamos intactos los clips ausentes, After Effects siguió mostrando todos los vídeos."
+      "h": "ca8bca9a68a0",
+      "t": "**¿Solo vas a cambiar un título?** Deja los clips sin vincular. Guarda una copia y ábrela donde After Effects encuentre el material."
     },
     "rev:effectcraft:story:back-to-after-effects.b[2].t[0]": {
-      "h": "e957ecb57ac7",
-      "t": "**EffectCraft enumera lo que la copia omitirá o cambiará antes de exportar.** Para esta película, nombró dos efectos y 12 capas de texto."
+      "h": "fecfc9f59575",
+      "t": "**EffectCraft enumera lo que la copia omitirá o cambiará antes de exportar.**"
     },
     "rev:effectcraft:story:back-to-after-effects.b[3].t[0]": {
       "h": "9f419f3f1b5a",
@@ -345,8 +345,8 @@
       "t": "¿Funciona EffectCraft en un navegador?"
     },
     "rev:effectcraft:qa[1][1]": {
-      "h": "5c46750ffcb5",
-      "t": "**Sí, pero prueba primero a exportar un clip corto.** Pudimos exportar en MP4 y ProRes en Chrome en un Mac, aunque los primeros intentos de exportar en MP4 fallaron."
+      "h": "ac0b91ff1f58",
+      "t": "**Sí, pero prueba primero a exportar un clip corto.** En Mac, prueba ProRes si falla la exportación a MP4 en Chrome."
     },
     "rev:effectcraft:qa[1][2]": {
       "h": "0b40b9281ccb",
@@ -405,8 +405,8 @@
       "t": "EffectCraft incluye una herramienta para eliminar fondos verdes."
     },
     "rev:effectcraft:note:mp4": {
-      "h": "a1d8cc3f2571",
-      "t": "EffectCraft 0.26.0 exportó un MP4 de 12 segundos en 1080p en Chrome en un Mac. Tres intentos anteriores fallaron."
+      "h": "a27aef6f878e",
+      "t": "En Mac puede fallar la exportación a MP4 desde el editor web. En Mac, elige H.264 en la cola de renderizado y desactiva la caché de fotogramas en reposo."
     },
     "rev:effectcraft:note:mattes": {
       "h": "6509470e55db",
@@ -465,28 +465,28 @@
       "t": "Aumento del tamaño de una capa de título inventada Harbor Nights en EffectCraft, de 72px a 92px."
     },
     "rev:effectcraft:perf": {
-      "h": "8d60d9824d63",
-      "t": "**After Effects y HyperFrames empataron al renderizar.** La versión web de EffectCraft tardó unas once veces más en renderizar el mismo vídeo, pero abrió el proyecto más rápido. After Effects y EffectCraft guardaron un fotograma antes que HyperFrames."
+      "h": "ca83ad77d984",
+      "t": "**En nuestra prueba del 30 de diciembre, una compilación anterior de la edición web de EffectCraft tardó unas diez veces más que After Effects o HyperFrames en renderizar el mismo clip.** **Tras un arranque en frío fue la primera en terminar de abrir el proyecto, pero HyperFrames mostró antes su vista previa principal.** After Effects y EffectCraft exportaron fotogramas fijos más rápido que HyperFrames. **Los resultados y la nota de EffectCraft solo valen para esa compilación.**"
     },
     "rev:effectcraft:story:back-to-after-effects.b[4].img[0].alt": {
       "h": "183b8faec48e",
       "t": "Lista de EffectCraft con lo que una copia para After Effects del proyecto omitirá o cambiará"
     },
     "orig:after-effects:perf.summary": {
-      "h": "8d60d9824d63",
-      "t": "**After Effects y HyperFrames empataron al renderizar.** La versión web de EffectCraft tardó unas once veces más en renderizar el mismo vídeo, pero abrió el proyecto más rápido. After Effects y EffectCraft guardaron un fotograma antes que HyperFrames."
+      "h": "ca83ad77d984",
+      "t": "**En nuestra prueba del 30 de diciembre, una compilación anterior de la edición web de EffectCraft tardó unas diez veces más que After Effects o HyperFrames en renderizar el mismo clip.** **Tras un arranque en frío fue la primera en terminar de abrir el proyecto, pero HyperFrames mostró antes su vista previa principal.** After Effects y EffectCraft exportaron fotogramas fijos más rápido que HyperFrames. **Los resultados y la nota de EffectCraft solo valen para esa compilación.**"
     },
     "orig:after-effects:perf.scope": {
-      "h": "f841c80b9a0e",
-      "t": "Tres rondas para abrir y guardar un fotograma fijo, cinco para renderizar · Mac · 28 de diciembre de 2026"
+      "h": "c8574618afe6",
+      "t": "Cinco rondas para abrir el proyecto y guardar un fotograma, cuatro para vídeo H.264 y tres para ProRes y el proyecto grande · Mac · 30 de diciembre de 2026 · EffectCraft de Desktop 0.2.2425"
     },
     "orig:after-effects:perf.method": {
-      "h": "63ee3e1b5ce5",
-      "t": "En el mismo Mac animamos 2400 rectángulos durante 12 segundos a 1080p y 25 fotogramas por segundo. Cronometramos la apertura hasta que apareció la primera vista previa completa. En el vídeo H.264 y el fotograma PNG, cronometramos la exportación hasta que el archivo terminó de escribirse. Las barras muestran el tiempo intermedio de cada tarea."
+      "h": "ece1de4283cd",
+      "t": "En el mismo Mac, animamos 2400 rectángulos durante 12 segundos a 1080p y 25 fotogramas por segundo. Antes de cada intento, cerramos y volvimos a abrir cada app. Medimos la apertura hasta que todas las imágenes de vista previa dejaron de cambiar, y cada exportación hasta que el archivo terminó de escribirse. También exportamos vídeo ProRes y abrimos un proyecto con 24 000 rectángulos. La nota cuenta las dos tareas de apertura y los dos renderizados de vídeo, pero no el fotograma fijo, que todas las apps guardaron en menos de un segundo; eso añadió ProRes y el proyecto grande según una regla fijada antes de medir, y confirmamos la regla después de ver los tiempos. Las barras muestran el tiempo central de cada tarea."
     },
     "orig:after-effects:perf.limits": {
-      "h": "64369a1d07c4",
-      "t": "After Effects 27.0.1 y EffectCraft 0.26.0 en Chrome ya estaban abiertos en las tres tareas. Medimos HyperFrames 0.10.42 desde el inicio del comando. Abrió un navegador en cada exportación. Su vídeo predeterminado usó 9,7 Mbps, frente a 14,8 en After Effects y 15,0 en EffectCraft. Los cinco renderizados de EffectCraft tardaron entre 106 y 143 segundos. La escena no tenía metraje de vídeo, texto ni efectos. Sin puntuar: una prueba del 26 de diciembre de After Effects y la versión web de EffectCraft. Preparar los 300 fotogramas para una reproducción fluida llevó 9,36 y 12,83 segundos. Mostrar 8 fotogramas a resolución completa llevó 1,15 y 3,15 segundos. La sustituyó la prueba de tres apps con HyperFrames. No anotamos el motivo."
+      "h": "43247d152797",
+      "t": "Usamos After Effects 27.0.1, HyperFrames 0.10.42 y EffectCraft 0.26.0 en Chrome. Nuestra compilación de EffectCraft venía con Agent-Native Desktop 0.2.2425, y los tiempos y la nota de EffectCraft solo valen para ella. Las versiones posteriores de Desktop incluyen otras compilaciones de EffectCraft. Comparamos una de ellas, la de Desktop 0.2.2705, con la antigua en otro Mac. Sus tiempos de renderizado de vídeo cambiaron tanto que hace falta una nueva prueba de las tres apps. No la hemos hecho, así que no damos nota a esa compilación ni a ninguna posterior. El servidor de vista previa de HyperFrames ya estaba en marcha cuando abrimos su proyecto. Su vista previa principal de ese proyecto apareció primero, a los 473 milisegundos, pero sus miniaturas tardaron más. No medimos la reapertura de un proyecto dentro de una app ya abierta. Guardamos los fotogramas con el botón del editor de HyperFrames y renderizamos su vídeo con su comando, que abría un navegador en cada exportación. En las tres apps medimos una segunda exportación del mismo fotograma. El vídeo H.264 de HyperFrames, con su calidad predeterminada, usó 9,7 Mbps, frente a 14,8 en After Effects y 15,0 en EffectCraft. El renderizado H.264 de EffectCraft ocupó más de 15 GB de espacio adicional en disco en nuestro Mac de 16 GB, y lo detuvimos dos veces cuando quedaba poco espacio. Teníamos previstas cinco rondas de renderizado H.264. Detuvimos la quinta de EffectCraft y no ejecutamos las otras dos, así que no cuenta el quinto renderizado de ninguna app. Revisamos los últimos 30 fotogramas capturados de los cuatro renderizados H.264 contabilizados de EffectCraft. En tres de ellos, las rondas dos a cuatro, antes de que se escribiera el archivo de vídeo apareció un aviso de que se había perdido el dispositivo gráfico. Los 300 fotogramas del vídeo se decodificaron. No sabemos si esto cambió el tiempo de renderizado. Uno de los dos intentos detenidos también mostró el aviso, y ninguno de los dos cuenta. La escena no tenía metraje de vídeo, texto ni efectos. Esta prueba sustituye a la del 28 de diciembre, que mantuvo abiertos After Effects y EffectCraft y midió HyperFrames desde su comando. Sin nota: una prueba del 26 de diciembre de After Effects y la edición web de EffectCraft. Preparar los 300 fotogramas para una reproducción fluida llevó 9,36 y 12,83 segundos. Mostrar 8 fotogramas a resolución completa llevó 1,15 y 3,15 segundos. La prueba de tres apps con HyperFrames la sustituyó. No anotamos por qué."
     },
     "orig:after-effects:perf.evidence": {
       "h": "807d499e54d6",
@@ -509,12 +509,12 @@
       "t": "GitHub, 2026"
     },
     "rev:effectcraft:story:title-over-video.b[1].t[0]": {
-      "h": "9513d66fb992",
-      "t": "**Para un título transparente, usa la herramienta de línea de comandos de Mac.** Su exportación a ProRes 4444 mantuvo el fondo transparente en el fotograma que comprobamos. No hemos verificado la transparencia en el editor web."
+      "h": "41040d96b735",
+      "t": "**Para un título transparente, exporta en ProRes 4444 desde la herramienta de línea de comandos para Mac.**"
     },
     "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "fec491ba3b2f",
-      "t": "El vídeo debajo se veía a través de una barra translúcida en nuestro título. Exportamos desde la línea de comandos y combinamos los clips en FFmpeg. No lo hemos probado en la versión que instalas aquí."
+      "h": "46686d563132",
+      "t": "Comprueba el título sobre tu vídeo antes de entregarlo. No hemos verificado la transparencia en el editor web que instalas aquí."
     },
     "rev:effectcraft:story:title-over-video.clip.alt": {
       "h": "03702415ce75",

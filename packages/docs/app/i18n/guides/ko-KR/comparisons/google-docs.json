@@ -157,8 +157,8 @@
       "t": "WordCraft 0.21.0의 Open Studio Handbook 템플릿. Why share a studio? 제목을 클릭하고 Center align을 고르면 제목이 페이지 중앙에 오고, Left align을 클릭하면 왼쪽 여백으로 돌아와요. 마지막 클릭으로 커서를 제목에 다시 둬요."
     },
     "alt:google-docs:app:wordcraft.rev.intro": {
-      "h": "f35c32a0fd92",
-      "t": "WordCraft는 번호가 매겨진 그림, 각주, 참고 문헌이 필요한 보고서에 적합합니다. Get을 선택하면 웹 편집기가 설치됩니다. 여기서는 Word 파일을 저장할 수 있었지만 PDF로 내보낼 수는 없었습니다."
+      "h": "51f007c6e071",
+      "t": "WordCraft는 번호가 매겨진 그림, 각주, 참고 문헌이 필요한 보고서에 적합합니다. 여기서 설치하는 버전은 웹 편집기이며, Word 파일을 저장할 수는 있었지만 PDF로 내보낼 수는 없었습니다."
     },
     "alt:google-docs:app:wordcraft.rev.good[0]": {
       "h": "1658fbc91e03",
@@ -213,8 +213,8 @@
       "t": "쓰는 도중 WordCraft가 충돌하면 어떻게 되나요?"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].a": {
-      "h": "0293de1fdbf7",
-      "t": "**브라우저에서 WordCraft를 새로고침하기 전에 저장하세요.** 웹 버전에서는 AutoSave가 꺼져 있는 것으로 보였습니다. 브라우저의 새로고침 경고를 확인하자 저장하지 않은 편집 내용이 사라졌습니다.\n\nWordCraft는 데스크톱 앱이 암호로 보호된 파일을 제외하고 복구 복사본을 저장한다고 설명합니다. 충돌 복구나 AutoSave를 켠 상태에서의 새로고침은 테스트하지 않았습니다."
+      "h": "4b011c141ae9",
+      "t": "**Store에서 받은 WordCraft는 충돌 후 저장하지 않은 작업을 복구해 주지 않으므로 자주 저장하세요.** 웹 버전에서는 AutoSave가 꺼져 있는 것으로 보였습니다. 브라우저의 새로고침 경고를 확인하자 저장하지 않은 편집 내용이 사라졌습니다.\n\nWordCraft는 개발사의 자체 데스크톱 앱이 암호로 보호된 파일을 제외하고 복구 복사본을 저장한다고 설명합니다. 그 앱은 테스트하지 않았습니다."
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",
@@ -561,8 +561,8 @@
       "t": "**Word 다운로드 후에도 원본은 Google Drive에 남습니다.**"
     },
     "alt:google-docs:compat.table.caption": {
-      "h": "8d6a6970f6f2",
-      "t": "PDF 페이지 수는 공개된 Word 파일 22개에서 나옵니다(GenOffice는 21개를 완성했습니다). Get은 그 개수에 포함되지 않은 WordCraft의 웹판을 설치합니다."
+      "h": "98d74698c7b3",
+      "t": "PDF 페이지 수는 공개된 Word 파일 22개에서 나옵니다(GenOffice는 21개를 완성했습니다). 여기서 설치하는 버전은 그 개수에 포함되지 않은 WordCraft의 웹판입니다."
     },
     "alt:google-docs:compat.table.col[0]": {
       "h": "55b63de0d742",
@@ -1028,10 +1028,6 @@
       "h": "f83d298e6751",
       "t": "채점하지 않음"
     },
-    "cmp:google-docs:speed[WordCraft]": {
-      "h": "dd6baf3570e0",
-      "t": "이 속도 등급은 LibreOffice Writer, ONLYOFFICE와 함께 Microsoft Word로 테스트한 결과입니다. Google Docs와 별도로 테스트한 결과에서는 WordCraft가 A 등급을 받았습니다."
-    },
     "orig:google-docs:ch[0].fit": {
       "h": "dd3f02615382",
       "t": "함께 편집하는 오픈 소스 종단간 암호화 문서용, 무료 공개 서버 이용 가능"
@@ -1047,10 +1043,6 @@
     "alt:google-docs:app:wordcraft.slides[5].alt": {
       "h": "564dd1dd5b34",
       "t": "WordCraft에서 넓은 성운 사진이 있는 뉴스레터"
-    },
-    "orig:google-docs:perf.summary": {
-      "h": "d68ea57d2ac5",
-      "t": "**Mac에서 네 가지 작업 모두 LibreOffice Writer가 가장 빨랐습니다.** 긴 문서 전체에서 단어를 바꾸고 Word 파일을 저장하는 데는 Google Docs가 가장 오래 걸렸고, 바꾸기는 ONLYOFFICE도 거의 비슷하게 느렸습니다."
     },
     "cmp:google-docs:add[0].scope": {
       "h": "c304592b229b",
@@ -1085,20 +1077,20 @@
       "t": "2026년 12월 27일, M4 칩과 16GB 메모리를 갖춘 Mac 한 대에서 Chrome의 Google Docs, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0, GenOffice Docs 0.14.1121의 시간을 쟀습니다. 네 앱 모두 짧은 단락 3,600개, 약 116,000단어가 든 같은 Word 파일을 열었습니다. Google Docs는 온라인으로 작동했습니다. “glacier”를 “icefield”로 바꾸고, 실행을 취소한 뒤, 바꾼 글을 Word 파일로 저장했습니다. 바꾸기는 Replace All 클릭에서, 실행 취소는 키보드 단축키에서 시작했습니다. 둘 다 화면의 마지막 큰 변화에서 끝났고, 이어지는 10초의 정지 시간은 포함하지 않았습니다. 저장은 클릭에서 시작해 파일 전체가 디스크에 기록되면 끝났습니다. 저장한 24개 파일의 단어를 모두 확인했습니다. 1회와 3회는 이 순서로, 2회는 반대 순서로 실행했습니다. 각 작업은 가운데 시간을 사용합니다."
     },
     "cmp:google-docs:trial.scope": {
-      "h": "7619b173fc81",
-      "t": "중앙값 · 작업당 다섯 번, 바꾸기는 세 번 · Mac · 2026년 12월 28일"
+      "h": "1bf66ca2dd15",
+      "t": "중앙값 · 작업당 다섯 번, 바꾸기는 세 번 · Mac · 2026년 12월 31일"
     },
     "cmp:google-docs:trial.metric": {
       "h": "378455f98a1f",
       "t": "열기, 단어 바꾸기, PDF와 Word로 저장하기"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "d68ea57d2ac5",
-      "t": "**Mac에서 네 가지 작업 모두 LibreOffice Writer가 가장 빨랐습니다.** 긴 문서 전체에서 단어를 바꾸고 Word 파일을 저장하는 데는 Google Docs가 가장 오래 걸렸고, 바꾸기는 ONLYOFFICE도 거의 비슷하게 느렸습니다."
+      "h": "bf355c694522",
+      "t": "**Mac에서 단어 바꾸기와 PDF·Word 파일 저장은 LibreOffice Writer가 가장 빨랐습니다.** 긴 문서 전체에서 단어를 바꾸고 Word 파일을 저장하는 데는 Google Docs가 가장 오래 걸렸습니다."
     },
     "cmp:google-docs:trial.method": {
-      "h": "b9ef77616576",
-      "t": "2026년 12월 28일 · 다섯 앱을 M4 칩, 16GB 메모리, macOS 27.2인 Mac 한 대에서 한 번에 실행했습니다. Google Docs는 Chrome 159.0.8154.113에서 로그아웃한 채 매번 링크로 공유한 새 사본을 사용했고, WordCraft 0.21.0 웹 버전은 Mac에서 직접 제공해 Chrome에서 실행했으며, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0, GenOffice 0.15.893을 사용했습니다. 회차마다 순서를 바꿨고 작업마다 중앙값을 사용했습니다.\n\n열기, 글자 하나 입력, 두 가지 내보내기에는 3,029단어, 표 3개, 그림 4개가 있는 10쪽 보고서를 썼습니다. 첫 작업은 보고서가 그려질 때까지의 대기와 입력한 글자가 보일 때까지의 대기를 더한 것입니다. PDF나 Word 파일 저장은 명령부터 파일 완성까지이며, 저장 창에서 보낸 시간은 뺐습니다. GenOffice의 Word 파일에서는 파일을 바꿀지 묻는 두 번째 창이 뜨기 전의 멈춤도 뺐는데, 저희 스크립트 때문에 생긴 것입니다. 바꾸기는 116,000단어 파일에서 “glacier”를 “icefield”로 3,599번 바꿨고, 모두 바꾸기 클릭부터 화면 변화가 멈출 때까지 쟀습니다. Google Docs는 온라인으로 작동하므로 그 시간에는 Google 서버와 저희 연결이 포함됩니다. Google Docs의 내보내기 시간은 고르지 않았습니다. 다섯 번 동안 PDF는 약 1.3~1.7초, Word 파일은 약 1.8~2.4초가 걸렸습니다. 바꾸기는 세 번, 다른 작업은 다섯 번 측정했습니다. Google Docs는 로그아웃 상태로 시험했으므로 로그인한 계정에서는 다를 수 있습니다."
+      "h": "5fdc5c812ced",
+      "t": "2026년 12월 31일 · 다섯 앱을 M4 칩, 16GB 메모리, macOS 27.2.1인 Mac 한 대에서 한 번에 실행했습니다. Google Docs는 Chrome 159.0.8154.113에서 로그아웃한 채 매번 링크로 공유한 새 사본을 사용했고, WordCraft 0.21.0(Store에서 설치되는 버전) 웹 버전은 Mac에서 직접 제공해 Chrome에서 실행했으며, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0, GenOffice 0.15.1296을 사용했습니다. 회차마다 순서를 바꿨고 작업마다 중앙값을 사용했습니다.\n\n열기, 글자 하나 입력, 두 가지 내보내기에는 3,029단어, 표 3개, 그림 4개가 있는 10쪽 보고서를 썼습니다. 첫 작업은 보고서가 그려질 때까지의 대기와 입력한 글자가 보일 때까지의 대기를 더한 것입니다. PDF나 Word 파일 저장은 명령부터 파일 완성까지이며, 저장 창에서 보낸 시간은 뺐습니다. GenOffice의 Word 파일에서는 파일을 바꿀지 묻는 두 번째 창이 뜨기 전의 멈춤도 뺐는데, 저희 스크립트 때문에 생긴 것입니다. 바꾸기는 116,000단어 파일에서 “glacier”를 “icefield”로 3,599번 바꿨고, 모두 바꾸기는 클릭부터 바뀐 글자와 화면에 보이는 맞춤법 밑줄이 모두 나타날 때까지 쟀습니다. Google Docs는 온라인으로 작동하므로 그 시간에는 Google 서버와 저희 연결이 포함됩니다. Google Docs의 내보내기 시간은 고르지 않았습니다. 다섯 번 동안 PDF는 약 1.4~1.7초, Word 파일은 약 1.7~2.3초가 걸렸습니다. 바꾸기는 세 번, 다른 작업은 다섯 번 측정했습니다. Google Docs는 로그아웃 상태로 시험했으므로 로그인한 계정에서는 다를 수 있습니다. 맞춤법 밑줄을 어떻게 셀지는 시간을 확인한 뒤에 정했습니다. 밑줄을 빼면 LibreOffice Writer의 바꾸기 시간이 347밀리초에서 147밀리초로 줄어 WordCraft의 속도 등급은 B가 아니라 C가 됩니다."
     }
   }
 }

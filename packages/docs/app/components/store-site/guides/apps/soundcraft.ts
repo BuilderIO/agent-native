@@ -11,7 +11,7 @@ export const soundcraft: AppGuide = {
   title: "SoundCraft review: Can it replace Audition in 2027?",
   description:
     "SoundCraft is a free, open-source mixing studio for finishing a show from clean voices and music. Rescuing noisy recordings and shared team sessions are where Audition differs.",
-  edition: "December 2026 · SoundCraft 0.21.0 · Get installs the web edition",
+  edition: "December 2026 · SoundCraft 0.21.0 · Web edition",
   choice: "A free Adobe Audition alternative for mixing voices and music",
   reason:
     "SoundCraft is for finishing a show: balancing voices, fading music under them and getting the whole thing to the right loudness.",
@@ -38,7 +38,7 @@ export const soundcraft: AppGuide = {
   body: "**It will if you’ve used Pro Tools.** SoundCraft is laid out the same way, with a timeline for arranging and a separate mixer for balancing.\n\nComing from Audacity, expect a learning curve. It looks intimidating until you notice that every voice and every piece of music has the same strip with the same few controls.",
   result:
     "**Plan one more step if you publish an MP3.** SoundCraft saves WAV, AIFF or FLAC, so you’ll need another app for the final file.",
-  snag: "**Long recordings can lose their ending silently.** Setting the session to your recording’s sample rate kept our full recording intact.",
+  snag: "**Long recordings can lose their ending silently.** Match the session’s sample rate to the recording before you import it.",
   comparison: "Features",
   tradeoff:
     "**SoundCraft mixes better than it repairs.** It has a de-esser and a noise gate, but nothing that learns a fan or a hum and takes it out.\n\nThe Agent-Native version can’t record from a microphone either, so do your recording and cleanup somewhere else.",
@@ -146,7 +146,7 @@ export const soundcraft: AppGuide = {
       kind: "images",
       id: "podcast-loudness",
       heading: "Can SoundCraft get a podcast to the right loudness?",
-      body: "**We raised our podcast mix from −21.5 to −16 LUFS.** Lowering the threshold on the master track’s maximizer brings up the level.\n\nSoundCraft only shows the loudness reading after export, so each adjustment takes another export to check.",
+      body: "**Lower the threshold on the master track’s maximizer to raise the volume.**\n\nSoundCraft only shows the loudness reading after export, so each adjustment takes another export to check.",
       images: [
         {
           label: "SoundCraft",
@@ -159,7 +159,7 @@ export const soundcraft: AppGuide = {
       kind: "images",
       id: "long-recording",
       heading: "Why did the end of a long recording disappear?",
-      body: "**A sample rate mismatch cost us the last 22 minutes.** SoundCraft gave no warning when we imported a nearly two-hour recording at 44.1 kHz into a 48 kHz session.\n\nSetting the session to the recording’s 44.1 kHz rate before importing brought the full recording in.",
+      body: "**Check the end of the recording before you start editing.** In a 48 kHz session, a 44.1 kHz recording lost its last 22 minutes without warning. Setting the session to 44.1 kHz before import kept the whole recording.",
       images: [
         {
           label: "48 kHz session",
@@ -183,9 +183,9 @@ export const soundcraft: AppGuide = {
       "**You can hand the tedious parts to an AI agent.** SoundCraft can be controlled by the agent you already use. One audio engineer says this runs remarkably smoothly in real work.",
     ],
     bad: [
-      "**Long recordings can lose their ending silently.** Ours lost its last 22 minutes when the session’s sample rate didn’t match, while setting the session to the recording’s rate before importing kept the full file.",
+      "**Long recordings can lose their ending silently.** Match the session’s sample rate to the recording before you import it.",
       "**Start a fresh session before a long export.** One of our long exports ran out of memory in a session we’d already used for other work. It went through in a fresh one.",
-      "**Bounce Mix makes mono voices stereo and quieter.** Each side came out 3 dB lower in our mono clips; Export Clips as Files avoids that when you don’t need mixer effects.",
+      "**Bounce Mix makes mono voices stereo and quieter.** If you don’t need mixer effects, use Export Clips as Files to keep the recording mono.",
       "**You’ll need a second app for rescue work.** A noise gate can hush the gaps between words, but nothing here learns a fan or a hum and takes it out. Clean the voice in Audacity, then bring it over as WAV.",
       "**You’re left to work it out yourself.** A newcomer who knew Audacity couldn’t find help files and found the menus confusing, and its makers still call it pre-alpha.",
     ],
@@ -197,7 +197,7 @@ export const soundcraft: AppGuide = {
     loudness:
       "Audition matches loudness across several clips at once. In SoundCraft, one use of Normalize brought two clips to the same visible peak.",
     recording:
-      "The edition of SoundCraft you install with Get can’t use a microphone. The desktop version from its own site can record.",
+      "The version of SoundCraft you install here can’t use a microphone. The desktop version from its own site can record.",
     "noise-reduction":
       "SoundCraft’s noise gate can quiet the gaps between words. It can’t learn a fan’s hum and remove it from speech.",
     "spectral-selection":

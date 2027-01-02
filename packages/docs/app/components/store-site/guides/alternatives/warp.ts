@@ -284,7 +284,7 @@ export const warpAlternatives: AlternativesGuide = {
               status: "verified",
               text: "Command history, with shell integration",
             },
-            "Its Share button makes a link such as iterm2:/command?c=date. The other person’s iTerm2 offers to run that command; **your output is not in it**.",
+            "Its Share button makes a link such as iterm2:/command?c=date. The other person’s iTerm2 offers to run that command. **Your output is not in it.**",
           ],
         },
       ],

@@ -19,7 +19,7 @@ export const gridcraft: AppGuide = {
   opensWithClip: true,
   title: "GridCraft review: Can it replace Microsoft Excel in 2027?",
   description:
-    "GridCraft is a free, open-source spreadsheet with Excel’s layout and XLSX files. Macros, Power Query and shared workbooks are where Excel differs.",
+    "GridCraft looks like Excel and saves XLSX files for free. We’d keep Excel for macros, Power Query and live editing with colleagues.",
   edition:
     "Reviewed December 2026 · GridCraft 0.20.0 · Compared with Microsoft Excel for Mac",
   intro:
@@ -29,9 +29,9 @@ export const gridcraft: AppGuide = {
     "GridCraft keeps Excel’s layout and saves Excel files, so there’s little to relearn. It’s a young app that can’t run Excel macros, refresh Power Query or let two people edit at once.",
   verdict: {
     intro:
-      "Your edits in **GridCraft** can survive a trip back to Excel even when the layout changes.",
+      "We’d use **GridCraft** for a workbook we manage ourselves. Before sending a report back to Excel, check how it looks there.",
     good: [
-      "**You can start working right away.** The tabs, the Name Box and the formula bar are in their Excel places, so most of what you know still applies.",
+      "**The layout is familiar.** The sheet tabs, Name Box and formula bar are where you’d find them in Excel.",
       "**Summarize sales by region and month.** A PivotTable can show how much each region sold without a separate formula for every month.",
       "**Open Excel files without converting them.** When you save here, look in Downloads for a new XLSX copy.",
       "**It costs nothing and runs on Windows, Mac and Linux.** There’s a browser version too, and you can add mods, such as one that highlights what changed between two sheets.",
@@ -39,7 +39,7 @@ export const gridcraft: AppGuide = {
     bad: [
       "**Update before pasting large tables.** In Agent-Native Desktop older than 0.2.2395, Command-V can drop most rows without an error.",
       "**Deleting filtered rows can destroy data.** GridCraft’s makers say the hidden rows go too. Don’t delete rows while a filter is on.",
-      "**Most workbooks changed appearance** even though the edit survived. One user also couldn’t save a CSV file, even with Save As.",
+      "**Check the layout in both apps.** Most of our workbooks looked different in at least one, even though all kept our edit. One user also couldn’t save a CSV file, even with Save As.",
       "**Keep team workbooks in Excel.** GridCraft can’t run Excel macros, refresh Power Query or let two people type in one file.",
     ],
   },
@@ -56,11 +56,11 @@ export const gridcraft: AppGuide = {
   headline: "Will GridCraft feel familiar after Excel?",
   body: "**Excel users will recognize the ribbon, formula bar and sheet tabs.** Files stay on your computer, with no Copilot or OneDrive.",
   result:
-    "The first surprise may be a column of # signs where the sales figures should be.",
+    "A column full of # signs can make it look as though your sales figures are gone.",
   snag: "GridCraft can substitute a wider font, even when the original is installed. Widen the column before you change a value.",
   comparison: "Features",
   tradeoff:
-    "**GridCraft covers formulas, filters, charts and PivotTables for a workbook you manage yourself.** Keep Excel if you use Power Query to refresh data each week, edit live with colleagues or run Excel macros.",
+    "**GridCraft covers everyday spreadsheet work** like formulas, filters, charts and PivotTables. Keep Excel if you refresh data with Power Query, edit live with colleagues or run Excel macros.",
   stories: [
     {
       kind: "story",
@@ -98,7 +98,7 @@ export const gridcraft: AppGuide = {
         },
         {
           text: [
-            "In the web edition, changing one item ID from EQ-101 to EQ-102 updates the price from 129 to 179. Open the price cell to see which columns XLOOKUP uses.",
+            "In the web edition, change the item ID to look up a different price. Open the price cell to see which columns XLOOKUP uses.",
           ],
         },
         {
@@ -162,7 +162,7 @@ export const gridcraft: AppGuide = {
         },
         {
           text: [
-            "GridCraft’s command-line tool kept the macro code in six editable .xlsm files. We haven’t verified that the macros still run in Excel or that the desktop app preserves them.",
+            "GridCraft’s command-line tool kept the macro code in the .xlsm files it could edit. We haven’t verified that the macros still run in Excel or that the desktop app preserves them.",
           ],
         },
       ],
@@ -175,12 +175,12 @@ export const gridcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**GridCraft initially added our dates together as if they were sales figures.** We had to move the dates into monthly groups.",
+            "**Group dates by month yourself** in GridCraft. Otherwise, it can add the dates together as if they were sales figures.",
           ],
         },
         {
           text: [
-            "Excel grouped the dates automatically. Both Mac apps then gave us the same totals.",
+            "Excel grouped the dates automatically. Once we grouped them in GridCraft, the totals matched on Mac.",
           ],
         },
         {
@@ -339,10 +339,10 @@ export const gridcraft: AppGuide = {
       columns: ["Result", "What to expect"],
       rows: [
         {
-          app: "XLSX workbook in and saved copy out",
+          app: "XLSX workbook edited in GridCraft and reopened in Excel",
           cells: [
             { status: "partial", text: "6 of 20 intact" },
-            "**An edit can survive even when the layout changes.** All 20 kept the edit, but only 11 looked right in Excel and six in both apps.",
+            "**Every workbook kept our edit.** More than half looked right back in Excel, but fewer than a third looked right in both apps.",
           ],
         },
         {
@@ -380,7 +380,7 @@ export const gridcraft: AppGuide = {
     "GridCraft’s user feedback sources are listed with its reports. Bug reports and its makers’ own Reddit community don’t count, because each leans one way.",
   method: [
     [
-      "We edited and saved 20 workbooks in GridCraft’s web editor. All 20 kept our edit, 11 looked right back in Excel and six looked right in both apps. In a separate check on a Mac, we grouped 180 sales by month manually after GridCraft first added the dates as amounts. The PivotTable matched Excel’s total of $147,567. When reopened in Excel, it kept the figures but lost the dollar signs.",
+      "In GridCraft’s web edition, changing the item ID from EQ-101 to EQ-102 changed the XLOOKUP price from 129 to 179. We edited and saved 20 workbooks in GridCraft’s web editor. All 20 kept our edit, 11 looked right back in Excel and six looked right in both apps. In a separate check on a Mac, we grouped 180 sales by month manually after GridCraft first added the dates as amounts. The PivotTable matched Excel’s total of $147,567. When reopened in Excel, it kept the figures but lost the dollar signs.",
     ],
     [
       "GridCraft’s command-line tool kept the macros in six editable .xlsm files and refused the seventh because its sheet was protected. We didn’t check whether the macros ran in Excel or whether GridCraft’s desktop app preserved them. The web editor saved one calculator as .xlsx without its macros.",
@@ -474,7 +474,7 @@ export const gridcraft: AppGuide = {
     ],
     [
       "Will I lose work if GridCraft crashes?",
-      "**One person lost work when GridCraft closed without asking to save.** We haven’t checked what it recovers after a crash.",
+      "**The version Agent-Native installs brings unsaved changes back after a crash.** We force quit the app with an unsaved workbook in December 2026, and it came back marked “(Recovered)”. Workbooks with a password aren’t kept this way, so save those often. One person lost work when GridCraft closed without asking to save.",
       "The lost work report",
       "https://github.com/storytold/gridcraft/issues/2074",
     ],

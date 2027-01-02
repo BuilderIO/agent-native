@@ -101,8 +101,8 @@
       "t": "**它是這裡唯一一款能執行 Excel 巨集的免費應用程式，**不過不是全部都能執行。"
     },
     "alt:excel:app:libreoffice.rev.good[2]": {
-      "h": "81f3b8975383",
-      "t": "**它不那麼急著變成日期。**測試中零件號 1-2 在 Calc 中仍是文字。Mac 版 Excel 和 GenOffice Sheets 則把它當日期。"
+      "h": "39fb90b1c8d4",
+      "t": "**它不那麼急著變成日期。**我們的零件號 1-2 在 Calc 中仍是文字。Mac 版 Excel 和 GenOffice Sheets 則把它變成了日期。"
     },
     "alt:excel:app:libreoffice.rev.bad[0]": {
       "h": "6e66719c94e0",
@@ -225,8 +225,8 @@
       "t": "GridCraft 中有張八個地方的鳥類計數表，每列末尾都有該地的合計"
     },
     "alt:excel:app:gridcraft.rev.intro": {
-      "h": "eef3321d7b09",
-      "t": "**Excel 使用者會熟悉功能區、公式列和工作表索引標籤。**透過 Get 安裝的版本會在本機執行，並在儲存時下載副本。"
+      "h": "a0344d27b6b9",
+      "t": "**Excel 使用者會熟悉功能區、公式列和工作表索引標籤。** 這裡安裝的版本會在您的電腦上執行，並在儲存時下載副本。"
     },
     "alt:excel:app:gridcraft.rev.good[0]": {
       "h": "3e145777bacd",
@@ -309,8 +309,8 @@
       "t": "GridCraft 會保留我檔案中的巨集嗎？"
     },
     "alt:excel:app:gridcraft.rev.qa[1].a": {
-      "h": "ba89a22ceb7d",
-      "t": "網頁編輯器將我們的計算機儲存為 .xlsx 檔案時 **並未包含其巨集**。\n\n命令列工具在我們能編輯的檔案中保留了巨集，但拒絕存取受保護的工作表。我們沒有檢查桌面視窗，也沒有在 Excel 中執行儲存的巨集。"
+      "h": "d17f5bb5d567",
+      "t": "網頁編輯器將我們的計算機儲存為 .xlsx 檔案時 **並未包含其巨集**。\n\n命令列工具在我們能編輯的檔案中保留了巨集，但拒絕存取受保護的工作表。我們尚未檢查桌面視窗，也沒有在 Excel 中執行儲存的巨集，所以請先在 Excel 中測試你的巨集，再依賴它們。"
     },
     "alt:excel:app:gridcraft.rev.qa[1].sources[0]": {
       "h": "fd6ca4e3ae53",
@@ -369,8 +369,8 @@
       "t": "**加總結果可能不會更新。** 在匯入的活頁簿中，我們修改了數值，但即使重新計算後，GenOffice Sheets 仍維持舊的加總結果。"
     },
     "alt:excel:app:genoffice.rev.bad[1]": {
-      "h": "aa4377966b0b",
-      "t": "**在覆蓋貼上資料前先儲存一份副本。** 在 Mac 上的 GenOffice Sheets 0.15.893 中，我們貼上了 10,000 列並按了一次 Command-Z。儲存後的副本中第 122 列到第 10,000 列變成空白。原始檔案保持完好。在儲存的副本中，第 5 到 121 列原有的公式變成了數值。"
+      "h": "e01305a2d2aa",
+      "t": "**在覆蓋貼上資料前先儲存一份副本。** 在 Mac 上的 GenOffice Sheets 中，我們貼上了數千列並按了一次 Command-Z。儲存的副本中大多數列都變空了，有些公式變成了一般數字。原始檔案保持完好。"
     },
     "alt:excel:app:genoffice.rev.bad[2]": {
       "h": "1342fd87ad41",
@@ -573,16 +573,16 @@
       "t": "在 Microsoft Excel 中開啟的 Microsoft Project Planner 範本"
     },
     "orig:excel:perf.summary": {
-      "h": "1d1425384330",
-      "t": "**GenOffice Sheets 開啟大型活頁簿的速度遠快於 Excel**，LibreOffice Calc 和 GridCraft 則遠遠落後。\n\nExcel、GridCraft 和 LibreOffice Calc 貼上大型表格花不到半秒，而 GenOffice Sheets 花了將近四秒。儲存最快的是 Excel，GenOffice Sheets 緊追在後。\n\n我們在 12 月 30 日重新測試了全部四款應用程式，Calc 在 12 月 28 日的較慢耗時沒有再出現。\n\n**較早的測試（12 月 22 日）：** Calc 重新計算和篩選活頁簿最快。Calc 和 GridCraft 的 Mac 應用程式排序速度遠快於 Excel。那次五項工作的測試以指令碼操作各 Mac 應用程式，Excel 得 C，GridCraft 得 D，LibreOffice Calc 得 B。這些結果不計入評級。"
+      "h": "3454fae6a421",
+      "t": "**GenOffice Sheets 開啟大型活頁簿最快，但要核對它的合計。** 它只花了 Excel 約一半的時間，卻在我們篩選表格後還把舊合計留在畫面上。其他幾個都更新了合計。\n\n儲存最快的是 Excel。它貼上大型表格也幾乎一下就完成，Calc 和 GridCraft 也一樣，而 GenOffice Sheets 要讓你等幾秒。篩選慢得最明顯的是 GridCraft。\n\n如果你整天都要重新計算、篩選和排序大型表格，試試 Calc。在之前的一次測試中，這三項它都比 Excel 快。"
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
       "t": "所有四款應用程式都在同一部配備 M4 Max 的 Mac 上執行。"
     },
     "orig:excel:perf.method": {
-      "h": "60c469a483ab",
-      "t": "2026 年 12 月 30 日，我們在 Chrome 159 中為 Excel 16.118、LibreOffice Calc 26.8.4.1、GenOffice Sheets 0.15.893 以及 GridCraft 網頁版 0.20.0進行計時。四款應用程式全都在同一部配備 M4 Max、48 GB 記憶體和 macOS 27.2 的 MacBook Pro 上執行。該活頁簿有 120,000 列和約 600,000 個公式。\n\n我們選擇這三項工作是因為所有四款應用程式都能完成它們。較早的測試也涵蓋了重新計算、篩選、排序和 PivotTable，但 GenOffice Sheets 無法重新計算這份活頁簿，並拒絕進行排序或重新整理其 PivotTable。將 B2 從 1 變更為 1.1 後，即使重新計算並儲存，H5 仍停留在 2,471.6，而不是 2,718.76。GenOffice Sheets 表示 120,000 列數量過多而無法排序。\n\n我們使用真實的點擊和按鍵。開啟從按一下「開啟」開始，到儲存格最後一次大幅變更結束。我們從應用程式外部將這些列複製為純文字，貼上從 Command-V 開始。儲存包含等待儲存視窗以及隨後等待完成的檔案。Calc 在貼上時也會顯示匯入視窗，並在儲存時詢問檔案格式。等待這些視窗的時間會計入，但我們回應這些視窗所花的時間則不計入。以點按開始的計時包含滑鼠按鍵按住的 40 毫秒。\n\n我們在每輪中改變應用程式的順序，並採用每項工作的中位數時間。Calc 的開啟時間差異超過 15%。我們貼上 10,000 列是因為 GridCraft 網頁版 0.20.0 可能會截斷使用 Command-V 進行的較大貼上。Agent-Native Desktop 0.2.2395 及更新版本已修正此問題。我們計時測試的是其開發者發布的網頁版。Get 安裝的是同一版本的 Agent-Native 自有建置。在另一台 Mac 上，這兩個建置在三項任務中的耗時差距都在 4% 以內。\n\n在我們計時的工作期間，其他程式使用了 Mac 處理器的 6% 至 25%。Excel 開啟檔案時的視窗比其他應用程式大。在另一項單獨檢查中，較小的視窗並未讓它變快。我們檢查了儲存副本中的每個公式數量和每個貼上的儲存格。"
+      "h": "55a76c25c10b",
+      "t": "2026 年 12 月 30 日，我們在 Chrome 159 中為 Excel 16.118、LibreOffice Calc 26.8.4.1、GenOffice Sheets 0.15.893 以及 GridCraft 網頁版 0.20.0進行計時。四款應用程式全都在同一部配備 M4 Max、48 GB 記憶體和 macOS 27.2 的 MacBook Pro 上執行。該活頁簿有 120,000 列和約 600,000 個公式。\n\n我們對開啟、貼上和儲存評級。我們也對篩選至單一區域進行計時，每款應用程式都顯示相同的 14,911 列。上方的合計應隨之改變。Excel、Calc 和 GridCraft 做到了，GenOffice Sheets 沒有，而在畫面上留下錯誤合計的應用程式並未完成工作。我們在測試前寫下的規則表示這一點不會對 GenOffice Sheets 不利，看到耗時之後我們改變了這項規定。如果計入篩選，Excel 的速度評級會從 B 降到 C，GenOffice 會從 D 升到 C，GridCraft 的總評則會落後於 GenOffice。較早的測試也涵蓋了重新計算、排序和 PivotTable，但 GenOffice Sheets 無法重新計算這份活頁簿，並拒絕進行排序或重新整理其 PivotTable。將 B2 從 1 變更為 1.1 後，即使重新計算並儲存，H5 仍停留在 2,471.6，而不是 2,718.76。GenOffice Sheets 表示 120,000 列數量過多而無法排序。\n\n我們使用真實的點擊和按鍵。開啟從按一下「開啟」開始，到儲存格最後一次大幅變更結束。我們從應用程式外部將這些列複製為純文字，貼上從 Command-V 開始。儲存包含等待儲存視窗以及隨後等待完成的檔案。Calc 在貼上時也會顯示匯入視窗，並在儲存時詢問檔案格式。等待這些視窗的時間會計入，但我們回應這些視窗所花的時間則不計入。儲存視窗在停止變化時即視為已出現，預設按鈕變藍除外。以點按開始的計時包含滑鼠按鍵按住的 40 毫秒。篩選從按一下套用篩選器開始，到包含狀態列在內的應用程式視窗停止變化時結束。\n\n我們在每輪中改變應用程式的順序，並採用每項工作的中位數時間。我們貼上 10,000 列是因為 GridCraft 網頁版 0.20.0 可能會截斷使用 Command-V 進行的較大貼上。Agent-Native Desktop 0.2.2395 及更新版本已修正此問題。我們計時測試的是 Get 安裝的網頁版，即 Agent-Native 自有建置的 GridCraft 0.20.0。\n\n在我們計時的工作期間，其他程式使用了 Mac 處理器的 4% 至 24%。Excel 開啟檔案時的視窗比其他應用程式大。在另一項單獨檢查中，較小的視窗並未讓它變快。我們檢查了儲存副本中的每個公式數量和每個貼上的儲存格。"
     },
     "orig:excel:perf.limits": {
       "h": "c3ed9deff432",
@@ -841,12 +841,12 @@
       "t": "開啟、貼上與儲存大型活頁簿"
     },
     "cmp:excel:trial.summary": {
-      "h": "1d1425384330",
-      "t": "**GenOffice Sheets 開啟大型活頁簿的速度遠快於 Excel**，LibreOffice Calc 和 GridCraft 則遠遠落後。\n\nExcel、GridCraft 和 LibreOffice Calc 貼上大型表格花不到半秒，而 GenOffice Sheets 花了將近四秒。儲存最快的是 Excel，GenOffice Sheets 緊追在後。\n\n我們在 12 月 30 日重新測試了全部四款應用程式，Calc 在 12 月 28 日的較慢耗時沒有再出現。\n\n**較早的測試（12 月 22 日）：** Calc 重新計算和篩選活頁簿最快。Calc 和 GridCraft 的 Mac 應用程式排序速度遠快於 Excel。那次五項工作的測試以指令碼操作各 Mac 應用程式，Excel 得 C，GridCraft 得 D，LibreOffice Calc 得 B。這些結果不計入評級。"
+      "h": "3454fae6a421",
+      "t": "**GenOffice Sheets 開啟大型活頁簿最快，但要核對它的合計。** 它只花了 Excel 約一半的時間，卻在我們篩選表格後還把舊合計留在畫面上。其他幾個都更新了合計。\n\n儲存最快的是 Excel。它貼上大型表格也幾乎一下就完成，Calc 和 GridCraft 也一樣，而 GenOffice Sheets 要讓你等幾秒。篩選慢得最明顯的是 GridCraft。\n\n如果你整天都要重新計算、篩選和排序大型表格，試試 Calc。在之前的一次測試中，這三項它都比 Excel 快。"
     },
     "cmp:excel:trial.method": {
-      "h": "60c469a483ab",
-      "t": "2026 年 12 月 30 日，我們在 Chrome 159 中為 Excel 16.118、LibreOffice Calc 26.8.4.1、GenOffice Sheets 0.15.893 以及 GridCraft 網頁版 0.20.0進行計時。四款應用程式全都在同一部配備 M4 Max、48 GB 記憶體和 macOS 27.2 的 MacBook Pro 上執行。該活頁簿有 120,000 列和約 600,000 個公式。\n\n我們選擇這三項工作是因為所有四款應用程式都能完成它們。較早的測試也涵蓋了重新計算、篩選、排序和 PivotTable，但 GenOffice Sheets 無法重新計算這份活頁簿，並拒絕進行排序或重新整理其 PivotTable。將 B2 從 1 變更為 1.1 後，即使重新計算並儲存，H5 仍停留在 2,471.6，而不是 2,718.76。GenOffice Sheets 表示 120,000 列數量過多而無法排序。\n\n我們使用真實的點擊和按鍵。開啟從按一下「開啟」開始，到儲存格最後一次大幅變更結束。我們從應用程式外部將這些列複製為純文字，貼上從 Command-V 開始。儲存包含等待儲存視窗以及隨後等待完成的檔案。Calc 在貼上時也會顯示匯入視窗，並在儲存時詢問檔案格式。等待這些視窗的時間會計入，但我們回應這些視窗所花的時間則不計入。以點按開始的計時包含滑鼠按鍵按住的 40 毫秒。\n\n我們在每輪中改變應用程式的順序，並採用每項工作的中位數時間。Calc 的開啟時間差異超過 15%。我們貼上 10,000 列是因為 GridCraft 網頁版 0.20.0 可能會截斷使用 Command-V 進行的較大貼上。Agent-Native Desktop 0.2.2395 及更新版本已修正此問題。我們計時測試的是其開發者發布的網頁版。Get 安裝的是同一版本的 Agent-Native 自有建置。在另一台 Mac 上，這兩個建置在三項任務中的耗時差距都在 4% 以內。\n\n在我們計時的工作期間，其他程式使用了 Mac 處理器的 6% 至 25%。Excel 開啟檔案時的視窗比其他應用程式大。在另一項單獨檢查中，較小的視窗並未讓它變快。我們檢查了儲存副本中的每個公式數量和每個貼上的儲存格。"
+      "h": "55a76c25c10b",
+      "t": "2026 年 12 月 30 日，我們在 Chrome 159 中為 Excel 16.118、LibreOffice Calc 26.8.4.1、GenOffice Sheets 0.15.893 以及 GridCraft 網頁版 0.20.0進行計時。四款應用程式全都在同一部配備 M4 Max、48 GB 記憶體和 macOS 27.2 的 MacBook Pro 上執行。該活頁簿有 120,000 列和約 600,000 個公式。\n\n我們對開啟、貼上和儲存評級。我們也對篩選至單一區域進行計時，每款應用程式都顯示相同的 14,911 列。上方的合計應隨之改變。Excel、Calc 和 GridCraft 做到了，GenOffice Sheets 沒有，而在畫面上留下錯誤合計的應用程式並未完成工作。我們在測試前寫下的規則表示這一點不會對 GenOffice Sheets 不利，看到耗時之後我們改變了這項規定。如果計入篩選，Excel 的速度評級會從 B 降到 C，GenOffice 會從 D 升到 C，GridCraft 的總評則會落後於 GenOffice。較早的測試也涵蓋了重新計算、排序和 PivotTable，但 GenOffice Sheets 無法重新計算這份活頁簿，並拒絕進行排序或重新整理其 PivotTable。將 B2 從 1 變更為 1.1 後，即使重新計算並儲存，H5 仍停留在 2,471.6，而不是 2,718.76。GenOffice Sheets 表示 120,000 列數量過多而無法排序。\n\n我們使用真實的點擊和按鍵。開啟從按一下「開啟」開始，到儲存格最後一次大幅變更結束。我們從應用程式外部將這些列複製為純文字，貼上從 Command-V 開始。儲存包含等待儲存視窗以及隨後等待完成的檔案。Calc 在貼上時也會顯示匯入視窗，並在儲存時詢問檔案格式。等待這些視窗的時間會計入，但我們回應這些視窗所花的時間則不計入。儲存視窗在停止變化時即視為已出現，預設按鈕變藍除外。以點按開始的計時包含滑鼠按鍵按住的 40 毫秒。篩選從按一下套用篩選器開始，到包含狀態列在內的應用程式視窗停止變化時結束。\n\n我們在每輪中改變應用程式的順序，並採用每項工作的中位數時間。我們貼上 10,000 列是因為 GridCraft 網頁版 0.20.0 可能會截斷使用 Command-V 進行的較大貼上。Agent-Native Desktop 0.2.2395 及更新版本已修正此問題。我們計時測試的是 Get 安裝的網頁版，即 Agent-Native 自有建置的 GridCraft 0.20.0。\n\n在我們計時的工作期間，其他程式使用了 Mac 處理器的 4% 至 24%。Excel 開啟檔案時的視窗比其他應用程式大。在另一項單獨檢查中，較小的視窗並未讓它變快。我們檢查了儲存副本中的每個公式數量和每個貼上的儲存格。"
     },
     "cmp:excel:trial.gn[GridCraft]": {
       "h": "b23971b1334a",
@@ -861,8 +861,8 @@
       "t": "在 Mac 版 Excel 與 GridCraft 網頁版中重新計算、貼上和排序"
     },
     "cmp:excel:add[1].summary": {
-      "h": "5c1805ffe5fb",
-      "t": "**Excel 通常比 GridCraft 網頁版更快地重新計算大型活頁簿並貼上大型表格。** GridCraft 排序整份活頁簿較快。\n\n這項較早的測試不計入速度評級。我們在 12 月 28 日撤下評分時，這三項工作中 Excel 為 B（88.0），GridCraft 為 D（35.9）。一輪包含四項工作的新測試正在進行。"
+      "h": "eae0d0790144",
+      "t": "**重新計算和貼上時，Excel 通常比 GridCraft 網頁版更快。** GridCraft 排序整份活頁簿更快。"
     },
     "cmp:excel:add[1].method": {
       "h": "b48efdb9b9b8",
@@ -909,8 +909,8 @@
       "t": "哪些應用程式在當機時保護我的工作？"
     },
     "cmp:excel:qa[3][1]": {
-      "h": "2d521257fac7",
-      "t": "**LibreOffice Calc 在你工作時保存復原副本。**在 GenOffice Sheets 中，先保存檔案一次並開啟 AutoSave。在 GridCraft 網頁版中，Save 會下載一份副本。任一款當機後能復原什麼我們尚未測試。Univer Sheets 把保存留給它內建到的應用程式。"
+      "h": "52bdf37a3539",
+      "t": "**LibreOffice Calc 會在你工作時儲存復原副本。** 在 GenOffice Sheets 中，先儲存一次檔案，再開啟自動儲存。我們沒有測試它在當機後能復原什麼。Agent-Native 安裝的 GridCraft 會在當機後復原未儲存的變更，有密碼的活頁簿除外。Univer Sheets 將儲存交給內嵌它的應用程式。"
     },
     "cmp:excel:qa[3][2]": {
       "h": "4ef04600779c",
@@ -973,8 +973,8 @@
       "t": "在 Mac 上開啟、尋找和儲存"
     },
     "cmp:excel:add[2].summary": {
-      "h": "3dbf92277147",
-      "t": "**在 Mac 上，Calc 開啟檔案比 GenOffice Sheets 快，尋找也完成得更快**，三輪結果都是如此。儲存副本打成平手。\n\n這裡的評級只比較這兩款應用程式在這三項任務上的表現。表格中的速度評級來自另一項測試：四款應用程式分別開啟、貼上和儲存。在 Excel 測試活頁簿上，GenOffice 無法重新計算、排序或重新整理樞紐分析表。"
+      "h": "423693c9e7f0",
+      "t": "**別只看速度在這兩個之間選。** 這裡 Calc 開啟大型檔案更快，在另一台 Mac 上用另一個檔案做的四款應用程式測試裡，GenOffice Sheets 開啟更快。GenOffice Sheets 也可能把舊合計留在畫面上，所以切換前先核對你的合計。\n\n尋找某個內容也是 Calc 更快。儲存副本所花的時間大約一樣。"
     },
     "cmp:excel:add[2].method": {
       "h": "56b91ce68b57",
@@ -1021,8 +1021,8 @@
       "t": "重新計算、篩選、排序、重新整理 PivotTable 與儲存"
     },
     "cmp:excel:add[0].summary": {
-      "h": "4de3a20b5936",
-      "t": "**大型活頁簿排序在 GridCraft 的 Mac 應用程式與 Calc 中比 Excel 快得多。** 重新計算與篩選方面，Calc 領先 Excel，Excel 勝過 GridCraft。\n\nExcel 儲存活頁簿與重新整理樞紐分析表最快。這項先前的測試不屬於速度評級的一部分。"
+      "h": "42c1f27b009b",
+      "t": "**如果你經常排序大型表格，Calc 和 GridCraft 的 Mac 應用程式比 Excel 快得多。** Calc 重新計算和篩選也最快，Excel 又比 GridCraft 快。\n\nExcel 儲存和重新整理樞紐分析表最快。"
     },
     "cmp:excel:add[0].method": {
       "h": "10c772447c06",
@@ -1069,8 +1069,8 @@
       "t": "在 Mac 上開啟、貼上與儲存"
     },
     "cmp:excel:add[3].summary": {
-      "h": "2ecf9868b258",
-      "t": "**不評級。** GenOffice Sheets 開啟這份 Excel 活頁簿的耗時不到 GridCraft Mac 應用程式的一半。開啟 CSV、貼上 20,001 列與儲存副本，則是 GridCraft Mac 應用程式更早完成。\n\n我們不替這項測試評級，因為它使用的是 GridCraft 的 Mac 應用程式，而不是 Get 安裝的版本。"
+      "h": "3fc4d9e5b26d",
+      "t": "**GenOffice Sheets 開啟大型活頁簿快得多，但其餘任務是 GridCraft 的 Mac 應用程式更快。** 其餘指開啟 CSV、貼上大型表格和儲存副本。\n\n透過 Get 安裝得到的是 GridCraft 網頁版，不是這個 Mac 應用程式，所以速度會不一樣。"
     },
     "cmp:excel:add[3].method": {
       "h": "9f9b1608966d",
@@ -1085,16 +1085,20 @@
       "t": "啟動應用程式並開啟大型活頁簿"
     },
     "cmp:excel:add[4].summary": {
-      "h": "db2d006fd5d4",
-      "t": "**不評級。** 從應用程式關閉的狀態開始，Excel 開啟活頁簿比 GridCraft 的 Mac 應用程式早約一秒半。"
+      "h": "fe35cbf4aaec",
+      "t": "**從應用程式關閉的狀態開始，Excel 開啟大型活頁簿更快。** 它比 GridCraft 的 Mac 應用程式早了大約一秒半。"
     },
     "cmp:excel:add[4].method": {
       "h": "63d8c0541f68",
       "t": "我們也測了啟動各應用程式並開啟活頁簿的時間，但這些時間不計入評級，因為各應用程式以各自的視窗大小開啟。其他五項工作中，所有視窗大小相同。"
     },
     "cmp:excel:add[1].timesNote": {
-      "h": "1d94f6531024",
-      "t": "我們在 12 月 28 日撤下評分時，這三項工作中 Excel 為 B（88.0），GridCraft 為 D（35.9）。一輪包含四項工作的新測試正在進行。計時的貼上使用 Return 鍵，因為在 GridCraft 網頁版 0.20.0 中，Command-V 只能貼上部分列。Agent-Native Desktop 0.2.2395 已修正此問題。"
+      "h": "a0346a0a1ded",
+      "t": "我們在 12 月 28 日撤下評分時，這三項工作中 Excel 為 B（88.0），GridCraft 為 D（35.9）。計時的貼上使用 Return 鍵，因為在 GridCraft 網頁版 0.20.0 中，Command-V 只能貼上部分列。Agent-Native Desktop 0.2.2395 已修正此問題。"
+    },
+    "orig:excel:perf.short[6039680b2b2b]": {
+      "h": "ffa0bd744cb3",
+      "t": "篩選（不評級）"
     }
   }
 }

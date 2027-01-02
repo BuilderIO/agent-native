@@ -157,8 +157,8 @@
       "t": "Le modèle Open Studio Handbook dans WordCraft 0.21.0. Cliquer sur le titre Why share a studio? et choisir Center align centre le titre sur la page, puis cliquer sur Left align le ramène à la marge gauche. Un dernier clic remet le curseur dans le titre."
     },
     "alt:google-docs:app:wordcraft.rev.intro": {
-      "h": "f35c32a0fd92",
-      "t": "WordCraft convient à un rapport avec des figures numérotées, des notes de bas de page et une bibliographie. Get installe l’éditeur web, avec lequel nous avons pu enregistrer un fichier Word, mais pas exporter un PDF."
+      "h": "51f007c6e071",
+      "t": "WordCraft convient à un rapport avec des figures numérotées, des notes de bas de page et une bibliographie. La version que vous installez ici est l’éditeur web, avec lequel nous avons pu enregistrer un fichier Word, mais pas exporter un PDF."
     },
     "alt:google-docs:app:wordcraft.rev.good[0]": {
       "h": "1658fbc91e03",
@@ -213,8 +213,8 @@
       "t": "Que se passe-t-il si WordCraft plante pendant que j’écris ?"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].a": {
-      "h": "0293de1fdbf7",
-      "t": "**Enregistrez avant de recharger WordCraft dans votre navigateur.** Dans l’édition web, AutoSave semblait désactivé. Nous avons confirmé l’avertissement de rechargement du navigateur et perdu notre modification non enregistrée.\n\nWordCraft indique que son application de bureau enregistre des copies de récupération, sauf pour les fichiers protégés par mot de passe. Nous n’avons pas testé la récupération après plantage ni le rechargement avec AutoSave activé."
+      "h": "4b011c141ae9",
+      "t": "**La version de WordCraft proposée dans le Store ne récupère pas le travail non enregistré après un plantage : enregistrez souvent.** Dans l’édition web, AutoSave semblait désactivé. Nous avons confirmé l’avertissement de rechargement du navigateur et perdu notre modification non enregistrée.\n\nWordCraft indique que l’application de bureau de ses créateurs enregistre des copies de récupération, sauf pour les fichiers protégés par mot de passe. Nous n’avons pas testé cette application."
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",
@@ -561,8 +561,8 @@
       "t": "**Un téléchargement Word laisse l'original dans Google Drive.**"
     },
     "alt:google-docs:compat.table.caption": {
-      "h": "8d6a6970f6f2",
-      "t": "Les comptages de pages PDF viennent de 22 fichiers Word publiés (GenOffice en a terminé 21). Get installe l’édition web de WordCraft, qui ne faisait pas partie de ce comptage."
+      "h": "98d74698c7b3",
+      "t": "Les comptages de pages PDF viennent de 22 fichiers Word publiés (GenOffice en a terminé 21). La version que vous installez ici est l’édition web de WordCraft, qui ne faisait pas partie de ce comptage."
     },
     "alt:google-docs:compat.table.col[0]": {
       "h": "55b63de0d742",
@@ -1028,10 +1028,6 @@
       "h": "f83d298e6751",
       "t": "Non noté"
     },
-    "cmp:google-docs:speed[WordCraft]": {
-      "h": "dd6baf3570e0",
-      "t": "Cette note de vitesse provient de notre test avec Microsoft Word, aux côtés de LibreOffice Writer et ONLYOFFICE. Dans notre test distinct face à Google Docs, WordCraft a obtenu un A."
-    },
     "orig:google-docs:ch[0].fit": {
       "h": "dd3f02615382",
       "t": "pour des documents open source chiffrés de bout en bout modifiables à plusieurs ; des serveurs publics gratuits sont disponibles"
@@ -1047,10 +1043,6 @@
     "alt:google-docs:app:wordcraft.slides[5].alt": {
       "h": "564dd1dd5b34",
       "t": "Un bulletin d’information avec une large photographie de nébuleuse dans WordCraft"
-    },
-    "orig:google-docs:perf.summary": {
-      "h": "d68ea57d2ac5",
-      "t": "**LibreOffice Writer a été le plus rapide sur les quatre tâches sur Mac.** Google Docs a mis le plus de temps à remplacer un mot dans tout un long document et à enregistrer un fichier Word, et ONLYOFFICE a été presque aussi lent au remplacement."
     },
     "cmp:google-docs:add[0].scope": {
       "h": "c304592b229b",
@@ -1085,20 +1077,20 @@
       "t": "Le 27 décembre 2026, nous avons chronométré Google Docs dans Chrome, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0 et GenOffice Docs 0.14.1121 sur un Mac avec puce M4 et 16 Go de mémoire. Les quatre ont ouvert le même fichier Word, avec 3 600 courts paragraphes et environ 116 000 mots. Google Docs fonctionnait en ligne. Nous avons remplacé « glacier » par « icefield », annulé, puis enregistré un fichier Word du texte remplacé. Le remplacement commençait au clic sur Replace All et l’annulation au raccourci clavier. Les deux se terminaient au dernier grand changement à l’écran, suivi de dix secondes de calme non comptées. L’enregistrement commençait au clic et se terminait quand le fichier entier était sur le disque. Nous avons vérifié les mots des 24 fichiers enregistrés. Les applications sont passées dans cet ordre aux séries 1 et 3, et dans l’ordre inverse à la série 2. Chaque tâche retient le temps du milieu."
     },
     "cmp:google-docs:trial.scope": {
-      "h": "7619b173fc81",
-      "t": "Temps médians · cinq séries par tâche, trois pour le remplacement · Mac · 28 décembre 2026"
+      "h": "1bf66ca2dd15",
+      "t": "Temps médians · cinq séries par tâche, trois pour le remplacement · Mac · 31 décembre 2026"
     },
     "cmp:google-docs:trial.metric": {
       "h": "378455f98a1f",
       "t": "Ouvrir, remplacer un mot et enregistrer en PDF et en Word"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "d68ea57d2ac5",
-      "t": "**LibreOffice Writer a été le plus rapide sur les quatre tâches sur Mac.** Google Docs a mis le plus de temps à remplacer un mot dans tout un long document et à enregistrer un fichier Word, et ONLYOFFICE a été presque aussi lent au remplacement."
+      "h": "bf355c694522",
+      "t": "**LibreOffice Writer a été le plus rapide sur Mac pour remplacer un mot et pour enregistrer des fichiers PDF et Word.** Google Docs a mis le plus de temps à remplacer un mot dans tout un long document et à enregistrer un fichier Word."
     },
     "cmp:google-docs:trial.method": {
-      "h": "b9ef77616576",
-      "t": "28 décembre 2026 · Les cinq ont tourné au cours d’une même séance sur un Mac avec puce M4, 16 Go de mémoire et macOS 27.2 : Google Docs dans Chrome 159.0.8154.113, sans connexion à un compte, sur une nouvelle copie partagée par lien à chaque fois ; la version web de WordCraft 0.21.0 dans Chrome, servie depuis le Mac ; LibreOffice Writer 26.8.4.1 ; ONLYOFFICE 10.0.0 ; et GenOffice 0.15.893. L’ordre changeait d’une série à l’autre et nous avons retenu le temps du milieu pour chaque tâche.\n\nL’ouverture, la saisie d’une lettre et les deux exports portaient sur un rapport de 10 pages avec 3 029 mots, 3 tableaux et 4 images. La première tâche additionne l’attente avant l’affichage du rapport et l’attente avant qu’une lettre saisie apparaisse. L’enregistrement d’un PDF ou d’un fichier Word va de la commande au fichier terminé, sans le temps passé dans une fenêtre d’enregistrement. Pour le fichier Word de GenOffice, nous avons aussi retiré la pause avant une seconde boîte demandant de remplacer un fichier, provoquée par notre script. Pour le remplacement, nous avons utilisé un fichier de 116 000 mots et changé « glacier » en « icefield » 3 599 fois, du clic sur Tout remplacer jusqu’à ce que l’écran cesse de changer. Google Docs fonctionnait en ligne : ses temps incluent les serveurs de Google et notre connexion. Les exports de Google Docs ont été irréguliers : sur cinq séries, le PDF a pris d’environ 1,3 à 1,7 seconde et le fichier Word d’environ 1,8 à 2,4. Le remplacement compte trois séries, les autres tâches cinq. Nous avons testé Google Docs sans compte connecté ; avec un compte, il peut se comporter autrement."
+      "h": "5fdc5c812ced",
+      "t": "31 décembre 2026 · Les cinq ont tourné au cours d’une même séance sur un Mac avec puce M4, 16 Go de mémoire et macOS 27.2.1 : Google Docs dans Chrome 159.0.8154.113, sans connexion à un compte, sur une nouvelle copie partagée par lien à chaque fois ; la version web de WordCraft 0.21.0 (telle que notre boutique l’installe) dans Chrome, servie depuis le Mac ; LibreOffice Writer 26.8.4.1 ; ONLYOFFICE 10.0.0 ; et GenOffice 0.15.1296. L’ordre changeait d’une série à l’autre et nous avons retenu le temps du milieu pour chaque tâche.\n\nL’ouverture, la saisie d’une lettre et les deux exports portaient sur un rapport de 10 pages avec 3 029 mots, 3 tableaux et 4 images. La première tâche additionne l’attente avant l’affichage du rapport et l’attente avant qu’une lettre saisie apparaisse. L’enregistrement d’un PDF ou d’un fichier Word va de la commande au fichier terminé, sans le temps passé dans une fenêtre d’enregistrement. Pour le fichier Word de GenOffice, nous avons aussi retiré la pause avant une seconde boîte demandant de remplacer un fichier, provoquée par notre script. Pour le remplacement, nous avons utilisé un fichier de 116 000 mots et changé « glacier » en « icefield » 3 599 fois. Nous avons chronométré Tout remplacer du clic jusqu’à l’affichage complet du nouveau texte et des soulignements orthographiques visibles. Google Docs fonctionnait en ligne : ses temps incluent les serveurs de Google et notre connexion. Les exports de Google Docs ont été irréguliers : sur cinq séries, le PDF a pris d’environ 1,4 à 1,7 seconde et le fichier Word d’environ 1,7 à 2,3. Le remplacement compte trois séries, les autres tâches cinq. Nous avons testé Google Docs sans compte connecté ; avec un compte, il peut se comporter autrement. Nous avons décidé comment compter les soulignements orthographiques après avoir vu les temps. Sans eux, la note de vitesse de WordCraft serait C au lieu de B, car le temps de remplacement de LibreOffice Writer passerait de 347 à 147 millisecondes."
     }
   }
 }

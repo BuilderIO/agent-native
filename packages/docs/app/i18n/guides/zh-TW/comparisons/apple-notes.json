@@ -113,8 +113,8 @@
       "t": "我可以把 Apple Notes 帶進 AFFiNE 嗎？"
     },
     "alt:apple-notes:app:affine.rev.qa[0].a": {
-      "h": "f5189992bf28",
-      "t": "**我們的筆記沒有任何一份能雙向完整保留。** 你可以在 Mac 上逐篇將筆記存為 Markdown。\n\n在一個案例中，AFFiNE 根本沒有建立任何文件。"
+      "h": "e3869f14be42",
+      "t": "**別指望能乾淨俐落地搬移。**我們測試的筆記沒有一則完整保留下來，而且 AFFiNE 完全漏掉了其中一則。在 Mac 上您可以從 Apple Notes 逐篇匯出筆記，因此請務必保留原始筆記。"
     },
     "alt:apple-notes:app:affine.rev.qa[0].sources[0]": {
       "h": "416bf2a34dfe",
@@ -237,8 +237,8 @@
       "t": "我可以在手機上讀 Memos 筆記嗎？"
     },
     "alt:apple-notes:app:memos.rev.qa[1].a": {
-      "h": "1b171be50567",
-      "t": "**只有在手機能連上執行 Memos 的電腦時才可以。**只要那台電腦開著，您就能用瀏覽器存取；但透過 Get 安裝的版本會將筆記保存在一台 Mac 上。"
+      "h": "662295cda56d",
+      "t": "**只有在手機能連上執行 Memos 的電腦時才可以。** 只要那台電腦開著，您就能用瀏覽器存取，但您在此安裝的版本會將筆記保存在一台 Mac 上。"
     },
     "alt:apple-notes:app:memos.rev.qa[1].sources[0]": {
       "h": "49c271078dc4",
@@ -269,8 +269,8 @@
       "t": "你能把 Apple Notes 一起帶走嗎？"
     },
     "alt:apple-notes:compat.body": {
-      "h": "da89ac314d3c",
-      "t": "**我們移轉的副本遺失了文字、清單或圖片。** Apple Notes 中的原檔保持原樣。"
+      "h": "887da5f81542",
+      "t": "**匯出的副本可能會遺失格式、清單或圖片。**Apple Notes 中的原始筆記保持不變。"
     },
     "alt:apple-notes:compat.evidence": {
       "h": "5153565476aa",
@@ -297,12 +297,12 @@
       "t": "一次一則筆記"
     },
     "alt:apple-notes:compat.table.row[0].c[1]": {
-      "h": "6e1eb5dfc81b",
-      "t": "20 則筆記中，0 則通過"
+      "h": "b7362c9fb2aa",
+      "t": "沒有一則完整保留"
     },
     "alt:apple-notes:compat.table.row[0].c[2]": {
-      "h": "57132f2fea2a",
-      "t": "我們測試的 20 則筆記沒有一則完整匯入，而且**AFFiNE 有一則甚至完全沒有建立文件**。"
+      "h": "f72f2d3f8f8c",
+      "t": "**別指望能乾淨俐落地搬移。**我們測試的筆記沒有一則完整保留下來，而且 AFFiNE 完全漏掉了其中一則。"
     },
     "alt:apple-notes:compat.table.row[1].c[0]": {
       "h": "4674a8b5827f",
@@ -417,7 +417,7 @@
       "t": "Apple 列出 iPhone 和 iPad 版 Notes。Memos 在手機瀏覽器中開啟，其他人也為它製作手機應用程式。"
     },
     "cmp:apple-notes:row:windows-linux.note": {
-      "h": "654d6e483b49",
+      "h": "c194eca6e6a4",
       "t": "Apple Notes：沒有 Windows 或 Linux 應用程式。您可以在瀏覽器中使用 iCloud.com 上的 Notes，變更內容會同步回 Apple 裝置。"
     },
     "cmp:apple-notes:row:no-server.note": {
@@ -561,8 +561,8 @@
       "t": "使用 Memos 需要伺服器嗎？"
     },
     "cmp:apple-notes:qa[4][1]": {
-      "h": "5a518045df26",
-      "t": "**您可以在自己的電腦上執行 Memos。**透過 Get 安裝的版本可在一台 Mac 上使用，無需管理伺服器。\n\n匯出後請查看 Downloads，因為 ZIP 檔案可能不會出現。"
+      "h": "4acb12fc44ea",
+      "t": "**您可以在自己的電腦上執行 Memos。** 您在此安裝的版本可在一台 Mac 上使用，無需管理伺服器。\n\n匯出後請查看 Downloads，因為 ZIP 檔案可能不會出現。"
     },
     "cmp:apple-notes:qa[4][2]": {
       "h": "4432453aa03f",
@@ -617,8 +617,8 @@
       "t": "五輪的中位數，剪下為三輪 · Mac · 2026 年 12 月 28 日"
     },
     "cmp:apple-notes:add[0].summary": {
-      "h": "bf4993924965",
-      "t": "**Obsidian 貼上與開啟超長筆記的速度最快，並在此獲得唯一的 A。** Apple Notes 開啟它的速度幾乎一樣快，但貼上花費了更長時間。Memos 在這兩項作業上的速度都慢於 Obsidian。這三款應用程式剪下整篇筆記幾乎都在瞬間完成，而 AFFiNE 貼上花費了數分鐘，剪下則花費更久。\n\n各評級均將應用程式與同項測試中最快的應用程式進行比較。Apple Notes 在這裡的分數低於我們另一項測試，因為 Obsidian 貼上的速度更快。"
+      "h": "005353e869e3",
+      "t": "**Obsidian 貼上與開啟超長筆記的速度最快，並在此獲得唯一的 A。** Apple Notes 開啟它的速度幾乎一樣快，但貼上花費了更長時間。Memos 在這兩項作業上的速度都慢於 Obsidian。這三款應用程式剪下整篇筆記幾乎都在瞬間完成，而 AFFiNE 貼上花費了數分鐘，剪下則花費更久。\n\n為什麼 Apple Notes 在這裡有兩個速度評級：每個評級都是相對於同項測試中最快的應用程式換算而來。Apple Notes 對比 AFFiNE 與 Memos 時獲得 B，而在四款應用程式的測試中獲得 C，因為 Obsidian 貼上的速度更快。"
     },
     "cmp:apple-notes:add[0].method": {
       "h": "289fab2bea9b",

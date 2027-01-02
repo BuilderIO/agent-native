@@ -17,15 +17,15 @@ export const librecad: AppGuide = {
     "LibreCAD suits 2D work you can finish on one sheet. You can draft from measurements and send a scaled PDF, but a client who expects an editable AutoCAD drawing back may need to change how you exchange files.",
   verdict: {
     intro:
-      "A **LibreCAD** floor plan can print correctly yet look different in AutoCAD. Check the labels before sending it.",
+      "A DXF saved in **LibreCAD** can look right in AutoCAD even after its units change.",
     good: [
       "**You can print only what matters.** Hide the furniture while you work on the walls, or keep a whole layer out of the print. Switch it back on and everything returns.",
       "**Keep repeated symbols consistent.** Copies of the same block update together, even after you close and reopen the drawing.",
-      "**Export a plan to scale.** Our 1:50 PDF kept the measured span accurate to the nearest millimeter.",
+      "**Export a plan to scale.** The 13.5 m span in our 1:50 PDF was accurate to the nearest millimeter.",
     ],
     bad: [
       "**None of our DWGs opened.** LibreCAD’s FAQ points to the free ODA File Converter to turn them into DXF. Check what comes back, because our DXFs changed.",
-      "**Both named sheets disappeared.** LibreCAD kept the floor plan but replaced the sheets with one empty layout.",
+      "**A floor plan can survive without its sheets.** Two named sheets came back as one empty layout.",
       "**Proofread the part numbers.** LibreCAD displayed “Arial” inside the labels on a cutting plan. On a separate electrical drawing, Cyrillic letters appeared as diamonds on our system.",
     ],
   },
@@ -52,43 +52,43 @@ export const librecad: AppGuide = {
   body: "**Layers and snaps feel familiar, but the shortcuts change.** You can still enter a point relative to the last one with @.",
   result:
     "Type “tm” to trim a line. The familiar “tr” starts a circle instead.\n\nIn the Layer Tree, hide the furniture to see the floor plan or lock a section to select what’s underneath it.",
-  snag: "Snap to both endpoints before adding a dimension. Placing it by eye made our part look longer than it was.",
+  snag: "Snap to both endpoints before adding a dimension. A click past the end of a line can make a part look longer than it is.",
   comparison: "Features",
   tradeoff:
-    "**LibreCAD worked best when we could finish the job on one sheet.** We edited blocks, snapped dimensions to endpoints and filled rings without covering their holes.\n\nOur saved copies lost paper layouts, and LibreCAD has no tool for placing several scaled views on a sheet. Many of the missing rows are AutoCAD’s tools for 3D work, linked files and projects with many sheets.",
+    "**Need a floor plan and an enlarged detail on the same sheet?** LibreCAD has no tool for laying out views at different scales.",
   performance: autocadPerformance.summary,
   compatibility: {
     heading: "Opening and returning AutoCAD drawings",
     table: {
       rowLabel: "Test",
       takeaway:
-        "**A DXF can come back with different units** even when the drawing looks right in AutoCAD.",
+        "**Keep the original** until your client checks the units, labels and sheet tabs in AutoCAD.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Opening five DWGs",
           cells: [
             { status: "missing", text: "0 of 5 opened" },
-            "**None of our five DWGs opened** in LibreCAD’s basic importer, including both older R14 drawings.",
+            "**Even older DWGs can fail to open.** Ask for a DXF copy.",
           ],
         },
         {
           app: "AutoCAD round trip (18 DXFs, 2 DWGs)",
           cells: [
             { status: "partial", text: "0 of 20 exact copies" },
-            "**Three drawings that looked right changed units**, and four copies lost page tabs. All 18 copies gained unused line types, and AutoCAD couldn’t open one.",
+            "**Units can change and sheet tabs can disappear.** AutoCAD couldn’t open one copy.",
           ],
         },
         {
           app: "Multi-sheet drawing reopened",
           cells: [
             { status: "partial", text: "Sheets can be lost" },
-            "**Both named sheets disappeared.** LibreCAD kept the floor plan but replaced the sheets with one empty layout.",
+            "**A floor plan can survive without its sheets.** Two named sheets came back as one empty layout.",
           ],
         },
       ],
     },
-    body: "**LibreCAD warned us that DWG support is incomplete.** Our DXF copies could also lose sheet tabs or change units.",
+    body: "**Why did no drawing pass?** Even an unused line type counts as a change. LibreCAD added them to every DXF it saved.",
     evidence: {
       label: "LibreCAD’s advice on exchanging drawings",
       href: "https://dokuwiki.librecad.org/doku.php/usage:faq",
@@ -118,7 +118,7 @@ export const librecad: AppGuide = {
       kind: "images",
       id: "stretch-dimensions",
       heading: "Will a part keep its shape if I stretch it?",
-      body: "**Stretching distorted our part even though the dimension updated.** With the dimension points included, the measurement changed from 37 to 47, but square shoulders turned into slopes.\n\nInclude the dimension’s reference point when you stretch a drawing. We stretched two identical rectangles from 100 mm to 120 mm. The label stayed at 100 mm on the copy where we left the right reference point out of the selection. On the other copy, we included it and the label changed to 120 mm. Both labels stayed that way after we reopened the files.",
+      body: "**Check the shape and the dimension separately.** Here the dimension correctly changes from 37 to 47, but the square shoulders turn into slopes.\n\nA rectangle can also be 120 mm wide and still say 100 mm. When selecting the corners to move, include the dimension’s reference point on that side.",
       images: [
         {
           label: "LibreCAD, before stretching",
@@ -139,7 +139,7 @@ export const librecad: AppGuide = {
       blocks: [
         {
           text: [
-            "**Window Zoom takes you straight to the detail you box in.** Here it makes the kitchen island’s 2,410 mm width easy to read. Auto Zoom brings the whole studio back into view.",
+            "**Window Zoom takes you straight to the detail you box in.** Auto Zoom brings the whole studio back into view.",
           ],
         },
       ],
@@ -149,7 +149,7 @@ export const librecad: AppGuide = {
       kind: "images",
       id: "print-a-plan",
       heading: "Can I export a floor plan to scale?",
-      body: "For a single sheet, yes. With the right drawing units, **our 1:50 PDF matched the expected length to the nearest millimeter.**\n\nA mix-up between meters and millimeters can still look convincing in the preview. We measured the PDF only, not a paper print.",
+      body: "**Check the drawing units before setting the scale.** A mix-up between meters and millimeters can look convincing in the preview. Measure a known length in the PDF and again on paper if you print it.",
       images: [
         {
           label: "LibreCAD, A3 print preview",
@@ -167,7 +167,7 @@ export const librecad: AppGuide = {
       kind: "images",
       id: "part-labels",
       heading: "Will the labels on a cutting plan stay readable?",
-      body: "**A label can look wrong even when the text is intact.** We saw font instructions in the labels on a cutting plan and diamonds in place of some Cyrillic letters.",
+      body: "**A label can look wrong even when the text is intact.** Here “Arial” is the font name. It doesn’t belong in the part code.",
       images: [
         {
           label: "LibreCAD, labels on cutting sheets",
@@ -180,10 +180,10 @@ export const librecad: AppGuide = {
   ],
   takeaway:
     "**We’d use LibreCAD to mark up a DXF floor plan or draw a part for a single sheet.** You can work by coordinates, keep symbols consistent and export a PDF to scale.\n\nIts Features grade is low because we compare it with AutoCAD’s professional tools, including 3D modeling and sheet sets. If you only need simple 2D drawings, you can do without many of them.\n\n**We’d keep AutoCAD if the contract calls for DWG or a set of editable layouts.** Entire sheets can come back empty.",
-  feedback: "We tested LibreCAD 2.2.1.6 on Linux (Debian 13.7).",
+  feedback: "LibreCAD 2.2.1.6 · Linux (Debian 13.7)",
   method: [
     [
-      "One section measured 111 by eye and 110 with endpoint snapping. On the stepped part, the dimension changed from 37 to 47. In a separate check in LibreCAD 2.2.1.6 on Ubuntu 24.04.5, we placed the dimension’s reference points 5 mm above the rectangle’s top corners. We selected both right corners each time and moved them 20 mm to the right. The height stayed at 50 mm. This check didn’t affect the grades.",
+      "One section measured 111 by eye and 110 with endpoint snapping. On the stepped part, the dimension changed from 37 to 47. In a separate check in LibreCAD 2.2.1.6 on Ubuntu 24.04.5, we placed the dimension’s reference points 5 mm above the rectangle’s top corners. We selected both right corners each time and moved them 20 mm to the right. The height stayed at 50 mm. This check didn’t affect the grades. After reopening, the two 120 mm rectangles read 100 mm without the right reference point in the selection and 120 mm with it.",
     ],
     [
       "After we forced LibreCAD to close, the autosaved file still contained the last circle we drew.",

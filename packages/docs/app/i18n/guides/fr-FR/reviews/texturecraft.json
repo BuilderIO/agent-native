@@ -13,8 +13,8 @@
       "t": "Une alternative gratuite et open source à Substance 3D Painter"
     },
     "rev:texturecraft:reason": {
-      "h": "ec53f7a9a47a",
-      "t": "TextureCraft place les outils nécessaires pour peindre un nouvel objet dans des endroits familiers. **Les projets qui doivent conserver leurs calques Painter d’origine restent dans Painter.**"
+      "h": "2b9651fc6a8f",
+      "t": "TextureCraft est gratuit et place vos calques exactement là où vous les attendriez dans Painter. Pouvez-vous **reprendre où vous vous étiez arrêté** sur un modèle à moitié peint ?"
     },
     "rev:texturecraft:headline": {
       "h": "f276cd696e68",
@@ -48,13 +48,17 @@
       "h": "be52d520875c",
       "t": "Nous avons vérifié les mêmes 16 fonctionnalités pour Painter et TextureCraft."
     },
+    "rev:texturecraft:gradeNote": {
+      "h": "6a604cacf1d7",
+      "t": "La note globale de TextureCraft est juste au-dessus du seuil du C."
+    },
     "rev:texturecraft:desc": {
       "h": "309897ed5dec",
       "t": "TextureCraft est une application gratuite et open source pour peindre des modèles 3D. Son interface reprend celle de Painter : les matériaux à gauche, votre modèle au centre et les calques à droite. Elle ne peut pas lire les fichiers SPP, donc les projets Painter partagés restent dans Painter."
     },
     "rev:texturecraft:v.intro": {
-      "h": "d76186bcd725",
-      "t": "**TextureCraft** accepte les textures exportées depuis Painter. Pour retoucher les calques d’origine, il vous faudra toujours Painter."
+      "h": "0864d60d78bd",
+      "t": "Essayez **TextureCraft** pour un nouvel accessoire. Gardez Painter si vous devez modifier les calques ou masques d’un projet existant."
     },
     "rev:texturecraft:v.good[0]": {
       "h": "b3e6ff7d76fc",
@@ -65,8 +69,8 @@
       "t": "**Vous pouvez construire une finition sans pinceau.** Empilez des calques de remplissage, des masques et l'usure des arêtes pour combiner cuir, métal et verre sur un même modèle."
     },
     "rev:texturecraft:v.good[2]": {
-      "h": "692ef45ae19b",
-      "t": "**Essayez-la d’abord dans un navigateur.** C’est l’édition installée par Get, et les applications de bureau séparées sont également gratuites."
+      "h": "39fee16787fb",
+      "t": "**Essayez-le d’abord dans un navigateur.** C’est l’édition installée ici, et les applications de bureau séparées sont également gratuites."
     },
     "rev:texturecraft:v.bad[0]": {
       "h": "fae53cf9af98",
@@ -105,8 +109,8 @@
       "t": "Appareil photo en gris dans le mode de cuisson de TextureCraft, avec une liste de cartes à cuire à gauche"
     },
     "rev:texturecraft:perf": {
-      "h": "40e07e95b080",
-      "t": "Cette note concerne la version web de TextureCraft, qui est celle installée par Get. Elle était bien plus lente que l’application Mac de l’éditeur sur le même Mac. Pour les tâches lourdes, utilisez l’application Mac de l’éditeur. C’est celle que nous avons chronométrée face à Substance Painter."
+      "h": "d820d589e037",
+      "t": "Pour les tâches lourdes sur Mac, **téléchargez l’application Mac propre de TextureCraft**. La création d’un projet et l’exportation ont pris environ dix fois plus de temps dans l’édition web installée ici, et le précalcul a aussi été plus lent. Cette note concerne l’édition web. Nous avons utilisé l’application Mac pour la comparaison avec Painter."
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",
@@ -121,8 +125,8 @@
       "t": "Nous avons vérifié la solution de contournement pour OBJ avec TextureCraft 0.7.3 sur Mac. Ses notes de version décrivent aussi l’ajout de la prise en charge de la pression du stylet sur Mac et Linux, ainsi que la suppression d’un contrôle mémoire après des problèmes de démarrage signalés sur Windows 11 avec les versions 0.7.0 à 0.7.2."
     },
     "rev:texturecraft:method[3][0]": {
-      "h": "de84388b8ce4",
-      "t": "TextureCraft propose des applications de bureau pour Windows, Mac et Linux. Get installe l’édition web de 0.7.3."
+      "h": "1f6f1086b84c",
+      "t": "TextureCraft propose des applications de bureau pour Windows, Mac et Linux. La version installée ici est l’édition web."
     },
     "rev:texturecraft:method[4][0]": {
       "h": "4bf5e47f4a84",
@@ -141,8 +145,8 @@
       "t": "Il a rejeté les 12. Nous n’avons pas répété ce test dans l’édition web."
     },
     "rev:texturecraft:method[8][0]": {
-      "h": "5ed7b232e02d",
-      "t": "Nous avons chronométré TextureCraft 0.7.4 face à Substance 3D Painter 12.2.1 sur un Mac. Un test Linux distinct avec une carte graphique NVIDIA L4 l’a comparé à ArmorPaint 1.1 et Material Maker 1.8."
+      "h": "8f70bb63d3f6",
+      "t": "Nous avons chronométré TextureCraft 0.7.4 face à Substance 3D Painter 12.2.1 sur un Mac. Un test Linux distinct avec une carte graphique NVIDIA L4 a comparé sa version web à ArmorPaint 1.1 et Material Maker 1.8."
     },
     "rev:texturecraft:method[9][0]": {
       "h": "c14723ffe982",
@@ -217,8 +221,8 @@
       "t": "Pas de lecteur SPP"
     },
     "rev:texturecraft:compat.table.row[0].c[1]": {
-      "h": "76cd9c25ff23",
-      "t": "**Les 12 projets Painter ont tous été rejetés**, et la feuille de route de TextureCraft indique qu'il n'a aucun lecteur SPP."
+      "h": "cba54a4e711a",
+      "t": "L’outil en ligne de commande de TextureCraft a rejeté tous les projets Painter essayés sous Linux. Nous n’avons pas testé les fichiers SPP dans l’édition web."
     },
     "rev:texturecraft:compat.table.row[1].c[0]": {
       "h": "7a312ff52de6",
@@ -257,8 +261,8 @@
       "t": "Puis-je peindre à la main sur le modèle ?"
     },
     "rev:texturecraft:story:painting-by-hand.body": {
-      "h": "8d4f7e8152d0",
-      "t": "**Bien pour placer des marques sur la texture plane, même si nous n'avons pas testé une tablette graphique.** Vous pouvez peindre sur la texture plane et voir où le trait arrive sur le modèle. Cela fonctionne aussi dans l’autre sens. Ce trait sur une sphère apparaît sur sa texture plane.\n\nUne marque que nous avons peinte sur la texture plane s'est reportée sur les cartes de couleur et de rugosité exportées. TextureCraft décrit aussi la peinture directe à travers les coutures sur le modèle sans marquer le dos.\n\n**La prise en charge du stylet est plus récente que celle de Painter.** Les notes de version de TextureCraft décrivent une prise en charge de la pression sur Mac et Linux, mais son guide l'exclut dans les navigateurs de bureau.\n\nUne personne dit qu'il est difficile de changer la taille de la brosse avec un stylet sans changer aussi la dureté. Adobe documente la pression pour la taille et le débit dans Painter.\n\nNous n'avons pas testé de tablette dans aucune des deux applications."
+      "h": "ca46137b51ad",
+      "t": "**Peignez sur l’une ou l’autre vue.** Sur Mac, vous voyez où un trait sur la texture plane arrive sur le modèle, et inversement. Une marque peinte sur la texture plane est aussi apparue dans les maps exportées de couleur et de rugosité. TextureCraft indique que vous pouvez peindre à travers les coutures sur le modèle sans marquer le dos.\n\n**Besoin de la pression du stylet ?** TextureCraft mentionne une prise en charge dans ses applications Mac et Linux et l’exclut dans les navigateurs de bureau. Un utilisateur de stylet a trouvé difficile de régler la taille de la brosse sans changer la dureté. Adobe documente la pression pour la taille et le débit dans Painter. Nous n’avons testé de tablette dans aucune des deux applications."
     },
     "rev:texturecraft:story:game-textures.heading": {
       "h": "41bedfd6f5cf",
@@ -293,8 +297,8 @@
       "t": "Vais-je perdre mon travail si TextureCraft plante ?"
     },
     "rev:texturecraft:qa[1][1]": {
-      "h": "b79823352f52",
-      "t": "**La récupération après plantage n'est pas vérifiée ici.** Les options de récupération décrites dans les notes de version 0.7.4 sont plus récentes que l'édition que Get installe, et nous ne les avons pas testées."
+      "h": "f9cea8f3af75",
+      "t": "**La récupération après plantage n’est pas vérifiée ici.** Les notes de version les plus récentes de TextureCraft décrivent des options de récupération plus récentes que la version installée ici, et nous ne les avons pas testées."
     },
     "rev:texturecraft:qa[1][2]": {
       "h": "66c7115e5999",
@@ -365,8 +369,8 @@
       "t": "Hacker News, 21 septembre 2022"
     },
     "rev:texturecraft:note:painter-projects": {
-      "h": "d1b838a2e1d6",
-      "t": "La feuille de route de TextureCraft pour la version 0.6.1 indique qu’elle ne dispose pas de lecteur pour les fichiers .spp de Painter."
+      "h": "9c6b0376b794",
+      "t": "Gardez Painter si vous devez rouvrir un fichier .spp. La feuille de route de TextureCraft indique qu’elle ne peut pas lire les projets Painter."
     },
     "rev:texturecraft:note:studio-color": {
       "h": "77641f7e8ca7",

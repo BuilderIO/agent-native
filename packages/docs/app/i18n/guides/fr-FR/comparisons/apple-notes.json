@@ -113,8 +113,8 @@
       "t": "Puis-je importer mes Apple Notes dans AFFiNE ?"
     },
     "alt:apple-notes:app:affine.rev.qa[0].a": {
-      "h": "f5189992bf28",
-      "t": "**Aucune de nos notes n’est passée intacte dans les deux sens.** Vous pouvez enregistrer les notes une par une en Markdown sur Mac.\n\nDans un cas, AFFiNE n’a créé aucun document."
+      "h": "e3869f14be42",
+      "t": "**Ne comptez pas sur un transfert propre.** Aucune des notes testées n’est arrivée intacte, et AFFiNE en a complètement ignoré une. Vous pouvez exporter les notes une par une depuis Apple Notes sur Mac, conservez donc les originaux."
     },
     "alt:apple-notes:app:affine.rev.qa[0].sources[0]": {
       "h": "416bf2a34dfe",
@@ -237,8 +237,8 @@
       "t": "Puis-je lire mes notes Memos sur mon téléphone ?"
     },
     "alt:apple-notes:app:memos.rev.qa[1].a": {
-      "h": "1b171be50567",
-      "t": "**Uniquement si votre téléphone peut accéder à l’ordinateur qui exécute Memos.** Vous pouvez utiliser un navigateur tant que cet ordinateur est allumé, mais la version installée avec Get conserve les notes sur un seul Mac."
+      "h": "662295cda56d",
+      "t": "**Uniquement si votre téléphone peut accéder à l’ordinateur qui exécute Memos.** Vous pouvez utiliser un navigateur tant que cet ordinateur est allumé, mais la version que vous installez ici conserve les notes sur un seul Mac."
     },
     "alt:apple-notes:app:memos.rev.qa[1].sources[0]": {
       "h": "49c271078dc4",
@@ -269,8 +269,8 @@
       "t": "Pouvez-vous apporter vos Apple Notes avec vous ?"
     },
     "alt:apple-notes:compat.body": {
-      "h": "da89ac314d3c",
-      "t": "**Nos copies déplacées ont perdu du texte, des listes ou des images.** Les originaux dans Apple Notes restent tels quels."
+      "h": "887da5f81542",
+      "t": "**Les copies exportées peuvent perdre la mise en forme, des listes ou des images.** Vos originaux dans Apple Notes restent intacts."
     },
     "alt:apple-notes:compat.evidence": {
       "h": "5153565476aa",
@@ -297,12 +297,12 @@
       "t": "Une note à la fois"
     },
     "alt:apple-notes:compat.table.row[0].c[1]": {
-      "h": "6e1eb5dfc81b",
-      "t": "Notes 0 sur 20 réussies"
+      "h": "b7362c9fb2aa",
+      "t": "Aucune n’est arrivée intacte"
     },
     "alt:apple-notes:compat.table.row[0].c[2]": {
-      "h": "57132f2fea2a",
-      "t": "Aucune des 20 notes testées n’a été importée correctement et **AFFiNE n’a créé aucun document pour l’une d’elles**."
+      "h": "f72f2d3f8f8c",
+      "t": "**Ne comptez pas sur un transfert propre.** Aucune des notes testées n’est arrivée intacte, et AFFiNE en a complètement ignoré une."
     },
     "alt:apple-notes:compat.table.row[1].c[0]": {
       "h": "4674a8b5827f",
@@ -417,8 +417,8 @@
       "t": "Apple répertorie Notes pour iPhone et iPad. Memos s'ouvre dans le navigateur d'un téléphone et d'autres personnes créent des applications téléphoniques à cet effet."
     },
     "cmp:apple-notes:row:windows-linux.note": {
-      "h": "654d6e483b49",
-      "t": "Apple Notes : aucune application Windows ou Linux. Utilisez Notes sur iCloud.com dans un navigateur ; les modifications se synchronisent avec les appareils Apple."
+      "h": "c194eca6e6a4",
+      "t": "Apple Notes : aucune application Windows ou Linux. Utilisez Notes sur iCloud.com dans un navigateur, et les modifications se synchronisent avec les appareils Apple."
     },
     "cmp:apple-notes:row:no-server.note": {
       "h": "93f72fe21886",
@@ -561,8 +561,8 @@
       "t": "Ai-je besoin d’un serveur pour Memos ?"
     },
     "cmp:apple-notes:qa[4][1]": {
-      "h": "5a518045df26",
-      "t": "**Vous pouvez exécuter Memos sur votre propre ordinateur.** La version installée avec Get fonctionne sur un seul Mac, sans serveur à gérer.\n\nVérifiez le dossier Downloads après l’exportation, car le fichier ZIP peut ne pas s’y trouver."
+      "h": "4acb12fc44ea",
+      "t": "**Vous pouvez exécuter Memos sur votre propre ordinateur.** La version que vous installez ici fonctionne sur un seul Mac, sans serveur à gérer.\n\nVérifiez le dossier Downloads après l’exportation, car le fichier ZIP peut ne pas arriver."
     },
     "cmp:apple-notes:qa[4][2]": {
       "h": "4432453aa03f",
@@ -617,8 +617,8 @@
       "t": "Médiane de cinq passages, trois pour couper · Mac · 28 décembre 2026"
     },
     "cmp:apple-notes:add[0].summary": {
-      "h": "bf4993924965",
-      "t": "**Obsidian a collé et ouvert une très longue note le plus rapidement, et a obtenu le seul A ici.** Apple Notes l'a ouverte presque aussi vite, mais a pris plus de temps pour la coller. Memos a été plus lent qu'Obsidian pour les deux. Tous les trois ont coupé la note entière presque instantanément, tandis qu'AFFiNE a mis plusieurs minutes à la coller et encore plus longtemps à la couper.\n\nChaque note compare une application à la plus rapide dans le même test. Apple Notes obtient un score inférieur ici par rapport à notre autre test car Obsidian colle plus vite."
+      "h": "005353e869e3",
+      "t": "**Obsidian a collé et ouvert une très longue note le plus rapidement, et a obtenu le seul A ici.** Apple Notes l’a ouverte presque aussi vite, mais a pris plus de temps pour la coller. Memos a été plus lent qu’Obsidian pour les deux. Tous les trois ont coupé la note entière presque instantanément, tandis qu’AFFiNE a mis plusieurs minutes à la coller et encore plus longtemps à la couper.\n\nPourquoi Apple Notes a deux notes de vitesse ici : chaque note est évaluée par rapport à l’application la plus rapide dans ce test. Apple Notes obtient un B face à AFFiNE et Memos, et un C dans le test à quatre applications parce qu’Obsidian colle plus vite."
     },
     "cmp:apple-notes:add[0].method": {
       "h": "289fab2bea9b",

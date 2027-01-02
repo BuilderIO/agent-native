@@ -5,16 +5,16 @@
       "t": "Google-Termine in einer Desktop-App zu bearbeiten ist einfach. Was passiert mit deiner **Buchungsseite und den Zahlungen**?"
     },
     "alt:google-calendar:quickTake": {
-      "h": "89308bbf331c",
-      "t": "Bleib bei **Google Calendar** für bezahlte Buchungen in einem passenden Tarif.\n**Thunderbird** lässt dich Google-Termine auf dem Desktop bearbeiten.\n**Agent-Native Calendar** zeigt freie Zeiten kalenderübergreifend an."
+      "h": "055d9ccb6d29",
+      "t": "Nutzen Sie **Thunderbird**, um Google-Termine auf Ihrem Desktop zu bearbeiten.\nProbieren Sie **Agent-Native Calendar** für Mods aus. Nutzen Sie nur ein Google-Konto, in dem nichts Wichtiges steht. Unser Gast schickte eine Buchung ab, und es erschien kein Termin.\nBehalten Sie **Google Calendar** für Smartphone-Benachrichtigungen und Kundenbuchungen. Für Zahlungen benötigen Sie einen berechtigten Workspace-Tarif."
     },
     "alt:google-calendar:overview": {
-      "h": "c0503cb92edf",
-      "t": "Thunderbird ist ein kostenloser Desktop-Kalender, der Ihre Google-Termine anzeigen kann. Sie brauchen kein neues Konto. Agent-Native Calendar funktioniert mit denselben Kalendern und lässt sich mit Mods anpassen.\n\nDie App ist noch in der Alpha-Phase. Probieren Sie sie deshalb mit einem Google-Konto aus, in dem nichts Wichtiges steht. Es gibt weniger Gründe, Google Kalender zu verlassen, wenn Kunden Termine bei Ihnen buchen, Sie für Termine Geld verlangen oder Ihre Planung hauptsächlich am Smartphone erledigen."
+      "h": "fd18f63ff813",
+      "t": "Sie können Desktop-Apps wechseln und Ihren gemeinsamen Kalender in Google behalten. Thunderbird lässt Sie diese Termine ohne neues Konto bearbeiten, aber sein Buchungsdienst erfordert eine separate Anmeldung.\n\nAgent-Native Calendar befindet sich noch in der Alpha-Phase. Sein optionales Mod Conflict Preview schlägt andere Zeiten vor, wenn Besprechungen sich überschneiden. Probieren Sie ihn mit einem Google-Konto aus, in dem nichts Wichtiges steht."
     },
     "alt:google-calendar:orig.intro": {
-      "h": "a7bc1c1e2104",
-      "t": "Viele nutzen Google Kalender, um ihre Termine zu Hause und bei der Arbeit zu teilen. Es gibt auch eine kostenlose Version."
+      "h": "5f1ab5c527f6",
+      "t": "Mit einem kostenlosen persönlichen Google-Konto können Sie Ihren Zeitplan teilen und eine Buchungsseite anbieten. Diese Seite prüft nur einen Kalender."
     },
     "alt:google-calendar:orig.slides[0].alt": {
       "h": "3f11da797e05",
@@ -29,8 +29,8 @@
       "t": "Dafür ist ein kostenpflichtiger Tarif erforderlich."
     },
     "alt:google-calendar:orig.rev.intro": {
-      "h": "5f27b72a1914",
-      "t": "Google Kalender zeigt mehrere Kalender übereinander an, zum Beispiel den Ihrer Familie neben Ihrem eigenen. So sehen Sie Terminkonflikte, bevor Sie etwas zusagen."
+      "h": "02b12bb2b37e",
+      "t": "Sie können Ihren Familienkalender neben Ihrem Arbeitskalender sehen und einen Konflikt erkennen. Damit Ihre **Buchungsseite** beide Kalender für Sie prüft, benötigen Sie einen berechtigten kostenpflichtigen Tarif."
     },
     "alt:google-calendar:orig.rev.good[0]": {
       "h": "df643e0796cf",
@@ -105,8 +105,8 @@
       "t": "Eine Arbeitswoche im Thunderbird-Kalender mit Terminen aus drei Kalendern in drei Farben"
     },
     "alt:google-calendar:app:thunderbird.rev.intro": {
-      "h": "21ce742ff5c0",
-      "t": "Der Thunderbird-Kalender bietet Tages-, Wochen- und Monatsansichten sowie eine daneben angezeigte Aufgabenliste. In diesem Test geht es um den integrierten Kalender.\n\nDer Desktop-Kalender von Thunderbird und der separate Buchungsdienst Appointment der Entwickler bieten unterschiedliche Funktionen."
+      "h": "2cb17a08e923",
+      "t": "Thunderbird zeigt eine Aufgabenliste neben Ihrem Kalender. Wenn Kunden selbst eine Zeit auswählen sollen, benötigen Sie einen separaten Dienst wie Thunderbird Appointment."
     },
     "alt:google-calendar:app:thunderbird.rev.good[0]": {
       "h": "c7c6c18c1fc1",
@@ -125,12 +125,12 @@
       "t": "**Keine Buchungsseite in der App.** Andere können Sie nicht direkt über Thunderbird buchen. Der separate Dienst Appointment der Entwickler bietet eine Buchungsseite. Er prüft aber nur einen Kalender und verlangt, dass Sie sich mit einem Thunderbird-Konto anmelden."
     },
     "alt:google-calendar:app:thunderbird.rev.bad[1]": {
-      "h": "08ef4f2f36b3",
-      "t": "**Keine Zahlungen, eigenen Fragen oder Erinnerungen für Gäste.** In Appointment haben wir keine Zahlungsoption gefunden. Bei der Buchung werden nur Name, E-Mail-Adresse, Zeitzone und Sprache abgefragt. Gäste erhalten eine E-Mail, wenn sie buchen, aber keine Erinnerung vor dem Termin."
+      "h": "93f680d71850",
+      "t": "**Keine eigenen Fragen und keine Zahlungen.** Appointment fragt nur nach Name, E-Mail-Adresse, Zeitzone und Sprache. Wir haben keine Zahlungsoption gefunden. Gäste erhalten E-Mails, wenn sie buchen oder sich eine Buchung ändert, aber wir haben keine Erinnerung vor der Besprechung gefunden."
     },
     "alt:google-calendar:app:thunderbird.rev.bad[2]": {
-      "h": "33127df7e66f",
-      "t": "**Die Smartphone-Apps bieten weniger.** Thunderbird hat eine Android-App, die iPhone-App ist noch in Entwicklung. Lassen Sie Google Kalender für Benachrichtigungen auf Ihrem Smartphone installiert."
+      "h": "566c5f2220a5",
+      "t": "**Behalten Sie Google Calendar für Smartphone-Benachrichtigungen.** Thunderbird hat eine Android-App. Seine iPhone-App befindet sich noch in Entwicklung."
     },
     "alt:google-calendar:app:thunderbird.rev.qa[0].q": {
       "h": "b21cc89b4581",
@@ -181,8 +181,8 @@
       "t": "Wir entwickeln Agent-Native Calendar. Hier geht es um die **neuere Web-App, getrennt von der Open-Source-Version**."
     },
     "alt:google-calendar:app:calendar.rev.good[0]": {
-      "h": "d7388aa5a584",
-      "t": "**Behalten Sie Ihren Google Kalender.** Änderungen, die Sie vornehmen, werden damit synchronisiert."
+      "h": "c742d1af8fad",
+      "t": "**Behalten Sie Ihre Google-Termine.** Sie erschienen in Agent-Native Calendar, ohne dass etwas verschoben wurde. Änderungen sollen eigentlich an Google zurückgeschickt werden, aber das haben wir nicht überprüft."
     },
     "alt:google-calendar:app:calendar.rev.good[1]": {
       "h": "05d13991af91",
@@ -193,8 +193,8 @@
       "t": "**Sehen Sie, wann Sie frei haben.** Die Buchungsseite ließ eine Zeit aus, die bereits belegt war."
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
-      "h": "be02bda77dd6",
-      "t": "**Prüfen Sie den Buchungslink, bevor Sie ihn teilen.** Auf der gehosteten Website schickte ein Gast das Formular ab und erhielt weder eine Bestätigung noch eine Fehlermeldung. Es erschien kein Termin."
+      "h": "9eda2a1489f5",
+      "t": "**Testen Sie Ihren Buchungslink**, bevor Sie ihn teilen. Auf der gehosteten Website erhielt unser Gast nach dem Absenden des Formulars weder Bestätigung noch Fehlermeldung. Es erschien kein Termin, und die Zeit blieb verfügbar."
     },
     "alt:google-calendar:app:calendar.rev.qa[0].q": {
       "h": "a0004c7e5575",
@@ -265,8 +265,8 @@
       "t": "**Probieren Sie zuerst Thunderbird aus**, wenn Sie einen kostenlosen Desktop-Kalender für Ihre Google-Termine suchen. Probieren Sie Agent-Native Calendar aus, wenn Sie sich für die Mods interessieren und ein Google-Konto ohne wichtige Inhalte haben. Bleiben Sie bei Google Calendar, wenn Kunden Termine mit Ihnen vereinbaren, Sie für Termine Geld verlangen oder Ihre Planung am Smartphone erledigen."
     },
     "cmp:google-calendar:method": {
-      "h": "53ba4a5a842a",
-      "t": "Die Angaben zu Google Calendar stammen aus den Hilfeseiten von Google. Diese Seite behandelt die neuere Web-App Agent-Native Calendar. Der Mod Focus Blocks stammt aus unserem veröffentlichten Screenshot. Funktionen, die wir nicht bestätigen konnten, haben wir als unbekannt markiert. Agent-Native Calendar importierte 12 veröffentlichte Kalenderdateien und zwei eigene ohne wiederkehrende Termine. Vier Dateien mit wiederkehrenden Terminen, die wir für einen Test erstellt hatten, konnte es nicht importieren und forderte uns auf, sie stattdessen in Google Calendar zu importieren. Wir entwickeln Agent-Native Calendar. Die Angaben zu Thunderbird beziehen sich auf den kostenlosen Desktop-Kalender in der aktuellen stabilen Version und basieren auf dem Code seiner Entwickler. Appointment wird nur als deren separater Buchungsdienst mit Anmeldung erwähnt. Für die Screenshots haben wir Thunderbird 153.9, die Langzeitversion, unter Linux mit erfundenen E-Mails und Terminen geöffnet. Wir haben kein Konto verbunden und die Funktionen nicht getestet.\n\nEin Gemini-Modell hat dabei geholfen, die Nutzerbewertungen auf dieser Seite zu sortieren. Google, der Entwickler des Modells, entwickelt auch Google Calendar.\n\nGoogle Calendar ist eine Marke von Google LLC. Dieser Leitfaden wird nicht von Google unterstützt und steht in keiner Weise mit Google in Verbindung."
+      "h": "37a439671b96",
+      "t": "Die Angaben zu Google Calendar stammen aus den Hilfeseiten von Google. Diese Seite behandelt die neuere Web-App Agent-Native Calendar. Der Mod Focus Blocks stammt aus unserem veröffentlichten Screenshot. Funktionen, die wir nicht bestätigen konnten, haben wir als unbekannt markiert. Agent-Native Calendar importierte 12 veröffentlichte Kalenderdateien und zwei eigene ohne wiederkehrende Termine. Vier Dateien mit wiederkehrenden Terminen, die wir für einen Test erstellt hatten, konnte es nicht importieren und forderte uns auf, sie stattdessen in Google Calendar zu importieren. Wir entwickeln Agent-Native Calendar. Die Quellenlinks zu unserer eigenen App führen zur gehosteten App, für die Sie sich anmelden müssen, oder zu einem Screenshot davon vom 30. Dezember 2026. Die Angaben zu Thunderbird beziehen sich auf den kostenlosen Desktop-Kalender in der aktuellen stabilen Version und basieren auf dem Code seiner Entwickler. Appointment wird nur als deren separater Buchungsdienst mit Anmeldung erwähnt. Für die Screenshots haben wir Thunderbird 153.9, die Langzeitversion, unter Linux mit erfundenen E-Mails und Terminen geöffnet. Wir haben kein Konto verbunden und die Funktionen nicht getestet.\n\nEin Gemini-Modell hat dabei geholfen, die Nutzerbewertungen auf dieser Seite zu sortieren. Google, der Entwickler des Modells, entwickelt auch Google Calendar.\n\nGoogle Calendar ist eine Marke von Google LLC. Dieser Leitfaden wird nicht von Google unterstützt und steht in keiner Weise mit Google in Verbindung."
     },
     "cmp:google-calendar:row:views.note": {
       "h": "8f4b346f3235",
@@ -281,12 +281,12 @@
       "t": "In den Smartphone-Apps von Google Calendar können Sie diese Kalender anzeigen und Termine darin hinzufügen. Am Computer können Sie einen Kalender nur über einen Link hinzufügen, und nur dann, wenn er öffentlich ist. In Agent-Native Calendar können Sie weitere Kalender über einen teilbaren Link hinzufügen, auch iCloud- und Outlook-Kalender. Thunderbird kann Kalender hinzufügen, die CalDAV, einen gängigen Kalenderstandard, verwenden, sowie Kalender, die per Link geteilt werden."
     },
     "cmp:google-calendar:row:google-events.note": {
-      "h": "95560c98fed7",
-      "t": "Agent-Native Calendar kann Änderungen mit Google Calendar synchronisieren. Thunderbird kann Ihre Google-Termine ohne Add-on anzeigen und ändern. Die Termine bleiben in Google Calendar."
+      "h": "20cac706e7c7",
+      "t": "Ihre Termine bleiben in Google Calendar. Thunderbird kann sie ohne Add-on anzeigen und bearbeiten. Agent-Native Calendar zeigte unsere ebenfalls. Änderungen sollen eigentlich an Google zurückgeschickt werden, aber das haben wir nicht überprüft."
     },
     "cmp:google-calendar:row:find-time.note": {
-      "h": "b436b3594674",
-      "t": "Google Calendar kann Zeitpläne vergleichen, die Gäste mit Ihnen teilen. Agent-Native Calendar findet passende Zeiten in den Kalendern, die Sie verbinden. Wenn Sie Personen einladen, zeigt Thunderbird die verfügbaren und belegten Zeiten mehrerer Personen in einem Raster an, sofern deren Kalender diese Informationen bereitstellt. So finden Sie einen Termin, der für alle passt."
+      "h": "90fefed4345e",
+      "t": "Google Calendar kann Zeitpläne vergleichen, die Gäste mit Ihnen teilen. Agent-Native Calendar findet passende Zeiten in mehreren Google-Kalendern eines Kontos. Wenn Sie Personen einladen, zeigt Thunderbird die verfügbaren und belegten Zeiten mehrerer Personen in einem Raster an, sofern deren Kalender diese Informationen bereitstellt. So finden Sie einen Termin, der für alle passt."
     },
     "cmp:google-calendar:row:search-events.note": {
       "h": "0a221692f129",
@@ -317,12 +317,12 @@
       "t": "Google bietet Fokuszeit in einigen Tarifen für Arbeit und Schule an, etwa Workspace Business Standard. Dabei kann Google Besprechungen für Sie ablehnen. Unser veröffentlichter Screenshot zeigt, wie der Mod Focus Blocks freie Zeitfenster in Agent-Native Calendar vorschlägt. Wir haben den Mod nicht ausprobiert. In Thunderbird haben wir keine Funktion gefunden, die Besprechungen während der Fokuszeit für Sie ablehnt."
     },
     "cmp:google-calendar:row:guest-reminders.note": {
-      "h": "a4d57bc35217",
-      "t": "Google verschickt diese Nachrichten in einigen Tarifen, etwa Google One Premium und Workspace Business Standard. Agent-Native Calendar sendet Buchenden Erinnerungen per E-Mail. Der Desktop-Kalender von Thunderbird hat keine Buchungsseite. Appointment sendet Gästen bei einer Buchung und bei Änderungen einer Buchung eine E-Mail. Eine Erinnerungs-E-Mail vor dem Termin haben wir in Appointment nicht gefunden."
+      "h": "bf40b053cc9f",
+      "t": "Google verschickt diese Nachrichten in einigen Tarifen, etwa Google One Premium und Workspace Business Standard. Agent-Native Calendar verschickt keine. Der Desktop-Kalender von Thunderbird hat keine Buchungsseite. Appointment sendet Gästen bei einer Buchung und bei Änderungen einer Buchung eine E-Mail. Eine Erinnerungs-E-Mail vor dem Termin haben wir in Appointment nicht gefunden."
     },
     "cmp:google-calendar:row:questions.note": {
-      "h": "a1290fd01aca",
-      "t": "Der Code von Agent-Native Calendar unterstützt eigene Buchungsfragen. Wir haben sie nicht live getestet. In Google Calendar fügen Sie Ihrer Buchungsseite Fragen hinzu. Workspace Frontline und Essentials enthalten keine Buchungsseite. Der Desktop-Kalender von Thunderbird hat keine Buchungsseite. Appointment fragt Buchende nur nach Name, E-Mail-Adresse, Zeitzone und Sprache, ohne Einstellung für eigene Fragen."
+      "h": "25ec668de353",
+      "t": "Agent-Native Calendar fügt eine Frage hinzu, wenn Sie seinen Agenten darum bitten, und die Buchungsseite zeigt sie an. Das Link-Formular hat dafür kein Feld. In Google Calendar fügen Sie Ihrer Buchungsseite Fragen hinzu. Workspace Frontline und Essentials enthalten keine Buchungsseite. Der Desktop-Kalender von Thunderbird hat keine Buchungsseite. Appointment fragt Buchende nur nach Name, E-Mail-Adresse, Zeitzone und Sprache, ohne Einstellung für eigene Fragen."
     },
     "cmp:google-calendar:row:payments.note": {
       "h": "cbec70e4f702",
@@ -373,8 +373,8 @@
       "t": "Werden meine Google Calendar-Termine übernommen?"
     },
     "cmp:google-calendar:qa[1][1]": {
-      "h": "20fc6d6a2370",
-      "t": "Sie können Google Calendar weiter nutzen. Agent-Native Calendar synchronisiert Änderungen damit."
+      "h": "bea6758c38be",
+      "t": "**Ihre Termine bleiben in Google Calendar.** Agent-Native Calendar zeigte unsere. Änderungen sollen eigentlich an Google zurückgeschickt werden, aber das haben wir nicht überprüft."
     },
     "cmp:google-calendar:qa[1][2]": {
       "h": "97649dff5065",
@@ -493,16 +493,16 @@
       "t": "Google Calendar zeigt fünf Termine in einer Woche, von der Studioplanung bis zum Wochenabschluss am Freitag"
     },
     "orig:google-calendar:perf.summary": {
-      "h": "f99a29f02346",
-      "t": "**Beide Kalender öffneten sich gleich schnell.** Thunderbird wechselte Monate und fand Termine in weniger als der Hälfte der Zeit, die Google Calendar benötigte."
+      "h": "d6005ad5d3af",
+      "t": "**Google Calendar öffnete sich online früher** als Thunderbird mit einem lokalen Kalender. Nach dem Öffnen brauchte Thunderbird etwa ein Drittel der Zeit, um durch Monate zu wechseln. Auch bei der Suche wirkte es schneller, seine Uhr begann jedoch später, weil es schon beim Tippen sucht."
     },
     "orig:google-calendar:perf.scope": {
-      "h": "ae5aef23fced",
-      "t": "Ein Mac · 27. Dezember 2026 · Fünf Starts, drei Runden Monatswechsel und fünf Runden Suchen"
+      "h": "24a00710f67c",
+      "t": "Ein Mac · 31. Dezember 2026 · Fünf Runden pro Aufgabe"
     },
     "orig:google-calendar:perf.method": {
-      "h": "027626b80620",
-      "t": "Wir nutzten Google Calendar online in Chrome und Thunderbird 162 mit einem lokalen Kalender auf demselben M5 Mac. Die Zeiten von Google enthalten die Netzwerkwartezeit. Wir beendeten beide Apps vor jedem Start vollständig. Wir fügten beiden Kalendern dieselben 420 fiktiven Termine für Dezember 2026 hinzu und maßen jeden Start, bis das Dezember-Raster und die Termine einsatzbereit waren. Wir prüften, ob wir nach jedem Start in den Januar wechseln konnten. Google benötigte 1.17 bis 1.71 Sekunden zum Öffnen. Der Unterschied zwischen den beiden mittleren Zeiten war kleiner als der Abstand zwischen den aufgezeichneten Frames.\n\nVor dem Hinzufügen der Dezember-Termine testeten wir fünf Monatswechsel und fünf Suchen mit denselben 5,000 Terminen in 2027. Wir addierten die Wartezeiten für jede Fünfergruppe. Drei Google-Suchen zeigten beim ersten Versuch keine Ergebnisse. Wir maßen die erfolgreichen Wiederholungen. Thunderbird führte alle 25 Suchen beim ersten Versuch erfolgreich aus."
+      "h": "873584398196",
+      "t": "Wir nutzten Google Calendar online in Chrome 159 und Thunderbird 162 mit einem lokalen Kalender auf demselben Mac (M2 Pro, 16 GB, macOS 26.5.2). Die Zeiten von Google enthalten die Netzwerkwartezeit. Beide Kalender enthielten dieselben 5.420 fiktiven Termine, davon 420 im Dezember 2026.\n\nWir führten fünf Runden pro Aufgabe durch. Wir maßen jeden Start, bis der gesamte Monat Dezember und seine Termine sichtbar waren. Nach allen zehn Starts prüften wir, ob der Wechsel in den Januar funktionierte. Ein Google-Start dauerte 7,33 Sekunden, und wir behielten ihn bei. Aufnahmen, die während eines Starts abbrachen, zählten wir nicht mit und machten Ersatzaufnahmen.\n\nIn jeder Runde addierten wir die Wartezeiten für fünf Monatswechsel und getrennt davon für fünf Suchen nach bekannten Terminen. Die Pausen zwischen den Aktionen ließen wir weg. Jede Wartezeit endete, sobald das vollständige Ergebnis angezeigt wurde. Ein Monatswechsel wurde ab dem Loslassen der Maustaste gemessen. Bei Google begann die Zeitmessung der Suche mit der Enter-Taste. Thunderbird filtert schon beim Tippen, daher begann seine Zeitmessung bei der Taste, die das vollständige Ergebnis anzeigte. Bei vier der fünf Suchen war das vor dem letzten Buchstaben.\n\nDie Internetverbindung des Mac wurde geteilt. Einige Runden mit Monatswechseln und Suchen haben wir wegen anderen Datenverkehrs auf der Verbindung ausgeschlossen. Die Summen einer dieser Runden hatten wir schon gesehen, bevor wir die Meldung über diesen Datenverkehr erhielten. Auch in einigen gewerteten Runden gab es anderen Datenverkehr. Zwei davon haben wir behalten, weil sie bereits ausgeschlossene Runden ersetzt hatten. Das haben wir während des Tests entschieden, es war keine vorab festgelegte Regel. Für zwei weitere gewertete Monats- und Suchrunden fehlt eine Messung des Datenverkehrs. Die gewerteten Runden haben wir behalten und können nicht ausschließen, dass dieser Datenverkehr sie beeinflusst hat. Außerdem haben wir Versuche wiederholt, bei denen der Mac zu stark ausgelastet war."
     },
     "orig:google-calendar:perf.limits": {
       "h": "154421208756",
@@ -513,16 +513,16 @@
       "t": "Wie wir beide Kalender und jede Runde gemessen haben"
     },
     "cmp:google-calendar:trial.scope": {
-      "h": "ae5aef23fced",
-      "t": "Ein Mac · 27. Dezember 2026 · Fünf Starts, drei Runden Monatswechsel und fünf Runden Suchen"
+      "h": "24a00710f67c",
+      "t": "Ein Mac · 31. Dezember 2026 · Fünf Runden pro Aufgabe"
     },
     "cmp:google-calendar:trial.summary": {
-      "h": "f99a29f02346",
-      "t": "**Beide Kalender öffneten sich gleich schnell.** Thunderbird wechselte Monate und fand Termine in weniger als der Hälfte der Zeit, die Google Calendar benötigte."
+      "h": "d6005ad5d3af",
+      "t": "**Google Calendar öffnete sich online früher** als Thunderbird mit einem lokalen Kalender. Nach dem Öffnen brauchte Thunderbird etwa ein Drittel der Zeit, um durch Monate zu wechseln. Auch bei der Suche wirkte es schneller, seine Uhr begann jedoch später, weil es schon beim Tippen sucht."
     },
     "cmp:google-calendar:trial.method": {
-      "h": "027626b80620",
-      "t": "Wir nutzten Google Calendar online in Chrome und Thunderbird 162 mit einem lokalen Kalender auf demselben M5 Mac. Die Zeiten von Google enthalten die Netzwerkwartezeit. Wir beendeten beide Apps vor jedem Start vollständig. Wir fügten beiden Kalendern dieselben 420 fiktiven Termine für Dezember 2026 hinzu und maßen jeden Start, bis das Dezember-Raster und die Termine einsatzbereit waren. Wir prüften, ob wir nach jedem Start in den Januar wechseln konnten. Google benötigte 1.17 bis 1.71 Sekunden zum Öffnen. Der Unterschied zwischen den beiden mittleren Zeiten war kleiner als der Abstand zwischen den aufgezeichneten Frames.\n\nVor dem Hinzufügen der Dezember-Termine testeten wir fünf Monatswechsel und fünf Suchen mit denselben 5,000 Terminen in 2027. Wir addierten die Wartezeiten für jede Fünfergruppe. Drei Google-Suchen zeigten beim ersten Versuch keine Ergebnisse. Wir maßen die erfolgreichen Wiederholungen. Thunderbird führte alle 25 Suchen beim ersten Versuch erfolgreich aus."
+      "h": "873584398196",
+      "t": "Wir nutzten Google Calendar online in Chrome 159 und Thunderbird 162 mit einem lokalen Kalender auf demselben Mac (M2 Pro, 16 GB, macOS 26.5.2). Die Zeiten von Google enthalten die Netzwerkwartezeit. Beide Kalender enthielten dieselben 5.420 fiktiven Termine, davon 420 im Dezember 2026.\n\nWir führten fünf Runden pro Aufgabe durch. Wir maßen jeden Start, bis der gesamte Monat Dezember und seine Termine sichtbar waren. Nach allen zehn Starts prüften wir, ob der Wechsel in den Januar funktionierte. Ein Google-Start dauerte 7,33 Sekunden, und wir behielten ihn bei. Aufnahmen, die während eines Starts abbrachen, zählten wir nicht mit und machten Ersatzaufnahmen.\n\nIn jeder Runde addierten wir die Wartezeiten für fünf Monatswechsel und getrennt davon für fünf Suchen nach bekannten Terminen. Die Pausen zwischen den Aktionen ließen wir weg. Jede Wartezeit endete, sobald das vollständige Ergebnis angezeigt wurde. Ein Monatswechsel wurde ab dem Loslassen der Maustaste gemessen. Bei Google begann die Zeitmessung der Suche mit der Enter-Taste. Thunderbird filtert schon beim Tippen, daher begann seine Zeitmessung bei der Taste, die das vollständige Ergebnis anzeigte. Bei vier der fünf Suchen war das vor dem letzten Buchstaben.\n\nDie Internetverbindung des Mac wurde geteilt. Einige Runden mit Monatswechseln und Suchen haben wir wegen anderen Datenverkehrs auf der Verbindung ausgeschlossen. Die Summen einer dieser Runden hatten wir schon gesehen, bevor wir die Meldung über diesen Datenverkehr erhielten. Auch in einigen gewerteten Runden gab es anderen Datenverkehr. Zwei davon haben wir behalten, weil sie bereits ausgeschlossene Runden ersetzt hatten. Das haben wir während des Tests entschieden, es war keine vorab festgelegte Regel. Für zwei weitere gewertete Monats- und Suchrunden fehlt eine Messung des Datenverkehrs. Die gewerteten Runden haben wir behalten und können nicht ausschließen, dass dieser Datenverkehr sie beeinflusst hat. Außerdem haben wir Versuche wiederholt, bei denen der Mac zu stark ausgelastet war."
     },
     "cmp:google-calendar:trial.gn[Thunderbird]": {
       "h": "154421208756",
@@ -533,24 +533,24 @@
       "t": "Einen Monat öffnen, zwischen Monaten navigieren und Termine finden"
     },
     "cmp:google-calendar:add[0].summary": {
-      "h": "5c44e29ea095",
-      "t": "Agent-Native Calendar lief lokal. Die Zeiten von Google Calendar enthalten die Internetverbindung."
+      "h": "34f47b67c369",
+      "t": "**Google Calendar fand fünf bekannte Termine früher als Agent-Native Calendar, unsere eigene App.** Beide öffneten einen Monat etwa gleich schnell, und Google wechselte etwas früher durch die Monate. Das B unserer gehosteten App beruht auf einer Entscheidung, die wir getroffen haben, nachdem wir die Ergebnisse gesehen hatten: Wir warteten nicht auf Hervorhebungseffekte bei bereits angezeigten Terminen. Wartet man auf sie, erhalten beide Apps ein A."
     },
     "cmp:google-calendar:add[0].method": {
-      "h": "fcf1764b3148",
-      "t": "Wir wechselten uns ab, wer zuerst loslegte, auf einem Mac, auf dem bereits dieselben 5,000 erfundenen Termine geladen waren. Wir öffneten eine neue Seite und warteten, bis der gesamte Monat erschien. Wir addierten die Wartezeiten für fünf Wechsel von Juni bis Oktober 2027 und, getrennt davon, fünf Suchen nach bekannten Terminen. Die Pausen zwischen den Aktionen ließen wir unberücksichtigt. Wir testeten die lokale Version von Agent-Native Calendar, sodass diese Ergebnisse nichts darüber aussagen, wie schnell die gehostete Version ist.\n\nWir haben keine Importe gestoppt. Google Calendar importierte bei zwei Versuchen keinerlei Termine aus einer einzelnen Datei mit 5,000 Terminen. Eine Datei mit 1,000 funktionierte. Wir luden den vollständigen Datensatz in 20 Dateien mit je 250 Terminen."
+      "h": "24f2769ed869",
+      "t": "Wir nutzten Google Calendar und unsere gehostete App Agent-Native Calendar in Chrome 159 auf demselben MacBook (M2 Pro, 16 GB, macOS 26.5.2), mit demselben Fenster und demselben Testkonto. Agent-Native Calendar zeigte den verbundenen Google-Kalender an, sodass beide dieselben erfundenen Termine lasen: 5.000 in den gemessenen Monaten und 420 weitere im Dezember 2026. Die Verbindung maßen wir nach dem Durchlauf: 317 Mbps im Upload und 438 im Download. Wir führten fünf Runden durch und wechselten ab, welche App zuerst an der Reihe war. Jeden Kalender öffneten wir, indem wir in einem neuen Tab eine eingefügte Adresse mit der Return-Taste bestätigten, und maßen die Zeit, bis der Mai 2027 erschien. Wir addierten die Wartezeiten für fünf Monatswechsel, von Juni bis Oktober, jeweils ab dem Loslassen des Klicks, und getrennt davon für fünf Suchen. Wir nutzten in jeder Runde dieselben Suchwörter, daher konnte jede der beiden Apps frühere Antworten wiederverwendet haben.\n\nBei Google begann die Zeitmessung der Suche mit der Return-Taste, nachdem wir die Wörter eingetippt und 1,5 Sekunden pausiert hatten. Agent-Native Calendar zeigt Ergebnisse schon beim Tippen, daher begann seine Zeitmessung bei der letzten Taste. Jede Wartezeit endete, sobald das vollständige Ergebnis zu sehen war, ohne auf Hervorhebungseffekte bei bereits angezeigten Terminen zu warten, etwa den Ring, den Google um das Datum eines bereits lesbaren Ergebnisses animiert. Unsere schriftliche Regel enthielt diese Ausnahme nicht. Wir fügten sie hinzu, nachdem wir die Ergebnisse beider Apps gesehen hatten, passend zu unserem Thunderbird-Test. Warteten wir, bis sich auf dem Bildschirm nichts mehr änderte, lag Googles mittlere Suchgesamtzeit bei 4,28 Sekunden statt 1,57, und beide Apps erreichen 100 Punkte, ein A.\n\nAlle 30 Aufgaben funktionierten beim ersten Versuch. Ein KI-Leser, der weder Punkte noch App-Bezeichnungen sah, obwohl die Apps auf dem Bildschirm erkennbar sind, stimmte beim strengen Ende aller 110 Wartezeiten zu. Ein Öffnen von Google dauerte 0,14 Sekunden, weil Chrome die Seite vorab geladen hatte; an der mittleren Zeit ändert das nichts. Unser Test vom 27. Dezember maß eine lokale Kopie von Agent-Native Calendar mit importierten Terminen, vergleichen Sie diese Zeiten also nicht."
     },
     "cmp:google-calendar:add[0].gn[Google Calendar]": {
-      "h": "73a623512358",
-      "t": "Auf demselben Mac lief Google Calendar online und Agent-Native Calendar lokal. Die gehostete Version von Agent-Native Calendar haben wir nicht getestet."
+      "h": "2fb1b1ac76c1",
+      "t": "Wir entwickeln Agent-Native Calendar. Dieser Test nutzte unsere gehostete App mit einem verbundenen Google-Kalender. Ihr B hängt davon ab, dass wir Hervorhebungseffekte bei bereits angezeigten Terminen ausgelassen haben, was wir entschieden, nachdem wir die Ergebnisse gesehen hatten. Zählt man diese Effekte mit, erhalten Agent-Native Calendar und Google Calendar beide ein A. Die Haupttabelle bewertet Google Calendar gegen Thunderbird. In diesem Test begann Googles Zeitmessung der Suche mit der Return-Taste, die von Agent-Native Calendar hingegen bei der letzten Taste."
     },
     "cmp:google-calendar:add[0].scope": {
-      "h": "77bb340d2881",
-      "t": "Drei Runden pro Durchgang · 27. Dezember 2026"
+      "h": "153c5d0c9487",
+      "t": "Fünf Runden pro Aufgabe · Ein Mac · 31. Dezember 2026"
     },
     "cmp:google-calendar:add[0].gn[Agent-Native Calendar]": {
-      "h": "73a623512358",
-      "t": "Auf demselben Mac lief Google Calendar online und Agent-Native Calendar lokal. Die gehostete Version von Agent-Native Calendar haben wir nicht getestet."
+      "h": "2fb1b1ac76c1",
+      "t": "Wir entwickeln Agent-Native Calendar. Dieser Test nutzte unsere gehostete App mit einem verbundenen Google-Kalender. Ihr B hängt davon ab, dass wir Hervorhebungseffekte bei bereits angezeigten Terminen ausgelassen haben, was wir entschieden, nachdem wir die Ergebnisse gesehen hatten. Zählt man diese Effekte mit, erhalten Agent-Native Calendar und Google Calendar beide ein A. Die Haupttabelle bewertet Google Calendar gegen Thunderbird. In diesem Test begann Googles Zeitmessung der Suche mit der Return-Taste, die von Agent-Native Calendar hingegen bei der letzten Taste."
     },
     "cmp:google-calendar:trial.gn[Google Calendar]": {
       "h": "a558a95ac44e",
@@ -565,8 +565,8 @@
       "t": "Drei Durchgänge pro Aufgabe · Ein Mac · 27. Dezember 2026"
     },
     "cmp:google-calendar:add[1].summary": {
-      "h": "5d4bee2cf38e",
-      "t": "**Agent-Native Calendar hat einen vollständigen Kalender deutlich schneller importiert als Thunderbird.** Auf demselben Mac wechselte Thunderbird schneller zur Monatsansicht."
+      "h": "3729740be58e",
+      "t": "**Große Importe dauerten in Thunderbird deutlich länger** als in unserer lokalen Kopie von Agent-Native Calendar. Im Alltag wechselte Thunderbird schneller zur Monatsansicht, und bei der Suche konnten wir beide nicht unterscheiden."
     },
     "cmp:google-calendar:add[1].method": {
       "h": "36394a533f41",
@@ -577,16 +577,16 @@
       "t": "Wir haben Agent-Native Calendar lokal auf demselben Mac wie Thunderbird ausgeführt. Google Calendar und die gehostete Edition waren nicht in diesem Test enthalten."
     },
     "cmp:google-calendar:add[1].gn[Thunderbird]": {
-      "h": "36b8afe0db88",
-      "t": "Wir haben den Kalender von Thunderbird gegen Agent-Native Calendar zeitgemessen. Seine Ergebnisse zur E-Mail stammen aus einem anderen Test."
+      "h": "d0066e331364",
+      "t": "Ein großer lokaler Import drückte hier die Kalendernote von Thunderbird. Die E-Mail hat ihre eigene Note."
     },
     "alt:google-calendar:app:calendar.rev.bad[1]": {
       "h": "3abc55b7e469",
       "t": "**Keine Zahlungen, Aufgabenliste oder Handy-App.** Behalten Sie Google Calendar dafür."
     },
     "alt:google-calendar:app:calendar.rev.bad[2]": {
-      "h": "d7ad789d8f94",
-      "t": "**Wiederkehrende Termine werden aus Dateien nicht importiert.** Alle vier von uns getesteten wurden abgelehnt."
+      "h": "e37fa9c30bd0",
+      "t": "**Nutzen Sie Google Calendar für wiederkehrende .ics-Importe.** Agent-Native Calendar lehnte jede Datei mit wiederkehrenden Terminen ab, die wir ausprobiert haben."
     }
   }
 }

@@ -280,6 +280,17 @@ export function GradeTable({
               : [],
         ),
       );
+  // A shared note opens with the names of the apps it covers.
+  const fileLine = (text: string) => {
+    const at = text.indexOf(": ");
+    const note = text.slice(at + 2);
+    if (translate(text) !== text || at < 0 || translate(note) === note)
+      return translate(text);
+    const names = new Intl.ListFormat(locale).format(
+      text.slice(0, at).split(/, | and /),
+    );
+    return names + ": " + translate(note);
+  };
   const everyNote = [
     // In English, the notes by grade already say it.
     ...(english
@@ -289,7 +300,7 @@ export function GradeTable({
             ? [t("grades.nativeNote", { app: name })]
             : [],
         )),
-    ...(notice ? [notice] : []),
+    ...(notice ? notice.split("\n\n") : []),
     ...products.flatMap(({ name, cells }) =>
       cells.flatMap((item, i) => {
         if (shown[i + 1] && item.value != null && item.fileResult?.importChecks)
@@ -314,11 +325,13 @@ export function GradeTable({
     ...ranges,
     ...(localizedCoverage && !english
       ? [
-          ...details.map(({ label, sentence }) => label + ": " + sentence),
-          ...files,
-        ].map(translate)
+          ...details.map(({ label, sentence }) =>
+            translate(label + ": " + sentence),
+          ),
+          ...files.map(fileLine),
+        ]
       : []),
-    ...notes,
+    ...notes.map(translate),
   ];
   return (
     <div>

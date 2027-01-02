@@ -73,7 +73,7 @@ export const relatedFeatures: Partial<
   photoshop: {
     "open-psd": [
       "partial",
-      "Compositor 2.1.1 opened 23 of our 26 sample files and turned down the three 32-bit ones. It skipped some color adjustments and showed others differently.",
+      "Compositor opens most PSDs, but not 32-bit ones. In our files it skipped some color adjustments and showed others differently.",
       "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/psd-import/mac-apps/README.md",
     ],
     masks: [

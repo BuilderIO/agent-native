@@ -1,4 +1,11 @@
 {
+  "groups": {
+    "agents": "AI 程式設計",
+    "editors": "終端機和程式碼編輯器",
+    "files": "PDF、照片和設計檔案",
+    "diagrams": "圖表和筆記",
+    "media": "音訊和視訊"
+  },
   "editPsd": {
     "title": "如何在沒有 Photoshop 的情況下開啟 PSD 檔案",
     "description": "在 Mac 上或瀏覽器中檢視 PSD 檔案。若要修改文字，請在 PhotoCraft 中找到可編輯的圖層，替換文字，再儲存一份保留圖層的拷貝。",
@@ -39,7 +46,7 @@
     "fallback": "@notice Mac 正在尋找 PDF 預覽。檔案裡可能仍有 Illustrator 圖稿。即使 Quick Look 和 Preview 只顯示警告，@editor 還是能開啟下方的海報。",
     "check": "1. 確認 Mac 能顯示哪些內容",
     "zoom": "若要放大檢視，請在 Finder 中以滑鼠右鍵按一下檔案，選擇 @preview。如果仍出現相同的提示，更改副檔名也沒有用。若只想快速校對，可以請設計師提供 PDF。想自己開啟原始檔，請試試下方的編輯器。",
-    "compare": "這兩個檔案的設計相同。儲存時，我們為其中一個開啟了 PDF 相容性，另一個則關閉了這個選項。",
+    "compare": "兩個檔案包含同樣的圖稿。只有開啟 PDF 相容性儲存的那一份能在快速檢視中顯示海報。",
     "withPreview": "有 PDF 預覽",
     "posterAlt": "Harbor Light 咖啡海報",
     "downloadWith": "下載含 PDF 預覽的海報",
@@ -94,7 +101,7 @@
     "exportAlt": "重新開啟的 SVG 中可見紅色的太陽、兩側山坡和白色留邊",
     "exportCaption": "在這個 SVG 中，白色背景是獨立的形狀。",
     "edges": "選擇 @exportsvg。在 SVG Options 中按一下 @ok，換個檔名儲存。用瀏覽器開啟檔案。如果邊緣有缺漏，請將整個設計放進工作區域內，再次匯出。放大檢查直線邊緣。描圖可能會留下細微的凹凸，工作區域的留白也會保留在 SVG 中。",
-    "verify": "要確認形狀可以編輯，請用文字編輯器開啟 SVG。@finished 包含三條路徑，沒有嵌入影像。你可以用 @original 試著做相同的修改。",
+    "verify": "用文字編輯器開啟 SVG，搜尋 <path 找到可編輯的輪廓。搜尋 <image 看看檔案裡是否也包含圖片。@finished 有三條路徑，沒有內嵌圖片。你可以在 @original 上試相同的修改。",
     "detailed": "VectorCraft 如何處理細節豐富的影像",
     "alternatives": "比較 Illustrator 的替代工具",
     "finished": "完成的 SVG",
@@ -102,7 +109,7 @@
   },
   "vsSnippets": {
     "title": "如何在 VS Code 建立及使用程式碼片段",
-    "description": "將重複輸入的程式碼儲存為片段。輸入 rcmp 即可插入 React 元件，按 Tab 填寫需要變更的部分。輸入名稱時，其他位置的名稱會同步更新。",
+    "description": "把重複的程式碼存成片段。輸入 rcmp，按 Enter，就能得到整個 React 元件。給它取一次名，名稱會在所有地方更新。",
     "create": "1. 建立專案程式碼片段",
     "fileCaption": "為目前開啟的專案建立程式碼片段檔案。",
     "project": "在 Visual Studio Code 開啟現有的 React 和 TypeScript 專案。專案必須包含 React、型別定義及 JSX 設定。",
@@ -118,7 +125,7 @@
     "expand": "在原始碼資料夾中建立 TSX 檔案，例如 `PriceCard.tsx`。輸入 `rcmp`，選取 **React TypeScript Component**，再按 `Enter`。若沒有顯示建議，請按 `Ctrl+Space`。",
     "example": "例如，輸入 `PriceCard`，按 `Tab`，輸入 `heading`，再按 `Tab` 並輸入 `article`。確認結束標籤也跟著變更。",
     "finish": "如果出現標籤建議，按 `Escape` 關閉，再按 `Tab` 移到標題下方。在該處輸入 `<p>Starter plan</p>` 並儲存。",
-    "troubleshooting": "若找不到 `rcmp`，請確認語言模式為 `TypeScript React`，且開啟的是包含該片段的專案。",
+    "troubleshooting": "如果缺少 `rcmp`，請確認語言模式為 `TypeScript React`，並確認開啟的是包含該片段的專案。如果建議裡還是沒有，刪掉前置詞，從命令面板執行 **Insert Snippet**。選擇 **React TypeScript Component**。",
     "adapt": "若要製作自己的片段，請設定簡短的 `prefix`，將常用的程式碼放入 `body`。為重複的值指定相同編號，這樣只需輸入一次。",
     "syntax": "VS Code 程式碼片段語法",
     "compare": "比較 VS Code 替代工具",
@@ -141,14 +148,14 @@
   "combine": "合併 PDF 並調整頁面順序",
   "deletePage": {
     "title": "如何刪除 PDF 中的一頁",
-    "description": "在 PdfCraft 中刪除一頁並另存副本，保留原始檔案。",
+    "description": "在 Mac 的「預覽程式」中刪除一頁，或免費使用 PdfCraft，並保留原始 PDF。",
     "download": "五頁練習用 PDF",
     "step1": {
       "heading": "1. 只選取要刪除的頁面",
       "caption": "Budget 是第 4 頁，只有這一頁的縮圖應該反白。",
       "text1": "在 PdfCraft 中按一下 **+ Open…**，選擇 PDF。",
       "text2": "按一下左側的 **Organize pages**，選取要刪除的頁面。若還有其他縮圖反白，請按一下以取消選取。",
-      "text3": "在練習檔中，確認只有 **Budget** 有勾號和藍色外框，**Pages selected** 顯示 4。"
+      "text3": "在練習檔中，只有 **Budget** 應該有勾號和藍色外框。**Pages selected** 下面的 4 是頁碼。你只刪一頁。"
     },
     "step2": {
       "heading": "2. 刪除選取的頁面",
@@ -166,11 +173,13 @@
       "heading": "4. 重新開啟兩個檔案",
       "caption": "副本有四頁，原始檔仍有五頁。",
       "text1": "重新開啟副本，檢查刪除位置前後的頁面。範例中 **Route Map** 後面是 **Notes**。開啟原始檔，確認刪掉的頁面仍在其中。"
-    }
+    },
+    "preview": "在 Mac 上，你可以在「預覽程式」中刪頁。先選擇 **檔案 → 複製**，這樣能保留原始檔，再選擇 **顯示方式 → 縮覽圖**。選取該頁，按 **Delete** 鍵並儲存副本。該頁上的任何註解也會一併消失。",
+    "previewLink": "在 Mac 的「預覽程式」中新增、刪除或移動 PDF 頁面"
   },
   "fillForm": {
     "title": "如何填寫 PDF 表單並儲存答案",
-    "description": "使用 PdfCraft 填寫互動式 PDF，再使用 Mac 上的「預覽程式」檢查儲存的副本。",
+    "description": "在 Mac 的「預覽程式」中填寫 PDF 表單，或免費使用 PdfCraft，然後確認你的答案已儲存。",
     "download": "空白健行許可申請表",
     "step1": {
       "heading": "1. 開啟表單",
@@ -196,13 +205,15 @@
     "step5": {
       "heading": "5. 檢查儲存的答案",
       "caption": "在「預覽程式」檢查四個答案和三個註記框。",
-      "text1": "在 Mac 上開啟「預覽程式」，按 **Command+O**，選擇已儲存的副本並按一下 **Open**。",
+      "text1": "在 PDF 閱讀器裡重新開啟已儲存的副本。在 Mac 上開啟預覽程式，按 **Command+O**，選擇已儲存的副本並按一下 **Open**。",
       "text2": "逐項讀完答案，核對日期和每個勾號。若有遺漏，請在送出前回到 PdfCraft 補齊。"
-    }
+    },
+    "preview": "在 Mac 上，你可以在「預覽程式」中填寫表單。先選擇 **檔案 → 複製**，這樣能留一份空白副本，再點選某個欄位並輸入。如果無法輸入，請點選 **顯示表單填寫工具列** 並新增文字方塊。完成後儲存副本。",
+    "previewLink": "在 Mac 的「預覽程式」中填寫並簽署 PDF 表單"
   },
   "combinePdfs": {
     "title": "如何合併 PDF 並調整頁面順序",
-    "description": "PdfCraft 是免費的開放原始碼 PDF 編輯器。你可以直接在電腦上合併檔案、調整掃描頁面的順序，不必上傳檔案。",
+    "description": "在 Mac 的「預覽程式」中合併 PDF，或在任何電腦上免費使用 PdfCraft。然後修正頁序，雙面掃描也不例外。",
     "step1": {
       "heading": "1. 合併檔案",
       "caption": "將封面、地圖和咖啡館推薦合成一本散步指南。",
@@ -233,10 +244,11 @@
     },
     "method": "測試方式",
     "testing": "我們在 Mac 上用 PdfCraft 0.23.2 合併三份各有兩頁的 PDF，將第 6 頁移到第二個位置，再重新開啟檔案確認順序。雙面掃描時，**Save pages** 和 **Save as** 都保留了三組正反面的正確順序。",
-    "preview": "在 Mac 的「預覽程式」開啟第一份 PDF。選擇 **File → Duplicate** 保留原始檔，再選擇 **View → Thumbnails**。從 Finder 將其他 PDF 拖到側邊欄，調整頁序並儲存副本。重新開啟以確認順序。",
+    "preview": "在 Mac 上，你可以在「預覽程式」中合併 PDF。開啟第一份檔案，因為「預覽程式」會自動儲存變更，請選擇 **檔案 → 複製** 以保留原始檔。然後選擇 **顯示方式 → 縮覽圖**，從 Finder 將其他 PDF 拖到側邊欄並排好頁序。儲存副本並重新開啟確認。",
     "previewLink": "在 Mac 上用「預覽程式」合併 PDF",
     "optional": "4. 自訂 PdfCraft",
-    "prompt": "如果正反面掃描檔的頁數不同，請讓我按一下警告，以原始大小開啟每個未配對的頁面。"
+    "prompt": "如果正反面掃描檔的頁數不同，請讓我按一下警告，以原始大小開啟每個未配對的頁面。",
+    "pdfcraft": "在 Windows 或 Linux 上，或處理雙面掃描時，請按下面步驟使用 PdfCraft。它是免費的開放原始碼 PDF 編輯器，檔案會留在你的電腦上。"
   },
   "mermaidDrawing": {
     "title": "如何在 Excalidraw 中編輯 Mermaid 流程圖",
@@ -269,7 +281,7 @@
   "webuiDocker": {
     "title": "如何在 Docker 中執行 Open WebUI",
     "description": "在 Mac 上用 docker run 啟動 Open WebUI，連接模型，並將聊天記錄儲存在 Docker 磁碟區中。",
-    "lead": "請確認 Mac 上的 Docker 正在執行。下方指令會自動下載 Open WebUI，你可以在「終端機」中從任何檔案夾執行這道指令，不必事先安裝 Open WebUI 或複製其程式碼儲存庫。",
+    "lead": "用一條 Docker 指令在你的 Mac 上啟動 Open WebUI。Docker 執行之後，你可以從任何資料夾在 Terminal 裡執行它。它會幫你下載 Open WebUI，所以不必先安裝它或複製它的儲存庫。",
     "start": "1. 啟動 Open WebUI",
     "startCaption": "由於連接埠 3000 已有人使用，影片中使用的是連接埠 3001。",
     "install": "第一次使用 Docker 嗎？請@download，打開磁碟映像檔，將 Docker 拖移到「應用程式」檔案夾。打開 Docker，等待引擎啟動。",
@@ -333,7 +345,7 @@
     "testWhy": "指定檔案的指令能快速驗證修改，也不會卡在監看模式。",
     "rootTarget": "根目錄的 CLAUDE.md",
     "rootRole": "每次工作階段都會用到的存放庫通用指令、進入點和易錯之處。",
-    "localRole": "由 Git 忽略的個人沙箱網址、測試資料或本機特有的注意事項。",
+    "localRole": "在把個人沙箱網址、測試資料或本機怪癖存進去之前，先把 CLAUDE.local.md 加到 .gitignore。",
     "rulesRole": "在前置中繼資料中用 paths: 指定目錄或 glob 比對規則（也可用子目錄的 CLAUDE.md），視需要載入。",
     "skillsRole": "多步驟工作流程和參考手冊，視需要載入或用 /<name> 呼叫。",
     "hooksTarget": "掛鉤（.claude/settings.json）或 CI",
@@ -341,7 +353,7 @@
     "license": "@license 授權條款",
     "lead": "把 Claude 無法從程式碼中推斷出的命令、特殊約定和易錯點寫進簡短的 @file。省去目錄介紹、程式碼檢查規則和為舊模型寫的全大寫警告。",
     "start": "從專案專用指令開始",
-    "template": "把 @file 起始範本複製到存放庫根目錄，再換成自己的指令和路徑。",
+    "template": "更想從頭手動開始？把 @file 起始範本複製到存放庫根目錄，換成你自己的命令和路徑。如果已經有草稿，只複製你需要的行。",
     "tests": "**確切的指令：** 快速測試單一檔案的方法，以及監看模式的注意事項。",
     "exemplar": "**範例檔案與舊資料夾：** 指出一個可參考的檔案和一個應略過的凍結資料夾，並說明*原因*。",
     "hidden": "**隱藏的陷阱：** 零停機遷移規則和本機模擬服務的先決條件。",
@@ -361,7 +373,7 @@
     "share": "多個工具共用一份 AGENTS.md",
     "automatic": "從 Claude Code v2.1.277 起，若工作目錄及其所有上層目錄都沒有 @file、@project 或 @personal，Claude 就會直接讀取 @agents 和 @nested。",
     "openCodeMods": "@opencode 也會讀取同一個 @agents 檔案。透過 Agent-Native，你可以讓自己的代理程式自訂 OpenCode，或試試 @reviewmod 和 @bookmarks 等社群模組。",
-    "warning": "在預設設定 @either 下，新增 @personal 會阻止載入 @agents。要同時載入兩者，請開啟 @config，將 @setting 設為 @both，或在 @file 中匯入 @include。",
+    "warning": "在預設設定 @either 下，加入 @personal 會阻止載入 @agents。開啟 @config，把 @setting 設為 @both 就能同時載入兩者。你也可以從 @file 匯入 @include。設定缺失時就用這個匯入。",
     "verify": "**確認載入：** 在專案根目錄啟動 @claude，輸入 @context 並查看 @files。",
     "missing": "**找不到檔案：** 檢查 @pwd，核對 @file 或 @project 的拼字，執行 @memorycommand 查看完整路徑。",
     "scoped": "**限定範圍的檔案：** 子目錄中的檔案和 @paths 規則要等 Claude 開啟符合條件的檔案後才會出現。",
@@ -381,7 +393,9 @@
   },
   "rawExport": {
     "title": "如何將 RAW 照片轉換為原始尺寸的 JPEG",
-    "description": "LightCraft 是免費的開放原始碼相片編輯器，可將多張 RAW 相片一次匯出為 JPEG，並保留原始尺寸。",
+    "photos": "RAW 照片已經在 Mac 的「照片」App 裡了？那就不需要其他工具。選取照片，選擇**檔案 → 輸出 → 輸出3張照片⋯**，其中的 3 會顯示為你選取的張數。把**照片種類**設為 **JPEG**。如果看不到**大小**，按一下「照片種類」旁邊的箭頭，然後選擇**完整大小**。不要選**輸出未修改的原始檔**，那樣得到的還是 RAW 檔案。",
+    "description": "在 Mac 的「照片」中，或在任何電腦上免費使用 LightCraft，將 RAW 照片轉換為完整大小的 JPEG。然後確認照片沒有被縮小。",
+    "lightcraft": "如果照片不在「照片」App 裡，或者你使用 Windows 或 Linux，請按下面步驟使用 LightCraft。它是免費的開放原始碼相片編輯器。",
     "step1": {
       "heading": "1. 輸入 RAW 檔案",
       "caption": "三個 RAW 檔案會出現在 All Photos 中。",
@@ -391,22 +405,23 @@
     "step2": {
       "heading": "2. 選取要輸出的照片",
       "caption": "選取三張照片後，按鈕會顯示 Export 3 Photos。",
-      "text1": "在 **All Photos** 中按一下第一張縮圖。在 Mac 上按住 **Command**，逐一按一下其他要加入的照片。按住 **Command** 再按一下已選的照片即可取消選取。",
+      "text1": "在 **All Photos** 中按一下第一張縮圖。在 Mac 上按住 **Command**，在 Windows 或 Linux 上按住 **Ctrl**，逐一按一下其他要加入的照片。按住同一個按鍵再按一下已選的照片即可取消選取。",
       "text2": "按一下右上角的 **Export** 箭頭。確認對話框中的照片數量。如果不對，請先取消並重新選取，再輸出。"
     },
     "step3": {
       "heading": "3. 保留原始尺寸",
-      "caption": "Full size 會取消 2048 像素的限制。影片使用這三張相片的 JPEG 副本示範此設定。",
+      "caption": "Full size 會取消 2048 像素的限制。",
       "text1": "選擇 **JPEG** 並勾選 **Full size**。**Long Edge** 與 **2048px** 選項會消失。如果保留限制，長邊為 6000 像素的照片就會縮小到長邊 2048 像素。"
     },
     "step4": {
       "heading": "4. 儲存 ZIP 檔案",
-      "caption": "儲存 LightCraft Export.zip。影片略過部分等待時間。",
-      "text1": "若選了三張照片，按一下 **Export 3 Photos**。為 **LightCraft Export.zip** 指定未使用的檔名。在 Finder 中按兩下解壓縮，核對 JPEG 數量。",
-      "text2": "在 Finder 中選取一張 JPEG，選擇 **File → Get Info**，展開 **More Info**，將 **Dimensions** 與原圖比較。若未裁切，像素尺寸應相同。",
+      "caption": "儲存 LightCraft Export.zip。",
+      "text1": "若選了三張照片，按一下 **Export 3 Photos**。為 **LightCraft Export.zip** 指定未使用的檔名。解壓縮後核對 JPEG 數量。",
+      "text2": "在 Mac 上，在 Finder 中選取一張 JPEG，選擇 **File → Get Info**，展開 **More Info**。在 Windows 上，在 JPEG 上按一下滑鼠右鍵，選擇 **Properties**，開啟 **Details**。將 **Dimensions** 與原圖比較。若未裁切，像素尺寸應相同。",
       "text3": "如果長邊只有 2048 像素，請勾選 **Full size** 並重新輸出。"
     },
-    "credit": "我們使用 Mac 版 LightCraft 0.23.0 和來自 raw.pixls.us 的 CC0 照片。",
+    "credit": "我們使用 Mac 版 LightCraft 0.23.0 和來自 raw.pixls.us 的 CC0 照片。Full size 影片使用的是這三張相片的 JPEG 副本。儲存影片略過部分等待時間。",
+    "method": "測試方式",
     "support": "LightCraft 支援的相機",
     "compare": "比較 Lightroom 替代應用程式",
     "optional": "5. 自訂 LightCraft",
@@ -444,8 +459,8 @@
   },
   "ghosttyThemes": {
     "title": "哪些 Ghostty 佈景主題最受歡迎？",
-    "description": "看看哪些 Ghostty 內建佈景主題最常被使用，預覽深色和淺色版本，並複製單一主題或隨系統自動切換主題的設定行。",
-    "lead": "在公開設定檔中，Catppuccin Mocha 是最常使用的 Ghostty 內建佈景主題，其次是 Catppuccin Latte 和 Macchiato。點選任一深色或淺色主題，或用方向鍵選取，就能預覽配色並複製設定行。",
+    "description": "看看在我們抽樣的公開設定中最常出現的內建 Ghostty 主題，預覽深色和淺色變化，並複製一個主題或一對自動深色與淺色組合的設定行。",
+    "lead": "在我們抽樣的公開 Ghostty 設定中，最常見的內建主題名稱是 Catppuccin Mocha，其次是 Catppuccin Latte 和 Macchiato。點選任何深色或淺色主題，或使用方向鍵，來預覽它的調色盤並複製設定行。",
     "apply": "如何套用 Ghostty 佈景主題",
     "pair": "設定單一主題或一組深、淺色主題",
     "set": "新增一行 @theme，或取代原有的設定行。若要讓主題隨系統的深色與淺色模式自動切換，請將 @dark 和 @light 各自對應的主題名稱寫在同一行，並以半形逗號分隔。Ghostty 會配合 macOS 或 Linux 桌面的外觀自動切換，無須手動操作。",
@@ -501,8 +516,8 @@
     "defineCaption": "一個工作區可以註冊多個 Webhook 端點。",
     "connect": "2. 連接相關的表",
     "relationship": "為每對相關的表寫一行關係語句。例如要記錄重試，每次嘗試各佔一行，並關聯到相應的端點。",
-    "append": "在 @code 最後一個右花括號下方新增以下程式碼。每次嘗試的 @id 不同，@eid 不變。在最後一對花括號中加入 @retry，看看圖中是否多了一行。",
-    "download": "下載完整的 Mermaid 原始檔",
+    "append": "在 @code 最後一個右花括號下方加入下一個區塊。同一端點的重試共用一個 @eid，但每次嘗試都有自己的 @id。在最後一對花括號裡新建一行加入 @retry，在預覽中找新的那一行。",
+    "download": "加入 retry_number 前先下載三表範例",
     "connectCaption": "第三個資料表自動出現在端點表下方。",
     "preview": "3. 在 Markdown 中預覽圖表",
     "fences": "在支持 Mermaid 的 Markdown 編輯器中，在圖表上下各寫一行，分別是 @begin 和 @end。預覽時兩行之間的文字就會顯示為圖表。",
@@ -524,7 +539,7 @@
     "lead": "從昨天結束的地方繼續。設定好記錄決策、待解問題和下次實驗的範本，以後只需一個指令就能開啟今天的筆記。",
     "choose": "1. 選擇可重複使用的筆記",
     "question": "保留儲存庫中每日範本的原有內容，在 @questions 下新增一個問題，例如「還有什麼阻礙發佈？」",
-    "create": "如果還沒有範本，可以新建一篇記錄決策、問題和實驗的筆記，或將 @md 以新名稱儲存到範本資料夾。已關聯範本可跳到第 4 步。",
+    "create": "還沒有範本？如果沒有範本資料夾，就在你的保險庫裡建一個。在該資料夾中，為決策、問題和實驗新建一篇筆記，或把 @md 以空閒名稱儲存。每日範本已連結的話，跳到第 4 步。",
     "yaml": "在筆記原始檔的屬性區用雙引號括住日期佔位符，這樣填入日期之前 YAML 也有效。",
     "folder": "2. 選擇範本資料夾",
     "plugins": "在 @plugins 中啟用內建的 @templates 和 @daily。在 @folder 中選擇原有資料夾。",
@@ -560,7 +575,7 @@
     "source": "開啟 @editor，把左側 @code 中的範例替換為你的程式碼或下面的結帳範例。不要加 Markdown 反引號。預覽顯示在右側。",
     "arrows": "在 @arrow 中，Customer 向 Store 發送訊息，冒號後是箭頭標籤。從上到下看四個箭頭，虛線箭頭表示回復。",
     "previewCaption": "Customer、Store 和 Payment 各有一條竪線。",
-    "edit": "2. 編輯圖表並觀察預覽",
+    "edit": "2. 編輯一則訊息或顯示兩種結果",
     "rename": "編輯訊息，觀察預覽變化。試試將 @submit 改為 @place。完成後可直接跳到第 3 步。",
     "branch": "要顯示兩種結果，請用下方程式碼替換最後兩條回復。@alt 表示第一種情況，@else 表示另一種。兩種情況會被框在一起。若圖表消失，請檢查末尾的 @endword。",
     "editCaption": "付款成功時商店發送收據，否則要求換卡。",
@@ -568,7 +583,7 @@
     "save": "開啟左下角的 @actions，點選 @svg，選擇資料夾並點選 @save。另存文字以便後續編輯。",
     "exportCaption": "在 Actions 中選擇 SVG 並儲存圖表。",
     "verify": "檢查儲存的圖表",
-    "check": "在瀏覽器中開啟 SVG。如果標籤顯示不全，請放大視窗或縮小頁面。檢查範例中的三個參與者。訊息 3 和 4 表示批准，5 和 6 表示拒絕。每次結帳只發生其中一種情況。",
+    "check": "在瀏覽器中開啟 SVG。如果標籤被截斷，放大視窗或縮小頁面。確認三個參與者都看得到。原始結帳流程有四個箭頭。如果兩種結果都加了，找六個。訊息 3–4 表示核准，5–6 表示拒絕。每次結帳只會出現其中一組。",
     "verifyCaption": "儲存的圖表包含六個箭頭和兩種付款結果。",
     "download": "下載完整範例",
     "syntax": "Mermaid 循序圖語法"
@@ -584,7 +599,7 @@
     "upload": "在 drawDB 空白圖表中選擇 @importsql，再選擇 @upload。點選上傳區域，選擇架構檔案（範例為 @example），點選 @import。縮小檢視並拖動表頭，分開各表以顯示連線。",
     "loadCaption": "範例有三個資料表和兩組關係。",
     "trace": "2. 追蹤外鍵",
-    "follow": "點選從 @customerid 到 @customer 的線查看下單人。然後從 @orderid 找到 @order。@single 表示一個訂單，@multiple 表示可包含多項明細。",
+    "follow": "點擊從 @customerid 到 @customer 的線，看看哪些欄位把每筆訂單和客戶連起來。然後從 @orderid 跟到 @order。@single 表示一筆訂單，@multiple 表示可以有很多明細。",
     "missing": "缺少連線？檢查 @orders 和 @items 中的 @foreign 子句。僅憑欄位名稱無法定義關係。",
     "traceCaption": "選中的線變為藍色。",
     "share": "3. 儲存並分享圖表",
@@ -644,5 +659,52 @@
     "plugin": "OpenCode 外掛程式文件",
     "extension": "Pi 擴充套件文件",
     "mods": "用模組自訂應用程式"
-  }
+  },
+  "visio": {
+    "title": "如何不用 Visio 就能開啟 Visio 檔案",
+    "description": "比較 draw.io、LibreOffice Draw 和 Lucidchart 編輯 Visio 檔案的效果，看看匯入後哪些連線還在，以及儲存前該檢查什麼。",
+    "link": "比較各款應用程式匯入 Visio 檔案的效果",
+    "lead": "用 @editor 免費開啟 .vsdx 或 .vsd 檔案。",
+    "view": "在下方選單選擇「@standard」，不用安裝就能檢視。匯入時部分線條可能消失，編輯複雜圖面前請先比對原圖。",
+    "older": "舊版 .vdx 檔案可試試 @office。若須交回 Visio 格式的檔案，請繼續使用 Visio 或選擇 Lucidchart 付費方案。",
+    "open": "如何在 draw.io 開啟 Visio 檔案",
+    "drop": "新增空白圖表，將 .vsdx 或 .vsd 檔案拖曳到畫布上。",
+    "compare": "比對原圖。若沒有 Visio，請對方提供 PDF，以便找出遺漏的線條或重疊的標籤。",
+    "move": "從方框邊緣內側拖曳方框。確認連線跟著移動，方框落在正確的通道，附近圖示留在原位。選擇「復原」把方框放回去。",
+    "save": "儲存 .drawio 副本以繼續編輯，或匯出 PDF 與他人分享。",
+    "clip": "把範例 .vsdx 放到空白的 draw.io 畫布上，看看方框如何連接。",
+    "moveTitle": "在 draw.io 移動帶有連線的方框",
+    "moveCaption": "在 draw.io 裡拖曳 Review request 方框，看看哪些連線會跟著移動。",
+    "download": "下載 .vsdx 範例檔",
+    "same": "移動方框時，連線還連得上嗎？",
+    "loss": "一條連線在你移動方框之前看起來可能有連上。比較這張電氣圖中兩排設備之間的紅線。在 LibreOffice Draw 裡，方框移動時連線留在了後面。在 draw.io 裡，那些連線很多在匯入時就消失了。",
+    "missing": "上排設備下方少了幾條紅色連線。",
+    "kept": "在相同位置，紅線一路延伸至下排設備。",
+    "credit": "兩張圖皆擷取自 @author 繪製的同一張圖面，分別匯出後裁切相同區域，採用 @license 授權。",
+    "apps": "哪些應用程式能編輯檔案？",
+    "attached": "連線維持連接",
+    "export": "儲存為 Visio 格式",
+    "yes": "是",
+    "no": "否",
+    "most": "測試的 .vsdx 中大多保留",
+    "untested": "未測試",
+    "paid": "付費方案",
+    "formats": "Lucidchart 列出這些格式",
+    "plans": "付費方案",
+    "note": "@formats，但要編輯匯入的圖需要 @plans。",
+    "newDiagram": "想從頭畫一張新圖？",
+    "sketchAlt": "從草圖到原型再到出貨的手繪流程圖",
+    "sketch": "和團隊在共用畫布上一起勾勒流程。",
+    "textAlt": "Mermaid Live Editor 中的文字與產生的流程圖",
+    "text": "用文字寫下每個步驟，讓 Mermaid 自動排版。",
+    "review": "閱讀我們的 {{app}} 評測",
+    "method": "測試方式",
+    "setup": "2026 年 12 月 28 日，我們把在 Visio 製作的檔案拖進 Linux 上的 draw.io 33.0.9、LibreOffice Draw 26.8.4，以及瀏覽器中的 draw.io。我們沒有測試 Windows，也沒有測試連按兩下檔案。我們還在 Excalidraw 中測試了 .vsdx 與 .vsd 匯入。我們沒有在 Excalidraw 中測試 .vdx。在範例片段中，圖有六個方框，Review request 連了三條線。",
+    "counts": "三個 .vsdx 檔案在 draw.io 中分別有 153 條中的 140 條、21 條中的 21 條和 32 條中的 32 條線維持兩端連接。在 LibreOffice Draw 中沒有任何線條維持連接。",
+    "fourth": "第四個 .vsdx 是變電所圖面。從 Linux 版 draw.io 匯出或在 Mac 瀏覽器拖入 draw.io，都少了許多直線。兩張圖均來自 Linux 的匯出結果。",
+    "mac": "我們也在 Mac 上另外測試了透過 Agent-Native 0.2.2490 安裝的 draw.io 32.8.8。",
+    "result": "我們在 .vsdx 移動一個接了五條線的方框，儲存為 .drawio 副本後重新開啟。五條線的兩端仍然相連，但方框移到隔壁泳道，下方的小圖示留在原位。",
+    "import": "將圖表匯入 draw.io"
+  },
+  "pdfcraft": "在 Windows 或 Linux 上，或者如果你想使用開放原始碼應用程式，請按下面步驟使用 PdfCraft。它是免費的。"
 }

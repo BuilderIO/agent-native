@@ -145,8 +145,8 @@
       "t": "Arrastra el PNG o SVG a un lienzo vacío de Excalidraw. Sin la escena incrustada, el dibujo se mueve como una sola imagen."
     },
     "rev:excalidraw:compat.table.row[1].c[0]": {
-      "h": "b79c23205215",
-      "t": "10 de 10 abiertos"
+      "h": "02eeb60f9532",
+      "t": "Todos los diagramas de flujo se abrieron"
     },
     "rev:excalidraw:compat.table.row[1].c[1]": {
       "h": "1c9738839365",
@@ -157,8 +157,8 @@
       "t": "El texto de origen no se actualizó"
     },
     "rev:excalidraw:compat.table.row[2].c[1]": {
-      "h": "6df8382c1420",
-      "t": "**Mantén el texto de Mermaid actualizado por separado.** Editar un diagrama convertido no actualizará el texto Mermaid original (en nuestra comprobación con la biblioteca de conversión de Excalidraw, cambiar una etiqueta dejó el texto fuente sin cambios)."
+      "h": "aa83e2a18139",
+      "t": "**Mantén el texto de Mermaid actualizado por separado.** Editar un diagrama convertido no actualizará el texto Mermaid original."
     },
     "rev:excalidraw:story:join-without-signing-up.heading": {
       "h": "2a1e77ec09d9",
@@ -193,8 +193,8 @@
       "t": "Para una presentación, puedes terminar el diagrama en el lienzo. Si tu equipo conserva el diagrama en un documento, edita primero el texto de Mermaid allí."
     },
     "rev:excalidraw:story:typed-flowchart.b[2].t[0]": {
-      "h": "3121853408aa",
-      "t": "Las ediciones en el lienzo no actualizan la fuente de Mermaid. Cuando cambiamos una etiqueta en la biblioteca de conversión de Excalidraw, el texto original no cambió."
+      "h": "fa0f9cd914ed",
+      "t": "Las ediciones en el lienzo no actualizan la fuente de Mermaid. Cambiar una etiqueta en el lienzo dejó intacto el texto Mermaid original."
     },
     "rev:excalidraw:story:typed-flowchart.credit[0]": {
       "h": "949b2bad4e06",
@@ -573,8 +573,8 @@
       "t": "La aplicación web de Excalidraw con un diagrama Draft, Review y Publish donde se abre el diálogo Save to mostrando las opciones Save to disk, Shareable link y Excalidraw+, y luego Escape cierra el diálogo de vuelta al diagrama"
     },
     "rev:excalidraw:method[3][0]": {
-      "h": "a5a1bd46d56b",
-      "t": "Exportamos el mismo dibujo como PNG y SVG con Embed scene activado y desactivado en la aplicación web autoalojada. Iniciamos Chromium en Linux por separado para cada archivo y lo soltamos en un lienzo vacío. No usamos File > Open. Solo la prueba de Mermaid cuenta para la nota de Compatibilidad."
+      "h": "0b05b01e8f55",
+      "t": "Exportamos el mismo dibujo como PNG y SVG con Embed scene activado y desactivado en la aplicación web autoalojada. Iniciamos Chromium en Linux por separado para cada archivo y lo soltamos en un lienzo vacío. No usamos File > Open. Solo la prueba de Mermaid (10 de 10 diagramas de flujo .mmd publicados se abrieron como cuadros y flechas editables, y cambiar una etiqueta en la biblioteca de conversión de Excalidraw dejó el texto Mermaid original sin cambios) cuenta para la nota de Compatibilidad."
     },
     "rev:excalidraw:v.good[4]": {
       "h": "1077e26aa124",
@@ -587,6 +587,10 @@
     "rev:excalidraw:slides[3].clip.alt": {
       "h": "e636cb2609d6",
       "t": "Al mover «Request access», la flecha «No» sigue conectada."
+    },
+    "orig:miro:perf.scope": {
+      "h": "42358f5072fb",
+      "t": "Tiempos medianos de tres tareas en un tablero con 1.600 notas adhesivas, tres rondas por aplicación · 27 de diciembre de 2026"
     }
   }
 }

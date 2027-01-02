@@ -57,8 +57,8 @@
       "t": "OpenPencil te permite editar gratis archivos locales de Figma. Descubre cómo gestiona los cambios de diseño y qué echarás en falta de los prototipos, los plugins y las bibliotecas de equipo."
     },
     "rev:openpencil:v.intro": {
-      "h": "e5ed1e986ae0",
-      "t": "**OpenPencil** te permite editar archivos de Figma sin conexión y sin necesidad de una cuenta. Quédate con Figma si necesitas enlazar pantallas en un prototipo."
+      "h": "c23a8dc9d209",
+      "t": "Usa **OpenPencil** para una edición rápida de texto sin conexión y sin cuenta. Revisa la copia guardada en Figma antes de devolverla. Quédate con Figma para prototipos que enlazan pantallas."
     },
     "rev:openpencil:v.good[0]": {
       "h": "0d04df1d7c84",
@@ -77,8 +77,8 @@
       "t": "**Los clientes no pueden hacer clic para recorrer un flujo.** Los botones y menús pueden responder en una vista previa y puedes presentar diapositivas, pero para enlazar pantallas completas usa Figma o FigCraft."
     },
     "rev:openpencil:v.bad[1]": {
-      "h": "4881cb010e4d",
-      "t": "**La vista previa de OpenPencil puede ser engañosa.** Un logotipo desapareció en un diseño, pero casi todas las copias se veían bien al reabrirlas en Figma."
+      "h": "6d8efe2099f5",
+      "t": "**Comprueba antes de redibujar un logotipo.** Un diseño puede verse mal en OpenPencil y aun así verse bien cuando reabras la copia en Figma."
     },
     "rev:openpencil:v.bad[2]": {
       "h": "fc3eb113b37c",
@@ -97,19 +97,19 @@
       "t": "La tarjeta Summit Pass en OpenPencil. El relleno coral de la insignia EARLY ACCESS se arrastra en el selector de color hasta el azul claro #4AB7FF y luego se deshace de vuelta al coral."
     },
     "rev:openpencil:perf": {
-      "h": "0d58cdd5c3ee",
-      "t": "**FigCraft fue el más rápido al pegar y duplicar, y quedó casi igualado con OpenPencil al exportar.** OpenPencil fue lento al duplicar muchas formas, y Agent-Native Design (que es nuestro) se quedó más tiempo congelado al pegar un dibujo grande.\n\nLos tres tardaron poco más de un segundo en exportar un póster grande. Design fue el más lento."
+      "h": "3f4f922ef747",
+      "t": "**FigCraft fue el más rápido** al pegar un dibujo grande y duplicar cientos de formas. Duplicar esas formas tardó unos 11 segundos en OpenPencil y menos de medio segundo en FigCraft. Agent-Native Design, que es nuestro, tardó más en pegar. También exportó el póster más lentamente, pero los tres terminaron en poco más de un segundo."
     },
     "rev:openpencil:method[0][0]": {
       "h": "b075618d4baa",
       "t": "Figma es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
     },
     "rev:openpencil:method[1][0]": {
-      "h": "77d0fa3aacb0",
-      "t": "Get instala la aplicación web. Para una comprobación aparte del código, copiamos una tarjeta de 320 × 148 píxeles desde la demo web en modo CSS. Abrimos el HTML, montamos el componente de React con su módulo CSS incluido y compilamos el archivo de Vue. Dejamos intacto el código generado. En Chromium con un ancho de ventana de 390 píxeles, las tres versiones coincidieron con las tres líneas de texto del original, el relleno de 24 píxeles, los espacios de 12 píxeles y el radio de esquina de 16 píxeles. Inter estaba instalada localmente. No probamos el ajuste adaptable ni la exportación de código en la aplicación de escritorio. Probamos 21 diseños en la aplicación de escritorio OpenPencil 0.18.0 y guardamos 20 copias en el Mac. Un diseño agotó el tiempo de espera en Linux y no contamos su repetición."
+      "h": "d1c1b6849e2e",
+      "t": "La versión que instalas aquí es la aplicación web. En IT-Wallet, OpenPencil avisó de cinco tipografías ausentes o sustituidas. Para React, dividimos el código copiado en un componente y un módulo CSS. Para una comprobación aparte del código, copiamos una tarjeta de 320 × 148 píxeles desde la demo web en modo CSS. Abrimos el HTML, montamos el componente de React con su módulo CSS incluido y compilamos el archivo de Vue. Dejamos intacto el código generado. En Chromium con un ancho de ventana de 390 píxeles, las tres versiones coincidieron con las tres líneas de texto del original, el relleno de 24 píxeles, los espacios de 12 píxeles y el radio de esquina de 16 píxeles. Inter estaba instalada localmente. No probamos el ajuste adaptable ni la exportación de código en la aplicación de escritorio. Probamos 21 diseños en la aplicación de escritorio OpenPencil 0.18.0 y guardamos 20 copias en el Mac. Un diseño agotó el tiempo de espera en Linux y no contamos su repetición."
     },
     "rev:openpencil:method[2][0]": {
-      "h": "66a07647c154",
+      "h": "8f14181ae7f0",
       "t": "Figma abrió las 20 copias sin repararlas y mantuvo cada encabezado editado exactamente igual, en su sitio y editable. Salvo por esa edición, 19 de las 20 vistas coincidían con el original en Figma."
     },
     "rev:openpencil:method[3][0]": {
@@ -185,8 +185,8 @@
       "t": "19 de 20 coincidían en Figma"
     },
     "rev:openpencil:compat.table.row[0].c[1]": {
-      "h": "53dcbc3360cf",
-      "t": "Figma reabrió las 20 copias sin problemas, y **19 coincidieron aparte de la edición**. Todo diseño que pudimos juzgar al abrir se veía diferente dentro de OpenPencil, y uno agotó el tiempo en Linux."
+      "h": "2c9ef4a6a20b",
+      "t": "Figma reabrió todas las copias guardadas sin repararlas. El encabezado que cambiamos se mantuvo editable. Un diseño agotó el tiempo en Linux. Guardamos las copias en la app para Mac. La versión que instalas aquí funciona en la web."
     },
     "rev:openpencil:compat.table.row[1].c[0]": {
       "h": "5af8de185be2",
@@ -241,8 +241,8 @@
       "t": "¿Puedo reutilizar componentes de Figma en todo un equipo?"
     },
     "rev:openpencil:story:design-system.b[0].t[0]": {
-      "h": "1bb7794d5827",
-      "t": "**Puedes reutilizar un componente importado, pero OpenPencil no puede conectarse a las bibliotecas de equipo de Figma.** El encabezado de IT-Wallet sigue ofreciendo las opciones Color, Navigation y User Status, junto con avisos sobre cinco fuentes."
+      "h": "01be7597ca6b",
+      "t": "Puedes **reutilizar componentes importados**, pero OpenPencil no puede conectarse a las bibliotecas de equipo de Figma. Por ejemplo, aún puedes cambiar el color, la navegación y el estado de usuario del encabezado de IT-Wallet."
     },
     "rev:openpencil:story:design-system.b[1].t[0]": {
       "h": "2cbed4bff895",
@@ -281,8 +281,8 @@
       "t": "Figma muestra esos valores como CSS, mientras que OpenPencil muestra Design JSX."
     },
     "rev:openpencil:story:developer-handoff.b[3].t[0]": {
-      "h": "3870de86a283",
-      "t": "Para medir un diseño, Figma ofrece una vista de inspección más completa, y el modo Dev completo requiere una licencia Dev o Full. En la demo web de OpenPencil, copiamos una tarjeta estática en HTML, React y Vue. Las tres conservaron el texto, el tamaño, el espaciado y las esquinas redondeadas. En React, tuvimos que dividir el código copiado en un componente y un módulo CSS."
+      "h": "07da68e1ffa5",
+      "t": "Para medir un diseño, Figma ofrece una vista de inspección más completa. El modo Dev completo requiere una licencia Dev o Full.\n\nSi necesitas código para una tarjeta estática, la demo web de OpenPencil nos dio versiones en HTML, React y Vue que conservaron el texto, el tamaño, el espaciado y las esquinas redondeadas de nuestro ejemplo. Para React, divide el código en un componente y un módulo CSS. No comprobamos cómo se redimensiona la tarjeta."
     },
     "rev:openpencil:story:developer-handoff.credit[0]": {
       "h": "4d0b5206c28b",
@@ -561,12 +561,12 @@
       "t": "¿Vuelve intacto un archivo editado a Figma?"
     },
     "rev:openpencil:story:returned-to-figma.b[0].t[0]": {
-      "h": "fc7ee1ad00cf",
-      "t": "**Un diseño puede verse mal en OpenPencil y aun así volver intacto a Figma.** Figma reabrió las 20 copias con títulos editables. En 19, solo nuestra edición cambió el diseño."
+      "h": "9c5c107f848b",
+      "t": "**Revisa la copia en Figma** antes de corregir algo que no tocaste. Casi todos los diseños que guardamos en la app para Mac se veían bien de vuelta en Figma aparte de nuestra edición."
     },
     "rev:openpencil:story:returned-to-figma.b[1].t[0]": {
-      "h": "32379b140531",
-      "t": "Los 11 diseños que pudimos comprobar en OpenPencil se veían distintos allí. En uno desapareció un logotipo y en otro cinco ciclistas se convirtieron en siluetas negras."
+      "h": "6e9dc9f0dec8",
+      "t": "En OpenPencil vimos que faltaba un logotipo en un diseño y siluetas negras donde otro tenía ciclistas de colores. Compara la misma pantalla en el original y en la copia guardada, ambas abiertas en Figma."
     },
     "rev:openpencil:story:returned-to-figma.b[2].img[0].alt": {
       "h": "454c605c5baa",

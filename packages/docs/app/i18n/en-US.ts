@@ -32,7 +32,7 @@ const enUS = {
       "wispr-flow":
         "Hex pasted at your cursor and removed filler words in our Linux test, and kept working offline. Handy is plain offline dictation and OpenWhispr adds cleanup and translation. Whichever you pick, say the same name and sentence in each app and check the names it writes, even ones you added to its vocabulary.",
       "openai-skydive":
-        "Freefall, Opensky, DeskDive and LocalDive run locally with models you choose. In our Linux tests none changed our test cell, so run one small task yourself before relying on it.",
+        "On a Mac, Freefall comes closest to Skydive for free. Opensky, DeskDive and LocalDive need more checking. Whichever you try, start with something small and open the file to make sure it’s right.",
       tldraw:
         "Use Excalidraw for an encrypted sketching session or tldraw to organize a workshop across several pages.",
       "google-docs":
@@ -246,6 +246,55 @@ const enUS = {
           "Right-click a thread, open Compaction and choose Loop. Each turn starts fresh with the thread’s note. Click the loop icon to edit it. You can still scroll back through the full conversation.",
         alt: "The Compaction menu shows Standard, Eager, Stateless and Loop with Loop selected.",
       },
+      captains: {
+        task: "Give each agent a regular job",
+        workflow:
+          "Choose New captain in the sidebar and describe a job. Open the captain to pick up its conversation or find the threads it started.",
+        alt: "Pixel portraits of captains above their threads in T3 Code.",
+        link: "Captains · @be_arsh",
+      },
+      foyer: {
+        link: "Foyer · @_spacepi",
+        task: "See what needs your attention",
+        workflow:
+          "Open Home to answer questions, check failed runs and resume recent chats. Customize Foyer lets you choose the cards and wallpaper. Fleet and Live Activity are included.",
+        alt: "Foyer home with an inbox and recent chats",
+      },
+      "foyer-fleet": {
+        link: "Foyer · @_spacepi",
+        task: "Arrange chats on a canvas",
+        workflow:
+          "Open Fleet beside Search. Drag related cards together, filter by Live or click a title to open the chat.",
+        alt: "Six chat cards connected to one machine",
+      },
+      "foyer-activity": {
+        link: "Foyer · @_spacepi",
+        task: "Follow the files your agent reads and changes",
+        workflow:
+          "Click the pulse icon in a chat. Choose Touched, then click a file to see its history. Turn on Follow in Files to track the agent across folders.",
+        alt: "Three edited files beside a chat",
+      },
+      "j3-code": {
+        link: "J3 Code · @worlz_",
+        task: "Give T3 Code a compact glass-like workspace",
+        workflow:
+          "Keep chats in a compact one-line list by default, open skills first in the / menu, and archive settled chats after confirming. Includes Workspace Panel and Image Switcher.",
+        alt: "Launch checklist chat and compact threads with workspace details.",
+      },
+      "workspace-panel": {
+        link: "J3 Code · @worlz_",
+        task: "Keep workspace details and usage in one side panel",
+        workflow:
+          "Open Thread details to see your branch and context usage. Click a heading to collapse the section.",
+        alt: "Workspace and usage in a side panel.",
+      },
+      "image-switcher": {
+        link: "J3 Code · @worlz_",
+        task: "Jump directly between images in a group",
+        workflow:
+          "Open a group of images in T3 Code on desktop and click the named buttons below the preview to switch directly between them. Arrow keys still work.",
+        alt: "Glacier.png selected between Dusk.png and Sunrise.png.",
+      },
       "actual-budget-check-balances": {
         task: "Check a YNAB export before you import it",
         workflow:
@@ -317,6 +366,16 @@ const enUS = {
         alt: "In PhotoCraft, a black cursive flourish drawn quickly with a small brush across the sky of the Montara lighthouse photo. With Smooth brush the curve comes out rounder.",
         beforeAlt:
           "In PhotoCraft without Smooth brush, the same black flourish shows corners where the mouse points join.",
+      },
+      "photocraft-turbo": {
+        task: "Open PSDs, export PNGs and resize photos faster",
+        workflow:
+          "Speed up layered PSD import, layer compositing, PNG export and bicubic resizing. Turbo reuses identical rows of pixels. That gives the repeating pattern in the chart a bigger speedup than the photo.",
+        alt: "A 44 MP photo resized in Chrome. PhotoCraft took 2.29 s and Turbo took 1.06 s.",
+        detailAlt:
+          "Repeating pattern, PhotoCraft and Turbo in seconds. Open PSD 1.75 and 0.73, export PNG 2.04 and 0.53, resize 2.22 and 0.51.",
+        actionAlt:
+          "Bicubic selected in Image Size with proportions linked at 3,840 × 2,880 pixels.",
       },
       "photocraft-check-fringes": {
         task: "Find halo fringes around a cutout",
@@ -739,6 +798,15 @@ const enUS = {
       },
     },
     listing: {
+      drawio: {
+        features: {
+          "0": "Shape libraries for flowcharts and networks",
+          "1": "Connectors that follow shapes as you move them",
+          "2": "Multiple pages in one diagram",
+          "3": "Import from Visio (.vsdx)",
+          "4": "Export to PNG, SVG and PDF",
+        },
+      },
       hex: {
         overview:
           "Dictate a message or a draft on an Apple silicon Mac running macOS 15 or later.\n\nOn our Mac, Hex automatically downloaded about 733 MB of speech model files the first time we opened it. The 49.8 MB app is separate. Once the models are ready, you can dictate offline.",
@@ -822,6 +890,13 @@ const enUS = {
       "figcraft-pdf-page-order": "PDF page order",
       "thread-notifications": "Thread Notifications",
       "thread-compaction": "Thread Compaction Mode",
+      captains: "Captains",
+      foyer: "Foyer",
+      "foyer-fleet": "Foyer Fleet",
+      "foyer-activity": "Live Activity",
+      "j3-code": "J3 Code",
+      "workspace-panel": "Workspace Panel",
+      "image-switcher": "Image Switcher",
       "excalidraw-run-diagram": "Run diagram",
       "drawdb-copy-join": "Copy join",
       "drawdb-find-unindexed-keys": "Find unindexed keys",
@@ -888,6 +963,7 @@ const enUS = {
       "texturecraft-check-seams": "Check seams",
       "texturecraft-budget-maps": "Budget maps",
       "photocraft-keep-the-warp": "Keep the warp",
+      "photocraft-turbo": "PhotoCraft Turbo",
       "photocraft-check-fringes": "Check fringes",
       "photocraft-smooth-brush": "Smooth brush",
       "posthog-rotate-dashboards": "Rotate dashboards",
@@ -1049,6 +1125,17 @@ const enUS = {
         "Right-click a thread to choose alerts, sound or mute for just that chat.",
       "thread-compaction":
         "Control how much history each thread keeps. Start each loop with a short handoff note.",
+      captains:
+        "Keep agents and their threads at the top of the sidebar. By @be_arsh.",
+      foyer: "See what needs your attention when you start a new chat.",
+      "foyer-fleet":
+        "Arrange chats on a canvas and open the one that needs you.",
+      "foyer-activity": "Follow the files your agent reads and changes.",
+      "j3-code":
+        "Fit more chats in the sidebar, group workspace details and jump between images.",
+      "workspace-panel":
+        "Check your branch, context and usage in a collapsible right sidebar.",
+      "image-switcher": "Jump to an image by filename or use the arrow keys.",
       "excalidraw-run-diagram":
         "Press play to follow a pulse along the arrows in a diagram.",
       "mailspring-check-recipients":
@@ -1186,6 +1273,8 @@ const enUS = {
         "Compare estimated graphics memory use for your textures at full and half resolution.",
       "photocraft-keep-the-warp":
         "Keep a 4 × 2, 2 × 4 or 4 × 4 warp when you use Replace Contents on a smart object.",
+      "photocraft-turbo":
+        "Speed up layered PSD import, layer compositing, PNG export and bicubic resizing.",
       "photocraft-check-fringes":
         "Find light or dark halos around a cutout and jump to each one in Select and Mask.",
       "photocraft-smooth-brush":
@@ -1654,7 +1743,7 @@ const enUS = {
     craftTagline: "Open source {{product}} alternative",
     summaries: {
       hex: "Turn speech into text offline with Hex.",
-      anarlog: "Take meeting notes and transcribe speech.",
+      anarlog: "Record meetings and take notes.",
       yogurt: "Record calls and turn them into meeting notes on your computer.",
       meetily: "Turn a meeting recording into a transcript and summary.",
       handy: "Dictate into any app with speech recognition on your computer.",
@@ -1779,7 +1868,8 @@ const enUS = {
     useCasesIntro:
       "Pick the job you do again and again, or browse the {{articles}} for templates and how-tos.",
     articles: "Articles",
-    articlesIntro: "Guides and explainers for recurring work with AI agents.",
+    articlesIntro:
+      "Experiments with AI coding tools, and step-by-step help with the meetings, reports and decks you do every week.",
     articleCount_one: "{{count}} article",
     articleCount_other: "{{count}} articles",
     copyPage: "Copy page",
@@ -4795,12 +4885,16 @@ const enUS = {
     sourceLink: "free and open source",
   },
   speed: {
+    timedApart:
+      "{{app}} and {{original}} were timed in separate tests, so their speed grades can’t be compared directly.",
+    stepsOnly:
+      "These times cover only the steps shown. Small differences may reflect background activity.",
     linkedTests:
       "{{shared}} ran in two tests, and we used it to put {{extra}} on the same scale as the {{other}} test. This assumes {{extra}} and {{shared}} would differ by as much on those jobs.",
     separateTests:
       "{{shared}} appears in two comparisons. Its grade comes from the {{other}} test. {{extra}}’s grade comes from a separate test against {{shared}}.",
     timedVersion:
-      "We timed {{app}} {{timed}}. We haven’t timed {{checked}}, the version used for most checks on this page.",
+      "The {{app}} times are for {{timed}}. We haven’t timed {{checked}}, the version most of this page covers.",
     timedMacDocs:
       "We timed {{app}} {{timed}} on a Mac. Most other checks on this page come from its {{checked}} documentation.",
     lightroomClassicTimed:
@@ -4815,27 +4909,18 @@ const enUS = {
       "We tested local copies of tldraw and Excalidraw inside our own test pages, with 3,240 seats per chart. AFFiNE wasn’t in this test.",
     drawioTimed:
       "draw.io got a B, just short of an A. It scored 89.9, and an A starts at 90. Leaving out one round at a time gave scores from 89.79 to 90.15. That’s right on the line between B and A. We graded draw.io against Excalidraw on eight seating charts with 3,240 seats each. Both editors ran locally and offline. Lucidchart wasn’t in this test. Excalidraw’s A comes from the separate test with tldraw.",
-    retimingSpreadsheets:
-      "We’re retiming how these spreadsheets recalculate, paste and sort, so these speed grades may change.",
-    retimingPhotos:
-      "We’re retiming how these two photo apps upload and make albums, so these speed grades may change.",
-    retimingOpen:
-      "We’re retiming how these apps open, so these speed grades may change.",
-    retimingTest: "We’re retiming this test, so these speed grades may change.",
-    retimingCopies:
-      "We’re retiming this test, so these speed grades may change. The copy times are being redone because we can’t confirm they were all copies.",
-    retimingMonth:
-      "We’re retiming how these two calendars change months. The speed grades haven’t changed.",
-    retimingPainting:
-      "We’re retiming ArmorPaint against TextureCraft, so the speed grades from that test may change.",
-    retimingSlides:
-      "We’re retiming how these three slide apps open decks, replace pictures and export PDFs, so these speed grades may change.",
-    retimingViewing:
-      "We’re retiming how these two apps show a design, so these speed grades may change.",
+    noteAudioCheck:
+      "Audacity’s A is uncertain. These grades come from separate Macs of the same model. A December 31 check of all three apps on one Mac put Audacity at B (89.0, against 92.8 here). An unrelated text recognition job ran through all five rounds of that check, averaging about one processor core, with an unknown effect. The published grades are unchanged.",
+    noteHalfSizeRecordings:
+      "For Final Cut Pro, Kdenlive, FilmCraft and Shotcut, half-size recordings may have missed small changes at the end of opening and jumping, so their speed grades may change.",
     mailAppsTimed:
       "Our speed grades for MailCraft and Thunderbird compare those two apps only, on Linux, with 100,000 made-up messages. We timed MailCraft’s desktop app on Linux. Outlook wasn’t in that test.",
   },
   grades: {
+    noScores: "These apps have no score in this comparison.",
+    seeResults: "See the editing results",
+    notGradedWeighted:
+      "Not graded: {{columns}}. This score is a weighted average of its other grades.",
     app: "App",
     tableLabel: "Grades for each app",
     about: "About these grades",
@@ -4938,6 +5023,7 @@ const enUS = {
       "Describe a feature you want to **add to {{name}}** in Agent-Native. The mods below aren’t available to install yet.",
   },
   guideSections: {
+    switchHeading: "What can I bring with me from {{from}} to {{apps}}?",
     chartScale:
       "Each chart has its own scale, so compare the numbers and not the height of the bars. “Usually” means the middle count among the weeks or months that had any.",
     downloadMeasurements: "Download {{count}} measurements (CSV)",
@@ -4984,13 +5070,13 @@ const enUS = {
   },
   gradePreview: {
     takeaway: {
-      weekAll:
-        "Changes landed in all {{total}} weeks, usually about {{usual}} a week.",
-      weekNew:
-        "Changes landed in all {{total}} weeks since it started, usually about {{usual}} a week.",
-      weekSome:
-        "Changes landed in {{busy}} of {{total}} weeks, usually about {{usual}} in each.",
-      weekFew: "Changes landed in only {{busy}} of {{total}} weeks.",
+      weekAll: "The code changes every week.",
+      weekNew: "The code has changed every week since it started.",
+      weekAlmost: "The code changes almost every week.",
+      weekMost: "The code changes most weeks.",
+      weekHalf: "The code changes in about half the weeks.",
+      weekRare: "The code changes only now and then.",
+      weekFew: "The code changed in only {{busy}} of {{total}} weeks.",
       weekNone: "No counted changes landed in these {{total}} weeks.",
       monthAll:
         "Improvements came every month, usually about {{usual}} a month.",
@@ -5181,11 +5267,11 @@ const enUS = {
     omegaOriginal: "Original",
     omegaPhotoCraftMac: "PhotoCraft for Mac",
     templateMethod:
-      "We used free Photoshop templates from two design sites with PhotoCraft’s web edition, version 0.24.6, and Compositor 1.9.5. We compared how each template looked in the app and in Photoshop. Then we made one edit in the app, saved a PSD and compared it in Photoshop with the same edit made there. A script checked that each edit was there. Two AI reviewers compared the pictures without knowing which app made them. When they disagreed, a third one decided. We’d planned 20 templates, but only 19 passed our checks. One download was larger than our usual 100 MB limit. After others had dropped out, we raised the limit to 250 MB to include it. Main problems in the templates that failed in PhotoCraft: texture, shine or shading that was missing or flatter when the file opened (3). In all three, the saved copy looked right in Photoshop. Main problems in the templates that failed in Compositor: texture, light or shading that was missing or flatter (7) and clearly different colors (2).",
+      "The templates are free Photoshop files from two design sites. The apps were PhotoCraft’s web edition 0.24.6 and Compositor 1.9.5. We compared how each template looked in the app and in Photoshop. Then we made one edit in the app, saved a PSD and compared it in Photoshop with the same edit made there. A script checked that each edit was there. Two AI reviewers compared the pictures without knowing which app made them. When they disagreed, a third one decided. We’d planned 20 templates, but only 19 passed our checks. One download was larger than our usual 100 MB limit. After others had dropped out, we raised the limit to 250 MB to include it. Main problems in the templates that failed in PhotoCraft: texture, shine or shading that was missing or flatter when the file opened (3). In all three, the saved copy looked right in Photoshop. Main problems in the templates that failed in Compositor: texture, light or shading that was missing or flatter (7) and clearly different colors (2).",
     gradeLabel:
       "PhotoCraft passed 17 of the 22 files eligible for comparison. Compositor passed nine. Five of those nine came back less editable: a color adjustment was dropped, or Smart Objects, shapes or fill layers became plain pixels. These {{total}} small sample files don’t count toward a grade.",
     soloGrade:
-      "These {{total}} small sample files don’t count toward a grade. In our original test, a Hue/Saturation adjustment turned green areas gray. The green returned in Agent-Native Desktop 0.2.2541, though colors on the left still differed.",
+      "These {{total}} small sample files don’t count toward a grade. Hue and saturation changes can still look different in Photoshop.",
     soloHandoff:
       "All 26 PhotoCraft PSDs reopened in Photoshop with their layers. The only edit was an empty layer, so these results don’t cover changes to masks, text or filters.",
     handoff: "How the two Mac apps compare",
@@ -5234,7 +5320,7 @@ const enUS = {
     switchOr: "{{a}} or {{b}}",
     switchBring: "What you bring",
     switchLead:
-      "**Some PSD designs lose texture, shine or shading in another editor.** Neither PhotoCraft nor Compositor matches every Photoshop effect.",
+      "**Check shadows, texture and shine first.** Neither PhotoCraft nor Compositor matches every Photoshop effect.",
     switchRowTemplates: "Photoshop templates",
     switchLookedRight: "{{passed}} of {{total}} looked right",
     switchRowLayer: "Moving or hiding one layer in them",
@@ -5244,10 +5330,10 @@ const enUS = {
     switchOpenedSmall: "Opened our small test file",
     switchDidntOpen: "Didn’t open",
     switchNoteWebSamples:
-      "**In PhotoCraft’s web edition (0.24.6), 12 of 22 small PSD samples matched Photoshop colors exactly.** Five more were within eight levels per color channel (17 of 22 within that range), excluding three 32-bit files and one with a different crop; these samples are separate from the templates. ",
+      "**Most colors match or come close.** A few of our small sample files looked clearly different, so check any color you can’t afford to get wrong. ",
     switchNoteResultsLink: "Results",
     switchNoteBackInPs:
-      "**A file can look different in PhotoCraft and still look right back in Photoshop.** All 23 eight-bit samples matched the originals exactly back in Photoshop. We added only an empty layer in the web edition. All 26 files reopened with that layer, the same dimensions, color depth and layer types. ",
+      "**A file can look different in PhotoCraft and still look right back in Photoshop.** Check your own edits there before you send a file back. ",
     switchNoteBackInPsLink: "Files back in Photoshop",
     photoshopVerdict:
       "**Choose PhotoCraft for familiar layers and shortcuts.** You can send a layered PSD back for revisions, but check it in Photoshop first.\n\nChoose Compositor for quick edits on a Mac if you prefer a simpler workspace and usually deliver a finished image. Pick GIMP for filters and scripting.\n\nKeep Photoshop when a client needs every part of a PSD to stay editable or your team depends on plug-ins, actions or reusable Smart Object mockups.",

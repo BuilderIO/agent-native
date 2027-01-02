@@ -9,8 +9,8 @@
       "t": "Stand: Dezember 2026 · Selbst gehostetes Immich"
     },
     "rev:immich:intro": {
-      "h": "3c1cd0f25379",
-      "t": "Wenn ein Computer die Handys der ganzen Familie sichert, ist **der Schutz der Alben und Namen** genauso wichtig wie das Speichern der Fotos."
+      "h": "5c68006f218d",
+      "t": "Sie können die Fotos Ihrer Familie auf einen eigenen Server verschieben. Bekommen Sie nach einem Festplattenausfall auch **Ihre Alben und die benannten Personen** zurück?"
     },
     "rev:immich:choice": {
       "h": "4d72c5faaeaa",
@@ -57,8 +57,8 @@
       "t": "Die Vollversion von Immich sichert Fotos vom Smartphone auf einem Server, den Sie selbst betreiben. Außerdem können Sie sie nach Gesichtern oder Beschreibungen finden."
     },
     "rev:immich:v.intro": {
-      "h": "b4012ae2f094",
-      "t": "**Immich** lässt dich die Fotos deiner Familie auf einem Server speichern, den du kontrollierst. Für Smartphone-Backups und Gesichtssuche installiere den vollständigen Server von der Immich-Website."
+      "h": "0d4788baa4b4",
+      "t": "**Immich** ist die Wahl, wenn du bereit bist, einen Server zu betreiben und die Fotos und die Datenbank zu sichern. Für Smartphone-Sicherungen und Gesichtssuche installiere den vollständigen Server von der Website von Immich."
     },
     "rev:immich:v.good[0]": {
       "h": "75473c53afd9",
@@ -69,8 +69,8 @@
       "t": "**Erweitern Sie den Speicher ohne Abo.** Für den Computer, die Laufwerke und den Strom zahlen Sie weiterhin selbst."
     },
     "rev:immich:v.good[2]": {
-      "h": "2d315b571a3c",
-      "t": "**Jedes Familienmitglied kann auf demselben Server eine eigene Bibliothek haben.** Die Partnerfreigabe umfasst die gesamte Bibliothek, während Sie bei Google Photos die Freigabe auf ein Datum oder eine Person beschränken können."
+      "h": "0c74e08e0a2c",
+      "t": "Sie können jedem Familienmitglied **eine eigene Bibliothek** auf demselben Server geben. Wenn Sie die Partnerfreigabe aktivieren, sieht Ihr Partner Ihre gesamte Bibliothek. In Google Photos können Sie die Freigabe nach Datum oder Person einschränken."
     },
     "rev:immich:v.bad[0]": {
       "h": "014c00dbb1a2",
@@ -93,8 +93,8 @@
       "t": "Ein Leuchtturm auf einer bewaldeten Landzunge im Fotobetrachter von Immich"
     },
     "rev:immich:method[0][0]": {
-      "h": "150be99952dc",
-      "t": "Auf einem emulierten Android 14-Smartphone sicherte die Immich-App neue Fotos sogar bei geschlossener App auf einem Standard-Immich-Server. Wir haben kein physisches Smartphone, kein iPhone, keine Sicherung bei ausgeschaltetem Bildschirm und keine Sicherung nach einem Neustart des Smartphones getestet.\n\nWir haben einen simulierten Google Takeout-Ordner mit immich-go in Immich 4.0.1 importiert. Der vollständige Download im Browser lieferte 20 von 21 unterschiedlichen Originalen Byte für Byte zurück. Die bearbeitete Kopie war mit ihrem Original gestapelt. In diesem Download kam nur das Original zurück, der Album-Download enthielt jedoch beide. Das Auflösen des Stapels haben wir nicht ausprobiert. Die Quellfotos enthielten keine eingebetteten Daten oder Standorte."
+      "h": "7bca1b18cb64",
+      "t": "Für die Dateinote haben wir 13 öffentliche CC0-JPEGs von Wikimedia Commons und PIXLS.US über die Web-App von Immich 4.0.1 auf unserem Server importiert. Unser erster Versuch brach beim Lesen des Albums ab, und wir konnten nicht sagen, warum. In einer frischen Bibliothek haben wir die lokale API genutzt, um die Fotos über ihre Metadaten zu finden und jedes Original herunterzuladen. 13 von 13 stimmten Byte für Byte überein, in den Abmessungen und in jedem Pixel bei voller Größe. Diese Note deckt nur das Öffnen von Fotos ab. Sie schließt Takeout, Albumübertragungen und das Zurücksenden von Bearbeitungen an Google Photos aus.\n\nAuf einem emulierten Android 14-Smartphone sicherte die Immich-App neue Fotos sogar bei geschlossener App auf einem Standard-Immich-Server. Wir haben kein physisches Smartphone, kein iPhone, keine Sicherung bei ausgeschaltetem Bildschirm und keine Sicherung nach einem Neustart des Smartphones getestet.\n\nWir haben einen simulierten Google Takeout-Ordner mit immich-go in Immich 4.0.1 importiert. Der vollständige Download im Browser lieferte 20 von 21 unterschiedlichen Originalen Byte für Byte zurück. Die bearbeitete Kopie war mit ihrem Original gestapelt. In diesem Download kam nur das Original zurück, der Album-Download enthielt jedoch beide. Das Auflösen des Stapels haben wir nicht ausprobiert. Die Quellfotos enthielten keine eingebetteten Daten oder Standorte."
     },
     "rev:immich:method[1][0]": {
       "h": "2563d97d3ad6",
@@ -113,8 +113,8 @@
       "t": "Können Sie Ihre Google-Fotos-Bibliothek zu Immich übertragen?"
     },
     "rev:immich:compat.body": {
-      "h": "681475762ae3",
-      "t": "**Prüfen Sie bearbeitete Fotos in Stapeln.** In unserem Beispiel gruppierte immich-go eine Bearbeitung mit ihrem Original. Beim Herunterladen der gesamten Bibliothek im Browser erhielten wir aus diesem Paar nur das Original. Beim Herunterladen des Albums erhielten wir beide."
+      "h": "2f98e85465ed",
+      "t": "**Prüfen Sie, ob Bearbeitungen fehlen**, bevor Sie sich auf einen Bibliotheks-Download verlassen. Bei unserem simulierten Import gruppierte immich-go ein bearbeitetes Foto mit seinem Original in einem Stapel. Der vollständige Bibliotheks-Download des Browsers enthielt aus diesem Paar nur das Original. Beim Herunterladen des Albums erhielten wir beide."
     },
     "rev:immich:compat.evidence": {
       "h": "b8373b0a951a",
@@ -125,8 +125,8 @@
       "t": "Was Sie übertragen"
     },
     "rev:immich:compat.table.takeaway": {
-      "h": "f5e0db21201f",
-      "t": "**Behalten Sie Ihre Google-Bibliothek, bis Sie Fotos, Alben und Bildunterschriften geprüft haben.** Unser Beispiel verwendete einen simulierten Takeout-Ordner."
+      "h": "eee34598aa0d",
+      "t": "**Behalten Sie Ihre Google-Bibliothek**, bis Sie die Fotos, Alben und Bildunterschriften in Immich geprüft haben. Wir haben einen simulierten Takeout-Ordner ausprobiert, sodass wir nicht sagen können, wie sich ein echter Export überträgt."
     },
     "rev:immich:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -177,20 +177,20 @@
       "t": "**Für die automatische Handy-Sicherung ist der vollständige Immich-Server erforderlich.** Ihr Telefon kann sich nicht mit der hier bereitgestellten Kopie verbinden."
     },
     "rev:immich:story:phone-backup.b[1].t[0]": {
-      "h": "6d8a4184e275",
-      "t": "Wählen Sie die Alben für die Sicherung aus. Auf einem emulierten Android 14-Smartphone erreichten neue Fotos einen Standard-Immich-Server sogar bei geschlossener App. Echte Smartphones können Hintergrund-Uploads einschränken, um Strom zu sparen."
+      "h": "28a55903532b",
+      "t": "Wählen Sie die Alben für die Sicherung aus. Auf einem Android-Emulator sahen wir, wie neue Fotos bei geschlossener App hochgeladen wurden. Echte Smartphones können Hintergrund-Uploads einschränken, um Strom zu sparen."
     },
     "rev:immich:story:share-an-album.heading": {
       "h": "f743e750ab48",
       "t": "Kann ich ein Album mit Familienmitgliedern teilen, die Immich nicht verwenden?"
     },
     "rev:immich:story:share-an-album.b[0].t[0]": {
-      "h": "419ae7964031",
-      "t": "**Gäste können einen Link verwenden, wenn sie Ihren Server erreichen können.** Personen mit einem Konto auf dem Server können ihre eigenen Fotos zu einem Album hinzufügen. "
+      "h": "eb3ab6890980",
+      "t": "**Gäste brauchen kein Konto**, um einen geteilten Link zu öffnen, aber sie brauchen einen sicheren Weg, Ihren Server zu erreichen. Auf dem vollständigen Server können Sie Personen mit Konten einladen, Fotos als Bearbeiter hinzuzufügen."
     },
     "rev:immich:story:share-an-album.b[1].t[0]": {
-      "h": "7d3f10a90cbf",
-      "t": "Für Gäste können Sie ein Passwort und ein Ablaufdatum für den Link festlegen und entscheiden, ob Uploads erlaubt sind. Gäste brauchen weiterhin einen sicheren Weg, Ihren Server zu erreichen, daher ist Google Photos einfacher, wenn Sie häufig Alben an Verwandte senden."
+      "h": "e4217e96fb69",
+      "t": "Sie können für den Link ein Passwort und ein Ablaufdatum festlegen und entscheiden, ob Gäste Fotos hochladen dürfen. Google Photos ist einfacher, wenn Sie häufig Alben an Verwandte senden."
     },
     "rev:immich:story:share-an-album.b[2].img[0].alt": {
       "h": "0f4e12f4f790",
@@ -389,8 +389,8 @@
       "t": "Nicht getestet"
     },
     "rev:immich:note:automatic-phone-backup": {
-      "h": "552372244bef",
-      "t": "Verwenden Sie für die automatische Sicherung Google Photos oder verbinden Sie die Smartphone-App von Immich mit einem Standard-Immich-Server. Ihr Smartphone kann die Version, die Get installiert, nicht erreichen."
+      "h": "c6ba5a5f9d43",
+      "t": "Verwenden Sie für die automatische Sicherung Google Photos oder verbinden Sie die Smartphone-App von Immich mit einem Standard-Immich-Server. Ihr Smartphone kann die hier installierte Version nicht erreichen."
     },
     "rev:immich:note:timeline": {
       "h": "41dbc0415520",
@@ -501,8 +501,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:immich:perf": {
-      "h": "bfd3af063444",
-      "t": "Google Fotos hat die Fotos früher hochgeladen. Immich war beim Herunterladen des Albums deutlich schneller."
+      "h": "7befb27cf447",
+      "t": "**Immich hat früher hochgeladen und das Album deutlich früher heruntergeladen.** Es hat das Album auch früher erstellt, aber nur, wenn ein blinkender Textcursor bei der Zeitmessung außen vor bleibt."
     },
     "rev:immich:win.alt": {
       "h": "1a77d108cf62",
@@ -511,6 +511,10 @@
     "rev:immich:story:share-an-album.clip.alt": {
       "h": "0e9823dae0f9",
       "t": "Self-gehostetes Immich 4.0.1 zeigt ein fiktives Coastal-Lights-Album, bei dem Öffnen von Teilen und Optionen und Scrollen durch das Formular zum Erstellen eines Links Passwort, Ablauf, Metadaten, Download- und Upload-Optionen zeigt und Abbrechen ohne Erstellen eines Links zum Album zurückkehrt"
+    },
+    "orig:google-photos:perf.scope": {
+      "h": "f2783d436d44",
+      "t": "Fünf Runden pro Aufgabe · Mac · 31. Dezember 2026"
     }
   }
 }

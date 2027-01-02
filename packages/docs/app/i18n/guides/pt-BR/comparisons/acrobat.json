@@ -45,8 +45,8 @@
       "t": "**Você pode ir direto às palavras que precisam ser conferidas.** O Acrobat reconhece o texto de documentos digitalizados em vários idiomas e sinaliza as palavras sobre as quais tem dúvidas."
     },
     "alt:acrobat:orig.rev.good[2]": {
-      "h": "235a85d26e1f",
-      "t": "**Uma busca pode marcar um livro inteiro para ocultar informações.** O Acrobat encontrou todas as menções a “Etna”, inclusive um rótulo em uma foto."
+      "h": "4ae81682901d",
+      "t": "**Uma busca pode marcar um documento inteiro para ocultar informações.** O Acrobat encontra palavras correspondentes em todas as páginas, inclusive rótulos em fotos."
     },
     "alt:acrobat:orig.rev.bad[0]": {
       "h": "05fff5f98b07",
@@ -57,8 +57,8 @@
       "t": "**O preço mensal vem com um compromisso anual.**"
     },
     "alt:acrobat:orig.rev.bad[2]": {
-      "h": "f7212d45b151",
-      "t": "**A ocultação pode mudar mais do que você espera.** O Acrobat Pro manteve a foto sob um rótulo, mas removeu palavras próximas em outras páginas e apagou o texto selecionável da maioria das páginas quando a limpeza padrão ficou ativada."
+      "h": "34e692bcfbfc",
+      "t": "**A ocultação pode mudar mais do que você espera.** Com a limpeza padrão ativada, o Acrobat pode remover palavras próximas e apagar o texto selecionável da maioria das páginas."
     },
     "alt:acrobat:orig.rev.q[0].text": {
       "h": "22a314c914dd",
@@ -113,8 +113,8 @@
       "t": "Cobrir um nome com uma tarja no Acrobat Pro remove o nome de todos os lugares?"
     },
     "alt:acrobat:orig.rev.qa[1].a": {
-      "h": "968b38ffabdc",
-      "t": "**Um nome pode continuar nas descrições ocultas das imagens se você desativar a limpeza.** Com a limpeza ativada, o nome desapareceu de todos os lugares que conferimos, mas a maioria das páginas perdeu o texto selecionável."
+      "h": "4f16216275ee",
+      "t": "**Um nome pode continuar nas descrições ocultas das imagens se você desativar a limpeza.** Manter a limpeza ativada remove o texto oculto de forma mais completa, mas pode apagar o texto selecionável da maioria das páginas."
     },
     "alt:acrobat:orig.rev.qa[1].sources[0]": {
       "h": "27599b8b2757",
@@ -137,12 +137,12 @@
       "t": "**Você pode trabalhar offline.** O PdfCraft funciona localmente, sem enviar arquivos nem exigir uma conta."
     },
     "alt:acrobat:app:pdfcraft.rev.good[2]": {
-      "h": "4e391396adfb",
-      "t": "**A versão instalada pelo botão Get salva uma cópia em Downloads.** Ela manteve a exclusão da página até em um PDF que havia reparado, sem alterar o original."
+      "h": "1d4421fa0afc",
+      "t": "**A versão que você instala aqui salva uma cópia em Downloads.** O seu PDF original permanece intacto, mesmo após exclusões de páginas ou reparos no arquivo."
     },
     "alt:acrobat:app:pdfcraft.rev.good[3]": {
-      "h": "46247a787ffd",
-      "t": "**Você pode preencher formulários comuns.** Preenchemos uma licença no app web. Reabra sua cópia salva para verificar as respostas antes de enviá-la."
+      "h": "2f1a2bd51ab5",
+      "t": "**O PdfCraft lida bem com formulários comuns.** Você pode preencher campos de formulário padrão no app web. Reabra sua cópia salva para confirmar suas respostas antes de enviar."
     },
     "alt:acrobat:app:pdfcraft.rev.bad[0]": {
       "h": "6f03118c841d",
@@ -153,8 +153,8 @@
       "t": "**A impressão pode sair no papel errado ou em cores.** Uma pessoa obteve páginas coloridas com tons de cinza ativado, e outra obteve papel A3 em vez de A4."
     },
     "alt:acrobat:app:pdfcraft.rev.bad[2]": {
-      "h": "f7adedc80d65",
-      "t": "**Pequenas edições de texto podem bagunçar o layout.** A substituição de uma palavra deslocou marcadores e recuos em uma página."
+      "h": "7c9ff70c69da",
+      "t": "**Pequenas edições de texto podem bagunçar o layout.** Substituir uma palavra pode deslocar marcadores e recuos próximos."
     },
     "alt:acrobat:app:pdfcraft.rev.q[0].text": {
       "h": "091afdad6c38",
@@ -221,8 +221,8 @@
       "t": "Um formulário preenchido com PdfCraft vai abrir para outra pessoa?"
     },
     "alt:acrobat:app:pdfcraft.rev.qa[2].a": {
-      "h": "199711b6947e",
-      "t": "O MuPDF encontrou texto nos campos que verificamos em três formulários salvos. **Não verificamos cada caractere nem conferimos as respostas no Acrobat.**"
+      "h": "2ea67547dbd1",
+      "t": "**Reabra e confira sua cópia salva antes de enviar.** Os campos preenchidos podem aparecer em leitores de PDF básicos, embora não tenhamos verificado todos os campos nem conferido as respostas no Acrobat."
     },
     "alt:acrobat:app:pdfcraft.rev.qa[2].sources[0]": {
       "h": "57003d5f0fb4",
@@ -257,8 +257,8 @@
       "t": "**É fácil reorganizar as páginas.** Arraste as miniaturas para mudar a ordem, insira ou exclua páginas e copie páginas entre PDFs."
     },
     "alt:acrobat:app:onlyoffice.rev.good[2]": {
-      "h": "177c165a1202",
-      "t": "**Redact removeu o texto que marcamos.** Uma cópia oculta do nome permaneceu na descrição de uma imagem."
+      "h": "0bd2f32ce11e",
+      "t": "**A ocultação remove o texto visível da página, mas confira os metadados ocultos.** O texto marcado é apagado da página, embora descrições ocultas de imagens ainda possam manter uma cópia."
     },
     "alt:acrobat:app:onlyoffice.rev.bad[0]": {
       "h": "1e9811fee51a",
@@ -269,8 +269,8 @@
       "t": "**A assinatura é uma imagem, não um certificado.** Você pode desenhar, digitar ou enviar uma assinatura, mas não há suporte documentado a assinaturas com certificado nem a carimbos de data e hora confiáveis."
     },
     "alt:acrobat:app:onlyoffice.rev.bad[2]": {
-      "h": "7d33cb13d6b7",
-      "t": "**Excluir uma página não vai mantê-la secreta.** Toda cópia salva que conferimos ainda continha o original completo, então uma página excluída poderia ser recuperada dela."
+      "h": "12d6f7be387f",
+      "t": "**Excluir uma página não vai mantê-la secreta.** Cópias salvas ainda podem conter o arquivo original completo por baixo, permitindo recuperar páginas excluídas."
     },
     "alt:acrobat:app:onlyoffice.rev.bad[3]": {
       "h": "59a834d3fcb1",
@@ -281,8 +281,8 @@
       "t": "O ONLYOFFICE consegue remover um nome de vez?"
     },
     "alt:acrobat:app:onlyoffice.rev.qa[0].a": {
-      "h": "fa3842ac6464",
-      "t": "**Uma cópia oculta permaneceu no nosso PDF de teste.** Marcamos o nome inteiro e usamos Remove Hidden Information. O nome desapareceu das páginas, do marcador e dos detalhes do arquivo, mas continuou na descrição oculta de uma imagem."
+      "h": "aab14bc0cd4b",
+      "t": "**Não completamente. Confira as descrições ocultas das imagens.** Ocultar e executar Remove Hidden Information limpa a palavra das páginas, dos marcadores e dos detalhes do arquivo, mas descrições ocultas nas imagens ainda podem mantê-la."
     },
     "alt:acrobat:app:onlyoffice.rev.qa[0].sources[0]": {
       "h": "23c140cc6ff3",
@@ -329,8 +329,8 @@
       "t": "O PDF vai continuar com a aparência correta no Acrobat?"
     },
     "alt:acrobat:compat.body": {
-      "h": "b37bf6a46de6",
-      "t": "Ambos os editores mantiveram a rotação e a exclusão de páginas em todos os arquivos. No ONLYOFFICE, um controle de formulário e um divisor de tabela já pareciam diferentes antes da edição. **No PdfCraft, apenas 10 de 23 arquivos ficaram corretos depois de salvar; 6 falharam e 7 ficaram em dúvida.**\n\n**Mudar as páginas de um documento assinado quebra sua certificação no Acrobat.** Esta contagem cobre apenas rotação e exclusão de páginas, não edições de texto, formulários ou tarjamentos."
+      "h": "cbb5d9d13de8",
+      "t": "Ambos os editores mantêm rotações e exclusões de páginas, embora menos da metade dos arquivos salvos pela edição web do PdfCraft tenha ficado certa de volta no Acrobat. O ONLYOFFICE manteve a aparência com muito mais frequência. **Confira seu PDF salvo no Acrobat antes de enviá-lo, especialmente se vier do PdfCraft.**\n\n**Mudar as páginas de um documento assinado quebra sua certificação no Acrobat.** A tabela acima cobre apenas alterações de página, não edições de texto, formulários ou tarjamentos."
     },
     "alt:acrobat:compat.evidence": {
       "h": "9fdb26421f37",
@@ -401,16 +401,16 @@
       "t": "para executar ferramentas de PDF no seu próprio servidor"
     },
     "orig:acrobat:perf.summary": {
-      "h": "bdac7b8a6e41",
-      "t": "**O PdfCraft foi o mais rápido para extrair e juntar páginas.** O Acrobat foi mais rápido para reorganizá-las. No ONLYOFFICE, levamos mais de um minuto para excluir as outras 544 páginas em lotes e manter 56.\n\nTente um intervalo menor se o PdfCraft travar. Em duas tentativas separadas de extrair 201 páginas, a versão web não gerou arquivo nem erro. Esperamos 90 segundos na primeira tentativa e cinco minutos na segunda."
+      "h": "fbfafdf96ba8",
+      "t": "**O PdfCraft foi o mais rápido para extrair e juntar páginas.** O Acrobat foi mais rápido para reorganizá-las. O ONLYOFFICE não tem uma ferramenta direta para extrair intervalos, então retirar uma parte de um PDF longo leva muito mais tempo.\n\nTente um intervalo menor se a edição web do PdfCraft travar. Extrair algumas centenas de páginas de uma vez pode falhar em silêncio."
     },
     "orig:acrobat:perf.scope": {
       "h": "4fbf93390028",
       "t": "Três rodadas por tarefa em um PDF de 600 páginas · 28 de dezembro de 2026"
     },
     "orig:acrobat:perf.method": {
-      "h": "a0832f9a04b0",
-      "t": "Começamos com um PDF de 600 páginas aberto no mesmo Mac. Salvamos as páginas 444 a 499, adicionamos um PDF de 31 páginas ao final e testamos girar, excluir e mover páginas em uma cópia nova. Cronometramos cada tarefa três vezes em cada app, alternando a ordem. As barras mostram o tempo intermediário, incluindo o salvamento final. Excluímos digitação e deslocamento do ponteiro. Todos os 27 arquivos passaram nas verificações de texto, tamanho e rotação das páginas."
+      "h": "209b899b1fa5",
+      "t": "Começamos com um PDF de 600 páginas aberto no mesmo Mac. Salvamos as páginas 444 a 499 (56 páginas; no ONLYOFFICE, excluindo as outras 544 em lotes, o que levou mais de um minuto), adicionamos um PDF de 31 páginas ao final e testamos girar, excluir e mover páginas em uma cópia nova. Cronometramos cada tarefa três vezes em cada app, alternando a ordem. As barras mostram o tempo intermediário, incluindo o salvamento final. Excluímos digitação e deslocamento do ponteiro. Todos os 27 arquivos passaram nas verificações de texto, tamanho e rotação das páginas. Separadamente, em duas tentativas no Chrome de extrair as páginas 100 a 300 (201 páginas) no PdfCraft web 0.23.2, ele não gerou arquivo nem erro dentro de 90 segundos e 5 minutos."
     },
     "orig:acrobat:perf.limits": {
       "h": "0da3cb355a64",
@@ -465,36 +465,36 @@
       "t": "Os clipes mostram a edição web do PdfCraft, e as imagens mostram seu app para Mac. O Acrobat Pro encontrou todas as 17 correspondências para “Etna” em oito páginas do livro de 200 páginas da NASA. Com a limpeza ativada, 155 páginas perderam o texto selecionável.\n\nO PdfCraft 0.23.2 no Agent-Native salvou as duas cópias editadas em Downloads em um Mac. Em uma verificação separada, inserimos letras dentro de uma palavra e extraímos o texto do PDF salvo para confirmar que elas permaneceram. Não verificamos o layout desse arquivo após reabri-lo. Tanto o app desktop quanto a edição web do PdfCraft, instalados pelo Get, rodam localmente sem conta ou upload. Lemos seis campos em cada um dos três formulários salvos pela ferramenta de linha de comando do PdfCraft. Nossa verificação no MuPDF aceitou uma correspondência apenas no primeiro caractere, portanto não pôde confirmar todas as respostas por completo. Não conferimos as respostas no Acrobat.\n\nTodos os 23 PDFs salvos pelo ONLYOFFICE mantiveram o arquivo original dentro da cópia. Usamos a documentação do ONLYOFFICE e o changelog 10.0.0 para Editar texto, escopo do plugin de OCR (somente Document Editor, extraindo texto de PNG/JPG) e opções de assinatura.\n\nAbrimos 40 documentos publicados por outras pessoas, 1,802 páginas no total, com a ferramenta de linha de comando do PdfCraft 0.23.2 em um Mac. Comparamos páginas de exemplo com um segundo leitor de PDF. Eles incluem um livro de fotos da NASA, formulários de impostos e imigração dos EUA, um mapa, um artigo de pesquisa e 30 apresentações. Dez dos 40 já eram PDFs, e salvamos os outros 30 como PDFs a partir de suas apresentações publicadas. A contagem de arquivos do PdfCraft vem somente do teste da edição web em 23 documentos. Como verificações separadas com a versão de linha de comando, e não parte dessa contagem, preenchemos três formulários, combinamos dois arquivos, dividimos o livro da NASA em dez e ocultamos uma palavra em todo ele, e depois reabrimos os resultados em outro software. Nessa cópia de ocultação pela linha de comando, a palavra ainda aparecia em títulos de marcadores e descrições ocultas de imagens; executar Remover informações ocultas excluiu todos os marcadores, mas não as descrições. Em outra verificação separada pela linha de comando, o Acrobat marcou a certificação de um documento assinado como inválida depois que mudamos suas páginas. Também adicionamos comentários e assinamos arquivos, uma vez com um certificado de teste. Também substituímos uma palavra em cinco páginas em quatro arquivos. Marcadores e recuos se deslocaram em uma página. O PdfCraft não substituiria texto em um arquivo assinado que tentamos. O PdfCraft também leu dez páginas em inglês que transformamos em imagens limpas, semelhantes a digitalizações, e acertou cerca de 95 de cada 100 palavras. A maioria dessas verificações separadas rodou pela ferramenta de linha de comando do PdfCraft, não clicando na janela dele. No Acrobat Pro, abrimos o mesmo livro da NASA e executamos a mesma ocultação duas vezes, com sua limpeza de informações ocultas desativada e depois ativada. O Acrobat também removeu texto vizinho em outras duas páginas. Com a limpeza ativada, o Acrobat transformou 155 das 200 páginas do livro em imagens. No Acrobat, também abrimos os 23 PDFs que editamos na edição web do PdfCraft. Usamos as páginas de ajuda da Adobe para os outros recursos que pudemos confirmar.\n\nEm 23 de dezembro de 2026, tentamos edição de texto, exportação para Word e preenchimento de formulários no Acrobat Pro 26.003.22210, e os três funcionaram. Nossa primeira tentativa de criar um ID digital parou na etapa da senha.\n\nEm 26 de dezembro de 2026, assinamos um PDF de teste no Acrobat Reader 26.003.22210 gratuito para Mac sem entrar. Usamos um certificado que criamos e salvamos em um arquivo.\n\nEm 27 de dezembro, assinamos um PDF separado no Acrobat Pro para Mac com acesso conectado, usando um novo certificado salvo em um arquivo. Tanto o Pro quanto o Reader marcaram nossas próprias assinaturas como válidas ao reabrir e confirmaram que os documentos não haviam mudado.\n\nCada horário de assinatura veio do relógio do Mac. Não verificamos se o software de um destinatário confiaria em qualquer um dos certificados.\n\nDeixamos impressão e criação de PDFs a partir de outros arquivos fora da tabela de recursos, porque não os verificamos no Acrobat.\n\nTestamos a edição web do PdfCraft em 23 documentos publicados por outras pessoas. Três já eram PDFs, e salvamos os outros 20 como PDFs a partir de suas apresentações publicadas. Todos os 23 mantiveram as duas alterações de páginas. Em 10, as páginas pareceram certas no PdfCraft e no Acrobat, seis falharam, e em sete nossos leitores de IA não conseguiram distinguir. 16 arquivos tiveram resultados claros. O A caiu porque o demos pelos testes com a ferramenta de linha de comando do PdfCraft, e agora testamos a edição web que o Get instala. Viramos a primeira página e excluímos a segunda na edição web do PdfCraft. Cada cópia precisou abrir no Acrobat 26.003.22210 sem novo erro, mensagem de reparo ou pergunta sobre salvamento, manter as duas alterações e parecer certa tanto no Acrobat quanto no PdfCraft. Comparamos 91 das 886 páginas com os originais. O PdfCraft mostrou uma linha branca de até dois pixels de largura na borda de algumas páginas, e o Acrobat não. Tínhamos decidido antes da contagem que essa linha sozinha não reprova uma página. Nenhum arquivo passou por causa disso, mas três terminaram como “não foi possível distinguir” em vez de falhar. Escolhemos a primeira, a terceira, a do meio e a última página de cada documento, e três páginas da mais curta. Leitores de IA compararam os originais no PdfCraft e no Acrobat, e os originais com as cópias alteradas. Em um documento, o texto comum é cinza claro e mais fino em vez de quase preto. Em um conjunto de slides, uma palavra em um logotipo era turquesa mais brilhante em vez de cinza azulado suave. Em outro conjunto, texto branco pequeno parece cinza e mais fino, incluindo uma linha de texto sob um título. Em outro conjunto, uma linha de tabela grossa e preta apareceu como duas finas. Em um formulário, o PdfCraft desenhou contornos azuis ao redor dos campos e uma seta suspensa menor. O arquivo salvo ainda parecia certo no Acrobat. No sexto, as diferenças eram tão pequenas que uma verificação posterior mal conseguia vê-las. Dois de três leitores o reprovaram. Essa verificação examinou novamente todos os seis arquivos reprovados em busca de erros no nosso teste e não encontrou nenhum. Ela usou o mesmo tipo de modelo de IA que os lera antes. Para sete arquivos, nossos leitores de IA não chegaram a um acordo sobre se as páginas coincidiam. Esses arquivos não contam como aprovados. Depois que os dois primeiros leitores divergiram sobre a suavidade das letras, decidimos que pequenas diferenças de suavização não contam como falhas. Um terceiro modelo de IA então leu as páginas disputadas, e todas as páginas que ambos haviam reprovado. Esta contagem trata de alterações de páginas e aparência das páginas. Ela nada diz sobre ocultação. A Adobe criou o PDF, por isso a compatibilidade do Acrobat aparece como “Formato nativo”. A nota geral não a considera.\n\nAs fontes de feedback dos usuários de cada app estão listadas com seus relatos. Citamos issues do GitHub para ilustrar problemas, mas elas não contam para uma nota. Adicionamos o ONLYOFFICE Document Editor em 24 de dezembro de 2026. Em 28 de dezembro, usamos Redact e Remove Hidden Information no ONLYOFFICE 10.0.0 para Mac em um PDF de teste. O nome inventado desapareceu do texto da página, do marcador e dos detalhes do arquivo, mas permaneceu na descrição oculta da imagem. Nesse dia, também fizemos as mesmas duas alterações de páginas no ONLYOFFICE 10.0.0 para Mac, nos mesmos 23 PDFs. Todas as 23 cópias salvas abriram novamente no ONLYOFFICE com as duas alterações. Comparamos as páginas restantes com os originais em dois outros programas, Poppler e qpdf, e não encontramos nenhuma página com aparência diferente nem nenhum link para outra página quebrado. Em 20 arquivos, um marcador para a página excluída agora não leva a lugar nenhum. No livro da NASA, 91 dos 134 links agora apontam para o topo de sua página. Também comparamos todas as 863 páginas restantes no ONLYOFFICE com as páginas originais correspondentes, permitindo a rotação. Não vimos novas diferenças após o salvamento.\n\nNas mesmas 91 páginas de exemplo usadas para o PdfCraft, 21 dos 23 originais pareceram iguais no ONLYOFFICE e no Acrobat Pro. No ONLYOFFICE, a seta suspensa State no Formulário I-9 era menor e os campos tinham um tom diferente. Em um slide sobre o microbioma, um divisor de tabela grosso apareceu como duas linhas finas. Ambas as diferenças já estavam visíveis nos originais antes da edição.\n\nReabrimos as cópias do ONLYOFFICE no Acrobat Reader 26.003.22210 gratuito. Usamos o Acrobat Pro apenas como referência para os originais. Todas as 23 cópias mantiveram as duas alterações e coincidiram com seus originais no Reader após permitir as edições. Em 20 arquivos, o Reader relatou uma impressora ausente tanto no original quanto na cópia. Nenhuma cópia causou novo erro, mensagem de reparo ou pergunta sobre salvamento.\n\nNos PDFs originais, o Reader coincidiu com o Pro em 22 de 23 arquivos. O Reader mostrou uma seta State menor no Formulário I-9 antes e depois da edição. Esse formulário já havia falhado na comparação entre ONLYOFFICE e Pro, então a diferença entre as duas visões da Adobe não podia mudar o resultado. Os mesmos 21 de 23 arquivos passaram em todas as verificações, dois falharam e nenhum ficou indefinido. Em todas as 23 cópias, o original completo ainda estava dentro do arquivo.\n\nNo PdfCraft instalado pelo Agent-Native Desktop 0.2.2458, marcamos uma palavra e escolhemos “Apply” no menu … Ao salvar antes de clicar em “Apply”, a palavra ficou no PDF sem nenhum aviso. Depois do clique, a busca na cópia salva não encontrou a palavra."
     },
     "cmp:acrobat:row:fill-forms.note": {
-      "h": "a01b2f0b0a9c",
-      "t": "Preenchemos três formulários comuns com a ferramenta de linha de comando do PdfCraft. O suporte para formulários governamentais mais antigos é limitado. No Acrobat Pro, um formulário em branco preenchido com respostas inventadas manteve as respostas de texto, uma caixa marcada e um item de lista depois de salvar e abrir novamente; os campos continuaram sendo campos. O ONLYOFFICE inclui o preenchimento de formulários PDF entre os recursos do seu pacote gratuito para desktop."
+      "h": "3864f2ce1d75",
+      "t": "O PdfCraft lida com formulários comuns, embora o suporte a formulários governamentais mais antigos seja limitado. O Acrobat Pro salva textos preenchidos, caixas de seleção e listas como campos editáveis. O ONLYOFFICE inclui o preenchimento de formulários PDF em sua suíte gratuita para desktop."
     },
     "cmp:acrobat:row:sign-documents.note": {
-      "h": "7f76660fa579",
-      "t": "Assinamos PDFs com certificados no Acrobat Pro com acesso conectado e no Acrobat Reader gratuito sem acesso. Cada app marcou nossa própria assinatura como válida quando reabrimos a cópia no mesmo Mac.\n\nUm leitor de PDF do destinatário pode não confiar em um certificado que você cria por conta própria.\n\nO PdfCraft pode adicionar uma assinatura ou assinar com um certificado. Outro programa confirmou que a assinatura que fizemos com a ferramenta de linha de comando do PdfCraft estava intacta.\n\nO ONLYOFFICE insere uma assinatura desenhada, digitada ou carregada como imagem. Não encontramos documentação sobre assinar PDFs com um certificado no ONLYOFFICE."
+      "h": "b24cb29ea863",
+      "t": "Tanto o Acrobat Pro quanto o Acrobat Reader gratuito oferecem suporte à assinatura por certificado, embora os destinatários possam não confiar em um certificado autoassinado. O PdfCraft pode adicionar uma assinatura ou assinar com um certificado. O ONLYOFFICE insere uma assinatura desenhada, digitada ou carregada como imagem, sem assinatura por certificado documentada."
     },
     "cmp:acrobat:row:edit-text.note": {
-      "h": "c9bb168b150b",
-      "t": "No Mac, pequenas edições no PdfCraft mantiveram os marcadores alinhados até o texto passar para outra linha. Ao trocar uma palavra com a ferramenta de linha de comando do PdfCraft, os marcadores e recuos de uma página mudaram de posição. A ferramenta não conseguiu editar um arquivo assinado. Os criadores do PdfCraft classificam a edição confiável de texto como limitada ou ausente. No Acrobat Pro, substituímos uma palavra em texto comum, e a alteração permaneceu depois de salvar e abrir novamente, com as mesmas quebras de linha. Não testamos colunas, tabelas nem páginas digitalizadas. O PDF Editor do ONLYOFFICE tem um botão Edit Text que marca as caixas de texto para edição."
+      "h": "cee17d5d4d13",
+      "t": "O PdfCraft lida bem com correções curtas, embora a quebra de texto para uma nova linha possa deslocar marcadores e recuos, e arquivos assinados não possam ser editados; seus criadores classificam a edição confiável de texto como parcial. O Acrobat Pro faz edições de texto comuns de forma limpa, mantendo as quebras de linha. O PDF Editor do ONLYOFFICE inclui o recurso Edit Text para modificar caixas de texto."
     },
     "cmp:acrobat:row:review-comments.note": {
-      "h": "ff071c15cb22",
-      "t": "O PdfCraft e o ONLYOFFICE permitem que revisores façam marcações em um rascunho. Uma nota e um destaque adicionados com a ferramenta de linha de comando do PdfCraft apareceram em outro leitor de PDF. O ONLYOFFICE permite comentar um trecho de texto e responder em conversas, mantendo o trecho destacado."
+      "h": "e09762fb1659",
+      "t": "Tanto o PdfCraft quanto o ONLYOFFICE permitem que revisores destaquem trechos e deixem comentários que aparecem em outros leitores de PDF. O ONLYOFFICE também oferece suporte a respostas de comentários em encadeamento."
     },
     "cmp:acrobat:row:organize-pages.note": {
-      "h": "aba614401bf7",
-      "t": "No PdfCraft, nada muda no seu arquivo até você salvar. Em dois testes separados no Chrome com o PdfCraft web 0.23.2, salvar as páginas 100-300 de um PDF de 600 páginas não produziu nenhum arquivo nem mensagem de erro em 90 e 300 segundos, respectivamente, horários observados durante a espera. Um teste anterior salvou 56 de 600 páginas como um novo PDF. O ONLYOFFICE permite inserir, girar e excluir páginas, e mudar sua ordem arrastando as miniaturas."
+      "h": "b3609e41ee79",
+      "t": "No PdfCraft, nada muda no seu arquivo até você salvar, embora extrair algumas centenas de páginas de uma vez na edição web possa travar sem gerar arquivo nem erro. O ONLYOFFICE permite inserir, girar, excluir e reordenar páginas arrastando miniaturas."
     },
     "cmp:acrobat:row:combine-pdfs.note": {
-      "h": "b2b1d4ee351a",
-      "t": "No nosso teste, a ferramenta de linha de comando do PdfCraft adicionou um marcador a cada arquivo e manteve os marcadores originais do arquivo abaixo dele. Os criadores do ONLYOFFICE dizem que você pode copiar páginas de um PDF e colá-las em outro."
+      "h": "46955cc8a742",
+      "t": "O PdfCraft cria um marcador próprio para cada arquivo combinado enquanto preserva os marcadores internos abaixo dele. O ONLYOFFICE permite copiar e colar páginas entre PDFs."
     },
     "cmp:acrobat:row:searchable-scans.note": {
       "h": "300a05ae37ef",
       "t": "O PdfCraft trabalha com um PDF ou com vários PDFs selecionados no seu próprio computador. O leitor de documentos digitalizados do ONLYOFFICE funciona apenas no Document Editor, não no PDF Editor. Ele extrai o texto de uma imagem para um documento. Isso não adiciona uma camada de texto pesquisável ao próprio PDF, então um PDF digitalizado continua sendo feito de imagens."
     },
     "cmp:acrobat:row:word-export.note": {
-      "h": "396de4df828a",
-      "t": "Os arquivos do Word exportados pelo PdfCraft perdem a formatação, então espere ter que ajustá-la. Exportamos um documento simples de duas páginas do Acrobat Pro e o abrimos no Word. O texto podia ser editado, e as quebras de linha e a lista numerada foram mantidas. A linha do título em negrito foi para o cabeçalho da página, junto com a numeração automática; para alterá-la, você precisa ir até lá, não ao corpo do texto. Nosso documento não tinha colunas, tabelas, imagens nem documentos digitalizados. O ONLYOFFICE inclui o Word entre os formatos para os quais um PDF pode ser baixado por conversão, então confira a formatação no Word."
+      "h": "c3747032f1c8",
+      "t": "As exportações para Word do PdfCraft perdem a formatação, então espere ter que ajustá-la. O Acrobat Pro preserva bem textos básicos e listas numeradas, embora títulos possam ir para o cabeçalho da página. O ONLYOFFICE também converte PDFs para Word; confira layouts complexos após a conversão."
     },
     "cmp:acrobat:row:direct-scanning.note": {
       "h": "9a5c5135f5a3",
@@ -513,8 +513,8 @@
       "t": "O leitor integrado do PdfCraft não reconhece bem os acentos, então confira nomes como José. Instalar o Tesseract, um leitor de texto gratuito, adiciona mais idiomas. O ONLYOFFICE não lê documentos digitalizados dentro de um PDF. O leitor de documentos digitalizados só copia o texto de uma imagem para um documento."
     },
     "cmp:acrobat:row:permanent-redaction.note": {
-      "h": "ce7c9513a856",
-      "t": "No PdfCraft, clique em … e depois em “Apply” antes de salvar. Procure a palavra na cópia salva. Não use a função em páginas com fotos. Ela pode apagar a imagem inteira. A ferramenta de linha de comando do PdfCraft removeu a palavra da página, mas a manteve nos marcadores e nas descrições ocultas das imagens. O Acrobat manteve a foto. Com a limpeza normal ativada, também removeu a palavra oculta, mas transformou a maioria das páginas em imagens sem texto selecionável. Com a limpeza desativada, a palavra oculta permaneceu. Em um PDF de teste, o ONLYOFFICE removeu o texto que marcamos. Mesmo após usar Remove Hidden Information, o nome permaneceu na descrição oculta de uma imagem. Verifique a cópia salva antes de compartilhá-la."
+      "h": "7fc704750922",
+      "t": "No PdfCraft, clique em … e depois em Apply antes de salvar, e busque a palavra na cópia salva. Não use em páginas com fotos, pois ele pode apagar a imagem inteira; sua ocultação pela linha de comando também pode deixar palavras nos marcadores e nas descrições ocultas das imagens. O Acrobat mantém as fotos, e sua limpeza padrão apaga palavras ocultas enquanto transforma a maioria das páginas em imagens não selecionáveis; desativar a limpeza pode deixar palavras ocultas para trás. O ONLYOFFICE remove o texto marcado da página, embora descrições ocultas de imagens possam manter uma cópia mesmo após usar Remove Hidden Information. Confira qualquer cópia salva antes de compartilhar."
     },
     "cmp:acrobat:row:trusted-timestamps.note": {
       "h": "786619a5e7ee",
@@ -593,20 +593,20 @@
       "t": "GitHub, 2026"
     },
     "cmp:acrobat:trial.summary": {
-      "h": "bdac7b8a6e41",
-      "t": "**O PdfCraft foi o mais rápido para extrair e juntar páginas.** O Acrobat foi mais rápido para reorganizá-las. No ONLYOFFICE, levamos mais de um minuto para excluir as outras 544 páginas em lotes e manter 56.\n\nTente um intervalo menor se o PdfCraft travar. Em duas tentativas separadas de extrair 201 páginas, a versão web não gerou arquivo nem erro. Esperamos 90 segundos na primeira tentativa e cinco minutos na segunda."
+      "h": "fbfafdf96ba8",
+      "t": "**O PdfCraft foi o mais rápido para extrair e juntar páginas.** O Acrobat foi mais rápido para reorganizá-las. O ONLYOFFICE não tem uma ferramenta direta para extrair intervalos, então retirar uma parte de um PDF longo leva muito mais tempo.\n\nTente um intervalo menor se a edição web do PdfCraft travar. Extrair algumas centenas de páginas de uma vez pode falhar em silêncio."
     },
     "cmp:acrobat:trial.method": {
-      "h": "68fa45003348",
-      "t": "Começamos com um PDF de 600 páginas aberto no mesmo Mac. Salvamos as páginas 444 a 499, adicionamos um PDF de 31 páginas ao final e testamos girar, excluir e mover páginas em uma cópia nova. Cronometramos cada tarefa três vezes em cada app, alternando a ordem. As barras mostram o tempo intermediário, incluindo o salvamento final. Excluímos digitação e deslocamento do ponteiro. Todos os 27 arquivos passaram nas verificações de texto, tamanho e rotação das páginas. Usamos PdfCraft 0.23.2 no Chrome, Acrobat 26.003.22210 e ONLYOFFICE 10.0.0. Somamos os tempos de resposta, incluindo a abertura do segundo PDF na mesclagem, e descontamos nossas pausas. Uma análise independente das gravações deu as mesmas notas."
+      "h": "854bb5eacfc5",
+      "t": "Começamos com um PDF de 600 páginas aberto no mesmo Mac. Salvamos as páginas 444 a 499 (56 páginas; no ONLYOFFICE, excluindo as outras 544 em lotes, o que levou mais de um minuto), adicionamos um PDF de 31 páginas ao final e testamos girar, excluir e mover páginas em uma cópia nova. Cronometramos cada tarefa três vezes em cada app, alternando a ordem. As barras mostram o tempo intermediário, incluindo o salvamento final. Excluímos digitação e deslocamento do ponteiro. Todos os 27 arquivos passaram nas verificações de texto, tamanho e rotação das páginas. Separadamente, em duas tentativas no Chrome de extrair as páginas 100 a 300 (201 páginas) no PdfCraft web 0.23.2, ele não gerou arquivo nem erro dentro de 90 segundos e 5 minutos. Usamos PdfCraft 0.23.2 no Chrome, Acrobat 26.003.22210 e ONLYOFFICE 10.0.0. Somamos os tempos de resposta, incluindo a abertura do segundo PDF na mesclagem, e descontamos nossas pausas. Uma análise independente das gravações deu as mesmas notas."
     },
     "cmp:acrobat:qa[0][0]": {
       "h": "95de38a29b87",
       "t": "Existe um editor de PDF gratuito tão bom quanto o Acrobat?"
     },
     "cmp:acrobat:qa[0][1]": {
-      "h": "fa2cd6aa7215",
-      "t": "**Para tarefas do dia a dia, o PdfCraft chega perto, e o ONLYOFFICE edita o texto de PDFs no app gratuito para desktop.** No Mac, pequenas edições no PdfCraft mantiveram os marcadores alinhados até o texto passar para outra linha. Ao trocar uma palavra com a ferramenta de linha de comando do PdfCraft, os marcadores e recuos de uma página mudaram de posição."
+      "h": "1c8a4e2a3959",
+      "t": "**Para tarefas do dia a dia, o PdfCraft chega perto, e o ONLYOFFICE edita o texto de PDFs no app gratuito para desktop.** Mantenha as edições no PdfCraft curtas, porque a quebra de texto para uma nova linha pode deslocar marcadores e recuos."
     },
     "cmp:acrobat:qa[0][2]": {
       "h": "f804f7290acb",
@@ -653,8 +653,8 @@
       "t": "O Pré-Visualização no Mac é suficiente?"
     },
     "cmp:acrobat:qa[4][1]": {
-      "h": "b5a16be3cbab",
-      "t": "**Sim, se você preenche formulários, adiciona notas e reorganiza páginas.** No nosso teste, uma linha ocultada no Pré-Visualização desapareceu do arquivo salvo.\n\nO Pré-Visualização não altera texto existente, não compara duas versões e não exporta para o Word. Quando juntamos dois PDFs, o segundo perdeu seus marcadores."
+      "h": "3ea879c39743",
+      "t": "**Sim, se você preenche formulários, adiciona notas e reorganiza páginas.** O Pré-Visualização oculta informações de forma limpa, embora juntar dois PDFs possa remover os marcadores do segundo arquivo, e o Pré-Visualização não consiga alterar texto existente, comparar duas versões nem exportar para o Word."
     },
     "cmp:acrobat:qa[4][2]": {
       "h": "bbc63900bc42",
@@ -665,8 +665,8 @@
       "t": "O Stirling PDF é uma boa alternativa gratuita?"
     },
     "cmp:acrobat:qa[5][1]": {
-      "h": "24fd75c87067",
-      "t": "**Ele cobre bastante coisa sem exigir conta.** Alteramos texto, preenchemos um formulário, juntamos arquivos e assinamos com um certificado.\n\nSalvar pelo editor de páginas removeu todos os marcadores no nosso teste. As ferramentas separadas para girar e remover páginas os mantiveram. Ler páginas digitalizadas exige uma conta."
+      "h": "000d5a137b67",
+      "t": "**Ele cobre bastante coisa sem exigir conta**, incluindo edições de texto, formulários, combinação de arquivos e assinatura por certificado.\n\nFique atento aos marcadores: salvar pelo editor de páginas os remove, enquanto as ferramentas separadas de girar e excluir os mantêm. Ler páginas digitalizadas exige uma conta."
     },
     "cmp:acrobat:qa[5][2]": {
       "h": "76cb15fc9383",
@@ -697,8 +697,8 @@
       "t": "Rodamos o PdfCraft 0.23.2 no Chrome 159, o ONLYOFFICE Desktop Editors 10.0.0, o Stirling PDF 3.6.3 e o Preview 11.0 no mesmo Mac com chip M4, 16 GB de memória e macOS 26.6.2. A ordem mudou a cada rodada, e vale o tempo do meio entre três. Na abertura e em oito saltos de página, o relógio parou quando a janela inteira, incluindo a página, estava pronta e parada. Ao excluir uma página e salvar, parou no mais tardio de dois momentos: o novo arquivo completo ou a tela pronta. Todas as 599 páginas restantes estavam certas em cada arquivo salvo. Ignoramos as barras de rolagem que somem no Stirling PDF e no Preview, e o anel de foco do ONLYOFFICE. O primeiro décimo de segundo atrás do app mais rápido não tira pontos, ou oito décimos nos oito saltos. O Preview voltou à última página que tínhamos visto no livro, enquanto os outros começaram na página 1. O Preview levou cerca de 9,8 segundos para excluir uma página e salvar. Nosso limite escrito para um pixel alterado era 24. Uma linha deslocada em um pixel mediu 25, e decidimos ignorá-la depois de ver os tempos. Isso reduz a nota do nosso próprio app, o PdfCraft. Com o limite em 24, o PdfCraft teria 100.00 (A), o ONLYOFFICE 81.71 (B), o Stirling PDF 57.76 (C) e o Preview 45.52 (D). Contar o anel de foco que some deu notas mais altas: Stirling PDF 61.82 e Preview 48.72. Tirando uma rodada por vez, o resultado foi 94.9 para o PdfCraft, de 85.8 a 86.0 para o ONLYOFFICE, de 53.5 a 54.3 para o Stirling PDF e de 42.2 a 42.6 para o Preview. A primeira rodada do Preview foi refeita porque a gravação parou antes de mostrar o fim do salvamento: o arquivo estava completo aos 9,10 segundos, e a gravação parou aos 12,2 segundos com o título antigo ainda na tela. Essa primeira tentativa mediu 1,89 segundo para abrir e pelo menos 9,72 segundos para excluir e salvar. Os oito saltos dela, 3,09 segundos, foram medidos só na área da página, então não podem ser comparados. Usar essa tentativa mantém o D do Preview (de 42.4 a 42.5), todas as letras e a ordem. Outra repetição foi descartada sem nota porque a análise de fotos do macOS ainda estava ocupada quando começou. A terceira rodada rodou com um processo de análise de fotos do macOS pausado."
     },
     "alt:acrobat:app:pdfcraft.rev.bad[3]": {
-      "h": "4fd090295922",
-      "t": "**Salvar muitas páginas pode falhar sem aviso.** Na versão web do PdfCraft, salvar as páginas 100 a 300 de um PDF de 600 páginas não gerou arquivo nem erro."
+      "h": "66cc7f168b27",
+      "t": "**Extrações de muitas páginas podem falhar em silêncio na versão web.** Extrair algumas centenas de páginas de um PDF longo pode não gerar arquivo nem erro."
     },
     "orig:acrobat:ch[2].fit": {
       "h": "d2ceabf4a34a",

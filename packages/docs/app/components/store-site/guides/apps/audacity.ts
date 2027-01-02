@@ -71,7 +71,7 @@ export const audacity: AppGuide = {
               source:
                 "https://manual.audacityteam.org/man/importing_audio.html",
             },
-            "We haven’t tested this transfer from Audition; export each track as its own audio file.",
+            "We haven’t tested this transfer from Audition. Export each track as its own audio file.",
           ],
         },
         {
@@ -267,7 +267,7 @@ export const audacity: AppGuide = {
               text: "Spectral Delete tool",
               href: "https://www.audacityteam.org/manual/effects/spectral-tools/spectral-delete",
             },
-            " targets the frequencies you select. In Audacity 4.0.2 for Mac, we selected a high beep in the spectrogram and chose Edit > Delete (Leave gap). The beep dropped sharply while the lower speech frequencies barely changed. If a beep covers part of a word at the same pitch, you may lose some of the word too.",
+            " targets the frequencies you select. On a Mac, select the beep in the spectrogram and choose Edit > Delete (Leave gap). This can reduce a high beep without shortening the recording. If a beep covers part of a word at the same pitch, you may lose some of the word too.",
           ],
         },
       ],
@@ -314,7 +314,7 @@ export const audacity: AppGuide = {
   questions: [
     [
       "Can Audacity record from a microphone or an old tape?",
-      "**Yes.** Audacity records from any microphone your computer recognizes, and you can digitize tapes through your computer’s audio input or a USB audio adapter.\n\nGet Audacity from its own site for recording; we haven’t checked microphone recording in the Agent-Native version.",
+      "**Yes.** Audacity records from any microphone your computer recognizes, and you can digitize tapes through your computer’s audio input or a USB audio adapter.\n\nGet Audacity from its own site for recording. We haven’t checked microphone recording in the Agent-Native version.",
       "Recording in Audacity",
       "https://www.audacityteam.org/manual/menu-bar/record/",
     ],
@@ -326,13 +326,13 @@ export const audacity: AppGuide = {
     ],
     [
       "Will Audacity keep my recording safe?",
-      "**Automatic saving is back, but crash recovery isn’t.** Version 4.0.2 restored automatic saving while you record.\n\nAutomatic recovery after a crash is only in the test version of 4.1 so far, and users still report crashes and lost work in 4.0.",
+      "**Don’t rely on autosave alone.** Audacity 4.0.2 saves while you record.\n\nAutomatic recovery after a crash is only in the test version of 4.1 so far, and users still report crashes and lost work in 4.0.",
       "What Audacity 4.0.2 fixed",
       "https://github.com/audacity/audacity/releases/tag/Audacity-4.0.2",
     ],
     [
       "Can Audacity change the speed without changing the voice?",
-      "**Yes.** You can stretch a clip on the timeline or enter an exact speed percentage while keeping pitch separate.\n\nAudacity 4.0 can’t play a file faster just for listening; that returns in 4.1.",
+      "**Yes.** You can stretch a clip on the timeline or enter an exact speed percentage while keeping pitch separate.\n\nAudacity 4.0 can’t play a file faster just for listening. That returns in 4.1.",
       "Changing speed in Audacity",
       "https://www.audacityteam.org/manual/clips/trim-and-stretch/",
     ],

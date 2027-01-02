@@ -169,8 +169,8 @@
       "t": "**Il n’y a ni échelle de dessin ni finition professionnelle.** Vous n’avez pas de règles ni d’unités réelles pour les plans d’étage, et un utilisateur prévient que son aspect esquissé donne une impression peu professionnelle aux diagrammes destinés aux clients."
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[1]": {
-      "h": "d55917223d36",
-      "t": "**Les dessins OmniGraffle existants ne sont pas repris.** Excalidraw ne peut pas ouvrir les fichiers OmniGraffle, et un SVG exporté peut arriver sous forme d'une seule image plate non modifiable (le nôtre l'a fait)."
+      "h": "0e451374422b",
+      "t": "**Les dessins OmniGraffle existants ne sont pas repris.** Excalidraw ne peut pas ouvrir les fichiers OmniGraffle, et un SVG exporté peut arriver sous forme d’une seule image plate que vous ne pouvez pas modifier."
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[2]": {
       "h": "201f01b76c3d",
@@ -333,8 +333,8 @@
       "t": "Puis-je créer un schéma Graphviz à partir d’un tableur ?"
     },
     "alt:omnigraffle:app:graphviz.rev.qa[0].a": {
-      "h": "0d59b26f5963",
-      "t": "Oui, un tableur peut écrire la liste des connexions à votre place. Deux colonnes indiquent les lieux reliés et une troisième les relie, par exemple \"London\" -> \"Rome\" ; avec digraph { … } autour, vous obtenez un schéma DOT à coller dans Graphviz Online."
+      "h": "a511db63f5e0",
+      "t": "Oui, un tableur peut écrire la liste des connexions à votre place. Deux colonnes indiquent les lieux reliés et une troisième les relie, par exemple \"London\" -> \"Rome\". Entourez les lignes de digraph { … } pour obtenir un schéma DOT à coller dans Graphviz Online."
     },
     "alt:omnigraffle:app:graphviz.rev.qa[0].sources[0]": {
       "h": "1880457c0c6d",
@@ -377,8 +377,8 @@
       "t": "Les offres d’Excalidraw pour les outils de migration"
     },
     "alt:omnigraffle:compat.table.takeaway": {
-      "h": "5bbc63995d30",
-      "t": "**Gardez le fichier OmniGraffle si le dessin doit encore évoluer** ; prévoyez de refaire le dessin."
+      "h": "5f2da4fc1e99",
+      "t": "**Gardez le fichier OmniGraffle si le dessin doit encore évoluer.** Prévoyez de refaire le dessin."
     },
     "alt:omnigraffle:compat.table.caption": {
       "h": "a0714afa434c",
@@ -417,8 +417,8 @@
       "t": "Accepte uniquement le texte DOT"
     },
     "alt:omnigraffle:compat.table.row[1].c[2]": {
-      "h": "e2b3aa70d4fd",
-      "t": "Vous ne pouvez pas déplacer les boîtes dans Graphviz Online, donc modifiez le texte DOT ou changez de disposition. OmniGraffle 7.26.1 a importé notre fichier DOT avec ses libellés, même s’il ne lit qu’une partie du langage."
+      "h": "c485246a6d00",
+      "t": "Vous ne pouvez pas déplacer les boîtes dans Graphviz Online, donc modifiez le texte DOT ou changez de disposition. OmniGraffle a importé notre fichier DOT avec ses libellés, même s’il ne lit qu’une partie du langage."
     },
     "orig:omnigraffle:win.alt": {
       "h": "49189b596706",
@@ -465,8 +465,8 @@
       "t": "**Passez à Excalidraw pour créer rapidement des organigrammes et des maquettes approximatives**, ou si vos collègues n’utilisent pas tous un Mac.\n\n**Passez à Graphviz Online si vous cartographiez surtout des connexions**, comme des systèmes, des itinéraires ou des arbres généalogiques, et que saisir du texte ne vous dérange pas.\n\n**Gardez OmniGraffle si vous dessinez à l’échelle** ou si vous devez placer des éléments avec précision sur plusieurs calques. Rien sur cette page ne lui arrive à la cheville pour cela."
     },
     "cmp:omnigraffle:method": {
-      "h": "a898deed3a7b",
-      "t": "OmniGraffle sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte.\n\nDans Excalidraw, nous avons converti du texte Mermaid en trois boîtes et deux flèches. Nous avons aussi essayé deux fichiers OmniGraffle et un SVG créé dans OmniGraffle par d’autres personnes et partagé publiquement. Excalidraw a refusé les deux fichiers, et le SVG est arrivé sous forme d’image aplatie. Nous avons exécuté l’éditeur web de Graphviz Online (ecaf161a) localement dans Chrome 159 sur Mac. Son code envoie le texte saisi à l’analyseur DOT, et nous avons aussi vérifié dans son code que Share envoie le texte du diagramme à deux services externes de raccourcissement de liens. Nous avons saisi le texte complet de deux fichiers .graffle publics. Les deux ont renvoyé une erreur de syntaxe à la première ligne. Un diagramme DOT a fonctionné avant et après chaque essai. Les fonctionnalités d’Excalidraw que nous n’avons pas testées, dont les bibliothèques de formes, sont décrites dans sa documentation et son code source. Tout le reste sur OmniGraffle vient de ses propres pages et de personnes qui l’utilisent. Nous avons essayé d’y ouvrir un fichier DOT sans compte, mais il ne s’est pas ouvert. Les images d’OmniGraffle sont fournies par The Omni Group et montrent les diagrammes du fabricant. OmniGraffle est une marque de The Omni Group. Les itinéraires viennent de la base de démonstration Airlines de Postgres Professional. Les citations renvoient aux publications originales."
+      "h": "7ed0b49d0b1a",
+      "t": "OmniGraffle sert de référence pour son propre format, sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte.\n\nDans Excalidraw, nous avons converti du texte Mermaid en trois boîtes et deux flèches. Nous avons aussi essayé deux fichiers OmniGraffle et un SVG créé dans OmniGraffle par d’autres personnes et partagé publiquement. Excalidraw a refusé les deux fichiers, et le SVG est arrivé sous forme d’image aplatie. Nous avons exécuté l’éditeur web de Graphviz Online (ecaf161a) localement dans Chrome 159 sur Mac. Son code envoie le texte saisi à l’analyseur DOT, et nous avons aussi vérifié dans son code que Share envoie le texte du diagramme à deux services externes de raccourcissement de liens. Nous avons saisi le texte complet de deux fichiers .graffle publics. Les deux ont renvoyé une erreur de syntaxe à la première ligne. Un diagramme DOT a fonctionné avant et après chaque essai. Les fonctionnalités d’Excalidraw que nous n’avons pas testées, dont les bibliothèques de formes, sont décrites dans sa documentation et son code source. Tout le reste sur OmniGraffle vient de ses propres pages et de personnes qui l’utilisent. Lors d’un essai d’OmniGraffle 7.26.1, il a importé notre fichier DOT avec ses libellés. Lors d’un essai précédent sans compte, un fichier DOT ne s’était pas ouvert. Les images d’OmniGraffle sont fournies par The Omni Group et montrent les diagrammes du fabricant. OmniGraffle est une marque de The Omni Group. Les itinéraires viennent de la base de démonstration Airlines de Postgres Professional. Les citations renvoient aux publications originales."
     },
     "cmp:omnigraffle:row:place-shapes.note": {
       "h": "8c6e177d6f0c",
@@ -701,8 +701,8 @@
       "t": "Lequel peut ouvrir des fichiers Visio ?"
     },
     "cmp:omnigraffle:qa[4][1]": {
-      "h": "f5f38ce681f0",
-      "t": "**Seulement OmniGraffle, avec Pro.** Omni Group présente l’importation Visio comme une fonctionnalité Pro ; nous n’avons pas testé de fichier Visio ici."
+      "h": "5aae3f7a99f5",
+      "t": "**Seulement OmniGraffle, avec Pro.** Omni Group présente l’importation Visio comme une fonctionnalité Pro. Nous n’avons pas testé de fichier Visio ici."
     },
     "cmp:omnigraffle:qa[4][2]": {
       "h": "8b2748fcd748",
@@ -740,10 +740,6 @@
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
     },
-    "cmp:omnigraffle:speed[Excalidraw]": {
-      "h": "9b19e8f36645",
-      "t": "La note de vitesse d'Excalidraw vient de notre test de plan de places avec tldraw. Les deux éditeurs fonctionnaient hors ligne dans nos propres pages de test avec 3,240 places par diagramme. OmniGraffle ne faisait pas partie de ce test."
-    },
     "cmp:omnigraffle:add[0].scope": {
       "h": "8415a66a196a",
       "t": "Temps médians pour quatre tâches, trois séries chacune dans Graphviz Online et Mermaid Live Editor · Linux · 27 décembre 2026"
@@ -763,10 +759,6 @@
     "cmp:omnigraffle:add[0].gn[Mermaid Live Editor]": {
       "h": "c269fd84207c",
       "t": "Ce test Linux distinct ne compare que Graphviz Online et Mermaid Live Editor. Les notes n’incluent pas draw.io, Excalidraw ni tldraw."
-    },
-    "cmp:omnigraffle:speed[Graphviz Online]": {
-      "h": "4c8bde0c9645",
-      "t": "Les résultats Linux comparent Graphviz Online et Mermaid Live Editor. OmniGraffle ne faisait pas partie de ce test."
     },
     "cmp:omnigraffle:add[1].scope": {
       "h": "77bb340d2881",

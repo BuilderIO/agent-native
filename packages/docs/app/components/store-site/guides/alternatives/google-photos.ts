@@ -6,7 +6,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
   slug: "google-photos",
   lead: "Who will **keep your photos backed up**? Running your own library gives you control and makes you responsible for a second copy.",
   quickTake:
-    "Choose **Google Photos** for automatic family backups.\nPick **Ente Photos** for encrypted hosted storage.\nFor face search on your own hardware, use the full **Immich** server. The Get edition omits it.",
+    "Choose **Google Photos** for automatic family backups.\nPick **Ente Photos** for encrypted hosted storage.\nFor face search on your own hardware, use the full **Immich** server. The version you install here leaves it out.",
   overview:
     "Ente hosts up to 10 GB for free. Immich’s full version needs someone to run the server and keep a second copy of the library.",
   original: {
@@ -295,7 +295,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
           },
           {
             q: "Does the Agent-Native version of Immich back up my phone?",
-            a: "**No. Your phone can’t reach the version Get installs.** Use the full Immich server for phone backup. On an emulated Android 14 phone, new photos backed up even with the app closed.",
+            a: "**No. Your phone can’t reach the version you install here.** Use the full Immich server for phone backup. On an Android emulator, new photos backed up even with the app closed.",
             sources: [
               [
                 "Network settings for the bundled server",

@@ -137,8 +137,8 @@
       "t": "WordCraft 0.21.0 中的 Open Studio Handbook 範本。按一下 Why share a studio? 標題並選擇 Center align，標題就會在頁面上置中；再按一下 Left align，標題就會回到左邊界。最後再按一下，將游標移回標題。"
     },
     "alt:word:app:wordcraft.rev.intro": {
-      "h": "37d5cae0674c",
-      "t": "WordCraft 用於修訂草稿時讓人感到熟悉，從邊距批註到 References 分頁都能上手。PDF 匯出在桌面應用程式中可行，但在 Get 安裝的版本中失敗。"
+      "h": "76b7efe70093",
+      "t": "WordCraft 用於修訂草稿時讓人感到熟悉，從邊距批註到 References 分頁都能上手。PDF 匯出在桌面應用程式中可行，但在您在此安裝的版本中失敗。"
     },
     "alt:word:app:wordcraft.rev.good[0]": {
       "h": "fed8a97c1921",
@@ -193,8 +193,8 @@
       "t": "如果我正在寫作時 WordCraft 當機，會發生什麼事？"
     },
     "alt:word:app:wordcraft.rev.qa[0].a": {
-      "h": "0293de1fdbf7",
-      "t": "**在瀏覽器中重新載入 WordCraft 前請先儲存。** 在網頁版中，AutoSave 似乎處於關閉狀態。我們確認瀏覽器的重新載入警告後，遺失了未儲存的修改。\n\nWordCraft 表示其桌面應用程式會為非密碼保護的檔案儲存復原副本。我們沒有測試當機復原，也沒有測試開啟 AutoSave 後的重新載入。"
+      "h": "4b011c141ae9",
+      "t": "**從 Store 取得的 WordCraft 在當機後不會找回未儲存的內容，請經常儲存。** 在網頁版中，AutoSave 似乎處於關閉狀態。我們確認瀏覽器的重新載入警告後，遺失了未儲存的修改。\n\nWordCraft 表示，其開發者自己的桌面應用程式會儲存復原副本，但密碼保護的檔案除外。我們沒有測試該應用程式。"
     },
     "alt:word:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",
@@ -481,8 +481,8 @@
       "t": "**由你挑選這是誰的 AI。** GenOffice 說，你可以用 Genspark 登入，加上你自己的 OpenAI、Claude 或 Gemini API 金鑰，或用本機模型。"
     },
     "alt:word:app:genoffice-docs.rev.good[2]": {
-      "h": "c68333c91811",
-      "t": "**你可以離線工作。** GenOffice 說，你可以關閉助理，不用帳號就編輯電腦上的檔案；只有線上助理會把文字送出去。"
+      "h": "9151fdc65827",
+      "t": "**你可以離線工作。** GenOffice 說，你可以關閉助理，不用帳號就編輯電腦上的檔案。只有線上助理會把文字送出去。"
     },
     "alt:word:app:genoffice-docs.rev.bad[0]": {
       "h": "7648343f5203",
@@ -557,8 +557,8 @@
       "t": "**切換編輯器時，換頁、腳註和第一頁可能改變**。"
     },
     "alt:word:compat.table.caption": {
-      "h": "10d2a6e428f5",
-      "t": "在 Word 中編輯並重新開啟的 12 份 GOV.UK 文件，外加一份獨立的 22 檔案 PDF 檢查（GenOffice 完成了 21 份）。每個應用程式用的版本或工具見 How we grade。"
+      "h": "9930db491f33",
+      "t": "重新於 Word 開啟編輯後的 Word 文件，外加一項獨立的 PDF 頁數檢查。確切數量以及每個應用程式使用的版本或工具，請見 How we grade。"
     },
     "alt:word:compat.table.col[0]": {
       "h": "ce8c9bff91dd",
@@ -573,48 +573,48 @@
       "t": "測試結果"
     },
     "alt:word:compat.table.row[0].c[0]": {
-      "h": "00bc00b667ab",
-      "t": "12 份中有 4 份"
+      "h": "e359d038c1f6",
+      "t": "三分之一通過"
     },
     "alt:word:compat.table.row[0].c[1]": {
-      "h": "4373c0a057ee",
-      "t": "22 份中有 18 份"
+      "h": "4877ee9649ba",
+      "t": "大多數保留了頁數"
     },
     "alt:word:compat.table.row[0].c[2]": {
       "h": "b938fcfcff70",
       "t": "其中一份文件的表格失去黑色底紋，因此白色標題在 Word 中變成黑字白底。"
     },
     "alt:word:compat.table.row[1].c[0]": {
-      "h": "4b51f2c50447",
-      "t": "12 份中有 2 份"
+      "h": "91b706ee84f1",
+      "t": "極少通過"
     },
     "alt:word:compat.table.row[1].c[1]": {
-      "h": "fa9eded4271d",
-      "t": "22 份中有 15 份"
+      "h": "754f28b18feb",
+      "t": "三分之二保留了頁數"
     },
     "alt:word:compat.table.row[1].c[2]": {
       "h": "bb58e7ff8ec3",
       "t": "大多數文件在 Word 中看起來都不一樣。有一份文件的**註腳從 8 開始，而不是 1**。"
     },
     "alt:word:compat.table.row[2].c[0]": {
-      "h": "00bc00b667ab",
-      "t": "12 份中有 4 份"
+      "h": "e359d038c1f6",
+      "t": "三分之一通過"
     },
     "alt:word:compat.table.row[2].c[1]": {
-      "h": "4373c0a057ee",
-      "t": "22 份中有 18 份"
+      "h": "4877ee9649ba",
+      "t": "大多數保留了頁數"
     },
     "alt:word:compat.table.row[2].c[2]": {
       "h": "13b3bf1ad76c",
       "t": "其他一些從桌面視窗儲存的檔案中，**隱藏註解與頁面的連結消失了**，圖片說明中的文字也連在一起。"
     },
     "alt:word:compat.table.row[3].c[0]": {
-      "h": "fe07d64b91d0",
-      "t": "12 份中有 6 份"
+      "h": "5715fb6cbc8e",
+      "t": "一半通過"
     },
     "alt:word:compat.table.row[3].c[1]": {
-      "h": "614f4f4597ec",
-      "t": "21 份中有 18 份"
+      "h": "4877ee9649ba",
+      "t": "大多數保留了頁數"
     },
     "alt:word:compat.table.row[3].c[2]": {
       "h": "87ac5b91d4ff",
@@ -761,8 +761,8 @@
       "t": "**長篇報告從 LibreOffice Writer 開始**，或試試 WordCraft 或 ONLYOFFICE，體驗熟悉的 Word 版面。\n\n**ONLYOFFICE 透過連接的服務處理共用草稿**，GenOffice Docs 則在頁面旁放一個 AI 助理。\n\n**如果別人每天都編輯你的文件**，就繼續用 Word；如果你運行 Word 巨集，或者合約倚賴精確分頁，也繼續用 Word。"
     },
     "cmp:word:method": {
-      "h": "6c52c509c695",
-      "t": "WordCraft 在 22 份 PDF 中有 13 份，至少 95% 的詞在 Word 中的位置約 2 mm 內。ONLYOFFICE 在七份中做到，競爭工具製作團隊的另一項比較涵蓋 1,000 份檔案。\n\n我們在 Word 中開啟 WordCraft 網頁編輯器編輯的副本，並使用其命令列工具做 PDF 比較。聯合國預算從 44 頁增加到 53 頁。\n\nWord 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。\n\n您在此安裝的版本在 PDF 匯出或比較兩份草稿方面未得分。PDF 匯出在 Mac 應用程式的短文件上可運作，但網頁版沒有給我們檔案。比較兩份草稿需要 WordCraft 桌面應用程式。\n\nHomebrew 在我們檢查的 12 個月中，每個月都列出 Mac 版 Word 的新版本。\n\n我們在 2026 年 12 月 23 日親自測試 Word 16.118 的引用、AI 寫作面板、文字欄與搜尋並取代。12 月 24 日，我們在不列印的情況下，查看了 Word、ONLYOFFICE 10.0.0 與 GenOffice Docs 0.15.259 列印視窗中的頁面選擇。在 Chrome 中，WordCraft 將第 2 與第 3 頁列印為 PDF。Agent-Native 的簽章版本在「預覽程式」中開啟了 WordCraft 的 PDF，但我們尚未檢查從那裡列印選取頁面。桌面版 Word 沒有 Microsoft 官方 Linux 版本，所以 Word 在「可在 Linux 執行」算零分，且其功能評等不變。\n\n為了比較換行與換頁，我們用四款替代軟體各自的命令列工具試了 22 份已發布 Word 檔案。WordCraft 使用的是 Mac 上的 0.21.0 版命令列工具。GenOffice Docs 完成了 21 份，其他都完成了全部 22 份。我們將頁面與作者在 Word 中製作的 PDF 比較。WordCraft 與 ONLYOFFICE 在 22 份檔案中有 18 份保留頁數，GenOffice Docs 在它完成的 21 份中有 18 份，LibreOffice Writer 在 22 份中有 15 份。我們排除了一份阿拉伯文與一份中文檔案，因為無法對應其字型。Agent-Native 安裝 WordCraft 網頁版，我們尚未讓它通過那 22 份檔案檢查。我們另外測試了它的「匯出」選單。我們也在 WordCraft Mac 應用程式 0.21.0 版將一份短文件匯出為 PDF。一項獨立基準將 ONLYOFFICE 伺服器版排第一，舊版 WordCraft 0.19.1 排這四款中的第二。\n\n我們取了 GOV.UK（英國政府網站）發布的 20 份 Word 文件。AI 代理為其中 18 份自行選了網頁，另兩份由固定規則選取。12 份計數的文件中，代理選了 11 份。兩份頁面清單都在任何應用程式儲存副本前就固定。之後我們將三份含電子郵件地址的文件，換成相同頁面清單中通過檢查的其他文件。當時部分應用程式已儲存了那三份的副本，但我們尚未在 Word 中開啟那三份。指令碼在每份文件做了一個小編輯並儲存。我們使用 Agent-Native 安裝的 WordCraft 0.21.0 網頁版、ONLYOFFICE 10.0.0 自己的視窗，以及不開啟視窗的 LibreOffice Writer 26.8.4。GenOffice Docs 0.15.259 使用其命令列工具，不是你會工作的視窗。我們在 Mac 的 Microsoft Word 16.118 中開啟儲存的副本，並將其頁面與原始文件比較。只有 12 份文件計數，因為其餘八份使用的字型並非兩台測試 Mac 都有。\n\n四款應用程式中，原始文件必須在編輯器中看起來正確，編輯副本回到 Word 後也必須看起來正確。AI 模型在不知道是哪款應用程式儲存的情況下比較回來的頁面。第一次計數後，我們加了一項檢查。那 12 份文件中的八份，編輯本身可能移位了東西，所以我們在 Word 中做相同編輯再比較一次。Word 也會做的變更不扣應用程式分。我們在看到新結果前就定了這條規則。一個 AI 模型 Claude Opus 5.6 做了這第二次比較。它改變了五項結果。一份文件從四款應用程式回來都正確，另一份從 WordCraft 回來時失敗。\n\n在 WordCraft 本身，12 份原始文件中有 5 份看起來與 Word 中相同。那五份中有四份也正確回來。這項檢查我們使用載入 Mac 自家字型的 WordCraft 指令。你必須自己將它加到工具列。七份原始文件在 Mac 的 GenOffice Docs 中看起來正確。六份正確回來，第七份的文字框編輯在命令列工具中遺失。從 Writer 回來正確的三份文件中，兩份在 Mac 上使用原始字型的 Writer 視窗中也看起來正確。第三份中有兩個清單項目從第 10 頁移到第 9 頁。Linux 上獨立的開啟測試使用替代字型。四份原始文件在裝好全部五款字型的 Mac 的 ONLYOFFICE 10.0.0 中看起來正確。四份都在 Word 中正確回來的九份編輯副本之列。\n\n在較早的編輯與儲存檢查（包括追蹤變更）中，我們用了 ONLYOFFICE 自己的視窗、不開啟視窗執行 LibreOffice Writer 的指令碼，以及 WordCraft 與 GenOffice Docs 的命令列工具。WordCraft 命令列副本保留了既有追蹤變更，不過我們沒有在 Word 中開啟那些副本。GenOffice Docs 命令列工具即使開啟追蹤，也將新編輯儲存為普通文字。ONLYOFFICE 有時會去掉圖片圖說中的空格，或遺失隱藏註解與頁面的連結。在 Mac 版 GenOffice Docs 0.15.893 中，我們在兩份相同的 Word 檔案中輸入「early」並刪除「blue」，一次開啟 Track Changes，一次關閉。只有第一份檔案儲存了兩筆修訂，並在重新開啟後顯示兩項待處理變更。我們沒有試用 Accept 或 Reject。我們使用自架的 ONLYOFFICE Docs Community 10.0.0-169 伺服器，在同一台電腦的兩個瀏覽器工作階段測試了即時編輯。我們尚未測試 Desktop Editors 的共同編輯，也沒有測試 GenOffice Docs 的 AI 助理。WordCraft 的引用樣式與 Zotero 支援來自其文件，Word 未測試的功能來自 Microsoft 的文件。\n\n報告只有在明確討論該編輯器，或評估其獨有功能時，才算該編輯器的報告。一般辦公套件意見不算。我們找到 17 份關於 GenOffice Docs 的第一手報告。"
+      "h": "95f5ec0f0911",
+      "t": "WordCraft 在 22 份 PDF 中有 13 份，至少 95% 的詞在 Word 中的位置約 2 mm 內。ONLYOFFICE 在七份中做到，競爭工具製作團隊的另一項比較涵蓋 1,000 份檔案。\n\n我們在 Word 中開啟 WordCraft 網頁編輯器編輯的副本，並使用其命令列工具做 PDF 比較。聯合國預算從 44 頁增加到 53 頁。\n\nWord 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。\n\n您在此安裝的版本在 PDF 匯出或比較兩份草稿方面未得分。PDF 匯出在 Mac 應用程式的短文件上可運作，但網頁版沒有給我們檔案。比較兩份草稿需要 WordCraft 桌面應用程式。\n\nHomebrew 在我們檢查的 12 個月中，每個月都列出 Mac 版 Word 的新版本。\n\n我們在 2026 年 12 月 23 日親自測試 Word 16.118 的引用（含一筆虛構來源）、AI 寫作面板、文字欄（其中固定欄寬表格超出右側邊界）與搜尋並取代（一次操作取代了 13 處）。12 月 24 日，我們在不列印的情況下，查看了 Word、ONLYOFFICE 10.0.0 與 GenOffice Docs 0.15.259 列印視窗中的頁面選擇。在 Chrome 中，WordCraft 將第 2 與第 3 頁列印為 PDF。Agent-Native 的簽章版本在「預覽程式」中開啟了 WordCraft 的 PDF，但我們尚未檢查從那裡列印選取頁面。桌面版 Word 沒有 Microsoft 官方 Linux 版本，所以 Word 在「可在 Linux 執行」算零分，且其功能評等不變。\n\n為了比較換行與換頁，我們用四款替代軟體各自的命令列工具試了 22 份已發布 Word 檔案。WordCraft 使用的是 Mac 上的 0.21.0 版命令列工具。GenOffice Docs 完成了 21 份，其他都完成了全部 22 份。我們將頁面與作者在 Word 中製作的 PDF 比較。WordCraft 與 ONLYOFFICE 在 22 份檔案中有 18 份保留頁數，GenOffice Docs 在它完成的 21 份中有 18 份，LibreOffice Writer 在 22 份中有 15 份。我們排除了一份阿拉伯文與一份中文檔案，因為無法對應其字型。Agent-Native 安裝 WordCraft 網頁版，我們尚未讓它通過那 22 份檔案檢查。我們另外測試了它的「匯出」選單。我們也在 WordCraft Mac 應用程式 0.21.0 版將一份短文件匯出為 PDF。一項獨立基準將 ONLYOFFICE 伺服器版排第一，舊版 WordCraft 0.19.1 排這四款中的第二。\n\n我們取了 GOV.UK（英國政府網站）發布的 20 份 Word 文件。AI 代理為其中 18 份自行選了網頁，另兩份由固定規則選取。12 份計數的文件中，代理選了 11 份。兩份頁面清單都在任何應用程式儲存副本前就固定。之後我們將三份含電子郵件地址的文件，換成相同頁面清單中通過檢查的其他文件。當時部分應用程式已儲存了那三份的副本，但我們尚未在 Word 中開啟那三份。指令碼在每份文件做了一個小編輯並儲存。我們使用 Agent-Native 安裝的 WordCraft 0.21.0 網頁版、ONLYOFFICE 10.0.0 自己的視窗，以及不開啟視窗的 LibreOffice Writer 26.8.4。GenOffice Docs 0.15.259 使用其命令列工具，不是你會工作的視窗。我們在 Mac 的 Microsoft Word 16.118 中開啟儲存的副本，並將其頁面與原始文件比較。只有 12 份文件計數，因為其餘八份使用的字型並非兩台測試 Mac 都有。\n\n四款應用程式中，原始文件必須在編輯器中看起來正確，編輯副本回到 Word 後也必須看起來正確。AI 模型在不知道是哪款應用程式儲存的情況下比較回來的頁面。第一次計數後，我們加了一項檢查。那 12 份文件中的八份，編輯本身可能移位了東西，所以我們在 Word 中做相同編輯再比較一次。Word 也會做的變更不扣應用程式分。我們在看到新結果前就定了這條規則。一個 AI 模型 Claude Opus 5.6 做了這第二次比較。它改變了五項結果。一份文件從四款應用程式回來都正確，另一份從 WordCraft 回來時失敗。\n\n在 WordCraft 本身，12 份原始文件中有 5 份看起來與 Word 中相同。那五份中，12 份裡有 4 份也正確回來。這項檢查我們使用載入 Mac 自家字型的 WordCraft 指令。你必須自己將它加到工具列。七份原始文件在 Mac 的 GenOffice Docs 中看起來正確。12 份中有 6 份正確回來，第七份的文字框編輯在命令列工具中遺失。從 Writer 回來正確的三份文件中，12 份裡有 2 份在 Mac 上使用原始字型的 Writer 視窗中也看起來正確。第三份中有兩個清單項目從第 10 頁移到第 9 頁。Linux 上獨立的開啟測試使用替代字型。四份原始文件在裝好全部五款字型的 Mac 的 ONLYOFFICE 10.0.0 中看起來正確。這 12 份中的全部 4 份都在 Word 中正確回來的九份編輯副本之列。\n\n在較早的編輯與儲存檢查（包括追蹤變更）中，我們用了 ONLYOFFICE 自己的視窗、不開啟視窗執行 LibreOffice Writer 的指令碼，以及 WordCraft 與 GenOffice Docs 的命令列工具。WordCraft 命令列副本保留了既有追蹤變更，不過我們沒有在 Word 中開啟那些副本。GenOffice Docs 命令列工具即使開啟追蹤，也將新編輯儲存為普通文字。ONLYOFFICE 有時會去掉圖片圖說中的空格，或遺失隱藏註解與頁面的連結。在 Mac 版 GenOffice Docs 0.15.893 中，我們在兩份相同的 Word 檔案中輸入「early」並刪除「blue」，一次開啟 Track Changes，一次關閉。只有第一份檔案儲存了兩筆修訂，並在重新開啟後顯示兩項待處理變更。我們沒有試用 Accept 或 Reject。我們使用自架的 ONLYOFFICE Docs Community 10.0.0-169 伺服器，在同一台電腦的兩個瀏覽器工作階段測試了即時編輯。我們尚未測試 Desktop Editors 的共同編輯，也沒有測試 GenOffice Docs 的 AI 助理。WordCraft 的引用樣式與 Zotero 支援來自其文件，Word 未測試的功能來自 Microsoft 的文件。\n\n報告只有在明確討論該編輯器，或評估其獨有功能時，才算該編輯器的報告。一般辦公套件意見不算。我們找到 17 份關於 GenOffice Docs 的第一手報告。"
     },
     "cmp:word:row:word-files.note": {
       "h": "28b8d47c0b24",
@@ -777,8 +777,8 @@
       "t": "只要更改一次標題樣式，所有相同樣式的標題都會跟著更新。"
     },
     "cmp:word:row:find-and-replace.note": {
-      "h": "0893634203b4",
-      "t": "WordCraft、LibreOffice Writer、ONLYOFFICE 和 GenOffice Docs 都能在整份文件中取代某個字詞。在 Word for Mac 中，Replace All 一次取代了 13 處，儲存並重新開啟後，修改內容仍然保留。"
+      "h": "90723f04ffb1",
+      "t": "WordCraft、LibreOffice Writer、ONLYOFFICE 和 GenOffice Docs 都能在整份文件中取代某個字詞。在 Word for Mac 中，Replace All 一個步驟就更新了文件中的每一處相符項目，並在儲存後保留修改內容。"
     },
     "cmp:word:row:tables.note": {
       "h": "93edc08ac2ee",
@@ -841,12 +841,12 @@
       "t": "Word 和 LibreOffice Writer 可以列印合併後的信件，或用電子郵件寄送。WordCraft 和 GenOffice Docs 能建立信件，但不會寄出。ONLYOFFICE 提供郵件合併功能，可用於線上儲存的文件，不能用於電腦上的檔案。"
     },
     "cmp:word:row:citations.note": {
-      "h": "31d5ec05adb1",
-      "t": "WordCraft 和 LibreOffice Writer 都內建引用工具。ONLYOFFICE 需要使用 Zotero 或 Mendeley 外掛程式。GenOffice Docs 可搭配 Zotero 使用。在 Word for Mac 中，我們用自製的測試文件和一筆虛構來源測試，Insert Citation 和 Works Cited 都能正常運作。"
+      "h": "4f93a597c3e0",
+      "t": "WordCraft 和 LibreOffice Writer 都內建引用工具。ONLYOFFICE 需要使用 Zotero 或 Mendeley 外掛程式。GenOffice Docs 可搭配 Zotero 使用。在 Word for Mac 中，Insert Citation 和 Works Cited 在我們的文件中新增並排版了一筆參考文獻。"
     },
     "cmp:word:row:columns.note": {
-      "h": "26a6f45df7a8",
-      "t": "WordCraft、LibreOffice Writer、ONLYOFFICE 和 GenOffice Docs 都能將文字排成多欄，例如電子報。在 Word for Mac 中，整份文件設成兩欄後，儲存並重新開啟仍維持原樣。我們測試文件中的固定欄寬表格則超出右側邊界。"
+      "h": "0efeeedf545e",
+      "t": "WordCraft、LibreOffice Writer、ONLYOFFICE 和 GenOffice Docs 都能將文字排成多欄，例如電子報。在 Word for Mac 中，兩欄版面在儲存後依然保持完整，不過固定欄寬的表格超出了右側邊界。"
     },
     "cmp:word:row:equations.note": {
       "h": "7ac54eeb0a5e",

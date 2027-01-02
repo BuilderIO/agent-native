@@ -173,7 +173,8 @@ it("hides a review speed grade when its comparison note is stale", async () => {
     // oracle-change: The Immich note moved into the method. LightCraft still has a separate grade note.
     const english = await loadLocalizedReview("en-us", "lightcraft");
     assert(english);
-    expect(english.score.performance).toBeCloseTo(7.30477, 4);
+    // oracle-change: The December 31 rerun of the four photo editors is published.
+    expect(english.score.performance).toBeCloseTo(9.87284, 4);
     expect(page.score).toMatchObject({
       overallPerformance: english.score.performance,
     });
@@ -198,7 +199,8 @@ it("explains the separate Univer grade and links to the original test in each la
     // oracle-change: Univer Sheets keeps the grade from its own test with GridCraft.
     // oracle-change: Univer Sheets was rerun within 15% of GridCraft, so it’s on Google Sheets’ scale.
     // oracle-change: The December 30 rerun stops each clock when every visible result cell has updated.
-    expect(page.score.performance).toBeCloseTo(3.711803, 5);
+    // oracle-change: One Mac test on December 30 and 31 times all four apps on the Google Sheets page.
+    expect(page.score.performance).toBeCloseTo(4.986, 2);
     expect(page.translatedSpeedNotes).toEqual([]);
     assert("performanceNote" in page.score);
     expect(page.score.performanceNote).toBeTruthy();
@@ -210,8 +212,8 @@ it("explains the separate Univer grade and links to the original test in each la
     );
     const rendered = await loadLocalizedReview(segment, "hyperframes");
     assert(rendered);
-    // oracle-change: The shared Mac trial includes opening, H.264 rendering and still export.
-    expect(rendered.score.performance).toBeCloseTo(41.22, 2);
+    // oracle-change: The December 30 run grades two opens and two renders.
+    expect(rendered.score.performance).toBeCloseTo(53.81, 2);
     expect(rendered.score).not.toHaveProperty("performanceNote");
   }
 });
@@ -240,4 +242,21 @@ it("keeps a feature row but hides its note when the translation is stale", async
   } finally {
     spy.mockRestore();
   }
+});
+
+it("keeps every test note current in every comparison catalog", () => {
+  const stale: string[] = [];
+  for (const { slug } of alternatives) {
+    const { trial, additionalTrials } = comparisonBundleInput(slug);
+    for (const locale of DOCS_LOCALES) {
+      if (locale === "en-US") continue;
+      const bundle = bundles.loadGuideI18n(locale, "comparison", slug);
+      walkGuideData({ slug, trial, additionalTrials }, (id, source) => {
+        if (!bundles.resolveUnit(bundle, id, source))
+          stale.push(locale + "/" + id);
+        return source;
+      });
+    }
+  }
+  expect(stale).toEqual([]);
 });

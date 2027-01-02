@@ -145,8 +145,8 @@
       "t": "PNG または SVG を空の Excalidraw キャンバスにドラッグします。シーンが埋め込まれていない場合、図全体が 1 枚の画像として動きます。"
     },
     "rev:excalidraw:compat.table.row[1].c[0]": {
-      "h": "b79c23205215",
-      "t": "10 件中 10 件が開きました"
+      "h": "02eeb60f9532",
+      "t": "すべてのフローチャートが開けた"
     },
     "rev:excalidraw:compat.table.row[1].c[1]": {
       "h": "1c9738839365",
@@ -157,8 +157,8 @@
       "t": "元のテキストは更新されない"
     },
     "rev:excalidraw:compat.table.row[2].c[1]": {
-      "h": "6df8382c1420",
-      "t": "**Mermaid テキストは別に最新に保ってください。** 変換した図を編集しても、元の Mermaid テキストは更新されません (Excalidraw の変換ライブラリで確認したところ、ラベルを変更しても元のテキストは変わりませんでした)。"
+      "h": "aa83e2a18139",
+      "t": "**Mermaid テキストは別に最新に保ってください。** 変換した図を編集しても、元の Mermaid テキストは更新されません。"
     },
     "rev:excalidraw:story:join-without-signing-up.heading": {
       "h": "2a1e77ec09d9",
@@ -193,8 +193,8 @@
       "t": "プレゼンテーション用には、キャンバス上で図を仕上げられます。チームが図をドキュメントで管理している場合は、まずそこの Mermaid テキストを編集してください。"
     },
     "rev:excalidraw:story:typed-flowchart.b[2].t[0]": {
-      "h": "3121853408aa",
-      "t": "キャンバスでの編集は Mermaid ソースを更新しません。Excalidraw の変換ライブラリでラベルを変更しても、元のテキストはそのままでした。"
+      "h": "fa0f9cd914ed",
+      "t": "キャンバスでの編集は Mermaid ソースを更新しません。キャンバス上でラベルを変更しても、元の Mermaid テキストはそのままでした。"
     },
     "rev:excalidraw:story:typed-flowchart.credit[0]": {
       "h": "949b2bad4e06",
@@ -573,8 +573,8 @@
       "t": "Draft、Review、Publish 図を表示する Excalidraw ウェブアプリで、Save to ダイアログが Save to disk、Shareable link、Excalidraw+ のオプションを表示して開き、Escape でダイアログが閉じて図に戻ります"
     },
     "rev:excalidraw:method[3][0]": {
-      "h": "a5a1bd46d56b",
-      "t": "セルフホスト版の Web アプリで、Embed scene をオンとオフにして同じ図を PNG と SVG として書き出しました。各ファイルごとに Linux 上で Chromium を個別に起動し、空のキャンバスへドロップしました。File > Open は使っていません。互換性グレードに含まれるのは Mermaid テストのみです。"
+      "h": "0b05b01e8f55",
+      "t": "セルフホスト版の Web アプリで、Embed scene をオンとオフにして同じ図を PNG と SVG として書き出しました。各ファイルごとに Linux 上で Chromium を個別に起動し、空のキャンバスへドロップしました。File > Open は使っていません。互換性グレードに含まれるのは Mermaid テストのみです（公開された .mmd フローチャート 10 件すべてが編集可能なボックスと矢印として開き、Excalidraw の変換ライブラリでラベルを変更しても元の Mermaid テキストは変わりませんでした）。"
     },
     "rev:excalidraw:v.good[4]": {
       "h": "1077e26aa124",
@@ -587,6 +587,10 @@
     "rev:excalidraw:slides[3].clip.alt": {
       "h": "e636cb2609d6",
       "t": "「Request access」を移動しても「No」の矢印はつながったままです。"
+    },
+    "orig:miro:perf.scope": {
+      "h": "42358f5072fb",
+      "t": "付箋 1,600 枚のボードで 3 つの作業を行った際の中央値時間 (アプリごとに 3 ラウンド) · 2026 年 12 月 27 日"
     }
   }
 }

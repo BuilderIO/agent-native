@@ -21,72 +21,72 @@
       "t": "MaterialCraft vous semblera-t-il familier après Designer ?"
     },
     "rev:materialcraft:body": {
-      "h": "4b32f2b65d96",
-      "t": "**Vous reliez toujours des blocs pour créer un matériau et voir le résultat sur un modèle.** Vous pouvez transformer un réglage en curseur, mais vous ne pouvez pas envoyer ces commandes à Painter sous forme de fichier SBSAR."
+      "h": "74780d8956ff",
+      "t": "Vous **reliez toujours des blocs** pour créer un matériau et le voir sur un modèle. Vous pouvez transformer un réglage en curseur, mais MaterialCraft ne peut pas publier le fichier SBSAR dont vous auriez besoin pour l’utiliser dans Painter."
     },
     "rev:materialcraft:result": {
       "h": "e04179f2a42c",
       "t": "Pour un mur simple ou une surface peinte, MaterialCraft couvre tout le processus. Vous pouvez créer le motif, le voir sur un modèle, le régler avec des curseurs et enregistrer les images nécessaires à un jeu ou à une application 3D."
     },
     "rev:materialcraft:snag": {
-      "h": "8ea8e6d795de",
-      "t": "**Certains blocs de bibliothèque échouent à des résolutions plus élevées.** Dirt 4 était l'un des motifs qui ne se rendait pas à 1024 pixels."
+      "h": "8355ed6abf90",
+      "t": "**Vérifiez le rendu avant de vous décider** pour un motif de la bibliothèque. Certains ont échoué lors du rendu, dont Dirt 4. Un utilisateur a réussi à le faire fonctionner à une taille inférieure."
     },
     "rev:materialcraft:comparison": {
       "h": "5697d03daef4",
       "t": "Fonctionnalités"
     },
     "rev:materialcraft:tradeoff": {
-      "h": "c47391888c15",
-      "t": "**Choisissez Designer si vous devez ajuster un matériau dans une autre application.** Ses fichiers SBSAR conservent vos réglages de curseurs.\n\nMaterialCraft couvre les besoins de base avec une grande bibliothèque d’éléments prêts à l’emploi. Designer vous offre plus de liberté avec les polices."
+      "h": "5f408eb824b9",
+      "t": "Choisissez **Designer** si un coéquipier doit régler l’usure ou la couleur dans Painter. Un fichier SBSAR contient les curseurs que vous choisissez de partager.\n\nMaterialCraft dispose d’une grande bibliothèque de motifs, mais vérifiez les lettrages. Si une police du projet manque, MaterialCraft la remplace généralement par Liberation Mono sans avertissement."
     },
     "rev:materialcraft:takeaway": {
       "h": "5010ad45f6a9",
       "t": "**Choisissez MaterialCraft si votre jeu ou votre scène a besoin d'images terminées.** Gardez vos projets SBS d'origine dans Designer car les y ramener peut changer le fini ou briser les connexions entre blocs.\n\n**Restez avec Designer si les clients ont besoin de fichiers SBSAR ajustables.** C'est aussi plus sûr avec un délai serré, car simplifier un motif ou réduire sa taille ne réparera pas toujours un rendu échoué."
     },
     "rev:materialcraft:feedback": {
-      "h": "5a622464285f",
-      "t": "Designer vous donne plus de contrôle sur ce qui se passe après le partage d’un matériau. Comparez les 18 outils ci-dessous, notamment les curseurs qui restent fonctionnels dans une autre application."
+      "h": "4264664a6a09",
+      "t": "Si vous envoyez un matériau à un autre artiste, vérifiez quelles commandes il peut encore utiliser dans son application."
     },
     "rev:materialcraft:desc": {
-      "h": "c009a38cdeaf",
-      "t": "MaterialCraft crée des matériaux 3D répétitifs à partir de blocs que vous pouvez régler avec des curseurs, puis génère les images finales. Découvrez ce qu’elle ne peut pas transmettre à une autre application."
+      "h": "c9ee46f7c4a7",
+      "t": "Pouvez-vous utiliser MaterialCraft gratuitement et renvoyer des projets modifiables à Substance 3D Designer ? Voyez ce qui survit quand vous enregistrez une copie."
     },
     "rev:materialcraft:v.intro": {
-      "h": "1a3e1e7fee8a",
-      "t": "Une texture peut sembler correcte dans **MaterialCraft** tout en perdant des modifications quand votre collègue rouvre le projet dans Designer."
+      "h": "cb342605581f",
+      "t": "MaterialCraft vous permet de construire un mur de pierre gratuitement et de redimensionner les pierres avec un curseur. Que se passe-t-il quand l’artiste suivant **ouvre votre projet dans Designer** ?"
     },
     "rev:materialcraft:v.good[0]": {
-      "h": "cdd0e17d9cd3",
-      "t": "**Vous n’avez pas à tout créer vous-même.** MaterialCraft inclut une grande bibliothèque d’éléments prêts à relier et à régler."
+      "h": "c9dc0278f9e3",
+      "t": "Commencez avec des **motifs prêts à l’emploi** de la bibliothèque et reliez-les pour créer votre propre matériau."
     },
     "rev:materialcraft:v.good[1]": {
       "h": "58b3dcc933f8",
       "t": "**Un curseur peut modifier tout un mur.** Réduisez la taille des pierres et le motif se met à jour sur le modèle."
     },
     "rev:materialcraft:v.good[2]": {
-      "h": "31c968b6ed04",
-      "t": "**Vous pouvez partager un matériau sans payer l’application.** Vos collègues peuvent ouvrir le projet dans un navigateur sans compte."
+      "h": "d9a67f82c796",
+      "t": "Vos coéquipiers peuvent régler le projet **dans un navigateur** sans payer ni créer de compte."
     },
     "rev:materialcraft:v.bad[0]": {
-      "h": "9c7581695919",
-      "t": "**Les matériaux détaillés peuvent s’interrompre avec une erreur.** Certains blocs échouent quand un motif devient trop fin, et une personne qui a examiné le code n’a trouvé aucun réglage permettant d’augmenter la limite."
+      "h": "42856d4a889f",
+      "t": "**Essayez la résolution finale tôt.** Certains motifs échouent quand vous ajoutez du détail. Un utilisateur qui a examiné le code n’a trouvé aucun réglage pour relever la limite."
     },
     "rev:materialcraft:v.bad[1]": {
-      "h": "9888d12aba72",
-      "t": "**Les allers-retours avec Designer ne sont pas fiables.** Cinq projets sur 12 ont perdu des modifications et des connexions de blocs au retour, et trois autres avaient un aspect différent même lorsque les modifications ont survécu."
+      "h": "bc6781a3ba17",
+      "t": "**Gardez votre fichier SBS d’origine.** Près de la moitié des projets essayés ont perdu notre modification et les connexions entre blocs quand nous les avons rouverts dans Designer. Quelques autres ont conservé la modification, mais avaient un autre aspect."
     },
     "rev:materialcraft:win.alt": {
       "h": "2217bb9b3095",
       "t": "Blocs reliés et carreau vert émaillé sur un cube arrondi dans MaterialCraft sur Mac"
     },
     "rev:materialcraft:perf": {
-      "h": "2aaf0c35fe09",
-      "t": "Cette note concerne la version web de MaterialCraft, qui est celle installée par Get. L’application Mac de l’éditeur a ouvert, modifié et exporté le graphe plus vite, mais a également obtenu un D."
+      "h": "beae3a497144",
+      "t": "La version installée ici est l’**édition web**. Sur notre matériau de test, nous avons attendu plusieurs secondes pour voir une modification de Levels ou de fondu. L’application Mac a ouvert, modifié et exporté le matériau plus vite dans un test distinct. Les deux éditions ont obtenu un D en vitesse."
     },
     "rev:materialcraft:method[0][0]": {
-      "h": "1692883ed0a6",
-      "t": "Pour les fonctionnalités testées, nous avons utilisé l’édition web pour les projets Designer, et l’application Mac ainsi que son outil en ligne de commande pour le reste. Nous avons également consulté la documentation et le code source de ses créateurs."
+      "h": "958a8661c708",
+      "t": "Nous avons utilisé l’édition web pour les projets Designer, ainsi que l’application Mac et son outil en ligne de commande pour les autres vérifications de fonctionnalités. Nous avons aussi consulté la documentation et le code source de ses créateurs. Pour la note de vitesse de l’édition web, nous avons remplacé un test Linux à trois tâches par un test Mac à quatre tâches."
     },
     "rev:materialcraft:method[1][0]": {
       "h": "65e845ed1e97",
@@ -153,8 +153,8 @@
       "t": "Puis-je ouvrir mes projets Designer ?"
     },
     "rev:materialcraft:compat.body": {
-      "h": "e4f9006f668b",
-      "t": "**MaterialCraft peut changer la résolution d'un projet lors de l'enregistrement.** Ses créateurs ne promettent pas que chaque modification sera transférée en retour, et deux de nos copies sont revenues avec des détails plus fins parce que MaterialCraft a enregistré 1024 pixels là où les originaux n'en définissaient aucun."
+      "h": "ea1b1a6359e9",
+      "t": "**Vérifiez la taille de la texture** si une copie enregistrée a un autre aspect dans Designer. MaterialCraft peut définir une résolution là où l’original l’avait laissée vide. Notre pierre et notre rouille ont alors semblé plus fins. Ses créateurs ne garantissent pas que chaque modification sera transférée."
     },
     "rev:materialcraft:compat.evidence": {
       "h": "f34447b469e4",
@@ -165,8 +165,8 @@
       "t": "Ce que vous apportez"
     },
     "rev:materialcraft:compat.table.takeaway": {
-      "h": "e0741c9ec256",
-      "t": "**Les 12 projets Designer se sont tous ouverts, mais seuls 4 sont revenus avec le bon aspect.** Cinq ont perdu des modifications et des connexions de blocs, et un fichier .sbs a toujours besoin de son dossier de ressources séparé."
+      "h": "a3448dba389e",
+      "t": "**Travaillez sur une copie.** Même si le projet s’ouvre, vérifiez vos modifications et les connexions entre blocs dans Designer avant de l’envoyer. Incluez le dossier de ressources séparé du fichier SBS."
     },
     "rev:materialcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -181,8 +181,8 @@
       "t": "7 sur 12 ont conservé les modifications, 4 semblaient corrects"
     },
     "rev:materialcraft:compat.table.row[0].c[1]": {
-      "h": "b62bdc518f2e",
-      "t": "Les 12 projets se sont ouverts, mais **cinq ont perdu des modifications et des connexions de blocs au retour vers Designer**. Sept ont conservé notre modification, et quatre d'entre eux avaient aussi l'apparence attendue."
+      "h": "8efb30b88b75",
+      "t": "Les projets qui ont perdu notre modification et leurs connexions de blocs étaient tous des métaux construits avec les mêmes blocs. Même quand notre modification a survécu, le fini pouvait changer."
     },
     "rev:materialcraft:compat.table.row[1].c[0]": {
       "h": "8a160fdb8a84",
@@ -197,8 +197,8 @@
       "t": "Dois-je dessiner chaque carreau à la main ?"
     },
     "rev:materialcraft:story:ready-made-parts.body": {
-      "h": "f8fa3560b3c8",
-      "t": "**Construisez une tuile et laissez le motif se répéter.** Dans ce motif verni, un bloc change la couleur de chaque tuile et un autre adoucit les bords.\n\nVous pouvez aussi commencer avec un motif de bibliothèque. Certains, dont Dirt 4, n'ont pas réussi à se rendre à 1024 pixels."
+      "h": "4865b51e5750",
+      "t": "**Construisez une tuile** et laissez le motif se répéter. Dans ce motif verni, un bloc change la couleur de chaque tuile et un autre adoucit les bords.\n\nVous pouvez aussi commencer avec un motif de la bibliothèque. Essayez-le à la taille dont vous avez besoin avant de construire le reste du matériau autour."
     },
     "rev:materialcraft:story:ready-made-parts.img[0].alt": {
       "h": "f46c83da3c61",
@@ -225,12 +225,12 @@
       "t": "Quelqu’un d’autre pourra-t-il modifier votre matériau plus tard ?"
     },
     "rev:materialcraft:story:share-a-material.b[0].t[0]": {
-      "h": "29058b5fc9b8",
-      "t": "**Partagez le projet MaterialCraft pour permettre à vos collègues de le modifier dans un navigateur sans compte.** Pour utiliser ses curseurs dans TextureCraft, ils doivent avoir installé les deux applications de bureau."
+      "h": "82ed65ad9a10",
+      "t": "**Partagez le projet MaterialCraft** pour que vos coéquipiers puissent le régler dans un navigateur sans compte. Pour utiliser ses curseurs dans TextureCraft, il leur faut les deux applications de bureau installées."
     },
     "rev:materialcraft:story:share-a-material.b[1].t[0]": {
-      "h": "d2fc98073e7d",
-      "t": "Un membre de votre équipe peut rendre le mur plus rugueux ou modifier l’espacement sans reconstruire le motif. Trois de ses curseurs contrôlent le nombre de pierres sur la largeur du mur, le grain de la surface et l’espace entre les pierres."
+      "h": "9cb477418ed3",
+      "t": "Un coéquipier peut changer le nombre de pierres sur la largeur du mur, roughir la surface ou élargir les joints sans reconstruire le motif."
     },
     "rev:materialcraft:story:share-a-material.b[2].img[0].alt": {
       "h": "748949bf1687",
@@ -329,16 +329,16 @@
       "t": "MaterialCraft utilise une police enregistrée avec le projet, mais ne propose aucune commande pour en ajouter une. Si la police est introuvable, elle est généralement remplacée par Liberation Mono, sans avertissement."
     },
     "rev:materialcraft:note:sbs-projects": {
-      "h": "9877ebca1a56",
-      "t": "Les 12 projets se sont tous ouverts, 7 sont revenus dans Designer avec leurs modifications intactes, et 4 correspondaient à l'aspect d'origine (cinq ont perdu des modifications et des connexions de blocs)."
+      "h": "a305008e0820",
+      "t": "Tous nos projets Designer se sont ouverts dans MaterialCraft. Près de la moitié a perdu notre modification et ses connexions de blocs au retour dans Designer, et quelques autres ont conservé la modification mais avaient un autre aspect."
     },
     "rev:materialcraft:note:adjust-in-painter": {
       "h": "673d0ac308d7",
       "t": "Les curseurs de Designer fonctionnent dans Substance 3D Painter. Ceux de MaterialCraft fonctionnent dans l’application de bureau TextureCraft si les deux applications sont installées. La version web les affiche uniquement."
     },
     "rev:materialcraft:note:ready-made-blocks": {
-      "h": "64cff94004ef",
-      "t": "À 1024 pixels, 163 éléments de bibliothèque se sont rendus proprement et 17 ont échoué, dont Dirt 4."
+      "h": "210eb1346d80",
+      "t": "La plupart des éléments de la bibliothèque se sont rendus sur Mac, mais certains ont échoué à une résolution plus élevée, Dirt 4 compris. Essayez votre motif à la taille que vous prévoyez d’exporter."
     },
     "rev:materialcraft:note:svg-artwork": {
       "h": "c3f4e52400d8",
@@ -427,6 +427,10 @@
     "rev:materialcraft:story:check-the-finish.clip.alt": {
       "h": "6362c5e6a3e8",
       "t": "Le graphe d’exemple Atomic et l’aperçu 3D du Rounded cube dans MaterialCraft. Régler Base Color sur cuivre et monter Metalness à 1 transforme le cube blanc en cuivre métallique brillant avec un relief pointillé, la vue 3D s’incline pour capter les reflets le long des coins, puis les réglages reviennent à la finition blanche."
+    },
+    "rev:materialcraft:gradeNote": {
+      "h": "4918689bb463",
+      "t": "MaterialCraft a obtenu tout juste un C global (51,5 ; le C commence à 50). Nous avons changé d’ordinateur et de tâches dans notre test de vitesse, la nouvelle note ne dit donc pas si l’application est devenue plus rapide."
     }
   }
 }

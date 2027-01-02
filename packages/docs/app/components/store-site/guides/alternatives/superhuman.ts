@@ -8,7 +8,7 @@ export const superhumanAlternatives: AlternativesGuide = {
       text: "Agent-Native Mail pictures: shown with our Priority Inbox and Unanswered questions mods.",
     },
     {
-      text: "Thunderbird clip: our recording of an invented Orders folder - no real messages.",
+      text: "Thunderbird clip: our recording of an invented Orders folder, with no real messages.",
     },
   ],
   lead: "What are you paying for with Superhuman? **A keyboard-driven inbox**, while Gmail or Microsoft 365 still holds your mail.",
@@ -163,13 +163,13 @@ export const superhumanAlternatives: AlternativesGuide = {
         intro:
           "This covers the newer web app, separate from the older open-source version: **an early alpha to try beside Superhuman, not yet a replacement**.",
         good: [
-          "**You can try it beside Superhuman.** Both connect to Gmail, and Agent-Native Mail brings multiple Gmail accounts into one inbox, so you don’t have to choose on day one.",
-          "**You can triage mail from the keyboard.** Its code binds J and K or the arrow keys to move through conversations, E to archive and R to reply.",
-          "**Custom split tabs, snooze, send later and snippets are built in.** You can also file mail with plain-English rules and ask the agent to summarize long threads or search across accounts.",
+          "**You can try it beside Superhuman.** Both connect to Gmail, so you don’t have to choose on day one.",
+          "**You can triage mail from the keyboard.** J and K or the arrow keys move through conversations, E archives and R replies.",
+          "**Custom split tabs, snooze, send later and snippets are built in.** You can also file mail with plain-English rules and ask the agent to summarize long threads or search your mail.",
         ],
         bad: [
           "**Agent-Native Mail connects only to Gmail.** Microsoft 365 mail needs Thunderbird or Superhuman.",
-          "**No phone app or offline mode yet.** It runs in a browser or inside the Agent-Native desktop app, so keep Gmail on your phone and expect to need a connection.",
+          "**No phone app yet, and it won’t open offline.** It runs in a browser or inside the Agent-Native desktop app, so keep Gmail on your phone.",
           "**Disconnecting doesn’t delete what it stored.** Its privacy policy says you have to get in touch to have that removed.",
         ],
         questions: [
@@ -179,11 +179,11 @@ export const superhumanAlternatives: AlternativesGuide = {
             sources: [
               [
                 "Agent-Native Mail’s inbox keyboard shortcuts",
-                "https://github.com/BuilderIO/agent-native/blob/main/templates/mail/app/components/email/EmailList.tsx",
+                "https://mail.agent-native.com/",
               ],
               [
                 "Agent-Native Mail’s thread keyboard shortcuts",
-                "https://github.com/BuilderIO/agent-native/blob/main/templates/mail/app/components/email/EmailThread.tsx",
+                "https://mail.agent-native.com/",
               ],
             ],
           },
@@ -194,7 +194,7 @@ export const superhumanAlternatives: AlternativesGuide = {
           },
           {
             q: "Can you cut off its access to your Gmail later?",
-            a: "**Yes, but that alone doesn’t erase anything.** Open your Google Account, find it in linked apps and remove access to stop it reading your mail; stored data stays until you ask for deletion, as the privacy policy describes.",
+            a: "**Yes, but that alone doesn’t erase anything.** Open your Google Account, find it in linked apps and remove access to stop it reading your mail. Stored data stays until you ask for deletion, as the privacy policy describes.",
             sources: [
               [
                 "Google’s help page",

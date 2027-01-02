@@ -213,7 +213,7 @@
       "t": "Posso cortar o acesso dele ao meu Gmail depois?"
     },
     "alt:gmail:app:mail.rev.qa[1].a": {
-      "h": "d6aab5ce2ed0",
+      "h": "b686e5b1210c",
       "t": "Sim. Abra sua Conta do Google, encontre o aplicativo em apps vinculados e remova o acesso para impedir que ele leia seus e-mails. Peça também a exclusão dos dados armazenados, conforme descrito na política de privacidade."
     },
     "alt:gmail:app:mail.rev.qa[1].sources[0]": {
@@ -273,16 +273,16 @@
       "t": "**Experimente o Thunderbird primeiro se você quer um aplicativo gratuito para desktop para sua conta do Gmail.** Ele funciona offline e reúne contas.\n\n**Experimente o Agent-Native Mail se você quer uma visualização web diferente da mesma caixa de entrada.** Continue no Gmail se você depende dos aplicativos dele no celular."
     },
     "cmp:gmail:method": {
-      "h": "ac1e9ab2f6b3",
-      "t": "Verificamos quais contas o Agent-Native Mail suporta em 23 de dezembro de 2026. Confirmamos atualizações do Gmail na web em cinco meses. Os anúncios do Google não nos dizem quando cada implantação terminou.\n\nAs respostas do Gmail vêm das páginas de ajuda do Google. Esta página cobre o novo aplicativo web Agent-Native Mail. Usamos sua listagem em Apps & Mods e imagens publicadas do mod. Qualquer coisa que não pudemos confirmar está marcada como desconhecida. Nós fazemos o Agent-Native Mail.\n\nAs respostas do Thunderbird vêm de seu código público e datas de lançamento. Para as imagens, abrimos o Thunderbird 153.9, seu lançamento de longo prazo, no Linux com e-mails e eventos inventados. Não conectamos uma conta nem testamos seus recursos.\n\nCompatibilidade aqui significa abrir arquivos de e-mail salvos (.eml e .mbox). Os três aplicativos funcionam com sua caixa de entrada do Gmail, então isso só importa se você guarda e-mails como arquivos.\n\nUm modelo Gemini ajudou a organizar as avaliações dos usuários nesta página. Seu fabricante, o Google, também faz o Gmail.\n\nGmail é uma marca registrada do Google LLC. Este guia não é endossado pelo Google nem afiliado a ele de forma alguma."
+      "h": "d6b83a0fdc10",
+      "t": "Verificamos quais contas o Agent-Native Mail suporta em 23 de dezembro de 2026. Confirmamos atualizações do Gmail na web em cinco meses. Os anúncios do Google não nos dizem quando cada implantação terminou.\n\nAs respostas do Gmail vêm das páginas de ajuda do Google. Esta página cobre o novo aplicativo web Agent-Native Mail. Usamos sua listagem em Apps & Mods e imagens publicadas do mod. Qualquer coisa que não pudemos confirmar está marcada como desconhecida. Nós fazemos o Agent-Native Mail.\n\nOs links de fontes sobre o nosso próprio app abrem o app hospedado, que pede login, ou uma captura de tela dele de 30 de dezembro de 2026. As respostas do Thunderbird vêm de seu código público e datas de lançamento. Para as imagens, abrimos o Thunderbird 153.9, seu lançamento de longo prazo, no Linux com e-mails e eventos inventados. Não conectamos uma conta nem testamos seus recursos.\n\nCompatibilidade aqui significa abrir arquivos de e-mail salvos (.eml e .mbox). Os três aplicativos funcionam com sua caixa de entrada do Gmail, então isso só importa se você guarda e-mails como arquivos.\n\nUm modelo Gemini ajudou a organizar as avaliações dos usuários nesta página. Seu fabricante, o Google, também faz o Gmail.\n\nGmail é uma marca registrada do Google LLC. Este guia não é endossado pelo Google nem afiliado a ele de forma alguma."
     },
     "cmp:gmail:row:accounts.note": {
-      "h": "a4ba24ad75c3",
-      "t": "O aplicativo do Gmail para celular tem uma visualização Todas as caixas de entrada. No computador, você alterna entre contas. O Agent-Native Mail reúne várias contas do Gmail em uma caixa de entrada. O modo Pastas unificadas do Thunderbird reúne as contas em uma só lista."
+      "h": "b8ef752d205f",
+      "t": "O aplicativo do Gmail para celular tem uma visualização Todas as caixas de entrada. No computador, você alterna entre contas. O Agent-Native Mail conecta várias contas do Gmail, mas mostra uma de cada vez. O modo Pastas unificadas do Thunderbird reúne as contas em uma só lista."
     },
     "cmp:gmail:row:search-mail.note": {
-      "h": "a9bc1a2066ce",
-      "t": "O Gmail permite pesquisar por remetente, assunto e palavras dentro das mensagens. O Agent-Native Mail pesquisa em todas as caixas de entrada conectadas com uma única consulta. O Thunderbird filtra a pasta aberta por remetente, destinatários, assunto ou corpo da mensagem, e a mesma pesquisa pode continuar em todas as pastas."
+      "h": "7a62095e6f19",
+      "t": "O Gmail permite pesquisar por remetente, assunto e palavras dentro das mensagens. O Agent-Native Mail busca na conta que você está vendo. O Thunderbird filtra a pasta aberta por remetente, destinatários, assunto ou corpo da mensagem, e a mesma pesquisa pode continuar em todas as pastas."
     },
     "cmp:gmail:row:attach-files.note": {
       "h": "2789f56231f9",
@@ -313,8 +313,8 @@
       "t": "O Agent-Native Mail envia mensagens mais tarde, no horário que você escolher. O recurso Send Later do Thunderbird salva uma mensagem para enviá-la depois, em vez de enviá-la agora. Não encontramos uma opção para escolher o horário no aplicativo integrado."
     },
     "cmp:gmail:row:offline.note": {
-      "h": "d40a69b2594c",
-      "t": "O Gmail funciona offline no Chrome depois que você ativa esse recurso. O Agent-Native Mail precisa de conexão. Não encontramos um modo offline nele. O Thunderbird pode iniciar offline e mantém cópias dos seus e-mails no computador."
+      "h": "a2a3f96cf2b4",
+      "t": "O Gmail funciona offline no Chrome depois que você ativa esse recurso. Com o Agent-Native Mail já aberto, lemos offline o e-mail baixado e marcamos uma mensagem como concluída, e a alteração foi sincronizada ao reconectar. Sem conexão, ele não abria do zero. O Thunderbird pode iniciar offline e mantém cópias dos seus e-mails no computador."
     },
     "cmp:gmail:row:summaries.note": {
       "h": "25eccebb2be0",
@@ -461,8 +461,8 @@
       "t": "Não testado"
     },
     "alt:gmail:app:mail.rev.bad[1]": {
-      "h": "c7ae89c45b55",
-      "t": "**Você precisa de uma conexão.** O Agent-Native Mail não tem modo offline nem aplicativo para celular próprio."
+      "h": "a40432b6b415",
+      "t": "**Ele não abre offline.** Uma aba já aberta ainda consegue ler o e-mail baixado, mas o Agent-Native Mail não tem app próprio para celular."
     },
     "cmp:gmail:speed[Thunderbird]": {
       "h": "103af87de00a",
@@ -473,8 +473,8 @@
       "t": "Thunderbird com uma pasta Orders inventada. Order já está no Quick Filter e 24 mensagens estão selecionadas. Tag 1 Important deixa as linhas selecionadas vermelhas, e então Remove All Tags limpa todas as marcas da seleção e restaura as linhas azuis."
     },
     "alt:gmail:cred[1].text": {
-      "h": "661dff04b06f",
-      "t": "Clipe do Thunderbird: nossa gravação de uma pasta Orders inventada - sem mensagens reais."
+      "h": "8fd1db98330d",
+      "t": "Clipe do Thunderbird: nossa gravação de uma pasta Orders inventada, sem mensagens reais."
     },
     "orig:gmail:win.alt": {
       "h": "83f46bae0478",
@@ -497,8 +497,8 @@
       "t": "**O Gmail mostrou a caixa de entrada mais cedo.** Os dois apps abriram uma conversa longa a partir de um link direto quase na mesma velocidade."
     },
     "cmp:gmail:trial.method": {
-      "h": "f06ff4209288",
-      "t": "Em 27 de dezembro de 2026, usamos a mesma caixa de teste conectada nos dois apps hospedados em um Mac M4 no Chrome 159. Clicamos em um link em uma nova guia e aguardamos dez linhas legíveis da caixa de entrada, um resultado de busca por assunto sem obstrução ou a mensagem mais recente em uma conversa de 44 mensagens. Cada resultado precisava permanecer visível por dois quadros. Contamos a seleção de uma sugestão correspondente no Mail e a expansão do conteúdo cortado no Gmail quando necessário. Alternamos qual app ia primeiro. Pelo menos um app variou mais de 15% em cada tarefa, então adicionamos duas rodadas e usamos o valor do meio das cinco. Os tempos incluem a rede e os servidores. O navegador pode ter reutilizado dados em cache. A busca do Gmail variou de 2.33 a 5.97 segundos e a caixa de entrada do Mail de 1.46 a 2.30 segundos. Duas vezes, um atalho no Mail não conseguiu mostrar a mensagem em até 24 segundos. Nas cinco execuções cronometradas, usamos o link que o Mail criou quando abrimos a conversa. O Mail recebeu nota 90.84 (A). Retirar uma rodada de cada vez resultou em 86.99 a 90.77, com nota B em quatro dos cinco casos."
+      "h": "8a9776562580",
+      "t": "Em 27 de dezembro de 2026, usamos a mesma caixa de teste conectada nos dois apps hospedados em um Mac M4 no Chrome 159. Clicamos em um link em uma nova guia e aguardamos dez linhas legíveis da caixa de entrada, um resultado de busca por assunto sem obstrução ou a mensagem mais recente em uma conversa de 44 mensagens. Cada resultado precisava permanecer visível por dois quadros. Contamos a seleção de uma sugestão correspondente no Mail e a expansão do conteúdo cortado no Gmail quando necessário. Alternamos qual app ia primeiro. Pelo menos um app variou mais de 15% em cada tarefa, então adicionamos duas rodadas e usamos o valor do meio das cinco. Os tempos incluem a rede e os servidores. O navegador pode ter reutilizado dados em cache. A busca do Gmail variou de 2,33 a 5,97 segundos e a caixa de entrada do Mail de 1,46 a 2,30 segundos. Duas vezes, um atalho no Mail não conseguiu mostrar a mensagem em até 24 segundos. Nas cinco execuções cronometradas, usamos o link que o Mail criou quando abrimos a conversa. O Mail recebeu nota 90,84 (A). Retirar uma rodada de cada vez resultou em 86,99 a 90,77, com nota B em quatro dos cinco casos. Nossa página do Superhuman usa um teste separado, então não compare tempos ou notas entre as duas páginas. Aqui, cada busca começou a partir de um link em uma nova guia, então o tempo inclui carregar o app. Lá, os dois apps já estavam abertos."
     },
     "cmp:gmail:trial.gn[Gmail]": {
       "h": "32e01f230420",

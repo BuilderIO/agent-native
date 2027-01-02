@@ -37,7 +37,7 @@ export const openCodeVsClaudeCode: VersusGuide = {
   quickTake:
     "**OpenCode** for switching between hosted, free and local models in one open-source app.\n**Claude Code** for lifecycle hooks and cloud jobs that run while your laptop is closed.",
   interfaceIntro:
-    "Both are keyboard-first terminal workspaces with different controls right in the prompt. OpenCode centers on fast file picks and model switching; Claude Code surfaces permission modes and project hooks inline.",
+    "Both are keyboard-first terminal workspaces with different controls right in the prompt. OpenCode centers on fast file picks and model switching, while Claude Code surfaces permission modes and project hooks inline.",
   apps: [
     {
       id: "opencode",
@@ -194,7 +194,7 @@ export const openCodeVsClaudeCode: VersusGuide = {
         id: "model-choice",
         name: "Hosted and local model choice",
         values: ["verified", "partial"],
-        note: "OpenCode supports multiple hosted providers, free hosted models, local servers such as Ollama, and Claude Agent mode. Claude Code centers on Anthropic’s models; routing other models through an LLM gateway is unsupported.",
+        note: "OpenCode supports multiple hosted providers, free hosted models, local servers such as Ollama, and Claude Agent mode. Claude Code centers on Anthropic’s models, and routing other models through an LLM gateway is unsupported.",
         sources: [oc + "providers/", cc + "llm-gateway"],
       },
       {
@@ -246,7 +246,7 @@ export const openCodeVsClaudeCode: VersusGuide = {
         id: "scheduled-cloud",
         name: "Scheduled jobs with your computer off",
         values: ["partial", "verified"],
-        note: "OpenCode’s /automation scheduler runs inside its server process, so overnight jobs while your laptop is closed require hosting an always-on OpenCode server. Anthropic hosts Claude Code’s cloud routines directly; desktop schedules and /loop still need your machine on.",
+        note: "OpenCode’s /automation scheduler runs inside its server process, so overnight jobs while your laptop is closed require hosting an always-on OpenCode server. Anthropic hosts Claude Code’s cloud routines directly, while desktop schedules and /loop still need your machine on.",
         sources: [ocAutomationSource, cc + "routines"],
       },
       {
@@ -304,28 +304,28 @@ export const openCodeVsClaudeCode: VersusGuide = {
       blocks: [
         {
           text: [
-            "**Standard OpenCode sessions document CLAUDE.md and .claude/skills compatibility.** ",
+            "**Your CLAUDE.md and skills carry over in standard OpenCode, not in Claude Agent mode.** According to ",
             {
               text: "OpenCode’s instructions docs",
               href: oc + "instructions/",
             },
-            " state that OpenCode reads CLAUDE.md (and ~/.claude/CLAUDE.md) when no AGENTS.md is present, and ",
+            ", standard sessions fall back to CLAUDE.md (and ~/.claude/CLAUDE.md) when no AGENTS.md is present, and ",
             { text: "OpenCode’s skills docs", href: oc + "skills/" },
-            " list ~/.claude/skills and .claude/skills as compatibility discovery paths. Our ",
+            " list ~/.claude/skills and .claude/skills for automatic discovery. Our ",
             { text: "CLAUDE.md guide", href: "/apps/guides/claude-md/" },
             " covers structuring instructions for both agents.",
           ],
         },
         {
           text: [
-            "**Watch permissions and Claude Agent mode.** ",
+            "**Watch permissions and keep an AGENTS.md if you use your Claude plan.** ",
             { text: "OpenCode permissions", href: oc + "permissions/" },
-            " evaluate rules in order so the last match wins. ",
+            " evaluate rules in order so the last match wins. Per ",
             {
               text: "OpenCode’s Claude Agent docs",
               href: oc + "claude-agent/",
             },
-            " state that Claude Agent passes OpenCode’s agent prompt, AGENTS.md, skills, tools, permissions and MCP instructions, and does not load Claude Code’s own settings, CLAUDE.md files, hooks, MCP servers, skills or memory. Keep an AGENTS.md file in your repo if you rely on Claude Agent mode.",
+            ", Claude Agent mode uses OpenCode’s AGENTS.md, skills, tools and permissions instead of loading Claude Code’s own settings, CLAUDE.md, hooks, skills, MCP servers or memory.",
           ],
         },
       ],
@@ -394,7 +394,7 @@ export const openCodeVsClaudeCode: VersusGuide = {
     },
   },
   prices:
-    "OpenCode is free and open source; you pay only for the model provider or plan you connect, and free hosted models are available. Claude Code requires a paid Claude plan starting at $20 a month (Pro) or separate Anthropic API billing, and chat and coding share a subscription allowance.",
+    "OpenCode is free and open source. You pay only for the model provider or plan you connect, and free hosted models are available. Claude Code requires a paid Claude plan starting at $20 a month (Pro) or separate Anthropic API billing, and chat and coding share a subscription allowance.",
   related: [
     {
       name: "OpenCode review",

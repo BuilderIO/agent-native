@@ -193,12 +193,12 @@
       "t": "OpenClaw con un chat sobre facturas vencidas a la izquierda y un panel con un gráfico y una lista de clientes a la derecha"
     },
     "alt:manus:app:openclaw.rev.intro": {
-      "h": "c7896c14db36",
-      "t": "OpenClaw puede encargarse de pequeñas tareas recurrentes por poco dinero si te gusta trastear, aunque **la versión que instala Get no incluye sus apps de chat ni las tareas programadas**."
+      "h": "2cb18d6efb55",
+      "t": "OpenClaw puede encargarse de pequeñas tareas recurrentes por poco dinero si te gusta trastear, aunque **la versión que instalas aquí deja fuera sus apps de chat y sus tareas programadas**."
     },
     "alt:manus:app:openclaw.rev.clip.alt": {
-      "h": "42cbd0053570",
-      "t": "Una terminal Linux en un espacio de demostración ficticio donde cat muestra el archivo demo-notes SKILL.md y openclaw skills info demo-notes reconoce la habilidad localmente sin ejecutar nada, y luego clear vuelve al indicador limpio"
+      "h": "dc225d90d49a",
+      "t": "Terminal Linux en un espacio de demostración ficticio donde cat muestra el archivo demo-notes SKILL.md y openclaw skills info demo-notes reconoce la habilidad localmente sin ejecutar nada."
     },
     "alt:manus:app:openclaw.rev.good[0]": {
       "h": "a0986c2dd412",
@@ -699,6 +699,10 @@
     "cmp:manus:add[0].summary": {
       "h": "decde1570675",
       "t": "OpenClaw se inició, reabrió una conversación larga y mostró antes la respuesta a una pregunta. Usamos un modelo sustituto que responde al instante, así que estos tiempos no muestran lo rápido que responde un modelo real."
+    },
+    "rev:openclaw:story:skills.clip.alt": {
+      "h": "dc225d90d49a",
+      "t": "Terminal Linux en un espacio de demostración ficticio donde cat muestra el archivo demo-notes SKILL.md y openclaw skills info demo-notes reconoce la habilidad localmente sin ejecutar nada."
     }
   }
 }

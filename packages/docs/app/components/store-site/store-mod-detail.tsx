@@ -237,8 +237,8 @@ function CommunityModDetailBody({ mod }: { mod: CommunityMod }) {
       compare={false}
       thumbnails={second ? [first, second] : undefined}
     >
-      {(alternate) => {
-        const frame = alternate && second ? second : first;
+      {(index) => {
+        const frame = frames[index] ?? first;
         return (
           <PictureLink
             alt={frame.alt}
@@ -332,7 +332,9 @@ function OfficialModDetail({
           })
         : example?.intro));
   const secondary = detail && "id" in detail ? detail.secondary : undefined;
-  const singleFrame = detail && "id" in detail && !detail.before && !secondary;
+  const action = detail && "id" in detail ? detail.action : undefined;
+  const inlineVideo =
+    detail && "id" in detail && !detail.before && (!secondary || action);
   const frames =
     detail && "id" in detail && secondary
       ? ([
@@ -348,6 +350,16 @@ function OfficialModDetail({
               defaultValue: secondary.alt,
             }),
           },
+          ...(action
+            ? [
+                {
+                  src: action.screenshot,
+                  alt: t(`store.modGuides.${detail.id}.actionAlt`, {
+                    defaultValue: action.alt,
+                  }),
+                },
+              ]
+            : []),
         ] as const)
       : undefined;
   const sister = detail && "id" in detail ? detail.sister : undefined;
@@ -396,7 +408,7 @@ function OfficialModDetail({
         </p>
       )}
       {!detail && <ModOverview mod={mod} name={name} benefits={benefits} />}
-      {detail && video && !singleFrame && !video.alone && (
+      {detail && video && !inlineVideo && !video.alone && (
         <div className="w-full rounded-xl">
           <StoreVideo
             clip={video}
@@ -427,8 +439,9 @@ function OfficialModDetail({
               compare={!!detail.before}
               thumbnails={frames}
             >
-              {(before) => {
-                if (video && singleFrame)
+              {(index) => {
+                const before = index === 1;
+                if (video && inlineVideo && index === 0)
                   return (
                     <div className="rounded-xl">
                       <StoreVideo
@@ -440,14 +453,19 @@ function OfficialModDetail({
                           defaultValue: detail.alt,
                         })}
                       />
-                      <ModCredit src={detail.screenshot} />
+                      <ModCredit
+                        src={
+                          pictureCredit(video.src)
+                            ? video.src
+                            : detail.screenshot
+                        }
+                      />
                     </div>
                   );
-                const frame = before
-                  ? (detail.before ?? secondary ?? detail)
-                  : detail;
+                const frame =
+                  [detail, detail.before ?? secondary, action][index] ?? detail;
                 const alt =
-                  frames?.[before ? 1 : 0].alt ??
+                  frames?.[index]?.alt ??
                   t(
                     `store.modGuides.${detail.id}.${before ? "beforeAlt" : "alt"}`,
                     { defaultValue: frame.alt },
@@ -779,17 +797,15 @@ function ModGallery({
 }: {
   name: string;
   compare?: boolean;
-  thumbnails?:
-    | readonly [{ src: string; alt: string }, { src: string; alt: string }]
-    | undefined;
-  children: (alternate: boolean) => ReactNode;
+  thumbnails?: readonly { src: string; alt: string }[] | undefined;
+  children: (index: number) => ReactNode;
 }) {
   const t = useT();
   const [selected, setSelected] = useState(0);
   if (thumbnails)
     return (
       <div className="flex w-full min-w-0 flex-col gap-5">
-        {children(selected === 1)}
+        {children(selected)}
         <div className="flex gap-3" role="group" aria-label={name}>
           {thumbnails.map(({ src, alt }, index) => (
             <button
@@ -813,7 +829,7 @@ function ModGallery({
         </div>
       </div>
     );
-  if (!compare) return <div className="w-full min-w-0">{children(false)}</div>;
+  if (!compare) return <div className="w-full min-w-0">{children(0)}</div>;
   return (
     <div className="grid min-w-0 gap-5 md:grid-cols-2">
       {(["before", "after"] as const).map((step) => (
@@ -821,7 +837,7 @@ function ModGallery({
           <figcaption className="text-sm font-medium">
             {t(`store.modDetail.${step}`)}
           </figcaption>
-          {children(step === "before")}
+          {children(step === "before" ? 1 : 0)}
         </figure>
       ))}
     </div>
@@ -869,7 +885,8 @@ function ModComparison({
     <>
       {pictures && (
         <ModGallery name={name}>
-          {(before) => {
+          {(index) => {
+            const before = index === 1;
             const description = t(
               `store.modImages.${detail.key}.${before ? "before" : "after"}`,
             );

@@ -5,8 +5,8 @@
       "t": "Quem vai **manter o backup das suas fotos**? Rodar sua própria biblioteca dá controle, mas torna você responsável por uma segunda cópia."
     },
     "alt:google-photos:quickTake": {
-      "h": "ce20c747f54d",
-      "t": "Escolha o **Google Photos** para backups automáticos de família.\nOpte pelo **Ente Photos** para armazenamento hospedado criptografado.\nPara busca por rostos no seu próprio hardware, use o servidor completo do **Immich**. A edição Get não inclui esse recurso."
+      "h": "1df4cade5d39",
+      "t": "Escolha o **Google Photos** para backups automáticos de família.\nEscolha o **Ente Photos** para armazenamento hospedado criptografado.\nPara busca por rostos no seu próprio hardware, use o servidor completo do **Immich**. A versão que você instala aqui o deixa de fora."
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",
@@ -365,8 +365,8 @@
       "t": "A versão do Agent-Native do Immich faz backup do meu celular?"
     },
     "alt:google-photos:app:immich.rev.qa[2].a": {
-      "h": "2c1552faee9d",
-      "t": "**Não. Seu celular não consegue acessar a versão que o Get instala.** Use o servidor completo do Immich para backup do celular. Em um celular Android 14 emulado, novas fotos fizeram backup mesmo com o app fechado."
+      "h": "8e3556aff0cb",
+      "t": "**Não. Seu celular não consegue alcançar a versão que você instala aqui.** Use o servidor completo do Immich para backup do celular. Em um emulador Android, novas fotos fizeram backup mesmo com o app fechado."
     },
     "alt:google-photos:app:immich.rev.qa[2].sources[0]": {
       "h": "5d96070bf410",
@@ -489,8 +489,8 @@
       "t": "Comparamos o Immich e o Ente Photos com o Google Photos usando os guias dos desenvolvedores, o código público e os detalhes dos planos. O Ente Photos não está disponível no Agent-Native, então suas versões completas hospedadas e auto-hospedadas contam integralmente onde cumprem a tarefa. O Immich é avaliado pela versão que você instala aqui, que aceita conexões apenas do mesmo computador. O backup do celular e os álbuns compartilhados não ganharam pontos. Conferimos as configurações do servidor local sem convidar ninguém. Em um celular Android 14 emulado, o app do Immich fez backup de novas fotos para um servidor padrão do Immich mesmo com o app fechado. Não testamos um celular físico, um iPhone, um backup com a tela desligada nem um backup após reiniciar o celular.\n\nImportamos uma pasta simulada do Google Takeout com o immich-go para o Immich 4.0.1. O download completo pelo navegador retornou 20 de 21 originais distintos byte a byte. A cópia editada ficou empilhada com a original. Apenas a original veio nesse download, mas o download do álbum incluiu ambas. Não tentamos separar a pilha. As fotos de origem não tinham datas nem localizações incorporadas. O Ente Photos para computador 2.0.1 em um servidor local restaurou todos os quatro álbuns a partir de um ZIP ou pasta com Separate albums selecionado. Sua exportação preservou todos os 22 arquivos byte a byte, incluindo uma duplicata, com pastas de álbuns e arquivos auxiliares JSON.\n\nAs imagens do Google Fotos são do próprio Google, na página do Google Fotos. Recortamos a principal. Capturamos as duas imagens do Ente Photos em 24 de dezembro de 2026, no aplicativo web, conectado a uma cópia do servidor do Ente que executamos por conta própria. As fotos nelas têm licenças abertas.\n\nNos recursos, um sim completo vale um ponto, parcial vale meio ponto e não vale zero. O Google Fotos marca 13.5 de 16. O Immich marca 9.5 de 16. O Ente Photos marca 12.5 de 16.\n\nAs fontes de feedback dos usuários de cada aplicativo estão listadas junto com seus relatórios. Um produto precisa de pelo menos 3 relatos para receber uma nota. Não transformamos listas públicas de bugs em notas, pois as pessoas as usam para relatar problemas.\n\nUm modelo Gemini ajudou a classificar as avaliações de usuários desta página. A empresa que o criou, o Google, também desenvolve o Google Fotos.\n\nGoogle Fotos é uma marca registrada da Google LLC. Este guia não é endossado nem afiliado ao Google de forma alguma.\n\nPara a lista de recursos desta página, confirmamos 13 de 16 recursos completos para o Google Fotos, cinco completos e quatro parciais para o Immich, e nove completos e sete parciais para o Ente Photos."
     },
     "cmp:google-photos:row:automatic-phone-backup.note": {
-      "h": "f5ec5cbe459f",
-      "t": "Ative o backup no Google Photos ou escolha os álbuns no app de celular do Immich. Em um celular Android 14 emulado, novas fotos chegaram a um servidor padrão do Immich mesmo com o app fechado. Seu celular não consegue acessar a versão que o Get instala. O Ente Photos faz backup dos álbuns selecionados do celular em segundo plano, com a qualidade original, mas o Ente diz que a sincronização em segundo plano ainda não é consistente no iOS e em alguns celulares Android, e que talvez seja necessário manter o aplicativo aberto durante um primeiro backup grande no iPhone."
+      "h": "84eff092aff7",
+      "t": "Ative o backup no Google Photos ou escolha álbuns no app de celular do Immich. Em um emulador Android, novas fotos chegaram a um servidor completo do Immich mesmo com o app fechado. Seu celular não consegue alcançar a versão que você instala aqui. O Ente Photos faz backup em segundo plano dos álbuns selecionados do celular em qualidade original, mas o Ente diz que a sincronização em segundo plano ainda não é consistente no iOS e em alguns celulares Android, e que um primeiro backup grande no iPhone pode precisar manter o app aberto."
     },
     "cmp:google-photos:row:timeline.note": {
       "h": "20fe233009e4",
@@ -505,8 +505,8 @@
       "t": "O Google não oferece isso em todas as regiões. A versão do Agent-Native do Immich tem isso desligado, então você precisa da versão completa. O Ente Photos agrupa rostos semelhantes em seus apps para celular e desktop depois que você ativa seus recursos de reconhecimento e deixa que terminem de percorrer suas fotos, e então permite nomear cada pessoa. Não está no app web."
     },
     "cmp:google-photos:row:albums-that-several-people-add-to.note": {
-      "h": "220ca3f8aab5",
-      "t": "Na versão completa do Immich, as pessoas que você convida como editoras podem adicionar fotos. Você também pode permitir que visitantes enviem fotos por um link. A cópia instalada pelo Get não aceita conexões de outros dispositivos. No Ente Photos, colaboradores podem adicionar fotos a um álbum compartilhado, e um link público também pode permitir a inclusão de fotos."
+      "h": "8d069a8c6b27",
+      "t": "Na versão completa do Immich, as pessoas que você convida como editoras podem adicionar fotos. Você também pode permitir que visitantes enviem fotos por um link. A versão que você instala aqui não aceita conexões de outros dispositivos. O Ente Photos permite que colaboradores adicionem fotos a um álbum compartilhado, e um link público também pode permitir a inclusão de fotos."
     },
     "cmp:google-photos:row:editing.note": {
       "h": "208053046959",
@@ -633,8 +633,8 @@
       "t": "Posso usar o Immich no meu iPhone e no Android do meu parceiro?"
     },
     "cmp:google-photos:qa[1][1]": {
-      "h": "ba30ba1dbb19",
-      "t": "**Sim, com a versão completa em um servidor que os dois celulares possam acessar.** A versão instalada pelo Get aceita conexões somente do mesmo computador."
+      "h": "6f846ec7b070",
+      "t": "**Sim, com a versão completa em um servidor que os dois celulares possam acessar.** A versão que você instala aqui aceita conexões somente do mesmo computador."
     },
     "cmp:google-photos:qa[1][2]": {
       "h": "f5abf10f7f5a",
@@ -721,60 +721,44 @@
       "t": "Como cronometramos e todos os resultados"
     },
     "orig:google-photos:perf.summary": {
-      "h": "bfd3af063444",
-      "t": "O Google Fotos enviou as fotos mais cedo. O Immich foi bem mais rápido para baixar o álbum."
+      "h": "7befb27cf447",
+      "t": "**O Immich enviou mais cedo e baixou o álbum bem mais cedo.** Ele também criou o álbum mais cedo, mas apenas deixando de fora da cronometragem um cursor de texto piscando."
     },
     "orig:google-photos:perf.scope": {
-      "h": "b8109cb57dbc",
-      "t": "Três rodadas pareadas por tarefa · Mac · 27 de dezembro de 2026"
+      "h": "f2783d436d44",
+      "t": "Cinco rodadas por tarefa · Mac · 31 de dezembro de 2026"
     },
     "orig:google-photos:perf.method": {
-      "h": "0e2d716c1345",
-      "t": "Usamos o Chrome 159 em um Mac M4 com 16 GB de memória. Enviamos os mesmos 24 recortes JPEG novos para cada serviço, na qualidade original, criamos um álbum com as fotos selecionadas e baixamos o álbum como um ZIP. Conferimos se cada ZIP continha todas as 24 fotos originais, byte a byte. Usamos o resultado do meio entre três pares válidos por tarefa. Excluímos um par de envios porque perdemos a contagem de conclusão e um par de álbuns porque a seleção falhou."
+      "h": "da364e264597",
+      "t": "Usamos o Chrome 159 em um Mac M2 Pro com 16 GB de memória e macOS 26.5.2, com uma conta de teste do Google Photos na qualidade original e o Immich 4.0.1. Em cada rodada, os dois apps receberam os mesmos 24 recortes JPEG novos de 640×480, de 1,48 a 1,73 MB no total. Nós os enviamos, criamos e nomeamos um álbum e o baixamos como ZIP. Fizemos cinco rodadas, com o Google Photos primeiro nas rodadas um, três e cinco.\n\nCronometramos cada clique ou tecla pressionada até o resultado aparecer e permanecer, e depois somamos as esperas de cada tarefa. Deixamos de fora os intervalos entre as ações e ignoramos um cursor de texto piscando. O envio começou quando soltamos \"Abrir\" na janela de arquivos do Mac. O download terminou quando o ZIP pronto estava na pasta Downloads. Todos os dez ZIPs continham os 24 originais, byte a byte."
     },
     "orig:google-photos:perf.limits": {
-      "h": "d72b67984d82",
-      "t": "O Immich 4.0.1 rodou em um servidor em nuvem alugado de oito núcleos acessado por meio de um relay. A hospedagem e a rede afetaram os tempos. A comparação separada do Ente Photos usou tarefas diferentes e executou ambos os servidores em uma máquina virtual Linux em um Mac. Os tempos de ZIP do Google Photos variaram 81% e os tempos de álbum do Immich variaram 15%. Recortamos a foto Fronalpstock de Hannes Röst (CC BY-SA 3.0). Os tempos de envio do Google Fotos incluem nossa própria verificação do fim, de até cerca de meio segundo cada."
-    },
-    "orig:google-photos:perf.note": {
-      "h": "a6b2ff65d9d4",
-      "t": "O Immich foi primeiro na rodada 1 e o Ente nas rodadas 2 e 4. Descartamos a rodada 3 para os dois apps depois que dois quadros chegaram fora de ordem no Ente, inclusive na única nova tentativa. A rodada 4 a substituiu. As leituras do processador incluem os próprios apps, então não pudemos comparar o uso em segundo plano separadamente."
-    },
-    "orig:google-photos:perf.short[c14af7083c40]": {
-      "h": "865e89de78d9",
-      "t": "Envio"
-    },
-    "orig:google-photos:perf.short[3c5cbd28599d]": {
-      "h": "636cfa13531d",
-      "t": "Primeiro login"
-    },
-    "orig:google-photos:perf.short[d29bf05af23b]": {
-      "h": "d6eafe823591",
-      "t": "Download"
+      "h": "af135a82f7d1",
+      "t": "O Immich rodou com o aprendizado de máquina desligado em um servidor em nuvem alugado de oito núcleos na região central dos Estados Unidos, acessado por um túnel SSH a partir de uma conexão residencial. O servidor e a rede afetam esses tempos. Os tempos de ZIP variaram de 6,9 a 16,5 segundos no Google Photos e de 0,7 a 3,6 segundos no Immich. A biblioteca do Google Photos também tinha fotos de testes anteriores. Contando o cursor piscando, o álbum do Immich levou 2,85 segundos contra 2,37 no Google Photos, e as notas em letras continuam iguais. Recortamos a foto Fronalpstock de Hannes Röst (CC BY-SA 3.0). A comparação separada do Ente Photos usou tarefas diferentes e rodou os dois servidores em uma máquina virtual Linux em um Mac."
     },
     "cmp:google-photos:trial.scope": {
-      "h": "b8109cb57dbc",
-      "t": "Três rodadas pareadas por tarefa · Mac · 27 de dezembro de 2026"
+      "h": "f2783d436d44",
+      "t": "Cinco rodadas por tarefa · Mac · 31 de dezembro de 2026"
     },
     "cmp:google-photos:trial.summary": {
-      "h": "bfd3af063444",
-      "t": "O Google Fotos enviou as fotos mais cedo. O Immich foi bem mais rápido para baixar o álbum."
+      "h": "7befb27cf447",
+      "t": "**O Immich enviou mais cedo e baixou o álbum bem mais cedo.** Ele também criou o álbum mais cedo, mas apenas deixando de fora da cronometragem um cursor de texto piscando."
     },
     "cmp:google-photos:trial.method": {
-      "h": "bea4385ebfcf",
-      "t": "Usamos o Chrome 159 em um Mac M4 com 16 GB de memória. Enviamos os mesmos 24 recortes JPEG novos para cada serviço, na qualidade original, criamos um álbum com as fotos selecionadas e baixamos o álbum como um ZIP. Conferimos se cada ZIP continha todas as 24 fotos originais, byte a byte. Usamos o resultado do meio entre três pares válidos por tarefa. Excluímos um par de envios porque perdemos a contagem de conclusão e um par de álbuns porque a seleção falhou. O Immich 4.0.1 rodou em um servidor na nuvem alugado com oito núcleos, acessado por um relay. A hospedagem e a rede afetaram os tempos. Os tempos de ZIP do Google Photos variaram 81% e os de álbum do Immich, 15%. Recortamos a foto Fronalpstock de Hannes Röst (CC BY-SA 3.0)."
+      "h": "69637389860f",
+      "t": "Usamos o Chrome 159 em um Mac M2 Pro com 16 GB de memória e macOS 26.5.2, com uma conta de teste do Google Photos na qualidade original e o Immich 4.0.1. Em cada rodada, os dois apps receberam os mesmos 24 recortes JPEG novos de 640×480, de 1,48 a 1,73 MB no total. Nós os enviamos, criamos e nomeamos um álbum e o baixamos como ZIP. Fizemos cinco rodadas, com o Google Photos primeiro nas rodadas um, três e cinco.\n\nCronometramos cada clique ou tecla pressionada até o resultado aparecer e permanecer, e depois somamos as esperas de cada tarefa. Deixamos de fora os intervalos entre as ações e ignoramos um cursor de texto piscando. O envio começou quando soltamos \"Abrir\" na janela de arquivos do Mac. O download terminou quando o ZIP pronto estava na pasta Downloads. Todos os dez ZIPs continham os 24 originais, byte a byte. O Immich rodou com o aprendizado de máquina desligado em um servidor em nuvem alugado de oito núcleos na região central dos Estados Unidos, acessado por um túnel SSH a partir de uma conexão residencial. O servidor e a rede afetam esses tempos. Os tempos de ZIP variaram de 6,9 a 16,5 segundos no Google Photos e de 0,7 a 3,6 segundos no Immich. A biblioteca do Google Photos também tinha fotos de testes anteriores. Contando o cursor piscando, o álbum do Immich levou 2,85 segundos contra 2,37 no Google Photos, e as notas em letras continuam iguais. Recortamos a foto Fronalpstock de Hannes Röst (CC BY-SA 3.0). A comparação separada do Ente Photos usou tarefas diferentes e rodou os dois servidores em uma máquina virtual Linux em um Mac."
     },
     "cmp:google-photos:trial.gn[Google Photos]": {
       "h": "08db82976e00",
       "t": "Sua conexão e o tempo de resposta de cada servidor podem afetar todas as três tarefas."
     },
     "cmp:google-photos:add[0].method": {
-      "h": "e8145d2c3c43",
-      "t": "Em 28 de dezembro de 2026, cronometramos os apps web auto-hospedados do Immich 4.0.1 e do Ente Photos em um Mac com chip M4, 16 GB de memória e macOS 26.6.2, no Chrome 159 sem janela visível. Os dois servidores rodaram nesse Mac em uma máquina virtual Linux local, um app por vez. Usamos 300 arquivos criados a partir de 13 fotos em domínio público, mudando datas e nomes. Cada tarefa foi feita três vezes em cada app, alternamos qual ia primeiro e vale o tempo do meio. O envio ia da entrega dos arquivos até carregar a primeira tela de fotos novas. O Immich precisou de recarregamentos para isso. O download ia do botão de baixar o álbum até o ZIP ser salvo, e conferimos todos os arquivos. Em 30 de dezembro, entramos na conta em um navegador novo e medimos do primeiro envio até a grade de fotos ficar completa. O Ente pede a senha em uma segunda tela, e descontamos o tempo em que essa tela ficou esperando por nós. Cada app tem um décimo de segundo por tarefa sem desconto, e uma tarefa só conta se pelo menos um app precisou de um segundo ou mais. Foi um teste separado do teste com o Google Photos. Lemos na página onde o envio terminou. Abrir a biblioteca, pular para um mês anterior e buscar pelo nome do arquivo levou menos de um segundo nos dois, por isso não contam. Os tempos do Ente incluem criptografia e descriptografia. Usamos as versões mais recentes publicadas do servidor e da web do Ente em 26 de dezembro."
+      "h": "6890c7c4475e",
+      "t": "Em 30 de dezembro de 2026, cronometramos os apps web auto-hospedados do Immich 4.0.1 e do Ente Photos em um Mac com chip M4, 16 GB de memória e macOS 26.6.2, no Chrome 159 sem janela visível. Os dois servidores rodaram nesse Mac em uma máquina virtual Linux local, um app por vez. Usamos 300 arquivos criados a partir de 13 fotos em domínio público, mudando datas e nomes. Cada tarefa foi feita três vezes em cada app. O Immich foi primeiro nas rodadas um e três, o Ente na rodada dois, e vale o tempo do meio. O envio ia da entrega dos arquivos (no Ente, do clique em “Start upload”) até a primeira tela de fotos novas ficar completa. O Immich precisou de recarregamentos para isso. O download ia do clique no botão de baixar o álbum até o ZIP ser baixado e copiado para uma pasta, e conferimos todos os arquivos. Entramos na conta em um navegador novo e medimos do primeiro envio até a grade de fotos ficar completa. O Ente pede a senha em uma segunda tela, e descontamos o tempo em que essa tela ficou esperando por nós. Cada app tem um décimo de segundo por tarefa sem desconto, e uma tarefa só conta se pelo menos um app precisou de um segundo ou mais. Foi um teste separado do teste com o Google Photos. Contamos a barra fina de carregamento do Ente na parte de baixo da tela, no envio e no login. O envio levou 12,99 segundos com a barra e 12,59 sem ela, e as letras são as mesmas nos dois casos. Os tempos de download incluem, nos dois apps, a cópia do ZIP feita pelo nosso script. Nosso script de login sobrescreveu alguns arquivos de resultado, por isso reconstruímos os tempos de envio a partir do registro da execução e da gravação. Abrir a biblioteca, pular para um mês anterior e buscar pelo nome do arquivo levou em 28 de dezembro menos de um segundo nos dois, por isso não contam. Os tempos do Ente incluem criptografia e descriptografia. Usamos as versões mais recentes publicadas do servidor e da web do Ente em 26 de dezembro."
     },
     "cmp:google-photos:add[0].scope": {
-      "h": "b4d4a1c88401",
-      "t": "Mediana de três rodadas por tarefa · Mac · 28 e 30 de dezembro de 2026"
+      "h": "b7f76803eded",
+      "t": "Mediana de três rodadas por tarefa · Mac · 30 de dezembro de 2026"
     },
     "cmp:google-photos:add[0].summary": {
       "h": "90f094f8f5fc",

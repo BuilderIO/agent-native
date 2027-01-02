@@ -5,8 +5,8 @@
       "t": "DeckCraft 评测：2027 年能替代 PowerPoint 吗？"
     },
     "rev:deckcraft:edition": {
-      "h": "6d7405ca013c",
-      "t": "测试于 2026 年 12 月。文件评级针对 Get 安装的网页版。速度评级使用 DeckCraft 开发者发布的网页版。"
+      "h": "cb0af9feb46c",
+      "t": "测试于 2026 年 12 月。文件评级针对您在此处安装的网页版。速度评级使用 DeckCraft 开发者发布的网页版。"
     },
     "rev:deckcraft:choice": {
       "h": "2dec089f6d2f",
@@ -53,8 +53,8 @@
       "t": "DeckCraft 是一款免费的开源编辑器，适合自己编写演讲稿件。它的标签页、缩略图和演讲者备注都在 PowerPoint 用户熟悉的位置。演讲中的视频和复杂动画需要提前排练，而且网页版无法使用电脑上安装的字体。"
     },
     "rev:deckcraft:v.intro": {
-      "h": "daf140be2341",
-      "t": "**DeckCraft** 将幻灯片和演讲者备注放在了 PowerPoint 用户熟悉的位置。演讲前请先排练，尤其是当演示文稿使用了自定义字体或动画时。"
+      "h": "0b8d147efba6",
+      "t": "你们公司有自己的专用字体吗？**这决定了你需要哪个版本的 DeckCraft。**"
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",
@@ -81,8 +81,8 @@
       "t": "**已有崩溃、视频无法播放和演讲者备注出现在观众屏幕上的报告。**"
     },
     "rev:deckcraft:v.bad[3]": {
-      "h": "252e6cb76583",
-      "t": "**您需要记得手动保存。**DeckCraft 可以在崩溃后恢复工作，但不会自动保存。"
+      "h": "75d46da30983",
+      "t": "**请自行保存文件。**Agent-Native 安装的版本会在重新加载或崩溃后恢复未保存的更改，但不会更新磁盘上的文件；而开发者自己的网页版在重新加载后可能会丢失未保存的更改。"
     },
     "rev:deckcraft:win.alt": {
       "h": "f24d973fbb98",
@@ -93,12 +93,12 @@
       "t": "DeckCraft 中的 NASA 封面幻灯片。"
     },
     "rev:deckcraft:slides[1].alt": {
-      "h": "c2d15887bf5c",
-      "t": "DeckCraft 排序器将虚构的渡轮幻灯片排列成新顺序。"
+      "h": "e3e25828b5e5",
+      "t": "在 DeckCraft 的幻灯片排序器中重新排列关于月相的幻灯片。"
     },
     "rev:deckcraft:method[0][0]": {
-      "h": "c6e1226f791d",
-      "t": "我们关于演示者窗口、讲义打印、PDF 选项和字体替换的说明针对的是 Mac 应用。在 DeckCraft 0.21.0 网页版测试中，我们在 Mac 上的无头 Chromium 中本地运行了该网页应用。我们提供了措辞相同的 HTML 和纯文本，先在空文本框中测试，再在选中标题时测试。HTML 中包含粗体和斜体文字、一个链接和两个项目符号。我们在屏幕上检查了结果，没有检查保存的网页文件。在 Mac 应用中，我们除了 HTML 和纯文本外还提供了富文本，粘贴到空文本框中并检查了保存的文件。使用右键 Paste 后，我们关闭应用并重新打开了演示文稿。视频展示的是网页编辑器中的纯文本。仅限英文菜单的说明针对的是 DeckCraft 0.20。"
+      "h": "3894cdc8702a",
+      "t": "我们关于演示者窗口、讲义打印、PDF 选项和字体替换的说明针对的是 Mac 应用。2026 年 12 月，我们检查了两个网页构建版本的未保存更改恢复情况：Agent-Native 的版本会恢复标记为“(Recovered)”的未保存编辑而不覆盖你的文件，而开发者自己的 0.20.0 在重新加载后丢失了未保存的更改。在 DeckCraft 0.21.0 网页版测试中，我们在 Mac 上的无头 Chromium 中本地运行了该网页应用。我们提供了措辞相同的 HTML 和纯文本，先在空文本框中测试，再在选中标题时测试。HTML 中包含粗体和斜体文字、一个链接和两个项目符号。我们在屏幕上检查了结果，没有检查保存的网页文件。在 Mac 应用中，我们除了 HTML 和纯文本外还提供了富文本，粘贴到空文本框中并检查了保存的文件。使用右键 Paste 后，我们关闭应用并重新打开了演示文稿。视频展示的是网页编辑器中的纯文本。仅限英文菜单的说明针对的是 DeckCraft 0.20。"
     },
     "rev:deckcraft:method[1][0]": {
       "h": "8abc2355bd0b",
@@ -149,12 +149,12 @@
       "t": "预期情况"
     },
     "rev:deckcraft:compat.table.row[0].c[0]": {
-      "h": "5481e0f8ba0f",
-      "t": "19 张中有 12 张在两款应用中看起来正确"
+      "h": "15ac943469aa",
+      "t": "编辑可保存；预览可能不同"
     },
     "rev:deckcraft:compat.table.row[0].c[1]": {
-      "h": "8f0ffaa2ecb7",
-      "t": "全部 19 份演示文稿都保留了我们的编辑，18 份回到 PowerPoint 后看起来正确。19 份中有 7 份在 DeckCraft 网页编辑器自身中看起来不同。"
+      "h": "79a7ad73ab0d",
+      "t": "几乎所有演示文稿在 PowerPoint 中重新打开时都表现正常，不过有超过三分之一在 DeckCraft 的网页编辑器内部看起来有所不同。"
     },
     "rev:deckcraft:compat.table.row[1].c[0]": {
       "h": "c0a3d0212a5c",
@@ -177,8 +177,8 @@
       "t": "我可以用 DeckCraft 进行现场演讲吗？"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.body": {
-      "h": "e28bdbc07153",
-      "t": "**一位演讲者的演讲者备注出现在了观众屏幕上。**DeckCraft 在单独窗口打开备注，所以共享屏幕时它出现在哪里很重要。\n\n你会在和 PowerPoint 相同的选项卡里找到幻灯片切换，但有些在 DeckCraft 里看起来不一样。\n\nDeckCraft 列出 64 种动画效果，不支持 WMV 视频。用户报告在带 Touch Bar 的 MacBook Pro 上崩溃过，在 Linux 上有视频起不来。"
+      "h": "1dbdc95e36ff",
+      "t": "**一位演讲者的演讲者备注出现在了观众屏幕上。**DeckCraft 在单独窗口打开备注，所以共享屏幕时它出现在哪里很重要。\n\n你会在和 PowerPoint 相同的选项卡里找到幻灯片切换，但有些在 DeckCraft 里看起来不一样。\n\nDeckCraft 列出 64 种动画效果，不支持 WMV 视频。用户还报告过部分 Mac 出现崩溃以及 Linux 上有视频无法启动的情况。"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
       "h": "3b351f54d371",
@@ -489,8 +489,8 @@
       "t": "两者都可以插入表格，并直接在幻灯片上编辑单元格。"
     },
     "rev:deckcraft:slides[1].clip.alt": {
-      "h": "c2d15887bf5c",
-      "t": "DeckCraft 排序器将虚构的渡轮幻灯片排列成新顺序。"
+      "h": "e3e25828b5e5",
+      "t": "在 DeckCraft 的幻灯片排序器中重新排列关于月相的幻灯片。"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.img[2].alt": {
       "h": "94fb858cbd92",
@@ -501,8 +501,8 @@
       "t": "DeckCraft 内置的 Northern Lights 演示文稿显示在 Slide Sorter 中。Flag overflow 列出了第 1 张幻灯片上 1 个过高的文本框。点击它会打开该幻灯片并选中副标题，其中第 2 行位于文本框下方。随后又回到幻灯片列表视图。"
     },
     "rev:deckcraft:perf": {
-      "h": "0b40a68f8af0",
-      "t": "**PowerPoint 将超长演示文稿导出为 PDF 的速度最快，领先于 Open Slide，DeckCraft 网页版则远远落后。** DeckCraft 保存 PowerPoint 文件比 PowerPoint 略快，但 PowerPoint 先打开了演示文稿。DeckCraft 的 PDF 导出此后已变得更快。"
+      "h": "6090d84328b4",
+      "t": "**PowerPoint 最先为超长演示文稿生成 PDF**，领先于 Open Slide，DeckCraft 网页版则远远落后。DeckCraft 和 PowerPoint 在打开演示文稿和到达最后一张幻灯片上耗时接近。DeckCraft 略微领先，但如果我们不等待 PowerPoint 的 Copilot 按钮，它的领先优势就小到难以分出胜负。DeckCraft 的 PDF 导出此后已变快。"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",
@@ -515,6 +515,14 @@
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
       "h": "0424a72cc18a",
       "t": "DeckCraft 网页版编辑器里第 1 张幻灯片选中了 Northern Lights 标题，Command-V 会以匹配样式粘贴纯文本 Aurora Season Guide，然后撤销恢复 Northern Lights"
+    },
+    "orig:powerpoint:perf.summary": {
+      "h": "6090d84328b4",
+      "t": "**PowerPoint 最先为超长演示文稿生成 PDF**，领先于 Open Slide，DeckCraft 网页版则远远落后。DeckCraft 和 PowerPoint 在打开演示文稿和到达最后一张幻灯片上耗时接近。DeckCraft 略微领先，但如果我们不等待 PowerPoint 的 Copilot 按钮，它的领先优势就小到难以分出胜负。DeckCraft 的 PDF 导出此后已变快。"
+    },
+    "orig:powerpoint:perf.scope": {
+      "h": "f3c1bc7b6746",
+      "t": "每项任务五轮 · Mac · 2026 年 12 月 30 日"
     }
   }
 }

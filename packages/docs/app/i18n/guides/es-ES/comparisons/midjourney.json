@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:midjourney:lead": {
-      "h": "bf276a71269c",
-      "t": "Un PNG de ComfyUI puede **recuperar los pasos** que lo crearon. Si quitas los datos del flujo de trabajo, obtienes solo la imagen."
+      "h": "2274b6c2488d",
+      "t": "Puedes llevar tu prompt favorito de Midjourney a un generador de imágenes gratis. ¿Te darán **las mismas palabras** el mismo aspecto?"
     },
     "alt:midjourney:quickTake": {
       "h": "f8a07cc8f51a",
@@ -393,8 +393,8 @@
       "t": "Crear un clip desde una foto"
     },
     "alt:midjourney:app:comfyui.rev.qa[2].sources[1]": {
-      "h": "178dece9b7c1",
-      "t": "Crear vídeo en un MacBook Pro"
+      "h": "afa93a204744",
+      "t": "El vídeo de nueve segundos de un usuario de MacBook Pro"
     },
     "alt:midjourney:out:invokeai.action": {
       "h": "8067db715175",
@@ -453,8 +453,8 @@
       "t": "El PNG puede llevar su receta"
     },
     "alt:midjourney:compat.table.row[1].c[2]": {
-      "h": "82aee576c241",
-      "t": "Arrastra un PNG creado en ComfyUI de vuelta al lienzo para volver a abrir sus pasos. **Necesitarás los modelos y complementos para ejecutar esos pasos.**"
+      "h": "a1ffbf985cf8",
+      "t": "Arrastra un PNG creado en ComfyUI de vuelta al lienzo para volver a abrir sus pasos. Si se quitaron los datos del flujo de trabajo, solo obtendrás la imagen. **Necesitarás los modelos y complementos para ejecutar esos pasos.**"
     },
     "alt:midjourney:cred[0].text": {
       "h": "7a88fc80f62f",
@@ -533,8 +533,8 @@
       "t": "Cómo medimos el tiempo y cada ejecución"
     },
     "cmp:midjourney:gridIntro": {
-      "h": "04535f86e43a",
-      "t": "**Midjourney no requiere configuración local.** Las tres aplicaciones crean imágenes a partir de palabras y permiten editar partes de ellas.\n\nInvokeAI ofrece una forma más sencilla de empezar en tu propio ordenador, mientras que ComfyUI te permite reutilizar los mismos pasos para otra imagen."
+      "h": "143f6c25dc54",
+      "t": "**Midjourney no requiere configuración local.** Las tres aplicaciones crean imágenes a partir de palabras y permiten editar partes de ellas.\n\nInvokeAI ofrece una forma más sencilla de empezar en tu propio ordenador, mientras que ComfyUI te permite reutilizar los mismos pasos para otra imagen.\n\n**Prueba un prompt que conozcas bien antes de cambiar.** Las mismas palabras pueden darte una imagen distinta. En una comparación a ciegas con un prompt de foto de estudio, un juez de IA vio más a menudo el aspecto de estudio en Midjourney y la luz suave de ventana en InvokeAI con SDXL Base."
     },
     "cmp:midjourney:takeaway": {
       "h": "2455f13f59b9",
@@ -773,8 +773,8 @@
       "t": "¿Con qué fidelidad siguieron Midjourney e InvokeAI la misma petición?"
     },
     "cmp:midjourney:qa[6][1]": {
-      "h": "1fbfd76deca3",
-      "t": "**Midjourney nos dio una foto de estudio con mayor constancia. InvokeAI con SDXL Base captó la luz suave de ventana más veces.** Pedimos una tetera de cerámica roja sobre lino azul con luz suave de ventana. Un juez de IA puntuó las imágenes a ciegas. Las 12 imágenes de Midjourney parecían fotos cuadradas de estudio, frente a 6 de InvokeAI. Las puntuaciones medias de calidad fueron 4,25 y 3,17 sobre 5. InvokeAI logró la luz suave de ventana más a menudo, 9 veces frente a 1.\n\nCuando pedimos verde en su lugar, Remix Strong de Midjourney generó 12 teteras verdes, incluida una que el juez describió como azul verdosa. La herramienta de imagen a imagen de InvokeAI con una intensidad de 0,75 y sin máscara no generó ninguna. El lino azul apareció en 12 y 10 imágenes respectivamente. La calidad media fue de 4,17 y 3,25.\n\nLas herramientas funcionan de forma distinta. No pudimos verificar de qué imagen partía cada edición de Midjourney, así que no podemos comparar cuánto conservó cada una del original. Esto cubre una petición y un modelo por app. No probamos el lienzo de InvokeAI para ediciones con máscara."
+      "h": "43af928cc289",
+      "t": "**Midjourney nos dio una foto de estudio con mayor constancia. InvokeAI con SDXL Base captó la luz suave de ventana más veces.** Pedimos a ambos una tetera de cerámica roja sobre lino azul con luz suave de ventana. Un juez de IA puntuó las imágenes sin saber qué app las había creado. Todas las imágenes de Midjourney parecían fotos de estudio, y solo la mitad de las de InvokeAI lo hacía. Midjourney también obtuvo mejor puntuación de calidad. Pero InvokeAI acertó con la luz de ventana en la mayoría de sus imágenes, y Midjourney lo logró una vez.\n\n**Cambiar la tetera a verde salió a favor de Midjourney.** Todas volvieron verdes, aunque una tendía al azul. La herramienta de imagen a imagen de InvokeAI no convirtió ninguna a verde. No hemos probado su lienzo, donde puedes cambiar solo una parte de una imagen.\n\nEsto fue una petición y un modelo por app, así que prueba la tuya antes de elegir. Tampoco podemos decir cuánto conservó cada una de la imagen original."
     },
     "cmp:midjourney:qa[6][2]": {
       "h": "b361e7b16c39",

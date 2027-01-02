@@ -7,7 +7,7 @@ import { afterEach, expect, it, onTestFinished, vi } from "vitest";
 
 import storeModOrder from "../../../../mods/desktop/store/store-mod-order.json";
 import { appGroups } from "./store-content";
-import { modsInOrder } from "./store-mod-order";
+import { guideModSelection, modsInOrder } from "./store-mod-order";
 import { ModsBrowser, ReviewMods, StoreMods } from "./store-mods";
 import {
   modImage,
@@ -117,6 +117,18 @@ it("gives two large cards to each app with four or more mods, clips first", () =
       Math.min(2, clips.length),
     );
   }
+});
+
+it("features J3 Code with its video on the T3 shelf and guide cards", () => {
+  const list = modsForApp("t3");
+  expect(modsInOrder(list)[0]?.id).toBe("j3-code");
+  expect(storeModOrder.byApp.t3[0]).toBe("j3-code");
+  expect(storeModOrder.featured).toContain("j3-code");
+  const [lead] = guideModSelection(["t3"], list).featured;
+  expect(lead).toMatchObject({
+    mod: { id: "j3-code" },
+    clip: { src: expect.stringContaining("/mods/j3-code.mp4") },
+  });
 });
 
 it("marks Linux-only mods in a review", () => {

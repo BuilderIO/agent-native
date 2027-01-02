@@ -157,8 +157,8 @@
       "t": "No se indica importación de sesiones"
     },
     "rev:audacity:compat.table.row[0].c[1]": {
-      "h": "c1a19f335808",
-      "t": "No hemos probado esta transferencia desde Audition; exporte cada pista como un archivo de audio independiente."
+      "h": "f3392124cf10",
+      "t": "No hemos probado esta transferencia desde Audition. Exporte cada pista como un archivo de audio independiente."
     },
     "rev:audacity:compat.table.row[1].c[0]": {
       "h": "38fb0906fed7",
@@ -245,8 +245,8 @@
       "t": "Borrado espectral"
     },
     "rev:audacity:story:beep.b[2].t[2]": {
-      "h": "0f4ae25b50e5",
-      "t": " actúa sobre las frecuencias que seleccionas. En Audacity 4.0.2 para Mac, seleccionamos un pitido agudo en el espectrograma y elegimos Edit > Delete (Leave gap). El pitido cayó drásticamente mientras las frecuencias más bajas de la voz apenas cambiaron. Si un pitido cubre parte de una palabra en el mismo tono, puedes perder también parte de la palabra."
+      "h": "205120f55af8",
+      "t": " actúa sobre las frecuencias que seleccionas. En Mac, selecciona el pitido en el espectrograma y elige Edit > Delete (Leave gap). Así puedes atenuar un pitido agudo sin acortar la grabación. Si un pitido cubre parte de una palabra en el mismo tono, puedes perder también parte de la palabra."
     },
     "rev:audacity:story:sibilance.heading": {
       "h": "168d5913a953",
@@ -265,7 +265,7 @@
       "t": "¿Puede Audacity grabar desde un micrófono o una cinta antigua?"
     },
     "rev:audacity:qa[0][1]": {
-      "h": "404995e1d72c",
+      "h": "b791aabca349",
       "t": "**Sí.** Audacity graba con cualquier micrófono que reconozca tu ordenador, y puedes digitalizar cintas mediante la entrada de audio del ordenador o un adaptador de audio USB.\n\nDescarga Audacity desde su propio sitio para grabar. No hemos comprobado la grabación con micrófono en la versión de Agent-Native."
     },
     "rev:audacity:qa[0][2]": {
@@ -289,8 +289,8 @@
       "t": "¿Audacity mantendrá a salvo mi grabación?"
     },
     "rev:audacity:qa[2][1]": {
-      "h": "82b3fdd3791a",
-      "t": "**El guardado automático ha vuelto, pero la recuperación tras fallos no.** La versión 4.0.2 restableció el guardado automático mientras grabas.\n\nLa recuperación automática tras un fallo solo está por ahora en la versión de prueba de la 4.1, y los usuarios siguen informando de cierres y trabajo perdido en la 4.0."
+      "h": "2af45e1b3f42",
+      "t": "**No dependas solo del guardado automático.** Audacity 4.0.2 guarda mientras grabas.\n\nLa recuperación automática tras un fallo solo está por ahora en la versión de prueba de la 4.1, y los usuarios siguen informando de cierres y trabajo perdido en la 4.0."
     },
     "rev:audacity:qa[2][2]": {
       "h": "f0eed38ad345",
@@ -301,8 +301,8 @@
       "t": "¿Puede Audacity cambiar la velocidad sin cambiar la voz?"
     },
     "rev:audacity:qa[3][1]": {
-      "h": "1b561436478c",
-      "t": "**Sí.** Puedes estirar un clip en la línea de tiempo o indicar un porcentaje de velocidad exacto y mantener el tono por separado.\n\nAudacity 4.0 no puede reproducir un archivo más rápido solo para escucharlo; esa función vuelve en la versión 4.1."
+      "h": "5df2bc47b751",
+      "t": "**Sí.** Puedes estirar un clip en la línea de tiempo o indicar un porcentaje de velocidad exacto y mantener el tono por separado.\n\nAudacity 4.0 no puede reproducir un archivo más rápido solo para escucharlo. Esa función vuelve en la versión 4.1."
     },
     "rev:audacity:qa[3][2]": {
       "h": "2cc0389905a9",

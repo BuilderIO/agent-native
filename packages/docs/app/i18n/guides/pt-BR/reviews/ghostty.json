@@ -9,8 +9,8 @@
       "t": "Verificado em dezembro de 2026 · Ghostty 1.4.0 · Mac e Linux"
     },
     "rev:ghostty:intro": {
-      "h": "5470035104bf",
-      "t": "O Ghostty é um terminal gratuito que abre direto na linha de comando. Você pode dividir a janela em painéis e começar a trabalhar sem uma conta."
+      "h": "dd0305a9e0a5",
+      "t": "O Ghostty é um terminal gratuito que abre direto no seu shell sem conta nem IA integrada, **trocando os auxiliares de comando do Warp por uma janela simples.**"
     },
     "rev:ghostty:choice": {
       "h": "3b70a85d663a",
@@ -69,8 +69,8 @@
       "t": "**Ele pode aparecer sobre seus outros apps.** Defina um atalho e o Ghostty aparece para um comando rápido, depois se oculta novamente. Isso funciona no Mac e em alguns ambientes de desktop Linux, mas não no GNOME nem no X11.\n\nO Warp também faz isso."
     },
     "rev:ghostty:v.bad[0]": {
-      "h": "73c07cd3c2a0",
-      "t": "**Você fica por conta própria com os comandos.** O Ghostty não sugere comandos enquanto você digita; um shell como o fish consegue fazer isso. Ele não consegue escrever um comando a partir de uma descrição sem um mod para Mac que dá algum trabalho para instalar.\n\nO Warp faz as duas coisas e permite editar um comando longo como um parágrafo."
+      "h": "7ac0c64bc73a",
+      "t": "**Você fica por conta própria com os comandos.** O Ghostty não sugere comandos enquanto você digita. Um shell como o fish consegue fazer isso. Ele não consegue escrever um comando a partir de uma descrição sem um mod para Mac que dá algum trabalho para instalar.\n\nO Warp faz as duas coisas e permite editar um comando longo como um parágrafo."
     },
     "rev:ghostty:v.bad[1]": {
       "h": "0288e9431fd2",
@@ -85,8 +85,8 @@
       "t": "Ghostty mostra o log do Git ao lado dos arquivos alterados e do git status."
     },
     "rev:ghostty:perf": {
-      "h": "be55ce466205",
-      "t": "**O Ghostty lidou com saídas enormes bem mais rápido que o Warp**, incluindo saída colorida e texto em japonês."
+      "h": "77c124c0f848",
+      "t": "**O Ghostty lidou com saídas de vários gigabytes bem mais rápido que o Warp**, incluindo logs coloridos e texto em japonês. Estes são testes de estresse de fluxos enormes de texto, não digitação do dia a dia nem saída curta de comandos."
     },
     "rev:ghostty:method[0][0]": {
       "h": "ffa316e2a66c",
@@ -509,8 +509,8 @@
       "t": "No Ghostty, um clique simples move o cursor sozinho no Fish 4.1 ou posterior e no Nushell 0.111 ou posterior. Em outros shells, isso depende da integração de shell do Ghostty."
     },
     "rev:ghostty:note:suggestions": {
-      "h": "ec60338f9841",
-      "t": "O Warp sugere e completa comandos enquanto você digita. O Ghostty não faz isso por conta própria; um shell como o Fish pode sugerir comandos nos dois terminais."
+      "h": "2cc2ed47b725",
+      "t": "O Warp sugere e completa comandos enquanto você digita. O Ghostty não faz isso por conta própria. Um shell como o Fish pode sugerir comandos nos dois terminais."
     },
     "rev:ghostty:note:command-blocks": {
       "h": "d0d8cc767242",
@@ -601,8 +601,8 @@
       "t": "O Warp pode colocar um comando e seu resultado em uma página da web. É mais rápido se você compartilha saídas com frequência, mas qualquer pessoa com o link pode ler, então confira o conteúdo antes."
     },
     "rev:ghostty:story:one-result.b[1].img[0].alt": {
-      "t": "Terminal Ghostty 1.4.0 com três comandos sintéticos em prompts fieldnotes, onde apenas as três linhas de saída do segundo comando ficam destacadas após Command-triple-click, enquanto a linha de comando, os prompts e as saídas vizinhas permanecem sem seleção",
-      "h": "8677792ab28b"
+      "h": "67213057ec20",
+      "t": "Ghostty destacando apenas as três linhas de saída de um comando após Command-triple-click, deixando os prompts e as saídas vizinhas sem seleção"
     },
     "rev:ghostty:slides[0].alt": {
       "h": "2cca66c00fca",

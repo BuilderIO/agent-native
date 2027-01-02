@@ -1,0 +1,3187 @@
+diff --git a/crates/algo/src/blur.rs b/crates/algo/src/blur.rs
+index c5c25a79439e10a06828e8a65b2d29b2df27f1c7..7ae2282ee43127f61559f2a08bc501b093bd2203 100644
+--- a/crates/algo/src/blur.rs
++++ b/crates/algo/src/blur.rs
+@@ -75,49 +75,45 @@ pub(crate) fn conv_sep(src: &Image, out: Rect, kx: &[f32], ky: &[f32], alpha: bo
+     let (rx, ry) = ((kx.len() / 2) as i32, (ky.len() / 2) as i32);
+     let (ow, oh) = (out.width() as usize, out.height() as usize);
+     let th = oh + 2 * ry as usize;
+-    // Premultiplied copy of the needed source window.
++    // Premultiplied copy of the needed source window, copied a contiguous row at a time.
+     let win = Rect::new(out.x0 - rx, out.y0 - ry, out.x1 + rx, out.y1 + ry);
+     let ww = win.width() as usize;
+     let mut p = scratch::Buf::new(ww * win.height() as usize * n, 0.0f32);
+-    for y in win.y0..win.y1 {
+-        for x in win.x0..win.x1 {
+-            let o = ((y - win.y0) as usize * ww + (x - win.x0) as usize) * n;
+-            for c in 0..n {
+-                p[o + c] = src.get(x, y, c);
+-            }
++    let inter = win.intersect(&src.rect);
++    if !inter.is_empty() && n > 0 {
++        let sw = src.rect.width() as usize;
++        let count = inter.width() as usize * n;
++        let dst_x = (inter.x0 - win.x0) as usize * n;
++        let src_x = (inter.x0 - src.rect.x0) as usize * n;
++        for y in inter.y0..inter.y1 {
++            let dst_off = (y - win.y0) as usize * ww * n + dst_x;
++            let src_off = (y - src.rect.y0) as usize * sw * n + src_x;
++            p[dst_off..dst_off + count].copy_from_slice(&src.data[src_off..src_off + count]);
+         }
+     }
+     premultiply(&mut p, n, alpha);
+-    // Horizontal pass: (ow × th).
+-    let mut tmp = scratch::Buf::new(ow * th * n, 0.0f32);
++    // Horizontal pass: (ow × th). Tap-major traversal keeps exact IEEE-754 tap order while
++    // exposing contiguous independent floats across the row to LLVM auto-vectorization.
++    let row_len = ow * n;
++    let mut tmp = scratch::Buf::new(row_len * th, 0.0f32);
+     for ty in 0..th {
+         let row = &p[ty * ww * n..(ty + 1) * ww * n];
+-        let dst = &mut tmp[ty * ow * n..(ty + 1) * ow * n];
++        let dst = &mut tmp[ty * row_len..(ty + 1) * row_len];
+         match n {
+             1 => conv_row::<1>(row, dst, kx),
+             2 => conv_row::<2>(row, dst, kx),
+             3 => conv_row::<3>(row, dst, kx),
+             4 => conv_row::<4>(row, dst, kx),
+             5 => conv_row::<5>(row, dst, kx),
+-            _ => {
+-                for ox in 0..ow {
+-                    let d = &mut dst[ox * n..(ox + 1) * n];
+-                    for (i, kv) in kx.iter().enumerate() {
+-                        let s = &row[(ox + i) * n..(ox + i + 1) * n];
+-                        for c in 0..n {
+-                            d[c] += s[c] * kv;
+-                        }
+-                    }
+-                }
+-            }
++            _ => conv_row_dyn(row, dst, kx, n),
+         }
+     }
+     // Vertical pass.
+-    let mut res = scratch::take(ow * oh * n, 0.0f32);
++    let mut res = scratch::take(row_len * oh, 0.0f32);
+     for oy in 0..oh {
+-        let d = &mut res[oy * ow * n..(oy + 1) * ow * n];
+-        for (i, kv) in ky.iter().enumerate() {
+-            let s = &tmp[(oy + i) * ow * n..(oy + i + 1) * ow * n];
++        let d = &mut res[oy * row_len..(oy + 1) * row_len];
++        for (i, &kv) in ky.iter().enumerate() {
++            let s = &tmp[(oy + i) * row_len..(oy + i + 1) * row_len];
+             for (dv, sv) in d.iter_mut().zip(s) {
+                 *dv += sv * kv;
+             }
+@@ -127,18 +123,19 @@ pub(crate) fn conv_sep(src: &Image, out: Rect, kx: &[f32], ky: &[f32], alpha: bo
+     res
+ }
+ 
+-// Fixed channel counts let LLVM keep one pixel's accumulators in registers and vectorize
+-// channels. The tap order is unchanged; unusual multichannel images keep the generic path.
+ fn conv_row<const N: usize>(src: &[f32], dst: &mut [f32], kernel: &[f32]) {
+-    let pixels = src.as_chunks::<N>().0;
+-    for (x, out) in dst.as_chunks_mut::<N>().0.iter_mut().enumerate() {
+-        let mut acc = [0.0f32; N];
+-        for (pixel, weight) in pixels.get(x..).unwrap_or(&[]).iter().zip(kernel) {
+-            for c in 0..N {
+-                acc[c] += pixel[c] * weight;
++    conv_row_dyn(src, dst, kernel, N);
++}
++
++fn conv_row_dyn(src: &[f32], dst: &mut [f32], kernel: &[f32], n: usize) {
++    let row_len = dst.len();
++    for (i, &kv) in kernel.iter().enumerate() {
++        let start = i * n;
++        if let Some(samples) = src.get(start..start + row_len) {
++            for (dv, sv) in dst.iter_mut().zip(samples) {
++                *dv += sv * kv;
+             }
+         }
+-        *out = acc;
+     }
+ }
+ 
+@@ -329,22 +326,34 @@ pub(crate) fn box_blur(
+     // repeating its end pixels.
+     let mut h = scratch::Buf::new(used.height() as usize * ow * n, 0.0f32);
+     let (left, right) = ((used.x0 - out.x0.saturating_sub(reach)) as usize, (out.x1.saturating_add(reach) - used.x1) as usize);
++    let uw = used.width() as usize * n;
+     par_rows(&mut h, ow * ROWS_PER_TASK, n, |task, chunk| {
+-        let mut s = Scratch::new((used.width() as usize + left + right) * n, used.width() as usize * n);
+-        for (k, dst) in chunk.chunks_exact_mut(ow * n).enumerate() {
++        if ctl.cancelled() {
++            return;
++        }
++        let rows_in_task = chunk.len() / (ow * n);
++        let y0 = used.y0 + (task * ROWS_PER_TASK) as i32;
++        let y1 = y0 + rows_in_task as i32;
++        let mut s = Scratch::new((used.width() as usize + left + right) * n, 0);
++        let mut band = scratch::take_cap(uw * rows_in_task);
++        read(Rect::new(used.x0, y0, used.x1, y1), &mut band);
++        premultiply(&mut band, n, alpha);
++        for (src_row, dst) in band.chunks_exact(uw).zip(chunk.chunks_exact_mut(ow * n)) {
+             if ctl.cancelled() {
++                scratch::give(band);
+                 return;
+             }
+-            let y = used.y0 + (task * ROWS_PER_TASK + k) as i32;
+-            read(Rect::new(used.x0, y, used.x1, y + 1), &mut s.row);
+-            premultiply(&mut s.row, n, alpha);
+-            let (Some(first), Some(last)) = (s.row.get(..n), s.row.get(s.row.len().saturating_sub(n)..)) else { return };
++            let (Some(first), Some(last)) = (src_row.get(..n), src_row.get(src_row.len().saturating_sub(n)..)) else {
++                scratch::give(band);
++                return;
++            };
+             s.line.clear();
+             (0..left).for_each(|_| s.line.extend_from_slice(first));
+-            s.line.extend_from_slice(&s.row);
++            s.line.extend_from_slice(src_row);
+             (0..right).for_each(|_| s.line.extend_from_slice(last));
+             line_passes(dst, n, &radii, &mut s, ctl);
+         }
++        scratch::give(band);
+     });
+     // Vertical passes, strip by strip, the same way down the columns.
+     let (top, bottom) = ((used.y0 - out.y0.saturating_sub(reach)) as usize, (out.y1.saturating_add(reach) - used.y1) as usize);
+@@ -385,7 +394,11 @@ fn box_passes(src: &Image, out: Rect, alpha: bool, boxes: &[usize]) -> Vec<f32>
+     let n = src.ch;
+     let read = |r: Rect, buf: &mut Vec<f32>| {
+         buf.clear();
+-        buf.extend_from_slice(src.row(r));
++        let rw = r.width() as usize * n;
++        buf.reserve(rw * r.height() as usize);
++        for y in r.y0..r.y1 {
++            buf.extend_from_slice(src.row(Rect::new(r.x0, y, r.x1, y + 1)));
++        }
+     };
+     let ow = out.width() as usize * n;
+     let mut res = scratch::take(ow * out.height() as usize, 0.0f32);
+diff --git a/crates/algo/src/image.rs b/crates/algo/src/image.rs
+index c521f04348879f63ca0054401112502155094e91..10bccca28228d2469c3373149351209cfdb76e11 100644
+--- a/crates/algo/src/image.rs
++++ b/crates/algo/src/image.rs
+@@ -162,13 +162,23 @@ impl Image {
+ 
+     /// Copy of the samples inside `out` (for identity passes).
+     pub fn crop(&self, out: Rect) -> Vec<f32> {
+-        let mut v = Vec::with_capacity(out.width() as usize * out.height() as usize * self.ch);
+-        for y in out.y0..out.y1 {
+-            for x in out.x0..out.x1 {
+-                for c in 0..self.ch {
+-                    v.push(self.get(x, y, c));
+-                }
+-            }
++        let n = self.ch;
++        let ow = out.width() as usize;
++        let oh = out.height() as usize;
++        let row_len = ow * n;
++        let mut v = scratch::take(row_len * oh, 0.0f32);
++        let inter = out.intersect(&self.rect);
++        if inter.is_empty() || n == 0 {
++            return v;
++        }
++        let sw = self.rect.width() as usize;
++        let count = inter.width() as usize * n;
++        let dst_x = (inter.x0 - out.x0) as usize * n;
++        let src_x = (inter.x0 - self.rect.x0) as usize * n;
++        for y in inter.y0..inter.y1 {
++            let dst_off = (y - out.y0) as usize * row_len + dst_x;
++            let src_off = (y - self.rect.y0) as usize * sw * n + src_x;
++            v[dst_off..dst_off + count].copy_from_slice(&self.data[src_off..src_off + count]);
+         }
+         v
+     }
+@@ -179,6 +189,19 @@ pub fn premultiply(data: &mut [f32], ch: usize, alpha: bool) {
+     if !alpha {
+         return;
+     }
++    if ch == 4 {
++        let px = data.as_chunks_mut::<4>().0;
++        if px.iter().all(|p| p[3] == 1.0) {
++            return;
++        }
++        for p in px {
++            let a = p[3];
++            p[0] *= a;
++            p[1] *= a;
++            p[2] *= a;
++        }
++        return;
++    }
+     for px in data.chunks_exact_mut(ch) {
+         let a = px[ch - 1];
+         for v in px.iter_mut().take(ch - 1) {
+@@ -192,6 +215,25 @@ pub fn unpremultiply(data: &mut [f32], ch: usize, alpha: bool) {
+     if !alpha {
+         return;
+     }
++    if ch == 4 {
++        let px = data.as_chunks_mut::<4>().0;
++        if px.iter().all(|p| p[3] == 1.0) {
++            return;
++        }
++        for p in px {
++            let a = p[3];
++            if a > 1e-7 {
++                p[0] /= a;
++                p[1] /= a;
++                p[2] /= a;
++            } else {
++                p[0] = 0.0;
++                p[1] = 0.0;
++                p[2] = 0.0;
++            }
++        }
++        return;
++    }
+     for px in data.chunks_exact_mut(ch) {
+         let a = px[ch - 1];
+         for v in px.iter_mut().take(ch - 1) {
+diff --git a/crates/algo/src/lib.rs b/crates/algo/src/lib.rs
+index 2e0752bfb27100aaf56634ee964c9c2cf177d979..037eebebd4e355828c0b1d222996b765722359ab 100644
+--- a/crates/algo/src/lib.rs
++++ b/crates/algo/src/lib.rs
+@@ -1457,12 +1457,11 @@ fn apply_tiled_with_impl(
+         Samples(Vec<f32>),
+         Encoded(Vec<u8>),
+     }
+-    // Cell filters become writeback-bound once their geometry is reused. Encode
+-    // on the tile workers; committing the group then only copies native bytes.
++    // Encode tile results on the worker threads so committing a group only copies native bytes
++    // instead of quantizing floats serially on the calling thread.
+     let finish = |data: Vec<f32>| {
+-        if matches!(params, FilterParams::Crystallize { .. } | FilterParams::Pointillize { .. })
+-            && let Some(bytes) = pixelate::cells::encode(fmt, &data)
+-        {
++        if let Some(bytes) = pixelate::cells::encode(fmt, &data) {
++            photocraft_raster::scratch::give(data);
+             TileData::Encoded(bytes)
+         } else {
+             TileData::Samples(data)
+diff --git a/crates/algo/src/resample.rs b/crates/algo/src/resample.rs
+index 11e990aba1f8cd9b33dfc523a9546960b10bc544..78800081b7bb4562e0f52e5ccc8c9b96577bfcf9 100644
+--- a/crates/algo/src/resample.rs
++++ b/crates/algo/src/resample.rs
+@@ -604,10 +604,110 @@ pub(crate) static DERING_MAX_HELD_BANDS: std::sync::atomic::AtomicUsize = std::s
+ /// Output rows computed together by [`PassState::band`].
+ const BAND: usize = 64;
+ 
++/// Exact `i as f32 / 255.0` lookup table for every 8-bit level.
++const U8_TO_F32: [f32; 256] = {
++    let mut t = [0.0f32; 256];
++    let mut i = 0;
++    while i < 256 {
++        t[i] = i as f32 / 255.0;
++        i += 1;
++    }
++    t
++};
++
++/// Filter equal rows just once, before quantization. For a packed RGBA8
++/// band, indices map output rows to rows in data. Worker-encoded byte bands
++/// skip serial float quantization during commit.
++struct Band {
++    rect: Rect,
++    data: Vec<f32>,
++    encoded: Vec<u8>,
++    indices: Vec<usize>,
++}
++
++impl Band {
++    fn from_samples(rect: Rect, data: Vec<f32>, fmt: PixelFormat, indices: Vec<usize>) -> Self {
++        if !indices.is_empty() {
++            return Self { rect, data, encoded: Vec::new(), indices };
++        }
++        if let Some(encoded) = crate::pixelate::cells::encode(fmt, &data) {
++            Self { rect, data: Vec::new(), encoded, indices }
++        } else {
++            Self { rect, data, encoded: Vec::new(), indices }
++        }
++    }
++
++    fn write(self, dst: &mut Surface) {
++        if !self.encoded.is_empty() {
++            dst.write_interleaved(self.rect, &self.encoded);
++            return;
++        }
++        if self.indices.is_empty() {
++            dst.write_region(self.rect, &self.data);
++            return;
++        }
++        let stride = self.rect.width() as usize * 4;
++        let packed: Vec<u8> = self.data.iter().map(|v| (v.clamp(0.0, 1.0) * 255.0 + 0.5) as u8).collect();
++        drop(self.data);
++        let mut bytes = Vec::with_capacity(self.indices.len() * stride);
++        for index in self.indices {
++            bytes.extend_from_slice(&packed[index * stride..(index + 1) * stride]);
++        }
++        dst.write_interleaved(self.rect, &bytes);
++    }
++}
++
++/// One-dimensional RGBA8 pass. The other axis has a single unit tap.
++#[derive(Clone, Copy)]
++enum Axis {
++    Horizontal,
++    Vertical,
++}
++
++fn decode_row(src: &[[u8; 4]], dst: &mut [[f32; 4]]) {
++    if src.iter().all(|p| p[3] == 255) {
++        for (&[r, g, b, _], p) in src.iter().zip(dst) {
++            *p = [U8_TO_F32[r as usize], U8_TO_F32[g as usize], U8_TO_F32[b as usize], 1.0];
++        }
++        return;
++    }
++    for (&[r, g, b, a], p) in src.iter().zip(dst) {
++        let af = U8_TO_F32[a as usize];
++        *p = [U8_TO_F32[r as usize] * af, U8_TO_F32[g as usize] * af, U8_TO_F32[b as usize] * af, af];
++    }
++}
++
++/// One horizontal convolution in the same order as horizontal_fixed. The two end
++/// weights of the Keys window can be zero. Skip them for finite RGBA8 input.
++fn filter_row(row: &[[f32; 4]], out: &mut [[f32; 4]], taps: &[Taps], x_lo: i32) {
++    for (t, d) in taps.iter().zip(out) {
++        if t.weights.is_empty() {
++            continue;
++        }
++        let start = (t.start - x_lo) as usize;
++        let mut p = &row[start..start + t.weights.len()];
++        let mut w = t.weights.as_slice();
++        if let [0.0, inner @ .., 0.0] = w {
++            w = inner;
++            p = &p[1..p.len() - 1];
++        }
++        let mut acc = [0.0; 4];
++        for (s, &weight) in p.iter().zip(w) {
++            acc[0] += s[0] * weight;
++            acc[1] += s[1] * weight;
++            acc[2] += s[2] * weight;
++            acc[3] += s[3] * weight;
++        }
++        *d = acc;
++    }
++}
++
+ /// One pass prepared: its taps and the constants every band needs. [`PassState::band`] computes
+ /// one band of output rows from the source, so the parallel loop of [`resize_pass`] and
+ /// [`ResizeSteps`] run the same code and give the same pixels.
+ struct PassState {
++    fmt: PixelFormat,
++    axis: Option<Axis>,
+     n: usize,
+     alpha: bool,
+     /// The output extent.
+@@ -650,7 +750,17 @@ impl PassState {
+         let mut def = s.default_pixel();
+         premultiply(&mut def, n, alpha);
+         let dw = dst.width() as usize;
+-        let mut st = Self { n, alpha, dst, area, hx, vy, x_lo, x_hi, def, def_row: Vec::new(), rows_per_read: 1 };
++        // With a zero default the folded outside contribution is zero on both axes.
++        let axis = if fmt != PixelFormat::RGBA8 || s.default_bytes() != [0; 4] {
++            None
++        } else if sy == 1.0 {
++            Some(Axis::Horizontal)
++        } else if sx == 1.0 {
++            Some(Axis::Vertical)
++        } else {
++            None
++        };
++        let mut st = Self { fmt, axis, n, alpha, dst, area, hx, vy, x_lo, x_hi, def, def_row: Vec::new(), rows_per_read: 1 };
+         st.def_row = {
+             let row: Vec<f32> = st.def.iter().copied().cycle().take((x_hi - x_lo) as usize * n).collect();
+             let mut out = vec![0.0f32; dw * n];
+@@ -680,14 +790,136 @@ impl PassState {
+         }
+     }
+ 
++    /// Filter directly into the result when one axis is unchanged and the source
++    /// fits the read budget. Each pass still quantizes to the surface format.
++    fn axis_band(&self, s: &Surface, read: Rect, rect: Rect, band: &[Taps]) -> Option<Band> {
++        let axis = self.axis?;
++        if read.height() > self.rows_per_read as u32 || read.is_empty() || !s.has_tiles_in(read) {
++            return None;
++        }
++        let rw = read.width() as usize;
++        let dw = self.dst.width() as usize;
++        if matches!(axis, Axis::Horizontal) && read.height() as usize != band.len() || matches!(axis, Axis::Vertical) && rw != dw {
++            return None;
++        }
++        // Charge both the byte read and the worst-case decoded rows against
++        // the existing read budget. Horizontal filtering only decodes one row at a time.
++        let decoded = match axis {
++            Axis::Horizontal => 1,
++            Axis::Vertical => read.height(),
++        };
++        if read.height().div_ceil(4) + decoded > self.rows_per_read as u32 {
++            return None;
++        }
++        // Identify repeats before conversion. The byte representation compares in
++        // bulk and includes alpha. A band has at most TILE_SIZE input rows.
++        let mut bytes = vec![[0; 4]; rw * read.height() as usize];
++        s.read_rgba8_into(read, &mut bytes);
++        let ids: Vec<_> = photocraft_raster::matching_rows(bytes.as_flattened().chunks_exact(rw * 4).map(|row| [row])).collect();
++        let mut indices = match axis {
++            Axis::Horizontal => ids.clone(),
++            Axis::Vertical => {
++                let mut windows = std::collections::HashMap::new();
++                let mut sources = Vec::with_capacity(band.len());
++                for (y, t) in band.iter().enumerate() {
++                    if !t.weights.is_empty() {
++                        let start = (t.start - read.y0) as usize;
++                        let window = &ids[start..start + t.weights.len()];
++                        // Equal source windows at different subpixel phases still
++                        // need distinct convolutions. Check the folded weights.
++                        if let Some(prev) = windows.insert(window, y)
++                            && band[prev].weights == t.weights
++                        {
++                            sources.push(prev);
++                            continue;
++                        }
++                    }
++                    sources.push(y);
++                }
++                sources
++            }
++        };
++        // Map representatives to compact offsets while preserving row order.
++        let mut unique = Vec::with_capacity(band.len());
++        for y in 0..indices.len() {
++            let src = indices[y];
++            indices[y] = if src == y {
++                unique.push(y);
++                unique.len() - 1
++            } else {
++                indices[src]
++            };
++        }
++        // For a nearly full band, writing normally costs less than allocating
++        // and expanding a packed byte buffer.
++        if unique.len() * 4 > indices.len() * 3 {
++            indices.clear();
++            unique.clear();
++            unique.extend(0..band.len());
++        }
++        let mut out = vec![0.0; dw * unique.len() * 4];
++        let dst = out.as_chunks_mut::<4>().0.chunks_exact_mut(dw);
++        match axis {
++            Axis::Horizontal => {
++                let mut row = vec![[0.0; 4]; rw];
++                for (y, d) in unique.into_iter().zip(dst) {
++                    decode_row(&bytes[y * rw..(y + 1) * rw], &mut row);
++                    filter_row(&row, d, &self.hx, read.x0);
++                }
++            }
++            Axis::Vertical => {
++                let mut rows = Vec::with_capacity(ids.len());
++                for (y, (&id, src)) in ids.iter().zip(bytes.chunks_exact(rw)).enumerate() {
++                    let mut row = Vec::new();
++                    if id == y {
++                        row.resize(rw, [0.0; 4]);
++                        decode_row(src, &mut row);
++                    }
++                    rows.push(row);
++                }
++                for (y, d) in unique.into_iter().zip(dst) {
++                    let t = &band[y];
++                    if t.weights.is_empty() {
++                        continue;
++                    }
++                    let start = (t.start - read.y0) as usize;
++                    let window = &ids[start..start + t.weights.len()];
++                    for (&id, &weight) in window.iter().zip(&t.weights) {
++                        if weight != 0.0 {
++                            for (p, q) in d.iter_mut().zip(&rows[id]) {
++                                p[0] += q[0] * weight;
++                                p[1] += q[1] * weight;
++                                p[2] += q[2] * weight;
++                                p[3] += q[3] * weight;
++                            }
++                        }
++                    }
++                }
++            }
++        }
++        // Normalize by the *filtered* coverage before clipping. Even originally
++        // opaque pixels may need this when the f32 tap sum differs from one.
++        if out.as_chunks::<4>().0.iter().any(|p| p[3] != 1.0) {
++            unpremultiply(&mut out, 4, true);
++            for p in out.as_chunks_mut::<4>().0 {
++                p[3] = p[3].clamp(0.0, 1.0);
++            }
++        }
++        Some(Band::from_samples(rect, out, self.fmt, indices))
++    }
++
+     /// Band `b` of the output: its rectangle and samples, from the pass's source `s`.
+-    fn band(&self, s: &Surface, b: usize) -> (Rect, Vec<f32>) {
++    fn band(&self, s: &Surface, b: usize) -> Band {
+         let (n, alpha, area, dst, x_lo, x_hi) = (self.n, self.alpha, self.area, self.dst, self.x_lo, self.x_hi);
+         let dw = dst.width() as usize;
+         let (b0, b1) = (b * BAND, ((b + 1) * BAND).min(self.vy.len()));
+         let band = self.vy.get(b0..b1).unwrap_or(&[]);
+         let y_lo = band.iter().filter(|t| !t.weights.is_empty()).map(|t| t.start).min().unwrap_or(area.y0);
+         let y_hi = band.iter().map(|t| t.start + t.weights.len() as i32).max().unwrap_or(area.y0).max(y_lo);
++        let rect = Rect::new(dst.x0, dst.y0 + b0 as i32, dst.x1, dst.y0 + b1 as i32);
++        if let Some(out) = self.axis_band(s, Rect::new(x_lo, y_lo, x_hi, y_hi), rect, band) {
++            return out;
++        }
+         let mut res = vec![0.0f32; band.len() * dw * n];
+         // Source rows stream through in bounded reads and go straight into the output rows that
+         // use them, so memory is the read budget plus this band's output, whatever the scale or
+@@ -753,7 +985,7 @@ impl PassState {
+                 px[n - 1] = px[n - 1].clamp(0.0, 1.0);
+             }
+         }
+-        (Rect::new(dst.x0, dst.y0 + b0 as i32, dst.x1, dst.y0 + b1 as i32), res)
++        Band::from_samples(rect, res, self.fmt, Vec::new())
+     }
+ }
+ 
+@@ -774,14 +1006,14 @@ fn resize_pass(s: &Surface, pass: Pass, canvas: Option<Rect>, budget: usize, ctl
+             return Surface::new(s.format());
+         }
+         #[cfg(not(target_arch = "wasm32"))]
+-        let parts: Vec<(Rect, Vec<f32>)> = {
++        let parts: Vec<Band> = {
+             use rayon::prelude::*;
+             chunk.par_iter().map(|&b| st.band(s, b)).collect()
+         };
+         #[cfg(target_arch = "wasm32")]
+-        let parts: Vec<(Rect, Vec<f32>)> = chunk.iter().map(|&b| st.band(s, b)).collect();
+-        for (r, d) in parts {
+-            out.write_region(r, &d);
++        let parts: Vec<Band> = chunk.iter().map(|&b| st.band(s, b)).collect();
++        for band in parts {
++            band.write(&mut out);
+         }
+     }
+     out
+@@ -848,8 +1080,7 @@ impl ResizeSteps {
+                     }
+                 }
+                 Some(mut run) if run.next < run.state.bands() => {
+-                    let (r, data) = run.state.band(&self.src, run.next);
+-                    run.out.write_region(r, &data);
++                    run.state.band(&self.src, run.next).write(&mut run.out);
+                     run.next += 1;
+                     self.run = Some(run);
+                 }
+diff --git a/crates/algo/src/resample/tests.rs b/crates/algo/src/resample/tests.rs
+index ad9e37955f88c77d99674b49c87acfda13424dd7..106bf45d3f36750ffe0fab2f4950185f345001d3 100644
+--- a/crates/algo/src/resample/tests.rs
++++ b/crates/algo/src/resample/tests.rs
+@@ -772,3 +772,53 @@ fn white_and_black_clear_pixels_resize_alike_in_steps() {
+         }
+     }
+ }
++
++#[test]
++fn repeated_rows_preserve_filter_phase_and_alpha() {
++    let r = Rect::new(-5, 7, 268, 307);
++    let mut bytes: Vec<_> =
++        (0..r.height()).flat_map(|y| (0..r.width()).flat_map(move |x| [x as u8, (x * 29) as u8, (y % 5 * 41) as u8, (x * 3 + y % 5) as u8])).collect();
++    // A difference outside the sampled key must prevent sharing this row.
++    bytes[61 * r.width() as usize * 4 - 1] = 255;
++    let src = Surface::from_interleaved(PixelFormat::RGBA8, r, &bytes);
++    for (sx, sy) in [(0.5, 0.5), (1.0, 0.73), (1.37, 1.0)] {
++        let run = |budget| resize_with_budget(&src, sx, sy, Resample::Bicubic, Some(r), budget);
++        let fast = run(READ_BUDGET);
++        let reference = run(1);
++        let bounds = fast.content_bounds().union(&reference.content_bounds());
++        assert!(fast.to_interleaved(bounds) == reference.to_interleaved(bounds));
++    }
++}
++
++#[test]
++fn rgba8_axis_bands_match_the_general_convolution() {
++    let canvas = Rect::new(-9, -3, 526, 292);
++    let mut pixels: Vec<u8> = (0..canvas.width() * canvas.height()).flat_map(|i| [(i * 197) as u8, (i ^ (i >> 5)) as u8, (i * 131 / 3) as u8, 255]).collect();
++    for translucent in [false, true] {
++        if translucent {
++            for (i, p) in pixels.as_chunks_mut::<4>().0.iter_mut().enumerate() {
++                p[3] = (i * 37) as u8;
++            }
++        }
++        let s = Surface::from_interleaved(PixelFormat::RGBA8, canvas, &pixels);
++        for (sx, sy) in [(0.5, 1.0), (1.0, 0.5), (1.25, 1.0), (1.0, 0.73)] {
++            for filter in [Resample::Bicubic, Resample::BicubicSharper, Resample::Lanczos, Resample::Nearest] {
++                let pass = plan(filter, sx, sy)[0];
++                let mut state = PassState::new(&s, pass, Some(canvas), READ_BUDGET).unwrap();
++                let axis = state.axis.take();
++                for b in 0..state.bands() {
++                    let expected = state.band(&s, b);
++                    state.axis = axis;
++                    let got = state.band(&s, b);
++                    state.axis = None;
++                    assert_eq!(got.rect, expected.rect);
++                    let stride = got.rect.width() as usize * 4;
++                    for (y, row) in expected.data.chunks_exact(stride).enumerate() {
++                        let i = got.indices.get(y).copied().unwrap_or(y);
++                        assert!(got.data[i * stride..(i + 1) * stride] == *row, "{filter:?} {sx} {sy}, band {b}, row {y}, translucent={translucent}");
++                    }
++                }
++            }
++        }
++    }
++}
+diff --git a/crates/algo/src/sharpen.rs b/crates/algo/src/sharpen.rs
+index 9e87c6b841079261785c90d3952ab50c5537c965..3d4304f32a3026a8aaf4d70857153a7156d50b57 100644
+--- a/crates/algo/src/sharpen.rs
++++ b/crates/algo/src/sharpen.rs
+@@ -31,6 +31,7 @@ fn with_blur(src: &Image, out: Rect, ctx: &Ctx, radius: f32, mut f: impl FnMut(f
+             px[c] = f(px[c], bl[c]);
+         }
+     }
++    photocraft_raster::scratch::give(blurred);
+     res
+ }
+ 
+diff --git a/crates/algo/src/transform.rs b/crates/algo/src/transform.rs
+index 43b80d98d8c709259bfa406ecb34259a695739ab..dea11c23158ed3446f5d2e3623587629f82ab57e 100644
+--- a/crates/algo/src/transform.rs
++++ b/crates/algo/src/transform.rs
+@@ -641,7 +641,7 @@ fn warp(
+     // Tiles finished so far, for progress reported per tile (from any worker thread).
+     let finished = std::sync::atomic::AtomicUsize::new(0);
+     let total = tiles.len().max(1);
+-    let work = |t: &Rect| -> Result<Option<(Rect, Vec<f32>)>, photocraft_raster::AllocationError> {
++    let work = |t: &Rect| -> Result<Option<(Rect, Vec<u8>)>, photocraft_raster::AllocationError> {
+         if ctl.cancelled() {
+             return Ok(None);
+         }
+@@ -689,12 +689,7 @@ fn warp(
+         // need more than 64 MB of dense source samples. Other interpolation paths keep their reads.
+         let dense = !crop_bilinear || u64::from(foot.width()).saturating_mul(u64::from(foot.height())).saturating_mul(n as u64) <= (1 << 24);
+         let mut px = if dense { src_ref.try_read_region(foot)? } else { Vec::new() };
+-        for p in px.chunks_exact_mut(n) {
+-            let al = p[a];
+-            for v in &mut p[..a] {
+-                *v *= al;
+-            }
+-        }
++        premultiply_warp_source(&mut px, n, a, dense);
+         let fw = foot.width() as usize;
+         let cached = std::cell::Cell::new((None, [0.0f32; 8]));
+         let at = |x: i32, y: i32, c: usize| -> f64 {
+@@ -726,13 +721,31 @@ fn warp(
+         let foot_v = extent((dx.1 - o.1).abs() + (dy.1 - o.1).abs());
+         let w = t.width() as usize;
+         let len = w.checked_mul(t.height() as usize).and_then(|v| v.checked_mul(n)).ok_or(photocraft_raster::AllocationError::SizeOverflow)?;
+-        let bytes = len.checked_mul(std::mem::size_of::<f32>()).ok_or(photocraft_raster::AllocationError::SizeOverflow)?;
+-        let mut outp = Vec::new();
+-        outp.try_reserve_exact(len).map_err(|_| photocraft_raster::AllocationError::NotEnoughMemory { bytes })?;
+-        outp.resize(len, 0.0f32);
++        let sample_bytes = fmt.sample.bytes();
++        let out_bytes_len = len.checked_mul(sample_bytes).ok_or(photocraft_raster::AllocationError::SizeOverflow)?;
++        let mut out_bytes = Vec::new();
++        out_bytes.try_reserve_exact(out_bytes_len).map_err(|_| photocraft_raster::AllocationError::NotEnoughMemory { bytes: out_bytes_len })?;
++        out_bytes.resize(out_bytes_len, 0u8);
+         let mut any = false;
+         let mut crop_samples = 0usize;
++        let fast_rgba = dense && n == 4 && front.is_none() && !crop_bilinear && matches!(interp, Interp::Bicubic | Interp::Bilinear);
++        if fast_rgba {
++            let any = warp_tile_fast_rgba(
++                *t,
++                &px,
++                foot,
++                src_rect,
++                &inv,
++                interp,
++                (foot_u, foot_v),
++                fmt.sample,
++                &mut out_bytes,
++            );
++            photocraft_raster::scratch::give(px);
++            return Ok(any.then_some((*t, out_bytes)));
++        }
+         let mut acc = [0.0f64; 8];
++        let sample_kind = fmt.sample;
+         for y in t.y0..t.y1 {
+             for x in t.x0..t.x1 {
+                 if front.is_some_and(|s| s * inv.w(x as f64 + 0.5, y as f64 + 0.5) <= 0.0) {
+@@ -809,21 +822,30 @@ fn warp(
+                     // partly transparent pixels, and dividing by the clamped 1 would lighten the
+                     // colour by the overshoot (#6203). Integer storage clips on write; float
+                     // colours retain their signed/HDR range.
+-                    outp[o + c] = (acc[c] / acc[a]) as f32;
++                    photocraft_color::write_sample(&mut out_bytes, sample_kind, o + c, (acc[c] / acc[a]) as f32);
+                 }
+-                outp[o + a] = al as f32;
++                photocraft_color::write_sample(&mut out_bytes, sample_kind, o + a, al as f32);
+             }
+         }
+         photocraft_raster::scratch::give(px);
+-        Ok(any.then_some((*t, outp)))
++        Ok(any.then_some((*t, out_bytes)))
+     };
+-    // Each tile is written as soon as it is warped, so only the tiles in flight hold their `f32`
+-    // pixels: kept until the last one was done, they cost 16 bytes a pixel of an RGBA result on
+-    // top of the result's own (#7807).
++    // Each tile is written as soon as it is warped, so only the tiles in flight hold their pixels.
+     let out = std::sync::Mutex::new(out);
++    let bpp = fmt.bytes_per_pixel();
+     let warp_and_write = |tile: &Rect| -> Result<(), photocraft_raster::AllocationError> {
+         if let Some((r, v)) = work(tile)? {
+-            out.lock().unwrap_or_else(std::sync::PoisonError::into_inner).try_write_region(r, &v)?;
++            let mut surf = out.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
++            let tc = photocraft_geom::TileCoord::containing(r.x0, r.y0);
++            let t = surf.try_tile_mut(tc)?;
++            let mut target = t.bytes_mut();
++            let span = r.width() as usize * bpp;
++            let ts = photocraft_geom::TILE_SIZE as usize;
++            for y in r.y0..r.y1 {
++                let src_off = (y - r.y0) as usize * span;
++                let dst_off = ((y - tc.ty * photocraft_geom::TILE_SIZE) as usize * ts + (r.x0 - tc.tx * photocraft_geom::TILE_SIZE) as usize) * bpp;
++                target[dst_off..dst_off + span].copy_from_slice(&v[src_off..src_off + span]);
++            }
+         }
+         Ok(())
+     };
+@@ -844,6 +866,215 @@ fn warp(
+     Ok(out)
+ }
+ 
++fn premultiply_warp_source(px: &mut [f32], n: usize, a: usize, dense: bool) {
++    if dense && n == 4 {
++        if px.as_chunks::<4>().0.iter().any(|p| p[3] != 1.0) {
++            for p in px.as_chunks_mut::<4>().0 {
++                let al = p[3];
++                p[0] *= al;
++                p[1] *= al;
++                p[2] *= al;
++            }
++        }
++    } else {
++        for p in px.chunks_exact_mut(n) {
++            let al = p[a];
++            for v in &mut p[..a] {
++                *v *= al;
++            }
++        }
++    }
++}
++
++#[allow(clippy::too_many_arguments)]
++fn warp_tile_fast_rgba(
++    t: Rect,
++    px: &[f32],
++    foot: Rect,
++    src_rect: Rect,
++    inv: &Homography,
++    interp: Interp,
++    (foot_u, foot_v): (f64, f64),
++    sample_kind: photocraft_color::SampleType,
++    out_bytes: &mut [u8],
++) -> bool {
++    let px4 = px.as_chunks::<4>().0;
++    let fw = foot.width() as usize;
++    let w = t.width() as usize;
++    let (sr_x0, sr_y0, sr_x1, sr_y1) = (src_rect.x0, src_rect.y0, src_rect.x1, src_rect.y1);
++    let (sr_x0f, sr_y0f, sr_x1f, sr_y1f) = (sr_x0 as f64, sr_y0 as f64, sr_x1 as f64, sr_y1 as f64);
++    let (fx0, fy0, fx1, fy1) = (foot.x0, foot.y0, foot.x1, foot.y1);
++    let (in_x0, in_y0) = (fx0.max(sr_x0), fy0.max(sr_y0));
++    let (in_x1, in_y1) = (fx1.min(sr_x1), fy1.min(sr_y1));
++    let (cov_u_lo, cov_u_hi) = (sr_x0f + 0.5 * foot_u, sr_x1f - 0.5 * foot_u);
++    let (cov_v_lo, cov_v_hi) = (sr_y0f + 0.5 * foot_v, sr_y1f - 0.5 * foot_v);
++    let is_affine = inv.0[6] == 0.0 && inv.0[7] == 0.0;
++    let inv_m8 = inv.0[8];
++    let m = &inv.0;
++    let mut any = false;
++    for y in t.y0..t.y1 {
++        let yf = y as f64 + 0.5;
++        let row_off = (y - t.y0) as usize * w * 4;
++        let row_u_base = m[1] * yf + m[2];
++        let row_v_base = m[4] * yf + m[5];
++        let row_w_base = m[7] * yf + inv_m8;
++        for x in t.x0..t.x1 {
++            let xf = x as f64 + 0.5;
++            let (u_raw, v_raw) = if is_affine {
++                ((m[0] * xf + row_u_base) / inv_m8, (m[3] * xf + row_v_base) / inv_m8)
++            } else {
++                let iw = m[6] * xf + row_w_base;
++                ((m[0] * xf + row_u_base) / iw, (m[3] * xf + row_v_base) / iw)
++            };
++            let (u, v) = (u_raw - 0.5, v_raw - 0.5);
++            if u < sr_x0f - 1.0 || v < sr_y0f - 1.0 || u > sr_x1f || v > sr_y1f {
++                continue;
++            }
++            let mut acc = match interp {
++                Interp::Bicubic => sample_bicubic_rgba(px4, fw, foot, src_rect, (in_x0, in_y0, in_x1, in_y1), u, v),
++                Interp::Bilinear => sample_bilinear_rgba(px4, fw, foot, src_rect, (in_x0, in_y0, in_x1, in_y1), u, v),
++                Interp::Nearest => [0.0; 4],
++            };
++            if !(u_raw >= cov_u_lo && u_raw <= cov_u_hi && v_raw >= cov_v_lo && v_raw <= cov_v_hi) {
++                let cu = ((u_raw - sr_x0f).min(sr_x1f - u_raw) / foot_u + 0.5).clamp(0.0, 1.0);
++                let cv = ((v_raw - sr_y0f).min(sr_y1f - v_raw) / foot_v + 0.5).clamp(0.0, 1.0);
++                let cov = cu * cv;
++                for s in &mut acc {
++                    *s *= cov;
++                }
++            }
++            let al = acc[3].clamp(0.0, 1.0);
++            if al <= 0.0 {
++                continue;
++            }
++            any = true;
++            let o = row_off + (x - t.x0) as usize * 4;
++            let vals = [(acc[0] / acc[3]) as f32, (acc[1] / acc[3]) as f32, (acc[2] / acc[3]) as f32, al as f32];
++            write_rgba_encoded(out_bytes, sample_kind, o, vals);
++        }
++    }
++    any
++}
++
++#[inline]
++fn sample_bicubic_rgba(px4: &[[f32; 4]], fw: usize, foot: Rect, src_rect: Rect, inner: (i32, i32, i32, i32), u: f64, v: f64) -> [f64; 4] {
++    let (ix, iy) = (u.floor() as i32, v.floor() as i32);
++    let (wx, wy) = (bicubic(u - ix as f64), bicubic(v - iy as f64));
++    let (mut a0, mut a1, mut a2, mut a3) = (0.0f64, 0.0f64, 0.0f64, 0.0f64);
++    let (in_x0, in_y0, in_x1, in_y1) = inner;
++    if ix > in_x0 && ix + 2 < in_x1 && iy > in_y0 && iy + 2 < in_y1 {
++        let base = (iy - 1 - foot.y0) as usize * fw + (ix - 1 - foot.x0) as usize;
++        for (j, &wyj) in wy.iter().enumerate() {
++            let r = &px4[base + j * fw..base + j * fw + 4];
++            let (k0, k1, k2, k3) = (wx[0] * wyj, wx[1] * wyj, wx[2] * wyj, wx[3] * wyj);
++            a0 += f64::from(r[0][0]) * k0;
++            a0 += f64::from(r[1][0]) * k1;
++            a0 += f64::from(r[2][0]) * k2;
++            a0 += f64::from(r[3][0]) * k3;
++            a1 += f64::from(r[0][1]) * k0;
++            a1 += f64::from(r[1][1]) * k1;
++            a1 += f64::from(r[2][1]) * k2;
++            a1 += f64::from(r[3][1]) * k3;
++            a2 += f64::from(r[0][2]) * k0;
++            a2 += f64::from(r[1][2]) * k1;
++            a2 += f64::from(r[2][2]) * k2;
++            a2 += f64::from(r[3][2]) * k3;
++            a3 += f64::from(r[0][3]) * k0;
++            a3 += f64::from(r[1][3]) * k1;
++            a3 += f64::from(r[2][3]) * k2;
++            a3 += f64::from(r[3][3]) * k3;
++        }
++    } else {
++        for (j, &wyj) in wy.iter().enumerate() {
++            let cy = (iy - 1 + j as i32).clamp(src_rect.y0, src_rect.y1 - 1);
++            if cy < foot.y0 || cy >= foot.y1 {
++                continue;
++            }
++            let row_start = (cy - foot.y0) as usize * fw;
++            for (i, &wxi) in wx.iter().enumerate() {
++                let cx = (ix - 1 + i as i32).clamp(src_rect.x0, src_rect.x1 - 1);
++                if cx < foot.x0 || cx >= foot.x1 {
++                    continue;
++                }
++                let k = wxi * wyj;
++                let p = px4[row_start + (cx - foot.x0) as usize];
++                a0 += f64::from(p[0]) * k;
++                a1 += f64::from(p[1]) * k;
++                a2 += f64::from(p[2]) * k;
++                a3 += f64::from(p[3]) * k;
++            }
++        }
++    }
++    [a0, a1, a2, a3]
++}
++
++#[inline]
++fn sample_bilinear_rgba(px4: &[[f32; 4]], fw: usize, foot: Rect, src_rect: Rect, inner: (i32, i32, i32, i32), u: f64, v: f64) -> [f64; 4] {
++    let (ix, iy) = (u.floor() as i32, v.floor() as i32);
++    let (fx, fy) = (u - ix as f64, v - iy as f64);
++    let (wx0, wx1) = (1.0 - fx, fx);
++    let (wy0, wy1) = (1.0 - fy, fy);
++    let (in_x0, in_y0, in_x1, in_y1) = inner;
++    if ix >= in_x0 && ix + 1 < in_x1 && iy >= in_y0 && iy + 1 < in_y1 {
++        let b0 = (iy - foot.y0) as usize * fw + (ix - foot.x0) as usize;
++        let b1 = b0 + fw;
++        let (p00, p10) = (px4[b0], px4[b0 + 1]);
++        let (p01, p11) = (px4[b1], px4[b1 + 1]);
++        [
++            f64::from(p00[0]) * wx0 * wy0 + f64::from(p10[0]) * wx1 * wy0 + f64::from(p01[0]) * wx0 * wy1 + f64::from(p11[0]) * wx1 * wy1,
++            f64::from(p00[1]) * wx0 * wy0 + f64::from(p10[1]) * wx1 * wy0 + f64::from(p01[1]) * wx0 * wy1 + f64::from(p11[1]) * wx1 * wy1,
++            f64::from(p00[2]) * wx0 * wy0 + f64::from(p10[2]) * wx1 * wy0 + f64::from(p01[2]) * wx0 * wy1 + f64::from(p11[2]) * wx1 * wy1,
++            f64::from(p00[3]) * wx0 * wy0 + f64::from(p10[3]) * wx1 * wy0 + f64::from(p01[3]) * wx0 * wy1 + f64::from(p11[3]) * wx1 * wy1,
++        ]
++    } else {
++        let (mut a0, mut a1, mut a2, mut a3) = (0.0f64, 0.0f64, 0.0f64, 0.0f64);
++        for (dy_i, wyv) in [(0, wy0), (1, wy1)] {
++            let cy = (iy + dy_i).clamp(src_rect.y0, src_rect.y1 - 1);
++            if cy < foot.y0 || cy >= foot.y1 {
++                continue;
++            }
++            let row_start = (cy - foot.y0) as usize * fw;
++            for (dx_i, wxv) in [(0, wx0), (1, wx1)] {
++                let cx = (ix + dx_i).clamp(src_rect.x0, src_rect.x1 - 1);
++                if cx < foot.x0 || cx >= foot.x1 {
++                    continue;
++                }
++                let p = px4[row_start + (cx - foot.x0) as usize];
++                a0 += f64::from(p[0]) * wxv * wyv;
++                a1 += f64::from(p[1]) * wxv * wyv;
++                a2 += f64::from(p[2]) * wxv * wyv;
++                a3 += f64::from(p[3]) * wxv * wyv;
++            }
++        }
++        [a0, a1, a2, a3]
++    }
++}
++
++#[inline]
++fn write_rgba_encoded(out_bytes: &mut [u8], sample_kind: photocraft_color::SampleType, o: usize, vals: [f32; 4]) {
++    match sample_kind {
++        photocraft_color::SampleType::U8 => {
++            out_bytes[o] = (vals[0].clamp(0.0, 1.0) * 255.0 + 0.5) as u8;
++            out_bytes[o + 1] = (vals[1].clamp(0.0, 1.0) * 255.0 + 0.5) as u8;
++            out_bytes[o + 2] = (vals[2].clamp(0.0, 1.0) * 255.0 + 0.5) as u8;
++            out_bytes[o + 3] = (vals[3].clamp(0.0, 1.0) * 255.0 + 0.5) as u8;
++        }
++        photocraft_color::SampleType::U16 => {
++            for (c, &v) in vals.iter().enumerate() {
++                let q = (v.clamp(0.0, 1.0) * 65535.0 + 0.5) as u16;
++                let bo = (o + c) * 2;
++                out_bytes[bo..bo + 2].copy_from_slice(&q.to_ne_bytes());
++            }
++        }
++        photocraft_color::SampleType::F32 => {
++            for (c, &v) in vals.iter().enumerate() {
++                let bo = (o + c) * 4;
++                out_bytes[bo..bo + 4].copy_from_slice(&v.to_ne_bytes());
++            }
++        }
++    }
++}
++
+ #[cfg(test)]
+ mod tests;
+ 
+diff --git a/crates/compose/src/adjust.rs b/crates/compose/src/adjust.rs
+index a51b0547eb900c971c900eb5cb14192f3527db22..3d4c69d00cb1efef3875f53945697d3c7859bcdf 100644
+--- a/crates/compose/src/adjust.rs
++++ b/crates/compose/src/adjust.rs
+@@ -31,7 +31,7 @@ pub use color::{
+ };
+ #[cfg(test)]
+ use tone::LUT_SIZE;
+-pub(crate) use tone::apply_tone;
++pub(crate) use tone::{apply_lut_rgb, apply_tone};
+ pub use tone::{
+     TONE_SLOPE_SPAN, contour_curve_lut, curve_lut, curve_lut_mode, curve_map_lut, curve_samples, float_tone_extrapolates, float_tone_identity, levels,
+     levels_float, levels_gamma, levels_q, modern_brightness, modern_contrast, modern_lut, posterize, posterize_in, tone_luts, tone_luts_depth,
+@@ -136,7 +136,7 @@ fn apply_depth_mode(adj: &Adjustment, buf: &mut Buffer, transfer: Transfer, dept
+             // (see `modern_brightness` and `modern_contrast`), applied brightness then contrast
+             // through one lookup table.
+             let table = modern_lut(*brightness, *contrast);
+-            map_rgb(buf, |px| px.map(|v| lut(&table, v)))
++            apply_lut_rgb(buf, &table);
+         }
+         Adjustment::Exposure { exposure, offset, gamma } => {
+             // In linear light: (lin·2^exposure + offset)^(1/gamma), then back
+@@ -145,19 +145,31 @@ fn apply_depth_mode(adj: &Adjustment, buf: &mut Buffer, transfer: Transfer, dept
+             let g = gamma.max(0.01);
+             let transfer = transfer.for_exposure();
+             let hdr = depth == Some(SampleType::F32);
+-            map_rgb(buf, |c| {
+-                c.map(|v| {
+-                    if hdr {
++            if hdr {
++                map_rgb(buf, |c| {
++                    c.map(|v| {
+                         // Float documents store linear samples. Photoshop's 32-bit merged
+                         // Exposure oracle also retains negative results with signed gamma.
+                         let lin = v * m + offset;
+-                        return if g == 1.0 { lin } else { lin.signum() * lin.abs().powf(1.0 / g) };
+-                    }
++                        if g == 1.0 { lin } else { lin.signum() * lin.abs().powf(1.0 / g) }
++                    })
++                });
++            } else {
++                let eval = |v: f32| {
+                     let lin = (transfer.decode(v) * m + offset).max(0.0);
+                     let lin = if g == 1.0 { lin } else { lin.powf(1.0 / g) };
+                     transfer.encode(lin).clamp(0.0, 1.0)
+-                })
+-            })
++                };
++                // Exact 8-bit level table: every sample from an 8-bit layer or prior quantized
++                // adjustment hits the table with bit-exact results, skipping 3 powf calls/channel.
++                let table: [f32; 256] = std::array::from_fn(|k| eval(crate::composite::U8_LEVELS[k]));
++                map_rgb(buf, |c| {
++                    c.map(|v| {
++                        let k = (v * 255.0 + 0.5) as usize;
++                        if k < 256 && v == crate::composite::U8_LEVELS[k] { table[k] } else { eval(v) }
++                    })
++                });
++            }
+         }
+         Adjustment::Levels { master, per_channel, space: ToneSpace::Rgb, .. } if depth == Some(SampleType::F32) => {
+             // A 0..1 lookup table cannot represent signed, unbounded float samples.
+@@ -211,7 +223,11 @@ fn apply_depth_mode(adj: &Adjustment, buf: &mut Buffer, transfer: Transfer, dept
+             // Temperature and Tint (#18836) first, on the encoded samples; at 0 (and where they
+             // weren't measured) they leave the colour alone, so such a Vibrance renders as before.
+             let tt = if temperature_tint::applies(*temperature, *tint, depth, mode) { temperature_tint::rows(*temperature, *tint) } else { None };
+-            map_rgb(buf, |c| vibrance_px(tt.as_ref().map_or(c, |t| temperature_tint::sample(t, c)), v, s, transfer, hi))
++            let prepared = color::VibrancePrepared::new(v, s, transfer, hi);
++            match &tt {
++                Some(t) => map_rgb(buf, |c| prepared.eval(temperature_tint::sample(t, c))),
++                None => map_rgb(buf, |c| prepared.eval(c)),
++            }
+         }
+         Adjustment::ChannelMixer { cmyk: Some(rows), monochrome, .. } => {
+             // A CMYK mixer outside a CMYK document: on the screen colour's separation.
+diff --git a/crates/compose/src/adjust/color.rs b/crates/compose/src/adjust/color.rs
+index 26f6d0bfc57fcf6b5afdc2f3a1eb97a600bf8a5c..8f5c41112bd1fa727399b640b177f495bf65c291 100644
+--- a/crates/compose/src/adjust/color.rs
++++ b/crates/compose/src/adjust/color.rs
+@@ -358,21 +358,49 @@ pub fn vibrance_px(c: [f32; 3], v: f32, s: f32, transfer: Transfer, hi: f32) ->
+     l.map(|x| transfer.encode(x.clamp(0.0, hi)))
+ }
+ 
++/// Per-tile/per-buffer prepared state for [`vibrance_px`], hoisting slider powers and providing
++/// exact 8-bit level decode tables so U8 documents skip 3 `powf` calls per pixel.
++pub(super) struct VibrancePrepared {
++    v: f32,
++    s: f32,
++    hi: f32,
++    transfer: Transfer,
++    skin_v: f32,
++    decode_u8: [f32; 256],
++}
++
++impl VibrancePrepared {
++    pub(super) fn new(v: f32, s: f32, transfer: Transfer, hi: f32) -> Self {
++        let skin_v = if v > 0.0 { 0.64 * v.powf(1.6) } else { 0.0 };
++        let decode_u8 = std::array::from_fn(|k| transfer.decode(crate::composite::U8_LEVELS[k]));
++        Self { v, s, hi, transfer, skin_v, decode_u8 }
++    }
++
++    #[inline]
++    pub(super) fn eval(&self, c: [f32; 3]) -> [f32; 3] {
++        let mut l = c.map(|x| {
++            let k = (x * 255.0 + 0.5) as usize;
++            if k < 256 && x == crate::composite::U8_LEVELS[k] { self.decode_u8[k] } else { self.transfer.decode(x) }
++        });
++        if self.v != 0.0 {
++            l = vibrance_lin_prepared(l, self.v, self.skin_v);
++        }
++        if self.s != 0.0 {
++            let g = VIBRANCE_GREY[0] * l[0] + VIBRANCE_GREY[1] * l[1];
++            l = l.map(|x| (g + (1.0 + self.s) * (x - g)).clamp(0.0, self.hi));
++        }
++        l.map(|x| self.transfer.encode(x.clamp(0.0, self.hi)))
++    }
++}
++
+ /// Weights of the grey Photoshop's Vibrance › Saturation desaturates to (R, G; blue has none).
+ pub const VIBRANCE_GREY: [f32; 2] = [0.288, 0.712];
+ 
+ /// Positive Vibrance's saturation boost, fitted to the measurements (see [`vibrance_lin`]).
+ pub const VIBRANCE_BOOST: [f32; 7] = [0.5001, 0.0887, 0.4374, 0.7573, -0.8113, 0.5154, 2.8026];
+ 
+-/// The Vibrance slider (`v` in [-1, 1]) on a linear-light pixel. With `t = 1 - min/max` (HSV
+-/// saturation) and `V = max`:
+-/// - below 0 (`a = -v`): `t' = t (1 - a/4) (1 - a + a t (1 + t) / 2)` and
+-///   `V' = V - a t (1 - t) (2 - t + t²) V (1 - V)`; exact (0.2/255 mean) except in the deepest
+-///   shadows (`V` under 0.05), which Photoshop desaturates less.
+-/// - above 0: `V' = V + v/4 t (1 - t) (2 - t + t²) V (1 - V)` (exact) and a saturation boost that
+-///   grows as `t` and `V` fall, damped on reds and skin (HSV hue 0–30°, fading out by 45° and in
+-///   from 300°): a fit, 0.4 (+10) to 5 (+100) /255 off on average.
+-pub fn vibrance_lin(c: [f32; 3], v: f32) -> [f32; 3] {
++#[inline]
++fn vibrance_lin_prepared(c: [f32; 3], v: f32, skin_v: f32) -> [f32; 3] {
+     let mx = c[0].max(c[1]).max(c[2]);
+     let mn = c[0].min(c[1]).min(c[2]);
+     if mx <= 0.0 || mx - mn <= 1e-9 {
+@@ -386,7 +414,7 @@ pub fn vibrance_lin(c: [f32; 3], v: f32) -> [f32; 3] {
+     } else {
+         let [c0, c1, p, q, r0, ra, rt] = VIBRANCE_BOOST;
+         let w = vibrance_skin(hsv_hue(c, mx, mn));
+-        let a = v * (1.0 - w) + 0.64 * v.powf(1.6) * w;
++        let a = v * (1.0 - w) + skin_v * w;
+         let boost = (c0 * a + c1 * a * a) * t.powf(p) * (1.0 - t).powf(q) * ((r0 + ra * a + rt * (1.0 - t)) * (1.0 - mx).max(0.0)).exp();
+         ((t * (1.0 + boost)).min(1.0), mx + v / 4.0 * shape)
+     };
+@@ -395,6 +423,18 @@ pub fn vibrance_lin(c: [f32; 3], v: f32) -> [f32; 3] {
+     c.map(|x| m2 + (x - mn) * k)
+ }
+ 
++/// The Vibrance slider (`v` in [-1, 1]) on a linear-light pixel. With `t = 1 - min/max` (HSV
++/// saturation) and `V = max`:
++/// - below 0 (`a = -v`): `t' = t (1 - a/4) (1 - a + a t (1 + t) / 2)` and
++///   `V' = V - a t (1 - t) (2 - t + t²) V (1 - V)`; exact (0.2/255 mean) except in the deepest
++///   shadows (`V` under 0.05), which Photoshop desaturates less.
++/// - above 0: `V' = V + v/4 t (1 - t) (2 - t + t²) V (1 - V)` (exact) and a saturation boost that
++///   grows as `t` and `V` fall, damped on reds and skin (HSV hue 0–30°, fading out by 45° and in
++///   from 300°): a fit, 0.4 (+10) to 5 (+100) /255 off on average.
++pub fn vibrance_lin(c: [f32; 3], v: f32) -> [f32; 3] {
++    vibrance_lin_prepared(c, v, if v > 0.0 { 0.64 * v.powf(1.6) } else { 0.0 })
++}
++
+ /// How much positive Vibrance treats a hue (degrees) as skin: 1 on 0–30°, fading to 0 by 45° and
+ /// in again from 300°.
+ fn vibrance_skin(h: f32) -> f32 {
+diff --git a/crates/compose/src/adjust/tone.rs b/crates/compose/src/adjust/tone.rs
+index 17e1c5ad6b79148e6f419ec0ff1762abf0a4647d..ccd9f5649cba0779b52383f4fe29a1e1e5853738 100644
+--- a/crates/compose/src/adjust/tone.rs
++++ b/crates/compose/src/adjust/tone.rs
+@@ -19,10 +19,39 @@ pub fn float_tone_extrapolates(adj: &Adjustment, depth: Option<SampleType>, mode
+     matches!(adj, Adjustment::Curves { space: ToneSpace::Rgb, .. }) && depth == Some(SampleType::F32) && mode == ColorMode::Rgb
+ }
+ 
++pub(crate) fn apply_lut_rgb(buf: &mut Buffer, table: &[f32]) {
++    let u8_lut: [f32; 256] = std::array::from_fn(|k| lut(table, crate::composite::U8_LEVELS[k]));
++    map_rgb(buf, |px| {
++        px.map(|v| {
++            let k = (v * 255.0 + 0.5) as usize;
++            if k < 256 && v == crate::composite::U8_LEVELS[k] { u8_lut[k] } else { lut(table, v) }
++        })
++    });
++}
++
+ pub(crate) fn apply_tone(buf: &mut Buffer, space: ToneSpace, luts: &[Vec<f32>; 4], identity: [bool; 3], extrapolate: bool) {
+-    let sample = if extrapolate { lut_extended } else { lut };
+     match space {
+-        ToneSpace::Rgb => map_rgb(buf, |c| std::array::from_fn(|i| if identity[i] { c[i] } else { sample(&luts[i], c[i]) })),
++        ToneSpace::Rgb if !extrapolate => {
++            let u8_luts: [[f32; 256]; 3] = std::array::from_fn(|i| {
++                if identity[i] {
++                    crate::composite::U8_LEVELS
++                } else {
++                    std::array::from_fn(|k| lut(&luts[i], crate::composite::U8_LEVELS[k]))
++                }
++            });
++            map_rgb(buf, |c| {
++                std::array::from_fn(|i| {
++                    if identity[i] {
++                        c[i]
++                    } else {
++                        let v = c[i];
++                        let k = (v * 255.0 + 0.5) as usize;
++                        if k < 256 && v == crate::composite::U8_LEVELS[k] { u8_luts[i][k] } else { lut(&luts[i], v) }
++                    }
++                })
++            });
++        }
++        ToneSpace::Rgb => map_rgb(buf, |c| std::array::from_fn(|i| if identity[i] { c[i] } else { lut_extended(&luts[i], c[i]) })),
+         ToneSpace::Cmyk | ToneSpace::Lab => map_rgb(buf, |c| tone_in_space(space, luts, c)),
+     }
+ }
+diff --git a/crates/compose/src/composite.rs b/crates/compose/src/composite.rs
+index c55a8235e60e62b9b1f5ffc954cc07fc78cc6c4f..d9df5418f32511514b674972a140761c1c905bb4 100644
+--- a/crates/compose/src/composite.rs
++++ b/crates/compose/src/composite.rs
+@@ -57,7 +57,31 @@ pub fn adjustment_quantum(depth: photocraft_color::SampleType) -> Option<f32> {
+     }
+ }
+ 
++/// Exact `i as f32 / 255.0` lookup table for every 8-bit level.
++pub(crate) const U8_LEVELS: [f32; 256] = {
++    let mut t = [0.0f32; 256];
++    let mut i = 0;
++    while i < 256 {
++        t[i] = i as f32 / 255.0;
++        i += 1;
++    }
++    t
++};
++
+ pub(crate) fn quantize(b: &mut Buffer, q: f32) {
++    if q == 255.0 {
++        for p in &mut b.px {
++            for v in p.iter_mut() {
++                let x = *v;
++                if (0.0..=1.0).contains(&x) {
++                    *v = U8_LEVELS[(x * 255.0 + 0.5) as usize];
++                } else {
++                    *v = branchless_floor(x * 255.0 + 0.5) / 255.0;
++                }
++            }
++        }
++        return;
++    }
+     for p in &mut b.px {
+         for v in p.iter_mut() {
+             *v = branchless_floor(*v * q + 0.5) / q;
+@@ -370,6 +394,52 @@ pub(crate) fn composite_pixel_layer(layer: &Layer, surf: &Surface, backdrop: &mu
+     let mv = mask_vals(layer, rect, cx);
+     let gamma = text_gamma(layer);
+     let mut row = vec![[0.0f32; 4]; w];
++    // Most renders pass a 256x256 tile aligned to Surface's tile grid. Acquire the tile lock once
++    // instead of 256 times per tile per layer for RGBA8 surfaces.
++    if surf.format() == photocraft_color::PixelFormat::RGBA8 {
++        let tc = photocraft_geom::TileCoord::containing(rect.x0, rect.y0);
++        let tr = tc.rect();
++        if tr.contains_rect(&rect) {
++            if let Some(tile) = surf.tile(tc) {
++                let bytes = tile.bytes();
++                let ts = photocraft_geom::TILE_SIZE as usize;
++                let lx0 = (rect.x0 - tr.x0) as usize;
++                for (ry, dst) in backdrop.px.chunks_exact_mut(w).enumerate() {
++                    let y = rect.y0 + ry as i32;
++                    let base = ((y - tr.y0) as usize * ts + lx0) * 4;
++                    let src = &bytes[base..base + w * 4];
++                    if let Some(m) = mv.as_ref().and_then(|m| m.get(ry * w..(ry + 1) * w)) {
++                        for ((p, s), &k) in row.iter_mut().zip(src.as_chunks::<4>().0).zip(m) {
++                            *p = [U8_LEVELS[s[0] as usize], U8_LEVELS[s[1] as usize], U8_LEVELS[s[2] as usize], U8_LEVELS[s[3] as usize] * k];
++                        }
++                    } else {
++                        for (p, s) in row.iter_mut().zip(src.as_chunks::<4>().0) {
++                            *p = [U8_LEVELS[s[0] as usize], U8_LEVELS[s[1] as usize], U8_LEVELS[s[2] as usize], U8_LEVELS[s[3] as usize]];
++                        }
++                    }
++                    blend_span_fill(dst, &row, rect.x0, y, layer.blend, layer.opacity, layer.fill_opacity, gamma);
++                }
++            } else {
++                let dp = surf.default_bytes();
++                let base_px = [U8_LEVELS[dp[0] as usize], U8_LEVELS[dp[1] as usize], U8_LEVELS[dp[2] as usize], U8_LEVELS[dp[3] as usize]];
++                if base_px[3] > 0.0 {
++                    for (ry, dst) in backdrop.px.chunks_exact_mut(w).enumerate() {
++                        let y = rect.y0 + ry as i32;
++                        if let Some(m) = mv.as_ref().and_then(|m| m.get(ry * w..(ry + 1) * w)) {
++                            for (p, &k) in row.iter_mut().zip(m) {
++                                *p = [base_px[0], base_px[1], base_px[2], base_px[3] * k];
++                            }
++                        } else {
++                            row.fill(base_px);
++                        }
++                        blend_span_fill(dst, &row, rect.x0, y, layer.blend, layer.opacity, layer.fill_opacity, gamma);
++                    }
++                }
++            }
++            recycle_mask(mv);
++            return;
++        }
++    }
+     for (ry, dst) in backdrop.px.chunks_exact_mut(w).enumerate() {
+         let y = rect.y0 + ry as i32;
+         surf.read_rgba_into(Rect::new(rect.x0, y, rect.x1, y + 1), &mut row);
+@@ -498,6 +568,18 @@ fn composite_layer_plain_with<A: BufferAlloc>(
+             recycle_mask(mv);
+             return Ok(());
+         }
++        // Full-strength Normal adjustment with no mask or clipped layers modifies the backdrop
++        // in place, skipping a 1 MiB clone and blend-back pass per tile.
++        if layer.blend == BlendMode::Normal
++            && opacity >= 1.0
++            && layer.fill_opacity >= 1.0
++            && mv.is_none()
++            && !clipped.iter().any(|c| c.visible)
++            && cx.depth != photocraft_color::SampleType::F32
++        {
++            cx.apply_adjustment(adj, backdrop);
++            return Ok(());
++        }
+         let mut adjusted = alloc.filled(rect, [0.0; 4])?;
+         adjusted.px.copy_from_slice(&backdrop.px);
+         cx.apply_adjustment(adj, &mut adjusted);
+@@ -848,9 +930,14 @@ fn blend_span_fill(dst: &mut [[f32; 4]], src: &[[f32; 4]], x0: i32, y: i32, mode
+ /// [`blend_into_g`] of one row: `dst` and `src` start at pixel (`x0`, `y`).
+ fn blend_span_g(dst: &mut [[f32; 4]], src: &[[f32; 4]], x0: i32, y: i32, mode: BlendMode, opacity: f32, gamma: f32) {
+     // The blend space is constant in this loop. Some TLS implementations synchronise even a
+-    // boolean read, so select the common Normal kernel once instead of once per pixel.
+-    if mode == BlendMode::Normal && gamma == 1.0 && !psblend::LAB_MIX.with(|l| l.get()) {
+-        return psblend::composite_normal_rgb_span(dst, src, opacity);
++    // boolean read, so select the common Normal and separable blend kernels once instead of per pixel.
++    if gamma == 1.0 && !psblend::LAB_MIX.with(|l| l.get()) {
++        if mode == BlendMode::Normal {
++            return psblend::composite_normal_rgb_span(dst, src, opacity);
++        }
++        if psblend::composite_blend_rgb_span(mode, dst, src, opacity) {
++            return;
++        }
+     }
+     for (x, (b, s)) in (x0..).zip(dst.iter_mut().zip(src)) {
+         let mut s = *s;
+diff --git a/crates/compose/src/ctx.rs b/crates/compose/src/ctx.rs
+index 585bcfcb009de1ae85118cce78f7a01d9ec4ac91..f46a3c4028c3e06e071fc638970841866d8b659d 100644
+--- a/crates/compose/src/ctx.rs
++++ b/crates/compose/src/ctx.rs
+@@ -46,6 +46,8 @@ pub(crate) struct Ctx<'a> {
+     pub(crate) depth: photocraft_color::SampleType,
+     /// At most 1 MiB of tone tables, initialized once and shared by this render's tiles and bands.
+     pub(crate) tone_luts: Vec<(&'a photocraft_doc::Adjustment, std::sync::OnceLock<[Vec<f32>; 4]>)>,
++    /// Cached modern Brightness/Contrast LUTs, shared across all tiles and bands of this render.
++    pub(crate) bc_luts: Vec<(&'a photocraft_doc::Adjustment, std::sync::OnceLock<Vec<f32>>)>,
+     pub(crate) vector_masks: RenderVectorMasks,
+     pub(crate) cmyk_shapes: super::shape_split::RenderCmykShapes,
+     /// Effect maps used by this render, by cache key: built before the parallel tiles (see
+@@ -136,6 +138,7 @@ impl<'a> Ctx<'a> {
+             fx_over_budget: fx_over_budget(&doc.layers, doc.bounds()),
+             layer_keys: Default::default(),
+             tone_luts: prepare_tones(&doc.layers, 0),
++            bc_luts: prepare_bc(&doc.layers, 0),
+             curve_levels: true,
+         }
+     }
+@@ -172,6 +175,11 @@ impl<'a> Ctx<'a> {
+                 }
+             };
+             adjust::apply_tone(buf, *space, luts, identity, extrapolate);
++        } else if let photocraft_doc::Adjustment::BrightnessContrast { brightness, contrast, legacy: false } = adj
++            && let Some((_, slot)) = self.bc_luts.iter().find(|(a, _)| std::ptr::eq(*a, adj))
++        {
++            let table = slot.get_or_init(|| adjust::modern_lut(*brightness, *contrast));
++            adjust::apply_lut_rgb(buf, table);
+         } else {
+             adjust::apply_in(adj, buf, self.transfer, Some(self.depth), self.mode);
+         }
+@@ -195,6 +203,21 @@ pub(crate) fn prepare_tones(layers: &[Layer], depth: u32) -> Vec<(&photocraft_do
+     out
+ }
+ 
++pub(crate) fn prepare_bc(layers: &[Layer], depth: u32) -> Vec<(&photocraft_doc::Adjustment, std::sync::OnceLock<Vec<f32>>)> {
++    let mut out = Vec::new();
++    for layer in layers.iter().filter(|l| l.visible) {
++        if out.len() == 16 {
++            break;
++        }
++        match &layer.content {
++            LayerContent::Adjustment(a @ photocraft_doc::Adjustment::BrightnessContrast { legacy: false, .. }) => out.push((a, Default::default())),
++            LayerContent::Group(g) if depth < PREPARE_DEPTH => out.extend(prepare_bc(&g.children, depth + 1).into_iter().take(16 - out.len())),
++            _ => {}
++        }
++    }
++    out
++}
++
+ /// Deepest group nesting preparation walks (deeper layers prepare on demand).
+ pub(crate) const PREPARE_DEPTH: u32 = 64;
+ 
+diff --git a/crates/compose/src/lib.rs b/crates/compose/src/lib.rs
+index 2838a325cd4ffdb2d10fd00211ea888fe75177ee..fe84544db0d4df2c527eb56430c811fd33bd3116 100644
+--- a/crates/compose/src/lib.rs
++++ b/crates/compose/src/lib.rs
+@@ -94,7 +94,7 @@ use render::render_tiled_with;
+ pub(crate) use render::visible_layers;
+ pub use render::{
+     BAND_PIXELS, MAX_RENDER_PIXELS, RenderBandsError, band_rows_for, cmyk_space, composite_to_surface, composite_to_surface_with_interrupt, flatten,
+-    flatten_to_surface, render, render_bands, render_bands_cached, render_cached, render_layer, render_layer_in, render_tiled, try_render_bands,
++    flatten_to_surface, opaque_rgb8, render, render_bands, render_bands_cached, render_cached, render_layer, render_layer_in, render_tiled, try_render_bands,
+ };
+ 
+ /// Straight-alpha RGBA float buffer covering a rectangle.
+diff --git a/crates/compose/src/psblend.rs b/crates/compose/src/psblend.rs
+index 22adb49c7450e03e320f99df8fd71baa1d87e1ae..d034b5d56acc7e5b63fa36ba9837a66944b0ad3c 100644
+--- a/crates/compose/src/psblend.rs
++++ b/crates/compose/src/psblend.rs
+@@ -257,6 +257,69 @@ pub(crate) fn composite_normal_rgb_span(dst: &mut [[f32; 4]], src: &[[f32; 4]],
+     }
+ }
+ 
++/// Non-HDR separable blend span outside Lab/text-gamma. Hoists the mode dispatch and TLS checks
++/// outside the pixel loop while keeping the exact operation order of [`composite`]. Returns `false`
++/// for modes that should stay on the generic loop.
++pub(crate) fn composite_blend_rgb_span(mode: BlendMode, dst: &mut [[f32; 4]], src: &[[f32; 4]], opacity: f32) -> bool {
++    if HDR.with(|h| h.get()) {
++        return false;
++    }
++    match mode {
++        BlendMode::Multiply => composite_sep_span(dst, src, opacity, |cb, cs| (cb * cs).clamp(-f32::MAX, f32::MAX)),
++        BlendMode::Screen => composite_sep_span(dst, src, opacity, |cb, cs| cb + cs - cb * cs),
++        BlendMode::Darken => composite_sep_span(dst, src, opacity, f32::min),
++        BlendMode::Lighten => composite_sep_span(dst, src, opacity, f32::max),
++        BlendMode::LinearBurn => composite_sep_span(dst, src, opacity, |cb, cs| (cb + cs - 1.0).max(0.0)),
++        BlendMode::LinearDodge => composite_sep_span(dst, src, opacity, |cb, cs| (cb + cs).min(1.0)),
++        BlendMode::Difference => composite_sep_span(dst, src, opacity, |cb, cs| (cb - cs).abs()),
++        BlendMode::Exclusion => composite_sep_span(dst, src, opacity, |cb, cs| cb + cs - 2.0 * cb * cs),
++        BlendMode::Overlay => composite_sep_span(dst, src, opacity, |cb, cs| {
++            if cb <= 0.5 {
++                cs * 2.0 * cb
++            } else {
++                let b = 2.0 * cb - 1.0;
++                cs + b - cs * b
++            }
++        }),
++        BlendMode::HardLight => composite_sep_span(dst, src, opacity, |cb, cs| {
++            if cs <= 0.5 {
++                cb * 2.0 * cs
++            } else {
++                let s = 2.0 * cs - 1.0;
++                cb + s - cb * s
++            }
++        }),
++        _ => return false,
++    }
++    true
++}
++
++#[inline]
++fn composite_sep_span(dst: &mut [[f32; 4]], src: &[[f32; 4]], opacity: f32, blend: impl Fn(f32, f32) -> f32) {
++    for (b, s) in dst.iter_mut().zip(src) {
++        if s[3] <= 0.0 {
++            continue;
++        }
++        let as_ = s[3] * opacity;
++        if as_ <= 0.0 {
++            continue;
++        }
++        let ab = b[3];
++        let ao = as_ + ab * (1.0 - as_);
++        if ao <= 0.0 {
++            *b = [0.0; 4];
++            continue;
++        }
++        let k0 = (1.0 - as_) * ab;
++        let k1 = (1.0 - ab) * as_;
++        let k2 = as_ * ab;
++        let b0 = blend(b[0], s[0]);
++        let b1 = blend(b[1], s[1]);
++        let b2 = blend(b[2], s[2]);
++        *b = [(k0 * b[0] + k1 * s[0] + k2 * b0) / ao, (k0 * b[1] + k1 * s[1] + k2 * b1) / ao, (k0 * b[2] + k1 * s[2] + k2 * b2) / ao, ao];
++    }
++}
++
+ /// Pixels per block of [`normal_lanes`]: two 128-bit vectors (or one 256-bit) per channel.
+ const LANES: usize = 8;
+ 
+diff --git a/crates/compose/src/reduced.rs b/crates/compose/src/reduced.rs
+index 6c336228245ca1d7605803367383e11126397276..8f6ef97d8c5c041224c36d2496b864e27224c7a5 100644
+--- a/crates/compose/src/reduced.rs
++++ b/crates/compose/src/reduced.rs
+@@ -93,9 +93,53 @@ pub(crate) struct ReducedStats {
+ /// A tile of a reduced render: one colour (premultiplied), or its composited pixels.
+ enum Part {
+     Solid([f32; 4]),
++    Rgb(Vec<u8>),
++    Cells { sums: Vec<[f32; 4]>, factor: usize },
+     Px(Buffer),
+ }
+ 
++/// A grid-aligned opaque tile owns entire output cells. Sum directly into those
++/// cells, retaining the renderer's row-major f32 addition order. Identical groups
++/// of source rows produce identical sums, including across a pattern repeat.
++fn reduce_tile(doc: &Document, part: Rect, factor: usize) -> Option<Vec<[f32; 4]>> {
++    let tc = part.tiles().next()?;
++    let tile = tc.rect();
++    if part.x0 != tile.x0 || part.x1 != tile.x1 || part.y1 > tile.y1 {
++        return None;
++    }
++    let width = part.width() as usize;
++    let row_len = width * 4;
++    let bytes = super::render::simple_top(doc)?.tile(tc)?.bytes();
++    let start = (part.y0 - tile.y0) as usize * row_len;
++    let rgba = &bytes[start..start + part.height() as usize * row_len];
++    let group_len = row_len * factor;
++    let dw = width / factor;
++    let mut sums = vec![[0.0; 4]; rgba.len() / group_len * dw];
++    let groups = rgba.chunks_exact(group_len);
++    let ids = photocraft_raster::matching_rows(groups.clone().map(|group| [group]));
++    for (y, (group, id)) in groups.zip(ids).enumerate() {
++        if id < y {
++            sums.copy_within(id * dw..(id + 1) * dw, y * dw);
++            continue;
++        }
++        let out = &mut sums[y * dw..(y + 1) * dw];
++        for row in group.chunks_exact(row_len) {
++            for (span, p) in row.chunks_exact(factor * 4).zip(out.iter_mut()) {
++                for &[r, g, b, a] in span.as_chunks::<4>().0 {
++                    if a != 255 {
++                        return None;
++                    }
++                    p[0] += r as f32 / 255.0;
++                    p[1] += g as f32 / 255.0;
++                    p[2] += b as f32 / 255.0;
++                    p[3] += 1.0;
++                }
++            }
++        }
++    }
++    Some(sums)
++}
++
+ /// A column of document tiles in a reduced render (`b`-relative source columns).
+ struct TileColumn {
+     /// The columns rendered: the tile's, within the source area.
+@@ -277,7 +321,21 @@ pub(crate) fn render_reduced_cells(
+                 let render = |r: Rect| render_tiled_with(doc, r, RENDER_TILE, &cx);
+                 match uniform.color(*whole, |r| render(r).px.first().copied()) {
+                     Some(p) => Part::Solid([p[0] * p[3], p[1] * p[3], p[2] * p[3], p[3]]),
+-                    None => Part::Px(render(*part)),
++                    None => {
++                        if let Some(factor) = k
++                            && ((part.x0 - b.x0) as usize).is_multiple_of(factor)
++                            && ((part.y0 - b.y0) as usize).is_multiple_of(factor)
++                            && (part.width() as usize).is_multiple_of(factor)
++                            && (part.height() as usize).is_multiple_of(factor)
++                            && let Some(sums) = reduce_tile(doc, *part, factor)
++                        {
++                            return Part::Cells { sums, factor };
++                        }
++                        match super::opaque_rgb8(doc, *part, &Interrupt::NONE) {
++                            Ok(Some(rgb)) => Part::Rgb(rgb),
++                            _ => Part::Px(render(*part)),
++                        }
++                    }
+                 }
+             };
+             #[cfg(not(target_arch = "wasm32"))]
+@@ -305,6 +363,26 @@ pub(crate) fn render_reduced_cells(
+                                 }
+                             }
+                         }
++                        Part::Cells { sums, factor } => {
++                            if ty.is_multiple_of(*factor) {
++                                let width = (x1 - x0) / factor;
++                                let start = ty / factor * width;
++                                let offset = x0 / factor - ox0;
++                                out[offset..offset + width].copy_from_slice(&sums[start..start + width]);
++                            }
++                        }
++                        Part::Rgb(rgb) => {
++                            // Preserve the float renderer's sample conversion and left-to-right sums.
++                            let stride = (x1 - x0) * 3;
++                            let row = &rgb[ty * stride..(ty + 1) * stride];
++                            for (&[r, g, b], &c) in row.as_chunks::<3>().0.iter().zip(&cols[x0 - sx0..x1 - sx0]) {
++                                let o = &mut out[c as usize - ox0];
++                                o[0] += r as f32 / 255.0;
++                                o[1] += g as f32 / 255.0;
++                                o[2] += b as f32 / 255.0;
++                                o[3] += 1.0;
++                            }
++                        }
+                         Part::Px(buf) => {
+                             let tw = x1 - x0;
+                             for (p, &c) in buf.px.iter().skip(ty * tw).take(tw).zip(&cols[x0 - sx0..x1 - sx0]) {
+diff --git a/crates/compose/src/render.rs b/crates/compose/src/render.rs
+index 71a907fe6fa8de2353735e9f59c514a54a4966f7..1b734b142f81a3001b8885c784b418bff0c274d8 100644
+--- a/crates/compose/src/render.rs
++++ b/crates/compose/src/render.rs
+@@ -23,6 +23,83 @@ pub(crate) fn visible_layers(layers: &[Layer]) -> Vec<&Layer> {
+     out
+ }
+ 
++/// The exact composite as packed RGB when an opaque Normal raster covers the region.
++/// Restrict the stack to ordinary RGBA8 layers, so even the discarded backdrop is finite.
++/// A missing tile, partial coverage or failed reservation leaves the regular renderer in charge.
++pub fn opaque_rgb8(doc: &Document, rect: Rect, ctl: &photocraft_raster::Interrupt) -> Result<Option<Vec<u8>>, photocraft_raster::Cancelled> {
++    use photocraft_geom::TILE_SIZE;
++
++    if rect.is_empty() {
++        return Ok(None);
++    }
++    let Some(s) = simple_top(doc) else { return Ok(None) };
++    let width = rect.width() as usize;
++    let Some(len) = width.checked_mul(rect.height() as usize).and_then(|n| n.checked_mul(3)) else { return Ok(None) };
++    ctl.check()?;
++    let mut rgb = Vec::new();
++    if len as u64 > MAX_RENDER_PIXELS * 3 || rgb.try_reserve_exact(len).is_err() {
++        return Ok(None);
++    }
++    for tc in rect.tiles() {
++        ctl.check()?;
++        let Some(tile) = s.tile(tc) else { return Ok(None) };
++        let bytes = tile.bytes();
++        let tr = tc.rect().intersect(&rect);
++        let count = tr.width() as usize;
++        // Touch pages only through this tile row. A sparse layer often falls back
++        // on the first tile, before the remaining output needs to be initialized.
++        rgb.resize((tr.y1 - rect.y0) as usize * width * 3, 0);
++        for y in tr.y0..tr.y1 {
++            let src = ((y - tc.rect().y0) as usize * TILE_SIZE as usize + (tr.x0 - tc.rect().x0) as usize) * 4;
++            let dst = ((y - rect.y0) as usize * width + (tr.x0 - rect.x0) as usize) * 3;
++            if !copy_opaque_row(&bytes[src..src + count * 4], &mut rgb[dst..dst + count * 3]) {
++                return Ok(None);
++            }
++        }
++    }
++    Ok(Some(rgb))
++}
++
++/// A candidate for direct compositing. Callers must still check coverage.
++pub(super) fn simple_top(doc: &Document) -> Option<&Surface> {
++    use photocraft_color::{ColorMode, PixelFormat};
++
++    if doc.mode != ColorMode::Rgb || doc.pixel_format() != PixelFormat::RGBA8 {
++        return None;
++    }
++    let mut top = None;
++    for layer in doc.layers.iter().filter(|l| l.visible) {
++        let super::LayerContent::Raster(s) = &layer.content else { return None };
++        if s.format() != PixelFormat::RGBA8
++            || layer.clipped
++            || layer.blend != super::BlendMode::Normal
++            || layer.opacity != 1.0
++            || layer.fill_opacity != 1.0
++            || layer.mask.is_some()
++            || layer.vector_mask.is_some()
++            || layer.video.is_some()
++            || !layer.advanced.is_default()
++            || super::effects::has_effects(layer)
++            || layer.excluded_channels != 0
++            || super::blend_if_active(layer, doc.mode)
++        {
++            return None;
++        }
++        top = Some(s);
++    }
++    top
++}
++
++fn copy_opaque_row(src: &[u8], dst: &mut [u8]) -> bool {
++    for (&[r, g, b, a], d) in src.as_chunks::<4>().0.iter().zip(dst.as_chunks_mut::<3>().0) {
++        if a != 255 {
++            return false;
++        }
++        *d = [r, g, b];
++    }
++    true
++}
++
+ /// Composite the whole document over `rect`, in parallel 256² tiles on
+ /// native targets (single-threaded on wasm).
+ pub fn render(doc: &Document, rect: Rect) -> Buffer {
+@@ -356,11 +433,23 @@ pub fn composite_to_surface(doc: &Document, rect: Rect, fmt: photocraft_color::P
+     let mut s = Surface::new(fmt);
+     let n = fmt.channels();
+     let empty = s.default_pixel();
++    let direct_rgba = fmt.mode == photocraft_color::ColorMode::Rgb && fmt.alpha && empty == [0.0, 0.0, 0.0, 0.0];
+     let _ = render_bands(doc, rect, 0, |band| -> Result<(), ()> {
+-        let band = match background {
++        let mut band = match background {
+             Some(bg) => band.over_background(bg),
+             None => band,
+         };
++        if direct_rgba {
++            if background.is_none() {
++                for p in &mut band.px {
++                    if p[3] <= 0.0 || p[3].is_nan() {
++                        *p = [0.0; 4];
++                    }
++                }
++            }
++            s.write_region_par(band.rect, band.px.as_flattened());
++            return Ok(());
++        }
+         let mut data = photocraft_raster::scratch::take(band.px.len() * n, 0.0f32);
+         photocraft_color::convert::with_cmyk_space(space.as_ref(), || {
+             for (p, out) in band.px.iter().zip(data.chunks_exact_mut(n)) {
+@@ -371,7 +460,7 @@ pub fn composite_to_surface(doc: &Document, rect: Rect, fmt: photocraft_color::P
+                 }
+             }
+         });
+-        s.write_region(band.rect, &data);
++        s.write_region_par(band.rect, &data);
+         photocraft_raster::scratch::give(data);
+         Ok(())
+     });
+@@ -453,6 +542,7 @@ pub fn render_layer(layer: &Layer, rect: Rect) -> Buffer {
+             fx_clip: Default::default(),
+             fx_over_budget: false,
+             tone_luts: prepare_tones(std::slice::from_ref(layer), 0),
++            bc_luts: super::ctx::prepare_bc(std::slice::from_ref(layer), 0),
+             curve_levels: true,
+             doc: None,
+             layer_keys: Default::default(),
+diff --git a/crates/compose/src/tests.rs b/crates/compose/src/tests.rs
+index 40e8e587da17819391a819d59f31bad55dcce5fc..32a4797fb58923c20bbc3377ade6167205480d4b 100644
+--- a/crates/compose/src/tests.rs
++++ b/crates/compose/src/tests.rs
+@@ -5057,3 +5057,155 @@ fn align_edges_toggle_rerenders_a_shape_under_a_layer_effect() {
+ }
+ 
+ mod fx_move;
++
++#[test]
++fn packed_composite_matches_render_and_rejects_partial_coverage() {
++    use photocraft_raster::Interrupt;
++    let mut doc = doc_white(519, 267);
++    let bounds = doc.bounds();
++    let mut top = solid_layer("top", bounds, [0.3, 0.5, 0.7, 1.0]);
++    top.surface_mut().unwrap().write_pixel(256, 129, &[0.8, 0.7, 0.1, 1.0]);
++    doc.layers.push(top);
++    let r = Rect::new(5, 7, 518, 264);
++    let rgb = opaque_rgb8(&doc, r, &Interrupt::NONE).unwrap().unwrap();
++    let expected = render(&doc, r).to_rgba8();
++    assert_eq!(rgb, expected.pixels.as_chunks::<4>().0.iter().flat_map(|p| p[..3].iter().copied()).collect::<Vec<_>>());
++    assert!(opaque_rgb8(&doc, r, &Interrupt::cancel_only(&|| true)).is_err());
++    let reference = render_reduced_with(&doc, r, 87, 61, None, 256, false, &mut ReducedStats::default());
++    let reduced = render_reduced_rect(&doc, r, 87, 61);
++    assert_eq!(reduced.to_rgba8().pixels, reference.to_rgba8().pixels);
++    doc.layers[1].clipped = true;
++    assert!(opaque_rgb8(&doc, r, &Interrupt::NONE).unwrap().is_none());
++    doc.layers[1].clipped = false;
++    doc.layers[1].opacity = 0.75;
++    assert!(opaque_rgb8(&doc, r, &Interrupt::NONE).unwrap().is_none());
++    doc.layers[1].opacity = 1.0;
++    doc.layers[1].surface_mut().unwrap().write_pixel(517, 263, &[0.0, 0.0, 0.0, 0.99]);
++    assert!(opaque_rgb8(&doc, r, &Interrupt::NONE).unwrap().is_none());
++}
++
++#[test]
++fn repeated_opaque_rows_reduce_like_rendered_bands() {
++    use crate::reduced::{Cells, render_reduced_cells};
++    use photocraft_raster::Interrupt;
++    let mut doc = doc_white(527, 273);
++    let bounds = doc.bounds();
++    let bytes: Vec<_> =
++        (0..bounds.height()).flat_map(|y| (0..bounds.width()).flat_map(move |x| [x as u8, (x * 5 + y % 12) as u8, (y % 4) as u8, 255])).collect();
++    let mut top = solid_layer("top", bounds, [0.0, 0.0, 0.0, 1.0]);
++    let surface = top.surface_mut().unwrap();
++    surface.write_interleaved(bounds, &bytes);
++    surface.write_pixel(255, 63, &[0.1, 0.2, 0.3, 1.0]);
++    doc.layers.push(top);
++    for (r, factor) in [(bounds, 4), (Rect::new(8, 4, 520, 272), 2), (bounds, 3)] {
++        let reference = render_reduced_cells(&doc, r, Cells::Factor(factor), None, 256, false, &mut ReducedStats::default(), Interrupt::NONE).unwrap();
++        assert!(render_reduced_by(&doc, r, factor).px == reference.px);
++    }
++}
++
++#[test]
++fn separable_blend_spans_match_scalar_composite_bit_for_bit() {
++    let modes = [
++        BlendMode::Multiply,
++        BlendMode::Screen,
++        BlendMode::Darken,
++        BlendMode::Lighten,
++        BlendMode::LinearBurn,
++        BlendMode::LinearDodge,
++        BlendMode::Difference,
++        BlendMode::Exclusion,
++        BlendMode::Overlay,
++        BlendMode::HardLight,
++    ];
++    let mut dst_base = Vec::with_capacity(64);
++    let mut src = Vec::with_capacity(64);
++    for i in 0..64u32 {
++        let f = |k: u32| ((i.wrapping_mul(k).wrapping_add(17) % 256) as f32) / 255.0;
++        let ba = if i % 9 == 0 { 0.0 } else if i % 5 == 0 { 1.0 } else { f(19) };
++        let sa = if i % 7 == 0 { 0.0 } else if i % 4 == 0 { 1.0 } else { f(23) };
++        dst_base.push([f(3), f(7), f(11), ba]);
++        src.push([f(13), f(29), f(31), sa]);
++    }
++    for mode in modes {
++        for opacity in [0.0f32, 0.37, 1.0] {
++            let mut got = dst_base.clone();
++            assert!(crate::psblend::composite_blend_rgb_span(mode, &mut got, &src, opacity));
++            let expected: Vec<[f32; 4]> = dst_base
++                .iter()
++                .zip(&src)
++                .map(|(&b, &s)| if s[3] <= 0.0 { b } else { crate::psblend::composite(mode, b, s, opacity) })
++                .collect();
++            for (idx, (g, e)) in got.iter().zip(&expected).enumerate() {
++                for c in 0..4 {
++                    assert_eq!(g[c].to_bits(), e[c].to_bits(), "{mode:?} opacity={opacity} px={idx} ch={c}: got {g:?} vs {e:?}");
++                }
++            }
++        }
++    }
++}
++
++#[test]
++fn u8_adjustment_stack_and_flatten_to_surface_match_reference() {
++    use photocraft_doc::adjust::{CurvePoint, HueRange, LevelsChannel, ToneSpace};
++    let (w, h) = (300u32, 280u32);
++    let bounds = Rect::new(0, 0, w as i32, h as i32);
++    let mut bytes = vec![0u8; (w * h * 4) as usize];
++    for (i, px) in bytes.as_chunks_mut::<4>().0.iter_mut().enumerate() {
++        *px = [(i % 256) as u8, ((i * 7) % 256) as u8, ((i * 13) % 256) as u8, if i % 11 == 0 { 0 } else if i % 5 == 0 { 128 } else { 255 }];
++    }
++    let surf = Surface::from_interleaved(PixelFormat::RGBA8, bounds, &bytes);
++    let mut doc = Document::new("adj", Size::new(w, h), ColorMode::Rgb, SampleType::U8);
++    doc.layers = vec![
++        Layer::new("Photo", LayerContent::Raster(surf)),
++        Layer::new(
++            "Levels",
++            LayerContent::Adjustment(Adjustment::Levels {
++                master: LevelsChannel { in_black: 0.04, in_white: 0.92, gamma: 1.2, out_black: 0.02, out_white: 0.98 },
++                per_channel: [LevelsChannel::default(), LevelsChannel::default(), LevelsChannel::default()],
++                space: ToneSpace::Rgb,
++                black: LevelsChannel::default(),
++            }),
++        ),
++        Layer::new(
++            "Curves",
++            LayerContent::Adjustment(Adjustment::Curves {
++                master: vec![CurvePoint { input: 0.0, output: 0.0 }, CurvePoint { input: 0.5, output: 0.6 }, CurvePoint { input: 1.0, output: 1.0 }],
++                per_channel: [vec![], vec![], vec![]],
++                space: ToneSpace::Rgb,
++                black: vec![],
++                pencil: false,
++            }),
++        ),
++        Layer::new("BC", LayerContent::Adjustment(Adjustment::BrightnessContrast { brightness: 15.0, contrast: 20.0, legacy: false })),
++        Layer::new("Exp", LayerContent::Adjustment(Adjustment::Exposure { exposure: 0.3, offset: 0.02, gamma: 1.1 })),
++        Layer::new("Vib", LayerContent::Adjustment(Adjustment::Vibrance { vibrance: 30.0, saturation: 12.0, temperature: 0.0, tint: 0.0, use_legacy: true })),
++        Layer::new(
++            "HSL",
++            LayerContent::Adjustment(Adjustment::HueSaturation { hue: 10.0, saturation: 15.0, lightness: -5.0, colorize: false, ranges: HueRange::defaults() }),
++        ),
++    ]
++    .into();
++    // Compare in-place unmasked adjustment stack against a document with an all-reveal mask
++    // (which forces the general allocated-buffer + blend_back path).
++    let mut masked_doc = doc.clone();
++    let reveal_all = Surface::with_default(PixelFormat::GRAY8, &[1.0]);
++    for layer in masked_doc.layers.iter_mut().skip(1) {
++        layer.mask = Some(photocraft_doc::LayerMask { surface: reveal_all.clone(), ..photocraft_doc::LayerMask::reveal_all() });
++    }
++    let fast = render(&doc, bounds);
++    let general = render(&masked_doc, bounds);
++    assert_eq!(fast.px, general.px);
++
++    let flat = flatten_to_surface(&doc, PixelFormat::RGBA8, None);
++    let mut read_back = vec![[0.0f32; 4]; (w * h) as usize];
++    flat.read_rgba_into(bounds, &mut read_back);
++    for (i, (got, want)) in read_back.iter().zip(&fast.px).enumerate() {
++        if want[3] <= 0.0 {
++            assert_eq!(*got, [0.0; 4], "transparent pixel {i} not cleared");
++        } else {
++            for c in 0..4 {
++                assert!((got[c] - want[c]).abs() <= 1.0 / 255.0 + 1e-6, "flatten mismatch px {i} ch {c}: {got:?} vs {want:?}");
++            }
++        }
++    }
++}
+diff --git a/crates/io/src/flat.rs b/crates/io/src/flat.rs
+index d743c83930ee9d212e177a6ac72d69bebbc8aa8a..18f1840fb335f1b3779b5a14525bff529fdd2c79 100644
+--- a/crates/io/src/flat.rs
++++ b/crates/io/src/flat.rs
+@@ -1,5 +1,7 @@
+ //! Flat raster formats via `photocraft-codecs`.
+ 
++mod web_png;
++
+ use std::sync::Arc;
+ 
+ use photocraft_codecs::{self as codecs, ChannelLayout, Format, Image, SampleType as CSample};
+@@ -1557,6 +1559,14 @@ fn document_to_image_for_with_renderer(
+         warnings.push(NATIVE_COPY_CPU_NOTICE.into());
+     }
+     let (w, h) = (doc.size.width, doc.size.height);
++    // Keep FlatSource's metadata and flattening warning. A custom renderer still owns its
++    // bands, and translucent stacks still need the normal composite and alpha decision.
++    if renderer.is_none()
++        && src.native.is_none()
++        && let Some(rgb) = photocraft_compose::opaque_rgb8(doc, doc.bounds(), ctl).map_err(|_| IoError::Cancelled)?
++    {
++        return Ok(Image::from_raw(w, h, ChannelLayout::Rgb, CSample::U8, rgb)?.with_icc(src.icc.clone()).with_meta(src.meta()));
++    }
+     // The single layer's alpha is dropped up front when it is opaque. A composite is rendered
+     // with alpha, dropped afterwards, in place, when every pixel turned out opaque.
+     let alpha = src.native.is_none_or(|s| !opaque_surface(s, doc.bounds()));
+@@ -1782,7 +1792,7 @@ impl<'a> FlatSource<'a> {
+         };
+         let colors = self.layout(false).channels();
+         // Bands of quantised samples with alpha; the alpha is dropped here when not wanted.
+-        let mut emit = |rows: u32, parts: Vec<Vec<u8>>, translucent: bool| -> Result<(), IoError> {
++        let emit_parts = |sink: &mut dyn FnMut(u32, Vec<u8>, bool) -> Result<(), IoError>, rows: u32, parts: Vec<Vec<u8>>, translucent: bool| -> Result<(), IoError> {
+             // The CPU retry after a retryable GPU error composes through this sink with no
+             // renderer to poll `ctl` for it: check once per band, as `CpuRenderer` does.
+             ctl.check().map_err(|_| IoError::Cancelled)?;
+@@ -1811,7 +1821,7 @@ impl<'a> FlatSource<'a> {
+                     }
+                     out
+                 });
+-                emit(band.rect.height(), parts, translucent)
++                emit_parts(&mut sink, band.rect.height(), parts, translucent)
+             });
+             return rendered.unwrap_or_else(|| Err(IoError::Unsupported("the CMYK compositor can't mix this document on its inks".into())));
+         }
+@@ -1833,6 +1843,36 @@ impl<'a> FlatSource<'a> {
+             }
+             expected_y = rect.y1;
+             let translucent = px.iter().any(|p| p[3] < 1.0 || p[3].is_nan());
++            // Fast path for RGB8/RGBA8 flat exports: quantize straight into one buffer on all
++            // cores, omitting alpha directly when `!alpha` to skip both parts-concatenation and
++            // per-pixel `compact_alpha` memmoves.
++            if !cmyk && !gray && cs == CSample::U8 {
++                ctl.check().map_err(|_| IoError::Cancelled)?;
++                let stride = if alpha { 4 } else { 3 };
++                let mut data = vec![0u8; px.len() * stride];
++                let ranges = crate::pixels::bands(px.len());
++                let mut slots = Vec::with_capacity(ranges.len());
++                let mut rest = data.as_mut_slice();
++                for range in &ranges {
++                    let (part, tail) = rest.split_at_mut(range.len() * stride);
++                    slots.push((range.clone(), part));
++                    rest = tail;
++                }
++                let q = |v: f32| if v.is_nan() { 0u8 } else { (v.clamp(0.0, 1.0) * 255.0).round() as u8 };
++                crate::pixels::par_map(slots, |(range, dst)| {
++                    let src = px.get(range).unwrap_or_default();
++                    if alpha {
++                        for (p, out) in src.iter().zip(dst.as_chunks_mut::<4>().0.iter_mut()) {
++                            *out = [q(p[0]), q(p[1]), q(p[2]), q(p[3])];
++                        }
++                    } else {
++                        for (p, out) in src.iter().zip(dst.as_chunks_mut::<3>().0.iter_mut()) {
++                            *out = [q(p[0]), q(p[1]), q(p[2])];
++                        }
++                    }
++                });
++                return sink(rect.height(), data, translucent);
++            }
+             let parts = crate::pixels::par_map(crate::pixels::bands(px.len()), |range| {
+                 // A CMYK composite came through the document's CMYK profile: convert back through it.
+                 photocraft_color::convert::with_cmyk_space(space.as_ref(), || {
+@@ -1857,7 +1897,7 @@ impl<'a> FlatSource<'a> {
+                     out
+                 })
+             });
+-            emit(rect.height(), parts, translucent)
++            emit_parts(&mut sink, rect.height(), parts, translucent)
+         };
+ 
+         if let Some(r) = renderer {
+@@ -1907,14 +1947,23 @@ pub fn opaque_surface(s: &Surface, r: Rect) -> bool {
+     let alpha_ok = |px: &[u8]| photocraft_color::read_sample(px, fmt.sample, a) >= 1.0;
+     let mut default = vec![0u8; ch * bps];
+     photocraft_raster::encode_pixel(&fmt, &s.default_pixel(), &mut default);
++    let rgba8 = fmt == PixelFormat::RGBA8;
+     r.tiles().all(|tc| {
+         let tr = tc.rect().intersect(&r);
+         match s.tile(tc) {
+             None => alpha_ok(&default),
+-            Some(t) => (tr.y0..tr.y1).all(|y| {
+-                let row = ((y - tc.rect().y0) as usize * TILE_SIZE as usize + (tr.x0 - tc.rect().x0) as usize) * ch * bps;
+-                t.bytes()[row..row + tr.width() as usize * ch * bps].chunks_exact(ch * bps).all(alpha_ok)
+-            }),
++            Some(t) => {
++                let bytes = t.bytes();
++                let span = tr.width() as usize * ch * bps;
++                (tr.y0..tr.y1).all(|y| {
++                    let row = ((y - tc.rect().y0) as usize * TILE_SIZE as usize + (tr.x0 - tc.rect().x0) as usize) * ch * bps;
++                    if rgba8 {
++                        bytes[row..row + span].as_chunks::<4>().0.iter().all(|px| px[3] == 255)
++                    } else {
++                        bytes[row..row + span].chunks_exact(ch * bps).all(alpha_ok)
++                    }
++                })
++            }
+         }
+     })
+ }
+@@ -2461,6 +2510,12 @@ pub(crate) fn encode_image(img: &Image, format: Format, opts: &ExportOptions, mu
+         }
+         warnings.push(w.to_string());
+     }
++    if cfg!(target_arch = "wasm32")
++        && format == Format::Png
++        && let Some(bytes) = web_png::encode(img, &opts.encode)?
++    {
++        return Ok(ExportResult { bytes, warnings });
++    }
+     let bytes = codecs::encode(img, format, &opts.encode)?;
+     Ok(ExportResult { bytes, warnings })
+ }
+@@ -3007,6 +3062,19 @@ mod streamed_png_tests {
+         streamed
+     }
+ 
++    #[test]
++    fn opaque_raster_stack_exports_the_same_png_as_rendered_bands() {
++        let mut doc = Document::new("stack", Size::new(271, 263), ColorMode::Rgb, SampleType::U8);
++        doc.resolution_dpi = 144.0;
++        doc.metadata.text = vec![("Title".into(), "stack".into())];
++        let bottom = layer(&doc, &[(doc.bounds(), &[0.9, 0.2, 0.3, 1.0])]);
++        let top = layer(&doc, &[(doc.bounds(), &[0.2, 0.7, 0.8, 1.0]), (Rect::new(125, 4, 268, 260), &[1.0, 0.0, 0.5, 1.0])]);
++        doc.layers = vec![bottom, top].into();
++        same_as_whole(&doc, 31, &ExportOptions::default());
++        doc.layers[1].surface_mut().unwrap().write_pixel(270, 262, &[0.0, 0.0, 1.0, 0.25]);
++        same_as_whole(&doc, 31, &ExportOptions::default());
++    }
++
+     #[test]
+     fn a_composite_over_an_opaque_bottom_layer_streams_as_rgb() {
+         let mut doc = Document::new("composite", Size::new(300, 700), ColorMode::Rgb, SampleType::U8);
+diff --git a/crates/io/src/flat/web_png.rs b/crates/io/src/flat/web_png.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..ee2a2c2040c80338793388390ca7cbb624e3904c
+--- /dev/null
++++ b/crates/io/src/flat/web_png.rs
+@@ -0,0 +1,122 @@
++//! Large, vertically correlated RGB images on the single-threaded web exporter.
++//! Keep the default deflate effort but avoid evaluating all five predictors on every
++//! scanline when differences from the previous scanline are already small.
++
++use super::{CSample, ChannelLayout, Format, Image, IoError, codecs};
++use std::io::{self, Write};
++
++/// Sample both directions across the image. Bound the probe independently of image
++/// size. For noise, horizontal detail or a poor vertical predictor keep adaptive PNG.
++fn prefer_up(data: &[u8], stride: usize) -> bool {
++    if stride < 6 || stride > data.len() / 2 {
++        return false;
++    }
++    let delta = |a: u8, b: u8| u64::from((a.wrapping_sub(b) as i8).unsigned_abs());
++    let mut up = 0;
++    let mut left = 0;
++    let mut count = 0;
++    let step = data.len().div_ceil(65536) | 1;
++    for i in (stride..data.len()).step_by(step) {
++        if i % stride >= 3 {
++            up += delta(data[i], data[i - stride]);
++            left += delta(data[i], data[i - 3]);
++            count += 1;
++        }
++    }
++    count > 0 && up <= 8 * count && up <= 2 * left
++}
++
++/// Like the regular codec, make allocation of the final PNG fallible.
++#[derive(Default)]
++struct Output(Vec<u8>);
++
++impl Write for Output {
++    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
++        self.0.try_reserve(buf.len()).map_err(|_| io::Error::other("not enough memory for PNG output"))?;
++        self.0.extend_from_slice(buf);
++        Ok(buf.len())
++    }
++
++    fn flush(&mut self) -> io::Result<()> {
++        Ok(())
++    }
++}
++
++/// Called after the usual fidelity checks. The shared codec handles every other
++/// layout, metadata combination, compression preference and interlaced output.
++pub(super) fn encode(img: &Image, opts: &codecs::EncodeOptions) -> Result<Option<Vec<u8>>, IoError> {
++    let (w, h) = img.dimensions();
++    let meta = &img.meta;
++    if img.layout() != ChannelLayout::Rgb
++        || img.sample_type() != CSample::U8
++        || img.data().len() < 1 << 20
++        || opts.png_interlaced
++        || opts.png_compression != codecs::PngCompression::Default
++        || opts.png_stereo.is_some()
++        || img.cicp.is_some()
++        || meta.content_light_level.is_some()
++        || meta.exif.is_some()
++        || meta.xmp.is_some()
++        || !meta.text.is_empty()
++        || !prefer_up(img.data(), w as usize * 3)
++    {
++        return Ok(None);
++    }
++    let mut info = png::Info::with_size(w, h);
++    info.color_type = png::ColorType::Rgb;
++    info.bit_depth = png::BitDepth::Eight;
++    if opts.embed_icc {
++        info.icc_profile = img.icc.as_deref().map(std::borrow::Cow::Borrowed);
++    }
++    if opts.embed_metadata
++        && let Some((x, y)) = meta.dpi
++        && x > 0.0
++        && y > 0.0
++    {
++        let ppm = |dpi: f32| (dpi / 0.0254).round() as u32;
++        info.pixel_dims = Some(png::PixelDimensions { xppu: ppm(x), yppu: ppm(y), unit: png::Unit::Meter });
++    }
++    let error = |e: png::EncodingError| codecs::CodecError::Encode { format: Format::Png, message: e.to_string() };
++    let mut out = Output::default();
++    let mut encoder = png::Encoder::with_info(&mut out, info).map_err(error)?;
++    encoder.set_compression(png::Compression::Balanced);
++    encoder.set_filter(png::Filter::Up);
++    let mut writer = encoder.write_header().map_err(error)?;
++    writer.write_image_data(img.data()).map_err(error)?;
++    writer.finish().map_err(error)?;
++    Ok(Some(out.0))
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn up_prediction_preserves_pixels_profile_and_resolution() {
++        let (w, h) = (801, 509);
++        let pixels = (0..w * h)
++            .flat_map(|i| {
++                let x = i % w;
++                [x as u8, (x / 2 + i / w) as u8, (x * 23) as u8]
++            })
++            .collect();
++        let mut img = Image::from_raw(w, h, ChannelLayout::Rgb, CSample::U8, pixels).unwrap();
++        img.icc = Some(craft_cms::Builtin::Srgb.profile().to_bytes().to_vec());
++        img.meta.dpi = Some((144.0, 72.0));
++        for embed in [false, true] {
++            let opts = codecs::EncodeOptions { embed_icc: embed, embed_metadata: embed, ..Default::default() };
++            let bytes = encode(&img, &opts).unwrap().unwrap();
++            let reference = codecs::encode(&img, Format::Png, &opts).unwrap();
++            let got = codecs::decode(&bytes).unwrap();
++            let expected = codecs::decode(&reference).unwrap();
++            assert_eq!(got.layout(), expected.layout());
++            assert!(got.data() == img.data());
++            assert_eq!(got.icc, expected.icc);
++            assert_eq!(got.meta.dpi, expected.meta.dpi);
++        }
++        let interlaced = codecs::EncodeOptions { png_interlaced: true, ..Default::default() };
++        assert!(encode(&img, &interlaced).unwrap().is_none());
++        img.meta.exif = Some(vec![0; 8]);
++        assert!(encode(&img, &Default::default()).unwrap().is_none());
++    }
++}
+diff --git a/crates/io/src/pixels.rs b/crates/io/src/pixels.rs
+index 5a3a5c46e2e5420a0c79b2a4edef24626014f98c..15df4266be21c654c118c2786c4e01805726238a 100644
+--- a/crates/io/src/pixels.rs
++++ b/crates/io/src/pixels.rs
+@@ -120,6 +120,9 @@ pub fn deinterleave(bytes: &[u8], ch: usize, s: SampleType, invert: &[bool]) ->
+     let bps = s.bytes();
+     let n = bytes.len() / (ch * bps).max(1);
+     if s == SampleType::U8 {
++        if ch == 1 && !invert.first().copied().unwrap_or(false) {
++            return vec![bytes[..n].to_vec()];
++        }
+         // Fast path: one band of pixels per core, written straight into every plane.
+         let mut planes = vec![vec![0u8; n]; ch];
+         let bs = bands(n);
+@@ -132,8 +135,19 @@ pub fn deinterleave(bytes: &[u8], ch: usize, s: SampleType, invert: &[bool]) ->
+                 rest = tail;
+             }
+         }
++        let no_invert = (0..ch).all(|c| !invert.get(c).copied().unwrap_or(false));
+         par_map(bs.into_iter().zip(slots).collect(), |(band, mut outs)| {
+             let src = bytes.get(band.start * ch..band.end * ch).unwrap_or(&[]);
++            if ch == 4 && no_invert && outs.len() == 4 {
++                let [o0, o1, o2, o3] = outs.as_mut_slice() else { return };
++                for (i, &[r, g, b, a]) in src.as_chunks::<4>().0.iter().enumerate() {
++                    o0[i] = r;
++                    o1[i] = g;
++                    o2[i] = b;
++                    o3[i] = a;
++                }
++                return;
++            }
+             for (c, out) in outs.iter_mut().enumerate() {
+                 let px = src.chunks_exact(ch).filter_map(|p| p.get(c).copied());
+                 if invert.get(c).copied().unwrap_or(false) {
+@@ -437,6 +451,22 @@ mod tests {
+         encode_be(2.5, SampleType::F32, &mut f);
+         assert_eq!(decode_be(&f, 0, SampleType::F32), 2.5);
+     }
++
++    #[test]
++    fn deinterleave_u8_single_pass_matches_interleave_roundtrip() {
++        let n = 4099usize;
++        let bytes: Vec<u8> = (0..n * 4).map(|i| ((i * 37 + 11) % 256) as u8).collect();
++        let planes = deinterleave(&bytes, 4, SampleType::U8, &[false; 4]);
++        assert_eq!(planes.len(), 4);
++        for c in 0..4 {
++            assert_eq!(planes[c].len(), n);
++            for i in 0..n {
++                assert_eq!(planes[c][i], bytes[i * 4 + c]);
++            }
++        }
++        let gray: Vec<u8> = (0..n).map(|i| (i * 19) as u8).collect();
++        assert_eq!(deinterleave(&gray, 1, SampleType::U8, &[false]), vec![gray]);
++    }
+ }
+ 
+ #[cfg(test)]
+diff --git a/crates/io/src/psd_export.rs b/crates/io/src/psd_export.rs
+index efb027e457468843a3cd42762707fad7c538c2fc..e7a413ae4de60b36425cad7a1246805ca1f1f04b 100644
+--- a/crates/io/src/psd_export.rs
++++ b/crates/io/src/psd_export.rs
+@@ -173,10 +173,6 @@ fn psd_background(doc: &Document) -> Option<photocraft_doc::LayerId> {
+ /// as pixels instead.
+ const MAX_NESTING: u32 = 8;
+ 
+-fn h_of(r: photocraft_geom::Rect) -> usize {
+-    r.height() as usize
+-}
+-
+ fn psd_mode(m: ColorMode) -> PsdMode {
+     match m {
+         ColorMode::Grayscale => PsdMode::Grayscale,
+@@ -237,26 +233,56 @@ impl Ex<'_> {
+         if dense > banded::banded_from() {
+             return (to_psd_rect(r), self.banded_channels(&s, r), warnings);
+         }
+-        // The interleaved gather is the sequential pass for full-canvas layers, so it runs
+-        // in row bands on all cores and the band results concatenate in order.
+-        let row_len = r.width() as usize;
+-        let bands = crate::pixels::bands(h_of(r));
+-        let parts =
+-            crate::pixels::par_map(bands, |rows| s.to_interleaved(photocraft_geom::Rect::new(r.x0, r.y0 + rows.start as i32, r.x1, r.y0 + rows.end as i32)));
+-        let mut bytes = Vec::with_capacity(row_len * h_of(r) * s.format().bytes_per_pixel());
+-        for part in parts {
+-            bytes.extend_from_slice(&part);
+-            // Free gathered bands before allocating channel planes below; pooling them here
+-            // retains another layer-sized allocation throughout deinterleave.
+-        }
+-        if self.fmt.mode == ColorMode::Lab && self.fmt.sample == SampleType::U16 {
+-            crate::pixels::lab16_chroma(&mut bytes, self.cc + 1, false);
+-        }
+-        let mut invert = vec![self.cmyk; self.cc];
+-        invert.push(false);
+-        let planes = deinterleave(&bytes, self.cc + 1, self.fmt.sample, &invert);
+-        drop(bytes);
+         let (w, h) = (r.width() as usize, r.height() as usize);
++        let planes = if self.fmt == PixelFormat::RGBA8 && !self.cmyk {
++            // Fast path for RGBA8 layers: read and deinterleave each row band straight into
++            // the 4 planes in parallel, avoiding a full-layer 48+ MB interleaved copy.
++            let n = w * h;
++            let mut planes = vec![vec![0u8; n]; 4];
++            let bands = crate::pixels::bands(h);
++            let mut slots: Vec<Vec<&mut [u8]>> = bands.iter().map(|_| Vec::with_capacity(4)).collect();
++            for plane in &mut planes {
++                let mut rest = plane.as_mut_slice();
++                for (slot, rows) in slots.iter_mut().zip(&bands) {
++                    let Some((part, tail)) = rest.split_at_mut_checked(rows.len() * w) else { break };
++                    slot.push(part);
++                    rest = tail;
++                }
++            }
++            crate::pixels::par_map(bands.into_iter().zip(slots).collect(), |(rows, mut outs)| {
++                let sub = photocraft_geom::Rect::new(r.x0, r.y0 + rows.start as i32, r.x1, r.y0 + rows.end as i32);
++                let mut rgba = vec![[0u8; 4]; rows.len() * w];
++                s.read_rgba8_into(sub, &mut rgba);
++                let [o0, o1, o2, o3] = outs.as_mut_slice() else { return };
++                for (i, &[cr, cg, cb, ca]) in rgba.iter().enumerate() {
++                    o0[i] = cr;
++                    o1[i] = cg;
++                    o2[i] = cb;
++                    o3[i] = ca;
++                }
++            });
++            planes
++        } else {
++            // The interleaved gather is the sequential pass for full-canvas layers, so it runs
++            // in row bands on all cores and the band results concatenate in order.
++            let bands = crate::pixels::bands(h);
++            let parts =
++                crate::pixels::par_map(bands, |rows| s.to_interleaved(photocraft_geom::Rect::new(r.x0, r.y0 + rows.start as i32, r.x1, r.y0 + rows.end as i32)));
++            let mut bytes = Vec::with_capacity(w * h * s.format().bytes_per_pixel());
++            for part in parts {
++                bytes.extend_from_slice(&part);
++                // Free gathered bands before allocating channel planes below; pooling them here
++                // retains another layer-sized allocation throughout deinterleave.
++            }
++            if self.fmt.mode == ColorMode::Lab && self.fmt.sample == SampleType::U16 {
++                crate::pixels::lab16_chroma(&mut bytes, self.cc + 1, false);
++            }
++            let mut invert = vec![self.cmyk; self.cc];
++            invert.push(false);
++            let planes = deinterleave(&bytes, self.cc + 1, self.fmt.sample, &invert);
++            drop(bytes);
++            planes
++        };
+         // Alpha (-1) first, then the colour channels; each compressed on its own thread.
+         let order: Vec<(i16, &Vec<u8>)> =
+             std::iter::once((-1, &planes[self.cc])).chain(planes.iter().take(self.cc).enumerate().map(|(c, p)| (c as i16, p))).collect();
+diff --git a/crates/io/src/psd_export/merged.rs b/crates/io/src/psd_export/merged.rs
+index c70965dda9af21dc110523637804d4d4e2dc1836..8236ba4d1bddbdf9af7bdf09845126508086f904 100644
+--- a/crates/io/src/psd_export/merged.rs
++++ b/crates/io/src/psd_export/merged.rs
+@@ -54,8 +54,33 @@ fn merged_planes_in_bands(doc: &Document, fmt: &PixelFormat, cmyk: bool, matte:
+         }
+         // Converted and encoded on all cores. The composite came through the document's CMYK
+         // profile: convert back through it too.
++        let rgba8_fast = fmt.mode == ColorMode::Rgb && sample == SampleType::U8 && cc == 3 && !cmyk && !lab16;
+         let flags = crate::pixels::par_map(ranges.into_iter().zip(slots).collect(), |(range, mut out)| {
+             let px = band.px.get(range).unwrap_or(&[]);
++            if rgba8_fast && out.len() == 4 {
++                let [o0, o1, o2, o3] = out.as_mut_slice() else { return (false, false) };
++                let (mut ha, mut tr) = (false, false);
++                for (i, p) in px.iter().enumerate() {
++                    let a = p[3];
++                    ha |= q255(a) < 255;
++                    tr |= a < 1.0;
++                    if matte && a < 1.0 {
++                        let r = crate::pixels::matte(p[0], a, 1.0);
++                        let g = crate::pixels::matte(p[1], a, 1.0);
++                        let b = crate::pixels::matte(p[2], a, 1.0);
++                        o0[i] = (r.clamp(0.0, 1.0) * 255.0 + 0.5) as u8;
++                        o1[i] = (g.clamp(0.0, 1.0) * 255.0 + 0.5) as u8;
++                        o2[i] = (b.clamp(0.0, 1.0) * 255.0 + 0.5) as u8;
++                        o3[i] = (a.clamp(0.0, 1.0) * 255.0 + 0.5) as u8;
++                    } else {
++                        o0[i] = (p[0].clamp(0.0, 1.0) * 255.0 + 0.5) as u8;
++                        o1[i] = (p[1].clamp(0.0, 1.0) * 255.0 + 0.5) as u8;
++                        o2[i] = (p[2].clamp(0.0, 1.0) * 255.0 + 0.5) as u8;
++                        o3[i] = (a.clamp(0.0, 1.0) * 255.0 + 0.5) as u8;
++                    }
++                }
++                return (ha, tr);
++            }
+             let k = Encode { fmt, cc, matte, cmyk, lab16, white: &white };
+             photocraft_color::convert::with_cmyk_space(space.as_ref(), || match sample {
+                 SampleType::U8 => k.run(
+diff --git a/crates/io/src/psd_import.rs b/crates/io/src/psd_import.rs
+index 16b9c5aefb667f8eea5483596e60f30eda1fbe09..a1151a543c929c3097468de743b2482862409d91 100644
+--- a/crates/io/src/psd_import.rs
++++ b/crates/io/src/psd_import.rs
+@@ -86,6 +86,75 @@ pub(crate) struct Ctx<'a> {
+     pub total: usize,
+ }
+ 
++/// Decode complete RGB8 planes straight into the tile spans. Short planes, missing colours
++/// and other formats stay on the general interleaver with its per-channel fill rules.
++fn write_rgb_band(surf: &mut Surface, rect: Rect, planes: &[Option<&[u8]>]) -> Option<Result<(), photocraft_raster::AllocationError>> {
++    let [Some(red), Some(green), Some(blue), alpha] = planes else { return None };
++    let width = rect.width() as usize;
++    let n = width.checked_mul(rect.height() as usize)?;
++    if surf.format() != PixelFormat::RGBA8
++        || n.checked_mul(4)? as u64 > craft_psd::compression::MAX_DECODED_BYTES
++        || [red.len(), green.len(), blue.len()].iter().any(|&len| len != n)
++        || alpha.is_some_and(|a| a.len() != n)
++    {
++        return None;
++    }
++    let fill = |start: usize, dst: &mut [u8]| {
++        let dst = dst.as_chunks_mut::<4>().0;
++        let range = start..start + dst.len();
++        let (r, g, b) = (&red[range.clone()], &green[range.clone()], &blue[range.clone()]);
++        if let Some(a) = alpha {
++            let a = &a[range];
++            for (i, p) in dst.iter_mut().enumerate() {
++                *p = [r[i], g[i], b[i], a[i]];
++            }
++        } else {
++            for (i, p) in dst.iter_mut().enumerate() {
++                *p = [r[i], g[i], b[i], 255];
++            }
++        }
++    };
++
++    // Pack a small dictionary only when most rows repeat. A photo can
++    // abandon the probe as soon as a quarter of the rows are distinct.
++    let h = rect.height() as usize;
++    if width >= 256 && (32..=2048).contains(&h) {
++        let rows = (0..h).map(|y| {
++            let r = y * width..(y + 1) * width;
++            [&red[r.clone()], &green[r.clone()], &blue[r.clone()], alpha.map_or(&[][..], |a| &a[r])]
++        });
++        let stride = width * 4;
++        let limit = (h / 4).min((8 << 20) / stride);
++        let mut offsets = Vec::with_capacity(h);
++        let mut unique = Vec::new();
++        for (y, id) in photocraft_raster::matching_rows(rows).enumerate() {
++            if id < y {
++                offsets.push(offsets[id]);
++            } else if unique.len() < limit {
++                offsets.push(unique.len() * stride);
++                unique.push(y);
++            } else {
++                break;
++            }
++        }
++        if offsets.len() == h
++            && let Ok(mut packed) = crate::flat::try_buffer(unique.len(), stride)
++        {
++            packed.resize(unique.len() * stride, 0);
++            for (y, dst) in unique.into_iter().zip(packed.chunks_exact_mut(stride)) {
++                fill(y * width, dst);
++            }
++            return Some(surf.try_write_rows_with(rect, |y, x, dst| {
++                let start = offsets[(y - rect.y0) as usize] + (x - rect.x0) as usize * 4;
++                dst.copy_from_slice(&packed[start..start + dst.len()]);
++            }));
++        }
++    }
++    Some(surf.try_write_rows_with(rect, |y, x, dst| {
++        fill((y - rect.y0) as usize * width + (x - rect.x0) as usize, dst);
++    }))
++}
++
+ /// Bytes of interleaved pixels a band decoded into tiles at once aims at: whole layers up to this
+ /// size decode in one band, larger ones in bands of whole tile rows.
+ const BAND_BYTES: usize = 32 << 20;
+@@ -301,8 +370,25 @@ impl Ctx<'_> {
+         invert.push(false);
+         let mut surf = Surface::new(self.fmt);
+         for (b0, b1) in band_rows(r.top, h, w * (self.cc + 1) * s.bytes()) {
+-            let planes: Vec<Option<craft_psd::Result<Vec<u8>>>> =
+-                crate::pixels::par_map(decoders.iter().collect(), |d| d.as_ref().and_then(|d| d.as_ref().ok()).map(|d| d.rows(b0, b1)));
++            // The row decoder has already validated the plane layout and total raw length.
++            // Borrow in-memory raw bands with the same range and size limits as rows().
++            // Compressed and source-backed channels still go through the decoder.
++            let planes = crate::pixels::par_map(ids.iter().zip(&decoders).collect(), |(&id, d)| {
++                let decoder = d.as_ref()?.as_ref().ok()?;
++                if let Some(ch) = rec.channel(id)
++                    && ch.compression == Some(craft_psd::Compression::Raw)
++                    && ch.stored.is_none()
++                    && b0 <= b1
++                    && b1 <= decoder.height()
++                    && let Some(start) = b0.checked_mul(decoder.row_bytes())
++                    && let Some(end) = b1.checked_mul(decoder.row_bytes())
++                    && (end - start) as u64 <= craft_psd::compression::MAX_DECODED_BYTES
++                    && let Some(bytes) = ch.data.get(start..end)
++                {
++                    return Some(Ok(std::borrow::Cow::Borrowed(bytes)));
++                }
++                Some(decoder.rows(b0, b1).map(std::borrow::Cow::Owned))
++            });
+             let mut refs: Vec<Option<&[u8]>> = Vec::with_capacity(planes.len());
+             for (&id, p) in ids.iter().zip(&planes) {
+                 match p {
+@@ -314,6 +400,16 @@ impl Ctx<'_> {
+                     None => refs.push(None),
+                 }
+             }
++            let band = Rect::new(r.left, r.top + b0 as i32, r.right, r.top + b1 as i32);
++            if !self.cmyk
++                && let Some(result) = write_rgb_band(&mut surf, band, &refs)
++            {
++                if let Err(error) = result {
++                    self.allocation_failed(format!("layer \"{name}\": {error}"));
++                    return Surface::new(self.fmt);
++                }
++                continue;
++            }
+             let mut bytes = match try_interleave(&refs, &fill, w * (b1 - b0), s, &invert) {
+                 Ok(bytes) => bytes,
+                 Err(error) => {
+@@ -324,7 +420,7 @@ impl Ctx<'_> {
+             if self.fmt.mode == ColorMode::Lab && s == SampleType::U16 {
+                 crate::pixels::lab16_chroma(&mut bytes, self.cc + 1, true);
+             }
+-            if let Err(error) = surf.try_write_interleaved(Rect::new(r.left, r.top + b0 as i32, r.right, r.top + b1 as i32), &bytes) {
++            if let Err(error) = surf.try_write_interleaved(band, &bytes) {
+                 self.allocation_failed(format!("layer \"{name}\": {error}"));
+                 return Surface::new(self.fmt);
+             }
+diff --git a/crates/io/src/psd_import/tests.rs b/crates/io/src/psd_import/tests.rs
+index 10e52ffc32e985e38c4f0d958f62999f2d4aab45..6ced22c952545a240ae6d8e0aa3d081f8f318fc6 100644
+--- a/crates/io/src/psd_import/tests.rs
++++ b/crates/io/src/psd_import/tests.rs
+@@ -759,3 +759,37 @@ fn white_filter_mask_keeps_unfiltered_budget_for_the_next_placed_item() {
+         }
+     }
+ }
++
++#[test]
++fn rgb_bands_match_interleaving_across_offset_tiles() {
++    let rect = Rect::new(-13, -3, 287, 263);
++    let n = rect.width() as usize * rect.height() as usize;
++    let data: Vec<u8> = (0..4 * n).map(|i| ((i * 53 + i / 37) % 251) as u8).collect();
++    let fill = [vec![0], vec![0], vec![0], vec![255]];
++    for alpha in [None, Some(&data[3 * n..])] {
++        let planes = [Some(&data[..n]), Some(&data[n..2 * n]), Some(&data[2 * n..3 * n]), alpha];
++        let expected = try_interleave(&planes, &fill, n, SampleType::U8, &[false; 4]).unwrap();
++        let mut surf = Surface::new(PixelFormat::RGBA8);
++        write_rgb_band(&mut surf, rect, &planes).unwrap().unwrap();
++        assert_eq!(surf.to_interleaved(rect), expected);
++        let mut short = planes;
++        short[1] = Some(&data[..n - 1]);
++        assert!(write_rgb_band(&mut surf, rect, &short).is_none());
++    }
++}
++
++#[test]
++fn repeated_plane_rows_keep_independent_colour_and_alpha_changes() {
++    let rect = Rect::new(-21, 11, 280, 201);
++    let w = rect.width() as usize;
++    let n = w * rect.height() as usize;
++    let mut planes: [Vec<u8>; 4] = std::array::from_fn(|c| (0..n).map(|i| (i % w + i / w % (c + 1)) as u8).collect());
++    for (c, plane) in planes.iter_mut().enumerate() {
++        plane[(40 + c) * w - 1] ^= 255;
++    }
++    let refs = planes.each_ref().map(|plane| Some(plane.as_slice()));
++    let expected = try_interleave(&refs, &[vec![0], vec![0], vec![0], vec![255]], n, SampleType::U8, &[false; 4]).unwrap();
++    let mut surf = Surface::new(PixelFormat::RGBA8);
++    write_rgb_band(&mut surf, rect, &refs).unwrap().unwrap();
++    assert!(surf.to_interleaved(rect) == expected);
++}
+diff --git a/crates/paint/src/brush_tests.rs b/crates/paint/src/brush_tests.rs
+index d6b450330bb43bf7840d4427e58b33e430c53c8d..3e8fd8ad2b06d46468ecfc99f505f9c48f6bef8a 100644
+--- a/crates/paint/src/brush_tests.rs
++++ b/crates/paint/src/brush_tests.rs
+@@ -1913,6 +1913,33 @@ fn dithering_never_moves_an_exact_colour_or_an_untouched_pixel() {
+     assert_eq!(s.rgba(50, 5), [1.0, 1.0, 1.0, 1.0], "far from the stroke: untouched");
+ }
+ 
++#[test]
++fn rgba8_preview_matches_the_general_composite_on_sparse_and_translucent_tiles() {
++    // A full selection forces the general path without changing coverage. Cross the origin
++    // and partial tile boundaries, including hidden colour under zero alpha.
++    let fmt = PixelFormat::RGBA8;
++    let full = Surface::with_default(PixelFormat::GRAY8, &[1.0]);
++    let mut pre = Surface::with_default(fmt, &[0.8, 0.2, 0.5, 0.0]);
++    pre.fill_rect(Rect::new(-103, -28, 91, 173), &[0.3, 0.7, 0.2, 0.43]);
++    pre.fill_rect(Rect::new(91, -60, 350, 60), &[0.1, 0.6, 0.9, 1.0]);
++    for (alpha, aliased) in [(1.0, false), (0.57, false), (1.0, true)] {
++        let b = BrushSettings { size: 263.0, hardness: 0.0, flow: 0.41, opacity: 0.72, color: [0.9, 0.33, 0.1, alpha], aliased, ..brush() };
++        let mut live = StrokeRenderer::new(&b, Some(fmt), 1.0);
++        let mut general = live.clone();
++        let (mut a, mut b) = (pre.clone(), pre.clone());
++        let mut tail = Rect::EMPTY;
++        for p in line(-82.5, 219.25, 37.5) {
++            live.push(&[p]);
++            general.push(&[p]);
++            let step = live.composite_live(tail, &pre, &mut a, None, false);
++            assert_eq!(step, general.composite_live(tail, &pre, &mut b, Some(&full), false));
++            assert!(a == b, "preview differs at alpha {alpha}, aliased {aliased}");
++            tail = step.1;
++        }
++        assert!(a != pre);
++    }
++}
++
+ #[test]
+ fn an_aliased_stroke_at_partial_opacity_is_one_flat_colour() {
+     // 30% of red 219/41/61 over white lands between 8-bit levels (244.2, 190.7, 196.8); dithering
+diff --git a/crates/paint/src/render.rs b/crates/paint/src/render.rs
+index 41064e073854088ac3075ce87c5f837840d722cb..75ae2eb041e32f1a629ddb591e66d6c1d06ccae7 100644
+--- a/crates/paint/src/render.rs
++++ b/crates/paint/src/render.rs
+@@ -1014,6 +1014,21 @@ impl DabValues<'_> {
+     #[inline(always)]
+     fn tile(self, tr: Rect, (tx, ty): (i32, i32), tile: &mut CovTile) {
+         let DabValues { vals, rect, w, ceil, color, depth, nc } = self;
++        // Without colour or wet depth each row is just two contiguous coverage spans.
++        if color.is_none() && depth.is_none() {
++            let span = tr.width() as usize;
++            for y in tr.y0..tr.y1 {
++                let from = (y - rect.y0) as usize * w + (tr.x0 - rect.x0) as usize;
++                let to = ((y - ty * COV_TILE) * COV_TILE + (tr.x0 - tx * COV_TILE)) as usize;
++                for (c, &v) in tile.cov[to..to + span].iter_mut().zip(&vals[from..from + span]) {
++                    let next = *c + v * (ceil - *c);
++                    if ceil > *c && !(v <= 0.0 || next <= *c) {
++                        *c = next;
++                    }
++                }
++            }
++            return;
++        }
+         for y in tr.y0..tr.y1 {
+             let row = (y - rect.y0) as usize * w;
+             let trow = ((y - ty * COV_TILE) * COV_TILE) as usize;
+@@ -1621,6 +1636,16 @@ impl StrokeRenderer {
+         // gradient to band and are not dithered: a Pencil line at partial opacity is one flat
+         // colour, as in Photoshop, not grain that a tolerance-0 Magic Wand or Paint Bucket trips on.
+         let dither = fmt.sample == SampleType::U8 && !b.aliased;
++        // With no stroke masks, coverage already includes all tip effects. Keep the native
++        // blend and dither, let the compiler see the fixed channel count across a row, and
++        // encode the RGBA8 tile on the worker so the commit only copies bytes.
++        let simple = fmt == PixelFormat::RGBA8
++            && pre.format() == fmt
++            && b.mode == BlendMode::Normal
++            && selection.is_none()
++            && self.dual.is_none()
++            && (self.ctx.texture.is_none() || b.texture.each_tip)
++            && !(lock_transparency || b.erase || b.behind || b.wet_edges || self.per_dab_color);
+         let mut dmg = Rect::EMPTY;
+         // Each tile composites into a buffer of its own (a large stroke's tiles in parallel, to
+         // the same pixels); the writes to the target go one by one, in order. Batches keep the
+@@ -1630,15 +1655,46 @@ impl StrokeRenderer {
+         // The document's CMYK profile is active per thread: the workers enter the caller's, or a
+         // blend mode other than Normal would convert their tiles through the built-in coated CMYK.
+         let cmyk = photocraft_color::convert::active_cmyk_space();
++        type CompositeItem = ((i32, i32), Rect, Vec<f32>, Vec<u8>);
+         for batch in keys.chunks(BATCH) {
+-            let mut items: Vec<((i32, i32), Rect, Vec<f32>)> = batch.iter().map(|&key| (key, Rect::EMPTY, pool.pop().unwrap_or_default())).collect();
+-            let composite_tile = |(key, done, region): &mut ((i32, i32), Rect, Vec<f32>)| {
++            let mut items: Vec<CompositeItem> =
++                batch.iter().map(|&key| (key, Rect::EMPTY, pool.pop().unwrap_or_default(), Vec::new())).collect();
++            let composite_tile = |(key, done, region, encoded): &mut CompositeItem| {
+                 let (tx, ty) = *key;
+                 let Some(tile) = self.cov.tiles.get(&tile_key((tx, ty))) else { return };
+                 let tr = Rect::new(tx * COV_TILE, ty * COV_TILE, (tx + 1) * COV_TILE, (ty + 1) * COV_TILE).intersect(&bounds);
+                 if tr.is_empty() {
+                     return;
+                 }
++                if simple {
++                    let w = tr.width() as usize;
++                    let h = tr.height() as usize;
++                    encoded.resize(w * h * 4, 0);
++                    pre.read_rgba8_into(tr, encoded.as_chunks_mut::<4>().0);
++                    let src4 = [src[0], src[1], src[2], src[3]];
++                    for (out_row, y) in encoded.chunks_exact_mut(w * 4).zip(tr.y0..) {
++                        let start = ((y - ty * COV_TILE) * COV_TILE + (tr.x0 - tx * COV_TILE)) as usize;
++                        for ((p_out, &c), x) in out_row.as_chunks_mut::<4>().0.iter_mut().zip(&tile.cov[start..]).zip(tr.x0..) {
++                            let k = (c * opacity).min(1.0);
++                            if c <= 0.0 || k <= 0.0 {
++                                continue;
++                            }
++                            let mut px = [p_out[0] as f32 / 255.0, p_out[1] as f32 / 255.0, p_out[2] as f32 / 255.0, p_out[3] as f32 / 255.0];
++                            over_native(&PixelFormat::RGBA8, &mut px, &src4, k, false);
++                            if dither {
++                                dither8(&mut px, x, y);
++                            }
++                            *p_out = [
++                                (px[0].clamp(0.0, 1.0) * 255.0 + 0.5) as u8,
++                                (px[1].clamp(0.0, 1.0) * 255.0 + 0.5) as u8,
++                                (px[2].clamp(0.0, 1.0) * 255.0 + 0.5) as u8,
++                                (px[3].clamp(0.0, 1.0) * 255.0 + 0.5) as u8,
++                            ];
++                        }
++                    }
++                    *done = tr;
++                    return;
++                }
+                 pre.read_region_into(tr, region);
+                 let sel = selection.map(|s| (s.channels(), s.read_region(tr)));
+                 // The Dual Brush's coverage lies on the same tile grid: one lookup per tile, not
+@@ -1730,9 +1786,13 @@ impl StrokeRenderer {
+             for_each_item(&mut items, batch.len() * (COV_TILE * COV_TILE) as usize, |item| {
+                 photocraft_color::convert::with_cmyk_space(cmyk.as_ref(), || composite_tile(item))
+             });
+-            for (_, tr, region) in items {
++            for (_, tr, region, encoded) in items {
+                 if !tr.is_empty() {
+-                    target.write_region(tr, &region);
++                    if simple {
++                        target.write_interleaved(tr, &encoded);
++                    } else {
++                        target.write_region(tr, &region);
++                    }
+                     dmg = dmg.union(&tr);
+                 }
+                 pool.push(region);
+diff --git a/crates/raster/src/lib.rs b/crates/raster/src/lib.rs
+index eab52f23c078dcb1b9f30e803302cca915bc729f..dd331d0da89f187366620a0ce37a0ae28a0eacc8 100644
+--- a/crates/raster/src/lib.rs
++++ b/crates/raster/src/lib.rs
+@@ -22,6 +22,35 @@ use std::sync::{Arc, RwLockReadGuard, RwLockWriteGuard};
+ use photocraft_color::{ColorMode, PixelFormat, SampleType, read_sample, read_samples, write_sample};
+ use photocraft_geom::{Rect, TILE_SIZE, TileCoord};
+ 
++/// For each scanline (or group of scanlines) across N planes, return a byte-identical
++/// earlier one if found, otherwise its own index. Only retain candidates for this
++/// band. Sampling finds candidates cheaply even for wide images. It is never
++/// evidence of a match without comparing the complete rows, including alpha.
++pub fn matching_rows<'a, const N: usize>(rows: impl Iterator<Item = [&'a [u8]; N]>) -> impl Iterator<Item = usize> {
++    let mut seen = std::collections::HashMap::new();
++    rows.enumerate().map(move |(i, row)| {
++        // Read several pixels away from the edges. Padding and flat borders
++        // otherwise make unrelated scanlines contend for the same entry.
++        let key = row.map(|plane| {
++            std::array::from_fn::<[u8; 4], 4, _>(|k| {
++                let at = plane.len() / 7 * (k + 1);
++                plane.get(at..at + 4).and_then(|p| p.try_into().ok()).unwrap_or_default()
++            })
++        });
++        // Bound full comparisons even if many distinct rows share the key.
++        let candidates = seen.entry(key).or_insert_with(Vec::new);
++        for &(index, bytes) in candidates.iter() {
++            if bytes == row {
++                return index;
++            }
++        }
++        if candidates.len() < 8 {
++            candidates.push((i, row));
++        }
++        i
++    })
++}
++
+ /// The bytes a surface in `fmt` keeps for pixels written over `rect`: every tile the rect
+ /// touches, whole. Importers admit decoded pixels by their logical size; a narrow or scattered
+ /// rect stores up to `TILE_SIZE` times more, so admission charges this instead.
+@@ -578,20 +607,31 @@ where
+     tiles.iter_mut().try_for_each(|slot| fill_tile(slot, r, format, default_pixel, fill, check))
+ }
+ 
++/// Exact `i as f32 / 255.0` lookup table for every 8-bit level.
++const U8_TO_F32: [f32; 256] = {
++    let mut t = [0.0f32; 256];
++    let mut i = 0;
++    while i < 256 {
++        t[i] = i as f32 / 255.0;
++        i += 1;
++    }
++    t
++};
++
+ fn decode_tile_row_rgba(fmt: &PixelFormat, t: &[u8], base: usize, dst: &mut [[f32; 4]], row: &mut Vec<f32>) {
+     let n = fmt.channels();
+     match (fmt.mode, fmt.sample, fmt.alpha) {
+         (ColorMode::Rgb, SampleType::U8, true) => {
+             let src = &t[base..base + dst.len() * 4];
+             for (d, s) in dst.iter_mut().zip(src.as_chunks::<4>().0) {
+-                *d = [s[0] as f32 / 255.0, s[1] as f32 / 255.0, s[2] as f32 / 255.0, s[3] as f32 / 255.0];
++                *d = [U8_TO_F32[s[0] as usize], U8_TO_F32[s[1] as usize], U8_TO_F32[s[2] as usize], U8_TO_F32[s[3] as usize]];
+             }
+         }
+         (ColorMode::Grayscale, SampleType::U8, true) => {
+             let src = &t[base..base + dst.len() * 2];
+             for (d, s) in dst.iter_mut().zip(src.as_chunks::<2>().0) {
+-                let g = s[0] as f32 / 255.0;
+-                *d = [g, g, g, s[1] as f32 / 255.0];
++                let g = U8_TO_F32[s[0] as usize];
++                *d = [g, g, g, U8_TO_F32[s[1] as usize]];
+             }
+         }
+         (ColorMode::Rgb, SampleType::U16, true) => {
+@@ -724,31 +764,58 @@ impl Surface {
+         let mut out = Vec::new();
+         out.try_reserve_exact(len).map_err(|_| AllocationError::NotEnoughMemory { bytes: len })?;
+         out.resize(len, 0);
++        if r.is_empty() {
++            return Ok(out);
++        }
+         let w = r.width() as usize;
+         let zero_default = self.default_pixel.iter().all(|&b| b == 0);
+-        for tc in r.tiles() {
+-            let tile = self.tiles.get(&tc);
+-            // Missing tiles already match the zero-filled output.
+-            if tile.is_none() && zero_default {
+-                continue;
+-            }
+-            let tr = tc.rect().intersect(&r);
+-            let span = tr.width() as usize * bpp;
+-            for y in tr.y0..tr.y1 {
+-                let dst = (((y - r.y0) as usize) * w + (tr.x0 - r.x0) as usize) * bpp;
++        let fill_band = |band: Rect, dst_band: &mut [u8]| -> Result<(), AllocationError> {
++            for tc in band.tiles() {
++                let tile = self.tiles.get(&tc);
++                if tile.is_none() && zero_default {
++                    continue;
++                }
++                let tr = tc.rect().intersect(&band);
++                let span = tr.width() as usize * bpp;
+                 match tile {
+                     Some(t) => {
+-                        let src = (((y - tc.ty * TILE_SIZE) as usize) * TILE_SIZE as usize + (tr.x0 - tc.tx * TILE_SIZE) as usize) * bpp;
+-                        out[dst..dst + span].copy_from_slice(&t.try_bytes().map_err(AllocationError::ScratchRead)?[src..src + span]);
++                        let bytes = t.try_bytes().map_err(AllocationError::ScratchRead)?;
++                        for y in tr.y0..tr.y1 {
++                            let dst = (((y - band.y0) as usize) * w + (tr.x0 - r.x0) as usize) * bpp;
++                            let src = (((y - tc.ty * TILE_SIZE) as usize) * TILE_SIZE as usize + (tr.x0 - tc.tx * TILE_SIZE) as usize) * bpp;
++                            dst_band[dst..dst + span].copy_from_slice(&bytes[src..src + span]);
++                        }
+                     }
+                     None => {
+-                        for px in out[dst..dst + span].chunks_exact_mut(bpp) {
+-                            px.copy_from_slice(&self.default_pixel);
++                        for y in tr.y0..tr.y1 {
++                            let dst = (((y - band.y0) as usize) * w + (tr.x0 - r.x0) as usize) * bpp;
++                            for px in dst_band[dst..dst + span].chunks_exact_mut(bpp) {
++                                px.copy_from_slice(&self.default_pixel);
++                            }
+                         }
+                     }
+                 }
+             }
++            Ok(())
++        };
++        #[cfg(not(target_arch = "wasm32"))]
++        if r.height() > TILE_SIZE as u32 && rayon::current_thread_index().is_none() {
++            use rayon::prelude::*;
++            let mut bands = Vec::new();
++            let mut rest = out.as_mut_slice();
++            let mut y = r.y0;
++            while y < r.y1 {
++                let y1 = ((y.div_euclid(TILE_SIZE) + 1) * TILE_SIZE).min(r.y1);
++                let take = (y1 - y) as usize * w * bpp;
++                let (part, tail) = rest.split_at_mut(take);
++                bands.push((Rect::new(r.x0, y, r.x1, y1), part));
++                rest = tail;
++                y = y1;
++            }
++            bands.into_par_iter().try_for_each(|(band, part)| fill_band(band, part))?;
++            return Ok(out);
+         }
++        fill_band(r, &mut out)?;
+         Ok(out)
+     }
+ 
+@@ -1192,27 +1259,53 @@ impl Surface {
+     pub fn read_rgba_into(&self, r: Rect, out: &mut [[f32; 4]]) {
+         let w = r.width() as usize;
+         debug_assert_eq!(out.len(), w * r.height() as usize);
++        if r.is_empty() {
++            return;
++        }
+         let fmt = self.format;
+         let n = fmt.channels();
+         let mut stack = [0.0; 8];
+         let mut heap = Vec::new();
+         let dp = to_rgba(&fmt, self.default_samples(&mut stack, &mut heap));
+-        let mut row = Vec::new();
+-        for tc in r.tiles() {
+-            let tr = tc.rect().intersect(&r);
+-            let guard = self.tiles.get(&tc).map(|t| t.bytes());
+-            let tile = guard.as_deref();
+-            for y in tr.y0..tr.y1 {
+-                let o = ((y - r.y0) as usize) * w + (tr.x0 - r.x0) as usize;
+-                let dst = &mut out[o..o + tr.width() as usize];
+-                let Some(t) = tile else {
+-                    dst.fill(dp);
+-                    continue;
+-                };
+-                let base = (((y - tc.ty * TILE_SIZE) as usize) * TILE_SIZE as usize + (tr.x0 - tc.tx * TILE_SIZE) as usize) * n;
+-                decode_tile_row_rgba(&fmt, t, base, dst, &mut row);
++        let fill_band = |band: Rect, dst_band: &mut [[f32; 4]]| {
++            let mut row = Vec::new();
++            for tc in band.tiles() {
++                let tr = tc.rect().intersect(&band);
++                let guard = self.tiles.get(&tc).map(|t| t.bytes());
++                let tile = guard.as_deref();
++                for y in tr.y0..tr.y1 {
++                    let o = ((y - band.y0) as usize) * w + (tr.x0 - r.x0) as usize;
++                    let dst = &mut dst_band[o..o + tr.width() as usize];
++                    let Some(t) = tile else {
++                        dst.fill(dp);
++                        continue;
++                    };
++                    let base = (((y - tc.ty * TILE_SIZE) as usize) * TILE_SIZE as usize + (tr.x0 - tc.tx * TILE_SIZE) as usize) * n;
++                    decode_tile_row_rgba(&fmt, t, base, dst, &mut row);
++                }
+             }
++        };
++        #[cfg(not(target_arch = "wasm32"))]
++        if r.height() > TILE_SIZE as u32 && rayon::current_thread_index().is_none() {
++            use rayon::prelude::*;
++            let cmyk = photocraft_color::convert::active_cmyk_space();
++            let mut bands = Vec::new();
++            let mut rest = out;
++            let mut y = r.y0;
++            while y < r.y1 {
++                let y1 = ((y.div_euclid(TILE_SIZE) + 1) * TILE_SIZE).min(r.y1);
++                let take = (y1 - y) as usize * w;
++                let (part, tail) = rest.split_at_mut(take);
++                bands.push((Rect::new(r.x0, y, r.x1, y1), part));
++                rest = tail;
++                y = y1;
++            }
++            bands.into_par_iter().for_each(|(band, part)| {
++                photocraft_color::convert::with_cmyk_space(cmyk.as_ref(), || fill_band(band, part));
++            });
++            return;
+         }
++        fill_band(r, out);
+     }
+ 
+     /// Reads `r` as straight 8-bit RGBA into `out` (`w*h` entries). RGBA8 surfaces copy tile bytes
+@@ -1239,10 +1332,8 @@ impl Surface {
+                     None => dst.fill(dp8),
+                     Some(t) if rgba8 => {
+                         let base = (((y - tc.ty * TILE_SIZE) as usize) * TILE_SIZE as usize + (tr.x0 - tc.tx * TILE_SIZE) as usize) * 4;
+-                        let len = dst.len();
+-                        for (d, s) in dst.iter_mut().zip(t[base..base + len * 4].as_chunks::<4>().0) {
+-                            *d = [s[0], s[1], s[2], s[3]];
+-                        }
++                        let len = dst.len() * 4;
++                        dst.as_flattened_mut().copy_from_slice(&t[base..base + len]);
+                     }
+                     Some(t) => {
+                         // A second read lock could deadlock behind an eviction writer.
+@@ -1529,30 +1620,56 @@ impl Surface {
+         let bpp = self.format.bytes_per_pixel();
+         let w = r.width() as usize;
+         let mut out = scratch::take(w * r.height() as usize * bpp, 0u8);
++        if r.is_empty() {
++            return out;
++        }
+         let zero_default = self.default_pixel.iter().all(|&b| b == 0);
+-        for tc in r.tiles() {
+-            let tile = self.tiles.get(&tc);
+-            // Missing tiles already match the zero-filled output.
+-            if tile.is_none() && zero_default {
+-                continue;
+-            }
+-            let tr = tc.rect().intersect(&r);
+-            let span = tr.width() as usize * bpp;
+-            for y in tr.y0..tr.y1 {
+-                let dst = (((y - r.y0) as usize) * w + (tr.x0 - r.x0) as usize) * bpp;
+-                match tile.map(|t| t.bytes()) {
++        let fill_band = |band: Rect, dst_band: &mut [u8]| {
++            for tc in band.tiles() {
++                let tile = self.tiles.get(&tc);
++                if tile.is_none() && zero_default {
++                    continue;
++                }
++                let tr = tc.rect().intersect(&band);
++                let span = tr.width() as usize * bpp;
++                match tile {
+                     Some(t) => {
+-                        let src = (((y - tc.ty * TILE_SIZE) as usize) * TILE_SIZE as usize + (tr.x0 - tc.tx * TILE_SIZE) as usize) * bpp;
+-                        out[dst..dst + span].copy_from_slice(&t[src..src + span]);
++                        let bytes = t.bytes();
++                        for y in tr.y0..tr.y1 {
++                            let dst = (((y - band.y0) as usize) * w + (tr.x0 - r.x0) as usize) * bpp;
++                            let src = (((y - tc.ty * TILE_SIZE) as usize) * TILE_SIZE as usize + (tr.x0 - tc.tx * TILE_SIZE) as usize) * bpp;
++                            dst_band[dst..dst + span].copy_from_slice(&bytes[src..src + span]);
++                        }
+                     }
+                     None => {
+-                        for p in out[dst..dst + span].chunks_exact_mut(bpp) {
+-                            p.copy_from_slice(&self.default_pixel);
++                        for y in tr.y0..tr.y1 {
++                            let dst = (((y - band.y0) as usize) * w + (tr.x0 - r.x0) as usize) * bpp;
++                            for p in dst_band[dst..dst + span].chunks_exact_mut(bpp) {
++                                p.copy_from_slice(&self.default_pixel);
++                            }
+                         }
+                     }
+                 }
+             }
++        };
++        #[cfg(not(target_arch = "wasm32"))]
++        if r.height() > TILE_SIZE as u32 && rayon::current_thread_index().is_none() {
++            use rayon::prelude::*;
++            let mut bands = Vec::new();
++            let mut rest = out.as_mut_slice();
++            let mut y = r.y0;
++            while y < r.y1 {
++                let y1 = ((y.div_euclid(TILE_SIZE) + 1) * TILE_SIZE).min(r.y1);
++                let take = (y1 - y) as usize * w * bpp;
++                let (part, tail) = rest.split_at_mut(take);
++                bands.push((Rect::new(r.x0, y, r.x1, y1), part));
++                rest = tail;
++                y = y1;
++            }
++            bands.into_par_iter().for_each(|(band, part)| fill_band(band, part));
++            return out;
+         }
++        fill_band(r, &mut out);
+         out
+     }
+ 
+@@ -1637,68 +1754,81 @@ impl Surface {
+ 
+     /// Convert to another pixel format (depth and/or model; colour models via [`convert_pixel`]).
+     pub fn convert(&self, to: PixelFormat) -> Surface {
+-        let mut px = convert_pixel(&self.format, &to, &self.default_pixel());
+-        let mut out = Surface::with_default(to, &px);
+-        let from_n = self.channels();
+-        let mut src = vec![0.0f32; from_n];
+-        // Each distinct tile converts once; coordinates sharing it share the result (#4531).
+-        let mut done: std::collections::HashMap<*const Tile, Arc<Tile>> = std::collections::HashMap::new();
++        let dp = convert_pixel(&self.format, &to, &self.default_pixel());
++        let mut out = Surface::with_default(to, &dp);
++        // Deduplicate shared tiles once, convert unique tiles (in parallel on native), then rebind.
++        let mut unique: Vec<&Arc<Tile>> = Vec::new();
++        let mut index_of: std::collections::HashMap<*const Tile, usize> = std::collections::HashMap::new();
++        let mut coords: Vec<(TileCoord, usize)> = Vec::with_capacity(self.tiles.len());
+         for (c, t) in &self.tiles {
+-            if let Some(converted) = done.get(&Arc::as_ptr(t)) {
+-                out.tiles.insert(*c, converted.clone());
+-                continue;
+-            }
++            let idx = *index_of.entry(Arc::as_ptr(t)).or_insert_with(|| {
++                let idx = unique.len();
++                unique.push(t);
++                idx
++            });
++            coords.push((*c, idx));
++        }
++        let from = self.format;
++        let convert_one = |t: &Arc<Tile>| -> Arc<Tile> {
+             let source = t.bytes();
+-            let mut dst = out.tile_mut(*c).bytes_mut();
+-            let px_count = (TILE_SIZE * TILE_SIZE) as usize;
+-            for i in 0..px_count {
+-                for (k, v) in src.iter_mut().enumerate() {
+-                    *v = read_sample(&source, self.format.sample, i * from_n + k);
+-                }
+-                convert_pixel_into(&self.format, &to, &src, &mut px);
+-                for (k, v) in px.iter().enumerate() {
+-                    write_sample(&mut dst, to.sample, i * to.channels() + k, *v);
+-                }
+-            }
+-            drop(dst);
+-            if let Some(converted) = out.tiles.get(c) {
+-                done.insert(Arc::as_ptr(t), converted.clone());
+-            }
++            let dst_len = (TILE_SIZE * TILE_SIZE) as usize * to.bytes_per_pixel();
++            let mut dst = scratch::take_exact(dst_len, 0u8);
++            convert_tile_bytes(&from, &to, &source, &mut dst);
++            Arc::new(Tile::from_vec(dst))
++        };
++        #[cfg(not(target_arch = "wasm32"))]
++        let converted: Vec<Arc<Tile>> = if unique.len() > 1 && rayon::current_thread_index().is_none() {
++            use rayon::prelude::*;
++            let cmyk = photocraft_color::convert::active_cmyk_space();
++            unique.par_iter().map(|t| photocraft_color::convert::with_cmyk_space(cmyk.as_ref(), || convert_one(t))).collect()
++        } else {
++            unique.iter().map(|t| convert_one(t)).collect()
++        };
++        #[cfg(target_arch = "wasm32")]
++        let converted: Vec<Arc<Tile>> = unique.iter().map(|t| convert_one(t)).collect();
++        for (c, idx) in coords {
++            out.tiles.insert(c, converted[idx].clone());
+         }
+         out
+     }
+ 
+     /// Convert a surface while reserving each replacement tile fallibly.
+     pub fn try_convert(&self, to: PixelFormat) -> Result<Surface, AllocationError> {
+-        let mut px = convert_pixel(&self.format, &to, &self.default_pixel());
+-        let mut out = Surface::with_default(to, &px);
+-        let from_n = self.channels();
+-        let mut src = Vec::new();
+-        src.try_reserve_exact(from_n).map_err(|_| AllocationError::NotEnoughMemory { bytes: from_n * std::mem::size_of::<f32>() })?;
+-        src.resize(from_n, 0.0f32);
+-        let mut done: std::collections::HashMap<*const Tile, Arc<Tile>> = std::collections::HashMap::new();
++        let dp = convert_pixel(&self.format, &to, &self.default_pixel());
++        let mut out = Surface::with_default(to, &dp);
++        let mut unique: Vec<&Arc<Tile>> = Vec::new();
++        let mut index_of: std::collections::HashMap<*const Tile, usize> = std::collections::HashMap::new();
++        let mut coords: Vec<(TileCoord, usize)> = Vec::new();
++        let coords_bytes = self.tiles.len().checked_mul(std::mem::size_of::<(TileCoord, usize)>()).ok_or(AllocationError::SizeOverflow)?;
++        coords.try_reserve_exact(self.tiles.len()).map_err(|_| AllocationError::NotEnoughMemory { bytes: coords_bytes })?;
+         for (c, t) in &self.tiles {
+-            if let Some(converted) = done.get(&Arc::as_ptr(t)) {
+-                out.tiles.insert(*c, converted.clone());
+-                continue;
+-            }
+-            let dst = out.try_tile_mut(*c)?;
++            let idx = *index_of.entry(Arc::as_ptr(t)).or_insert_with(|| {
++                let idx = unique.len();
++                unique.push(t);
++                idx
++            });
++            coords.push((*c, idx));
++        }
++        let from = self.format;
++        let dst_len = ((TILE_SIZE * TILE_SIZE) as usize).checked_mul(to.bytes_per_pixel()).ok_or(AllocationError::SizeOverflow)?;
++        let convert_one = |t: &Arc<Tile>| -> Result<Arc<Tile>, AllocationError> {
+             let source_bytes = t.try_bytes().map_err(AllocationError::ScratchRead)?;
+-            let mut dest_bytes = dst.bytes_mut();
+-            let px_count = (TILE_SIZE * TILE_SIZE) as usize;
+-            for i in 0..px_count {
+-                for (k, v) in src.iter_mut().enumerate() {
+-                    *v = read_sample(&source_bytes, self.format.sample, i * from_n + k);
+-                }
+-                convert_pixel_into(&self.format, &to, &src, &mut px);
+-                for (k, v) in px.iter().enumerate() {
+-                    write_sample(&mut dest_bytes, to.sample, i * to.channels() + k, *v);
+-                }
+-            }
+-            drop(dest_bytes);
+-            if let Some(converted) = out.tiles.get(c) {
+-                done.insert(Arc::as_ptr(t), converted.clone());
+-            }
++            let mut dst = scratch::try_take_exact(dst_len, 0u8).ok_or(AllocationError::NotEnoughMemory { bytes: dst_len })?;
++            convert_tile_bytes(&from, &to, &source_bytes, &mut dst);
++            Ok(Arc::new(Tile::from_vec(dst)))
++        };
++        #[cfg(not(target_arch = "wasm32"))]
++        let converted: Vec<Arc<Tile>> = if unique.len() > 1 && rayon::current_thread_index().is_none() {
++            use rayon::prelude::*;
++            let cmyk = photocraft_color::convert::active_cmyk_space();
++            unique.par_iter().map(|t| photocraft_color::convert::with_cmyk_space(cmyk.as_ref(), || convert_one(t))).collect::<Result<Vec<_>, _>>()?
++        } else {
++            unique.iter().map(|t| convert_one(t)).collect::<Result<Vec<_>, _>>()?
++        };
++        #[cfg(target_arch = "wasm32")]
++        let converted: Vec<Arc<Tile>> = unique.iter().map(|t| convert_one(t)).collect::<Result<Vec<_>, _>>()?;
++        for (c, idx) in coords {
++            out.tiles.insert(c, converted[idx].clone());
+         }
+         Ok(out)
+     }
+@@ -1711,6 +1841,73 @@ impl Surface {
+     }
+ }
+ 
++/// Convert one tile's raw bytes from `from` to `to`, specializing common bit-exact depth conversions.
++fn convert_tile_bytes(from: &PixelFormat, to: &PixelFormat, source: &[u8], dst: &mut [u8]) {
++    if from == to {
++        dst.copy_from_slice(source);
++        return;
++    }
++    if from.mode == to.mode && from.alpha == to.alpha {
++        match (from.sample, to.sample) {
++            (SampleType::U8, SampleType::U16) => {
++                for (&b, out) in source.iter().zip(dst.as_chunks_mut::<2>().0.iter_mut()) {
++                    *out = (u16::from(b) * 257).to_ne_bytes();
++                }
++                return;
++            }
++            (SampleType::U16, SampleType::U8) => {
++                for (inp, out) in source.as_chunks::<2>().0.iter().zip(dst.iter_mut()) {
++                    let v = u16::from_ne_bytes(*inp);
++                    *out = ((u32::from(v) + 128) / 257) as u8;
++                }
++                return;
++            }
++            (SampleType::U8, SampleType::F32) => {
++                for (&b, out) in source.iter().zip(dst.as_chunks_mut::<4>().0.iter_mut()) {
++                    *out = U8_TO_F32[b as usize].to_ne_bytes();
++                }
++                return;
++            }
++            (SampleType::F32, SampleType::U8) => {
++                for (inp, out) in source.as_chunks::<4>().0.iter().zip(dst.iter_mut()) {
++                    let v = f32::from_ne_bytes(*inp);
++                    *out = (v.clamp(0.0, 1.0) * 255.0 + 0.5) as u8;
++                }
++                return;
++            }
++            (SampleType::U16, SampleType::F32) => {
++                for (inp, out) in source.as_chunks::<2>().0.iter().zip(dst.as_chunks_mut::<4>().0.iter_mut()) {
++                    let v = u16::from_ne_bytes(*inp) as f32 / 65535.0;
++                    *out = v.to_ne_bytes();
++                }
++                return;
++            }
++            (SampleType::F32, SampleType::U16) => {
++                for (inp, out) in source.as_chunks::<4>().0.iter().zip(dst.as_chunks_mut::<2>().0.iter_mut()) {
++                    let v = f32::from_ne_bytes(*inp);
++                    *out = ((v.clamp(0.0, 1.0) * 65535.0 + 0.5) as u16).to_ne_bytes();
++                }
++                return;
++            }
++            _ => {}
++        }
++    }
++    let from_n = from.channels();
++    let to_n = to.channels();
++    let mut src = vec![0.0f32; from_n];
++    let mut px = vec![0.0f32; to_n];
++    let px_count = (TILE_SIZE * TILE_SIZE) as usize;
++    for i in 0..px_count {
++        for (k, v) in src.iter_mut().enumerate() {
++            *v = read_sample(source, from.sample, i * from_n + k);
++        }
++        convert_pixel_into(from, to, &src, &mut px);
++        for (k, v) in px.iter().enumerate() {
++            write_sample(dst, to.sample, i * to_n + k, *v);
++        }
++    }
++}
++
+ /// Encode normalised floats into one pixel's bytes.
+ pub fn encode_pixel(format: &PixelFormat, px: &[f32], out: &mut [u8]) {
+     for (i, v) in px.iter().enumerate().take(format.channels()) {
+@@ -1888,4 +2085,54 @@ mod echelon_case {
+             }
+         }
+     }
++
++    #[test]
++    fn fast_depth_conversions_are_bit_exact_for_all_u8_and_u16_levels() {
++        for b in 0..=255u8 {
++            let expected_u16 = ((b as f32 / 255.0).clamp(0.0, 1.0) * 65535.0 + 0.5) as u16;
++            assert_eq!(u16::from(b) * 257, expected_u16, "u8->u16 mismatch at {b}");
++            assert_eq!(U8_TO_F32[b as usize].to_bits(), (b as f32 / 255.0).to_bits(), "u8->f32 mismatch at {b}");
++        }
++        for v in 0..=65535u16 {
++            let expected_u8 = ((v as f32 / 65535.0).clamp(0.0, 1.0) * 255.0 + 0.5) as u8;
++            let fast_u8 = ((u32::from(v) + 128) / 257) as u8;
++            assert_eq!(fast_u8, expected_u8, "u16->u8 mismatch at {v}");
++        }
++    }
++
++    #[test]
++    fn parallel_interleaved_read_and_convert_match_pixel_by_pixel_across_negative_and_sparse_tiles() {
++        let r = Rect::new(-130, -270, 390, 310); // Spans multiple tile rows & columns, negative origin
++        let mut s = Surface::with_default(PixelFormat::RGBA8, &[0.2, 0.4, 0.6, 0.8]);
++        let patch = Rect::new(-110, -260, 300, 290);
++        let mut raw = vec![0u8; patch.width() as usize * patch.height() as usize * 4];
++        for (i, px) in raw.as_chunks_mut::<4>().0.iter_mut().enumerate() {
++            *px = [(i * 7) as u8, (i * 13 + 3) as u8, (i * 29 + 11) as u8, ((i * 5) % 256) as u8];
++        }
++        s.write_interleaved(patch, &raw);
++
++        let inter = s.to_interleaved(r);
++        let try_inter = s.try_to_interleaved(r).unwrap();
++        assert_eq!(inter, try_inter);
++
++        let mut rgba = vec![[0.0f32; 4]; r.width() as usize * r.height() as usize];
++        s.read_rgba_into(r, &mut rgba);
++
++        let s16 = s.convert(PixelFormat::RGBA16);
++        let s16_try = s.try_convert(PixelFormat::RGBA16).unwrap();
++        assert_eq!(s16, s16_try);
++        let roundtrip = s16.convert(PixelFormat::RGBA8);
++        assert_eq!(roundtrip, s);
++
++        let w = r.width() as usize;
++        for (y, x) in [(-270, -130), (-260, -110), (-1, -1), (0, 0), (255, 255), (256, 256), (309, 389)] {
++            let idx = (y - r.y0) as usize * w + (x - r.x0) as usize;
++            let expected = s.rgba(x, y);
++            assert_eq!(rgba[idx], expected, "read_rgba_into mismatch at ({x},{y})");
++            let b = &inter[idx * 4..idx * 4 + 4];
++            for c in 0..4 {
++                assert_eq!(b[c] as f32 / 255.0, expected[c], "to_interleaved mismatch at ({x},{y}) ch {c}");
++            }
++        }
++    }
+ }

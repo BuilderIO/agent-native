@@ -145,8 +145,8 @@
       "t": "Ziehen Sie das PNG oder SVG auf eine leere Excalidraw-Zeichenfläche. Ohne eingebettete Szene bewegt sich die Zeichnung als ein einziges Bild."
     },
     "rev:excalidraw:compat.table.row[1].c[0]": {
-      "h": "b79c23205215",
-      "t": "10 von 10 geöffnet"
+      "h": "02eeb60f9532",
+      "t": "Jedes Flussdiagramm geöffnet"
     },
     "rev:excalidraw:compat.table.row[1].c[1]": {
       "h": "1c9738839365",
@@ -157,8 +157,8 @@
       "t": "Quelldaten wurden nicht aktualisiert"
     },
     "rev:excalidraw:compat.table.row[2].c[1]": {
-      "h": "6df8382c1420",
-      "t": "**Halte den Mermaid-Text separat aktuell.** Das Bearbeiten eines umgewandelten Diagramms aktualisiert den ursprünglichen Mermaid-Text nicht (bei unserer Prüfung mit der Umwandlungsbibliothek von Excalidraw ließ das Ändern einer Beschriftung den Quelltext unverändert)."
+      "h": "aa83e2a18139",
+      "t": "**Halte den Mermaid-Text separat aktuell.** Das Bearbeiten eines umgewandelten Diagramms aktualisiert den ursprünglichen Mermaid-Text nicht."
     },
     "rev:excalidraw:story:join-without-signing-up.heading": {
       "h": "2a1e77ec09d9",
@@ -193,8 +193,8 @@
       "t": "Für eine Präsentation können Sie das Diagramm auf der Leinwand fertigstellen. Wenn Ihr Team das Diagramm in einem Dokument behält, bearbeiten Sie den Mermaid-Text zuerst dort."
     },
     "rev:excalidraw:story:typed-flowchart.b[2].t[0]": {
-      "h": "3121853408aa",
-      "t": "Änderungen auf der Leinwand aktualisieren die Mermaid-Quelle nicht. Als wir eine Beschriftung in der Umwandlungsbibliothek von Excalidraw änderten, blieb der Originaltext unverändert."
+      "h": "fa0f9cd914ed",
+      "t": "Änderungen auf der Leinwand aktualisieren die Mermaid-Quelle nicht. Das Ändern einer Beschriftung auf der Leinwand ließ den ursprünglichen Mermaid-Text unberührt."
     },
     "rev:excalidraw:story:typed-flowchart.credit[0]": {
       "h": "949b2bad4e06",
@@ -573,8 +573,8 @@
       "t": "Die Excalidraw-Webapp mit einem Draft-, Review- und Publish-Diagramm, bei dem sich der Save-to-Dialog mit den Optionen Save to disk, Shareable link und Excalidraw+ öffnet und Escape den Dialog dann zurück zum Diagramm schließt"
     },
     "rev:excalidraw:method[3][0]": {
-      "h": "a5a1bd46d56b",
-      "t": "Wir haben dieselbe Zeichnung in der selbst gehosteten Web-App als PNG und SVG mit aktiviertem und deaktiviertem Embed scene exportiert. Für jede Datei starteten wir Chromium unter Linux neu und zogen sie auf eine leere Zeichenfläche. File > Open haben wir nicht verwendet. Für die Kompatibilitätsnote zählt nur der Mermaid-Test."
+      "h": "0b05b01e8f55",
+      "t": "Wir haben dieselbe Zeichnung in der selbst gehosteten Web-App als PNG und SVG mit aktiviertem und deaktiviertem Embed scene exportiert. Für jede Datei starteten wir Chromium unter Linux neu und zogen sie auf eine leere Zeichenfläche. File > Open haben wir nicht verwendet. Für die Kompatibilitätsnote zählt nur der Mermaid-Test (10 von 10 veröffentlichten .mmd-Flussdiagrammen öffneten sich als bearbeitbare Kästen und Pfeile, und das Ändern einer Beschriftung in der Umwandlungsbibliothek von Excalidraw ließ den ursprünglichen Mermaid-Text unverändert)."
     },
     "rev:excalidraw:v.good[4]": {
       "h": "1077e26aa124",
@@ -587,6 +587,10 @@
     "rev:excalidraw:slides[3].clip.alt": {
       "h": "e636cb2609d6",
       "t": "Beim Verschieben von „Request access“ bleibt der Pfeil „No“ verbunden."
+    },
+    "orig:miro:perf.scope": {
+      "h": "42358f5072fb",
+      "t": "Medianzeiten für drei Aufgaben auf einem Board mit 1.600 Haftnotizen, drei Durchgänge pro Anwendung · 27. Dezember 2026"
     }
   }
 }

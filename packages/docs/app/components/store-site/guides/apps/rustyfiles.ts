@@ -190,7 +190,9 @@ export const rustyfiles: AppGuide = {
           ],
         },
         {
-          text: ["**An unpacked copy can be missing linked files.**"],
+          text: [
+            "**Unpacking can break an app too.** When RustyFiles unpacked a ZIP, it lost a link and the permission that lets a file run. Use another tool for that too.",
+          ],
         },
       ],
     },

@@ -29,8 +29,8 @@
       "t": "TR inicia una selección rectangular en lugar de recortar una línea. Usa la herramienta Recortar para cortar, C2 para dibujar un círculo y LP para una línea paralela."
     },
     "rev:qcad:snag": {
-      "h": "7c309b879015",
-      "t": "Con el cursor en el cuadro de comandos, Ctrl+Z no deshizo nuestro último cambio de dibujo."
+      "h": "fd7ee44e4def",
+      "t": "Vuelve a hacer clic en el dibujo antes de pulsar Ctrl+Z. En la línea de comandos puede que no se deshaga el cambio."
     },
     "rev:qcad:comparison": {
       "h": "5697d03daef4",
@@ -73,12 +73,12 @@
       "t": "**La importación DWG desaparece cuando termina la prueba de Professional.** No está incluida en Community."
     },
     "rev:qcad:v.bad[1]": {
-      "h": "fe69bfa7dc07",
-      "t": "**Los valores de los símbolos pueden perder su vínculo con el bloque.** Los cinco valores sobrevivieron en nuestro DXF, pero ninguno permaneció vinculado."
+      "h": "8368a1b62418",
+      "t": "**Los valores de los símbolos pueden perder su vínculo con el bloque.**"
     },
     "rev:qcad:v.bad[2]": {
-      "h": "8c0c57ef8f7d",
-      "t": "**Ambas láminas perdieron sus imágenes de plano** cuando guardamos y reabrimos nuestro DXF."
+      "h": "0468a3dea9fa",
+      "t": "**Las imágenes de las hojas pueden desaparecer** al guardar un DXF."
     },
     "rev:qcad:win.alt": {
       "h": "f0f7287d8f08",
@@ -157,8 +157,8 @@
       "t": "¿Puedo enviar un dibujo editado de vuelta a AutoCAD?"
     },
     "rev:qcad:compat.body": {
-      "h": "332c0a55066b",
-      "t": "**El dibujo puede sobrevivir mientras cambian los diseños de lámina.** Ambas láminas de nuestro DXF guardado perdieron sus imágenes de plano."
+      "h": "e8f0c7f2c6a0",
+      "t": "**El dibujo puede sobrevivir mientras cambian los diseños de lámina.** Las imágenes del plano desaparecieron de dos hojas."
     },
     "rev:qcad:compat.evidence": {
       "h": "b45e4afd314f",
@@ -201,8 +201,8 @@
       "t": "0 de 20 copias exactas"
     },
     "rev:qcad:compat.table.row[2].c[1]": {
-      "h": "e1cee30c9d05",
-      "t": "**AutoCAD no pudo abrir una copia.** Los 12 dibujos que se veían bien en ambas apps ganaron una pestaña de página vacía y tipos de línea sin uso."
+      "h": "d3c7035dfdd5",
+      "t": "**AutoCAD no pudo abrir una copia.** Hasta los dibujos que se veían bien añadieron una pestaña vacía y tipos de línea sin usar."
     },
     "rev:qcad:story:keyboard-drafting.heading": {
       "h": "ed2a327819aa",
@@ -261,8 +261,8 @@
       "t": "¿Se puede confiar en un PDF para un dibujo a escala?"
     },
     "rev:qcad:story:scaled-sheets.body": {
-      "h": "acb766c25e15",
-      "t": "**Nuestro PDF A3 de una sola hoja se acercó a 0.1 mm del tamaño esperado.** A 1:50, una luz de 13.6 m medía 272.1 mm en el archivo en lugar de 272 mm. No lo imprimimos en papel. A una escala fija, un plano más grande puede extenderse más allá de los márgenes imprimibles."
+      "h": "0243069ec83e",
+      "t": "**Comprueba los márgenes a la escala elegida.** Un plano grande puede salirse de la hoja. La escala era correcta en nuestro PDF. Vuelve a medir en papel."
     },
     "rev:qcad:story:scaled-sheets.img[0].alt": {
       "h": "7650d8ca33c2",
@@ -313,8 +313,8 @@
       "t": "¿Las cotas seguirán a una pieza estirada?"
     },
     "rev:qcad:qa[2][1]": {
-      "h": "ad86c83d7dcc",
-      "t": "**Incluye el punto de referencia de la cota al estirar la pieza.** Ambos rectángulos se ensancharon de 100 a 120 mm. En el DXF guardado, la cota siguió abarcando 100 mm donde dejamos fuera su punto de referencia derecho. Donde lo incluimos, la cota abarcó 120 mm."
+      "h": "a2d28adb5570",
+      "t": "**Incluye el punto de referencia de la cota al estirar la pieza.** Si no, la cota guardada puede seguir abarcando 100 mm aunque la pieza ya mida 120 mm de ancho."
     },
     "rev:qcad:qa[2][2]": {
       "h": "2deb46f0973a",
@@ -514,7 +514,7 @@
     },
     "orig:autocad:perf.short[e282ff9a505c]": {
       "h": "ed12b0a84a6e",
-      "t": "Abrir un dibujo con 300,000 objetos"
+      "t": "Abrir un dibujo con 300.000 objetos"
     },
     "orig:autocad:st:librecad-stretch-dimensions.heading": {
       "h": "40b12433c04e",

@@ -1,4 +1,11 @@
 {
+  "groups": {
+    "agents": "Programação com IA",
+    "editors": "Terminais e editores de código",
+    "files": "PDFs, fotos e arquivos de design",
+    "diagrams": "Diagramas e notas",
+    "media": "Áudio e vídeo"
+  },
   "editPsd": {
     "title": "Como abrir um arquivo PSD sem o Photoshop",
     "description": "Visualize um PSD no Mac ou no navegador. Para alterar o texto, encontre a camada editável, substitua as palavras e salve uma cópia com as camadas no PhotoCraft.",
@@ -39,7 +46,7 @@
     "fallback": "@notice O Mac está procurando uma prévia em PDF. A arte do Illustrator ainda pode estar no arquivo. O @editor abriu o cartaz abaixo mesmo quando o Quick Look e o Preview só mostravam o aviso.",
     "check": "1. Confira o que o Mac consegue exibir",
     "zoom": "Para ampliar, clique com o botão direito no arquivo no Finder e escolha @preview. Se aparecer o mesmo aviso, mudar a extensão não vai adiantar. Para uma conferência rápida, peça um PDF ao designer. Para abrir o original por conta própria, experimente o editor abaixo.",
-    "compare": "Os dois arquivos contêm a mesma arte. Salvamos um com a compatibilidade com PDF ativada e o outro com ela desativada.",
+    "compare": "Os dois arquivos contêm a mesma arte. Apenas o que foi salvo com a compatibilidade com PDF ativada mostra o pôster no Quick Look.",
     "withPreview": "Com prévia em PDF",
     "posterAlt": "Cartaz do café Harbor Light",
     "downloadWith": "Baixar o cartaz com prévia em PDF",
@@ -94,7 +101,7 @@
     "exportAlt": "SVG reaberto com o sol vermelho, as duas encostas e uma margem branca",
     "exportCaption": "Neste SVG, o fundo branco é uma forma separada.",
     "edges": "Escolha @exportsvg. Em SVG Options, clique em @ok e salve o arquivo com outro nome. Abra o arquivo no navegador. Se faltar alguma borda, ajuste o desenho inteiro à prancheta e exporte de novo. Amplie as bordas retas. A vetorização pode deixar pequenas irregularidades, e o SVG mantém os espaços vazios da prancheta.",
-    "verify": "Para confirmar que as formas são editáveis, abra o SVG em um editor de texto. O @finished contém três caminhos e nenhuma imagem incorporada. Você pode testar a mesma alteração no @original.",
+    "verify": "Abra o SVG em um editor de texto e procure por <path para encontrar os contornos editáveis. Procure por <image para ver se o arquivo também contém uma imagem. O @finished tem três caminhos e nenhuma imagem incorporada. Você pode testar a mesma edição no @original.",
     "detailed": "Como o VectorCraft lida com imagens detalhadas",
     "alternatives": "Compare alternativas ao Illustrator",
     "finished": "SVG final",
@@ -102,7 +109,7 @@
   },
   "vsSnippets": {
     "title": "Como criar e usar snippets no VS Code",
-    "description": "Salve o código que você repete como um snippet. Digite rcmp para inserir um componente React e pressione Tab para preencher as partes variáveis. O nome é atualizado em todos os lugares enquanto você digita.",
+    "description": "Salve o código repetido como snippet. Digite rcmp, pressione Enter e você recebe um componente React completo. Dê um nome uma vez e o nome atualiza em todo lugar.",
     "create": "1. Crie um snippet para o projeto",
     "fileCaption": "Crie um arquivo de snippets para o projeto aberto.",
     "project": "No Visual Studio Code, abra um projeto que já use React e TypeScript. O projeto deve incluir o React, seus tipos e as configurações de JSX.",
@@ -118,7 +125,7 @@
     "expand": "Crie um arquivo TSX como `PriceCard.tsx` na pasta de código-fonte. Digite `rcmp`, selecione **React TypeScript Component** e pressione `Enter`. Se as sugestões não aparecerem, pressione `Ctrl+Space`.",
     "example": "Por exemplo, digite `PriceCard`, pressione `Tab`, digite `heading`, pressione `Tab` de novo e digite `article`. Confira se a tag de fechamento também mudou.",
     "finish": "Se aparecer uma sugestão de tag, pressione `Escape` para fechá-la e `Tab` para ir para a linha abaixo do título. Digite `<p>Starter plan</p>` ali e salve.",
-    "troubleshooting": "Se `rcmp` não aparecer, verifique se o modo de linguagem é `TypeScript React` e se você abriu o projeto que contém o snippet.",
+    "troubleshooting": "Se `rcmp` estiver faltando, verifique se o modo de linguagem é `TypeScript React` e se você abriu o projeto que contém o snippet. Se as sugestões ainda o omitirem, apague o prefixo e execute **Insert Snippet** pela Paleta de Comandos. Escolha **React TypeScript Component**.",
     "adapt": "Para criar seu snippet, escolha um `prefix` curto e coloque em `body` as linhas que você costuma repetir. Dê o mesmo número aos valores repetidos para digitá-los uma só vez.",
     "syntax": "Sintaxe dos snippets do VS Code",
     "compare": "Comparar alternativas ao VS Code",
@@ -141,14 +148,14 @@
   "combine": "Combinar PDFs e reordenar páginas",
   "deletePage": {
     "title": "Como excluir uma página de um PDF",
-    "description": "Remova uma página no PdfCraft e salve uma cópia menor sem alterar o original.",
+    "description": "Exclua uma página na Pré-Visualização num Mac, ou de graça no PdfCraft, e mantenha o PDF original.",
     "download": "PDF de exemplo com cinco páginas",
     "step1": {
       "heading": "1. Selecione apenas a página que deseja excluir",
       "caption": "Budget é a página 4. Só essa miniatura deve ficar destacada.",
       "text1": "No PdfCraft, clique em **+ Open…** e escolha o PDF.",
       "text2": "Clique em **Organize pages** à esquerda. Selecione a página a excluir. Clique nas outras miniaturas destacadas para desmarcá-las.",
-      "text3": "No exemplo, apenas **Budget** deve ter uma marca de seleção e uma borda azul. **Pages selected** deve mostrar 4."
+      "text3": "No arquivo de prática, só **Budget** deve ter marca e contorno azul. O 4 em **Pages selected** é o número da página. Você está apagando só uma página."
     },
     "step2": {
       "heading": "2. Exclua a página selecionada",
@@ -166,11 +173,13 @@
       "heading": "4. Reabra os dois arquivos",
       "caption": "A cópia tem quatro páginas e o original mantém as cinco.",
       "text1": "Confira na cópia as páginas antes e depois da exclusão. No exemplo, **Notes** vem após **Route Map**. Abra o original e confirme que a página excluída continua lá."
-    }
+    },
+    "preview": "Num Mac, você pode excluir uma página na Pré-Visualização. Escolha **Arquivo → Duplicar** para manter o original, depois **Visualizar → Miniaturas**. Selecione a página, pressione **Delete** e salve a cópia. Todas as notas dessa página somem com ela.",
+    "previewLink": "Adicionar, excluir ou mover páginas de PDF na Pré-Visualização no Mac"
   },
   "fillForm": {
     "title": "Como preencher um formulário PDF e salvar as respostas",
-    "description": "Preencha um PDF interativo no PdfCraft e confira a cópia salva no app Pré-Visualização do Mac.",
+    "description": "Preencha um formulário em PDF na Pré-Visualização num Mac, ou de graça no PdfCraft, e depois confira se suas respostas foram salvas.",
     "download": "Pedido de autorização para trilha em branco",
     "step1": {
       "heading": "1. Abra o formulário",
@@ -196,13 +205,15 @@
     "step5": {
       "heading": "5. Confira as respostas salvas",
       "caption": "Confira as quatro respostas e as três caixas na Pré-Visualização.",
-      "text1": "Abra o app Pré-Visualização no Mac, pressione **Command+O**, escolha a cópia e clique em **Open**.",
+      "text1": "Reabra a cópia salva no seu leitor de PDF. No Mac, abra o app Pré-Visualização, pressione **Command+O**, selecione a cópia salva e clique em **Open**.",
       "text2": "Leia cada resposta até o fim e confira a data e todas as marcas. Corrija o que faltar no PdfCraft antes de enviar."
-    }
+    },
+    "preview": "Num Mac, você pode preencher um formulário na Pré-Visualização. Escolha **Arquivo → Duplicar** para manter uma cópia em branco, depois clique num campo e digite. Se não conseguir digitar, clique em **Mostrar Barra de Ferramentas de Preenchimento de Formulário** e adicione uma caixa de texto. Salve a cópia quando terminar.",
+    "previewLink": "Preencher e assinar formulários em PDF na Pré-Visualização no Mac"
   },
   "combinePdfs": {
     "title": "Como combinar PDFs e alterar a ordem das páginas",
-    "description": "O PdfCraft é um editor de PDF gratuito e de código aberto. Com ele, você combina arquivos e reorganiza páginas digitalizadas no computador sem enviá-las para a internet.",
+    "description": "Combine PDFs na Pré-Visualização num Mac, ou de graça no PdfCraft em qualquer computador. Depois corrija a ordem das páginas, mesmo num escaneamento frente e verso.",
     "step1": {
       "heading": "1. Combine os arquivos",
       "caption": "Capa, mapa e dicas de cafés viram um guia de passeio a pé.",
@@ -233,10 +244,11 @@
     },
     "method": "Como testamos",
     "testing": "No PdfCraft 0.23.2 para Mac, combinamos três PDFs de duas páginas, movemos a página 6 para a segunda posição e reabrimos o arquivo para conferir a ordem. Na digitalização frente e verso, tanto **Save pages** quanto **Save as** mantiveram os três pares em ordem.",
-    "preview": "No Mac, abra o primeiro PDF na Pré-Visualização. Escolha **File → Duplicate** para preservar o original e depois **View → Thumbnails**. Arraste os outros PDFs do Finder para a barra lateral, ordene as páginas e salve a cópia. Reabra o arquivo para conferir a ordem.",
+    "preview": "Num Mac, você pode combinar PDFs na Pré-Visualização. Abra o primeiro e escolha **Arquivo → Duplicar** para manter o original, porque a Pré-Visualização salva alterações automaticamente. Depois escolha **Visualizar → Miniaturas**, arraste os outros PDFs do Finder para a barra lateral e coloque as páginas em ordem. Salve a cópia e reabra para conferir.",
     "previewLink": "Combinar PDFs na Pré-Visualização do Mac",
     "optional": "4. Personalize o PdfCraft",
-    "prompt": "Se os arquivos das frentes e dos versos tiverem quantidades diferentes de páginas, permita que eu clique no aviso para abrir cada página sem par em tamanho real."
+    "prompt": "Se os arquivos das frentes e dos versos tiverem quantidades diferentes de páginas, permita que eu clique no aviso para abrir cada página sem par em tamanho real.",
+    "pdfcraft": "No Windows ou Linux, ou com um escaneamento frente e verso, siga os passos abaixo no PdfCraft. É um editor de PDF gratuito e de código aberto, e seus arquivos ficam no seu computador."
   },
   "mermaidDrawing": {
     "title": "Como editar um fluxograma do Mermaid no Excalidraw",
@@ -269,7 +281,7 @@
   "webuiDocker": {
     "title": "Como executar o Open WebUI no Docker",
     "description": "Inicie o Open WebUI no Mac com docker run, conecte um modelo e guarde suas conversas em um volume do Docker.",
-    "lead": "O Docker precisa estar em execução no Mac. O comando abaixo baixa o Open WebUI para você, então você pode executá-lo no Terminal a partir de qualquer pasta. Não é preciso instalar o Open WebUI nem clonar o repositório antes.",
+    "lead": "O Docker precisa estar em execução no seu Mac. O comando abaixo baixa o Open WebUI para você. Você pode executá-lo no Terminal a partir de qualquer pasta depois que o Docker estiver em execução. Por isso, não é preciso instalar o Open WebUI nem clonar o repositório antes.",
     "start": "1. Inicie o Open WebUI",
     "startCaption": "O vídeo usa a porta 3001 porque a porta 3000 estava ocupada.",
     "install": "É a primeira vez que você usa o Docker? @download, abra a imagem de disco e arraste o Docker para a pasta Aplicativos. Abra o Docker e aguarde a inicialização do mecanismo.",
@@ -333,7 +345,7 @@
     "testWhy": "Comandos para um único arquivo verificam mudanças rapidamente sem travar no modo de observação.",
     "rootTarget": "CLAUDE.md na raiz",
     "rootRole": "Comandos, pontos de entrada e armadilhas de todo o repositório relevantes em cada sessão.",
-    "localRole": "URLs pessoais de ambientes de teste, dados de teste ou particularidades da máquina que o Git ignora.",
+    "localRole": "Adicione CLAUDE.local.md ao .gitignore antes de salvar nele URLs pessoais de ambientes de teste, dados de teste ou particularidades da máquina.",
     "rulesRole": "Regras por diretório ou padrão glob com paths: no frontmatter (ou CLAUDE.md em um subdiretório). Carregadas sob demanda.",
     "skillsRole": "Fluxos de várias etapas e manuais de consulta. Carregados sob demanda ou com /<name>.",
     "hooksTarget": "Hooks em .claude/settings.json ou CI",
@@ -341,7 +353,7 @@
     "license": "Licença @license",
     "lead": "Registre em um @file curto os comandos, as convenções incomuns e as armadilhas que o Claude não consegue deduzir do código. Omita descrições de pastas, regras do linter e avisos em maiúsculas para modelos antigos.",
     "start": "Comece com instruções específicas para o projeto",
-    "template": "Copie o modelo inicial de @file para a raiz do repositório e troque pelos seus próprios comandos e caminhos.",
+    "template": "Prefere começar na mão? Copie o modelo inicial de @file para a raiz do repositório e troque pelos seus próprios comandos e caminhos. Se já tem um rascunho, copie só as linhas de que precisa.",
     "tests": "**Comandos exatos:** teste rápido de um arquivo e aviso sobre o modo de observação.",
     "exemplar": "**Exemplo e pasta antiga:** um arquivo para seguir como modelo e uma pasta congelada para ignorar, com o *motivo*.",
     "hidden": "**Armadilhas ocultas:** regras de migração sem interrupção do serviço e pré-requisitos para mocks locais.",
@@ -361,7 +373,7 @@
     "share": "Compartilhe um único AGENTS.md entre ferramentas",
     "automatic": "A partir do Claude Code v2.1.277, o Claude lê @agents e @nested de forma nativa quando não há @file, @project nem @personal no diretório de trabalho ou nos diretórios acima dele.",
     "openCodeMods": "O @opencode lê o mesmo arquivo @agents. Com o Agent-Native, você pode personalizar o OpenCode com seu próprio agente ou experimentar mods da comunidade como @reviewmod e @bookmarks.",
-    "warning": "Na configuração padrão @either, adicionar @personal impede o carregamento de @agents. Para carregar ambos, abra @config e defina @setting como @both ou importe @include em @file.",
+    "warning": "Adicionar @personal suprime @agents no ajuste padrão @either. Abra @config e defina @setting como @both para carregar os dois. Você também pode importar @include de @file. Use essa importação se o ajuste estiver faltando.",
     "verify": "**Confirme o carregamento:** inicie @claude na raiz do projeto, digite @context e confira @files.",
     "missing": "**Arquivo ausente:** confira @pwd e a grafia de @file ou @project e rode @memorycommand para ver os caminhos completos.",
     "scoped": "**Arquivos com escopo limitado:** arquivos de subdiretórios e regras com @paths só aparecem depois que o Claude abre um arquivo correspondente.",
@@ -381,7 +393,9 @@
   },
   "rawExport": {
     "title": "Como converter fotos RAW em JPEG no tamanho original",
-    "description": "O LightCraft é um editor de fotos gratuito e de código aberto. Você pode exportar um lote de fotos RAW em JPEG mantendo as dimensões originais.",
+    "photos": "Suas fotos RAW já estão no app Fotos do Mac? Você não precisa de mais nada. Selecione-as e escolha **Arquivo → Exportar → Exportar 3 Fotos…**, com a sua quantidade no lugar do 3. Defina **Tipo da Foto** como **JPEG**. Se **Tamanho** não aparecer, clique na seta ao lado de Tipo da Foto. Depois escolha **Tamanho Original**. Evite **Exportar Original Não Modificado**, que devolve o arquivo RAW.",
+    "description": "Converta fotos RAW em JPEGs de tamanho original no app Fotos do Mac, ou de graça no LightCraft em qualquer computador. Depois confira se nada foi reduzido.",
+    "lightcraft": "Se suas fotos não estão no app Fotos, ou se você usa Windows ou Linux, siga os passos abaixo no LightCraft. É um editor de fotos gratuito e de código aberto.",
     "step1": {
       "heading": "1. Importe os arquivos RAW",
       "caption": "Os três arquivos RAW aparecem em All Photos.",
@@ -391,22 +405,23 @@
     "step2": {
       "heading": "2. Selecione as fotos para exportar",
       "caption": "Com três fotos selecionadas, o botão mostra Export 3 Photos.",
-      "text1": "Em **All Photos**, clique na primeira miniatura. No Mac, segure **Command** e clique em cada foto adicional. Para desmarcar uma foto, clique nela novamente segurando **Command**.",
+      "text1": "Em **All Photos**, clique na primeira miniatura. Segure **Command** no Mac, ou **Ctrl** no Windows ou Linux, e clique em cada foto adicional. Para desmarcar uma foto, clique nela novamente segurando a mesma tecla.",
       "text2": "Clique na seta **Export** no canto superior direito. Confira o total de fotos na janela. Se estiver errado, cancele e ajuste a seleção antes de exportar."
     },
     "step3": {
       "heading": "3. Mantenha as dimensões originais",
-      "caption": "Full size remove o limite de 2048 pixels. O vídeo mostra a configuração com cópias JPEG das três fotos.",
+      "caption": "Full size remove o limite de 2048 pixels.",
       "text1": "Escolha **JPEG** e marque **Full size**. Os controles **Long Edge** e **2048px** desaparecem. Com o limite ativo, o lado maior de uma foto de 6000 pixels cairia para 2048 pixels."
     },
     "step4": {
       "heading": "4. Salve o ZIP",
-      "caption": "Salve LightCraft Export.zip. O vídeo omite parte da espera.",
-      "text1": "Se selecionou três fotos, clique em **Export 3 Photos**. Salve **LightCraft Export.zip** com um nome disponível. Clique duas vezes nele no Finder e conte os JPEGs.",
-      "text2": "Selecione um JPEG no Finder. Escolha **File → Get Info**, expanda **More Info** e compare **Dimensions** com o original. Se a foto não foi recortada, as dimensões em pixels devem ser iguais.",
+      "caption": "Salve LightCraft Export.zip.",
+      "text1": "Se selecionou três fotos, clique em **Export 3 Photos**. Salve **LightCraft Export.zip** com um nome disponível. Descompacte o arquivo e conte os JPEGs.",
+      "text2": "No Mac, selecione um JPEG no Finder, escolha **File → Get Info** e expanda **More Info**. No Windows, clique nele com o botão direito, escolha **Properties** e abra **Details**. Compare **Dimensions** com o original. Se a foto não foi recortada, as dimensões em pixels devem ser iguais.",
       "text3": "Se o lado maior tiver 2048 pixels, marque **Full size** e exporte de novo."
     },
-    "credit": "Usamos o LightCraft 0.23.0 no Mac e fotos CC0 de raw.pixls.us.",
+    "credit": "Usamos o LightCraft 0.23.0 no Mac e fotos CC0 de raw.pixls.us. O vídeo de Full size mostra cópias JPEG das três fotos. O vídeo de salvamento omite parte da espera.",
+    "method": "Como testamos",
     "support": "Câmeras compatíveis com o LightCraft",
     "compare": "Comparar alternativas ao Lightroom",
     "optional": "5. Personalize o LightCraft",
@@ -444,8 +459,8 @@
   },
   "ghosttyThemes": {
     "title": "Quais são os temas mais populares do Ghostty?",
-    "description": "Veja quais temas nativos do Ghostty são mais usados, visualize as variantes escuras e claras e copie a linha de configuração de um tema ou de um par que acompanha a aparência do sistema.",
-    "lead": "Catppuccin Mocha é o tema nativo do Ghostty mais usado nas configurações públicas, à frente de Catppuccin Latte e Macchiato. Clique em qualquer tema escuro ou claro, ou use as setas do teclado, para visualizar a paleta e copiar a linha de configuração.",
+    "description": "Veja quais temas nativos do Ghostty aparecem com mais frequência nas configurações públicas que analisamos, visualize as variantes escuras e claras e copie a linha de configuração de um tema ou de um par automático escuro e claro.",
+    "lead": "Catppuccin Mocha foi o nome de tema nativo mais comum nas configurações públicas do Ghostty que analisamos, seguido por Catppuccin Latte e Macchiato. Clique em qualquer tema escuro ou claro, ou use as setas do teclado, para visualizar a paleta e copiar a linha de configuração.",
     "apply": "Como aplicar um tema no Ghostty",
     "pair": "Configure um único tema ou combine um tema escuro com um claro",
     "set": "Adicione uma linha @theme ou substitua a atual. Para alternar os temas automaticamente quando o sistema mudar entre os modos escuro e claro, coloque os nomes dos temas @dark e @light na mesma linha, separados por uma vírgula. O Ghostty acompanha a aparência do macOS ou do seu ambiente gráfico Linux sem que você precise fazer a troca manualmente.",
@@ -501,8 +516,8 @@
     "defineCaption": "Um espaço de trabalho pode registrar vários endpoints de webhook.",
     "connect": "2. Conecte as tabelas relacionadas",
     "relationship": "Escreva uma relação para cada par de tabelas relacionadas. Para acompanhar reenvios, registre cada tentativa em uma linha ligada ao endpoint.",
-    "append": "Cole o bloco após a última chave em @code. Cada tentativa recebe um novo @id e mantém o mesmo @eid. Adicione @retry entre as últimas chaves e confira a nova linha.",
-    "download": "Baixar o código completo do Mermaid",
+    "append": "Cole o próximo bloco abaixo da última chave em @code. As novas tentativas do mesmo endpoint compartilham um @eid, mas cada tentativa recebe seu próprio @id. Adicione @retry em uma nova linha dentro das últimas chaves e procure a nova linha na prévia.",
+    "download": "Baixe o exemplo de três tabelas antes de adicionar retry_number",
     "connectCaption": "A terceira tabela aparece automaticamente abaixo do endpoint.",
     "preview": "3. Visualize o diagrama em Markdown",
     "fences": "Em um editor Markdown compatível com Mermaid, insira @begin na linha anterior ao diagrama e @end na seguinte. A prévia desenha o conteúdo entre elas.",
@@ -524,7 +539,7 @@
     "lead": "Continue de onde parou ontem. Prepare um modelo para decisões, dúvidas e o próximo experimento. Depois, abra a nota de hoje com um comando.",
     "choose": "1. Escolha uma nota para reutilizar",
     "question": "Mantenha as seções do modelo diário do seu cofre e acrescente a @questions uma pergunta como “O que impede o lançamento?”.",
-    "create": "Sem modelo? Crie uma nota para decisões, perguntas e experimentos ou salve @md com um nome novo na pasta de modelos. Se já vinculou o modelo, pule para a etapa 4.",
+    "create": "Ainda sem modelo? Se você não tem uma pasta de modelos, crie uma no seu cofre. Nessa pasta, crie uma nota para decisões, perguntas e experimentos ou salve @md com um nome livre. Se seu modelo diário já está conectado, pule para a etapa 4.",
     "yaml": "No código-fonte, coloque o marcador de data entre aspas duplas nas propriedades para manter o YAML válido antes de preencher a data.",
     "folder": "2. Escolha a pasta de modelos",
     "plugins": "Em @plugins ative os plugins integrados @templates e @daily. Em @folder selecione a pasta que já usa.",
@@ -560,7 +575,7 @@
     "source": "Abra @editor. Troque o exemplo no painel @code à esquerda pelo seu código ou pela compra abaixo. Omita as crases do Markdown. A prévia aparece à direita.",
     "arrows": "Em @arrow, Customer envia a mensagem para Store. O texto após os dois-pontos identifica a seta. Leia as quatro setas de cima para baixo. As tracejadas indicam respostas aqui.",
     "previewCaption": "Customer, Store e Payment têm uma linha vertical cada.",
-    "edit": "2. Edite o diagrama e acompanhe a prévia",
+    "edit": "2. Edite uma mensagem ou mostre dois resultados",
     "rename": "Altere uma mensagem e observe a prévia. Experimente trocar @submit por @place. Se terminou, vá para a etapa 3.",
     "branch": "Para mostrar dois resultados, substitua as duas últimas respostas pelo bloco abaixo. Use @alt para o primeiro caso e @else para o outro. Uma moldura envolve os dois. Se o desenho sumir, confira o @endword final.",
     "editCaption": "A loja envia o recibo se o pagamento for aprovado. Caso contrário, pede outro cartão.",
@@ -568,7 +583,7 @@
     "save": "Abra @actions no canto inferior esquerdo, clique em @svg, escolha uma pasta e clique em @save. Guarde o texto à parte para edições futuras.",
     "exportCaption": "Escolha SVG em Actions e salve o diagrama.",
     "verify": "Confira o diagrama salvo",
-    "check": "Abra o SVG no navegador. Se algum rótulo estiver cortado, amplie a janela ou reduza o zoom. Confira os três participantes. As mensagens 3 e 4 mostram aprovação e as de 5 e 6, recusa. Só um par ocorre por compra.",
+    "check": "Abra o SVG no navegador. Se os rótulos estiverem cortados, amplie a janela ou diminua o zoom. Confira se os três participantes estão visíveis. A compra original tem quatro setas. Se você adicionou os dois resultados, procure seis. As mensagens 3–4 mostram aprovação e as 5–6 uma recusa. Só um par acontece por compra.",
     "verifyCaption": "O arquivo mostra seis setas e os dois resultados possíveis.",
     "download": "Baixar o exemplo completo",
     "syntax": "Sintaxe dos diagramas de sequência do Mermaid"
@@ -584,7 +599,7 @@
     "upload": "Em um diagrama vazio do drawDB, escolha @importsql e @upload. Clique na área de envio, escolha o arquivo (aqui @example) e clique em @import. Reduza o zoom e arraste os cabeçalhos para afastar as tabelas até ver as linhas.",
     "loadCaption": "O exemplo tem três tabelas e dois relacionamentos.",
     "trace": "2. Acompanhe as chaves estrangeiras",
-    "follow": "Clique na linha de @customerid até @customer para ver quem fez o pedido. Depois siga @orderid até @order. @single indica um pedido e @multiple indica que ele pode ter vários itens.",
+    "follow": "Clique na linha de @customerid até @customer para ver quais colunas ligam cada pedido a um cliente. Depois siga @orderid até @order. @single significa um pedido e @multiple significa que ele pode ter muitos itens.",
     "missing": "Faltou uma linha? Confira as cláusulas @foreign em @orders e @items. O nome da coluna por si só não define a relação.",
     "traceCaption": "A linha selecionada fica azul.",
     "share": "3. Salve e compartilhe o diagrama",
@@ -644,5 +659,52 @@
     "plugin": "Documentação dos plugins do OpenCode",
     "extension": "Documentação das extensões do Pi",
     "mods": "Personalize com mods"
-  }
+  },
+  "visio": {
+    "title": "Como abrir um arquivo do Visio sem o Visio",
+    "description": "Compare draw.io, LibreOffice Draw e Lucidchart para editar arquivos do Visio. Veja quais conexões foram mantidas e o que conferir antes de salvar.",
+    "link": "Comparar a importação de arquivos do Visio",
+    "lead": "Abra um arquivo .vsdx ou .vsd grátis no @editor.",
+    "view": "Escolha @standard no menu abaixo para visualizar sem instalar nada. Antes de editar desenhos complexos, compare com o original. Algumas linhas podem sumir na importação.",
+    "older": "Para arquivos .vdx antigos, experimente o @office. Se precisar devolver um arquivo do Visio, continue com o Visio ou assine um plano pago do Lucidchart.",
+    "open": "Como abrir um arquivo do Visio no draw.io",
+    "drop": "Crie um diagrama em branco e arraste o arquivo .vsdx ou .vsd para a área de desenho.",
+    "compare": "Compare com o original. Se não tiver o Visio, peça um PDF para identificar linhas ausentes ou rótulos sobrepostos.",
+    "move": "Arraste uma caixa a partir de dentro, junto à borda. Confira se as linhas acompanham, se a caixa cai na pista certa e se ícones próximos ficam onde devem ficar. Escolha Desfazer para recolocar a caixa.",
+    "save": "Salve uma cópia .drawio para continuar editando ou exporte um PDF para compartilhar.",
+    "clip": "Solte o .vsdx de exemplo em uma tela vazia do draw.io para ver como as caixas se conectam.",
+    "moveTitle": "Mover uma caixa conectada no draw.io",
+    "moveCaption": "Arraste a caixa Review request no draw.io para ver quais linhas se movem com ela.",
+    "download": "Baixar o exemplo .vsdx",
+    "same": "As linhas ainda vão se conectar quando você mover uma caixa?",
+    "loss": "Uma linha pode parecer conectada até você mover a caixa. Compare as linhas vermelhas entre as duas fileiras de equipamentos neste esquema elétrico. No LibreOffice Draw, as linhas ficaram para trás quando a caixa se moveu. No draw.io, muitas dessas linhas sumiram na importação.",
+    "missing": "Faltam várias conexões vermelhas abaixo da fileira superior.",
+    "kept": "Na mesma área, as linhas vermelhas chegam aos equipamentos de baixo.",
+    "credit": "Recortes do mesmo trecho do desenho de @author nas duas exportações, @license.",
+    "apps": "Quais aplicativos editam o arquivo?",
+    "attached": "Conexões mantidas",
+    "export": "Salva no formato do Visio",
+    "yes": "Sim",
+    "no": "Não",
+    "most": "A maioria nos nossos arquivos .vsdx",
+    "untested": "Não testado",
+    "paid": "Planos pagos",
+    "formats": "O Lucidchart lista esses formatos",
+    "plans": "planos pagos",
+    "note": "@formats mas exige os @plans para editar diagramas importados.",
+    "newDiagram": "Vai criar um diagrama do zero?",
+    "sketchAlt": "Fluxo desenhado à mão do esboço ao protótipo e à entrega",
+    "sketch": "Esboce um fluxo com a equipe em uma tela compartilhada.",
+    "textAlt": "Texto e fluxograma gerado no Mermaid Live Editor",
+    "text": "Escreva cada etapa e deixe o Mermaid organizar o diagrama.",
+    "review": "Leia nossa avaliação do {{app}}",
+    "method": "Como testamos",
+    "setup": "Em 28 de dezembro de 2026, arrastamos arquivos criados no Visio para o draw.io 33.0.9 e o LibreOffice Draw 26.8.4 no Linux e para o draw.io em um navegador. Não testamos o Windows nem abrir um arquivo com clique duplo. Também testamos as importações .vsdx e .vsd no Excalidraw. Não testamos o .vdx no Excalidraw. Nos exemplos, o diagrama tem seis caixas e três linhas ligadas a Review request.",
+    "counts": "Em três arquivos .vsdx, o draw.io manteve 140 de 153, 21 de 21 e 32 de 32 linhas conectadas nas duas pontas. No LibreOffice Draw, nenhuma ficou conectada.",
+    "fourth": "No quarto .vsdx, o desenho de uma subestação, o draw.io perdeu várias linhas retas na exportação no Linux e na importação pelo navegador no Mac. As duas imagens vêm das exportações no Linux.",
+    "mac": "Também testamos o draw.io 32.8.8 instalado pelo Agent-Native 0.2.2490 em um Mac.",
+    "result": "Movemos uma caixa com cinco linhas em um .vsdx, salvamos uma cópia .drawio e a reabrimos. As cinco linhas continuavam ligadas nas duas pontas, mas a caixa passou para a raia ao lado e um pequeno ícone embaixo ficou para trás.",
+    "import": "Importar um diagrama no draw.io"
+  },
+  "pdfcraft": "No Windows ou Linux, ou se preferir usar um app de código aberto, siga os passos abaixo no PdfCraft. É de graça."
 }

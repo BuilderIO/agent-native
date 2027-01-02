@@ -39,6 +39,7 @@ AWS Lambda
 Bearer access token
 Better Auth
 channels:history, search
+Captains · @be_arsh
 ChatGPT web
 claude · codex
 Claude Code
@@ -78,6 +79,11 @@ hello.ts · view-screen · navigate
 HTTP · MCP · A2A
 iframe / MCP App
 isAvailable · execute
+Foyer
+Foyer Fleet
+Foyer · @_spacepi
+J3 Code
+J3 Code · @worlz_
 JWT
 Labs
 Leave blank to use the workspace default, if configured.
@@ -98,6 +104,7 @@ OAuth / access token
 SQL dashboard
 OAuth 2.1 + PKCE
 onNavigate / onRefresh
+PhotoCraft Turbo
 PKCE
 Plain Postgres
 Plan MCP connector

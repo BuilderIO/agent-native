@@ -45,8 +45,8 @@
       "t": "**Wechseln Sie zu Super Productivity, wenn Sie nach Stunden abrechnen, Ihre Tage zu voll planen oder überwiegend an einem Computer arbeiten.** Bleiben Sie bei Todoist, wenn Sie den ganzen Tag Aufgaben vom Smartphone aus hinzufügen oder Projekte mit anderen teilen.\n\nTodoist erfordert weniger Aufwand, wenn Sie nur Fristen brauchen."
     },
     "rev:super-productivity:desc": {
-      "h": "dd4c39d76f1d",
-      "t": "Super Productivity ist eine kostenlose To-do-Liste mit Timer und Tagesplaner, der Ihre Zeitschätzungen zusammenrechnet. Sie eignet sich für alle, die ihre Arbeit stundenweise planen. Die App passt zu einer Person an einem Computer. Todoist ist besser geeignet, wenn Sie den ganzen Tag über Aufgaben auf dem Smartphone hinzufügen oder Projekte teilen."
+      "h": "d578e01f61a1",
+      "t": "Super Productivity ist eine kostenlose To-do-Liste mit Timer und Tagesplaner, der Ihre Zeitschätzungen zusammenrechnet, für Menschen, die ihre Arbeit stundenweise planen. Die App passt zu einer Person an einem Computer, während Todoist besser geeignet ist, wenn Sie den ganzen Tag über Aufgaben vom Smartphone hinzufügen oder Projekte teilen."
     },
     "rev:super-productivity:v.intro": {
       "h": "49ee39d04f8c",
@@ -61,8 +61,8 @@
       "t": "**Sie sehen, ob die Arbeit in den Tag passt.** Der Planer addiert Ihre Schätzungen für jeden Tag. Aufgaben ohne Zeitschätzung fließen nicht in die Summe ein, berücksichtigen Sie sie also selbst."
     },
     "rev:super-productivity:v.good[2]": {
-      "h": "365b87cc13cb",
-      "t": "**Es fallen keine zusätzlichen Kosten an.** Es gibt keine kostenpflichtige Version, keine Werbung und kein Konto. Außerdem legen Sie für jede Aufgabe selbst fest, wann Sie erinnert werden möchten. Im kostenlosen Todoist-Tarif gilt eine Erinnerungseinstellung für alle Aufgaben mit Zeitangabe. Eine eigene Erinnerung pro Aufgabe gibt es erst mit Pro."
+      "h": "abb8faa7b08d",
+      "t": "**Nichts kostet extra.** Keine kostenpflichtige Version, keine Werbung und kein Konto, und Sie wählen für jede Aufgabe die Erinnerungszeit selbst. Der kostenlose Tarif von Todoist nutzt eine Erinnerungseinstellung für alle terminierten Aufgaben, und eine separate pro Aufgabe erfordert Pro."
     },
     "rev:super-productivity:v.good[3]": {
       "h": "3953ea2db873",
@@ -89,8 +89,8 @@
       "t": "Drei beispielhafte Aufgaben in der Heute-Ansicht von Super Productivity. Das Detailfenster für Draft field report wird geöffnet, die Priorität auf High gesetzt, dann wieder auf None gesetzt und das Fenster geschlossen."
     },
     "rev:super-productivity:method[0][0]": {
-      "h": "d1c1295e38d2",
-      "t": "Wir haben ein Testprojekt von Todoist in die offizielle Mac-App von Super Productivity 20.3.2 importiert. In Agent-Native Desktop 0.2.2439 haben wir beide Importer ausprobiert und überprüft, welche Plugins installiert waren. Wir haben auch die Anleitungen der App, die lokalen Build-Notizen von Agent-Native und Nutzerberichte im Linux-App-Store, auf Bluesky, Lemmy und im Mac App Store verwendet."
+      "h": "f1517a68ec1c",
+      "t": "Wir haben ein Testprojekt mit sechs Aufgaben und einer Teilaufgabe aus Todoist in die offizielle Mac-App von Super Productivity 20.3.2 importiert. In Agent-Native Desktop 0.2.2439 haben wir beide Importer ausprobiert und geprüft, welche Plugins installiert waren. Der Timer-Screenshot ist ein Ausschnitt des Today-Bildschirms in der Web-App von Super Productivity 20.4.0WB unter Linux (27. Dezember 2026), wobei das Offline-Öffnen von Settings unterhalb des Ausschnitts einen NG0750-Fehler auslöste, sodass Focus mode und Schedule nicht zu sehen sind. Wir haben außerdem die Anleitungen der App, die lokalen Build-Notizen von Agent-Native und Nutzerberichte im Linux-App-Store, auf Bluesky, Lemmy und im Mac App Store verwendet."
     },
     "rev:super-productivity:compat.heading": {
       "h": "c679699442dc",
@@ -141,8 +141,8 @@
       "t": "In der offiziellen Mac-App importiert"
     },
     "rev:super-productivity:compat.table.row[2].c[1]": {
-      "h": "8f4cd5173743",
-      "t": "Super Productivity übernahm unsere sechs Aufgaben und eine Teilaufgabe, einschließlich Fälligkeitsterminen, eines Wiederholungszeitplans und einer Notiz."
+      "h": "e324d5925c81",
+      "t": "Unsere Aufgaben, die Teilaufgabe, Fälligkeitstermine, der Wiederholungszeitplan und die Notiz wurden übernommen."
     },
     "rev:super-productivity:story:plan-a-day.heading": {
       "h": "400d67bba585",
@@ -165,8 +165,8 @@
       "t": "Ist die App nützlich, wenn du nach Stunden abrechnest?"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "5839c15cd9cb",
-      "t": "**Der eingebaute Timer zeigt, wie viel Zeit Sie für jede Aufgabe verbraucht haben.** In der Web-App zeigte unsere Testaufgabe 1m Verbrauch gegenüber einer Schätzung von 30m, während Heute gearbeitet ebenfalls 1m anzeigte."
+      "h": "f1682b69e252",
+      "t": "**Der eingebaute Timer zeigt, wie viel Zeit Sie für jede Aufgabe verbraucht haben.** Er sitzt neben Ihrer Schätzung, sodass Sie sehen können, wie nah Sie dran sind. Sie erhalten außerdem eine Summe für heute."
     },
     "rev:super-productivity:story:use-on-a-phone.heading": {
       "h": "0513e6033d1a",
@@ -225,8 +225,8 @@
       "t": "Kann Super Productivity mich an eine Aufgabe erinnern?"
     },
     "rev:super-productivity:qa[3][1]": {
-      "h": "cae8c5b5a5bb",
-      "t": "**Ja, kostenlos und nach Ihrer Wahl.** Auf dem iPhone werden Erinnerungen, die Sie auf einem anderen Gerät eingerichtet haben, erst angezeigt, wenn Sie die App öffnen. Bei Todoist deckt eine Einstellung kostenlos alle Aufgaben ab; eine eigene Erinnerung pro Aufgabe erfordert Pro."
+      "h": "426484cd1e4a",
+      "t": "**Ja, kostenlos, und Sie wählen wann.** Auf dem iPhone kommen Erinnerungen, die auf einem anderen Gerät eingerichtet wurden, erst an, wenn Sie die App öffnen. Bei Todoist deckt eine Einstellung jede Aufgabe kostenlos ab, und eine separate Erinnerung pro Aufgabe erfordert Pro."
     },
     "rev:super-productivity:qa[3][2]": {
       "h": "224bb1be9799",
@@ -487,10 +487,6 @@
     "rev:super-productivity:story:track-time.b[1].img[0].alt": {
       "h": "1363c0a1559b",
       "t": "Der Bildschirm „Today“ von Super Productivity in der Web-App: Der Timer läuft für „Sketch the garden layout“, zeigt 1m aufgewandt gegenüber der Schätzung von 30m, und in der Kopfzeile steht bei Working today 1m"
-    },
-    "rev:super-productivity:story:track-time.credit[0]": {
-      "h": "702cd22f85b1",
-      "t": "Web-App von Super Productivity 20.4.0WB unter Linux, 27. Dezember 2026. Nativer Ausschnitt vom oberen Teil des Today-Bildschirms. Das Öffnen der Settings im Offline-Modus löste unterhalb des Ausschnitts einen NG0750-Fehler aus, sodass Focus mode und Schedule nicht angezeigt werden."
     },
     "rev:super-productivity:story:integrations-and-focus.clip.alt": {
       "h": "25ed5ba470b7",

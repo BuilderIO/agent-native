@@ -5,16 +5,16 @@
       "t": "在桌面應用程式裡編輯 Google 行程很容易。那你的**預約頁面與付款**會怎樣？"
     },
     "alt:google-calendar:quickTake": {
-      "h": "89308bbf331c",
-      "t": "若符合方案資格且需要付費預約功能，請 繼續使用 **Google Calendar**。\n**Thunderbird** 讓你在桌面端編輯 Google 活動。\n**Agent-Native Calendar** 可跨行事曆顯示空檔時間。"
+      "h": "055d9ccb6d29",
+      "t": "用 **Thunderbird** 在桌面上編輯 Google 活動。\n試試 **Agent-Native Calendar** 的模組（mods）。只用沒有重要內容的 Google 帳號試。我們的訪客送出了預約，但沒有任何活動出現。\n手機提醒和客戶預約請保留 **Google Calendar**。收款需要符合資格的 Workspace 方案。"
     },
     "alt:google-calendar:overview": {
-      "h": "c0503cb92edf",
-      "t": "Thunderbird 是免費的桌面行事曆，可以顯示你的 Google 活動，不需要新帳戶。Agent-Native Calendar 也能搭配相同的行事曆使用，還可以用模組自訂。\n\n這是 alpha 版，建議用沒有重要資料的 Google 帳戶試用。如果客戶會預約你的時間、你會收取預約費用，或你主要用手機規劃行程，就比較沒有理由離開 Google Calendar。"
+      "h": "fd18f63ff813",
+      "t": "你可以換桌面應用程式，共享行事曆仍留在 Google。Thunderbird 不用新帳號就能讓你編輯那些活動，但它的預約服務需要另行登入。\n\nAgent-Native Calendar 目前仍是 alpha 版。它選用的 Conflict Preview 模組會在會議時間衝突時，建議其他時段。用沒有重要內容的 Google 帳號試試看。"
     },
     "alt:google-calendar:orig.intro": {
-      "h": "a7bc1c1e2104",
-      "t": "大家會用 Google Calendar 在家裡和工作場合分享行程，而且有免費版本。"
+      "h": "5f1ab5c527f6",
+      "t": "免費的個人 Google 帳號可以讓你分享行程，並提供一個預約頁面。那個頁面只會檢查一個行事曆。"
     },
     "alt:google-calendar:orig.slides[0].alt": {
       "h": "3f11da797e05",
@@ -29,8 +29,8 @@
       "t": "需要付費方案。"
     },
     "alt:google-calendar:orig.rev.intro": {
-      "h": "5f27b72a1914",
-      "t": "Google Calendar 可以疊合多個行事曆，例如把家人的行程和自己的放在一起，讓你在答應任何事之前先看到時間是否衝突。"
+      "h": "02b12bb2b37e",
+      "t": "你可以把家庭行事曆和工作行事曆並排看，揪出時間衝突。但要讓你的 **預約頁面** 同時檢查兩個行事曆，你需要符合資格的付費方案。"
     },
     "alt:google-calendar:orig.rev.good[0]": {
       "h": "df643e0796cf",
@@ -105,8 +105,8 @@
       "t": "Thunderbird 行事曆中的一週工作行程，顯示來自三個行事曆的活動，分別以三種顏色標示"
     },
     "alt:google-calendar:app:thunderbird.rev.intro": {
-      "h": "21ce742ff5c0",
-      "t": "Thunderbird 行事曆有日、週和月檢視，旁邊還有工作清單。這篇評測介紹內建行事曆。\n\nThunderbird 桌面版行事曆與其製作者另行提供的 Appointment 預約服務，功能各不相同。"
+      "h": "2cb17a08e923",
+      "t": "Thunderbird 會在行事曆旁邊放一份工作清單。如果你想讓客戶自己挑時間，你需要另一個服務，例如 Thunderbird Appointment。"
     },
     "alt:google-calendar:app:thunderbird.rev.good[0]": {
       "h": "c7c6c18c1fc1",
@@ -125,12 +125,12 @@
       "t": "**應用程式裡沒有預約頁面。**別人無法直接透過 Thunderbird 預約你的時間。其製作者另行提供的 Appointment 服務可以建立預約頁面，但只會檢查一個行事曆，而且需要使用 Thunderbird 帳戶登入。"
     },
     "alt:google-calendar:app:thunderbird.rev.bad[1]": {
-      "h": "08ef4f2f36b3",
-      "t": "**沒有付款功能、自訂問題或會前提醒。**我們在 Appointment 中找不到付款選項；預約者只能填寫姓名、電子郵件、時區和語言；預約時會收到電子郵件，但會議前不會再收到提醒。"
+      "h": "93f680d71850",
+      "t": "**沒有自訂問題或付款功能。**Appointment 只會問姓名、電子郵件、時區和語言。我們找不到付款選項。訪客預約或預約有變更時會收到電子郵件，但我們沒有在會議前收到提醒的設定。"
     },
     "alt:google-calendar:app:thunderbird.rev.bad[2]": {
-      "h": "33127df7e66f",
-      "t": "**手機版功能較少。**Thunderbird 有 Android 應用程式，iPhone 應用程式仍在開發中。要接收提醒，請在手機上保留 Google Calendar。"
+      "h": "566c5f2220a5",
+      "t": "**手機提醒請保留 Google Calendar。**Thunderbird 有 Android 應用程式，它的 iPhone 應用程式仍在開發中。"
     },
     "alt:google-calendar:app:thunderbird.rev.qa[0].q": {
       "h": "b21cc89b4581",
@@ -181,8 +181,8 @@
       "t": "我們製作了 Agent-Native Calendar，本文介紹的是它的**新版網頁應用程式，與開源版本分開**。"
     },
     "alt:google-calendar:app:calendar.rev.good[0]": {
-      "h": "d7388aa5a584",
-      "t": "**保留你的 Google Calendar。**你所做的變更會與它同步。"
+      "h": "c742d1af8fad",
+      "t": "**你的 Google 活動會保留。**它們出現在 Agent-Native Calendar 裡，不用搬動任何東西。它應會把你的變更傳回 Google，但我們還沒有驗證這一點。"
     },
     "alt:google-calendar:app:calendar.rev.good[1]": {
       "h": "05d13991af91",
@@ -193,8 +193,8 @@
       "t": "**查看你的空閒時間。**預約頁面排除了已被占用的時段。"
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
-      "h": "be02bda77dd6",
-      "t": "**分享前先檢查預約連結。**在託管網站上，訪客提交表單後既沒有收到確認訊息，也沒有出現錯誤。行事曆上也沒有出現任何活動。"
+      "h": "9eda2a1489f5",
+      "t": "**先測試你的預約連結**再分享。在託管網站上，我們的訪客送出表單後沒有收到確認訊息，也沒有看到錯誤。沒有任何活動出現，那個時段仍顯示可預約。"
     },
     "alt:google-calendar:app:calendar.rev.qa[0].q": {
       "h": "a0004c7e5575",
@@ -265,8 +265,8 @@
       "t": "如果您想找一款免費的桌面日曆來管理 Google 活動，**建議先試試 Thunderbird**。如果您對 Agent-Native Calendar 的模組感興趣，而且 Google 帳戶裡沒有重要資料，也可以試用看看。若客戶會預約您、您會收取預約費用，或您習慣用手機安排行程，建議繼續使用 Google Calendar。"
     },
     "cmp:google-calendar:method": {
-      "h": "53ba4a5a842a",
-      "t": "Google Calendar 的資訊取自 Google 說明頁面。本頁介紹的是較新的 Agent-Native Calendar 網頁應用程式。Focus Blocks 模組的資訊取自我們發布的圖片。我們將無法確認的功能標示為未知。這些功能不計入其「功能」評級。Agent-Native Calendar 匯入了 12 個已公開的日曆檔案，以及我們自製的兩個不含重複活動的檔案。我們為測試製作的四個含重複活動的檔案無法匯入，它提示我們改用 Google Calendar 匯入。我們是 Agent-Native Calendar 的開發者。Thunderbird 的資訊是根據開發者提供的程式碼，評估目前穩定版本中的免費桌面日曆。Appointment 僅指開發者另行提供的登入預約服務。圖片部分，我們在 Linux 上開啟長期支援版本 Thunderbird 153.9，使用虛構的郵件和活動資料。我們沒有連結帳戶或測試功能。\n\n本頁的使用者評論由 Gemini 模型協助整理。其開發者 Google 也開發了 Google Calendar。\n\nGoogle Calendar 是 Google LLC 的商標。本指南未經 Google 認可，與 Google 也沒有任何關聯。"
+      "h": "37a439671b96",
+      "t": "Google Calendar 的資訊取自 Google 說明頁面。本頁介紹的是較新的 Agent-Native Calendar 網頁應用程式。Focus Blocks 模組的資訊取自我們發布的圖片。我們將無法確認的功能標示為未知。這些功能不計入其「功能」評級。Agent-Native Calendar 匯入了 12 個已公開的日曆檔案，以及我們自製的兩個不含重複活動的檔案。我們為測試製作的四個含重複活動的檔案無法匯入，它提示我們改用 Google Calendar 匯入。我們是 Agent-Native Calendar 的開發者。我們自家應用程式的來源連結會開啟需要登入的託管版應用程式，或 2026 年 12 月 30 日擷取的該應用程式畫面。Thunderbird 的資訊是根據開發者提供的程式碼，評估目前穩定版本中的免費桌面日曆。Appointment 僅指開發者另行提供的登入預約服務。圖片部分，我們在 Linux 上開啟長期支援版本 Thunderbird 153.9，使用虛構的郵件和活動資料。我們沒有連結帳戶或測試功能。\n\n本頁的使用者評論由 Gemini 模型協助整理。其開發者 Google 也開發了 Google Calendar。\n\nGoogle Calendar 是 Google LLC 的商標。本指南未經 Google 認可，與 Google 也沒有任何關聯。"
     },
     "cmp:google-calendar:row:views.note": {
       "h": "8f4b346f3235",
@@ -281,12 +281,12 @@
       "t": "Google Calendar 手機應用程式可顯示這些日曆，也能在其中新增活動。在電腦上，您只能透過連結新增日曆，而且日曆必須是公開的。Agent-Native Calendar 可透過可分享的連結新增其他日曆，包括 iCloud 和 Outlook 連結。Thunderbird 可新增使用 CalDAV（常見的日曆標準）的日曆，以及透過連結分享的日曆。"
     },
     "cmp:google-calendar:row:google-events.note": {
-      "h": "95560c98fed7",
-      "t": "Agent-Native Calendar 可以與 Google Calendar 同步變更。Thunderbird 不需安裝附加元件，就能顯示和修改你的 Google 行程。行程仍會保留在 Google Calendar 中。"
+      "h": "20cac706e7c7",
+      "t": "你的活動仍留在 Google Calendar。Thunderbird 不用附加元件就能顯示和編輯它們。Agent-Native Calendar 也顯示了我們的活動。它應會把你的變更傳回 Google，但我們還沒有驗證這一點。"
     },
     "cmp:google-calendar:row:find-time.note": {
-      "h": "b436b3594674",
-      "t": "Google Calendar 可以比較訪客與您分享的行程。Agent-Native Calendar 會搜尋您連結的日曆，找出合適時段。邀請他人時，如果對方的日曆提供空閒和忙碌資訊，Thunderbird 會在同一個表格中顯示多人的空閒與忙碌時段，方便您找出大家都合適的時間。"
+      "h": "90fefed4345e",
+      "t": "Google Calendar 可以比較訪客與您分享的行程。Agent-Native Calendar 會搜尋同一帳號下的多個 Google 日曆，找出合適時段。邀請他人時，如果對方的日曆提供空閒和忙碌資訊，Thunderbird 會在同一個表格中顯示多人的空閒與忙碌時段，方便您找出大家都合適的時間。"
     },
     "cmp:google-calendar:row:search-events.note": {
       "h": "0a221692f129",
@@ -317,12 +317,12 @@
       "t": "Google 在部分工作和學校方案中提供專注時間功能，例如 Workspace Business Standard；啟用後可自動減少會議邀請。我們發布的圖片顯示，Focus Blocks 模組會在 Agent-Native Calendar 中建議空閒時段。我們尚未試用此模組。在 Thunderbird 中，我們沒有找到能自動減少會議邀請的專注時間功能。"
     },
     "cmp:google-calendar:row:guest-reminders.note": {
-      "h": "a4d57bc35217",
-      "t": "Google 在部分方案中提供這些通知，例如 Google One Premium 和 Workspace Business Standard。Agent-Native Calendar 會寄送提醒給預約者。Thunderbird 桌面日曆沒有預約頁面。Appointment 會在訪客預約或變更預約時寄送電子郵件。我們沒有在 Appointment 中找到會議前的提醒郵件。"
+      "h": "bf40b053cc9f",
+      "t": "Google 在部分方案中提供這些通知，例如 Google One Premium 和 Workspace Business Standard。Agent-Native Calendar 不會寄送這類郵件。Thunderbird 桌面日曆沒有預約頁面。Appointment 會在訪客預約或變更預約時寄送電子郵件。我們沒有在 Appointment 中找到會議前的提醒郵件。"
     },
     "cmp:google-calendar:row:questions.note": {
-      "h": "a1290fd01aca",
-      "t": "Agent-Native Calendar 的程式碼支援自訂預約問題，我們尚未實際測試。在 Google Calendar 中，您可以為預約頁面新增問題。Workspace Frontline 和 Essentials 不包含預約頁面。Thunderbird 桌面日曆沒有預約頁面。Appointment 只會向預約者詢問姓名、電子郵件地址、時區和語言，沒有設定自訂問題的選項。"
+      "h": "25ec668de353",
+      "t": "您向 Agent-Native Calendar 的代理程式提出要求時，它會新增問題，預約頁面會顯示該問題。連結表單中沒有對應的欄位。在 Google Calendar 中，您可以為預約頁面新增問題。Workspace Frontline 和 Essentials 不包含預約頁面。Thunderbird 桌面日曆沒有預約頁面。Appointment 只會向預約者詢問姓名、電子郵件地址、時區和語言，沒有設定自訂問題的選項。"
     },
     "cmp:google-calendar:row:payments.note": {
       "h": "cbec70e4f702",
@@ -373,8 +373,8 @@
       "t": "我的 Google Calendar 活動會轉移過去嗎？"
     },
     "cmp:google-calendar:qa[1][1]": {
-      "h": "20fc6d6a2370",
-      "t": "你可以保留 Google Calendar。Agent-Native Calendar 會與它同步變更。"
+      "h": "bea6758c38be",
+      "t": "**你的活動仍留在 Google Calendar。**Agent-Native Calendar 顯示了我們的活動。它應會把你的變更傳回 Google，但我們還沒有驗證這一點。"
     },
     "cmp:google-calendar:qa[1][2]": {
       "h": "97649dff5065",
@@ -493,16 +493,16 @@
       "t": "Google Calendar 顯示一週內的五個活動，從工作室規劃到星期五的收尾會議"
     },
     "orig:google-calendar:perf.summary": {
-      "h": "f99a29f02346",
-      "t": "**兩個行事曆開啟速度一樣快。** Thunderbird 切換月份和尋找活動的時間不到 Google Calendar 所需時間的一半。"
+      "h": "d6005ad5d3af",
+      "t": "**Google Calendar 在線上開啟的時間比 Thunderbird 用本機行事曆時早。**開啟後，Thunderbird 切換月份花的時間大約只有三分之一。搜尋也看起來比較快，不過它的計時開始得比較晚，因為它會邊輸入邊搜尋。"
     },
     "orig:google-calendar:perf.scope": {
-      "h": "ae5aef23fced",
-      "t": "一台 Mac · 2026 年 12 月 27 日 · 五次啟動、三輪月份切換和五輪搜尋"
+      "h": "24a00710f67c",
+      "t": "一台 Mac · 2026 年 12 月 31 日 · 每項任務五輪"
     },
     "orig:google-calendar:perf.method": {
-      "h": "027626b80620",
-      "t": "我們在同一台 M5 Mac 上，使用 Chrome 中的線上版 Google Calendar，以及搭配本機行事曆的 Thunderbird 162。Google 的時間包含網路等待時間。每次啟動前，我們都會完整結束兩個應用程式。我們在兩個行事曆的 2026 年 12 月都加入了相同的 420 個假活動，並計時每次啟動，直到 12 月的格線和活動都可使用為止。每次啟動後，我們都確認可以移動到 1 月。Google 開啟所需時間為 1.17 至 1.71 秒。兩個中間時間之間的差異，小於錄製畫面之間的間隔。\n\n在加入 12 月活動之前，我們用 2027 年相同的 5,000 個活動測試了五次月份切換和五次搜尋。我們將每組五次的等待時間相加。三次 Google 搜尋在第一次嘗試時沒有顯示結果。我們計時了成功的重試。Thunderbird 的 25 次搜尋全部在第一次嘗試就完成了。"
+      "h": "873584398196",
+      "t": "我們在同一台 Mac（M2 Pro、16 GB、macOS 26.5.2）上，使用 Chrome 159 中的線上版 Google Calendar，以及搭配本機行事曆的 Thunderbird 162。Google 的時間包含網路等待時間。兩個行事曆都放了相同的 5,420 個虛構活動，其中 420 個在 2026 年 12 月。\n\n每項任務我們都跑了五輪。我們計時每次啟動，直到整個 12 月和其中的活動都顯示出來為止。全部十次啟動之後，我們都確認切換到 1 月能正常運作。Google 有一次啟動花了 7.33 秒，我們保留了這筆紀錄。啟動途中中斷的錄製我們沒有算進去，並重新錄製了替代版本。\n\n在每一輪中，我們把五次月份切換的等待時間相加，另外把五次已知活動搜尋的等待時間分開相加。我們排除了操作之間的空檔。每次等待都在完整結果顯示出來時結束。月份切換從放開滑鼠按鍵時開始計時。Google 的搜尋計時從按下 Enter 鍵開始。Thunderbird 會邊輸入邊篩選，所以它的計時從讓完整結果顯示出來的那個按鍵開始。在五次搜尋中，有四次是在最後一個字母之前。\n\n這台 Mac 使用的是共用網路連線。由於連線上有其他流量，我們剔除了部分月份切換與搜尋回合。其中一個回合的合計結果，我們在收到有關該流量的回報之前就已經看過。部分計入的回合也有其他流量。其中兩個回合因為已經替換了被剔除的回合，我們予以保留；這是測試過程中做出的決定，並非事先訂好的規則。另有兩個計入的月份切換與搜尋回合沒有流量讀數。我們保留了計入的回合，無法排除這些流量對它們有影響。在 Mac 過於忙碌時進行的嘗試，我們也重做了。"
     },
     "orig:google-calendar:perf.limits": {
       "h": "154421208756",
@@ -513,16 +513,16 @@
       "t": "我們如何為兩個行事曆和每一輪計時"
     },
     "cmp:google-calendar:trial.scope": {
-      "h": "ae5aef23fced",
-      "t": "一台 Mac · 2026 年 12 月 27 日 · 五次啟動、三輪月份切換和五輪搜尋"
+      "h": "24a00710f67c",
+      "t": "一台 Mac · 2026 年 12 月 31 日 · 每項任務五輪"
     },
     "cmp:google-calendar:trial.summary": {
-      "h": "f99a29f02346",
-      "t": "**兩個行事曆開啟速度一樣快。** Thunderbird 切換月份和尋找活動的時間不到 Google Calendar 所需時間的一半。"
+      "h": "d6005ad5d3af",
+      "t": "**Google Calendar 在線上開啟的時間比 Thunderbird 用本機行事曆時早。**開啟後，Thunderbird 切換月份花的時間大約只有三分之一。搜尋也看起來比較快，不過它的計時開始得比較晚，因為它會邊輸入邊搜尋。"
     },
     "cmp:google-calendar:trial.method": {
-      "h": "027626b80620",
-      "t": "我們在同一台 M5 Mac 上，使用 Chrome 中的線上版 Google Calendar，以及搭配本機行事曆的 Thunderbird 162。Google 的時間包含網路等待時間。每次啟動前，我們都會完整結束兩個應用程式。我們在兩個行事曆的 2026 年 12 月都加入了相同的 420 個假活動，並計時每次啟動，直到 12 月的格線和活動都可使用為止。每次啟動後，我們都確認可以移動到 1 月。Google 開啟所需時間為 1.17 至 1.71 秒。兩個中間時間之間的差異，小於錄製畫面之間的間隔。\n\n在加入 12 月活動之前，我們用 2027 年相同的 5,000 個活動測試了五次月份切換和五次搜尋。我們將每組五次的等待時間相加。三次 Google 搜尋在第一次嘗試時沒有顯示結果。我們計時了成功的重試。Thunderbird 的 25 次搜尋全部在第一次嘗試就完成了。"
+      "h": "873584398196",
+      "t": "我們在同一台 Mac（M2 Pro、16 GB、macOS 26.5.2）上，使用 Chrome 159 中的線上版 Google Calendar，以及搭配本機行事曆的 Thunderbird 162。Google 的時間包含網路等待時間。兩個行事曆都放了相同的 5,420 個虛構活動，其中 420 個在 2026 年 12 月。\n\n每項任務我們都跑了五輪。我們計時每次啟動，直到整個 12 月和其中的活動都顯示出來為止。全部十次啟動之後，我們都確認切換到 1 月能正常運作。Google 有一次啟動花了 7.33 秒，我們保留了這筆紀錄。啟動途中中斷的錄製我們沒有算進去，並重新錄製了替代版本。\n\n在每一輪中，我們把五次月份切換的等待時間相加，另外把五次已知活動搜尋的等待時間分開相加。我們排除了操作之間的空檔。每次等待都在完整結果顯示出來時結束。月份切換從放開滑鼠按鍵時開始計時。Google 的搜尋計時從按下 Enter 鍵開始。Thunderbird 會邊輸入邊篩選，所以它的計時從讓完整結果顯示出來的那個按鍵開始。在五次搜尋中，有四次是在最後一個字母之前。\n\n這台 Mac 使用的是共用網路連線。由於連線上有其他流量，我們剔除了部分月份切換與搜尋回合。其中一個回合的合計結果，我們在收到有關該流量的回報之前就已經看過。部分計入的回合也有其他流量。其中兩個回合因為已經替換了被剔除的回合，我們予以保留；這是測試過程中做出的決定，並非事先訂好的規則。另有兩個計入的月份切換與搜尋回合沒有流量讀數。我們保留了計入的回合，無法排除這些流量對它們有影響。在 Mac 過於忙碌時進行的嘗試，我們也重做了。"
     },
     "cmp:google-calendar:trial.gn[Thunderbird]": {
       "h": "154421208756",
@@ -533,24 +533,24 @@
       "t": "開啟月份、瀏覽不同月份並搜尋活動"
     },
     "cmp:google-calendar:add[0].summary": {
-      "h": "5c44e29ea095",
-      "t": "Agent-Native Calendar 在本機執行。Google Calendar 的時間包含網路連線時間。"
+      "h": "34f47b67c369",
+      "t": "**Google Calendar 找到五個已知活動的速度比我們自己製作的 Agent-Native Calendar 更快。** 兩款應用程式開啟一個月的速度差不多，Google 切換月份稍微快一點。我們託管版應用程式拿到的 B，取決於我們在看到結果後做出的決定：沒有等待已顯示活動上的醒目提示效果。如果等這些效果跑完，兩款應用程式都會拿到 A。"
     },
     "cmp:google-calendar:add[0].method": {
-      "h": "fcf1764b3148",
-      "t": "我們在一台已載入相同 5,000 筆虛構活動的 Mac 上輪流擔任第一個測試的應用程式。我們開啟一個全新頁面，並等候整個月份顯示出來。我們加總了從 2027 年 6 月到 10 月共五次月份移動的等待時間，並另外計算五次搜尋已知活動的時間。我們排除了操作之間的間隔時間。我們測試的是 Agent-Native Calendar 的本機版本，因此這些結果無法說明其託管版本的執行速度。\n\n我們沒有測量匯入時間。Google Calendar 在兩次嘗試中都無法從一個包含 5,000 筆活動的單一檔案匯入任何活動。包含 1,000 筆活動的檔案則可以匯入。我們以 20 個檔案載入完整資料，每個檔案包含 250 筆活動。"
+      "h": "24f2769ed869",
+      "t": "我們在同一台 MacBook（M2 Pro、16 GB、macOS 26.5.2）上，使用同一個視窗和測試帳戶，在 Chrome 159 中測試 Google Calendar 和我們的託管版 Agent-Native Calendar。Agent-Native Calendar 顯示的是已連結的 Google 行事曆，因此兩款應用程式讀取的是相同的虛構活動：計時的月份裡有 5,000 個，2026 年 12 月另有 420 個。我們在測試結束後量了連線速度：上傳 317 Mbps、下載 438 Mbps。我們跑了五輪，並輪流決定哪一款應用程式先測。我們在新分頁貼上網址後按 Return 鍵開啟每個行事曆，計時到 2027 年 5 月顯示出來為止。我們把 6 月到 10 月五次月份切換的等待時間從每次放開點擊時起相加，另外把五次搜尋的等待時間分開相加。每一輪都使用相同的搜尋字詞，因此兩款應用程式都可能重複使用了先前的答案。\n\nGoogle 的搜尋計時是在輸入字詞並停頓 1.5 秒後，從按下 Return 鍵開始。Agent-Native Calendar 會邊輸入邊顯示結果，因此它的計時從最後一個按鍵開始。每次等待都在完整結果顯示出來時結束，不等已顯示活動上的醒目提示效果，例如 Google 會在已經可以閱讀的結果日期周圍播放圓環動畫。我們寫好的規則裡並沒有這項例外。這是我們在看到兩款應用程式的結果後才加上的，好讓它符合我們的 Thunderbird 測試。如果等到畫面完全停止變化，Google 的搜尋總時間中間值是 4.28 秒而不是 1.57 秒，兩款應用程式都會得到 100 分，也就是 A。\n\n全部 30 項任務都在第一次嘗試就成功運作。雖然畫面上認得出這兩款應用程式，但一個沒看到分數或應用程式標籤的 AI 閱讀器，對全部 110 次等待的嚴格結束點都表示同意。Google 有一次開啟只花了 0.14 秒，因為 Chrome 已經先載入該頁面；這不會改變中間時間。我們 12 月 27 日的測試計時的是匯入活動的本機版 Agent-Native Calendar，因此不要拿那些時間來比較。"
     },
     "cmp:google-calendar:add[0].gn[Google Calendar]": {
-      "h": "73a623512358",
-      "t": "在同一台 Mac 上，Google Calendar 在線上執行，Agent-Native Calendar 則在本機執行。我們沒有測試 Agent-Native Calendar 的代管版。"
+      "h": "2fb1b1ac76c1",
+      "t": "我們製作了 Agent-Native Calendar。這次測試使用的是連結 Google 行事曆的託管版應用程式。它拿到 B 取決於排除已顯示活動上的醒目提示效果，這是我們在看到結果後才做的決定。如果把這些效果算進去，它和 Google Calendar 都會拿到 A。主表是將 Google Calendar 與 Thunderbird 互相比較來評分。在這次測試中，Google 的搜尋計時從按 Return 鍵開始，而 Agent-Native Calendar 則從最後一個按鍵開始。"
     },
     "cmp:google-calendar:add[0].scope": {
-      "h": "77bb340d2881",
-      "t": "每項工作三輪 · 2026 年 12 月 27 日"
+      "h": "153c5d0c9487",
+      "t": "每項任務五輪 · 一台 Mac · 2026 年 12 月 31 日"
     },
     "cmp:google-calendar:add[0].gn[Agent-Native Calendar]": {
-      "h": "73a623512358",
-      "t": "在同一台 Mac 上，Google Calendar 在線上執行，Agent-Native Calendar 則在本機執行。我們沒有測試 Agent-Native Calendar 的代管版。"
+      "h": "2fb1b1ac76c1",
+      "t": "我們製作了 Agent-Native Calendar。這次測試使用的是連結 Google 行事曆的託管版應用程式。它拿到 B 取決於排除已顯示活動上的醒目提示效果，這是我們在看到結果後才做的決定。如果把這些效果算進去，它和 Google Calendar 都會拿到 A。主表是將 Google Calendar 與 Thunderbird 互相比較來評分。在這次測試中，Google 的搜尋計時從按 Return 鍵開始，而 Agent-Native Calendar 則從最後一個按鍵開始。"
     },
     "cmp:google-calendar:trial.gn[Google Calendar]": {
       "h": "a558a95ac44e",
@@ -565,8 +565,8 @@
       "t": "每項工作三輪 · 一台 Mac · 2026 年 12 月 27 日"
     },
     "cmp:google-calendar:add[1].summary": {
-      "h": "5d4bee2cf38e",
-      "t": "**Agent-Native Calendar 匯入完整行事曆的速度遠快於 Thunderbird。**在同一台 Mac 上，Thunderbird 切換到月檢視較快。"
+      "h": "3729740be58e",
+      "t": "**大型匯入在 Thunderbird 花的時間比在我們本機的 Agent-Native Calendar 副本久得多。**日常使用上，Thunderbird 切換到月檢視比較快，搜尋方面我們看不出兩者有差別。"
     },
     "cmp:google-calendar:add[1].method": {
       "h": "36394a533f41",
@@ -577,16 +577,16 @@
       "t": "我們在與 Thunderbird 相同的 Mac 上本機執行 Agent-Native Calendar。Google Calendar 和託管版不在本次測試範圍內。"
     },
     "cmp:google-calendar:add[1].gn[Thunderbird]": {
-      "h": "36b8afe0db88",
-      "t": "我們將 Thunderbird 行事曆與 Agent-Native Calendar 進行計時比較。其郵件結果來自另一項測試。"
+      "h": "d0066e331364",
+      "t": "這次大型本機匯入拉低了 Thunderbird 在這裡的行事曆評等。郵件有它自己的評等，互不相關。"
     },
     "alt:google-calendar:app:calendar.rev.bad[1]": {
       "h": "3abc55b7e469",
       "t": "**沒有收款、工作清單或手機應用程式。** 若需要這些功能，請繼續使用 Google Calendar。"
     },
     "alt:google-calendar:app:calendar.rev.bad[2]": {
-      "h": "d7ad789d8f94",
-      "t": "**無法從檔案匯入重複活動。** 我們嘗試的四個檔案全都被拒絕了。"
+      "h": "e37fa9c30bd0",
+      "t": "**重複活動的 .ics 匯入請用 Google Calendar。**Agent-Native Calendar 拒絕了我們試過的每個含重複活動的檔案。"
     }
   }
 }

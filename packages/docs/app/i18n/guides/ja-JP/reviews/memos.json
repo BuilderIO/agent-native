@@ -141,8 +141,8 @@
       "t": "開けません"
     },
     "rev:memos:compat.table.row[0].c[1]": {
-      "h": "a60323480796",
-      "t": "**テキストをノートごとに貼り付けます。** インポーターは Memos の ZIP ファイルを想定しているため、Linux では Apple Notes の Markdown ファイル10個すべてが読み込めませんでした。"
+      "h": "df47bc00da08",
+      "t": "**テキストは 1 件ずつノートに貼り付けてください。** インポーターは Memos の ZIP ファイルを想定しており、試したエクスポート済み Apple Notes Markdown ファイルはすべて拒否されました。"
     },
     "rev:memos:compat.table.row[1].c[0]": {
       "h": "ead77453ad19",
@@ -269,8 +269,8 @@
       "t": "Memos で紙をスキャンしたり、手書きしたりできますか？"
     },
     "rev:memos:qa[4][1]": {
-      "h": "4170c2d11da7",
-      "t": "**メモ内に直接スキャンや手書きをするなら Apple Notes を使ってください。** Memos の Web アプリでは、再サインイン後もスケッチと書き込み済み画像の両方を編集用に開き直せました。"
+      "h": "1735f89c2f9d",
+      "t": "**メモ内に直接スキャンや手書きをするなら Apple Notes を使ってください。** Web アプリでは、Memos は別の描画キャンバスを開き、戻ってきたときもスケッチや画像のマークアップを編集可能なまま保ちます。"
     },
     "rev:memos:qa[4][2]": {
       "h": "cb356457f310",
@@ -289,8 +289,8 @@
       "t": "Memos サーバーの管理者は、サーバー上の非公開メモを読むことができます。"
     },
     "rev:memos:note:handwriting": {
-      "h": "adfa4bcb207b",
-      "t": "Memos は別のキャンバスを開きます。再サインイン後も、描いたスケッチと画像に加えた印は残っていました。"
+      "h": "bee7fe44332a",
+      "t": "Memos は別の描画キャンバスを開き、戻ってきたときもスケッチや画像のマークアップを編集可能なまま保ちます。"
     },
     "rev:memos:note:import-folder": {
       "h": "5756fdf9e208",
@@ -529,8 +529,8 @@
       "t": "GitHub, 2026"
     },
     "rev:memos:story:share-a-list.b[1].img[0].alt": {
-      "h": "bd7d73fe481c",
-      "t": "架空の「Weekend camping pack list」チェックリストの上に「Share this memo」ダイアログが重なって表示されている Memos の画面。有効期限の選択肢として Never、1 day、7 days、30 days が表示され、「Create new link」ボタンがあります。"
+      "h": "44732397120a",
+      "t": "「Weekend camping pack list」チェックリストの上に「Share this memo」ダイアログが表示されている Memos の画面。有効期限の選択肢 Never、1 day、7 days、30 days と「Create new link」ボタンがあります"
     },
     "rev:memos:story:share-a-list.b[2].t[0]": {
       "h": "ca8922e6de56",

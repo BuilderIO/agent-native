@@ -109,8 +109,8 @@
       "t": "EffectCraft 是一款免费的开源应用，可用于制作标题、动态图形和特效镜头。**如果您熟悉 After Effects，它的图层、关键帧和 Graph Editor 会让您觉得很亲切。**"
     },
     "alt:after-effects:app:effectcraft.unique": {
-      "h": "f3281887a0bb",
-      "t": "**两款免费应用中只有 EffectCraft 能打开 After Effects 项目。** 在我们的项目中，重新链接缺失片段并保存后视频图层会丢失，或会留下彩条，因此已完成镜头仍须在 After Effects 中渲染。"
+      "h": "ac5ae1679ea3",
+      "t": "**两款免费应用中只有 EffectCraft 能打开 After Effects 项目。**先在 After Effects 中渲染完成的镜头。在 EffectCraft 中重新链接缺失片段再保存可能损坏视频。"
     },
     "alt:after-effects:app:effectcraft.good": {
       "h": "2c7670166edd",
@@ -141,8 +141,8 @@
       "t": "EffectCraft 是免费工具中最接近 After Effects 工作方式的选择，**适合用来开始新项目，而不是完成客户项目**。"
     },
     "alt:after-effects:app:effectcraft.rev.good[0]": {
-      "h": "3ef99677c431",
-      "t": "**标题可以叠加在其他素材上。**EffectCraft 的命令行工具导出了透明标题，我们可以将它叠加到已完成的片段上。"
+      "h": "21c4dcf3b1be",
+      "t": "**标题可以叠加在其他素材上。**在 Mac 上，用命令行导出 ProRes 4444 格式的透明背景标题。"
     },
     "alt:after-effects:app:effectcraft.rev.good[1]": {
       "h": "e3bcfffbead3",
@@ -153,8 +153,8 @@
       "t": "**它能在 After Effects 无法运行的系统上使用。**一位用户使用它，是因为自己的 macOS 版本太旧，无法运行较新版本的 After Effects。"
     },
     "alt:after-effects:app:effectcraft.rev.bad[0]": {
-      "h": "3b7b2d6c027c",
-      "t": "**要导出 MP4，请将合成添加到渲染队列。** 我们选择了 15 Mbps 的 H.264，并关闭了空闲帧缓存。全部 300 帧均正常解码。"
+      "h": "3bc2d597cbdf",
+      "t": "**先试着导出一小段 MP4。**在 Mac 上，可在渲染队列中选择 H.264 并关闭空闲时的帧缓存。"
     },
     "alt:after-effects:app:effectcraft.rev.bad[1]": {
       "h": "8db4fe722e51",
@@ -261,8 +261,8 @@
       "t": "**After Effects 表达式需要重写。** HyperFrames 使用 JavaScript 控制动画。"
     },
     "alt:after-effects:app:hyperframes.rev.bad[1]": {
-      "h": "a105693d4987",
-      "t": "**导出 MP4 可能需要用命令行。** 在 Mac 上，Get 安装的编辑器无法导出，因为它找不到或无法下载 Chrome。命令行可以正常导出。"
+      "h": "99a294932b4f",
+      "t": "**导出 MP4 可能需要用命令行。** 在 Mac 上，这里安装的编辑器无法导出，因为它找不到 Chrome，也无法下载。命令行可以正常导出。"
     },
     "alt:after-effects:app:hyperframes.rev.bad[2]": {
       "h": "09b008600598",
@@ -317,20 +317,20 @@
       "t": "我可以打开以前的 After Effects 项目吗？"
     },
     "alt:after-effects:compat.body": {
-      "h": "8d8714c3944e",
-      "t": "**如果您只想改标题，就不要动缺失的片段**，先保存副本，再在 After Effects 已能找到原项目片段的电脑上打开。Arial 标题在 EffectCraft 中可能看起来稍宽一些，但保存的文件仍保留了 Arial。"
+      "h": "fabb4bdfa150",
+      "t": "**另存副本**，在 After Effects 能找到原始片段的电脑上打开。Arial 标题在 EffectCraft 中可能看起来稍宽一些，但保存的文件仍保留了 Arial。"
     },
     "alt:after-effects:compat.evidence": {
       "h": "ef7f5d1c3c74",
       "t": "EffectCraft 能从 After Effects 项目中读取什么"
     },
     "alt:after-effects:compat.table.takeaway": {
-      "h": "c619a5fe37ba",
-      "t": "两款免费应用都无法干净地迁移已完成的视频项目；请先在 After Effects 中渲染已完成镜头。"
+      "h": "5ced9b4f01d8",
+      "t": "先在 After Effects 中渲染完成的镜头。两款免费应用都无法可靠保留可编辑的视频项目。"
     },
     "alt:after-effects:compat.table.caption": {
-      "h": "1da021f2ba39",
-      "t": "在我们的20个项目中，对小标题或关键帧做小幅编辑时放着缺失的片段不动，回传到 After Effects 后素材保持完好。"
+      "h": "2d11073c100d",
+      "t": "修改标题时别动缺失片段。这样做的 20 个项目都保留了视频。"
     },
     "alt:after-effects:compat.table.col[0]": {
       "h": "c64fbb824e5b",
@@ -345,8 +345,8 @@
       "t": "打开时有 16 个项目中的 13 个匹配"
     },
     "alt:after-effects:compat.table.row[0].c[1]": {
-      "h": "9009208bc20a",
-      "t": "项目可以打开，但有些内容不同，视频片段需要重新链接；重新链接后保存**会丢弃视频图层，或让 After Effects 在我们的项目中显示彩条**。当 After Effects 显示彩条时，把片段放进与项目相同的文件夹，在我们试用的那一个项目中恢复了视频。"
+      "h": "37171d9e4f0f",
+      "t": "**重新链接缺失片段再保存，可能导致视频图层丢失或只剩彩条。**如果在 After Effects 中看到彩条，试着把片段放到项目所在的文件夹里。"
     },
     "alt:after-effects:compat.table.row[1].c[0]": {
       "h": "d6b2879e9da5",
@@ -413,8 +413,8 @@
       "t": "HyperFrames 展示了如何用代码让渐变从字母形状中显现出来。我们无法确认它是否支持把另一个视频轨道用作蒙版。"
     },
     "cmp:after-effects:row:mp4.note": {
-      "h": "720ff06714d6",
-      "t": "先测试一段短视频导出。EffectCraft 0.26.0 在 Mac 上的 Chrome 中成功导出了 12 秒 1080p MP4，此前三次尝试均失败。HyperFrames 通过命令行生成了 MP4，但在此前的测试中，其 Mac 编辑器无法找到或下载 Chrome。"
+      "h": "b54b0525c1e5",
+      "t": "选定应用前先试着导出一小段。Mac 上的 EffectCraft 有时无法导出 MP4。如果 HyperFrames 找不到 Chrome，可以试试命令行。"
     },
     "cmp:after-effects:row:nesting.note": {
       "h": "202d2ab3d83f",
@@ -433,8 +433,8 @@
       "t": "HyperFrames 默认关闭该功能，您需要手动开启。"
     },
     "cmp:after-effects:row:open-aep.note": {
-      "h": "fe87d52e1319",
-      "t": "EffectCraft 可以打开它们并列出不支持的内容，不过有些项目打开后有差异，重新链接视频导致我们保存的 20 个项目全部损坏。HyperFrames 无法打开 .aep 文件，因此要么渲染已完成镜头，要么重建动画。"
+      "h": "bb241ada0c0a",
+      "t": "EffectCraft 能打开 After Effects 项目，但重新链接缺失片段再保存可能损坏视频。HyperFrames 无法打开 .aep 文件，因此要么渲染已完成镜头，要么重建动画。"
     },
     "cmp:after-effects:row:plug-ins.note": {
       "h": "5ef2ca8f2b1f",
@@ -513,8 +513,8 @@
       "t": "我可以把 EffectCraft 项目发给使用 After Effects 的人吗？"
     },
     "cmp:after-effects:qa[1][1]": {
-      "h": "44d21c38e7d1",
-      "t": "**如果包含视频，并不安全。** 在我们的 20 个项目中，重新连接缺失片段并保存后，回到 After Effects 时视频图层会丢失，或会留下彩条。\n\n如果只改标题，不动缺失片段，20 个项目中的视频都能保留。"
+      "h": "eb58ac100024",
+      "t": "**如果包含视频，并不安全。**重新链接缺失片段再保存，可能会丢失视频图层，或在 After Effects 中只看到彩条。\n\n修改标题时别重新链接缺失片段，请另存副本。"
     },
     "cmp:after-effects:qa[1][2]": {
       "h": "4626a8007a73",
@@ -537,8 +537,8 @@
       "t": "哪款应用可以导出透明背景的标题？"
     },
     "cmp:after-effects:qa[3][1]": {
-      "h": "f91ce8761aa9",
-      "t": "**三款都能。** 在 EffectCraft 中，隐藏背景图层并导出 ProRes 4444；这在 Mac 命令行中可行，不过我们尚未在 Get 安装的版本中试用。\n\n在 HyperFrames 中，留空背景，导出供视频编辑器使用的 MOV 或供网页使用的 WebM。\n\n在 Kdenlive 和 Shotcut 中，视频透过我们的 HyperFrames 标题的透明部分显示了出来；在 FilmCraft 网页版中，视频也透过我们的 EffectCraft 标题显示了出来。如果你需要透明通道，请使用这些格式代替标准 H.264 MP4。"
+      "h": "dc65f185d756",
+      "t": "**三款都能。**在 EffectCraft 中隐藏背景图层，用 Mac 命令行导出 ProRes 4444。网页编辑器能否保留透明度尚未验证。\n\n在 HyperFrames 中，留空背景，导出供视频编辑器使用的 MOV 或供网页使用的 WebM。\n\n如果你需要透明通道，请使用这些格式代替标准 H.264 MP4。"
     },
     "cmp:after-effects:qa[3][2]": {
       "h": "33d427a3b2a4",
@@ -593,20 +593,20 @@
       "t": "Hashnode，2026"
     },
     "orig:after-effects:perf.summary": {
-      "h": "8d60d9824d63",
-      "t": "**After Effects 和 HyperFrames 的渲染速度基本相同。**EffectCraft 网页版渲染同一视频的耗时约为前两者的 11 倍，但打开项目最快。保存单帧图片时，After Effects 和 EffectCraft 都比 HyperFrames 快。"
+      "h": "ca83ad77d984",
+      "t": "**在 12 月 30 日的测试中，渲染同一段片段，旧版本构建的 EffectCraft 网页版耗时约为 After Effects 或 HyperFrames 的十倍。** **重新启动后，它最先完成项目的打开，但 HyperFrames 更早显示出主预览。**After Effects 和 EffectCraft 导出静帧都比 HyperFrames 快。**EffectCraft 的结果和评级只适用于该构建。**"
     },
     "orig:after-effects:perf.scope": {
-      "h": "f841c80b9a0e",
-      "t": "打开与保存静帧各三轮，渲染五轮 · Mac · 2026 年 12 月 28 日"
+      "h": "c8574618afe6",
+      "t": "打开项目和保存静帧各测五轮，H.264 视频四轮，ProRes 和大项目各三轮 · Mac · 2026年12月30日 · EffectCraft 来自 Desktop 0.2.2425"
     },
     "orig:after-effects:perf.method": {
-      "h": "63ee3e1b5ce5",
-      "t": "在同一台 Mac 上，我们为 2,400 个矩形制作了 12 秒的 1080p、25 帧/秒动画。打开项目的计时截止到首个完整预览画面出现。对于 H.264 视频和 PNG 静帧，导出计时截止到文件写入完成。条形图显示每项任务的中位用时。"
+      "h": "ece1de4283cd",
+      "t": "在同一台 Mac 上，我们让 2,400 个矩形以 1080p、每秒 25 帧做了 12 秒动画。每次测试前都退出并重新启动各个应用。打开操作计时到所有预览画面不再变化为止，导出计时到文件写入完成为止。我们还导出了 ProRes 视频，并打开了一个包含 24,000 个矩形的项目。评级计入两项打开任务和两项视频渲染，但不计静帧，因为所有应用都在一秒内完成保存；按照计时前定下的规则，这使 ProRes 和大项目被纳入，我们在看到用时之后确认沿用该规则。柱状图显示每项任务的中间用时。"
     },
     "orig:after-effects:perf.limits": {
-      "h": "64369a1d07c4",
-      "t": "三项任务开始时，After Effects 27.0.1 和 Chrome 中的 EffectCraft 0.26.0 均已处于打开状态。HyperFrames 0.10.42 从执行命令开始计时，每次导出都会启动浏览器。其默认视频码率为 9.7 Mbps，相比之下，After Effects 为 14.8，EffectCraft 为 15.0。EffectCraft 五次渲染耗时 106 至 143 秒。该场景不含视频素材、文字或特效。不评分：12 月 26 日对 After Effects 和 EffectCraft 网页版的测试。为流畅播放准备全部 300 帧分别用时 9.36 秒和 12.83 秒。以全分辨率显示 8 帧分别用时 1.15 秒和 3.15 秒。它已被加入 HyperFrames 的三应用测试取代。我们没有记录原因。"
+      "h": "43247d152797",
+      "t": "我们在 Chrome 中使用了 After Effects 27.0.1、HyperFrames 0.10.42，以及 EffectCraft 0.26.0。测试用的 EffectCraft 构建随 Agent-Native Desktop 0.2.2425 提供，EffectCraft 的时间和评级只适用于它。之后的 Desktop 版本包含不同的 EffectCraft 构建。我们在另一台 Mac 上将其中一个（来自 Desktop 0.2.2705）与旧构建做了对比。它的视频渲染时间变化较大，需要重新测试全部三款应用。我们尚未进行该测试，因此不给它或之后的任何构建评级。打开 HyperFrames 项目时，它的预览服务器已在运行。它最先显示出该项目的主预览（473 毫秒），但缩略图用时更长。我们没有测量在已运行的应用中重新打开项目的时间。静帧用 HyperFrames 编辑器中的按钮保存，视频则用它的命令渲染，该命令每次导出都会启动一个浏览器。三个应用测量的都是同一帧的第二次导出。HyperFrames 的 H.264 视频在默认画质下为 9.7 Mbps，After Effects 为 14.8，EffectCraft 为 15.0。EffectCraft 的 H.264 渲染在我们 16 GB 的 Mac 上额外占用了超过 15 GB 的磁盘空间，磁盘空间不足时我们两次中止了它。H.264 渲染原计划测五轮。我们中止了 EffectCraft 的第五轮，也没有运行另外两个应用的第五轮，因此任何应用的第五次渲染都不计入。我们检查了 EffectCraft 计入结果的四次 H.264 渲染中最后捕获的 30 帧。其中三次（第二轮到第四轮）在写入视频文件之前，出现了图形设备已丢失的警告。视频的全部 300 帧都完成了解码。我们不知道这是否改变了渲染时间。两次被中止的尝试中也有一次出现了该警告，这两次都不计入。场景不含视频素材、文字或特效。本次测试取代 12 月 28 日的测试；那次测试中 After Effects 和 EffectCraft 一直保持打开，HyperFrames 从命令开始计时。不评级：12 月 26 日对 After Effects 和 EffectCraft 网页版的测试。为流畅播放准备全部 300 帧分别用时 9.36 秒和 12.83 秒。以全分辨率显示 8 帧分别用时 1.15 秒和 3.15 秒。包含 HyperFrames 的三应用测试取代了它。我们没有记录原因。"
     },
     "orig:after-effects:perf.evidence": {
       "h": "807d499e54d6",
@@ -621,12 +621,12 @@
       "t": "Mac 上的 After Effects、EffectCraft 与 HyperFrames"
     },
     "cmp:after-effects:trial.summary": {
-      "h": "8d60d9824d63",
-      "t": "**After Effects 和 HyperFrames 的渲染速度基本相同。**EffectCraft 网页版渲染同一视频的耗时约为前两者的 11 倍，但打开项目最快。保存单帧图片时，After Effects 和 EffectCraft 都比 HyperFrames 快。"
+      "h": "ca83ad77d984",
+      "t": "**在 12 月 30 日的测试中，渲染同一段片段，旧版本构建的 EffectCraft 网页版耗时约为 After Effects 或 HyperFrames 的十倍。** **重新启动后，它最先完成项目的打开，但 HyperFrames 更早显示出主预览。**After Effects 和 EffectCraft 导出静帧都比 HyperFrames 快。**EffectCraft 的结果和评级只适用于该构建。**"
     },
     "cmp:after-effects:trial.method": {
-      "h": "077396e94365",
-      "t": "在同一台 Mac 上，我们为 2,400 个矩形制作了 12 秒的 1080p、25 帧/秒动画。打开项目的计时截止到首个完整预览画面出现。对于 H.264 视频和 PNG 静帧，导出计时截止到文件写入完成。条形图显示每项任务的中位用时。 三项任务开始时，After Effects 27.0.1 和 Chrome 中的 EffectCraft 0.26.0 均已处于打开状态。HyperFrames 0.10.42 从执行命令开始计时，每次导出都会启动浏览器。其默认视频码率为 9.7 Mbps，相比之下，After Effects 为 14.8，EffectCraft 为 15.0。EffectCraft 五次渲染耗时 106 至 143 秒。该场景不含视频素材、文字或特效。不评分：12 月 26 日对 After Effects 和 EffectCraft 网页版的测试。为流畅播放准备全部 300 帧分别用时 9.36 秒和 12.83 秒。以全分辨率显示 8 帧分别用时 1.15 秒和 3.15 秒。它已被加入 HyperFrames 的三应用测试取代。我们没有记录原因。"
+      "h": "356c243acfbe",
+      "t": "在同一台 Mac 上，我们让 2,400 个矩形以 1080p、每秒 25 帧做了 12 秒动画。每次测试前都退出并重新启动各个应用。打开操作计时到所有预览画面不再变化为止，导出计时到文件写入完成为止。我们还导出了 ProRes 视频，并打开了一个包含 24,000 个矩形的项目。评级计入两项打开任务和两项视频渲染，但不计静帧，因为所有应用都在一秒内完成保存；按照计时前定下的规则，这使 ProRes 和大项目被纳入，我们在看到用时之后确认沿用该规则。柱状图显示每项任务的中间用时。我们在 Chrome 中使用了 After Effects 27.0.1、HyperFrames 0.10.42，以及 EffectCraft 0.26.0。测试用的 EffectCraft 构建随 Agent-Native Desktop 0.2.2425 提供，EffectCraft 的时间和评级只适用于它。之后的 Desktop 版本包含不同的 EffectCraft 构建。我们在另一台 Mac 上将其中一个（来自 Desktop 0.2.2705）与旧构建做了对比。它的视频渲染时间变化较大，需要重新测试全部三款应用。我们尚未进行该测试，因此不给它或之后的任何构建评级。打开 HyperFrames 项目时，它的预览服务器已在运行。它最先显示出该项目的主预览（473 毫秒），但缩略图用时更长。我们没有测量在已运行的应用中重新打开项目的时间。静帧用 HyperFrames 编辑器中的按钮保存，视频则用它的命令渲染，该命令每次导出都会启动一个浏览器。三个应用测量的都是同一帧的第二次导出。HyperFrames 的 H.264 视频在默认画质下为 9.7 Mbps，After Effects 为 14.8，EffectCraft 为 15.0。EffectCraft 的 H.264 渲染在我们 16 GB 的 Mac 上额外占用了超过 15 GB 的磁盘空间，磁盘空间不足时我们两次中止了它。H.264 渲染原计划测五轮。我们中止了 EffectCraft 的第五轮，也没有运行另外两个应用的第五轮，因此任何应用的第五次渲染都不计入。我们检查了 EffectCraft 计入结果的四次 H.264 渲染中最后捕获的 30 帧。其中三次（第二轮到第四轮）在写入视频文件之前，出现了图形设备已丢失的警告。视频的全部 300 帧都完成了解码。我们不知道这是否改变了渲染时间。两次被中止的尝试中也有一次出现了该警告，这两次都不计入。场景不含视频素材、文字或特效。本次测试取代 12 月 28 日的测试；那次测试中 After Effects 和 EffectCraft 一直保持打开，HyperFrames 从命令开始计时。不评级：12 月 26 日对 After Effects 和 EffectCraft 网页版的测试。为流畅播放准备全部 300 帧分别用时 9.36 秒和 12.83 秒。以全分辨率显示 8 帧分别用时 1.15 秒和 3.15 秒。包含 HyperFrames 的三应用测试取代了它。我们没有记录原因。"
     },
     "alt:after-effects:app:effectcraft.slides[1].clip.alt": {
       "h": "03702415ce75",
@@ -649,12 +649,12 @@
       "t": "在另一项 Mac 测试中，我们将移动矩形、渐隐标题以及图片与视频混合画面导出为 ProRes 422 HQ。每个场景均为 12 秒、1080p、25 帧/秒。每次导出都计时到文件写入完成。"
     },
     "alt:after-effects:app:effectcraft.slides[3].alt": {
-      "h": "7f7cc23d213d",
-      "t": "在 EffectCraft 的图表视图中编辑曲线。"
+      "h": "744289aad285",
+      "t": "在 EffectCraft 时间线上播放标题动画。"
     },
     "alt:after-effects:app:effectcraft.slides[3].clip.alt": {
-      "h": "7f7cc23d213d",
-      "t": "在 EffectCraft 的图表视图中编辑曲线。"
+      "h": "744289aad285",
+      "t": "在 EffectCraft 时间线上播放标题动画。"
     },
     "orig:after-effects:ch[0].fit": {
       "h": "8932a3f505ba",
@@ -673,8 +673,12 @@
       "t": "适合动态图形与合成，免费但非开源"
     },
     "cmp:after-effects:trial.scope": {
-      "h": "f841c80b9a0e",
-      "t": "打开与保存静帧各三轮，渲染五轮 · Mac · 2026 年 12 月 28 日"
+      "h": "c8574618afe6",
+      "t": "打开项目和保存静帧各测五轮，H.264 视频四轮，ProRes 和大项目各三轮 · Mac · 2026年12月30日 · EffectCraft 来自 Desktop 0.2.2425"
+    },
+    "cmp:after-effects:trial.timesNote": {
+      "h": "6d41a28d057a",
+      "t": "EffectCraft 的时间和评级针对 Desktop 0.2.2425 中的构建。更新的构建尚未评级。"
     }
   }
 }

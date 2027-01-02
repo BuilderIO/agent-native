@@ -1152,6 +1152,13 @@ export const mods = [
     width: 1000,
     height: 670,
   },
+  { id: "j3-code", app: "t3", width: 1280, height: 800 },
+  { id: "foyer", app: "t3", width: 1280, height: 800 },
+  { id: "foyer-fleet", app: "t3", width: 1280, height: 800 },
+  { id: "foyer-activity", app: "t3", width: 1280, height: 800 },
+  { id: "workspace-panel", app: "t3", width: 1280, height: 800 },
+  { id: "image-switcher", app: "t3", width: 1280, height: 800 },
+  { id: "captains", app: "t3", width: 1280, height: 800 },
   {
     id: "thread-compaction",
     app: "t3",
@@ -1451,6 +1458,7 @@ export const mods = [
   { id: "pdfcraft-agent-mentions", app: "pdfcraft", width: 1600, height: 1000 },
   { id: "pdfcraft-find-blanks", app: "pdfcraft", width: 2560, height: 1600 },
   { id: "pdfcraft-find-duplicates", app: "pdfcraft", width: 1280, height: 800 },
+  { id: "photocraft-turbo", app: "photocraft", width: 1600, height: 1000 },
   { id: "photocraft-layer-names", app: "photocraft", width: 1280, height: 800 },
   {
     id: "openpencil-copy-all-text",
@@ -2012,6 +2020,7 @@ export type ModAppId = Mod["app"];
 
 // Replaced pictures keep their paths. The start of the file hash refreshes caches.
 export const pictureRevisions: Record<string, string> = {
+  "photocraft-turbo": "9e4b63761e",
   "audacity-detect-plosives": "9ee3e362ff",
   "audacity-tame-sibilance": "73ad9d3980",
   "chrome-devtools-responsive-bar": "680acde239",
@@ -2172,6 +2181,13 @@ export const illustratedMods = [
   "figcraft-compare-gaps",
   "excalidraw-tidy-diagram",
   "excalidraw-code-window",
+  "j3-code",
+  "foyer",
+  "foyer-fleet",
+  "foyer-activity",
+  "workspace-panel",
+  "image-switcher",
+  "captains",
   "thread-compaction",
   "simple-sidebar",
   "browser-element-picker",
@@ -2263,6 +2279,7 @@ export const illustratedMods = [
   "super-productivity-quick-capture",
   "super-productivity-freshstart",
   "pdfcraft-find-duplicates",
+  "photocraft-turbo",
   "photocraft-layer-names",
   "openpencil-copy-all-text",
 ].flatMap((id) => mods.find((mod) => mod.id === id) ?? []);
@@ -2273,6 +2290,8 @@ export const featuredMods = illustratedMods.filter(
 
 // Lead each shelf with a mod that makes sense without knowing the app's field.
 export const everydayMods = [
+  "j3-code",
+  "foyer",
   "excalidraw-tidy-diagram",
   "figcraft-explode-layers",
   "figcraft-classic-tools",
@@ -2326,5 +2345,5 @@ export function modIcon(mod: Mod) {
         ? "original-tabs"
         : mod.id;
   // Bump the Desktop artwork revision when replacing icons at the same paths.
-  return `/store-preview/mods/icons/${id}.svg?v=7e0c4a20a2`;
+  return `/store-preview/mods/icons/${id}.svg?v=20f2fc83b1`;
 }

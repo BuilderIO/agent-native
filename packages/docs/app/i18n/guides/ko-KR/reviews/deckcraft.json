@@ -5,8 +5,8 @@
       "t": "DeckCraft 리뷰: 2027년에 PowerPoint를 대체할 수 있을까요?"
     },
     "rev:deckcraft:edition": {
-      "h": "6d7405ca013c",
-      "t": "2026년 12월 테스트. 파일 등급은 Get이 설치하는 웹 버전 기준입니다. 속도 등급은 DeckCraft 제작사가 공개한 웹 버전 기준입니다."
+      "h": "cb0af9feb46c",
+      "t": "2026년 12월 테스트. 파일 등급은 여기서 설치하는 웹 버전 기준입니다. 속도 등급은 DeckCraft 제작사가 공개한 웹 버전 기준입니다."
     },
     "rev:deckcraft:choice": {
       "h": "2dec089f6d2f",
@@ -53,8 +53,8 @@
       "t": "DeckCraft는 직접 작성한 발표 자료를 위한 무료 오픈 소스 편집기입니다. 탭, 미리 보기, 발표자 노트가 PowerPoint와 비슷한 위치에 있습니다. 발표 자료에 넣은 동영상과 복잡한 애니메이션은 리허설이 필요하며, 웹 버전에서는 컴퓨터에 설치된 글꼴을 사용할 수 없습니다."
     },
     "rev:deckcraft:v.intro": {
-      "h": "daf140be2341",
-      "t": "**DeckCraft**는 PowerPoint 사용자에게 익숙한 위치에 슬라이드와 발표자 노트를 배치합니다. 특히 프레젠테이션에 맞춤 글꼴이나 애니메이션이 포함되어 있다면 발표 전에 리허설을 해보세요."
+      "h": "0b8d147efba6",
+      "t": "회사 전용 글꼴을 사용하시나요? **그에 따라 어떤 DeckCraft가 필요한지가 달라집니다.**"
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",
@@ -81,8 +81,8 @@
       "t": "**충돌, 재생되지 않는 동영상, 청중 화면에 표시되는 발표자 노트가 보고되었습니다.**"
     },
     "rev:deckcraft:v.bad[3]": {
-      "h": "252e6cb76583",
-      "t": "**직접 저장해야 합니다.** DeckCraft는 앱이 갑자기 종료된 뒤 작업을 복구할 수 있지만, 작업 중 자동으로 저장하지는 않습니다."
+      "h": "75d46da30983",
+      "t": "**파일은 직접 저장하세요.** Agent-Native가 설치하는 버전은 새로고침이나 충돌 후 디스크의 원본 파일을 바꾸지 않고도 저장하지 않은 변경 사항을 복구하지만, 제작사의 웹 버전은 새로고침 시 저장하지 않은 변경 사항을 잃을 수 있습니다."
     },
     "rev:deckcraft:win.alt": {
       "h": "f24d973fbb98",
@@ -93,12 +93,12 @@
       "t": "DeckCraft의 NASA 표지 슬라이드."
     },
     "rev:deckcraft:slides[1].alt": {
-      "h": "c2d15887bf5c",
-      "t": "새 순서로 꾸민 가상의 페리 슬라이드들을 정렬하는 DeckCraft 정렬기."
+      "h": "e3e25828b5e5",
+      "t": "DeckCraft 슬라이드 정렬기에서 달의 위상에 관한 슬라이드 순서를 바꾸는 모습."
     },
     "rev:deckcraft:method[0][0]": {
-      "h": "c6e1226f791d",
-      "t": "발표자 창, 유인물 인쇄, PDF 옵션, 글꼴 대체에 관한 설명은 Mac 앱 기준입니다. DeckCraft 0.21.0 웹 테스트에서는 Mac의 헤드리스 Chromium에서 웹 앱을 로컬로 실행했습니다. 같은 문구의 HTML과 일반 텍스트를 먼저 빈 텍스트 상자에서, 그다음 제목을 선택한 상태에서 제공했습니다. HTML에는 굵게, 기울임꼴, 링크, 글머리 기호 두 개가 포함되었습니다. 결과는 저장된 웹 파일이 아니라 화면에서 확인했습니다. Mac 앱에서는 HTML과 일반 텍스트 외에 리치 텍스트도 함께 제공해 빈 텍스트 상자에 붙여넣고 저장된 파일을 확인했습니다. 오른쪽 클릭 Paste 뒤에는 앱을 종료했다가 프레젠테이션을 다시 열었습니다. 동영상은 웹 편집기의 일반 텍스트를 보여줍니다. 영어 전용 메뉴는 DeckCraft 0.20을 가리킵니다."
+      "h": "3894cdc8702a",
+      "t": "발표자 창, 유인물 인쇄, PDF 옵션, 글꼴 대체에 관한 설명은 Mac 앱 기준입니다. 2026년 12월 두 웹 빌드에서 저장하지 않은 변경 사항 복구 기능을 확인했는데, Agent-Native 빌드는 원본 파일을 덮어쓰지 않고 “(Recovered)” 표시가 붙은 채 저장하지 않은 편집 내용을 복구한 반면 제작사의 0.20.0은 새로고침 시 저장하지 않은 변경 사항을 잃었습니다. DeckCraft 0.21.0 웹 테스트에서는 Mac의 헤드리스 Chromium에서 웹 앱을 로컬로 실행했습니다. 같은 문구의 HTML과 일반 텍스트를 먼저 빈 텍스트 상자에서, 그다음 제목을 선택한 상태에서 제공했습니다. HTML에는 굵게, 기울임꼴, 링크, 글머리 기호 두 개가 포함되었습니다. 결과는 저장된 웹 파일이 아니라 화면에서 확인했습니다. Mac 앱에서는 HTML과 일반 텍스트 외에 리치 텍스트도 함께 제공해 빈 텍스트 상자에 붙여넣고 저장된 파일을 확인했습니다. 오른쪽 클릭 Paste 뒤에는 앱을 종료했다가 프레젠테이션을 다시 열었습니다. 동영상은 웹 편집기의 일반 텍스트를 보여줍니다. 영어 전용 메뉴는 DeckCraft 0.20을 가리킵니다."
     },
     "rev:deckcraft:method[1][0]": {
       "h": "8abc2355bd0b",
@@ -149,12 +149,12 @@
       "t": "예상되는 사항"
     },
     "rev:deckcraft:compat.table.row[0].c[0]": {
-      "h": "5481e0f8ba0f",
-      "t": "두 앱 모두 19개 중 12개가 제대로 보였습니다"
+      "h": "15ac943469aa",
+      "t": "편집은 저장되나 미리보기는 다를 수 있음"
     },
     "rev:deckcraft:compat.table.row[0].c[1]": {
-      "h": "8f0ffaa2ecb7",
-      "t": "덱 19개 모두 저희 편집 내용을 유지했고, 18개는 PowerPoint에서 제대로 보였습니다. 19개 중 7개는 DeckCraft 웹 편집기 자체에서 다르게 보였습니다."
+      "h": "79a7ad73ab0d",
+      "t": "거의 모든 덱이 PowerPoint에서 제대로 다시 열렸지만, 3분의 1 이상은 DeckCraft 웹 편집기 안에서 다르게 보였습니다."
     },
     "rev:deckcraft:compat.table.row[1].c[0]": {
       "h": "c0a3d0212a5c",
@@ -177,8 +177,8 @@
       "t": "실제 발표에 DeckCraft를 믿고 사용해도 될까요?"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.body": {
-      "h": "e28bdbc07153",
-      "t": "**발표자 한 명이 청중 디스플레이에서 발표자 노트를 봤습니다.** DeckCraft는 노트를 별도 창에서 열므로 화면을 공유할 때 그 위치가 중요합니다.\n\n슬라이드 전환은 PowerPoint와 같은 탭에 있지만, 일부는 DeckCraft에서 다르게 보입니다.\n\nDeckCraft는 애니메이션 효과 64개를 나열하고 WMV 비디오를 지원하지 않습니다. 사용자들은 Touch Bar가 있는 MacBook Pro에서 충돌이 나고 Linux에서는 비디오가 시작되지 않았다고 보고했습니다."
+      "h": "1dbdc95e36ff",
+      "t": "**발표자 한 명이 청중 디스플레이에서 발표자 노트를 봤습니다.** DeckCraft는 노트를 별도 창에서 열므로 화면을 공유할 때 그 위치가 중요합니다.\n\n슬라이드 전환은 PowerPoint와 같은 탭에 있지만, 일부는 DeckCraft에서 다르게 보입니다.\n\nDeckCraft는 애니메이션 효과 64개를 나열하고 WMV 비디오를 지원하지 않습니다. 사용자들은 일부 Mac에서 충돌이 나거나 Linux에서 비디오가 시작되지 않는 문제도 보고했습니다."
     },
     "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
       "h": "3b351f54d371",
@@ -489,8 +489,8 @@
       "t": "두 앱 모두 슬라이드에 표를 삽입하고 셀을 직접 편집할 수 있습니다."
     },
     "rev:deckcraft:slides[1].clip.alt": {
-      "h": "c2d15887bf5c",
-      "t": "새 순서로 꾸민 가상의 페리 슬라이드들을 정렬하는 DeckCraft 정렬기."
+      "h": "e3e25828b5e5",
+      "t": "DeckCraft 슬라이드 정렬기에서 달의 위상에 관한 슬라이드 순서를 바꾸는 모습."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.img[2].alt": {
       "h": "94fb858cbd92",
@@ -501,8 +501,8 @@
       "t": "DeckCraft에 내장된 Northern Lights 덱을 슬라이드 정렬 보기에서 본 모습입니다. Flag overflow는 1번 슬라이드에서 높이가 너무 큰 텍스트 상자 하나를 표시합니다. 이를 클릭하면 해당 부제목이 선택된 상태로 슬라이드가 열리고, 두 번째 줄은 상자 아래에 표시됩니다. 그러면 슬라이드 목록으로 돌아갑니다."
     },
     "rev:deckcraft:perf": {
-      "h": "0b40a68f8af0",
-      "t": "**아주 긴 덱의 PDF를 가장 빨리 만든 것은 PowerPoint였으며, Open Slide보다도 빨랐습니다.** DeckCraft 웹 버전은 크게 뒤처졌습니다. PowerPoint 파일 저장은 DeckCraft가 PowerPoint보다 약간 빨랐고, 덱을 먼저 연 것은 PowerPoint였습니다. 이후 DeckCraft의 PDF 내보내기 속도는 빨라졌습니다."
+      "h": "6090d84328b4",
+      "t": "**매우 긴 프레젠테이션의 PDF를 가장 먼저 만든 것은 PowerPoint**였고, Open Slide가 뒤를 이었으며 DeckCraft 웹 버전은 크게 뒤처졌습니다. 프레젠테이션을 열고 마지막 슬라이드에 도달하는 시간은 DeckCraft와 PowerPoint가 비슷했습니다. DeckCraft가 약간 앞섰지만 PowerPoint의 Copilot 버튼을 기다리지 않으면 승자를 가리기에는 차이가 너무 작아집니다. DeckCraft의 PDF 내보내기는 이후 더 빨라졌습니다."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",
@@ -515,6 +515,14 @@
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
       "h": "0424a72cc18a",
       "t": "슬라이드 1에서 Northern Lights 제목이 선택된 DeckCraft 웹 편집기에서 Command-V가 일치하는 스타일로 일반 텍스트 Aurora Season Guide를 붙여 넣고, 실행 취소하면 Northern Lights로 복원됩니다"
+    },
+    "orig:powerpoint:perf.summary": {
+      "h": "6090d84328b4",
+      "t": "**매우 긴 프레젠테이션의 PDF를 가장 먼저 만든 것은 PowerPoint**였고, Open Slide가 뒤를 이었으며 DeckCraft 웹 버전은 크게 뒤처졌습니다. 프레젠테이션을 열고 마지막 슬라이드에 도달하는 시간은 DeckCraft와 PowerPoint가 비슷했습니다. DeckCraft가 약간 앞섰지만 PowerPoint의 Copilot 버튼을 기다리지 않으면 승자를 가리기에는 차이가 너무 작아집니다. DeckCraft의 PDF 내보내기는 이후 더 빨라졌습니다."
+    },
+    "orig:powerpoint:perf.scope": {
+      "h": "f3c1bc7b6746",
+      "t": "작업별 5회 · Mac · 2026년 12월 30일"
     }
   }
 }

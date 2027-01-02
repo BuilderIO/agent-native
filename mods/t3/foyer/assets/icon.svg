@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Foyer">
+  <defs>
+    <clipPath id="foyer-tile">
+      <rect width="128" height="128" rx="30"/>
+    </clipPath>
+    <clipPath id="foyer-door">
+      <path d="M36 93V50a28 28 0 0 1 56 0v43Z"/>
+    </clipPath>
+    <linearGradient id="foyer-wall" x1="16" y1="4" x2="112" y2="124" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#255f7f"/>
+      <stop offset="0.5" stop-color="#13364b"/>
+      <stop offset="1" stop-color="#071926"/>
+    </linearGradient>
+    <radialGradient id="foyer-wall-glow" cx="64" cy="60" r="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffd992" stop-opacity="0.26"/>
+      <stop offset="0.55" stop-color="#f7b96b" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#071926" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="foyer-sky" x1="64" y1="22" x2="64" y2="93" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#82d6ee"/>
+      <stop offset="0.4" stop-color="#d4eee4"/>
+      <stop offset="0.7" stop-color="#ffe2aa"/>
+      <stop offset="1" stop-color="#ffba5c"/>
+    </linearGradient>
+    <radialGradient id="foyer-sun-halo" cx="70" cy="65" r="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff4cc" stop-opacity="0.78"/>
+      <stop offset="0.52" stop-color="#ffd07a" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#ffba5c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="foyer-sun" x1="62" y1="53" x2="78" y2="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff8a4c"/>
+      <stop offset="1" stop-color="#f04f2c"/>
+    </linearGradient>
+    <linearGradient id="foyer-hill-back" x1="64" y1="68" x2="64" y2="95" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#248083"/>
+      <stop offset="1" stop-color="#13565e"/>
+    </linearGradient>
+    <linearGradient id="foyer-hill-front" x1="64" y1="80" x2="64" y2="95" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0f4e58"/>
+      <stop offset="1" stop-color="#072c35"/>
+    </linearGradient>
+    <linearGradient id="foyer-light" x1="64" y1="93" x2="64" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffe3a1" stop-opacity="0.88"/>
+      <stop offset="0.5" stop-color="#ffca6e" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#ffb652" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="foyer-light-core" x1="64" y1="93" x2="64" y2="126" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff5d4" stop-opacity="0.46"/>
+      <stop offset="0.58" stop-color="#ffe29e" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#ffe29e" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="foyer-arch" x1="64" y1="20" x2="64" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.72" stop-color="#fff9ee"/>
+      <stop offset="1" stop-color="#ffe8c2"/>
+    </linearGradient>
+    <linearGradient id="foyer-rim" x1="64" y1="0" x2="64" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#ffe2ad" stop-opacity="0.24"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#foyer-tile)">
+    <rect width="128" height="128" fill="url(#foyer-wall)"/>
+    <rect width="128" height="128" fill="url(#foyer-wall-glow)"/>
+    <path d="M35.5 93h57l28.5 35H7Z" fill="url(#foyer-light)"/>
+    <path d="M43 93h42l15 35H28Z" fill="url(#foyer-light-core)"/>
+    <g clip-path="url(#foyer-door)">
+      <rect x="34" y="20" width="60" height="75" fill="url(#foyer-sky)"/>
+      <circle cx="70" cy="65" r="24" fill="url(#foyer-sun-halo)"/>
+      <circle cx="70" cy="65" r="12.2" fill="url(#foyer-sun)"/>
+      <path d="M33 76.5c13-11 26-10.5 37-1.5s17 4.5 24-1v21H33Z" fill="url(#foyer-hill-back)"/>
+      <path d="M33 76.5c13-11 26-10.5 37-1.5s17 4.5 24-1" fill="none" stroke="#ffe7b3" stroke-opacity="0.44" stroke-width="1.6"/>
+      <path d="M33 85.5c15-6 28-4 39 0s16 2 22-2v11.5H33Z" fill="url(#foyer-hill-front)"/>
+      <path d="M36 93V50a28 28 0 0 1 56 0v43" fill="none" stroke="#071a26" stroke-opacity="0.22" stroke-width="6"/>
+    </g>
+    <line x1="34" y1="93" x2="94" y2="93" stroke="#fff4d6" stroke-opacity="0.82" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M36 93V50a28 28 0 0 1 56 0v43" fill="none" stroke="url(#foyer-arch)" stroke-width="4.6" stroke-linecap="butt"/>
+  </g>
+  <rect x="1" y="1" width="126" height="126" rx="29" fill="none" stroke="url(#foyer-rim)" stroke-width="2"/>
+</svg>

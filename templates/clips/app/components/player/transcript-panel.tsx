@@ -788,7 +788,7 @@ function isConnectedBuilderRetryable(
   );
 }
 
-function isNoSpeechTranscriptFailure(
+export function isNoSpeechTranscriptFailure(
   reason: string | null | undefined,
 ): boolean {
   if (!reason) return false;
@@ -798,6 +798,7 @@ function isNoSpeechTranscriptFailure(
     normalized.includes("no native transcript was captured") ||
     normalized.includes("no transcript was captured by native speech") ||
     normalized.includes("no audio track") ||
+    normalized.includes("no audio stream") ||
     normalized.includes("recording was saved without audio")
   );
 }

@@ -109,8 +109,8 @@
       "t": "最后更新于 2026 年 12 月。我们参考浏览器文档和发行说明，对比了 Mac 版 Brave 1.101.67 和 Google Chrome 159.0.8154.113。"
     },
     "rev:brave:method[1][0]": {
-      "h": "cb38e180059d",
-      "t": "我们尝试从示例 Chrome 配置文件导入书签，而没有迁移整个配置文件。关于跨设备同步和广告拦截的回答来自 Brave。在 Mac 上开启 Widevine 后，我们在 Brave 1.101.68 中播放了一段受保护的测试视频。"
+      "h": "fed8b6b12245",
+      "t": "我们试着只从示例 Chrome 配置导入书签，没有迁移整个配置。三个测试书签都连同文件夹一起导入了。在我们的两个示例页面上，Shields 报告 Harbor Ferries 拦截了 5 项，Larkhollow Journal 拦截了 0 项。关于同步设备和屏蔽广告的回答来自 Brave。我们在 Mac 上的 Brave 1.101.68 中开启 Widevine 后播放了一个受保护的测试视频。"
     },
     "rev:brave:method[2][0]": {
       "h": "36e091155fba",
@@ -165,8 +165,8 @@
       "t": "Brave 代码支持导入"
     },
     "rev:brave:compat.table.row[0].c[1]": {
-      "h": "96767188e3ba",
-      "t": "**Brave 可以导入 Chrome 书签。** 我们的三个测试书签都连同文件夹导入了。"
+      "h": "fee7003f1720",
+      "t": "**导入 Brave 的 Chrome 书签保留了文件夹**。"
     },
     "rev:brave:compat.table.row[1].c[0]": {
       "h": "4e27a1114fe0",
@@ -213,8 +213,8 @@
       "t": "它能否无需设置就拦截广告？"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[0].t[0]": {
-      "h": "bbb4a5d0b4ef",
-      "t": "**无需额外安装任何东西。**Brave 表示，Shields 默认会拦截第三方广告和跟踪器。在我们测试的两个示例页面上，地址栏中的狮子图标显示：Harbor Ferries 页面拦截了 5 项内容，Larkhollow Journal 页面拦截了 0 项。"
+      "h": "7251b2b3d137",
+      "t": "**不需要额外安装任何东西。** Brave 表示，Shields 默认会屏蔽第三方广告和跟踪器。点击地址栏里的狮子图标，就能看到 Shields 在该页面屏蔽了什么。"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[1].t[0]": {
       "h": "18a990319449",

@@ -9,9 +9,9 @@ export const granolaAlternatives: AlternativesGuide = {
   slug: "granola",
   lead: "Can you send AI meeting notes straight to your team, or do you need to check **who promised what** first?",
   quickTake:
-    "Try **Meetily** for action items.\nUse **Yogurt** to bring over your Granola notes.\nChoose **Anarlog** to edit the transcript yourself.",
+    "Try **Meetily** for action items, and check the recap before sending it.\nUse **Yogurt** to bring over your Granola notes. Try a copy first, because we haven’t tested a real export.\nChoose **Anarlog** to edit the transcript yourself.",
   overview:
-    "Try Meetily first. **Its first summary had every job and final deadline right each time we gave it our made-up call**, though it also added details nobody said.\n\nYogurt scored highest for features. Two of its three summaries got a person or date wrong. Summary accuracy doesn’t count toward the grade. Stay with Granola if you take notes on your phone.",
+    "Start with Meetily if action items matter most. **It kept up when plans changed**, though its summaries also added details nobody said.\n\nYogurt scored highest for features, but its Next steps can leave out entire assignments or mix up who owes what by when. Stay with Granola if you take notes on your phone.",
   original: {
     intro:
       "Granola turns a call and your own rough notes into a tidy summary, **without a bot joining the meeting**.",
@@ -56,8 +56,7 @@ export const granolaAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/granola/yogurt-summary.webp",
           alt: "Yogurt’s summary of the made-up call. Next steps give John the booking form by January 15, Sam the photo licenses by January 12 and Priya the launch email by January 14",
-          caption:
-            "From the first of three live calls on Linux. All its next steps are right.",
+          caption: "Yogurt’s summary with owners and deadlines in Next steps.",
           width: 2000,
           height: 1250,
         },
@@ -65,7 +64,7 @@ export const granolaAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/granola/yogurt-next-steps.webp",
           alt: "Close-up of Yogurt’s summary. Next steps: John tests the booking form by Friday, January 15, Sam sends the photo licenses by Tuesday, January 12, and Priya writes the launch email by Thursday, January 14",
           caption:
-            "Yogurt gave each task an owner and a date after our first call on Linux, though its next two summaries had mistakes.",
+            "Check owners and dates carefully. Yogurt’s summaries can mix up names and deadlines.",
           width: 1040,
           height: 602,
         },
@@ -85,7 +84,7 @@ export const granolaAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Yogurt followed both changes of plan in all three live calls on Linux, but **only the first summary’s Next steps gave everyone the right job and deadline**. The second called Jon “Client” and lost the email’s deadline. The third listed only Jon’s job there.",
+          "Yogurt follows changes of plan during a call, but **its summaries can drop a deadline or mix up who owns a task**. Check Next steps before sending them out.",
         quotes: [
           {
             kind: "good",
@@ -103,17 +102,17 @@ export const granolaAlternatives: AlternativesGuide = {
           },
         ],
         good: [
-          "**You can bring your Granola history.** Yogurt takes the file Granola emails you, on any Granola plan. It kept every title, date, note, summary and speaker from our made-up file, but we haven’t tried a real export.",
-          "**You can upload an old recording.** We gave it an 80-second sound file on a Mac without turning on the microphone, and it put the right speaker on every line.",
-          "**It finds your own notes too.** Searching for a word we had only typed brought up all three meetings.",
+          "**You can bring your Granola history.** Yogurt accepts the CSV Granola emails you on any plan. Try a copy first, because we haven’t tested a real export.",
+          "**You can upload an old recording.** Yogurt turns saved audio files into transcripts and notes without turning on your microphone.",
+          "**It searches your own notes too.** You can find past meetings by words from the call or from notes you typed.",
         ],
         bad: [
-          "**Two of its three live summaries got a person or date wrong.** The second didn’t name Jon as the tester or say when the email was due. The third put the launch on the wrong day of the week.",
+          "**Summaries often leave out assignments or mix up people and dates.** Check task owners, deadlines and days of the week before sharing.",
           "**It’s very new.** The project went public in November 2026 and gets frequent updates.",
-          "**It can give a job to the wrong person.** We uploaded one recording of the call on a Mac, and the transcript had Maya’s job going to Sam. In three summaries, Next steps gave it to Maya twice and to both of them once.",
-          "**Your own notes may stay separate.** The reminder we typed was saved every time, but no first summary mentioned it. It appeared once we asked for a new one.",
-          "**We found no way to correct the transcript.** You can’t fix a misheard word or put a name on Them. Adding Jon to the guest list did put his name in the next summary.",
-          "**The first launch is a big download.** On our Mac with 16 GB of memory, Yogurt 0.3.126 downloaded 6.8 GB of models before we answered the first setup question. For an Apple silicon Mac with 48 GB and default English settings, we estimate about 21 GB from its setup code, including a model upgrade. On our Linux computer with 60 GB of memory, the models took up 19 GB of storage at first, then 14 GB.",
+          "**Check task owners on uploaded recordings too.** A misattributed line in the transcript can assign someone’s task to the wrong person.",
+          "**Your own notes may stay out of the first summary.** Yogurt saves what you type during a call, but you may need to regenerate the summary to include it.",
+          "**You can’t edit the transcript directly.** There’s no way to fix a misheard word or rename Them in the transcript, though adding someone to the guest list can put their name in the next summary.",
+          "**Set aside time for the first launch.** Yogurt downloads at least several gigabytes before you can use it. On a Mac with lots of memory, expect about 21 GB.",
         ],
         questions: [
           {
@@ -136,20 +135,21 @@ export const granolaAlternatives: AlternativesGuide = {
     },
     anarlog: {
       intro:
-        "Anarlog keeps your own notes, the summary and the transcript side by side. **It suits people who want to choose which AI reads their meetings.** It used to be called Hyprnote.",
+        "Anarlog keeps your notes beside the transcript. **You can correct a name throughout the meeting.** It used to be called Hyprnote.",
       slides: [
         {
           src: "/store-preview/guides/granola/anarlog-typed-note.webp",
           alt: "Close-up of an Anarlog note during recording, with the typed line “ask Priya about the old logo”",
           caption:
-            "We typed this during the call, and Anarlog saved it word for word.",
+            "Notes you type during a call stay saved alongside the transcript.",
           width: 749,
           height: 432,
         },
         {
           src: "/store-preview/guides/granola/anarlog-summary.webp",
           alt: "The end of an Anarlog summary, with the transcript pasted in and a Next Steps line saying no owners or deadlines were mentioned",
-          caption: "With Llama 3.2, Next Steps missed all three jobs.",
+          caption:
+            "With the default Llama 3.2 model, Next Steps can miss tasks completely.",
           width: 2000,
           height: 1250,
         },
@@ -157,7 +157,7 @@ export const granolaAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/granola/anarlog-transcript.webp",
           alt: "Anarlog’s transcript of the made-up call, with each line marked You or Speaker 1",
           caption:
-            "It caught both changes here but heard Priya as “PREA”. The next two transcripts turned January 15 into January 5.",
+            "Check names and dates in the transcript before asking for a summary.",
           width: 2000,
           height: 1250,
         },
@@ -170,7 +170,7 @@ export const granolaAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Anarlog gives you the most control over what the AI reads, but **the summary is only as good as the model you set up**. None of our three summaries was ready to send with the model its own guide suggests. A different one gave the right person every job once we changed a setting.",
+          "**Plan to check the transcript and choose your summary model carefully.** With default local models on Linux, summaries still needed editing before sharing.",
         quotes: [
           {
             kind: "good",
@@ -181,22 +181,22 @@ export const granolaAlternatives: AlternativesGuide = {
           },
         ],
         good: [
-          "**You can correct the transcript.** We fixed a misheard word and changed Speaker 1 to Jon everywhere at once. Both were still there after a restart.",
-          "**It keeps your notes with the call.** What we typed was saved word for word, and the transcript showed who was speaking.",
+          "**You can edit the transcript.** Fix a misheard word or rename a speaker everywhere at once, and your changes stay saved after a restart.",
+          "**It keeps your notes beside the call.** Notes you type during a meeting stay saved next to the speaker-labeled transcript.",
           "**It saves the most file types.** Export to PDF, text, Markdown or Org, with your notes, the summary, the transcript or all three.",
         ],
         bad: [
-          "**Two of its three transcripts got a deadline wrong.** The first caught both changes of plan but misheard Priya’s name. The other two turned January 15 into January 5, and their summaries repeated the mistake. You can correct the transcript before you ask for a new summary.",
-          "**The summary depends on the model you set up.** With Llama 3.2, the one its guide suggests, none of our three summaries was ready to send.",
-          "**The free setup can come back empty.** Qwen 3.5 4B in Ollama gave us no summary in three tries, because the text was cut off at Ollama’s standard length limit. Raising the OLLAMA_CONTEXT_LENGTH setting to 16384 gave us one all three times. Each had the right person on every job and a few made-up details.",
-          "**Free private summaries take some setup.** You install a second program, such as Ollama, or use your own AI account. Hosted AI needs Pro at $14 a month.",
-          "**Search missed words in our notes and transcripts.** It found meetings by title, but nothing for “gift card” or “logo”.",
+          "**Most transcripts got a name or date wrong.** Fix any wrong date in the transcript first, or the summary will repeat it.",
+          "**Summary quality depends on the model you set up.** With Llama 3.2, the model its guide suggests, none of the summaries were ready to send.",
+          "**Larger local models need extra setup on Linux.** Raising Ollama’s context limit improved task tracking with Qwen 3.5 4B, though summaries still added details nobody said.",
+          "**The Mac build you install here blocks local model servers.** It can’t connect to Ollama or LM Studio for local summaries, and Apple Speech requires a separate download.",
+          "**Search may only find titles.** Words inside your notes and transcripts may not turn up in search.",
           "**Windows and Linux are still in beta.** Live transcription on your own computer needs an Apple silicon Mac.",
         ],
         questions: [
           {
             q: "What’s free in Anarlog?",
-            a: "**Recording, notes and AI you set up yourself.** Pro costs $14 a month or $140 a year and adds hosted AI, sync, sharing, and Google and Outlook calendars.",
+            a: "**You can record and take notes without an account.** Anarlog’s own app offers hosted AI with Pro for $14 a month or $140 a year.",
             sources: [
               ["Anarlog’s help page", "https://docs.anarlog.so/help"],
               ["Anarlog’s calendar guide", "https://docs.anarlog.so/calendar"],
@@ -220,7 +220,7 @@ export const granolaAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/granola/meetily-summary.webp",
           alt: "Meetily’s summary of the made-up call beside its transcript. A table gives John the booking form by January 15, Sam the photo licenses by January 12 and Priya the launch email by January 14",
           caption:
-            "The table is right. The first sentence wrongly hands the website to the Cedar team.",
+            "Action items can be accurate even when the summary text adds details nobody said.",
           width: 2000,
           height: 1250,
         },
@@ -240,7 +240,7 @@ export const granolaAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Meetily **got every job and final deadline right in all three recordings** of our made-up call, even after two corrections. Each summary also added something nobody said.",
+          "On our sample call, Meetily got every job and deadline right, even after plans changed. It also added things nobody said, so read the summary before you send it.",
         quotes: [
           {
             kind: "bad",
@@ -252,14 +252,14 @@ export const granolaAlternatives: AlternativesGuide = {
         ],
         good: [
           "**No account or second program needed.** Meetily comes with its own way to run a summary model, and it can also use Ollama, Claude and others.",
-          "**It kept up when plans changed.** Its first summary had every job and final deadline right in three live calls on Linux and one recording uploaded on a Mac. The call times it lists beside them can point to the older date.",
+          "**It kept up when plans changed.** First summaries kept the final owners and deadlines, though timestamps beside them can still point to an earlier date.",
         ],
         bad: [
-          "**It doesn’t tell you who spoke**, and we found no way to fix a misheard word. Speaker names are part of Meetily Pro, which costs $10 per user a month, billed yearly.",
-          "**There’s no notepad for the call.** You can add context before making a summary, but there was nowhere to type while recording. The note we added afterward didn’t make it into any of the three summaries, and the box was empty after a restart.",
-          "**A second summary can be worse than the first.** The one we asked for replaced our edit and moved Priya’s deadline from Thursday to Tuesday.",
-          "**It adds things nobody said.** Each of those four summaries did. On the Mac, the table correctly gave Sam the photo licenses, but the decisions said Sam took over from Jon. It was Maya. That summary and one from Linux also handed the website to another team, when only Maya was moving.",
-          "**The automatic summary didn’t always appear.** We recorded a 10-minute mock meeting several times with Meetily 0.5.1 on a Mac. The app logged two summaries as ready about 69 and 79 seconds after we pressed Stop. Twice we stopped from the menu bar and saw no summary within 11 minutes. We don’t know why. We had too few comparable runs to grade speed.",
+          "**It doesn’t tell you who spoke**, and there’s no way to fix a misheard word. Speaker names require Meetily Pro, which costs $10 per user a month, billed yearly.",
+          "**There’s no notepad during the call.** You can add context afterward before summarizing, though it may not carry into the summary and can clear after a restart.",
+          "**Regenerating a summary can make it worse.** Asking for a second summary overwrites your edits and can change a deadline.",
+          "**Summaries can invent details.** Check the decisions section carefully. Meetily added handoffs and team moves nobody mentioned, even when its action-item table was right.",
+          "**The automatic summary doesn’t always show up.** Check that you have one before you move on.",
         ],
         questions: [
           {
@@ -275,15 +275,18 @@ export const granolaAlternatives: AlternativesGuide = {
     heading: "Can you bring your Granola notes?",
     table: {
       takeaway:
-        "**Yogurt kept the titles and dates of our made-up meetings, and Anarlog didn’t.** Ask Granola for the export before you delete your account.",
+        "**Yogurt keeps your titles and dates. Anarlog doesn’t.** We haven’t tried either with a real export. Ask Granola for your export before deleting your account.",
       columns: ["Bring Granola notes in", "How", "What to expect"],
       rows: [
         {
           app: "Yogurt",
           cells: [
-            { status: "verified", text: "Kept everything in our CSV" },
+            {
+              status: "verified",
+              text: "Kept titles and dates in our sample file",
+            },
             "Granola’s CSV file or a direct connection",
-            "Expect titles, dates, notes, summaries and speakers from the CSV. Update Yogurt before a direct import, because a bug fixed in December 2026 made it miss older meetings.",
+            "Yogurt kept titles, dates, notes, summaries and speakers in a sample CSV (real export untested). Update Yogurt before a direct import to avoid an older bug that missed older meetings.",
           ],
         },
         {
@@ -291,7 +294,7 @@ export const granolaAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Titles and dates lost" },
             "Granola’s CSV file. The option only appeared once the Granola app was installed.",
-            "Notes, summaries and transcripts came across, but **every meeting was named after the file and had no date**. The CSV still has both.",
+            "Anarlog kept the notes, summaries and transcripts, but used the file name as the title and showed the import date instead of the meeting date.",
           ],
         },
         {
@@ -304,7 +307,7 @@ export const granolaAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "We made up the meetings in our CSV. We haven’t tried moving a real Granola library, because that needs a Granola account with real meetings in it.",
+        "Based on a sample CSV built in Granola’s format. We haven’t tested a real Granola export.",
     },
     body: "**Granola’s export includes notes older than 30 days**, even on the free plan. It leaves out deleted notes and any meeting without a summary.",
     evidence: {

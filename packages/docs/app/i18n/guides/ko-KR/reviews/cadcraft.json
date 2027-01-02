@@ -41,8 +41,8 @@
       "t": "**여러 도면의 시트를 관리한다면 AutoCAD를 계속 사용하세요.** CADCraft는 개별 시트에서 축척이 적용된 뷰를 지원하지만, 연결된 파일을 모으는 AutoCAD의 Sheet Set Manager와 eTransmit 기능은 없습니다.\n\n여기서 설치하는 버전은 DWG 파일을 열거나 연결된 도면을 첨부할 수 없습니다. CADCraft 자체 데스크톱 앱은 둘 다 지원하지만, DWG를 저장할 때 개체가 누락될 수 있습니다."
     },
     "rev:cadcraft:takeaway": {
-      "h": "4ffe39f6dc97",
-      "t": "**AutoCAD로 다시 보낼 필요가 없는 개인용 2D 도면에는 CADCraft를 고려하세요.** DXF를 편집하고 인쇄용 PDF를 보낼 수 있습니다.\n\nAgent-Native가 설치하는 초기 버전은 DWG를 열거나 연결된 도면을 첨부할 수 없습니다. 자동 저장이 없으므로 탭을 닫으면 저장되지 않은 편집을 잃을 수 있습니다.\n\n**클라이언트 DWG, 3D 모델링, 여러 도면으로 된 시트 세트에는 AutoCAD를 계속 사용하세요.** CADCraft는 Visual LISP 지원에 빈틈이 있고 AutoCAD의 binary plot styles를 가져올 수 없습니다."
+      "h": "7b40f5eb02ee",
+      "t": "**AutoCAD로 다시 보낼 필요가 없는 개인용 2D 도면에는 CADCraft를 고려하세요.** DXF를 편집하고 인쇄용 PDF를 보낼 수 있습니다.\n\nAgent-Native가 설치하는 초기 버전은 DWG를 열거나 연결된 도면을 첨부할 수 없습니다. 탭을 닫거나 충돌이 발생한 후에도 저장되지 않은 편집을 복구해 주지만, DXF를 대신 저장해 주지는 않습니다.\n\n**클라이언트 DWG, 3D 모델링, 여러 도면으로 된 시트 세트에는 AutoCAD를 계속 사용하세요.** CADCraft는 Visual LISP 지원에 빈틈이 있고 AutoCAD의 binary plot styles를 가져올 수 없습니다."
     },
     "rev:cadcraft:feedback": {
       "h": "67f1acdfe41d",
@@ -57,8 +57,8 @@
       "t": "도면이 **CADCraft**에서는 제대로 보여도 고객이 AutoCAD에서 열면 달라질 수 있습니다."
     },
     "rev:cadcraft:v.good[0]": {
-      "h": "bb5f7f012c3a",
-      "t": "**패널에 해칭할 때는 잘라낸 부분이 선명하게 남도록 하세요.** 저희 패널의 패턴은 검은색으로 인쇄됐고, 저장한 DXF에서도 편집 가능하게 유지됐습니다."
+      "h": "66dc919017cb",
+      "t": "**패널에 해칭할 때는 잘라낸 부분이 선명하게 남도록 하세요.** 해치를 검은색으로 인쇄하고 DXF에서 계속 편집할 수 있습니다."
     },
     "rev:cadcraft:v.good[1]": {
       "h": "6ba203f1a828",
@@ -169,12 +169,12 @@
       "t": "가져오는 것"
     },
     "rev:cadcraft:compat.table.takeaway": {
-      "h": "f75de0432d4c",
-      "t": "**DXF도 변경되어 돌아올 수 있습니다.** 한 도면에서는 드릴 주석 아래 선 2개가 짧아져 돌아왔습니다."
+      "h": "f52a201f6fc1",
+      "t": "**AutoCAD에서 선을 확인하세요.** 한 도면에서 드릴 가공 주석 아래의 선 두 개가 짧아졌습니다."
     },
     "rev:cadcraft:compat.table.caption": {
-      "h": "d4dfcd7e0820",
-      "t": "여기서 사용하는 앱으로 DXF 18개와 DWG 2개를 확인했습니다. 별도 다운로드 앱은 데스크톱 문서를 참고했습니다."
+      "h": "2f73c3c0cb79",
+      "t": "파일 결과는 여기서 설치하는 웹 버전에 해당합니다. 데스크톱 기능은 CADCraft 문서를 참고했습니다."
     },
     "rev:cadcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -197,8 +197,8 @@
       "t": "20개 중 0개 통과"
     },
     "rev:cadcraft:compat.table.row[1].c[1]": {
-      "h": "40cf319e53b2",
-      "t": "**AutoCAD는 저장한 사본 1개를 열지 못했습니다.** CADCraft는 한 도면에서 드릴 주석 아래 선 2개를 짧게 잘랐고, 사본 18개 중 17개에 빈 레이어를 추가했습니다."
+      "h": "6449f94722c2",
+      "t": "**AutoCAD는 저장한 사본 1개를 열지 못했습니다.** 대부분의 사본에 빈 레이어가 추가됐습니다."
     },
     "rev:cadcraft:compat.table.row[2].c[0]": {
       "h": "ecaf4b6fcb42",
@@ -261,8 +261,8 @@
       "t": "CADCraft는 작업 내용을 자동으로 저장하나요?"
     },
     "rev:cadcraft:qa[0][1]": {
-      "h": "e114ced4c406",
-      "t": "**탭을 닫기 전에 DXF 파일을 저장하세요.** DXF 자동 저장은 별도의 데스크톱 앱에서만 제공됩니다."
+      "h": "9dac4bf41878",
+      "t": "**DXF는 직접 저장하세요.** CADCraft를 다시 열면 저장하지 않은 편집 내용이 돌아오지만, 별도의 데스크톱 앱에서만 DXF 파일을 자동으로 저장합니다."
     },
     "rev:cadcraft:qa[0][2]": {
       "h": "656818c11195",
@@ -393,8 +393,8 @@
       "t": "입력하는 동안 최종 탭, 들여쓰기 또는 열 위치를 미리 볼 수 없습니다."
     },
     "rev:cadcraft:note:linked-tables": {
-      "h": "2fc91d6b4f6e",
-      "t": "CADCraft에서는 표 테두리를 선택하고 Insert → Data Link를 선택합니다. CSV를 고르자 표에 이름과 도시가 채워졌습니다. 이후 파일의 변경 내용이 반영되는지는 확인하지 않았습니다. Excel 셀 범위에 연결하거나 변경 내용을 다시 쓸 수 없습니다."
+      "h": "a4b2dc50c19d",
+      "t": "CADCraft에서는 표 테두리를 선택하고 Insert → Data Link를 선택합니다. CSV를 선택해 표를 채우세요. 이후 파일의 변경 내용이 반영되는지는 확인하지 않았습니다. Excel 셀 범위에 연결하거나 변경 내용을 다시 쓸 수 없습니다."
     },
     "rev:cadcraft:note:plot-styles": {
       "h": "df859cc949b7",
@@ -405,11 +405,11 @@
       "t": "경로를 나중에 바꾸면 경로를 따라 복사한 객체가 변경된 경로를 따라가지 않습니다."
     },
     "rev:cadcraft:note:reusable-blocks": {
-      "h": "78a13de0d166",
+      "h": "52e1d37bd37a",
       "t": "블록을 편집하면 모든 복사본이 업데이트됩니다. 기존 동적 블록은 조정할 수 있지만, 새 동적 블록은 AutoCAD에서만 만들 수 있습니다."
     },
     "rev:cadcraft:note:object-snaps": {
-      "h": "660e2f71a2c7",
+      "h": "373a498cf572",
       "t": "두 앱 모두 끝점, 중간점, 중심점, 교차점을 지원합니다. 3D 스냅은 AutoCAD에서만 지원합니다."
     },
     "rev:cadcraft:note:sheet-set-manager": {
@@ -417,11 +417,11 @@
       "t": "개별 시트는 지원하지만 여러 도면 세트를 위한 AutoCAD의 시트 세트 관리자는 없습니다."
     },
     "rev:cadcraft:note:trace-overlays": {
-      "h": "b1b666fb3cbf",
+      "h": "eb8b66a6f7c3",
       "t": "AutoCAD Trace에 해당하는 기능이 없습니다. 별도 레이어에 표시해도 도면 자체가 변경됩니다."
     },
     "rev:cadcraft:note:drawing-packages": {
-      "h": "f7cad574afe7",
+      "h": "f9077c5bc0b6",
       "t": "eTransmit에 해당하는 기능이 없습니다. 도면을 보내기 전에 연결된 파일을 직접 모아야 합니다."
     },
     "rev:cadcraft:note:3d-modeling": {

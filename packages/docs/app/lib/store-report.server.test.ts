@@ -170,9 +170,13 @@ it("keeps the local OpenClaw edition distinct from upstream automation and names
     "verified",
     "verified",
   ]);
-  // oracle-change: The version and edition moved from the row to the method.
-  expect(watermark?.note).toContain(
-    "We saw none in Concat’s standard export or a six-second 4K clip, in desktop exports from Kdenlive and Shotcut, or in a free 720p export from FilmCraft.",
+  // oracle-change: The row names the export limits. The method keeps the clip length and edition.
+  expect(watermark?.note).toContain("4K exports from Concat showed none");
+  expect(watermark?.note).toContain("Kdenlive and Shotcut on desktop");
+  expect(watermark?.note).toContain("FilmCraft at 720p");
+  expect(guideData("capcut")?.method).toContain("six-second silent H.264 clip");
+  expect(guideData("capcut")?.method).toContain(
+    "free 720p export checks used the web edition",
   );
   // oracle-change: The method says what FilmCraft does with captions instead of listing the seconds we checked.
   expect(guideData("capcut")?.method).toContain(
@@ -437,9 +441,9 @@ it("grades MarkText, Typora and Zettlr from one Mac test on every page", () => {
   const gmailGuide = alternatives.find(({ slug }) => slug === "gmail");
   assert.isDefined(docsGuide);
   assert.isDefined(gmailGuide);
-  // oracle-change: One five-app test on Dec 28 grades the Google Docs page.
+  // oracle-change: The Dec 31 five-app sitting grades the Google Docs page.
   expect(performance(guideScores(docsGuide).rows, "WordCraft")).toBeCloseTo(
-    81.68,
+    78.56,
     1,
   );
   // oracle-change: Thunderbird’s letter now comes from the ordinary-mailbox test on the Outlook page.

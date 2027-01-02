@@ -1,0 +1,226 @@
+name: Blood Browser Local testing release
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_prerelease:
+        description: Publish the tested DMG and manifest as a public GitHub prerelease
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blood-browser-local-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    if: github.repository == 'BuilderIO/agent-native' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    runs-on: macos-26
+    timeout-minutes: 20
+    outputs:
+      input: ${{ steps.pack.outputs.input }}
+      digest: ${{ steps.pack.outputs.digest }}
+    steps:
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: mods/blood-browser
+      - &node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - &dependencies
+        name: Install locked host dependencies without lifecycle scripts
+        run: npm ci --prefix mods/blood-browser/host --ignore-scripts --no-audit --no-fund
+      - name: Prepare the pinned Apple silicon bundle
+        id: pack
+        working-directory: mods/blood-browser
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          node host/node_modules/electron/install.js
+          mkdir "$RUNNER_TEMP/unsigned"
+          node host/package.mts "$RUNNER_TEMP/unsigned"
+          app="$RUNNER_TEMP/unsigned/Blood Browser Local.app"
+          node release/bundle.mts check "$app"
+          ditto -c -k --keepParent "$app" "$RUNNER_TEMP/unsigned.zip"
+          echo "input=unsigned-signing-input-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+          echo "digest=$(shasum -a 256 "$RUNNER_TEMP/unsigned.zip" | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.pack.outputs.input }}
+          path: ${{ runner.temp }}/unsigned.zip
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 1
+
+  sign:
+    needs: package
+    if: github.repository == 'BuilderIO/agent-native' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    runs-on: macos-26
+    timeout-minutes: 60
+    outputs:
+      artifact: ${{ steps.verify.outputs.artifact }}
+    steps:
+      - *checkout
+      - *node
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ needs.package.outputs.input }}
+          path: ${{ runner.temp }}
+      - name: Check the signing input before importing credentials
+        working-directory: mods/blood-browser
+        shell: bash
+        env:
+          INPUT_REVISION: ${{ needs.package.outputs.digest }}
+        run: |
+          set -euo pipefail
+          [[ "$INPUT_REVISION" =~ ^[a-f0-9]{64}$ ]] || exit 1
+          echo "$INPUT_REVISION  $RUNNER_TEMP/unsigned.zip" | shasum -a 256 -c -
+          mkdir "$RUNNER_TEMP/stage" "$RUNNER_TEMP/assets"
+          ditto -x -k "$RUNNER_TEMP/unsigned.zip" "$RUNNER_TEMP/stage"
+          app="$RUNNER_TEMP/stage/Blood Browser Local.app"
+          node release/bundle.mts check "$app"
+          plutil -replace CFBundleVersion -string "$GITHUB_RUN_NUMBER" "$app/Contents/Info.plist"
+          version=$(jq -er '.upstream.tag | ltrimstr("v")' source.json)
+          echo "RELEASE_VERSION=$version-test.$GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
+      - name: Sign inside out, notarize and staple the app and disk image
+        working-directory: mods/blood-browser
+        shell: bash
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: W3PMF2T3MW
+        run: |
+          set -euo pipefail
+          umask 077
+          : "${APPLE_CERTIFICATE:?}" "${APPLE_CERTIFICATE_PASSWORD:?}" "${APPLE_ID:?}" "${APPLE_APP_SPECIFIC_PASSWORD:?}"
+          export -n APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD APPLE_ID APPLE_APP_SPECIFIC_PASSWORD
+          keychain="$RUNNER_TEMP/blood.keychain-db"
+          p12="$RUNNER_TEMP/signing.p12"
+          trap 'rm -f "$p12"; security delete-keychain "$keychain" || exit 1' EXIT
+          password=$(openssl rand -hex 32)
+          security create-keychain -p "$password" "$keychain"
+          security unlock-keychain -p "$password" "$keychain"
+          security set-keychain-settings -lut 3600 "$keychain"
+          printf '%s' "$APPLE_CERTIFICATE" | base64 --decode > "$p12"
+          security import "$p12" -k "$keychain" -P "$APPLE_CERTIFICATE_PASSWORD" -T /usr/bin/codesign >/dev/null
+          rm "$p12"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$password" "$keychain" >/dev/null
+          unset APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD password
+          umask 022
+          # Resolve the identity and its chain through the same search list as codesign.
+          # This disposable signing runner needs only the imported keychain.
+          security list-keychains -d user -s "$keychain"
+          identity=$(security find-identity -v -p codesigning | awk -v team="($APPLE_TEAM_ID)" '/Developer ID Application:/ && index($0,team) {print $2}')
+          if ! [[ "$identity" =~ ^[0-9A-Fa-f]{40}$ ]]; then
+            echo "Expected one Developer ID Application identity for the signing team." >&2
+            exit 1
+          fi
+          sign=(codesign --force --timestamp --sign "$identity")
+          runtime=("${sign[@]}" --options runtime)
+          team="anchor apple generic and certificate leaf[subject.OU] = \"$APPLE_TEAM_ID\""
+          app="$RUNNER_TEMP/stage/Blood Browser Local.app"
+          engine="$app/Contents/Resources/app/blood-browser"
+          frameworks="$app/Contents/Frameworks"
+          electron="$frameworks/Electron Framework.framework/Versions/A"
+          "${runtime[@]}" "$engine"
+          codesign --verify --strict -R="$team" "$engine"
+          node release/bundle.mts pin "$app"
+          for file in "$electron"/Libraries/*.dylib "$electron"/Helpers/{app_shim_loader,chrome_crashpad_handler} "$frameworks/Squirrel.framework/Versions/A/Resources/ShipIt"; do
+            "${runtime[@]}" "$file"
+          done
+          for framework in "$frameworks"/*.framework; do
+            "${runtime[@]}" "$framework"
+          done
+          for helper in "$frameworks"/*.app; do
+            "${runtime[@]}" --entitlements release/electron.plist "$helper"
+          done
+          "${runtime[@]}" --entitlements release/electron.plist "$app"
+          codesign --verify --deep --strict -R="$team" "$app"
+          notarize() {
+            xcrun notarytool submit "$1" --apple-id "$APPLE_ID" --password "$APPLE_APP_SPECIFIC_PASSWORD" \
+              --team-id "$APPLE_TEAM_ID" --wait --timeout 20m --output-format json | jq -e '.status == "Accepted"'
+            xcrun stapler staple "$2"
+            xcrun stapler validate "$2"
+          }
+          ditto -c -k --keepParent "$app" "$RUNNER_TEMP/signed.zip"
+          notarize "$RUNNER_TEMP/signed.zip" "$app"
+          spctl --assess --type execute "$app"
+          ln -s /Applications "$RUNNER_TEMP/stage/Applications"
+          dmg="$RUNNER_TEMP/assets/Blood-Browser-Local-$RELEASE_VERSION-arm64.dmg"
+          hdiutil create -fs HFS+ -format UDZO -volname 'Blood Browser Local' -srcfolder "$RUNNER_TEMP/stage" "$dmg"
+          "${sign[@]}" "$dmg"
+          notarize "$dmg" "$dmg"
+          codesign --verify --strict -R="$team" "$dmg"
+          spctl --assess --type open --context context:primary-signature "$dmg"
+      # Install and run host code only after the signing keychain has been removed.
+      - *dependencies
+      - name: Exercise the app copied from the final DMG and record its pins
+        id: verify
+        shell: bash
+        working-directory: mods/blood-browser
+        run: |
+          set -euo pipefail
+          dmg="$RUNNER_TEMP/assets/Blood-Browser-Local-$RELEASE_VERSION-arm64.dmg"
+          mount="$RUNNER_TEMP/volume"
+          app="$RUNNER_TEMP/Blood Browser Local.app"
+          mkdir "$mount"
+          hdiutil verify "$dmg"
+          hdiutil attach -readonly -nobrowse -mountpoint "$mount" "$dmg"
+          trap 'hdiutil detach "$mount"' EXIT
+          ditto "$mount/Blood Browser Local.app" "$app"
+          codesign --verify --strict --deep "$app"
+          xcrun stapler validate "$app"
+          spctl --assess --type execute "$app"
+          node host/smoke.mts "$app"
+          codesign --verify --strict --deep "$app"
+          node release/bundle.mts manifest "$app" "$dmg" "${{ inputs.publish_prerelease }}"
+          cd "$RUNNER_TEMP/assets"
+          shasum -a 256 ./*.dmg ./*.json > SHA256SUMS
+          echo "artifact=blood-browser-local-$RELEASE_VERSION-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.verify.outputs.artifact }}
+          path: ${{ runner.temp }}/assets/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    needs: sign
+    if: inputs.publish_prerelease && github.repository == 'BuilderIO/agent-native' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ needs.sign.outputs.artifact }}
+          path: assets
+      - name: Create a versioned testing prerelease without moving latest
+        working-directory: assets
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha256sum --check SHA256SUMS
+          tag=$(jq -er --arg sha "$GITHUB_SHA" 'select(.sourceCommit == $sha and .channel == "testing") | .tag' ./*.json)
+          [[ "$tag" =~ ^blood-browser-local-v[0-9]+\.[0-9]+\.[0-9]+-test\.[0-9]+$ ]]
+          [[ "$tag" == *"-test.$GITHUB_RUN_NUMBER" ]]
+          gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$tag" -f sha="$GITHUB_SHA" --silent
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --latest=false \
+            --title "Blood Browser Local ${tag#blood-browser-local-v}" \
+            --notes 'For offline testing on Apple silicon with macOS 15 or later. Independent Electron interface for the Context.dev Blood Browser engine. Use only trusted synthetic content. General web browsing is unavailable.' \
+            ./*.dmg ./*.json SHA256SUMS

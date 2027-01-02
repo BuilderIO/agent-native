@@ -157,8 +157,8 @@
       "t": "41 partitions sur 63 correspondent"
     },
     "rev:musescore:compat.table.row[1].c[1]": {
-      "h": "92e972983a63",
-      "t": "**Vérifiez les paroles et les rythmes par rapport à l’original.** MuseScore a parfois perdu la deuxième ligne de paroles sur une note. Les 18 partitions qui ont nécessité l’ignorance des avertissements présentent toutes des durées de notes modifiées."
+      "h": "00f4984726ed",
+      "t": "**Vérifiez les paroles et les rythmes par rapport à l’original.** Le second texte d’une note peut disparaître. Dans notre corpus médiéval, chaque fichier qui exigeait d’ignorer un avertissement présentait des durées de notes modifiées."
     },
     "rev:musescore:compat.table.row[2].c[0]": {
       "h": "5367d621b6d4",

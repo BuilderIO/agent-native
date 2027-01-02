@@ -5,8 +5,8 @@
       "t": "Avaliação do DeckCraft: ele pode substituir o PowerPoint em 2027?"
     },
     "rev:deckcraft:edition": {
-      "h": "6d7405ca013c",
-      "t": "Testado em dezembro de 2026. As notas de arquivos são da versão web que o Get instala. As notas de velocidade usam a versão web publicada pelos criadores do DeckCraft."
+      "h": "cb0af9feb46c",
+      "t": "Testado em dezembro de 2026. As notas de arquivos são da edição web que você instala aqui. As notas de velocidade usam a versão web publicada pelos criadores do DeckCraft."
     },
     "rev:deckcraft:choice": {
       "h": "2dec089f6d2f",
@@ -53,8 +53,8 @@
       "t": "O DeckCraft é um editor gratuito e de código aberto para apresentações que você mesmo prepara, com abas, miniaturas e notas do apresentador nos lugares em que ficam no PowerPoint. Vídeos e animações complexas exigem ensaio, e a versão web não consegue usar fontes instaladas no seu computador."
     },
     "rev:deckcraft:v.intro": {
-      "h": "daf140be2341",
-      "t": "O **DeckCraft** coloca os slides e as anotações do orador onde os usuários do PowerPoint esperam. Ensaie antes de apresentar, especialmente se a apresentação usar fontes personalizadas ou animações."
+      "h": "0b8d147efba6",
+      "t": "Sua empresa tem fonte própria? **Isso define de qual DeckCraft você precisa.**"
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",
@@ -81,8 +81,8 @@
       "t": "**Foram relatados travamentos, vídeos que não reproduzem e notas do apresentador na tela do público.**"
     },
     "rev:deckcraft:v.bad[3]": {
-      "h": "252e6cb76583",
-      "t": "**Vocês precisam se lembrar de salvar.** O DeckCraft pode recuperar o trabalho depois de uma falha, mas não salva automaticamente enquanto vocês trabalham."
+      "h": "75d46da30983",
+      "t": "**Salve o arquivo você mesmo.** A versão instalada pelo Agent-Native recupera alterações não salvas depois de recarregar ou de uma falha sem atualizar seu arquivo no disco, enquanto a versão web dos criadores pode perder alterações não salvas ao recarregar."
     },
     "rev:deckcraft:win.alt": {
       "h": "f24d973fbb98",
@@ -93,12 +93,12 @@
       "t": "O slide de capa da NASA no DeckCraft."
     },
     "rev:deckcraft:slides[1].alt": {
-      "h": "c2d15887bf5c",
-      "t": "Classificador do DeckCraft organizando slides inventados de balsa em uma nova ordem."
+      "h": "e3e25828b5e5",
+      "t": "Reordenando slides sobre as fases da Lua no classificador de slides do DeckCraft."
     },
     "rev:deckcraft:method[0][0]": {
-      "h": "c6e1226f791d",
-      "t": "Nossas notas sobre janela do apresentador, impressão de folhetos, opções de PDF e substituição de fontes referem-se ao app para Mac. Para o teste web do DeckCraft 0.21.0, executamos o app web localmente no Chromium headless em um Mac. Oferecemos HTML e texto simples com a mesma redação, primeiro em uma caixa de texto vazia e depois com o título selecionado. O HTML incluía negrito e itálico, um link e dois marcadores. Verificamos os resultados na tela, não em um arquivo web salvo. No app para Mac, oferecemos rich text além de HTML e texto simples, colamos em uma caixa de texto vazia e verificamos os arquivos salvos. Após colar com clique direito e Paste, fechamos o app e reabrimos a apresentação. O vídeo mostra texto simples no editor web. Os menus apenas em inglês referem-se ao DeckCraft 0.20."
+      "h": "3894cdc8702a",
+      "t": "Nossas notas sobre janela do apresentador, impressão de folhetos, opções de PDF e substituição de fontes referem-se ao app para Mac. Em dezembro de 2026, verificamos a recuperação de alterações não salvas nas duas compilações web: a versão do Agent-Native restaura edições não salvas marcadas como “(Recovered)” sem sobrescrever seu arquivo, enquanto a versão 0.20.0 dos próprios criadores perdeu alterações não salvas ao recarregar. Para o teste web do DeckCraft 0.21.0, executamos o app web localmente no Chromium headless em um Mac. Oferecemos HTML e texto simples com a mesma redação, primeiro em uma caixa de texto vazia e depois com o título selecionado. O HTML incluía negrito e itálico, um link e dois marcadores. Verificamos os resultados na tela, não em um arquivo web salvo. No app para Mac, oferecemos rich text além de HTML e texto simples, colamos em uma caixa de texto vazia e verificamos os arquivos salvos. Após colar com clique direito e Paste, fechamos o app e reabrimos a apresentação. O vídeo mostra texto simples no editor web. Os menus apenas em inglês referem-se ao DeckCraft 0.20."
     },
     "rev:deckcraft:method[1][0]": {
       "h": "8abc2355bd0b",
@@ -149,12 +149,12 @@
       "t": "O que esperar"
     },
     "rev:deckcraft:compat.table.row[0].c[0]": {
-      "h": "5481e0f8ba0f",
-      "t": "12 de 19 pareceram corretos nos dois apps"
+      "h": "15ac943469aa",
+      "t": "Edições são salvas; pré-visualização pode diferir"
     },
     "rev:deckcraft:compat.table.row[0].c[1]": {
-      "h": "8f0ffaa2ecb7",
-      "t": "Todos os 19 decks mantiveram nossa edição, e 18 pareceram certos de volta no PowerPoint. Sete de 19 pareceram diferentes no próprio editor web do DeckCraft."
+      "h": "79a7ad73ab0d",
+      "t": "Quase todos os decks voltaram certos no PowerPoint, embora mais de um terço tenha parecido diferente dentro do editor web do DeckCraft."
     },
     "rev:deckcraft:compat.table.row[1].c[0]": {
       "h": "c0a3d0212a5c",
@@ -177,8 +177,8 @@
       "t": "Posso confiar no DeckCraft para uma apresentação ao vivo?"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.body": {
-      "h": "e28bdbc07153",
-      "t": "**Um apresentador viu as próprias notas do orador na tela do público.** O DeckCraft abre as notas em uma janela separada, então a posição delas importa quando você compartilha a tela.\n\nVocê encontrará transições de slides na mesma aba que no PowerPoint, mas algumas parecem diferentes no DeckCraft.\n\nO DeckCraft lista 64 efeitos de animação e não oferece suporte a vídeo WMV. Usuários relataram um travamento em um MacBook Pro com Touch Bar e um vídeo que não iniciava no Linux."
+      "h": "1dbdc95e36ff",
+      "t": "**Um apresentador viu as próprias notas do orador na tela do público.** O DeckCraft abre as notas em uma janela separada, então a posição delas importa quando você compartilha a tela.\n\nVocê encontrará transições de slides na mesma aba que no PowerPoint, mas algumas parecem diferentes no DeckCraft.\n\nO DeckCraft lista 64 efeitos de animação e não oferece suporte a vídeo WMV. Usuários também relataram travamentos em alguns Macs e vídeos que não iniciam no Linux."
     },
     "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
       "h": "3b351f54d371",
@@ -489,8 +489,8 @@
       "t": "Nos dois, você pode inserir uma tabela e editar as células diretamente no slide."
     },
     "rev:deckcraft:slides[1].clip.alt": {
-      "h": "c2d15887bf5c",
-      "t": "Classificador do DeckCraft organizando slides inventados de balsa em uma nova ordem."
+      "h": "e3e25828b5e5",
+      "t": "Reordenando slides sobre as fases da Lua no classificador de slides do DeckCraft."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.img[2].alt": {
       "h": "94fb858cbd92",
@@ -501,8 +501,8 @@
       "t": "A apresentação Northern Lights integrada do DeckCraft no Slide Sorter. O Flag overflow lista uma caixa de texto alta demais, no slide 1. Ao clicar nela, o slide abre com o subtítulo selecionado, sua segunda linha abaixo da caixa. Em seguida, os slides voltam ao normal."
     },
     "rev:deckcraft:perf": {
-      "h": "0b40a68f8af0",
-      "t": "**O PowerPoint gerou o PDF de uma apresentação muito longa no menor tempo**, à frente do Open Slide, com a edição web do DeckCraft bem atrás. O DeckCraft salvou um arquivo do PowerPoint um pouco antes do PowerPoint, e o PowerPoint abriu a apresentação primeiro. A exportação para PDF do DeckCraft ficou mais rápida desde então."
+      "h": "6090d84328b4",
+      "t": "**O PowerPoint gerou primeiro o PDF de uma apresentação muito longa**, à frente do Open Slide, com a edição web do DeckCraft bem atrás. O DeckCraft e o PowerPoint ficaram próximos ao abrir a apresentação e chegar ao último slide. O DeckCraft ficou um pouco à frente, mas a vantagem fica pequena demais para apontar um vencedor se não esperarmos pelo botão Copilot do PowerPoint. A exportação em PDF do DeckCraft ficou mais rápida desde então."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",
@@ -515,6 +515,14 @@
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
       "h": "0424a72cc18a",
       "t": "O editor web do DeckCraft com o título Northern Lights selecionado no slide 1 onde Command-V cola o texto simples Aurora Season Guide em estilo correspondente, e desfazer restaura Northern Lights"
+    },
+    "orig:powerpoint:perf.summary": {
+      "h": "6090d84328b4",
+      "t": "**O PowerPoint gerou primeiro o PDF de uma apresentação muito longa**, à frente do Open Slide, com a edição web do DeckCraft bem atrás. O DeckCraft e o PowerPoint ficaram próximos ao abrir a apresentação e chegar ao último slide. O DeckCraft ficou um pouco à frente, mas a vantagem fica pequena demais para apontar um vencedor se não esperarmos pelo botão Copilot do PowerPoint. A exportação em PDF do DeckCraft ficou mais rápida desde então."
+    },
+    "orig:powerpoint:perf.scope": {
+      "h": "f3c1bc7b6746",
+      "t": "Cinco rodadas por tarefa · Mac · 30 de dezembro de 2026"
     }
   }
 }

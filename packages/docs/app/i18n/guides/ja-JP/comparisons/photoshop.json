@@ -133,32 +133,32 @@
       "t": "**Photoshop を使ったことがある方なら、パネルやショートカットになじみがあるはずです。** PhotoCraft はアカウントやサブスクリプションなしで、Mac、Windows、Linux 上でオフライン動作します。"
     },
     "alt:photoshop:app:photocraft.rev.good[0]": {
-      "h": "d1fd0585de0d",
-      "t": "**チームメイトが Photoshop で作業を引き継げます。** ポスターの新しい都市名は PSD でも編集可能なまま残り、フォント、サイズ、間隔も維持されました。"
+      "h": "e9a7341a1bca",
+      "t": "**チームメイトが Photoshop で作業を引き継げます。** 簡単なテキストは、PSDを送り返しても編集できます。"
     },
     "alt:photoshop:app:photocraft.rev.good[1]": {
-      "h": "ec282e19a838",
-      "t": "**どちらの写真も切り抜かずに、2枚を合成できます。** Screen ブレンドモードでは、Normal に戻すまで、山の写真越しに灯台と海岸が見えます。"
+      "h": "c1c64344a1b3",
+      "t": "**どちらの写真も切り抜かずに、2枚を合成できます。** Screenを使うと、一方の写真がもう一方を通して見え、いつでもNormalに戻せます。"
     },
     "alt:photoshop:app:photocraft.rev.good[2]": {
-      "h": "a90e99b3fe5e",
-      "t": "**マスクやトーンカーブの編集を続けられます。** ここでインストールするバージョンでは、PSD を開き直した後でもマスクへの描画やカーブ上のポイントの移動ができました。"
+      "h": "1cd7ac5cb990",
+      "t": "**マスクやトーンカーブの編集を続けられます。** 保存して、後で戻ってきて、途中から再開してください。"
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
-      "h": "76bcf12071b2",
-      "t": "**大きなPSDはWebアプリのメモリ上限を超えることがあります。** PhotoCraft 0.24.6は604 MBのファイルを開けましたが、ピクセルに必要なメモリがアプリの許容上限を超えたため708 MBのファイルは拒否しました。"
+      "h": "a86fe870f2cf",
+      "t": "**非常に大きなPSDが開かない場合は、PhotoCraftをアップデートしてください。** 古いバージョンではメモリが不足することがあります。"
     },
     "alt:photoshop:app:photocraft.rev.bad[1]": {
-      "h": "564d5af29c83",
-      "t": "**ユーザーからクラッシュやメニューの遅さが報告されています。** メニューが開くまで数秒待った人がいます。"
+      "h": "a86f61a4b676",
+      "t": "**ユーザーからクラッシュやメニューの遅さが報告されています。** コピーで作業してください。"
     },
     "alt:photoshop:app:photocraft.rev.bad[2]": {
-      "h": "e6a11a6da05d",
-      "t": "**素早いカーブはMacアプリでは角ばって見えることがあります。** 小さく硬いブラシでは、緊密なループに角が残りました。Web版でマウスを使って素早く描いたストロークは滑らかでした。"
+      "h": "38f811459ad2",
+      "t": "**ブラシには制限があります。** ここでインストールするバージョンでは、サイズや硬さを変更しても何も変わらないことがあります。Macアプリでは、速くてきついループに角が出ることがあります。"
     },
     "alt:photoshop:app:photocraft.rev.bad[3]": {
-      "h": "a2f1520a5e0c",
-      "t": "**細い境界は手作業で仕上げるつもりでいてください。** PhotoCraftはフクロウの羽の周りに背景の多くを残しました。一方Photoshopはきれいに切り抜きました。"
+      "h": "75b4a1ef9dfa",
+      "t": "**細い境界は手作業で仕上げるつもりでいてください。** Photoshopなら、もっとずっときれいに切り抜けます。"
     },
     "alt:photoshop:app:photocraft.rev.q[0].text": {
       "h": "0d2117d7eff4",
@@ -213,8 +213,8 @@
       "t": "PhotoCraftはペンタブレットに対応していますか？"
     },
     "alt:photoshop:app:photocraft.rev.qa[1].a": {
-      "h": "a84325712bf8",
-      "t": "私たちはタブレットを試していませんが、PhotoCraftはMac、Windows、Linuxでの圧力対応をうたっています。Windowsでは、傾きには対応タブレットとWinTabの有効化が必要です。\n\nWindowsユーザーの1人は圧力が突然跳ねたと報告し、別の報告では0.24.6でタブレットボタンが機能しなくなったとされています。"
+      "h": "cae81212e032",
+      "t": "タブレットは試していませんが、PhotoCraftはMac、Windows、Linuxでの圧力対応を挙げています。Windowsでは、傾きには対応タブレットとWinTabの有効化が必要です。\n\nWindowsユーザーの1人は圧力が突然跳ねたと報告し、別の人はタブレットのボタンが効かなくなったと報告しました。"
     },
     "alt:photoshop:app:photocraft.rev.qa[1].sources[0]": {
       "h": "73501bcb3d0f",
@@ -245,8 +245,8 @@
       "t": "PhotoCraftは古いMacやLinuxで動きますか？"
     },
     "alt:photoshop:app:photocraft.rev.qa[3].a": {
-      "h": "cdd2203d2547",
-      "t": "PhotoCraft は Linux 向けに Flatpak と AppImage を提供しており、Apple シリコン搭載 Mac と Intel Mac に対応しています。古い Intel Mac を macOS 15 で動くようにパッチした複数のユーザーから、バージョン 0.24.6 を含め、Mac アプリを起動できなかったという報告がありました。"
+      "h": "8544a2a4e550",
+      "t": "PhotoCraftはLinux向けにFlatpakとAppImageを提供し、Apple siliconとIntel Macに対応しています。古いIntel Macにパッチを当ててmacOS 15を動かしている場合、Macアプリが起動しないことがあります。そのような報告が複数あります。"
     },
     "alt:photoshop:app:photocraft.rev.qa[3].sources[0]": {
       "h": "0d5e57808362",
@@ -277,8 +277,8 @@
       "t": "**要望は実際に実装されています。** トリミングとレイヤー付き PSD の書き出しは、どちらも GitHub で要望され、現在はアプリで使えます。"
     },
     "alt:photoshop:app:compositor.rev.bad[0]": {
-      "h": "895d4bb4c4cb",
-      "t": "**色がずれたり、文字が消えたりすることがあります。** Hubble の写真では緑の影が黄色に変わり、都市名の最後の文字が画面上でもエクスポートした画像でも欠けていました。"
+      "h": "20126f3eec85",
+      "t": "**書き出す前に色と文字を確認してください。**私たちのファイルでは、緑の影が黄色に変わり、都市名の最後の文字が欠けていました。書き出した画像でもそうでした。"
     },
     "alt:photoshop:app:compositor.rev.bad[1]": {
       "h": "afaa7de36f15",
@@ -329,8 +329,8 @@
       "t": "Compositor はすべての PSD を開けますか？"
     },
     "alt:photoshop:app:compositor.rev.qa[1].a": {
-      "h": "c8947b261774",
-      "t": "**いいえ。** Compositor はテストした 32 ビット PSD を拒否し、Smart Objects を含む両方のサンプルでこれらを統合しました。インポート時の警告を確認し、元の PSD を保持してください。"
+      "h": "31db40ddc5c5",
+      "t": "**いいえ。**試した32ビットPSDを拒否し、すべてのスマートオブジェクトを統合しました。読み込み時の警告を確認し、元のPSDを保持してください。"
     },
     "alt:photoshop:app:compositor.rev.qa[1].sources[0]": {
       "h": "c847bd470969",
@@ -349,8 +349,8 @@
       "t": "Compositor で RAW 写真を編集できますか？"
     },
     "alt:photoshop:app:compositor.rev.qa[2].a": {
-      "h": "62632a019381",
-      "t": "**はい。** Mac で Compositor を使って RAW ファイルを開き、Develop で露出を調整してから読み込むと編集を続けられます。これは Sony A7 III の .ARW ファイルで機能しました。"
+      "h": "728745d2146d",
+      "t": "**はい。**MacでRAWファイルをCompositorで開き、Developで露光を調整して読み込むと、編集を続けられます。試したSonyの写真で機能しました。"
     },
     "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
       "h": "699856419c03",
@@ -361,8 +361,8 @@
       "t": "Camera Raw フィルター"
     },
     "alt:photoshop:app:gimp.intro": {
-      "h": "bd486e5a98f0",
-      "t": "GIMPは**フィルタをカスタマイズしたり、大量の画像をバッチ処理したりしたい**人向けの無料写真編集アプリです。ここでの速度結果はMac上のGIMP 3.2.8とLinux上の3.2.2を対象としています。"
+      "h": "8af6d56ee79b",
+      "t": "GIMPは**フィルターをカスタマイズしたり、写真の一括処理を自動化したりしたい**人向けの無料写真エディターです。"
     },
     "alt:photoshop:app:gimp.rev.intro": {
       "h": "e0ad8b205087",
@@ -385,12 +385,12 @@
       "t": "**慣れた編集方法を覚え直す必要がありそうです。** Photoshop を使っていたあるユーザーは、何年も使った後でも、GIMP での基本的な作業に苦労していました。"
     },
     "alt:photoshop:app:gimp.rev.bad[1]": {
-      "h": "cb77a23a6ae9",
-      "t": "**Photoshopの自動化については不明です。** GIMPでPhotoshopアクションやパネルをテストできませんでした。"
+      "h": "ae176fd1c3f7",
+      "t": "**Photoshopのアクションやパネルは実行できません。**代わりにGIMP独自のスクリプトとプラグインがあります。"
     },
     "alt:photoshop:app:gimp.rev.bad[2]": {
-      "h": "b05f65a36245",
-      "t": "**テキストはピクセル化し、Curves レイヤーは空になって戻ってきました。** この PSD では、他のレイヤーとマスクはインポートとエクスポートの両方で残りました。"
+      "h": "149cfc926043",
+      "t": "**文字を戻す必要がある場合は、PhotoshopファイルをGIMPに通さないでください。**私たちのファイルはピクセルになって戻ってきて、Curvesレイヤーは空でした。他のレイヤーとマスクは残っていました。"
     },
     "alt:photoshop:app:gimp.rev.q[0].text": {
       "h": "17c19626ff0b",
@@ -405,8 +405,8 @@
       "t": "ファイルを1つずつ手作業で処理せずに、GIMP のスクリプトでまとめて処理できますか？"
     },
     "alt:photoshop:app:gimp.rev.qa[0].a": {
-      "h": "9f70db577e9b",
-      "t": "**はい、スクリプトを使えばできます。** Linux では、短い Python スクリプトを使って、サイズの大きな PNG 3枚を1回の実行で小さな JPEG に変換できました。標準の一括変換メニューは見つからなかったため、スクリプトを書くか、用意する必要があります。"
+      "h": "97ee5a4ce64f",
+      "t": "**はい、スクリプトを書くか見つければできます。**短いPythonスクリプトで、Linuxで複数のPNGを小さなJPEGに変換できました。メニューに一括変換は見つかりませんでした。"
     },
     "alt:photoshop:app:gimp.rev.qa[0].sources[0]": {
       "h": "6b43dccbb671",
@@ -461,16 +461,16 @@
       "t": "インストールせずにブラウザーで編集したい方に"
     },
     "orig:photoshop:perf.summary": {
-      "h": "07453b26b599",
-      "t": "**Mac では、大きな PSD を開く時間とサイズ変更は Photoshop が最も早く終わりました。** 書き出しは Compositor と Photoshop がほぼ同じ時間でした。"
+      "h": "60c8c66a3f67",
+      "t": "**Macで大きなPSDを扱ったテストでは、Photoshopが最速でした。**Compositorはそれに近く、書き出しは同じ速さです。PhotoCraftとGIMPでは待ち時間が長くなります。"
     },
     "orig:photoshop:perf.scope": {
       "h": "12640775bc1f",
       "t": "Mac で2件、Linux で1件のテスト、各3作業 · 2026年12月26日〜30日"
     },
     "orig:photoshop:perf.method": {
-      "h": "4a5f4fb7248c",
-      "t": "2026 年 12 月 30 日、同じ 604 MB の合成 PSD（8192 × 6144、ラスターレイヤー 3 枚）を、Mac アプリの Compositor 1.9.5 (build 91) と、Chrome for Testing 159.0.8154.6 でローカル実行した Web 版 PhotoCraft 0.24.6 で開きました。使用したのはメモリ 48 GB、macOS 27.2 の M5 Pro Mac です。各作業は計測対象の 3 ラウンドを行い、中央の時間を採用します。開く作業では、アプリが交代で先に実行しました。各時間は、作業を開始した操作から、画面に完成した結果が表示され、かつ保存ファイルがある場合はその変化が止まるまで（遅いほう）です。Compositor の書き出し画面は PSD が初期選択のため、PNG を選ぶクリックが 1 回増え、これも計測に含めています。PhotoCraft は PSD を書き込んで 90 秒後も「Saving…」を表示していたため、保存時間は 90 秒超としています。ファイル自体は完全でした。このページの一部の機能確認に使った Compositor 2.1.1 は計測していません。単純な画像レイヤーだったため、テキスト、マスク、効果が編集可能なまま残るかはこのテストからは分かりません。Photoshop は GIMP、PhotoCraft との別のテストで計測し、下に示しています。"
+      "h": "1492501ba747",
+      "t": "2026 年 12 月 30 日、同じ 604 MB の合成 PSD（8192 × 6144、ラスターレイヤー 3 枚）を、Mac アプリの Compositor 2.2.1 (build 96) と、Agent-Native Desktop 0.2.2685 内のアプリとしての PhotoCraft 0.24.6（いずれも Get でインストール）で開きました。使用したのは M4 チップ、メモリ 16 GB、macOS 26.6.2 の Mac mini 1 台です。各作業は計測対象の 5 ラウンドを行い、中央の時間を採用します。アプリは交代で先に実行しました。各時間は、クリックやキー操作のたびに画面の変化が終わるまで（保存の最終手順ではファイルが完成するまで）の待ち時間を合計したものです。ファイル名やフォルダの入力時間は含めていません。\n\nPhotoCraft で開く時間は約 3 秒から 10 秒まで大きくばらつきました。一因は、Mac のファイルウィンドウで遅れて起きる小さなずれです。このずれも計測に含めています。これを除くと、PhotoCraft が開く際の中央の時間は 6.6 秒ではなく約 3.4 秒になりますが、このテストの評価は変わらず C です。PhotoCraft の書き出しメニューは計測開始前にポインタが乗っていた間に開いており、PhotoCraft に有利に働いています。\n\n時間や評価を知らされていない 2 つの AI が録画から各手順の終了時点を決め、大きな差が出た 1 件については 3 つ目の AI が判断しました。別の Mac で行った Web 版 PhotoCraft の以前の実行では、PSD を書き込んで 90 秒後も「Saving…」を表示していました。今回の実行ではそうなりませんでした。単純な画像レイヤーだったため、テキスト、マスク、効果が編集可能なまま残るかはこのテストからは分かりません。Photoshop は GIMP、PhotoCraft との別のテストで計測し、下に示しています。"
     },
     "orig:photoshop:perf.limits": {
       "h": "a0ce20177179",
@@ -641,32 +641,32 @@
       "t": "CC0 1.0"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "8239a45acc2a",
-      "t": "同じ Mac で、**Compositor は PhotoCraft より早く大きな Photoshop ファイルを開き、保存しました。** PNG の書き出しは PhotoCraft が先でした。ファイルを開いたのは Pixelmator Pro が両者より早かったです。"
+      "h": "e26f07de66b7",
+      "t": "同じ Mac で、**Compositor は PhotoCraft より早く大きな Photoshop ファイルを開き、PNG を書き出しました。** レイヤー付き PSD の保存時間は近い結果でした。"
     },
     "cmp:photoshop:trial.method": {
-      "h": "4a5f4fb7248c",
-      "t": "2026 年 12 月 30 日、同じ 604 MB の合成 PSD（8192 × 6144、ラスターレイヤー 3 枚）を、Mac アプリの Compositor 1.9.5 (build 91) と、Chrome for Testing 159.0.8154.6 でローカル実行した Web 版 PhotoCraft 0.24.6 で開きました。使用したのはメモリ 48 GB、macOS 27.2 の M5 Pro Mac です。各作業は計測対象の 3 ラウンドを行い、中央の時間を採用します。開く作業では、アプリが交代で先に実行しました。各時間は、作業を開始した操作から、画面に完成した結果が表示され、かつ保存ファイルがある場合はその変化が止まるまで（遅いほう）です。Compositor の書き出し画面は PSD が初期選択のため、PNG を選ぶクリックが 1 回増え、これも計測に含めています。PhotoCraft は PSD を書き込んで 90 秒後も「Saving…」を表示していたため、保存時間は 90 秒超としています。ファイル自体は完全でした。このページの一部の機能確認に使った Compositor 2.1.1 は計測していません。単純な画像レイヤーだったため、テキスト、マスク、効果が編集可能なまま残るかはこのテストからは分かりません。Photoshop は GIMP、PhotoCraft との別のテストで計測し、下に示しています。"
+      "h": "1492501ba747",
+      "t": "2026 年 12 月 30 日、同じ 604 MB の合成 PSD（8192 × 6144、ラスターレイヤー 3 枚）を、Mac アプリの Compositor 2.2.1 (build 96) と、Agent-Native Desktop 0.2.2685 内のアプリとしての PhotoCraft 0.24.6（いずれも Get でインストール）で開きました。使用したのは M4 チップ、メモリ 16 GB、macOS 26.6.2 の Mac mini 1 台です。各作業は計測対象の 5 ラウンドを行い、中央の時間を採用します。アプリは交代で先に実行しました。各時間は、クリックやキー操作のたびに画面の変化が終わるまで（保存の最終手順ではファイルが完成するまで）の待ち時間を合計したものです。ファイル名やフォルダの入力時間は含めていません。\n\nPhotoCraft で開く時間は約 3 秒から 10 秒まで大きくばらつきました。一因は、Mac のファイルウィンドウで遅れて起きる小さなずれです。このずれも計測に含めています。これを除くと、PhotoCraft が開く際の中央の時間は 6.6 秒ではなく約 3.4 秒になりますが、このテストの評価は変わらず C です。PhotoCraft の書き出しメニューは計測開始前にポインタが乗っていた間に開いており、PhotoCraft に有利に働いています。\n\n時間や評価を知らされていない 2 つの AI が録画から各手順の終了時点を決め、大きな差が出た 1 件については 3 つ目の AI が判断しました。別の Mac で行った Web 版 PhotoCraft の以前の実行では、PSD を書き込んで 90 秒後も「Saving…」を表示していました。今回の実行ではそうなりませんでした。単純な画像レイヤーだったため、テキスト、マスク、効果が編集可能なまま残るかはこのテストからは分かりません。Photoshop は GIMP、PhotoCraft との別のテストで計測し、下に示しています。"
     },
     "cmp:photoshop:trial.metric": {
       "h": "684529e354f6",
       "t": "Mac での Compositor と PhotoCraft"
     },
     "cmp:photoshop:trial.gn[Compositor]": {
-      "h": "45144e553b05",
-      "t": "これらのMacでの結果はブラウザでのCompositorとPhotoCraftの比較です。Photoshopはこのテストに含まれていません。"
+      "h": "7707a819979d",
+      "t": "このグラフは Compositor と PhotoCraft を比較しています。"
     },
     "cmp:photoshop:trial.gn[PhotoCraft]": {
-      "h": "45144e553b05",
-      "t": "これらのMacでの結果はブラウザでのCompositorとPhotoCraftの比較です。Photoshopはこのテストに含まれていません。"
+      "h": "f3e118e02873",
+      "t": "ここではPhotoCraftをAgent-Native内で動かしており、Photoshopとの比較テストでChromeを使ったときよりファイルを開くのに時間がかかりました。PNGの書き出しはPhotoshopのほうがPhotoCraftよりずっと速く終わりました。"
     },
     "cmp:photoshop:add[0].metric": {
       "h": "c97e9d7f75cd",
       "t": "Linux での GIMP と PhotoCraft"
     },
     "cmp:photoshop:add[0].summary": {
-      "h": "7994cc12ea75",
-      "t": "**Linuxでは3つの作業すべてでGIMPが速くなりました。** 最も時間短縮が大きかったのはレイヤー付きPSDの書き込みで、PhotoCraftの約半分の時間で済みました。\n\nどちらもPNGとPSDで画像を保持しました。レイヤーはシンプルな画像だったため、テキストやエフェクトが編集可能なままかは分かりません。"
+      "h": "881350688c5a",
+      "t": "**Linuxでは、GIMPの方がPhotoCraftより速いです。** 大きなレイヤー付きファイルを保存するときに、一番違いを感じます。"
     },
     "cmp:photoshop:add[0].method": {
       "h": "e227e061788d",
@@ -745,8 +745,8 @@
       "t": "土星のポスターの上にある分割プレビューで「色相と彩度」ダイアログを開いたGIMP。左側は紫色への色相シフト、右側は元の色を示し、レイヤーパネルでは土星レイヤーが選択されている"
     },
     "cmp:photoshop:add[1].summary": {
-      "h": "edaa59d81054",
-      "t": "**ファイルを開く時間とサイズ変更は Photoshop が最も早く終わりました。** 書き出しは Compositor と Photoshop がほぼ同じ時間でした。"
+      "h": "00b9c85c9893",
+      "t": "**最近のMacでは、Photoshopに一番近いのはCompositorです。** 大きなファイルの書き出しも同じくらい速いです。"
     },
     "cmp:photoshop:add[1].method": {
       "h": "9519edb4ee27",

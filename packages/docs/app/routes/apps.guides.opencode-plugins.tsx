@@ -205,9 +205,9 @@ export default function Page() {
             >
               Sleev
             </a>{" "}
-            for new users, its <code>/dcp</code> status panel is terminal-only,
-            and rewriting message history can briefly invalidate part of your
-            provider&apos;s prompt cache.
+            for new users. The <code>/dcp</code> status panel in Dynamic Context
+            Pruning is terminal-only. Rewriting message history can briefly
+            invalidate part of your provider&apos;s prompt cache.
           </p>
           <Quote
             quote={{

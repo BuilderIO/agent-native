@@ -159,6 +159,7 @@
       "photocraft-darkroom",
       "photocraft-separate-texture",
       "photocraft-check-fringes",
+      "photocraft-turbo",
       "photocraft-layer-names",
       "photocraft-keep-the-warp",
       "photocraft-clean-cutout",
@@ -189,6 +190,13 @@
     "svgedit": ["svgedit-select-matching-paint", "svgedit-merge-shades"],
     "syncthing": ["syncthing-sync-help", "syncthing-test-ignores"],
     "t3": [
+      "j3-code",
+      "foyer",
+      "foyer-fleet",
+      "foyer-activity",
+      "workspace-panel",
+      "image-switcher",
+      "captains",
       "simple-sidebar",
       "browser-element-picker",
       "thread-compaction",
@@ -239,6 +247,8 @@
     ]
   },
   "featured": [
+    "j3-code",
+    "foyer",
     "excalidraw-tidy-diagram",
     "figcraft-explode-layers",
     "figcraft-classic",

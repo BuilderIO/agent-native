@@ -19,15 +19,36 @@ import {
 import { evidenceUrl } from "./store-photo-report-data";
 import { borderlineNote } from "./store-scoring";
 
+const yellow = "bg-amber-200";
+const neutral = "bg-[var(--b-text-tertiary)]";
 const palette = [
   "bg-sky-300",
   "bg-emerald-300",
-  "bg-amber-200",
+  yellow,
   "bg-violet-300",
   "bg-rose-300",
 ];
-export function timingColor(names: string[], name: string) {
-  return name === "Compositor" ? "bg-amber-200" : palette[names.indexOf(name)];
+/**
+ * One color per app for a whole comparison. `names` are the apps in the legend.
+ * `others` only show up in the expanded charts and take the colors left over.
+ */
+export function timingColors(names: string[], others: string[] = []) {
+  const colors = new Map<string, string>();
+  const compositor = names.indexOf("Compositor");
+  for (const [i, name] of names.entries()) {
+    // Compositor is always yellow, so the app in yellow’s place takes its color.
+    const swapped = palette[i] === yellow && compositor >= 0 ? compositor : i;
+    colors.set(
+      name,
+      i === compositor ? yellow : (palette.at(swapped) ?? neutral),
+    );
+  }
+  for (const name of others) {
+    if (colors.has(name)) continue;
+    const used = new Set(colors.values());
+    colors.set(name, palette.find((color) => !used.has(color)) ?? neutral);
+  }
+  return (name: string) => colors.get(name) ?? neutral;
 }
 /** A bar’s length is elapsed time, against the slowest in its row. */
 export function timeWidth(values: number[], value: number) {
@@ -78,11 +99,14 @@ type Row = { task: string; values: number[]; image?: string; names?: string[] };
 export function TimingChart({
   names,
   rows,
+  color = timingColors(names),
   showAll = false,
   taskLabels,
 }: {
   names: string[];
   rows: Row[];
+  /** The comparison’s colors, when this chart shows only some of its apps. */
+  color?: (name: string) => string;
   showAll?: boolean;
   taskLabels?: Record<string, string> | undefined;
 }) {
@@ -165,16 +189,13 @@ export function TimingChart({
                         task={displayTask}
                         app={measurement(editors[i], task)}
                         time={measurement(times[i], task)}
-                        color={timingColor(
-                          names,
-                          measurement(editors[i], task),
-                        )}
+                        color={color(measurement(editors[i], task))}
                       >
                         <span className="block h-3 rounded-sm bg-white/5">
                           <span
                             className={
                               "block h-full rounded-sm " +
-                              timingColor(names, measurement(editors[i], task))
+                              color(measurement(editors[i], task))
                             }
                             style={{ width: timeWidth(values, value) }}
                           />

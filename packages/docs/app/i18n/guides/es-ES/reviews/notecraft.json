@@ -50,11 +50,11 @@
     },
     "rev:notecraft:feedback": {
       "h": "8f336d9b5598",
-      "t": "NoteCraft obtiene una C en Funciones. En Agent-Native, Send Page no pudo exportar nuestro bloc de notas, y a la aplicación le faltan la grabación de audio y el bloqueo de secciones.\n\nExcluimos los informes de errores del recuento de opiniones porque la gente suele enviar uno cuando algo falla."
+      "t": "NoteCraft obtiene una C en Funciones. En Agent-Native, Send Page no pudo exportar nuestro cuaderno, y a la aplicación le faltan la grabación de audio y el bloqueo de secciones.\n\nExcluimos los informes de errores del recuento de opiniones porque la gente suele enviar uno cuando algo falla."
     },
     "rev:notecraft:desc": {
-      "h": "738a37003861",
-      "t": "La aplicación de escritorio de NoteCraft guarda las notas en carpetas normales. Probamos a trasladar cinco blocs de notas de OneNote y comprobamos qué pasaba con las imágenes, la escritura a mano y las fechas de las páginas."
+      "h": "712aa68185f2",
+      "t": "La aplicación de escritorio de NoteCraft guarda las notas en carpetas normales. Mira qué sobrevive a un traslado desde OneNote y dónde siguen fallando los trazos de lápiz y las exportaciones."
     },
     "rev:notecraft:v.intro": {
       "h": "416b308123db",
@@ -109,8 +109,8 @@
       "t": "En una prueba independiente, comprobamos el texto que el importador de línea de comandos de NoteCraft 0.0.44 extrajo en Linux de nueve secciones .one y un paquete de cuaderno .onepkg en colecciones de prueba publicadas. Los diez pasaron. No enviamos copias de vuelta a OneNote."
     },
     "rev:notecraft:method[1][0]": {
-      "h": "7b83a35117ec",
-      "t": "En otra comprobación en Mac, dos de los cinco cuadernos de curso contenían más de 1.000 imágenes cada uno. Revisamos la posición del trazo de lápiz en dos páginas de un cuaderno."
+      "h": "c845e52ddd17",
+      "t": "En otra comprobación en Mac, el importador independiente convirtió 5 de 5 cuadernos de curso y marcó imágenes o archivos ausentes en dos de cinco cuadernos (dos contenían más de 1.000 imágenes cada uno). Revisamos la posición del trazo de lápiz en dos páginas de un cuaderno. Con el lector de texto configurado por separado, NoteCraft 0.0.44 encontró una palabra que aparecía solo en una imagen tras leer mal tres versiones anteriores de la imagen. En NoteCraft 0.0.42 en Agent-Native en un Mac, Ink to Text se cerró inesperadamente ambas veces."
     },
     "rev:notecraft:method[2][0]": {
       "h": "7d879367e397",
@@ -153,12 +153,12 @@
       "t": "Qué puede esperar"
     },
     "rev:notecraft:compat.table.row[0].c[0]": {
-      "h": "96d6b0cfe8ea",
-      "t": "5 de 5 convertidos"
+      "h": "edda5b02946e",
+      "t": "Convertidos, revisa los archivos multimedia"
     },
     "rev:notecraft:compat.table.row[0].c[1]": {
-      "h": "22cc498983e2",
-      "t": "El importador para Mac marcó **imágenes o archivos ausentes** en dos de cinco cuadernos, y las marcas de lápiz pueden quedar unas dos líneas demasiado altas."
+      "h": "fb4a7230d9f1",
+      "t": "El importador para Mac convirtió todos los cuadernos que probamos, aunque marcó **imágenes o archivos ausentes** en algunos. Las marcas de lápiz pueden quedar unas dos líneas demasiado altas."
     },
     "rev:notecraft:compat.table.row[1].c[0]": {
       "h": "12698ce1ea5c",
@@ -181,8 +181,8 @@
       "t": "¿Puedo poner notas junto a las imágenes?"
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.body": {
-      "h": "0a380ec20a6b",
-      "t": "**Puedes mover una etiqueta sin mover la imagen.** Eso deja sitio para un pie bajo una lámina y un comentario junto a otra.\n\nLas notas escritas se quedaron donde las pusimos, incluso tras un reinicio."
+      "h": "e8c7ff29ce4e",
+      "t": "**Puedes mover una etiqueta sin mover la imagen.** Eso deja sitio para un pie bajo una lámina y un comentario junto a otra.\n\nLas notas escritas se quedaron donde las pusimos tras un reinicio."
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.img[0].alt": {
       "h": "9659fad838c5",
@@ -217,8 +217,8 @@
       "t": "¿Puedo buscar en varias páginas sin perder mi sitio?"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "c5bef7f7d638",
-      "t": "**Los resultados de búsqueda permanecen junto a la página abierta.** Puedes moverte entre coincidencias sin empezar de nuevo.\n\nNoteCraft 0.0.42 en Agent-Native no pudo leer el texto de nuestra imagen porque faltaban los archivos que necesita su lector de texto.\n\nCon el lector de texto configurado por separado, NoteCraft 0.0.44 encontró la nota correcta a partir de una palabra que aparecía solo en una imagen. Leyó mal tres versiones anteriores de la imagen, así que que no aparezca un resultado no descarta una coincidencia."
+      "h": "6d7a05126f75",
+      "t": "**Los resultados de búsqueda permanecen junto a la página abierta.** Puedes moverte entre coincidencias sin empezar de nuevo.\n\nLa versión en Agent-Native no puede buscar texto dentro de las imágenes porque faltan los archivos del lector de texto.\n\nEn la propia aplicación de escritorio de NoteCraft con el lector de texto configurado por separado, la búsqueda en imágenes puede encontrar palabras dentro de una imagen, aunque puede pasarlas por alto cuando el texto es difícil de leer. Que falte un resultado no descarta una coincidencia."
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",
@@ -285,20 +285,20 @@
       "t": "NoteCraft en Apps & Mods"
     },
     "rev:notecraft:note:open-onenote": {
-      "h": "2777e8814981",
-      "t": "NoteCraft 0.0.42 en Agent-Native no pudo importar archivos en nuestros Mac. El selector de archivos nunca se abrió. La herramienta de importación independiente para Mac de NoteCraft convirtió los cinco cuadernos, pero marcó imágenes o archivos ausentes en dos. Las marcas de lápiz pueden quedar unas dos líneas demasiado altas."
+      "h": "9cf4e48d3edd",
+      "t": "NoteCraft en Agent-Native no pudo importar archivos porque el selector de archivos nunca se abrió. La herramienta de importación independiente para Mac de NoteCraft convirtió todos los cuadernos que probamos, aunque marcó imágenes o archivos ausentes en algunos. Las marcas de lápiz pueden quedar unas dos líneas demasiado altas."
     },
     "rev:notecraft:note:take-out": {
       "h": "858e34721f50",
       "t": "La exportación web de OneNote requiere un bloc de notas personal de OneDrive. La aplicación de escritorio propia de NoteCraft guarda las páginas en carpetas, pero Send Page no pudo exportar un bloc de notas en Agent-Native."
     },
     "rev:notecraft:note:ink-to-text": {
-      "h": "a8ab3934e71a",
-      "t": "Elegir Ink to Text hizo que NoteCraft 0.0.42 en Agent-Native se cerrara inesperadamente las dos veces en un Mac. Los trazos de lápiz guardados se conservaron, pero no se convirtieron en texto."
+      "h": "43ed59b774f0",
+      "t": "Elegir Ink to Text hizo que NoteCraft en Agent-Native se cerrara inesperadamente en un Mac cada vez que lo probamos. Los trazos de lápiz guardados se conservaron, pero no se convirtieron en texto."
     },
     "rev:notecraft:note:search-pictures": {
-      "h": "9392d298ef7a",
-      "t": "NoteCraft 0.0.42 en Agent-Native no pudo leer el texto de nuestra imagen porque faltaban los archivos que necesita su lector de texto."
+      "h": "6aec8f68026a",
+      "t": "NoteCraft en Agent-Native no puede leer texto en las imágenes porque faltan los archivos del lector de texto."
     },
     "rev:notecraft:note:password": {
       "h": "f142642f7060",
@@ -389,8 +389,8 @@
       "t": "**Conserva el bloc de notas original.** El importador independiente de NoteCraft convierte secciones de OneNote, pero no encontramos ninguna forma de devolver un bloc de notas editable."
     },
     "rev:notecraft:note:history": {
-      "h": "a71b92c3a1a8",
-      "t": "En NoteCraft 0.0.42 en Agent-Native, nuestras ediciones sobrevivieron a un reinicio, pero Page Versions solo mostró la página actual. No pudimos restaurar una copia anterior."
+      "h": "58368d93e65e",
+      "t": "En Agent-Native, las ediciones sobrevivieron a un reinicio, pero Page Versions solo mostró la página actual, así que no pudimos restaurar una copia anterior."
     },
     "rev:notecraft:slides[3].alt": {
       "h": "0c262936e6f7",

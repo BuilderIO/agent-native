@@ -17,6 +17,8 @@ import {
   reviewFor,
 } from "../components/store-site/guides";
 import { guideClientLoader } from "../components/store-site/guides/load";
+import { creditTexts } from "../components/store-site/guides/picture-credits";
+import { switchingCopy } from "../components/store-site/guides/switching";
 import { searchTitles } from "../components/store-site/search-titles";
 import {
   StoreAlternatives,
@@ -37,7 +39,10 @@ import {
   gradingTrialIndex,
   missingPairedNotes,
 } from "../lib/comparison-bundle.server";
-import { localizedEvidenceLabels } from "../lib/evidence-labels.server";
+import {
+  localizedEvidenceLabels,
+  pageStrings,
+} from "../lib/evidence-labels.server";
 import { localizedFeatureRows } from "../lib/feature-rows.server";
 import { gradeReasons } from "../lib/grade-reasons.server";
 import { walkAppGuide } from "../lib/guides-i18n-walk";
@@ -84,6 +89,7 @@ export async function loader({
     links?: { label: string; href: string }[];
   } | null = null;
   let localizedFieldwork = report?.fieldwork;
+  let localizedReasons: (typeof gradeReasons)[string];
   let localizedRowNotes: Record<string, string> | undefined;
   if (guide && locale !== "en-US") {
     const bundle = loadGuideI18n(locale, "comparison", guide.slug);
@@ -96,6 +102,7 @@ export async function loader({
       gr: gradeReasons["alternatives/" + guide.slug],
     });
     if (applied) {
+      localizedReasons = applied.gr;
       localizedRowNotes = applied.cmp?.speedNotes;
       // Some windows and gallery slides belong to the app review, which has its own catalog.
       const media: Record<string, ComparisonMedia> = {};
@@ -191,6 +198,17 @@ export async function loader({
     if (locale === "en-US") return row;
     const app = "app" in row ? row.app : row.name;
     const name = trial?.timedAs?.[app] ?? app;
+    const reason = row.reasons?.Performance;
+    const translated = localizedReasons?.[app]?.Performance?.sentence;
+    // A missing or stale translation falls back to the English sentence.
+    if (
+      row.performance === null &&
+      reason?.status === "Not graded" &&
+      translated &&
+      translated !== reason.sentence
+    ) {
+      addNote(app, translated);
+    }
     const sharedNote = localizedRowNotes?.[app];
     if (!hidePairedSpeed && sharedNote && sharedNote !== row.performanceNote) {
       addNote(app, sharedNote);
@@ -248,6 +266,9 @@ export async function loader({
           ...guide.apps.map((app) => app.name),
           ...(scores ?? []).map((row) => row.app),
           ...(stage2?.words?.outside ?? []).map((app) => app.name),
+          ...pageStrings([stage2, report?.fieldwork]),
+          ...switchingCopy(guide.slug),
+          ...creditTexts(),
         ])
       : undefined,
     taskLabels: localizedTaskLabels(locale, [

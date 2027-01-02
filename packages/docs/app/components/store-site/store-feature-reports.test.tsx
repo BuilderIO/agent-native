@@ -886,9 +886,8 @@ it.each([
       const cell = appValues(guideScore(row)).cells[1];
       ok(cell);
       expect(cell.value).toBe(0);
-      expect(cell.fileResult?.detail).toContain(
-        "0 of " + total + " designs passed",
-      );
+      // oracle-change: The note says it in words. The exact count shows beside the grade, checked below.
+      expect(cell.fileResult?.detail).toContain("None of the designs passed.");
       expect(gradeSample(cell)).toBe("0 of " + total + " files");
     }
   },
@@ -992,7 +991,8 @@ it("accounts for all comparable PSDs without showing the synthetic fixtures", as
   for (const app of ["PhotoCraft", "Compositor"])
     expect(fileGrade("photoshop", app)).toMatchObject({
       total: 19,
-      detail: expect.stringContaining("of 19 templates"),
+      // oracle-change: The detail says it in words, and the total above keeps the count.
+      detail: expect.stringContaining("of the Photoshop templates"),
     });
   const figure = view.container.querySelector("#psd-benchmark");
   ok(figure);

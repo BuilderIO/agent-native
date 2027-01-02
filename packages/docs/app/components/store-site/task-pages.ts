@@ -12,9 +12,8 @@ export const pdfGuide = {
 };
 export const visioGuide = {
   path: "/apps/alternatives/visio/",
-  title: "How to open a Visio file without Visio",
-  description:
-    "Compare draw.io, LibreOffice Draw and Lucidchart for editing Visio files. See which connectors survived our imports and how to check your diagram before you save.",
+  title: howto.visio.title,
+  description: howto.visio.description,
 };
 export const pdfFormGuide = {
   path: "/apps/guides/fill-out-a-pdf-form/",
@@ -87,13 +86,13 @@ export const vsCodeThemesGuide = {
   path: "/apps/guides/vs-code-themes/",
   title: "The Best and Most Popular VS Code Themes",
   description:
-    "Preview the VS Code themes people use most on the same code and Git diff, pick a dark and light pair, then install it and switch automatically with your system.",
+    "Compare popular VS Code themes on the same code and Git diff, then install a dark and light pair that switches automatically with your system.",
 };
 export const ghosttyShadersGuide = {
   path: "/apps/guides/ghostty-shaders/",
   title: "The best Ghostty shaders and how to use them",
   description:
-    "See eight real Ghostty shaders in motion, from cursor trails and ripples to subtle bloom, aurora glow, and CRT scanlines, then copy the config lines to turn one on or off.",
+    "See eight Ghostty shaders in motion, from cursor trails and ripples to soft bloom, aurora glow and CRT scanlines. To use one, save its file and add one line to your config.",
 };
 export const ghosttyIterm2Guide = {
   path: "/apps/guides/ghostty-vs-iterm2/",
@@ -138,7 +137,7 @@ export const codexGuide = {
   path: "/apps/guides/opencode-vs-codex/",
   title: "OpenCode vs Codex: which coding agent should you use?",
   description:
-    "Compare OpenCode’s model choice across providers and local runtimes with Codex’s OpenAI integration, default sandbox and hosted cloud tasks.",
+    "ChatGPT Plus and Pro work in both. See which one protects your files, undoes a bad edit, keeps working with your laptop closed and costs less to run.",
 };
 export const openCodeClaudeGuide = {
   path: "/apps/guides/opencode-vs-claude-code/",
@@ -193,48 +192,77 @@ export const ollamaGuide = {
   description:
     "Set up OpenCode with a model that runs on your own Mac. Pick one that fits, give it enough room for your code and turn off slow thinking before your first edit.",
 };
-export const taskGuides = [
-  ollamaGuide,
-  audacitySystemAudioGuide,
-  audacityNoiseGuide,
-  pdfEditGuide,
-  ghosttyThemesGuide,
-  vsCodeThemesGuide,
-  ghosttyShadersGuide,
-  ghosttyIterm2Guide,
-  zedVsCodeGuide,
-  dockerGuide,
-  hyperframesRemotionGuide,
-  piGuide,
-  opencodePluginsGuide,
-  t3OpenCodeGuide,
-  codexGuide,
-  openCodeClaudeGuide,
-  aiGuide,
-  logoGuide,
-  tldrawExcalidrawGuide,
-  excalidrawGuide,
-  ghosttyGuide,
-  claudeGuide,
-  sequenceGuide,
-  rawGuide,
-  comfyuiImageToVideoGuide,
-  snippetGuide,
-  pdfDeleteGuide,
-  worktreeGuide,
-  mermaidGuide,
-  obsidianGuide,
-  psdGuide,
-  pdfGuide,
-  pdfFormGuide,
-  sqlGuide,
-  visioGuide,
-];
+export const taskGroups = [
+  {
+    key: "agents",
+    guides: [
+      ollamaGuide,
+      dockerGuide,
+      piGuide,
+      opencodePluginsGuide,
+      t3OpenCodeGuide,
+      codexGuide,
+      openCodeClaudeGuide,
+      claudeGuide,
+    ],
+  },
+  {
+    key: "editors",
+    guides: [
+      ghosttyThemesGuide,
+      vsCodeThemesGuide,
+      ghosttyShadersGuide,
+      ghosttyIterm2Guide,
+      zedVsCodeGuide,
+      ghosttyGuide,
+      snippetGuide,
+      worktreeGuide,
+    ],
+  },
+  {
+    key: "files",
+    guides: [
+      pdfEditGuide,
+      pdfGuide,
+      pdfFormGuide,
+      pdfDeleteGuide,
+      aiGuide,
+      logoGuide,
+      psdGuide,
+      rawGuide,
+    ],
+  },
+  {
+    key: "diagrams",
+    guides: [
+      tldrawExcalidrawGuide,
+      excalidrawGuide,
+      sequenceGuide,
+      mermaidGuide,
+      sqlGuide,
+      visioGuide,
+      obsidianGuide,
+    ],
+  },
+  {
+    key: "media",
+    guides: [
+      audacitySystemAudioGuide,
+      audacityNoiseGuide,
+      hyperframesRemotionGuide,
+      comfyuiImageToVideoGuide,
+    ],
+  },
+] as const;
+export const taskGuides: {
+  path: string;
+  title: string;
+  description: string;
+}[] = taskGroups.flatMap(({ guides }) => [...guides]);
 export const taskIndex = {
   path: "/apps/guides/",
   title: howto.title,
   description: howto.description,
 };
 
-export const visioLink = "Compare how apps open Visio files";
 export const taskIntro = "See our guide to";

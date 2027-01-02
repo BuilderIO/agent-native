@@ -25,8 +25,8 @@
       "t": "**Webページを作ったことがなければ、新しい作業方法を覚える必要があります。** プレビューとタイムラインはありますが、その背後にあるWebページが実際のプロジェクトです。\n\nHTMLがわからなくても、AIエージェントに変更を依頼できます。\n\n**HyperFrames は、繰り返し作る動画に向いています。** 合成作業は After Effects で続けましょう。"
     },
     "rev:hyperframes:result": {
-      "h": "bcd95346ace9",
-      "t": "**コマンドラインから書き出す方法がおすすめです。** これなら問題なく MP4 を作成できました。\n\nここでインストールするバージョンでは、Chrome が見つからないかダウンロードできず、Mac での書き出しに失敗しました。"
+      "h": "a00f772d2bb4",
+      "t": "**コマンドラインから書き出す方法がおすすめです。**\n\nここでインストールするバージョンでは、Chrome が見つからないかダウンロードできず、Mac での書き出しに失敗しました。"
     },
     "rev:hyperframes:snag": {
       "h": "aa9849435053",
@@ -141,8 +141,8 @@
       "t": "Bodymovin の書き出しは別のファイルです。この方法はテストしていません。"
     },
     "rev:hyperframes:compat.table.row[2].c[0]": {
-      "h": "93cae3201cfe",
-      "t": "動作します。エディターからの書き出しは失敗"
+      "h": "1099857558ed",
+      "t": "コマンドラインでMP4出力"
     },
     "rev:hyperframes:compat.table.row[2].c[1]": {
       "h": "f8c9e50dfe22",
@@ -397,8 +397,8 @@
       "t": "GitHub、2026、Linux 上"
     },
     "rev:hyperframes:perf": {
-      "h": "8d60d9824d63",
-      "t": "**After EffectsとHyperFramesのレンダリング速度はほぼ同じでした。**EffectCraftのWeb版は同じ動画のレンダリングに約11倍の時間を要しましたが、プロジェクトを開くのは最速でした。静止画の保存はAfter EffectsとEffectCraftがHyperFramesより高速でした。"
+      "h": "ca83ad77d984",
+      "t": "**12月30日のテストでは、同じクリップのレンダリングに、古いビルドのEffectCraft Web版はAfter EffectsやHyperFramesの約10倍の時間がかかりました。** **起動し直した直後、プロジェクトを開き終えるのはEffectCraftが最初でしたが、メインプレビューはHyperFramesのほうが早く表示しました。**静止画の書き出しは、After EffectsとEffectCraftがHyperFramesより速く完了しました。**EffectCraftの結果と評価は、そのビルドだけに当てはまります。**"
     },
     "rev:hyperframes:story:without-code.clip.alt": {
       "h": "1384cf00c551",
@@ -407,6 +407,10 @@
     "rev:hyperframes:intro": {
       "h": "819ddc83171b",
       "t": "HyperFramesはウェブページを、文章や数値を差し替えて更新できる動画に変換します。**書き出しにはコマンドラインが必要になる場合があります。**"
+    },
+    "orig:after-effects:perf.scope": {
+      "h": "c8574618afe6",
+      "t": "プロジェクトを開く操作と静止画の保存は5回、H.264動画は4回、ProResと大きいプロジェクトは3回 · Mac · 2026年12月30日 · Desktop 0.2.2425のEffectCraft"
     }
   }
 }

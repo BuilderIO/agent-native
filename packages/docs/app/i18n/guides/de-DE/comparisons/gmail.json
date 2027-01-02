@@ -213,8 +213,8 @@
       "t": "Kann ich den Zugriff später von meinem Gmail trennen?"
     },
     "alt:gmail:app:mail.rev.qa[1].a": {
-      "h": "d6aab5ce2ed0",
-      "t": "Ja. Öffnen Sie Ihr Google-Konto, suchen Sie Agent-Native Mail unter den verknüpften Apps und entfernen Sie den Zugriff, damit die App Ihre E-Mails nicht mehr lesen kann. Bitten Sie außerdem darum, gespeicherte Daten zu löschen, wie in der Datenschutzerklärung beschrieben."
+      "h": "b686e5b1210c",
+      "t": "Ja. Öffnen Sie Ihr Google-Konto, suchen Sie die App unter den verknüpften Apps und entziehen Sie ihr den Zugriff, damit sie Ihre E-Mails nicht mehr lesen kann. Bitten Sie außerdem darum, gespeicherte Daten zu löschen, wie in der Datenschutzerklärung beschrieben."
     },
     "alt:gmail:app:mail.rev.qa[1].sources[0]": {
       "h": "8eef8af50958",
@@ -273,16 +273,16 @@
       "t": "**Probieren Sie zuerst Thunderbird aus, wenn Sie eine kostenlose Desktop-App für Ihr Gmail-Konto möchten.** Sie funktioniert offline und führt mehrere Konten zusammen.\n\n**Probieren Sie Agent-Native Mail aus, wenn Sie eine andere Webansicht desselben Posteingangs möchten.** Bleiben Sie bei Gmail, wenn Sie auf die Smartphone-Apps angewiesen sind."
     },
     "cmp:gmail:method": {
-      "h": "ac1e9ab2f6b3",
-      "t": "Wir haben am 23. Dezember 2026 geprüft, welche Konten Agent-Native Mail unterstützt. Wir haben Gmail-Updates im Web in fünf Monaten bestätigt. Googles Ankündigungen sagen uns nicht, wann jede Einführung abgeschlossen war.\n\nDie Antworten zu Gmail stammen von den Hilfe-Seiten von Google. Diese Seite deckt die neuere Agent-Native Mail-Web-App ab. Wir haben ihren Eintrag in Apps & Mods und veröffentlichte Mod-Bilder verwendet. Alles, was wir nicht bestätigen konnten, ist als unbekannt markiert. Wir stellen Agent-Native Mail her.\n\nDie Antworten zu Thunderbird stammen aus seinem öffentlichen Code und seinen Veröffentlichungsdaten. Für die Bilder haben wir Thunderbird 153.9, seine Langzeitversion, unter Linux mit erfundenen Mails und Ereignissen geöffnet. Wir haben kein Konto verbunden oder seine Funktionen getestet.\n\nKompatibilität bedeutet hier das Öffnen gespeicherter Mail-Dateien (.eml und .mbox). Alle drei Apps arbeiten mit deinem Gmail-Postfach, sodass es nur wichtig ist, wenn du Mails als Dateien aufbewahrst.\n\nEin Gemini-Modell half dabei, die Nutzerbewertungen auf dieser Seite zu sortieren. Sein Hersteller, Google, stellt auch Gmail her.\n\nGmail ist eine Marke von Google LLC. Diese Anleitung wird in keiner Weise von Google unterstützt oder ist mit Google verbunden."
+      "h": "d6b83a0fdc10",
+      "t": "Wir haben am 23. Dezember 2026 geprüft, welche Konten Agent-Native Mail unterstützt. Wir haben Gmail-Updates im Web in fünf Monaten bestätigt. Googles Ankündigungen sagen uns nicht, wann jede Einführung abgeschlossen war.\n\nDie Antworten zu Gmail stammen von den Hilfe-Seiten von Google. Diese Seite deckt die neuere Agent-Native Mail-Web-App ab. Wir haben ihren Eintrag in Apps & Mods und veröffentlichte Mod-Bilder verwendet. Alles, was wir nicht bestätigen konnten, ist als unbekannt markiert. Wir stellen Agent-Native Mail her.\n\nDie Quellenlinks zu unserer eigenen App führen zur gehosteten App, für die Sie sich anmelden müssen, oder zu einem Screenshot davon vom 30. Dezember 2026. Die Antworten zu Thunderbird stammen aus seinem öffentlichen Code und seinen Veröffentlichungsdaten. Für die Bilder haben wir Thunderbird 153.9, seine Langzeitversion, unter Linux mit erfundenen Mails und Ereignissen geöffnet. Wir haben kein Konto verbunden oder seine Funktionen getestet.\n\nKompatibilität bedeutet hier das Öffnen gespeicherter Mail-Dateien (.eml und .mbox). Alle drei Apps arbeiten mit deinem Gmail-Postfach, sodass es nur wichtig ist, wenn du Mails als Dateien aufbewahrst.\n\nEin Gemini-Modell half dabei, die Nutzerbewertungen auf dieser Seite zu sortieren. Sein Hersteller, Google, stellt auch Gmail her.\n\nGmail ist eine Marke von Google LLC. Diese Anleitung wird in keiner Weise von Google unterstützt oder ist mit Google verbunden."
     },
     "cmp:gmail:row:accounts.note": {
-      "h": "a4ba24ad75c3",
-      "t": "Die Gmail-App fürs Smartphone bietet eine Ansicht für alle Posteingänge. Am Computer wechseln Sie zwischen Konten. Agent-Native Mail führt mehrere Gmail-Konten in einem Posteingang zusammen. Im Modus „Unified Folders“ fasst Thunderbird Konten in einer Liste zusammen."
+      "h": "b8ef752d205f",
+      "t": "Die Gmail-App fürs Smartphone bietet eine Ansicht für alle Posteingänge. Am Computer wechseln Sie zwischen Konten. Agent-Native Mail verbindet mehrere Gmail-Konten, zeigt aber immer nur eines an. Im Modus „Unified Folders“ fasst Thunderbird Konten in einer Liste zusammen."
     },
     "cmp:gmail:row:search-mail.note": {
-      "h": "a9bc1a2066ce",
-      "t": "Gmail sucht nach Absender, Betreffzeile und Wörtern in Nachrichten. Agent-Native Mail durchsucht alle verbundenen Posteingänge mit einer einzigen Suchanfrage. Thunderbird filtert den geöffneten Ordner nach Absender, Empfängern, Betreff oder Nachrichtentext. Dieselbe Suche kann auf alle Ordner ausgeweitet werden."
+      "h": "7a62095e6f19",
+      "t": "Gmail sucht nach Absender, Betreffzeile und Wörtern in Nachrichten. Agent-Native Mail durchsucht das Konto, das Sie gerade ansehen. Thunderbird filtert den geöffneten Ordner nach Absender, Empfängern, Betreff oder Nachrichtentext. Dieselbe Suche kann auf alle Ordner ausgeweitet werden."
     },
     "cmp:gmail:row:attach-files.note": {
       "h": "2789f56231f9",
@@ -313,8 +313,8 @@
       "t": "Agent-Native Mail sendet eine Nachricht später zu einem von Ihnen gewählten Zeitpunkt. Thunderbirds „Send Later“ speichert eine Nachricht zum späteren Senden, statt sie sofort zu verschicken. In der integrierten App haben wir keine Option gefunden, einen Zeitpunkt auszuwählen."
     },
     "cmp:gmail:row:offline.note": {
-      "h": "d40a69b2594c",
-      "t": "Gmail funktioniert in Chrome offline, sobald Sie diese Funktion aktivieren. Agent-Native Mail benötigt eine Verbindung. Einen Offline-Modus haben wir dort nicht gefunden. Thunderbird kann offline gestartet werden und speichert Kopien Ihrer E-Mails auf dem Computer."
+      "h": "a2a3f96cf2b4",
+      "t": "Gmail funktioniert in Chrome offline, sobald Sie diese Funktion aktivieren. Mit bereits geöffnetem Agent-Native Mail haben wir ohne Verbindung heruntergeladene E-Mails gelesen und eine Nachricht als erledigt markiert, und die Änderung wurde nach dem Wiederverbinden synchronisiert. Ohne Verbindung ließ es sich nicht neu öffnen. Thunderbird kann offline gestartet werden und speichert Kopien Ihrer E-Mails auf dem Computer."
     },
     "cmp:gmail:row:summaries.note": {
       "h": "25eccebb2be0",
@@ -461,8 +461,8 @@
       "t": "Nicht getestet"
     },
     "alt:gmail:app:mail.rev.bad[1]": {
-      "h": "c7ae89c45b55",
-      "t": "**Sie brauchen eine Verbindung.** Agent-Native Mail hat keinen eigenen Offline-Modus und keine eigene Handy-App."
+      "h": "a40432b6b415",
+      "t": "**Offline lässt es sich nicht öffnen.** Ein bereits geöffneter Tab kann heruntergeladene E-Mails weiterhin lesen, aber Agent-Native Mail hat keine eigene Handy-App."
     },
     "cmp:gmail:speed[Thunderbird]": {
       "h": "103af87de00a",
@@ -473,8 +473,8 @@
       "t": "Thunderbird mit einem erfundenen Orders-Ordner. Order steht bereits im Quick Filter und 24 Nachrichten sind ausgewählt. Tag 1 Important färbt die ausgewählten Zeilen rot, dann entfernt Remove All Tags alle Tags aus der Auswahl und stellt die blauen Zeilen wieder her."
     },
     "alt:gmail:cred[1].text": {
-      "h": "661dff04b06f",
-      "t": "Thunderbird-Clip: unsere Aufnahme eines erfundenen Orders-Ordners - keine echten Nachrichten."
+      "h": "8fd1db98330d",
+      "t": "Thunderbird-Clip: unsere Aufnahme eines erfundenen Orders-Ordners, ohne echte Nachrichten."
     },
     "orig:gmail:win.alt": {
       "h": "83f46bae0478",
@@ -497,8 +497,8 @@
       "t": "**Gmail hat den Posteingang früher angezeigt.** Beide Apps öffneten eine lange Unterhaltung über einen Direktlink etwa gleich schnell."
     },
     "cmp:gmail:trial.method": {
-      "h": "f06ff4209288",
-      "t": "Am 27. Dezember 2026 haben wir dasselbe angemeldete Testpostfach in beiden gehosteten Apps auf einem M4 Mac in Chrome 159 verwendet. Wir haben in einem neuen Tab auf einen Link geklickt und auf zehn lesbare Posteingangszeilen, ein unverdecktes Ergebnis einer Betreffsuche oder die neueste Nachricht in einer Unterhaltung mit 44 Nachrichten gewartet. Jedes Ergebnis musste für zwei Frames sichtbar bleiben. Wir haben das Auswählen eines passenden Vorschlags in Mail und das Aufklappen gekürzter Inhalte in Gmail bei Bedarf mitgezählt. Wir haben uns abgewechselt, welche App zuerst startete. Bei jeder Aufgabe variierte mindestens eine App um mehr als 15 %, sodass wir zwei weitere Durchgänge hinzugefügt und die Mitte aller fünf verwendet haben. Die Zeiten umfassen Netzwerk und Server. Der Browser könnte zwischengespeicherte Daten wiederverwendet haben. Die Gmail-Suche reichte von 2,33 bis 5,97 Sekunden und der Posteingang von Mail von 1,46 bis 2,30 Sekunden. Zweimal zeigte eine Verknüpfung in Mail die Nachricht nicht innerhalb von 24 Sekunden an. Für alle fünf gemessenen Durchgänge haben wir den Link verwendet, den Mail erstellt, als wir die Unterhaltung geöffnet haben. Mail erzielte 90,84 (A). Wenn jeweils ein Durchgang weggelassen wurde, ergaben sich 86,99 bis 90,77, in vier von fünf Fällen ein B."
+      "h": "8a9776562580",
+      "t": "Am 27. Dezember 2026 haben wir dasselbe angemeldete Testpostfach in beiden gehosteten Apps auf einem M4 Mac in Chrome 159 verwendet. Wir haben in einem neuen Tab auf einen Link geklickt und auf zehn lesbare Posteingangszeilen, ein unverdecktes Ergebnis einer Betreffsuche oder die neueste Nachricht in einer Unterhaltung mit 44 Nachrichten gewartet. Jedes Ergebnis musste für zwei Frames sichtbar bleiben. Wir haben das Auswählen eines passenden Vorschlags in Mail und das Aufklappen gekürzter Inhalte in Gmail bei Bedarf mitgezählt. Wir haben uns abgewechselt, welche App zuerst startete. Bei jeder Aufgabe variierte mindestens eine App um mehr als 15 %, sodass wir zwei weitere Durchgänge hinzugefügt und die Mitte aller fünf verwendet haben. Die Zeiten umfassen Netzwerk und Server. Der Browser könnte zwischengespeicherte Daten wiederverwendet haben. Die Gmail-Suche reichte von 2,33 bis 5,97 Sekunden und der Posteingang von Mail von 1,46 bis 2,30 Sekunden. Zweimal zeigte eine Verknüpfung in Mail die Nachricht nicht innerhalb von 24 Sekunden an. Für alle fünf gemessenen Durchgänge haben wir den Link verwendet, den Mail erstellt, als wir die Unterhaltung geöffnet haben. Mail erzielte 90,84 (A). Wenn jeweils ein Durchgang weggelassen wurde, ergaben sich 86,99 bis 90,77, in vier von fünf Fällen ein B. Unsere Superhuman-Seite verwendet einen separaten Test, vergleichen Sie daher keine Zeiten oder Noten zwischen den beiden Seiten. Hier startete jede Suche über einen Link in einem neuen Tab, sodass die Zeit das Laden der App umfasst. Dort waren beide Apps bereits geöffnet."
     },
     "cmp:gmail:trial.gn[Gmail]": {
       "h": "32e01f230420",

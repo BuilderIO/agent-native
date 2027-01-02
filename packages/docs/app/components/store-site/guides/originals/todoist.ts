@@ -24,12 +24,12 @@ export const todoist: OriginalGuide = {
     {
       name: "Microsoft To Do",
       href: "https://apps.apple.com/us/app/microsoft-to-do/id1274495053",
-      fit: "for free, simple lists and reminders; it isn’t open source",
+      fit: "for free, simple lists and reminders (not open source)",
     },
     {
       name: "TickTick",
       href: "https://ticktick.com/about/upgrade",
-      fit: "for tasks and calendar views, free up to 9 lists with 99 tasks each; it isn’t open source",
+      fit: "for tasks and calendar views, free up to 9 lists with 99 tasks each (not open source)",
     },
   ],
   guideLink: "See Todoist alternatives",

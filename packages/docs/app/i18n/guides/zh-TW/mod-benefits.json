@@ -3739,6 +3739,30 @@
     "mod:drawio-compare-revisions:howTo": {
       "h": "7c00340884fd",
       "t": "啟用該模組，在選單列選擇 Compare revisions，然後依序選取較早和較新的檔案。"
+    },
+    "mod:photocraft-turbo:intro": {
+      "h": "29e7762f943d",
+      "t": "處理**大型多圖層影像**時，等待時間更短。照常使用 PhotoCraft，Turbo 會自動生效。"
+    },
+    "mod:photocraft-turbo:points.0": {
+      "h": "6915a0959383",
+      "t": "**開啟多圖層 PSD。** 選擇「檔案 → 開啟」，即可更快載入 8 位元 RGB 圖層，並繼續個別編輯。"
+    },
+    "mod:photocraft-turbo:points.1": {
+      "h": "8e2d61d8d913",
+      "t": "**加快圖層合成。** Turbo 可略過被不透明圖層遮住的像素。遮色片和效果仍以原本的方式呈現。"
+    },
+    "mod:photocraft-turbo:points.2": {
+      "h": "2be3776406da",
+      "t": "**更快匯出 PNG。** 以圖表中的重複圖樣為例，「快速匯出為 PNG」的時間從 2.04 秒降至 0.53 秒。檔案大了 4.8%，像素完全相同。"
+    },
+    "mod:photocraft-turbo:points.3": {
+      "h": "e22e88dd6541",
+      "t": "**調整相片大小。** 在「影像 → 影像尺寸」的「重新取樣」中選擇「雙三次」。影片中這張 4,400 萬像素的相片原本需要 2.29 秒，使用 Turbo 只需 1.06 秒。"
+    },
+    "mod:photocraft-turbo:howTo": {
+      "h": "0b217edf9d1b",
+      "t": "圖表測量的是另一張影像。Turbo 會重複利用相同的像素列，因此重複圖樣通常比相片更能縮短處理時間。"
     }
   }
 }

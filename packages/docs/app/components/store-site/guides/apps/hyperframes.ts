@@ -24,7 +24,7 @@ export const hyperframes: AppGuide = {
   headline: "How different is HyperFrames from After Effects?",
   body: "**Expect to learn a new way of working, unless you already build web pages.** There’s a preview and a timeline, but the web page behind them is the real project.\n\nIf you don’t know HTML, an AI agent can make the changes.\n\n**HyperFrames fits videos you make again and again.** Compositing work stays in After Effects.",
   result:
-    "**Plan to export from the command line.** That gave us working MP4s.\n\nIn the version you install here, export failed on a Mac because it couldn’t find or download Chrome.",
+    "**Plan to export from the command line.**\n\nIn the version you install here, export failed on a Mac because it couldn’t find or download Chrome.",
   snag: "**You’ll also need FFmpeg and a browser** for command-line exports. If you’ve never used a terminal, ask an AI agent to set them up.",
   comparison: "Features",
   tradeoff:
@@ -59,7 +59,7 @@ export const hyperframes: AppGuide = {
         {
           app: "Project out as MP4 (command line)",
           cells: [
-            { status: "partial", text: "Works; editor export failed" },
+            { status: "partial", text: "MP4 via command line" },
             "You’ll need FFmpeg and a browser. **Export failed on a Mac** in the version you install here.",
           ],
         },

@@ -6,6 +6,7 @@ import { assert, beforeAll, expect, it } from "vitest";
 import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import en from "../../i18n/en-US";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
+import { loadGuideI18n } from "../../lib/guides-i18n.server";
 import { localizedSpeed } from "../../lib/store-report.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
 import {
@@ -79,6 +80,13 @@ it.each(DOCS_LOCALES.slice(1))(
     }
   },
 );
+
+it("includes the T3 sidebar example in the Claude Code mod section", () => {
+  const guide = alternatives.find((g) => g.slug === "claude-code");
+  assert(guide);
+  const { tasks } = comparisonPage("en-US", en, guide);
+  expect(tasks.map(({ mod }) => mod.id)).toContain("j3-code");
+});
 
 it("shows a non-indexed mod only with its translated name and summary", () => {
   const guide = alternatives.find((g) => g.slug === "google-photos");
@@ -957,7 +965,7 @@ it("keeps the CapCut and Shotcut speed grades together with the explanation in H
     en.html.indexOf("</table>"),
     en.html.indexOf('id="interface"'),
   );
-  // oracle-change: The December 28 test has no notes beside its grades; the facts are in how we timed it.
+  // oracle-change: The notes are about close calls and opening; they don’t bring the old Mac app note back.
   for (const text of [introduction, en.markdown]) {
     expect(text).not.toContain("Without the opening job");
     expect(text).not.toContain("applies to the Mac app");
@@ -969,9 +977,10 @@ it("keeps the CapCut and Shotcut speed grades together with the explanation in H
     expect(headers).toContain(performance);
     // oracle-change: There is no shared note now, so the translated test itself must load.
     expect(page.fieldwork?.trial?.runs).toHaveLength(5);
-    expect(page.translatedSpeedNotes).toEqual([]);
-    // oracle-change: Timed again on December 28.
-    expect(page.originalScores?.performance).toBeCloseTo(63.84, 2);
+    // oracle-change: CapCut, Concat and Shotcut now have a note beside the grade.
+    expect(page.translatedSpeedNotes).toHaveLength(3);
+    // oracle-change: Timed again on December 30.
+    expect(page.originalScores?.performance).toBeCloseTo(57.62, 2);
     expect(page.scores?.map((row) => row.performance)).toHaveLength(4);
     for (const row of page.scores ?? [])
       expect(row.performance).toBeTypeOf("number");
@@ -1011,6 +1020,12 @@ it("keeps English editorial perspectives out of localized comparison guides", ()
     ).toEqual([path]);
   }
 });
+
+function gradeDisclosure(html: string, heading: string) {
+  const body = html.split(heading).at(1)?.split("</details>").at(0);
+  assert(body, heading);
+  return body;
+}
 
 it("gives every English comparison a table and sourced questions that start closed", async () => {
   for (const { slug, path } of alternatives) {
@@ -1142,6 +1157,13 @@ it("gives every English comparison a table and sourced questions that start clos
       expect(section).not.toContain(">Visit ");
     }
     if (slug === "granola") {
+      const about = gradeDisclosure(html, "About these grades");
+      assert.lengthOf(about.match(/Only launch met the one-second/g) ?? [], 1);
+      assert.include(html, "Only launch took a median of at least one second");
+      assert.include(html, "while the notice was visible");
+      for (const time of ["0.86", "5.16", "0.42", "0.62"]) {
+        assert.include(html, time + " seconds");
+      }
       for (const source of [
         "/issues/448",
         "/issues/444",
@@ -1153,6 +1175,12 @@ it("gives every English comparison a table and sourced questions that start clos
       }
       assert.include(html, "/apps/store/meetily/");
       assert.include(html, "/download/#store=app/meetily");
+      const version = storeApps.find((app) => app.id === "anarlog")?.version;
+      if (!version) throw new Error("Missing Anarlog Store version");
+      for (const output of [html, markdown ?? ""]) {
+        assert.include(output, version);
+        assert.include(output, "Apple Speech");
+      }
       // oracle-change: Anarlog now has a managed Apple silicon installer.
       assert.include(html, "/apps/store/anarlog/");
       assert.include(html, "/download/#store=app/anarlog");
@@ -1331,12 +1359,15 @@ it("says which edition of Pixelmator Pro has the grade", async () => {
     ),
   );
   const markdown = enabledPages.find((item) => item.path === path)?.markdown;
-  const edition = "We graded version 5.0 of Pixelmator Pro";
+  // oracle-change: The note says which Pixelmator Pro the grades cover without the version number.
+  const edition =
+    "Pixelmator Pro’s grades are for the version that comes with Apple’s subscription";
   expect(originalValues(page.originalScores).cells[0]?.value).not.toBeNull();
   expect(html.split('id="interface"')[0]).toContain(edition);
   expect(markdown).toContain(edition);
+  // oracle-change: Same versions, said in plainer words.
   const timed =
-    "We timed Compositor 1.9.5. We haven’t timed 2.1.1, the version used for most checks on this page.";
+    "The Compositor times are for 1.9.5. We haven’t timed 2.1.1, the version most of this page covers.";
   expect(html.split('id="interface"')[0]).toContain(timed);
   expect(markdown?.split("## Top alternatives")[0]).toContain(timed);
 });
@@ -1362,9 +1393,8 @@ it("names the version we timed in the reader’s language", async () => {
       </AgentNativeI18nProvider>,
     ),
   );
-  expect(html).toContain(
-    "Wir haben die Geschwindigkeit von Compositor 1.9.5 gemessen.",
-  );
+  // oracle-change: Same version, said in plainer words.
+  expect(html).toContain("Die Zeiten für Compositor gelten für 1.9.5.");
 });
 
 it("shows the alternatives first and the original app last", async () => {
@@ -1460,12 +1490,42 @@ it.each([
   },
 );
 
+it.each(DOCS_LOCALES)(
+  "keeps the three meeting apps without speed grades in %s",
+  async (locale) => {
+    const path = sitePathForLocale("/apps/alternatives/granola/", locale);
+    const page = await loader({
+      params: { slug: "granola", locale: locale.toLowerCase() },
+      request: new Request(siteUrl + path),
+    });
+    if (!("title" in page)) throw new Error("Missing guide: " + path);
+    const speeds = page.scores?.map((row) => row.performance);
+    expect(speeds).toEqual([null, null, null]);
+    const notes = page.translatedSpeedNotes;
+    expect(notes).toHaveLength(locale === "en-US" ? 0 : 1);
+    const bundle = loadGuideI18n(locale, "comparison", "granola");
+    for (const note of notes) {
+      for (const name of ["Yogurt", "Anarlog", "Meetily"]) {
+        const key = "gr:alternatives/granola:" + name + ":Performance.s";
+        expect(note).toContain(name);
+        expect(note).toContain(bundle?.[key]?.t);
+      }
+      expect(note).not.toContain("Only launch met the one-second threshold");
+    }
+  },
+);
+
 it.each([
   [
     "arc",
     "Leistung (Brave Browser): Diese Bewertung ist ein Grenzfall. Mit einer ausgelassenen Runde liegt der Wert zwischen 49.5 und 50.3.",
   ],
   ["solidworks", "Wir haben SolidCraft 0.71.0 unter Windows gemessen."],
+  ["granola", "Granolas Nutzungsbedingungen verbieten Benchmarks."],
+  [
+    "wispr-flow",
+    "Für eine Gesamtnote fehlen noch die Bewertung der Versionshistorie und die Auswertung der Nutzerberichte.",
+  ],
   [
     "lightroom",
     "Wir haben die Geschwindigkeit von Lightroom Classic gemessen, der Desktop-App aus demselben Adobe-Abo.",
@@ -1495,6 +1555,19 @@ it.each([
       ),
     );
     expect(html).toContain(note);
+    if (slug === "arc") {
+      const about = gradeDisclosure(html, messages.grades.about);
+      assert.notInclude(about, "Arc stopped working on Mac and Windows");
+    }
+    if (slug === "granola") {
+      const about = gradeDisclosure(html, messages.grades.about);
+      assert.lengthOf(about.match(/Nur der App-Start erreichte/g) ?? [], 1);
+      assert.include(html, "Nur beim Start erreichte der Median");
+      assert.include(html, "während des Hinweises keinen Klick");
+      for (const time of ["0,86", "5,16", "0,42", "0,62"]) {
+        assert.include(html, time + " Sekunden");
+      }
+    }
   },
 );
 
@@ -1830,14 +1903,15 @@ it("shows FigCraft Claude UI customization, distinguishes OpenDesign and Figma, 
   expect(markdown).toContain("> " + prompt);
   for (const content of [html, markdown]) {
     expect(content).toContain("Can I customize FigCraft with Claude?");
+    // oracle-change: The same four facts in the rewritten answers.
     expect(content).toContain(
-      "use Make a mod with Claude to reshape FigCraft’s toolbar and panels",
+      "ask Claude to change FigCraft’s toolbar or panels",
     );
     expect(content).toContain(
-      "tag @Claude inside design comments instead, use OpenDesign",
+      "To tag @Claude in design comments instead, use OpenDesign",
     );
-    expect(content).toContain("doesn’t open .fig files natively");
-    expect(content).toContain("drops prototype links");
+    expect(content).toContain("can’t open .fig files directly");
+    expect(content).toContain("lose prototype links");
     expect(content).not.toContain(
       "Penpot Exporter plugin limitations, checked December 2026",
     );

@@ -5,8 +5,8 @@
       "t": "Quitter Figma se complique quand votre équipe y reste. Certaines alternatives ont conservé presque tout de nos maquettes, tandis que d’autres ont **perdu des détails importants**. Auxquelles pouvez-vous confier votre travail ?"
     },
     "alt:figma:quickTake": {
-      "h": "5204681299ba",
-      "t": "**FigCraft** pour des prototypes en solo et une interface d’éditeur personnalisable avec Claude ou des mods dans Agent-Native.\n**OpenPencil** pour une modification rapide de texte à renvoyer dans Figma.\nGardez **Figma** pour une équipe qui modifie le même fichier ensemble."
+      "h": "cd290b52e9bc",
+      "t": "**FigCraft** pour des prototypes en solo et un éditeur que vous pouvez personnaliser avec Claude ou des mods dans Agent-Native.\n**OpenPencil** pour une retouche rapide de texte. Vérifiez la copie dans Figma avant de la renvoyer.\n**Agent-Native Design** pour transformer une description en page web interactive si vous n’avez pas besoin d’un fichier .fig.\nGardez **Figma** si votre équipe modifie ensemble ou partage une bibliothèque de composants."
     },
     "alt:figma:overview": {
       "h": "55814240216a",
@@ -133,8 +133,8 @@
       "t": "FigCraft permet de concevoir hors ligne, **de relier des écrans en prototype cliquable** et **de remodeler l’interface de l’éditeur avec Claude** ou des mods prêts à l’emploi dans Agent-Native."
     },
     "alt:figma:app:figcraft.rev.intro": {
-      "h": "8c968f4348e9",
-      "t": "**Un projet solo reste sur votre ordinateur et vous pouvez personnaliser l’éditeur lui-même.** Contrairement au bac à sable des plugins Figma, Agent-Native laisse Claude ou un autre agent modifier directement le code source de FigCraft. Pour les composants partagés, FigCraft a besoin d’un serveur inaccessible depuis la version installée par Get."
+      "h": "0dfa2ac38444",
+      "t": "Vos fichiers restent **sur votre ordinateur** lorsque vous travaillez hors ligne. Dans Agent-Native, Claude ou un autre agent de code peut modifier directement le code source de FigCraft, au-delà de ce que Figma permet aux plugins de changer. Les bibliothèques partagées ont besoin d’un serveur que la version que vous installez ici ne peut pas atteindre."
     },
     "alt:figma:app:figcraft.rev.good[0]": {
       "h": "da61ba3fb59c",
@@ -205,12 +205,12 @@
       "t": "Ce que FigCraft garde dans un fichier Figma"
     },
     "alt:figma:app:figcraft.rev.qa[2].q": {
-      "h": "4d88cf192e80",
-      "t": "Qu’est-ce qui change dans la version installée depuis Get ?"
+      "h": "67d376d930b6",
+      "t": "Qu’est-ce qui change dans la version que vous installez ici ?"
     },
     "alt:figma:app:figcraft.rev.qa[2].a": {
-      "h": "035e6dba5482",
-      "t": "Get installe la version web, où Agent-Native bloque les serveurs externes, même si les commandes de partage et de bibliothèque sont visibles. Seule l’application de bureau comporte l’onglet Agent."
+      "h": "0846770b9b9d",
+      "t": "Vous obtenez l’édition web. Vous verrez les commandes de partage et de bibliothèque, mais Agent-Native bloque les serveurs dont elles ont besoin. Seule l’application de bureau de FigCraft comporte l’onglet Agent."
     },
     "alt:figma:app:figcraft.rev.qa[2].sources[0]": {
       "h": "55ed7538e787",
@@ -257,8 +257,8 @@
       "t": "**Les clients ne peuvent pas parcourir un parcours en cliquant.** OpenPencil ne permet pas encore de relier des écrans dans des prototypes."
     },
     "alt:figma:app:openpencil.rev.bad[1]": {
-      "h": "81187b83b6db",
-      "t": "**Son aperçu peut être trompeur.** Un logo a disparu dans un design, pourtant presque chaque copie s’affichait correctement une fois rouverte dans Figma."
+      "h": "87e3b3fb4c7e",
+      "t": "**Vérifiez la copie dans Figma** avant de redessiner un logo manquant. Presque chaque copie enregistrée y avait le bon rendu, malgré les différences que nous avons vues dans OpenPencil."
     },
     "alt:figma:app:openpencil.rev.bad[2]": {
       "h": "daa0a2b940e0",
@@ -425,8 +425,8 @@
       "t": "Jouable, plus simple"
     },
     "alt:figma:compat.table.row[0].c[2]": {
-      "h": "fb1d52572583",
-      "t": "Le fichier .fig **perd aussi les commentaires, mesures et notes développeur**. Dans l’export web séparé, la navigation et Back fonctionnaient, mais ni les superpositions ni le défilement à l’intérieur d’un écran. Un écran haut entier défilait dans la 0.21.0, mais pas dans la 0.20.0."
+      "h": "eea0234f4858",
+      "t": "L’export .fig **supprime les commentaires, les mesures et les notes de développeur**. Dans l’export web séparé, la navigation et Back fonctionnaient. La page complète défilait dans la 0.21.0, mais pas dans la 0.20.0. Aucun des deux exports ne prenait en charge les superpositions ni le défilement dans une partie d’un écran."
     },
     "alt:figma:compat.table.row[1].c[0]": {
       "h": "5ee0ae14593f",
@@ -497,16 +497,16 @@
       "t": "pour les équipes qui veulent un serveur de design open source, des bibliothèques partagées et des prototypes cliquables"
     },
     "orig:figma:perf.summary": {
-      "h": "0d58cdd5c3ee",
-      "t": "**FigCraft a été le plus rapide pour coller et dupliquer, et à peu près à égalité avec OpenPencil pour l’export.** OpenPencil a été lent à dupliquer de nombreuses formes, et Agent-Native Design (que nous développons) a été le plus long à se figer lors du collage d'un grand dessin.\n\nLes trois ont mis un peu plus d’une seconde à exporter un grand poster. Design a été le plus lent."
+      "h": "3f4f922ef747",
+      "t": "**FigCraft a été le plus rapide** pour coller un grand dessin et dupliquer des centaines de formes. Dupliquer ces formes a pris environ 11 secondes dans OpenPencil et moins d’une demi-seconde dans FigCraft. Agent-Native Design, que nous développons, a mis le plus de temps à coller. Il a aussi exporté le poster le plus lentement, mais les trois ont fini en un peu plus d’une seconde."
     },
     "orig:figma:perf.scope": {
       "h": "443466dd24e5",
       "t": "Temps médians de trois tâches sur des dessins créés par nous · 30 décembre 2026"
     },
     "orig:figma:perf.method": {
-      "h": "d3ff8eb3f08d",
-      "t": "Le 30 décembre 2026, nous avons lancé OpenPencil 0.19.0 depuis son propre site et, depuis le Mac de test, l’édition web 0.20.0 de FigCraft et Agent-Native Design (commit a1d352b1). Les trois utilisaient le même nouveau profil Chrome 159 sur un Mac mini (M4, 10 cœurs, 16 Go de mémoire, macOS 26.6.2). La version de production de Design tournait sans connexion à un compte, ce qui exige le réglage de développement du serveur. Nous n’avons pas mesuré si ce réglage change ses temps. Une correction ultérieure du collage dans Design n’était pas dans la version testée. Figma ne faisait pas partie de ce test.\n\nLes dessins étaient des formes simples que nous avons créées : 3 150 à coller et 315 à dupliquer. Pour l’export, nous avons placé les 3 150 formes sur un poster A2 à fond blanc. Chaque application a reçu le même dessin : Design l’a importé dans une page web simple, et il a été collé dans les deux autres. Cette préparation n’est pas comptée. Notre test du 28 décembre exportait 70 formes en 1 600 × 1 000, c’est pourquoi tous les temps d’export ont augmenté.\n\nLe collage allait de Cmd+V dans un nouveau fichier vide jusqu’au dernier changement à l’écran. Avant de coller, nous avons cliqué sur le canevas puis attendu 10 secondes dans Design, 1 dans OpenPencil et une demi-seconde dans FigCraft. Cette attente n’est pas comptée. La duplication allait du choix de Dupliquer dans le menu jusqu’au dernier changement. L’export allait du dernier bouton d’export jusqu’au PNG terminé de 7 016 × 4 961. Nous avons pris le temps du milieu sur trois et laissé un dixième de seconde de marge par tâche.\n\nL’image de Design a clignoté une fois après la duplication : des poignées sont brièvement apparues sur une forme. Nous l’avons compté. Sans ce clignotement, on obtiendrait environ 2,3 secondes, avec la même note."
+      "h": "3cfe37cbe344",
+      "t": "Le 30 décembre 2026, nous avons lancé OpenPencil 0.19.0 depuis son propre site et, depuis le Mac de test, l’édition web 0.20.0 de FigCraft et Agent-Native Design (commit a1d352b1). Les trois utilisaient le même nouveau profil Chrome 159 sur un Mac mini (M4, 10 cœurs, 16 Go de mémoire, macOS 26.6.2). La version de production de Design tournait sans connexion à un compte, ce qui exige le réglage de développement du serveur. Nous n’avons pas mesuré si ce réglage change ses temps. Une correction ultérieure du collage dans Design n’était pas dans la version testée. Figma ne faisait pas partie de ce test.\n\nLes dessins étaient des formes simples que nous avons créées : 3 150 à coller et 315 à dupliquer. Pour l’export, nous avons placé les 3 150 formes sur un poster A2 à fond blanc. Chaque application a reçu le même dessin : Design l’a importé dans une page web simple, et il a été collé dans les deux autres. Cette préparation n’est pas comptée. Notre test du 28 décembre exportait 70 formes en 1 600 × 1 000, c’est pourquoi tous les temps d’export ont augmenté.\n\nLe collage allait de Cmd+V dans un nouveau fichier vide jusqu’au dernier changement à l’écran. Avant de coller, nous avons cliqué sur le canevas puis attendu 10 secondes dans Design, 1 dans OpenPencil et une demi-seconde dans FigCraft. Cette attente n’est pas comptée. Les temps médians pour dupliquer 315 formes étaient de 420 ms dans FigCraft et de 11 294 ms dans OpenPencil. La duplication allait du choix de Dupliquer dans le menu jusqu’au dernier changement. L’export allait du dernier bouton d’export jusqu’au PNG terminé de 7 016 × 4 961. Nous avons pris le temps du milieu sur trois et laissé un dixième de seconde de marge par tâche.\n\nL’image de Design a clignoté une fois après la duplication : des poignées sont brièvement apparues sur une forme. Nous l’avons compté. Sans ce clignotement, on obtiendrait environ 2,3 secondes, avec la même note."
     },
     "orig:figma:perf.limits": {
       "h": "322dc90bb54f",
@@ -525,8 +525,8 @@
       "t": "**Essayez FigCraft pour des prototypes hors ligne et un éditeur proche de Figma personnalisable avec Claude ou des mods** si vous concevez seul. Utilisez OpenPencil pour des retouches rapides d’un fichier Figma local, en sachant que les maquettes complexes peuvent bouger.\n\n**Choisissez Agent-Native Design pour une page web interactive** si vous partez d’une description sans avoir à renvoyer un fichier Figma.\n\n**Restez sur Figma si votre équipe édite ensemble**, partage une bibliothèque de composants, dépend de plugins ou échange des fichiers modifiables au quotidien."
     },
     "cmp:figma:method": {
-      "h": "575e3bb52915",
-      "t": "La version de FigCraft que vous installez ici ne dispose pas de l’assistant de bureau ni de la possibilité de connecter votre propre compte d’IA. Aucun des deux n’a obtenu de points.\n\nFigma a ouvert un fichier .fig créé à partir de l’exemple d’application de randonnée de FigCraft. Sa page, ses trois écrans, ses photos, ses composants liés, sa mise en page automatique, ses variables de couleur et son texte sélectionnable ont été conservés. Une annotation de développeur manquait. FigCraft a averti qu’il avait omis quelque chose sans préciser quoi. Lorsque FigCraft a rouvert son propre export, il a affiché 205 calques et conservé les 14 liens de composants. Nous n’avons ni vérifié les polices ni compté les calques dans Figma. Ce test ne couvrait pas l’import d’un fichier Figma original.\n\nNous avons utilisé la documentation de chaque éditeur pour les limites de format. Les fonctionnalités viennent de la documentation de chaque projet et, là où nous le disons, d’essais de l’application. Dans l’édition web de FigCraft 0.20.0, nous avons vérifié les commandes Share, library, Publish et Agent. Dans FigCraft 0.21.0 pour Mac, nous avons également rétréci un cadre Figma importé. Son contenu est passé à la ligne, mais le cadre a tronqué la troisième rangée. Nous avons également vérifié la publication de bibliothèque dans l’application web publique (0.21.0) et répété l’export .fig expérimental dans Agent-Native. Les autres fonctionnalités de FigCraft viennent de sa documentation. Nous avons noté les fonctionnalités d’OpenPencil à partir de sa documentation et des réglages de la version Agent-Native. Agent-Native installe l’édition web de FigCraft. Les fonctionnalités exclusives à l’application de bureau distincte n’obtiennent aucun point. Pour Agent-Native Design, nous avons lu la documentation et le code, y compris des tests pour les composants réutilisables. Nous n’avons pas essayé ses outils de conception. Le score Features correspond à la part de la liste couverte par une application, la prise en charge partielle comptant pour moitié.\n\nNous avons essayé les mêmes 21 designs Figma dans chaque éditeur. Nos vérifications de fichiers ont utilisé OpenPencil 0.18.0 sur bureau et FigCraft 0.20.0 dans un navigateur.\n\nGet installe l’application web d’OpenPencil. Les 20 copies que nous avons récupérées venaient de son application Mac. Un design a expiré dans l’application de bureau Linux, et nous avons exclu la répétition du comptage. FigCraft a renvoyé 19 copies et a planté pendant l’import de deux designs. Figma a ouvert les 39 copies renvoyées sans réparation. Dans chacune, le titre que nous avions changé était exactement comme nous l’avions tapé, au bon endroit et toujours modifiable.\n\nEn dehors de cette modification, les vues que nous avons vérifiées dans Figma correspondaient aux originaux pour 19 des 20 copies OpenPencil et 5 des 19 copies FigCraft. Nous n’avons pu juger l’apparence initiale des designs dans l’autre éditeur que pour 11 des 20 copies OpenPencil et 6 des 19 copies FigCraft. Nous avons vu des différences dans chacune de ces premières vues. Dans un design, OpenPencil a dessiné deux images sous forme de boîtes grises et a omis le logo Figma. Nous avons compté chaque design une fois s’il échouait à une étape quelconque. Cela nous a donné 18 résultats nets pour FigCraft et 12 pour OpenPencil, y compris les deux plantages et le délai expiré. Nous avons exclu trois copies FigCraft et neuf copies OpenPencil qui semblaient correctes dans Figma parce que nous n’avons pas pu vérifier leurs premières vues. Cela peut faire paraître les notes pires qu’elles ne sont. Agent-Native Design a ouvert les 21 designs avec leur texte de titre intact sous Linux, alors sa note distincte ne couvre que l’ouverture de fichiers. Nous n’avons pas vérifié leur apparence ni renvoyé de copies à Figma. Figma sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte.\n\nNous avons vérifié les originaux et les copies renvoyées dans Figma dans Safari, avec l’outil de polices de Figma en cours d’exécution. Nous avons utilisé Safari parce que nous n’avons pas pu terminer la connexion de bureau dans notre configuration. Pour deux designs, le Mac que nous avons utilisé pour les modifier et le Mac que nous avons utilisé pour les vérifier avaient des versions différentes d’Avenir et d’Avenir Next.\n\nLes sources des avis utilisateurs de chaque application sont répertoriées avec ses rapports. La note correspond à la part d’avis positifs, les rapports mitigés comptant pour moitié, et une application a besoin de 3 rapports pour en obtenir une. Nous n’avons trouvé aucun avis public sur Agent-Native Design. Les problèmes signalés sur GitHub ne comptent jamais dans une note.\n\nPour Penpot, nous avons consulté la documentation d’importation de Penpot 2.19.6 et le README de penpot/penpot-exporter-figma-plugin le 29 décembre 2026. Aucun des deux ne prend en charge l’import natif de .fig, la conversion des liens de prototype ni l’export en .fig ; nous n’avons pas exécuté le plugin dans Figma."
+      "h": "4db124646216",
+      "t": "La version de FigCraft que vous installez ici ne dispose pas de l’assistant de bureau ni de la possibilité de connecter votre propre compte d’IA. Aucun des deux n’a obtenu de points.\n\nFigma a ouvert un fichier .fig créé à partir de l’exemple d’application de randonnée de FigCraft. Sa page, ses trois écrans, ses photos, ses composants liés, sa mise en page automatique, ses variables de couleur et son texte sélectionnable ont été conservés. Une annotation de développeur manquait. FigCraft a averti qu’il avait omis quelque chose sans préciser quoi. Lorsque FigCraft a rouvert son propre export, il a affiché 205 calques et conservé les 14 liens de composants. Nous n’avons ni vérifié les polices ni compté les calques dans Figma. Ce test ne couvrait pas l’import d’un fichier Figma original.\n\nNous avons utilisé la documentation de chaque éditeur pour les limites de format. Les fonctionnalités viennent de la documentation de chaque projet et, là où nous le disons, d’essais de l’application. Dans l’édition web de FigCraft 0.20.0, nous avons vérifié les commandes Share, library, Publish et Agent. Dans FigCraft 0.21.0 pour Mac, nous avons également rétréci un cadre Figma importé. Son contenu est passé à la ligne, mais le cadre a tronqué la troisième rangée. Nous avons également vérifié la publication de bibliothèque dans l’application web publique (0.21.0) et répété l’export .fig expérimental dans Agent-Native. Les autres fonctionnalités de FigCraft viennent de sa documentation. Nous avons noté les fonctionnalités d’OpenPencil à partir de sa documentation et des réglages de la version Agent-Native. Agent-Native installe l’édition web de FigCraft. Les fonctionnalités exclusives à l’application de bureau distincte n’obtiennent aucun point. Pour Agent-Native Design, nous avons lu la documentation et le code, y compris des tests pour les composants réutilisables. Nous n’avons pas essayé ses outils de conception. Le score Features correspond à la part de la liste couverte par une application, la prise en charge partielle comptant pour moitié.\n\nNous avons comparé l’éditeur Mac de FigCraft et ses exports web dans les versions 0.20.0 et 0.21.0. La navigation et Back fonctionnaient dans les deux exports. Seule la 0.21.0 nous permettait de faire défiler un écran haut entier. Les superpositions et le défilement dans un écran ne fonctionnaient que dans l’éditeur. OpenPencil a averti de cinq polices manquantes ou remplacées dans IT-Wallet. Agent-Native Design a ignoré un écran très complexe.\n\nNous avons essayé les mêmes 21 designs Figma dans chaque éditeur. Nos vérifications de fichiers ont utilisé OpenPencil 0.18.0 sur bureau et FigCraft 0.20.0 dans un navigateur.\n\nLa version d’OpenPencil que vous installez ici est l’application web. Les 20 copies que nous avons récupérées venaient de son application Mac. Un design a expiré dans l’application de bureau Linux, et nous avons exclu la répétition du comptage. FigCraft a renvoyé 19 copies et a planté pendant l’import de deux designs. Figma a ouvert les 39 copies renvoyées sans réparation. Dans chacune, le titre que nous avions changé était exactement comme nous l’avions tapé, au bon endroit et toujours modifiable.\n\nEn dehors de cette modification, les vues que nous avons vérifiées dans Figma correspondaient aux originaux pour 19 des 20 copies OpenPencil et 5 des 19 copies FigCraft. Nous n’avons pu juger l’apparence initiale des designs dans l’autre éditeur que pour 11 des 20 copies OpenPencil et 6 des 19 copies FigCraft. Nous avons vu des différences dans chacune de ces premières vues. Dans un design, OpenPencil a dessiné deux images sous forme de boîtes grises et a omis le logo Figma. Nous avons compté chaque design une fois s’il échouait à une étape quelconque. Cela nous a donné 18 résultats nets pour FigCraft et 12 pour OpenPencil, y compris les deux plantages et le délai expiré. Nous avons exclu trois copies FigCraft et neuf copies OpenPencil qui semblaient correctes dans Figma parce que nous n’avons pas pu vérifier leurs premières vues. Cela peut faire paraître les notes pires qu’elles ne sont. Agent-Native Design a ouvert les 21 designs avec leur texte de titre intact sous Linux, alors sa note distincte ne couvre que l’ouverture de fichiers. Nous n’avons pas vérifié leur apparence ni renvoyé de copies à Figma. Figma sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte.\n\nNous avons vérifié les originaux et les copies renvoyées dans Figma dans Safari, avec l’outil de polices de Figma en cours d’exécution. Nous avons utilisé Safari parce que nous n’avons pas pu terminer la connexion de bureau dans notre configuration. Pour deux designs, le Mac que nous avons utilisé pour les modifier et le Mac que nous avons utilisé pour les vérifier avaient des versions différentes d’Avenir et d’Avenir Next.\n\nLes sources des avis utilisateurs de chaque application sont répertoriées avec ses rapports. La note correspond à la part d’avis positifs, les rapports mitigés comptant pour moitié, et une application a besoin de 3 rapports pour en obtenir une. Nous n’avons trouvé aucun avis public sur Agent-Native Design. Les problèmes signalés sur GitHub ne comptent jamais dans une note.\n\nPour Penpot, nous avons consulté la documentation d’importation de Penpot 2.19.6 et le README de penpot/penpot-exporter-figma-plugin le 29 décembre 2026. Aucun des deux ne prend en charge l’import natif de .fig, la conversion des liens de prototype ni l’export en .fig ; nous n’avons pas exécuté le plugin dans Figma."
     },
     "cmp:figma:row:open-figma.note": {
       "h": "76623a4e97cd",
@@ -565,8 +565,8 @@
       "t": "FigCraft conserve des versions nommées dans ses propres fichiers. Nous n'avons trouvé aucun historique des versions pour les fichiers locaux dans la version d'OpenPencil installée par Agent-Native. Son service cloud propose un aperçu de l'historique des versions. Agent-Native Design enregistre des instantanés que vous pouvez consulter et restaurer."
     },
     "cmp:figma:row:handoff.note": {
-      "h": "6f7d1f2ca964",
-      "t": "Tout le monde peut consulter les dimensions et copier du code gratuitement dans Figma ; le mode Dev complet nécessite un siège Dev ou Full. FigCraft propose des mesures, des notes et du code, mais pas tous les outils du mode Dev. OpenPencil propose HTML, React et Vue comme options de code. Il n’offre pas de vue d’inspection complète.\n\nLe serveur MCP local d’OpenPencil nécessite son application de bureau ou une configuration de développement. Il ne fonctionne pas dans l’application web installée par Get.\n\nAgent-Native Design affiche les dimensions, les styles et le HTML de l’élément sélectionné."
+      "h": "535309fb87bf",
+      "t": "Tout le monde peut consulter les dimensions et copier du code gratuitement dans Figma ; le mode Dev complet nécessite un siège Dev ou Full. FigCraft propose des mesures, des notes et du code, mais pas tous les outils du mode Dev. OpenPencil propose HTML, React et Vue comme options de code. Il n’offre pas de vue d’inspection complète.\n\nLe serveur MCP local d’OpenPencil nécessite son application de bureau ou une configuration de développement. Il ne fonctionne pas dans la version que vous installez ici.\n\nAgent-Native Design affiche les dimensions, les styles et le HTML de l’élément sélectionné."
     },
     "cmp:figma:row:save-figma.note": {
       "h": "b802363d2b38",
@@ -661,12 +661,12 @@
       "t": "Forum Open Source Design, 2026"
     },
     "cmp:figma:trial.summary": {
-      "h": "0d58cdd5c3ee",
-      "t": "**FigCraft a été le plus rapide pour coller et dupliquer, et à peu près à égalité avec OpenPencil pour l’export.** OpenPencil a été lent à dupliquer de nombreuses formes, et Agent-Native Design (que nous développons) a été le plus long à se figer lors du collage d'un grand dessin.\n\nLes trois ont mis un peu plus d’une seconde à exporter un grand poster. Design a été le plus lent."
+      "h": "3f4f922ef747",
+      "t": "**FigCraft a été le plus rapide** pour coller un grand dessin et dupliquer des centaines de formes. Dupliquer ces formes a pris environ 11 secondes dans OpenPencil et moins d’une demi-seconde dans FigCraft. Agent-Native Design, que nous développons, a mis le plus de temps à coller. Il a aussi exporté le poster le plus lentement, mais les trois ont fini en un peu plus d’une seconde."
     },
     "cmp:figma:trial.method": {
-      "h": "d3ff8eb3f08d",
-      "t": "Le 30 décembre 2026, nous avons lancé OpenPencil 0.19.0 depuis son propre site et, depuis le Mac de test, l’édition web 0.20.0 de FigCraft et Agent-Native Design (commit a1d352b1). Les trois utilisaient le même nouveau profil Chrome 159 sur un Mac mini (M4, 10 cœurs, 16 Go de mémoire, macOS 26.6.2). La version de production de Design tournait sans connexion à un compte, ce qui exige le réglage de développement du serveur. Nous n’avons pas mesuré si ce réglage change ses temps. Une correction ultérieure du collage dans Design n’était pas dans la version testée. Figma ne faisait pas partie de ce test.\n\nLes dessins étaient des formes simples que nous avons créées : 3 150 à coller et 315 à dupliquer. Pour l’export, nous avons placé les 3 150 formes sur un poster A2 à fond blanc. Chaque application a reçu le même dessin : Design l’a importé dans une page web simple, et il a été collé dans les deux autres. Cette préparation n’est pas comptée. Notre test du 28 décembre exportait 70 formes en 1 600 × 1 000, c’est pourquoi tous les temps d’export ont augmenté.\n\nLe collage allait de Cmd+V dans un nouveau fichier vide jusqu’au dernier changement à l’écran. Avant de coller, nous avons cliqué sur le canevas puis attendu 10 secondes dans Design, 1 dans OpenPencil et une demi-seconde dans FigCraft. Cette attente n’est pas comptée. La duplication allait du choix de Dupliquer dans le menu jusqu’au dernier changement. L’export allait du dernier bouton d’export jusqu’au PNG terminé de 7 016 × 4 961. Nous avons pris le temps du milieu sur trois et laissé un dixième de seconde de marge par tâche.\n\nL’image de Design a clignoté une fois après la duplication : des poignées sont brièvement apparues sur une forme. Nous l’avons compté. Sans ce clignotement, on obtiendrait environ 2,3 secondes, avec la même note."
+      "h": "3cfe37cbe344",
+      "t": "Le 30 décembre 2026, nous avons lancé OpenPencil 0.19.0 depuis son propre site et, depuis le Mac de test, l’édition web 0.20.0 de FigCraft et Agent-Native Design (commit a1d352b1). Les trois utilisaient le même nouveau profil Chrome 159 sur un Mac mini (M4, 10 cœurs, 16 Go de mémoire, macOS 26.6.2). La version de production de Design tournait sans connexion à un compte, ce qui exige le réglage de développement du serveur. Nous n’avons pas mesuré si ce réglage change ses temps. Une correction ultérieure du collage dans Design n’était pas dans la version testée. Figma ne faisait pas partie de ce test.\n\nLes dessins étaient des formes simples que nous avons créées : 3 150 à coller et 315 à dupliquer. Pour l’export, nous avons placé les 3 150 formes sur un poster A2 à fond blanc. Chaque application a reçu le même dessin : Design l’a importé dans une page web simple, et il a été collé dans les deux autres. Cette préparation n’est pas comptée. Notre test du 28 décembre exportait 70 formes en 1 600 × 1 000, c’est pourquoi tous les temps d’export ont augmenté.\n\nLe collage allait de Cmd+V dans un nouveau fichier vide jusqu’au dernier changement à l’écran. Avant de coller, nous avons cliqué sur le canevas puis attendu 10 secondes dans Design, 1 dans OpenPencil et une demi-seconde dans FigCraft. Cette attente n’est pas comptée. Les temps médians pour dupliquer 315 formes étaient de 420 ms dans FigCraft et de 11 294 ms dans OpenPencil. La duplication allait du choix de Dupliquer dans le menu jusqu’au dernier changement. L’export allait du dernier bouton d’export jusqu’au PNG terminé de 7 016 × 4 961. Nous avons pris le temps du milieu sur trois et laissé un dixième de seconde de marge par tâche.\n\nL’image de Design a clignoté une fois après la duplication : des poignées sont brièvement apparues sur une forme. Nous l’avons compté. Sans ce clignotement, on obtiendrait environ 2,3 secondes, avec la même note."
     },
     "cmp:figma:qa[0][0]": {
       "h": "a02f05531b88",
@@ -685,8 +685,8 @@
       "t": "Puis-je personnaliser FigCraft avec Claude ?"
     },
     "cmp:figma:qa[1][1]": {
-      "h": "e47bcb2be98a",
-      "t": "**Oui. Dans Agent-Native, utilisez Make a mod avec Claude pour réorganiser la barre d’outils et les panneaux de FigCraft** - par exemple en ancrant les outils en haut comme dans le Figma classique (Classic UI) ou en ajoutant un contrôle de traduction (Stress test text). Contrairement à Figma, les changements ne sont pas limités à une API de plugins. Si vous souhaitez mentionner @Claude directement dans les commentaires d’un design, utilisez plutôt OpenDesign."
+      "h": "e0304570b131",
+      "t": "**Oui.** Dans Agent-Native, ouvrez Make a mod et demandez à Claude de changer la barre d’outils ou les panneaux de FigCraft. Claude peut modifier le code source directement. Essayez Classic UI pour ancrer les outils en haut comme dans le Figma classique, ou Stress test text pour repérer les traductions tronquées. Pour mentionner @Claude dans les commentaires du design à la place, utilisez OpenDesign."
     },
     "cmp:figma:qa[1][2]": {
       "h": "ee456dda46ba",
@@ -709,8 +709,8 @@
       "t": "Mes composants Figma fonctionneront-ils encore ?"
     },
     "cmp:figma:qa[3][1]": {
-      "h": "a3a012ef7ab5",
-      "t": "**OpenPencil a conservé le bon rendu du design plus souvent que FigCraft lorsque nous l’avons rouvert dans Figma.** Des parties de composants pouvaient tout de même changer. FigCraft a également supprimé les commentaires et les remplissages à motifs. Agent-Native Design a ouvert les 21 designs Figma que nous avons essayés avec le texte des titres intact, même si nous n’avons pas vérifié leur rendu."
+      "h": "39d70348afac",
+      "t": "**Vérifiez vos composants dans Figma.** Davantage de maquettes semblaient correctes de retour dans Figma après une retouche de texte dans OpenPencil que dans FigCraft, mais des parties d’un composant peuvent encore changer. FigCraft a aussi supprimé les commentaires et les remplissages à motifs. Agent-Native Design a conservé le texte des titres dans chaque fichier que nous avons essayé, mais nous n’avons pas vérifié les mises en page. Il a ignoré un écran complexe et vous avertit lorsqu’il laisse de côté des calques hors d’un cadre."
     },
     "cmp:figma:qa[3][2]": {
       "h": "e818ccb1977c",
@@ -721,8 +721,8 @@
       "t": "Un client peut-il cliquer dans mon prototype ?"
     },
     "cmp:figma:qa[4][1]": {
-      "h": "d00fb66eb897",
-      "t": "**Figma donne aux clients un lien qui reste à jour.** FigCraft exporte un fichier qu'ils peuvent parcourir hors ligne, mais les écrans changent instantanément et le fichier laisse de côté le défilement et les superpositions. Agent-Native Design prend en charge les liens entre écrans pendant une présentation, ce que nous n'avons pas testé. OpenPencil ne peut pas encore relier les écrans."
+      "h": "99351566d242",
+      "t": "**Figma donne aux clients un lien** qui reste à jour. FigCraft exporte un fichier qu’ils peuvent parcourir hors ligne, avec des transitions instantanées. Dans la 0.21.0, ils peuvent faire défiler un écran haut entier, mais ils ne peuvent ni ouvrir les superpositions ni faire défiler une partie d’un écran seulement. Agent-Native Design prend en charge les liens entre écrans pendant une présentation, ce que nous n’avons pas testé. OpenPencil ne peut pas encore relier les écrans."
     },
     "cmp:figma:qa[4][2]": {
       "h": "cbcb5707fecf",
@@ -761,8 +761,8 @@
       "t": "La carte Summit Pass dans OpenPencil. Le remplissage corail du badge EARLY ACCESS est glissé dans le sélecteur de couleur jusqu’au bleu clair #4AB7FF, puis annulé pour revenir au corail."
     },
     "alt:figma:app:openpencil.slides[3].caption": {
-      "h": "3d8669fd2d68",
-      "t": "Sélectionnez le texte pour le modifier. OpenPencil avertit ici que cinq polices sont absentes ou remplacées."
+      "h": "568ee6b3688c",
+      "t": "Sélectionnez le texte pour le modifier. Si OpenPencil remplace une police, vérifiez où les lignes se coupent."
     },
     "alt:figma:app:openpencil.slides[3].credit.text": {
       "h": "261c3ed0efc9",
@@ -777,24 +777,24 @@
       "t": "L'en-tête IT-Wallet sélectionné dans OpenPencil avec les options Color, Navigation et User Status et un avertissement concernant cinq polices absentes ou substituées"
     },
     "alt:figma:app:openpencil.slides[4].caption": {
-      "h": "bb06c9f31f99",
-      "t": "Un composant d'en-tête sélectionné, avec le même avertissement sur les polices."
+      "h": "d1c871109e6a",
+      "t": "Sélectionnez l’en-tête pour changer sa couleur, sa navigation ou le statut de l’utilisateur."
     },
     "alt:figma:app:openpencil.slides[4].credit.text": {
       "h": "261c3ed0efc9",
       "t": "Designers Italia"
     },
     "cmp:figma:add[0].scope": {
-      "h": "8df5ecb2de7d",
-      "t": "Lecture seule · Cinq manches sur un Mac · 27 décembre 2026"
+      "h": "8da1e9781950",
+      "t": "Lecture seule · Trois manches sur un Mac · 30 décembre 2026"
     },
     "cmp:figma:add[0].summary": {
       "h": "88c9633e2cca",
       "t": "**FigCraft a ouvert un design local en moins de la moitié du temps de Figma en ligne.** L’aperçu Community déconnecté de Figma a dû attendre le réseau. Seul l’affichage compte pour ces notes.\n\nAvec un compte Figma, déplacer un cadre au clavier était plus rapide dans Figma. FigCraft a ouvert le design enregistré plus vite, aidé par un fichier local et un éditeur déjà ouvert."
     },
     "cmp:figma:add[0].method": {
-      "h": "1cd251c1f1aa",
-      "t": "Nous avons utilisé Chrome 159 sur un Mac M4 avec 16 GB de mémoire. Nous avons ouvert le USWDS Design Kit Beta avec le cache du navigateur désactivé. Dans FigCraft 0.20.0, nous avons déposé le fichier local et fermé le rapport d'importation. Nous avons basculé entre quatre pages correspondantes 20 fois et zoomé cinq fois sur les mêmes nuances de couleur. Nous avons chronométré 20 changements de page et 10 actions de zoom jusqu'à la mise à jour du canevas. Les applications ajustent les pages différemment. Le changement de page de FigCraft a varié de 36% entre les manches. Nous avons conservé les cinq.\n\nÉdition en mode connecté, non notée : sur un Mac mini avec M2 Pro, Figma a été plus rapide pour déplacer un cadre sept fois au clavier (2.71 secondes contre 4.96 pour FigCraft). FigCraft a ouvert un design enregistré en 0.66 secondes contre 2.41 pour Figma, en partie parce que son fichier était sur le Mac et que son éditeur était déjà chargé, tandis que Figma se chargeait depuis le cloud."
+      "h": "26021a3ee406",
+      "t": "30 décembre 2026 · Nous avons utilisé Chrome 159 sur un Mac mini (M4, 16 GB de mémoire, macOS 26.6.2) dans une fenêtre de 1 320 × 803, avec un nouveau profil et le cache du navigateur désactivé pour chaque application à chaque manche. L’édition web 0.20.0 de FigCraft tournait depuis le Mac de test. Figma est passé en premier aux manches un et trois, FigCraft à la manche deux.\n\nLes deux affichaient le USWDS Design Kit Beta de 59 pages. Le chronomètre de Figma a démarré à l’appui sur Return qui charge l’aperçu Community jusqu’à l’affichage complet du design, sans compter notre attente pour cliquer sur Preview. Celui de FigCraft a additionné deux étapes : le chargement de son éditeur, puis le choix du fichier local dans le panneau Open du Mac jusqu’à l’affichage du design. Le temps passé dans le panneau n’est pas compté, ni notre attente pour fermer le rapport d’importation.\n\nNous avons basculé 20 fois entre Typography, Spacing, Color et Start here. Le chronomètre de Figma a démarré à l’appui qui ouvre sa liste de pages, celui de FigCraft à l’appui sur la page. Nous avons zoomé cinq fois et dézoomé cinq fois. Les applications ajustent les pages différemment.\n\nCette fois, nous avons zoomé dans les deux applications avec le même geste de pincement, de 4 % à environ 31 % puis en sens inverse. Auparavant, nous utilisions les boutons de zoom de Figma et les touches de FigCraft, dont les paliers ne correspondent pas, et Figma sans connexion ignore les touches de zoom.\n\nNous avons retenu la manche médiane sur trois pour chaque tâche et accordé un dixième de seconde par action. Savoir quand un texte minuscule paraît net relève du jugement. Deux relecteurs et une comparaison de pixels ont donné à Figma un score de vitesse compris entre 57 et 68, soit un C à chaque fois.\n\nLe zoom avec les boutons n’est pas noté. Figma y a mis environ 4 à 17 secondes selon ce jugement, contre environ 2 pour FigCraft, et le noter à la place donnerait à Figma entre D et C.\n\nÉdition en mode connecté, non notée : sur un Mac mini avec M2 Pro, Figma a été plus rapide pour déplacer un cadre sept fois au clavier (2,71 secondes contre 4,96 pour FigCraft). FigCraft a ouvert un design enregistré en 0,66 secondes contre 2,41 pour Figma, en partie parce que son fichier était sur le Mac et que son éditeur était déjà chargé, tandis que Figma se chargeait depuis le cloud."
     },
     "cmp:figma:add[0].gn[Figma]": {
       "h": "385103affb87",
@@ -803,10 +803,6 @@
     "cmp:figma:add[0].gn[FigCraft]": {
       "h": "9d2ba9846777",
       "t": "La note de FigCraft porte sur la consultation du même fichier que dans Figma, pas sur la modification. OpenPencil et Agent-Native Design ont été notés sur la modification. Une fois connecté, Figma a déplacé un cadre plus vite que FigCraft."
-    },
-    "cmp:figma:speed[FigCraft]": {
-      "h": "1256d1b10d2d",
-      "t": "La note de FigCraft porte sur la consultation du même fichier que dans Figma, pas sur la modification. OpenPencil et Agent-Native Design ont été notés sur la modification."
     },
     "alt:figma:app:figcraft.slides[0].alt": {
       "h": "ec3d0e672baf",
@@ -841,8 +837,8 @@
       "t": "Ancre les outils de FigCraft dans une barre supérieure pleine largeur comme dans le Figma classique, avec Layers à gauche et Design à droite, tout en conservant tous les raccourcis et sous-menus."
     },
     "orig:figma:ch[0].cmp": {
-      "h": "e71a9c4366a4",
-      "t": "Penpot n’ouvre pas les fichiers .fig nativement : vous convertissez chaque fichier dans Figma avec le plugin Penpot Exporter, qui conserve le texte modifiable, l’auto layout et les composants mais laisse de côté les liens de prototype. Il exporte en .penpot, SVG et PDF plutôt qu’en .fig pour Figma."
+      "h": "f71931d9b3f1",
+      "t": "Penpot ne peut ni ouvrir directement les fichiers .fig ni les enregistrer de retour dans Figma. Utilisez le plugin Penpot Exporter dans Figma pour conserver le texte modifiable, l’auto layout et les composants. Vous perdrez les liens de prototype. Penpot exporte des fichiers .penpot, SVG et PDF."
     },
     "orig:figma:ch[0].src": {
       "h": "3206d062ae9b",

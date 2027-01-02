@@ -63,6 +63,13 @@ const details: Partial<
 
 type GuideId = keyof typeof enUS.store.modGuides;
 const discussions: Partial<Record<GuideId, string>> = {
+  captains: "https://github.com/SoulSniper-V2/captains",
+  "j3-code": "https://github.com/jeremy-prt/j3-code",
+  foyer: "https://github.com/git-pi-e/t3-foyer",
+  "foyer-fleet": "https://github.com/git-pi-e/t3-foyer",
+  "foyer-activity": "https://github.com/git-pi-e/t3-foyer",
+  "workspace-panel": "https://github.com/jeremy-prt/j3-code",
+  "image-switcher": "https://github.com/jeremy-prt/j3-code",
   "appflowy-export-markdown":
     "https://github.com/AppFlowy-IO/AppFlowy/issues/3334",
   "dbeaver-copy-mermaid": "https://github.com/dbeaver/dbeaver/issues/36058",
@@ -196,6 +203,7 @@ const detailSizes: Partial<Record<GuideId, [number, number]>> = {
   "openslide-print-handouts": [2880, 1800],
   "pdfcraft-find-blanks": [896, 560],
   "photocraft-separate-texture": [2560, 1600],
+  "photocraft-turbo": [1600, 1000],
   "univer-formula-auditor": [2400, 1500],
   "zed-compare-syntax": [1280, 800],
   "code-server-vertical-tabs": [2880, 1800],
@@ -235,6 +243,14 @@ function workflowGuide(mod: Mod, copy: typeof enUS.store) {
             width: size[0],
             height: size[1],
             alt: guide.detailAlt,
+          }
+        : undefined,
+    action:
+      "actionAlt" in guide
+        ? {
+            ...original,
+            screenshot: modPicture(`${id}-action`),
+            alt: guide.actionAlt,
           }
         : undefined,
     task: guide.task,

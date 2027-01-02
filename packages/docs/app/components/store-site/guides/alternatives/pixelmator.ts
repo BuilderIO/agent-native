@@ -96,7 +96,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         },
         {
           q: "Can Pixelmator Pro open a layered Photoshop file?",
-          a: "**Yes, the text, mask and Curves adjustment stayed separate.** We opened one seven-layer poster in the subscription app without editing it or sending it back to Photoshop.",
+          a: "**Yes, the text, mask and Curves adjustment stayed separate.** That covers opening a poster in the subscription app. Saving it back to Photoshop is untested.",
           sources: [
             [
               "Our poster in Pixelmator Pro",
@@ -200,7 +200,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       intro:
         "**PhotoCraft’s Photoshop-style panels suit layered work.** Developers can inspect documents over MCP using its separate command-line app.",
       unique:
-        "In **PhotoCraft’s Mac app**, we changed the city name on a poster and saved a PSD. The text was still editable in Photoshop.",
+        "A typo fixed in **PhotoCraft for Mac** can stay editable in Photoshop. Check the alignment before printing.",
       good: "PhotoCraft can edit in CMYK for print and run recorded steps over a folder of images. It also has a pen tool for logos and **runs on older Intel Macs**.",
       bad: "**Users report crashes in PhotoCraft, which is still in early alpha.** Cutouts needed cleanup on the Mac, and there’s no AI enlargement tool.",
       slides: [
@@ -213,15 +213,15 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**PhotoCraft’s panels will look familiar if you use Photoshop.** Poster edits and cutouts were checked in the Mac app, while Get installs the web edition.",
+          "**PhotoCraft’s panels will look familiar if you use Photoshop.** Poster edits and cutouts were checked in the Mac app, but you get the web edition here.",
         good: [
-          "**You can send editable type back to Photoshop.** We changed a city name in PhotoCraft and could still edit it in the PSD in Photoshop.",
+          "**You can send editable type back to Photoshop.** Check the alignment first. Centered text can shift slightly.",
           "You can **edit in CMYK for print** and record steps to run on a folder. Some Photoshop actions won’t load fully.",
           "**It runs almost anywhere.** There are versions for Windows, Linux and both Intel and Apple silicon Macs.",
         ],
         bad: [
           "**Users report crashes while editing**, including when merging layers. The makers describe PhotoCraft as early alpha.",
-          "**Cutouts can leave patches of background.** PhotoCraft left much of the background around our owl, and even a tighter selection left patches behind its head and between the ear tufts.",
+          "**Cutouts can leave patches of background.** Even a tight selection can leave you cleaning up around fine feathers.",
           "**It can feel crowded.** If you never learned Photoshop, all those panels are a lot to take in.",
         ],
         clip: {
@@ -299,7 +299,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "0 of 10 opened" },
             { status: "partial", text: "10 of 19 passed in 1.9.5" },
-            "**None of our ten PXD files opened.** All ten PSDs that passed in Compositor 1.9.5 came back less editable, and we haven’t repeated the full comparison in 2.1.1.",
+            "**Keep the Compositor project.** Even the PSDs that looked right lost some editability in 1.9.5. We haven’t repeated the full comparison in 2.1.1.",
           ],
         },
         {
@@ -312,7 +312,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "The PSD counts cover Photoshop templates. Pixelmator Pro kept the text, mask and Curves adjustment separate when we opened one poster. We didn’t edit it or send it back to Photoshop.",
+        "The PSD results cover Photoshop templates. They don’t tell you how a Pixelmator project will look after you convert it.",
     },
     body: "**Keep Pixelmator Pro around for old .pxd projects**, since neither free app opens them. Read Compositor’s import list before opening a PSD, because Smart Objects become ordinary pictures and lose their link to the originals.",
     evidence: {

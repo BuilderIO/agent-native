@@ -193,12 +193,12 @@
       "t": "왼쪽에는 연체된 청구서에 관한 채팅이 있고 오른쪽에는 차트와 고객 목록이 있는 대시보드가 표시된 OpenClaw"
     },
     "alt:manus:app:openclaw.rev.intro": {
-      "h": "c7896c14db36",
-      "t": "조금 손볼 의향이 있다면 OpenClaw로 간단한 반복 작업을 저렴하게 처리할 수 있습니다. 다만 **Get에서 설치하는 버전에는 채팅 앱과 예약 기능이 빠져 있습니다**."
+      "h": "2cb18d6efb55",
+      "t": "조금 손볼 의향이 있다면 OpenClaw로 간단한 반복 작업을 저렴하게 처리할 수 있습니다. 다만 **여기서 설치하는 버전에는 채팅 앱과 예약 기능이 빠져 있습니다**."
     },
     "alt:manus:app:openclaw.rev.clip.alt": {
-      "h": "42cbd0053570",
-      "t": "가상의 데모 워크스페이스에서 cat이 demo-notes SKILL.md 파일을 표시하고 openclaw skills info demo-notes가 아무것도 실행하지 않고 스킬을 로컬에서 인식하며, clear를 하면 깨끗한 프롬프트로 돌아가는 Linux 터미널"
+      "h": "dc225d90d49a",
+      "t": "가상의 데모 워크스페이스에서 cat이 demo-notes SKILL.md 파일을 표시하고 openclaw skills info demo-notes가 아무것도 실행하지 않고 스킬을 로컬에서 인식하는 Linux 터미널."
     },
     "alt:manus:app:openclaw.rev.good[0]": {
       "h": "a0986c2dd412",
@@ -699,6 +699,10 @@
     "cmp:manus:add[0].summary": {
       "h": "decde1570675",
       "t": "OpenClaw가 시작, 긴 대화 다시 열기, 질문 하나에 대한 답 표시를 모두 더 빨리 끝냈습니다. 바로 답하는 대체 모델을 사용했으므로 이 시간은 실제 모델의 응답 속도를 보여 주지 않습니다."
+    },
+    "rev:openclaw:story:skills.clip.alt": {
+      "h": "dc225d90d49a",
+      "t": "가상의 데모 워크스페이스에서 cat이 demo-notes SKILL.md 파일을 표시하고 openclaw skills info demo-notes가 아무것도 실행하지 않고 스킬을 로컬에서 인식하는 Linux 터미널."
     }
   }
 }

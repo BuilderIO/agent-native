@@ -205,16 +205,21 @@ function performance(
           attempts === undefined
             ? ms.length + " runs"
             : ms.length + " of " + attempts + " attempts verified";
-        return [row(task, app, medianMs(ms)) + " · " + count];
+        return [
+          {
+            line: row(task, app, medianMs(ms)) + " · " + count,
+            ungraded: trial.ungradedTasks?.includes(task),
+          },
+        ];
       }),
     );
-    if (separate.length && !singleApp)
+    if (separate.some(({ ungraded }) => !ungraded) && !singleApp)
       lines.push(
         "",
         "These tasks were timed separately. Their results can’t be compared across apps.",
         "",
       );
-    lines.push(...separate);
+    lines.push(...separate.map(({ line }) => line));
     const timedInGradedExtras = new Set(
       alternatives.flatMap((guide) =>
         (guideData(guide.slug)?.additionalTrials ?? [])
@@ -597,12 +602,15 @@ export function buildAlternativesPages(
                     : null;
                   return found ? [found.sentence, ""] : [];
                 })(),
+                ...(fieldwork?.trial?.tableNote
+                  ? [fieldwork.trial.tableNote, ""]
+                  : []),
                 ...(fieldwork?.trial?.timedVersions ?? []).flatMap(
                   ({ app, timed, checked, others }) =>
                     others
                       ? []
                       : [
-                          `We timed ${app} ${timed}. We haven’t timed ${checked}, the version used for most checks on this page.`,
+                          `The ${app} times are for ${timed}. We haven’t timed ${checked}, the version most of this page covers.`,
                           "",
                         ],
                 ),

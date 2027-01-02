@@ -99,7 +99,7 @@ export const apps: App[] = [
     source: "https://github.com/fastrepl/anarlog",
     url: "https://github.com/fastrepl/anarlog",
     publisherDownload: "https://github.com/fastrepl/anarlog/releases/latest",
-    version: "2.0.22",
+    version: "2.0.23",
     icon: "anarlog.png",
   },
   {

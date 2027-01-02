@@ -29,8 +29,8 @@
       "t": "TR startet eine rechteckige Auswahl, statt eine Linie zu kürzen. Verwenden Sie das Trim-Werkzeug zum Kürzen, C2 für einen Kreis und LP für eine parallele Linie."
     },
     "rev:qcad:snag": {
-      "h": "7c309b879015",
-      "t": "Mit dem Cursor im Befehlsfeld machte Ctrl+Z unsere letzte Zeichenänderung nicht rückgängig."
+      "h": "fd7ee44e4def",
+      "t": "Klicken Sie vor Strg+Z wieder in die Zeichnung. Im Befehlsfeld bleibt die Änderung womöglich bestehen."
     },
     "rev:qcad:comparison": {
       "h": "5697d03daef4",
@@ -73,12 +73,12 @@
       "t": "**Der DWG-Import verschwindet, wenn die Professional-Testphase endet.** Er ist in Community nicht enthalten."
     },
     "rev:qcad:v.bad[1]": {
-      "h": "fe69bfa7dc07",
-      "t": "**Symbolwerte können ihre Verbindung zum Block verlieren.** Alle fünf Werte überlebten in unserer DXF, aber keiner blieb verknüpft."
+      "h": "8368a1b62418",
+      "t": "**Symbolwerte können ihre Verbindung zum Block verlieren.**"
     },
     "rev:qcad:v.bad[2]": {
-      "h": "8c0c57ef8f7d",
-      "t": "**Beide Blätter verloren ihre Planbilder**, als wir unsere DXF speicherten und erneut öffneten."
+      "h": "0468a3dea9fa",
+      "t": "**Bilder auf den Blättern können verschwinden**, wenn Sie eine DXF speichern."
     },
     "rev:qcad:win.alt": {
       "h": "f0f7287d8f08",
@@ -157,8 +157,8 @@
       "t": "Kann ich eine bearbeitete Zeichnung an AutoCAD zurücksenden?"
     },
     "rev:qcad:compat.body": {
-      "h": "332c0a55066b",
-      "t": "**Die Zeichnung kann überleben, während sich Blattlayouts ändern.** Beide Blätter in unserer gespeicherten DXF verloren ihre Planbilder."
+      "h": "e8f0c7f2c6a0",
+      "t": "**Die Zeichnung kann überleben, während sich Blattlayouts ändern.** Auf zwei Blättern verschwanden die Planbilder."
     },
     "rev:qcad:compat.evidence": {
       "h": "b45e4afd314f",
@@ -201,8 +201,8 @@
       "t": "0 von 20 exakten Kopien"
     },
     "rev:qcad:compat.table.row[2].c[1]": {
-      "h": "e1cee30c9d05",
-      "t": "**AutoCAD konnte eine Kopie nicht öffnen.** Alle 12 Zeichnungen, die in beiden Apps korrekt aussahen, erhielten einen leeren Seiten-Tab und ungenutzte Linientypen."
+      "h": "d3c7035dfdd5",
+      "t": "**AutoCAD konnte eine Kopie nicht öffnen.** Selbst einwandfrei aussehende Zeichnungen erhielten einen leeren Reiter und ungenutzte Linientypen."
     },
     "rev:qcad:story:keyboard-drafting.heading": {
       "h": "ed2a327819aa",
@@ -261,8 +261,8 @@
       "t": "Kann man sich bei einer maßstabsgetreuen Zeichnung auf ein PDF verlassen?"
     },
     "rev:qcad:story:scaled-sheets.body": {
-      "h": "acb766c25e15",
-      "t": "**Unsere einblättrige A3-PDF lag innerhalb von 0.1 mm von der erwarteten Größe.** Bei 1:50 maß eine 13.6 m lange Spanne in der Datei 272.1 mm statt 272 mm. Wir haben sie nicht auf Papier gedruckt. Bei festem Maßstab kann ein größerer Plan über die druckbaren Ränder hinausragen."
+      "h": "0243069ec83e",
+      "t": "**Prüfen Sie die Ränder beim gewählten Maßstab.** Ein großer Plan kann über die Seite hinausragen. Der Maßstab stimmte in unserem PDF. Messen Sie auf Papier nach."
     },
     "rev:qcad:story:scaled-sheets.img[0].alt": {
       "h": "7650d8ca33c2",
@@ -313,8 +313,8 @@
       "t": "Passen sich Bemaßungen an, wenn ich ein Teil strecke?"
     },
     "rev:qcad:qa[2][1]": {
-      "h": "ad86c83d7dcc",
-      "t": "**Schließen Sie den Referenzpunkt der Bemaßung ein, wenn Sie das Teil strecken.** Beide Rechtecke wurden von 100 auf 120 mm breiter. In der gespeicherten DXF-Datei spannte die Bemaßung weiterhin 100 mm, wo wir ihren rechten Referenzpunkt ausgelassen hatten. Wo wir ihn einschlossen, spannte die Bemaßung 120 mm."
+      "h": "a2d28adb5570",
+      "t": "**Schließen Sie den Referenzpunkt der Bemaßung ein, wenn Sie das Teil strecken.** Sonst kann das gespeicherte Maß noch 100 mm betragen, obwohl das Teil schon 120 mm breit ist."
     },
     "rev:qcad:qa[2][2]": {
       "h": "2deb46f0973a",
@@ -514,7 +514,7 @@
     },
     "orig:autocad:perf.short[e282ff9a505c]": {
       "h": "ed12b0a84a6e",
-      "t": "Eine Zeichnung mit 300,000 Objekten öffnen"
+      "t": "Eine Zeichnung mit 300.000 Objekten öffnen"
     },
     "orig:autocad:st:librecad-stretch-dimensions.heading": {
       "h": "40b12433c04e",

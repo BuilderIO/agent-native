@@ -107,15 +107,15 @@ export const photoshopAlternatives: AlternativesGuide = {
         intro:
           "**Photoshop users will recognize the panels and shortcuts.** PhotoCraft works offline on Mac, Windows and Linux without an account or subscription.",
         good: [
-          "**A teammate can carry on in Photoshop.** The new city name on the poster stayed editable in the PSD and kept its font, size and spacing.",
-          "**Blend two photos without cutting either one out.** The Screen blend mode lets the lighthouse and coast show through the mountain photo until you switch back to Normal.",
-          "**You can keep editing masks and Curves.** In the version you install here, we could still paint on the mask and move the point on the curve after reopening the PSD.",
+          "**A teammate can carry on in Photoshop.** Simple text stays editable when you send the PSD back.",
+          "**Blend two photos without cutting either one out.** Screen lets one show through the other, and you can switch back to Normal any time.",
+          "**You can keep editing masks and Curves.** Save, come back later and pick up where you left off.",
         ],
         bad: [
-          "**Large PSDs can exceed the web app’s memory limit.** PhotoCraft 0.24.6 opened our 604 MB file but refused a 708 MB file because its pixels needed more memory than the app allowed.",
-          "**Users report crashes and slow menus.** One person waited seconds for menus to open.",
-          "**Fast curves can look angular in the Mac app.** A small hard brush left corners in tight loops. A quick mouse stroke in the web edition looked smooth.",
-          "**Expect to finish fine edges by hand.** PhotoCraft left much of the background around our owl’s feathers, where Photoshop made a clean cutout.",
+          "**If a very large PSD won’t open, update PhotoCraft.** Older releases can run out of memory.",
+          "**Users report crashes and slow menus.** Work on a copy.",
+          "**The brush is limited.** In the version you install here, changing its size or hardness may not do anything. In the Mac app, quick, tight loops can come out with corners.",
+          "**Expect to finish fine edges by hand.** Photoshop makes a much cleaner cutout.",
         ],
         quotes: [
           {
@@ -164,7 +164,7 @@ export const photoshopAlternatives: AlternativesGuide = {
           },
           {
             q: "Does PhotoCraft work with a drawing tablet?",
-            a: "We haven’t tried a tablet, but PhotoCraft lists pressure support on Mac, Windows and Linux. On Windows, tilt requires a compatible tablet and enabling WinTab.\n\nOne Windows user reported sudden jumps in pressure, and another report describes tablet buttons failing in 0.24.6.",
+            a: "We haven’t tried a tablet, but PhotoCraft lists pressure support on Mac, Windows and Linux. On Windows, tilt requires a compatible tablet and enabling WinTab.\n\nOne Windows user reported sudden jumps in pressure, and another person’s tablet buttons stopped working.",
             sources: [
               [
                 "PhotoCraft’s tablet support",
@@ -192,7 +192,7 @@ export const photoshopAlternatives: AlternativesGuide = {
           },
           {
             q: "Will PhotoCraft run on an older Mac or on Linux?",
-            a: "PhotoCraft offers Flatpak and AppImage for Linux and supports Apple silicon and Intel Macs. Several people with older Intel Macs patched to run macOS 15 couldn’t start the Mac app, including version 0.24.6.",
+            a: "PhotoCraft offers Flatpak and AppImage for Linux and supports Apple silicon and Intel Macs. If you’ve patched an older Intel Mac to run macOS 15, the Mac app may not start. Several people have reported that.",
             sources: [
               [
                 "PhotoCraft’s downloads",
@@ -219,7 +219,7 @@ export const photoshopAlternatives: AlternativesGuide = {
           "**Requests do get built.** Trim and layered PSD export were both asked for on GitHub, and both are now in the app.",
         ],
         bad: [
-          "**Colors can shift and letters can disappear.** Green shadows turned yellow in the Hubble photo, and a city name lost its last letter both on screen and in the exported picture.",
+          "**Check colors and text before you export.** In our files, green shadows turned yellow and a city name lost its last letter, even in the exported picture.",
           "**A PSD export can leave you retyping a headline.** Compositor can drop adjustments and turn shapes or text into pixels.",
           "**It won’t open on every Mac.** You need Apple silicon and macOS 26 or later, and people on macOS 15 have been caught out by that.",
         ],
@@ -259,7 +259,7 @@ export const photoshopAlternatives: AlternativesGuide = {
           },
           {
             q: "Will Compositor open all my PSDs?",
-            a: "**No.** Compositor rejected our 32-bit PSDs and flattened Smart Objects in both samples that contained them. Check the import warnings and keep your original PSD.",
+            a: "**No.** It rejected the 32-bit PSDs we tried and flattened every Smart Object. Check the import warnings and keep your original PSD.",
             sources: [
               [
                 "What Compositor imports",
@@ -277,7 +277,7 @@ export const photoshopAlternatives: AlternativesGuide = {
           },
           {
             q: "Can Compositor edit RAW photos?",
-            a: "**Yes.** On a Mac, open the RAW file with Compositor, adjust the exposure in Develop and import it to keep editing. This worked with a Sony A7 III .ARW file.",
+            a: "**Yes.** On a Mac, open the RAW file with Compositor, adjust the exposure in Develop and import it to keep editing. That worked with the Sony photo we tried.",
             sources: [
               [
                 "Opening RAW photos",
@@ -294,7 +294,7 @@ export const photoshopAlternatives: AlternativesGuide = {
     },
     gimp: {
       intro:
-        "GIMP is a free photo editor for people who want to **customize filters or automate a batch of pictures**. Our speed results cover GIMP 3.2.8 on Mac and 3.2.2 on Linux.",
+        "GIMP is a free photo editor for people who want to **customize filters or automate a batch of pictures**.",
       slides: [
         {
           src: "/store-preview/guides/photoshop/gimp-saturn.webp",
@@ -319,8 +319,8 @@ export const photoshopAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Expect to relearn some familiar edits.** One Photoshop user still found basic tasks difficult in GIMP after years of use.",
-          "**Photoshop automation is an open question.** We couldn’t test Photoshop actions or panels in GIMP.",
-          "**Text became pixels and the Curves layer came back empty.** The other layers and the mask survived both import and export in this PSD.",
+          "**It won’t run your Photoshop actions or panels.** GIMP has its own scripts and plug-ins instead.",
+          "**Don’t send a Photoshop file through GIMP if you need the text back.** Ours came out as pixels, and the Curves layer was empty. The other layers and the mask survived.",
         ],
         quotes: [
           {
@@ -334,7 +334,7 @@ export const photoshopAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I script GIMP for batch jobs instead of doing each file by hand?",
-            a: "**Yes, with a script.** On Linux, a short Python script converted three large PNGs into smaller JPEGs in one run. We found no built-in batch conversion menu item, so expect to write or find a script.",
+            a: "**Yes, if you write or find a script.** A short Python script turned several PNGs into smaller JPEGs for us on Linux. We found no batch conversion in the menus.",
             sources: [
               [
                 "GIMP’s project metadata",

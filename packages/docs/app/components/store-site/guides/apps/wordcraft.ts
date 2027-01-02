@@ -51,8 +51,8 @@ export const wordcraft: AppGuide = {
       "**Organize a thesis by chapter.** WordCraft builds a contents list from headings and lists support for Zotero citations.",
     ],
     bad: [
-      "**PDF export gave us no file in the version you install here.** It worked on a short document in WordCraft’s Mac app. Comparing two drafts needs the desktop app too.",
-      "**Save a copy before you reload.** In WordCraft on the web, AutoSave was off. We accepted the browser warning and lost our unsaved edit. There’s no version history to fall back on.",
+      "**PDF export produced no file in the version you install here.** Use WordCraft’s Mac app for PDF export or comparing two drafts.",
+      "**Save a copy before you reload.** In WordCraft on the web, AutoSave is off. Reloading loses unsaved edits, and there’s no version history to fall back on.",
       "**It’s for one writer at a time.** Keep Word if you need to edit together or run Word macros.",
       "**Page numbers can differ from Word’s.** Long tables stretched a budget by several pages.",
     ],
@@ -76,8 +76,8 @@ export const wordcraft: AppGuide = {
         {
           app: "Word file saved by WordCraft, reopened in Word",
           cells: [
-            { status: "partial", text: "9 of 12 came back right" },
-            "**Only 4 of 12 looked right in both apps.** One table came back to Word with black headings on white instead of white on black.",
+            { status: "partial", text: "Most kept our edits in Word" },
+            "**Only a third looked right in both apps**, though most came back cleanly in Word. One table came back with black headings on white instead of white on black.",
           ],
         },
         {
@@ -90,8 +90,8 @@ export const wordcraft: AppGuide = {
         {
           app: "Long tables in a PDF",
           cells: [
-            { status: "partial", text: "44 pages became 53" },
-            "**Long tables can push text onto later pages.** A 44-page budget grew to 53 pages in WordCraft’s PDF.",
+            { status: "partial", text: "Long tables add pages" },
+            "**Long tables can push text onto later pages.** A long budget grew by nine pages in WordCraft’s PDF.",
           ],
         },
       ],
@@ -124,7 +124,7 @@ export const wordcraft: AppGuide = {
       "We took 20 Word documents published on GOV.UK, the UK government’s website. An AI agent picked the web pages for 18 of them itself, and a fixed rule picked the other two. Of the 12 that count, the agent picked 11. Both lists of pages were fixed before any app saved a copy. We later replaced three documents that contained email addresses with others from the same page lists that passed our checks. Some apps had already saved copies of those three by then, but we hadn’t opened those three in Word. A script made one small edit in each document and saved it. We used WordCraft 0.21.0’s web edition, which Agent-Native installs. We opened the saved copies in Microsoft Word and compared their pages with the originals. Only 12 of the documents count, because the other eight use fonts that weren’t on both of our test Macs.",
     ],
     [
-      "For all four apps, the original had to look right in the editor and the edited copy had to look right back in Word. AI models compared the returned pages without knowing which app had saved them. After our first count, we added a check. In eight of those 12 documents, the edit itself could have moved something, so we made the same edit in Word and compared again. A change that Word makes too doesn’t count against an app. We set that rule before we saw the new results. One AI model, Claude Opus 5.6, did this second comparison. In WordCraft, one more document passed and another failed, so the count stayed at nine.",
+      "For all four apps, the original had to look right in the editor and the edited copy had to look right back in Word. AI models compared the returned pages without knowing which app had saved them. After our first count, we added a check. In eight of those 12 documents, the edit itself could have moved something, so we made the same edit in Word and compared again. A change that Word makes too doesn’t count against an app. We set that rule before we saw the new results. One AI model, Claude Opus 5.6, did this second comparison. In WordCraft, one more document passed and another failed, so 9 of 12 came back right in Word.",
     ],
     [
       "In WordCraft itself, 5 of the 12 originals looked the way they do in Word. Of those five, four also came back right. For this check we used a WordCraft command that loads the Mac’s own fonts. You have to add it to the toolbar yourself.",
@@ -251,8 +251,8 @@ export const wordcraft: AppGuide = {
     ],
     [
       "Is WordCraft safe for important documents?",
-      "WordCraft says its desktop app **saves recovery copies except for password-protected files**. Our check covered an ordinary reload in the web app. We didn’t test crash recovery or turn AutoSave on.",
-      "How WordCraft recovers your work",
+      "**WordCraft from the Store doesn’t bring back unsaved work after a crash, so save often.** WordCraft says its own desktop app saves recovery copies, except for password-protected files. We didn’t test that app.",
+      "What WordCraft says about recovery copies",
       "https://github.com/storytold/wordcraft/blob/main/docs/recovery.md",
     ],
     [
@@ -269,7 +269,7 @@ export const wordcraft: AppGuide = {
     ],
     [
       "Does WordCraft check spelling in my language?",
-      "**English spelling is built in.** WordCraft lists dictionaries and language packs for other languages.\n\nOur Arabic and Chinese documents each gained a page when we couldn’t match the original fonts.",
+      "**English spelling is built in.** WordCraft lists dictionaries and language packs for other languages.\n\nOur Arabic and Chinese documents each gained a page when we didn’t have the original fonts.",
       "WordCraft’s language support",
       "https://github.com/storytold/wordcraft/blob/main/docs/gaps.md",
     ],

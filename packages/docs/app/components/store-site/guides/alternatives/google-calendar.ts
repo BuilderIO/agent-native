@@ -11,12 +11,12 @@ export const googleCalendarAlternatives: AlternativesGuide = {
     "The Agent-Native Calendar picture is shown with our optional Focus Blocks mod, not a built-in feature.",
   lead: "Editing your Google events from a desktop app is easy. What happens to your **booking page and payments**?",
   quickTake:
-    "Keep **Google Calendar** for paid bookings on an eligible plan.\n**Thunderbird** lets you edit Google events on your desktop.\n**Agent-Native Calendar** shows free times across calendars.",
+    "Use **Thunderbird** to edit Google events on your desktop.\nTry **Agent-Native Calendar** for mods. Use only a Google account with nothing important in it. Our guest submitted a booking and no event appeared.\nKeep **Google Calendar** for phone alerts and client bookings. Taking payments requires an eligible Workspace plan.",
   overview:
-    "Thunderbird is a free desktop calendar that can show your Google events, with no new account. Agent-Native Calendar works with the same calendars and can be changed with mods.\n\nIt’s an alpha, so try it with a Google account that has nothing important in it. There’s less reason to leave Google Calendar if clients book you, you charge for appointments or you plan mostly from your phone.",
+    "You can change desktop apps and keep your shared calendar in Google. Thunderbird lets you edit those events without a new account, but its booking service requires a separate sign-in.\n\nAgent-Native Calendar is still in alpha. Its optional Conflict Preview mod suggests other times when meetings overlap. Try it with a Google account that has nothing important in it.",
   original: {
     intro:
-      "People use Google Calendar to share schedules at home and at work, and there’s a free version.",
+      "A free personal Google account lets you share your schedule and offer one booking page. That page checks just one calendar.",
     slides: [
       {
         src: "/store-preview/guides/google-calendar-alternatives/google-calendar-booking-setup-by-google.webp",
@@ -34,7 +34,7 @@ export const googleCalendarAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Google Calendar overlays several calendars — your family’s beside your own, say — so you can see the clash before you agree to anything.",
+        "You can see your family calendar beside your work calendar and spot a conflict. For your **booking page** to check both calendars for you, you need an eligible paid plan.",
       good: [
         "**A household can run on it.** Make a calendar, share it, and everyone sees the dentist and the school play. One person says it “works way better” than what they used before.",
         "**It gets your attention.** Reminders pop up on your phone and computer.",
@@ -100,7 +100,7 @@ export const googleCalendarAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Thunderbird’s calendar has day, week and month views and a tasks list beside it. This review covers that built-in calendar.\n\nThunderbird’s desktop calendar and its makers’ separate Appointment booking service have different features.",
+          "Thunderbird puts a task list beside your calendar. If you want clients to pick a time themselves, you’ll need a separate service such as Thunderbird Appointment.",
         good: [
           "**Keep your Google events.** Thunderbird can show and change your Google events, so the events stay in Google Calendar.",
           "**No new account or server.** The desktop app is free and works on Windows, Mac and Linux with the accounts you already have.",
@@ -108,8 +108,8 @@ export const googleCalendarAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**No booking page in the app.** People cannot book you from Thunderbird itself. Its makers’ separate Appointment service makes a booking page, but it checks only one calendar and asks you to sign in with a Thunderbird account.",
-          "**No payment, own questions or guest reminders.** We found no payment option in Appointment, it asks bookers only for name, email, time zone and language, and it emails guests when they book, not before the meeting.",
-          "**Phone plans are thinner.** Thunderbird has an Android app, but its iPhone app is still being built. Keep Google Calendar on your phone for alerts.",
+          "**No custom questions or payments.** Appointment asks only for a name, email, time zone and language. We found no payment option. Guests get emails when they book or a booking changes, but we found no reminder before the meeting.",
+          "**Keep Google Calendar for phone alerts.** Thunderbird has an Android app. Its iPhone app is still in development.",
         ],
         questions: [
           {
@@ -165,14 +165,14 @@ export const googleCalendarAlternatives: AlternativesGuide = {
         intro:
           "We make Agent-Native Calendar, and this covers its **newer web app, separate from the open-source version**.",
         good: [
-          "**Keep your Google Calendar.** Changes you make sync with it.",
+          "**Keep your Google events.** They appeared in Agent-Native Calendar without moving anything. It’s meant to send your changes back to Google, but we haven’t verified that.",
           "**Your family doesn’t have to change anything.** Sharing is set in Google Calendar, so a shared calendar stays shared.",
           "**See when you’re free.** The booking page left out a time that was already taken.",
         ],
         bad: [
-          "**Check the booking link before you share it.** On the hosted site, a guest submitted the form and got no confirmation or error. No event appeared.",
+          "**Test your booking link** before you share it. On the hosted site, our guest got no confirmation or error after submitting the form. No event appeared, and the time stayed available.",
           "**No payments, task list or phone app.** Keep Google Calendar for those.",
-          "**Repeating events don’t import from files.** It rejected all four we tried.",
+          "**Use Google Calendar for recurring .ics imports.** Agent-Native Calendar rejected every file with repeating events we tried.",
         ],
         questions: [
           {

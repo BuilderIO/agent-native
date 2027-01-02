@@ -193,8 +193,8 @@
       "t": "**As comparações gratuitas param na estrutura.** A edição Community pode listar diferenças entre esquemas. Comparar as linhas de duas tabelas inteiras exige Enterprise ou Ultimate."
     },
     "alt:datagrip:app:dbeaver.rev.bad[2]": {
-      "h": "dc95d02470b8",
-      "t": "**Renomear não atualiza o SQL salvo.** O DataGrip lista as consultas que usam uma coluna antes de renomeá-la. O DBeaver 26.3.1 não mostrou nenhuma lista assim no nosso teste com SQLite."
+      "h": "500a77f0928f",
+      "t": "**Renomear não atualiza o SQL salvo.** O DataGrip lista as consultas que usam uma coluna antes de renomeá-la. O DBeaver não mostrou nenhuma lista assim no SQLite, então pesquise suas consultas salvas antes de renomear uma coluna."
     },
     "alt:datagrip:app:dbeaver.rev.q[0].text": {
       "h": "2175fe278c1e",
@@ -429,8 +429,8 @@
       "t": "**Importe a pasta do projeto do DataGrip**, digite as senhas de novo e reconfigure os túneis SSH. Gerar um script para igualar esquemas ou comparar tabelas inteiras exige Enterprise ou Ultimate."
     },
     "alt:datagrip:compat.table.row[2].c[0]": {
-      "h": "f02a9ee342da",
-      "t": "Abre arquivos SQL; não importa conexões"
+      "h": "d3db9c540089",
+      "t": "Abre arquivos SQL, sem importação de conexões"
     },
     "alt:datagrip:compat.table.row[2].c[1]": {
       "h": "8f19e9cb65d3",
@@ -506,7 +506,7 @@
     },
     "orig:datagrip:perf.short[a3a0b2397fe2]": {
       "h": "a3a0b2397fe2",
-      "t": "Carregar 50,000 linhas"
+      "t": "Carregar 50.000 linhas"
     },
     "orig:datagrip:perf.short[73194761249a]": {
       "h": "73194761249a",
@@ -514,7 +514,7 @@
     },
     "orig:datagrip:perf.short[5731ce858107]": {
       "h": "5731ce858107",
-      "t": "Listar 5,000 tabelas"
+      "t": "Listar 5.000 tabelas"
     },
     "orig:datagrip:st:everyday-query.heading": {
       "h": "fc574aa632e5",
@@ -697,8 +697,8 @@
       "t": "Troque para o DBeaver se você usa vários tipos de banco de dados no trabalho e quer um único app gratuito.\n\nO DbGate Community também é gratuito para uso no trabalho e inclui MongoDB.\n\nContinue com o DataGrip se você escreve SQL complexo durante a maior parte do dia. **Os recursos de conclusão, renomeação segura e comparação dele não são encontrados juntos nos apps gratuitos.**\n\nO DataGrip mostra quais consultas são afetadas por uma renomeação e cria um script para alinhar dois esquemas. É preciso ter uma assinatura para trabalhos pagos, mas projetos pessoais são gratuitos."
     },
     "cmp:datagrip:method": {
-      "h": "a58df6eb1851",
-      "t": "Recursos que exigem uma edição paga separada não recebem pontos. O DBeaver Community recebe meio ponto em comparação de dados porque o mod Compare results verifica apenas as linhas carregadas em dois resultados abertos."
+      "h": "75297c3afee4",
+      "t": "Recursos que exigem uma edição paga separada não recebem pontos. O DBeaver Community recebe meio ponto em comparação de dados porque o mod Compare results verifica apenas as linhas carregadas em dois resultados abertos. Listamos o DBeaver em Apps e mods e criamos nossos próprios mods para ele."
     },
     "cmp:datagrip:row:browse-tables.note": {
       "h": "1d9351da7011",
@@ -733,8 +733,8 @@
       "t": "DataGrip e DBeaver exportam uma tabela ou um resultado de consulta. O DbGate também exporta CSV e JSON."
     },
     "cmp:datagrip:row:safe-rename.note": {
-      "h": "e869ec24fbee",
-      "t": "O DataGrip atualiza os lugares que usam o nome antigo e mostra a lista primeiro. O DBeaver não tem correção para renomear um alias em um script salvo; isso ainda é uma solicitação aberta. O DbGate pode renomear uma coluna, mas não encontramos maneira de atualizar consultas salvas que usam o nome antigo."
+      "h": "176f0b3c1671",
+      "t": "O DataGrip atualiza os lugares que usam o nome antigo e mostra a lista primeiro. O DBeaver não tem correção para renomear um alias em um script salvo, e isso ainda é uma solicitação aberta. O DbGate pode renomear uma coluna, mas não encontramos maneira de atualizar consultas salvas que usam o nome antigo."
     },
     "cmp:datagrip:row:join-completion.note": {
       "h": "0f36ab16e589",

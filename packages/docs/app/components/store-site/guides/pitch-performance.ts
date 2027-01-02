@@ -2,46 +2,74 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const pitchTrial: Trial = {
-  retiming: "slides",
   fullGroup: true,
   summary:
-    "**Open Slide exported the big deck to PDF fastest by far.** All three opened the deck quickly. Pitch showed each new picture almost at once, even though the slide kept changing for seconds afterward. DeckCraft’s grade covers its web edition only.",
+    "**Pitch opened this 465-slide deck soonest, and Open Slide made the PDF far faster than the others.** In both DeckCraft and Pitch, getting to slide 387 and changing its title each took about a fifth of a second or less. We don’t name a fastest app for pictures. DeckCraft’s grade covers its web edition only.",
+  scope:
+    "Five rounds of six jobs · Mac · December 31, 2026. This replaces our December 26 test, and the two can’t be compared: the deck has 465 slides instead of 93, there are six jobs instead of three, and two AI readers found each end point in pictures of the screen, where a script did before.",
   method:
-    "December 26, 2026 · We tested on a Mac mini with an M4 chip, 10 cores and 16 GB, running macOS 26.6.2 and Chrome 159.0.8154.113. We used Pitch on the web with its free plan, the Open Slide you install from a terminal, version 2.6.0, and DeckCraft’s web edition, version 0.20.0. Pitch works over the internet, so its times depend on the connection. The other two ran from a small server on the same Mac. The apps took turns for three rounds. Pitch’s opening times varied, so it got rounds 4 and 5. Open Slide and DeckCraft ran theirs afterwards, when we already knew the earlier times, and not in turn with Pitch. All five rounds count. The first three alone would give the same grades. The deck is NASA’s public 31-slide presentation about the Roman Space Telescope, plus two more sets of those slides with mirrored or cropped pictures. We tripled it to make a heavier test than a short everyday presentation. Pitch and DeckCraft got it as a PowerPoint file of about 51 MB, which we had imported into Pitch beforehand. Open Slide can’t open PowerPoint files, so we rebuilt the deck in its own format with the same slides, pictures and text. Opening ends with the last visible change on slide 1 or in the previews you can see beside it. We didn’t wait for all 93 previews. In Pitch and Open Slide, it starts with the click on the deck in the freshly loaded deck list. In DeckCraft, it starts when the file is chosen in an editor that was already running, which may help it. For the pictures, we replaced one on each of slides 1, 3, 10, 11, 15, 19, 23 and 27. The new ones were enlarged NASA pictures with grain added, up to 4.6 MB each. We add up eight waits, each from choosing the file until the slide stops changing. Pitch showed each new picture sharp, then softer, then sharp again, and our time ends with that last change. If we stopped at the first full picture instead, Pitch’s eight waits would add up to about 1.4 seconds rather than 28. Open Slide’s saving time is included, until it says “Saved”. Pitch saves by itself and doesn’t show when, so no saving time is in its result. DeckCraft exports the edited deck without a save. For the PDF, we used the edited deck and timed from the last export click until the finished file was in the Downloads folder. Pitch makes the PDF on its own servers, so its time includes the download. We chose its high-quality PDF. On the free plan, it adds a page of its own after the 93 slides. Open Slide uses Chrome’s own printing, and our test browser saved the file without showing the print window, where you would also click Save. The PDFs differ a lot in size: about 73 MB from Open Slide, 307 MB from Pitch and 414 MB from DeckCraft. Before we looked at a round’s times, a script compared the last picture of every opened deck and replaced picture, and every PDF, with our own drawings of the slides. All were right. Moving between slides and opening menus isn’t in the times. The 3 seconds we wait to be sure a slide has stopped changing aren’t in the times either. Our timer can miss the last faint step of a fade, about 17 ms per picture. Our own checks used up to 12% of one of the ten processor cores, a little more with Pitch than with the others. A log kept about four times a second showed no other program in front of the browser. It could miss something shorter. A check planned beforehand would have given Open Slide a C; we left it out because it takes off more time than some of the waits lasted.\n\nDeckCraft’s times are from the web edition its makers publish. Get installs Agent-Native’s own build of the same version. It made PDFs faster when we later timed it by itself, so those times don’t count here.",
+    "December 31, 2026 · We tested on one Mac mini with an M4 chip and 16 GB, running macOS 26.6.2 and Chrome 159.0.8154.113. We used Pitch on the web with its free plan, the Open Slide you install from a terminal, version 2.6.0, and DeckCraft’s web edition, version 0.20.0, in the build Get installs. We publish this page and ship that build, and we waited to test until it had our own fix for its slideshow.\n\nThe deck is NASA’s public 93-slide presentation about the Roman Space Telescope, repeated five times: 465 slides, 51.5 MB as PowerPoint. We had used it on December 27, so we knew how that test came out when we picked it. Pitch had already imported it online. DeckCraft opened the PowerPoint file from the Mac. Open Slide can’t open PowerPoint files, so we rebuilt the deck in its own format. Pitch works over the internet, so its times depend on the connection. The other two ran from a small server on the same Mac. The apps took turns for five rounds, and all five count.\n\nEach app’s turn began in a new browser with its caches cleared, on a copy of the deck nobody had edited. Opening starts with the press that picks the deck and ends when slide 1 and the visible previews are finished. For slide 387, we count from the click, or from the Enter key in Open Slide’s command menu, until the slide and its preview are finished. The scrolling or typing to get there isn’t counted. For the title, we pasted a new one of six words. Open Slide’s preview changes only after you press Save, so we added its pasting and saving times. Pasting alone took 0.35 seconds. For pictures, we replaced one on each of slides 1, 3, 10, 11, 15, 19, 23 and 27 and added up the eight waits, plus Open Slide’s one save. The slideshow wait ends when slide 1 is in front with nothing over it. The PDF wait ends when the complete file appears on the Mac.\n\nTwo AI readers on different models looked at full-size pictures of the screen without seeing any times. A third settled differences of more than one picture. A difference of one picture went against DeckCraft.\n\nWe name no fastest app for pictures because the order changes with the finish line. The table counts to the last change: Open Slide 3.31 seconds, DeckCraft 3.71 and Pitch 29.56. Counting only until each new picture was first fully shown gives Pitch 2.95, Open Slide 3.11 and DeckCraft 3.71. Open Slide’s lead over DeckCraft also depends on which picture of the screen we count as the end of its save. One reader counted faint undo and redo buttons that appear afterward, which would make Open Slide’s time 3.96 seconds.\n\nOpen Slide’s slideshow wait includes Chrome’s notice about leaving full screen, which covers part of the slide, and DeckCraft’s includes its own row of controls. After seeing the results, we also noted when slide 1 first appeared: Pitch 0.50 seconds, DeckCraft 0.36 and Open Slide 0.88. We hadn’t planned that, so the grades don’t use it. It would give DeckCraft a C (54.5) instead of a D.\n\nDeckCraft showed a notice about missing fonts until about 10.4 seconds after opening. Like Open Slide’s “Saved” notice, it didn’t count. If it did, DeckCraft’s speed score would be 36.1 instead of 47.3.\n\nPitch makes the PDF on its servers, so its time includes the download, and on the free plan it adds a page of its own. We logged into the Mac for a second during one of Pitch’s pictures in round 1. Leaving that round out doesn’t change the order.",
   gradeNotes: {
-    "Open Slide": "Close to a C on a stricter count.",
+    "Open Slide":
+      "Slower here to open the deck, reach slide 387, change a title and start the slideshow.",
     Pitch:
       "Pitch works over the internet, so its times depend on your connection.",
+    DeckCraft:
+      "This would be a C if the slideshow counted from when slide 1 first appeared, which we checked only after seeing the results.",
   },
   source:
-    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/pitch-deck-pair/README.md",
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/pitch-deck-465/README.md",
   images: [],
   runs: [
     {
       app: "Pitch",
       tasks: [
         {
-          task: "Open a 93-slide deck to the first slide",
+          task: "Open a 465-slide presentation",
           ms: [
-            1089.1349081874978, 1387.9747011718737, 1208.1764531249974,
-            1390.3377607343755, 1291.300342765624,
+            695.2822265625, 680.013427734375, 678.9755859375, 695.797119140625,
+            709.27685546875,
           ],
           rounds: [1, 2, 3, 4, 5],
         },
         {
-          task: "Replace 8 pictures in a 93-slide deck",
+          task: "Go to slide 387 of 465",
           ms: [
-            29563.648977499986, 28901.420999015638, 28208.19820898435,
-            26409.07790132809, 27373.046735296877,
+            208.660400390625, 204.9951171875, 208.80810546875, 176.739990234375,
+            182.66455078125,
+          ],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Change a slide title",
+          ms: [
+            139.300048828125, 125.099853515625, 133.400146484375,
+            136.400146484375, 134.099853515625,
+          ],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Replace 8 pictures in a 465-slide deck",
+          ms: [
+            29449.987060546875, 32984.6328125, 30310.9638671875, 27682.796875,
+            29562.9755859375,
           ],
           rounds: [1, 2, 3, 4, 5],
           actions: 8,
         },
         {
-          task: "Export 93 pages as a PDF",
+          task: "Start the slideshow from slide one",
           ms: [
-            55267.95725000001, 56553.499083, 58150.81841699997, 71994.237291,
-            56716.755542,
+            589.531982421875, 386.73583984375, 502.359619140625, 420.619140625,
+            610.912353515625,
+          ],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Export 465 slides as a PDF",
+          ms: [
+            203218.37866210938, 213144.05517578125, 202459.37158203125,
+            239818.24291992188, 210869.96875,
           ],
           rounds: [1, 2, 3, 4, 5],
         },
@@ -51,27 +79,51 @@ export const pitchTrial: Trial = {
       app: "Open Slide",
       tasks: [
         {
-          task: "Open a 93-slide deck to the first slide",
+          task: "Open a 465-slide presentation",
           ms: [
-            914.5711005937501, 905.194379890625, 911.1814550781255,
-            901.5837245937491, 916.0400849687503,
+            4056.342529296875, 4053.709716796875, 4044.239990234375,
+            4057.322509765625, 4057.59423828125,
           ],
           rounds: [1, 2, 3, 4, 5],
         },
         {
-          task: "Replace 8 pictures in a 93-slide deck",
+          task: "Go to slide 387 of 465",
           ms: [
-            1094.7810751718644, 1135.9620029375255, 1150.018629859369,
-            1113.1200175156446, 1112.2594042812452,
+            1623.800048828125, 1621.300048828125, 1634.89990234375, 1634.5,
+            1637.2001953125,
+          ],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Change a slide title",
+          ms: [
+            1253.71142578125, 1252.115966796875, 1253.64306640625,
+            1277.86767578125, 1206.928955078125,
+          ],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Replace 8 pictures in a 465-slide deck",
+          ms: [
+            3307.37451171875, 3203.33203125, 3581.078125, 3386.62109375,
+            3288.599609375,
           ],
           rounds: [1, 2, 3, 4, 5],
           actions: 8,
         },
         {
-          task: "Export 93 pages as a PDF",
+          task: "Start the slideshow from slide one",
           ms: [
-            7761.913792000007, 7767.538625000016, 7770.350875000004,
-            7768.007874999981, 7741.650207999977,
+            5566.08544921875, 5530.6982421875, 5545.965087890625,
+            5527.737060546875, 5477.814697265625,
+          ],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Export 465 slides as a PDF",
+          ms: [
+            12492.4462890625, 12453.282470703125, 12548.402587890625,
+            12602.9482421875, 12510.65673828125,
           ],
           rounds: [1, 2, 3, 4, 5],
         },
@@ -81,27 +133,48 @@ export const pitchTrial: Trial = {
       app: "DeckCraft",
       tasks: [
         {
-          task: "Open a 93-slide deck to the first slide",
+          task: "Open a 465-slide presentation",
+          ms: [2090.400146484375, 2084.0, 2082.599853515625, 2089.5, 2083.0],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Go to slide 387 of 465",
           ms: [
-            1122.5286767656253, 1127.147033203124, 1121.9035527500018,
-            1121.4804960937508, 1122.1499052656254,
+            97.5380859375, 95.12841796875, 96.159912109375, 114.84521484375,
+            97.12841796875,
           ],
           rounds: [1, 2, 3, 4, 5],
         },
         {
-          task: "Replace 8 pictures in a 93-slide deck",
+          task: "Change a slide title",
           ms: [
-            3190.5441777499946, 3187.4072929687245, 3177.3336679687272,
-            3183.0486669999736, 3192.7752959062127,
+            151.599853515625, 136.300048828125, 150.699951171875,
+            141.099853515625, 149.199951171875,
+          ],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Replace 8 pictures in a 465-slide deck",
+          ms: [
+            3653.651123046875, 3711.790283203125, 3632.98388671875,
+            3838.934814453125, 3706.809814453125,
           ],
           rounds: [1, 2, 3, 4, 5],
           actions: 8,
         },
         {
-          task: "Export 93 pages as a PDF",
+          task: "Start the slideshow from slide one",
           ms: [
-            41728.78154199998, 41783.655792000005, 41813.979708,
-            41678.77129199999, 41668.40654199998,
+            2589.7158203125, 2589.3193359375, 2600.63525390625, 2607.62109375,
+            2589.521240234375,
+          ],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Export 465 slides as a PDF",
+          ms: [
+            99829.8125, 100071.98315429688, 100296.3857421875,
+            102287.62231445312, 101055.5859375,
           ],
           rounds: [1, 2, 3, 4, 5],
         },
@@ -119,12 +192,13 @@ export const pitchLongDeckTrial: Trial = {
   fullGroup: true,
   platform: "mac",
   metric: "Editing a 465-slide deck",
-  scope: "Three rounds of four jobs · Mac · December 27, 2026",
+  scope:
+    "An earlier test · Three rounds of four jobs · Mac · December 27, 2026",
   gradeNotes: {
     Pitch:
       "Pitch opened the deck fastest, and it was already imported. It took longer at the other three jobs.",
     DeckCraft:
-      "DeckCraft’s web edition earned a B here and a D on the 93-slide deck. That test timed different jobs, including replacing pictures and exporting a PDF. The table shows the grade from that test.",
+      "DeckCraft’s web edition earned a B here and a D in our December 31 test. That test timed different jobs, including replacing pictures and exporting a PDF. The table shows the grade from that test.",
   },
   summary: longDeckSummary,
   method:

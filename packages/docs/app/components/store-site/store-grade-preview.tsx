@@ -584,6 +584,7 @@ function FeedbackPanel({
   reports: Reports | undefined;
 }) {
   const { t, locale, english } = usePreviewLocale();
+  const translate = useEvidenceLabel();
   const explanation = product.cells
     .at(3)
     ?.reason?.sentence?.replaceAll("'", "’");
@@ -594,7 +595,7 @@ function FeedbackPanel({
   if (!reports || !summary?.counts)
     return (
       <p className={line}>
-        {explanation ??
+        {(explanation && translate(explanation)) ??
           (english ? (summary?.text ?? fewReportsText) : fewReportsText)}
       </p>
     );
@@ -639,7 +640,9 @@ function FeedbackPanel({
             {english ? copy.share : t("gradePreview.share")}
           </p>
         ) : (
-          <p className={line}>{explanation ?? fewReportsText}</p>
+          <p className={line}>
+            {(explanation && translate(explanation)) ?? fewReportsText}
+          </p>
         )}
       </div>
     </>
@@ -661,7 +664,8 @@ function OverallPanel({
   grades: Graded[];
 }) {
   const t = useT();
-  const english = (useOptionalLocale()?.locale ?? "en-US") === "en-US";
+  const locale = useOptionalLocale()?.locale ?? "en-US";
+  const english = locale === "en-US";
   const textCopy = english ? undefined : gradeTextCopy(t);
   const translate = useEvidenceLabel();
   const { pending, overall } = product;
@@ -671,7 +675,17 @@ function OverallPanel({
     <p className={line}>
       {onlyReviews && !english
         ? t("grades.weightedOther", { app: product.name })
-        : translate(pendingText(pending, product.name))}
+        : !english &&
+            pending.counted &&
+            pending.counted.length > 1 &&
+            pending.waiting.every((name) => !pending.why?.[name])
+          ? t("grades.notGradedWeighted", {
+              columns: formatPerformanceList(
+                pending.waiting.map((name) => t(columnTextKeys[name] ?? name)),
+                locale,
+              ),
+            })
+          : translate(pendingText(pending, product.name))}
     </p>
   );
   if (overall === null) {
@@ -807,6 +821,8 @@ function CompatibilityPanel({
   tested: string | undefined;
 }) {
   const { t, english } = usePreviewLocale();
+  const translate = useEvidenceLabel();
+  const detail = compatibility?.detail && translate(compatibility.detail);
   if (files?.native) {
     return (
       <p className={line}>
@@ -851,7 +867,7 @@ function CompatibilityPanel({
       return (
         <p className={line}>
           {localizedFileSample(compatibility, t)}
-          {english && compatibility.detail ? ". " + compatibility.detail : null}
+          {detail ? (english ? ". " : " · ") + detail : null}
         </p>
       );
     const fileTestKey = fileTestKeys[slug ?? ""];
@@ -885,21 +901,13 @@ function CompatibilityPanel({
         : t("gradePreview.fileSampleNote"));
     return (
       <p className={line}>
-        {[
-          countLine,
-          formatLine,
-          english ? compatibility.detail : undefined,
-          sampleLine,
-        ]
-          .filter(Boolean)
-          .join(" ")}
+        {[countLine, formatLine, detail, sampleLine].filter(Boolean).join(" ")}
       </p>
     );
   }
   return (
     <p className={line}>
-      {files?.note ??
-        compatibility?.note ??
+      {translate(files?.note ?? compatibility?.note ?? "") ||
         (english
           ? about(product.id ? copy.noFiles : copy.untested, product)
           : t(product.id ? "gradePreview.noFiles" : "gradePreview.untested", {
@@ -923,14 +931,21 @@ function BorderlineLine({ range }: { range: readonly [number, number] }) {
   );
 }
 
-function GradeNote({ note }: { note: string }) {
+function GradeNote({ note, slug }: { note: string; slug: string | undefined }) {
   const { t, english } = usePreviewLocale();
   let text = useEvidenceLabel()(note);
   if (!english) {
+    const own = / is (.+?)’s? own format, so there’s nothing to grade\.$/.exec(
+      note,
+    );
+    if (own) text = t("grades.nativeNote", { app: own[1] });
+    // Excel and Google Sheets share one test, and the caveat differs.
     if (note === fileGrade("excel", "LibreOffice Calc")?.note)
-      text = t("guideSections.excelSample");
-    if (note === fileGrade("google-sheets", "GridCraft")?.note)
-      text = t("guideSections.sheetsSample");
+      text = t(
+        slug === "google-sheets"
+          ? "guideSections.sheetsSample"
+          : "guideSections.excelSample",
+      );
   }
   return <p className={line + " mt-1.5"}>{text}</p>;
 }
@@ -1002,17 +1017,12 @@ export function gradePanels({
       />
     ),
     Performance: (
-      <>
-        <PerformancePanel
-          product={product}
-          products={products}
-          trials={trials}
-          taskLabels={taskLabels}
-        />
-        {product.cells[2]?.retiming && (
-          <RetimingNote retiming={product.cells[2].retiming} />
-        )}
-      </>
+      <PerformancePanel
+        product={product}
+        products={products}
+        trials={trials}
+        taskLabels={taskLabels}
+      />
     ),
     Development: <DevelopmentPanel product={product} />,
   };
@@ -1084,7 +1094,11 @@ export function gradePanels({
                     ))) &&
                 panels[label]
               )}
-              {note && <GradeNote note={note} />}
+              {/* Also beside a letter from another test, which shows no times. */}
+              {label === "Performance" && product.cells[2]?.retiming && (
+                <RetimingNote retiming={product.cells[2].retiming} />
+              )}
+              {note && <GradeNote note={note} slug={row?.slug} />}
               {range && <BorderlineLine range={range} />}
             </>
           ),

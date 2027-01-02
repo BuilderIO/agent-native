@@ -29,12 +29,12 @@
       "t": "**ブラシと移動のショートカットはPhotoshopと同じで、各レイヤーの横にマスクがあります。**基本操作を覚え直さずに編集を始められます。"
     },
     "rev:photocraft:result": {
-      "h": "329afeedf50e",
-      "t": "ここでインストールするバージョンでは、PSD を保存して開き直した後も、マスクとトーンカーブ調整レイヤーは編集可能なままでした。"
+      "h": "1190042e44b7",
+      "t": "保存して、後で戻ってきても、マスクやトーンカーブのレイヤーを調整できます。"
     },
     "rev:photocraft:snag": {
-      "h": "2ed5f5300508",
-      "t": "**無効にしたマスクがまだ有効に見える場合はプロジェクトを開き直してください。** Mac ではこれで問題が解消し、エクスポートも正しくなりました。"
+      "h": "096c7770948f",
+      "t": "オフにしたマスクがまだ有効に見えるときは、プロジェクトを開き直してください。"
     },
     "rev:photocraft:proof": {
       "h": "e2f90bee2916",
@@ -49,40 +49,40 @@
       "t": "**未サポートのコマンドで Photoshop アクションが止まることがあります。** PhotoCraft は Curves、マスク、ブレンドモードで日常的な色作業をカバーしますが、Photoshop プラグインは読み込まれません。"
     },
     "rev:photocraft:takeaway": {
-      "h": "e226c31f420f",
-      "t": "**個人プロジェクト向けの 2 番目の PSD エディターとして PhotoCraft はよく機能します。** 初期アルファで、編集中のクラッシュが報告されています。\n\n**プラグイン、きれいな切り抜き、生成塗りつぶし、歪んだ Smart Objects が必要な場合は Photoshop を使い続けてください。** 私たちの置き換え画像は歪みを失い、平らになりました。"
+      "h": "99a177dd3823",
+      "t": "**主に色を調整して、仕上がった写真を共有するだけなら、はい。** すぐに使い方がつかめますし、解約する前に試すのも無料です。アルファ版の間は、コピーで作業してください。\n\n**Photoshopは残しておいてください**。レタッチや切り抜きをたくさんする場合や、クライアントがレイヤー付きファイルの返却を期待するなら、なおさらです。送った後にクライアントが見ているものが分からない、なんてことにはしたくないはずです。プラグインや生成塗りつぶしも、使い続ける理由になります。\n\nAdobeにLightroomの料金を払っているなら、プランを見直してみてください。すでにPhotoshopが含まれているかもしれません。"
     },
     "rev:photocraft:activity": {
       "h": "8e5bdf03d487",
       "t": "**新機能がいくつリリースされたかはわかりません。**"
     },
     "rev:photocraft:desc": {
-      "h": "08f769c42f0a",
-      "t": "PhotoCraftはPhotoshop風のレイアウト、ショートカット、PSDの作業環境を無料の初期アルファ版エディターで再現しています。Photoshopのプラグインや生成塗りつぶし、ワンクリックでのきれいな切り抜きには対応していません。"
+      "h": "cfc55733ebcd",
+      "t": "PhotoCraftは無料で、Photoshopによく似た感覚で使えます。サブスクリプションを解約する前に、ファイルや色、切り抜きがどうなるか確認してみてください。"
     },
     "rev:photocraft:v.intro": {
-      "h": "4190e8de6d61",
-      "t": "**PhotoCraft** は、個人用の写真編集に適しています。プラグインに依存している場合や、クライアントの PSD の見た目を完全に一致させる必要がある場合は、Photoshop を使い続けましょう。"
+      "h": "32e5e20f0121",
+      "t": "PhotoCraftはPhotoshopによく似ていて、無料です。**それならサブスクリプションは解約できますか？**"
     },
     "rev:photocraft:v.good[0]": {
-      "h": "8d4d66e248dc",
-      "t": "**Photoshopでは同僚が簡単なテキストを今も編集できます。** 見出しは位置がずれてもフォントと字間を保てます。"
+      "h": "64ddbbdcc38b",
+      "t": "**馴染みやすいです。** ブラシと移動のショートカットはPhotoshopと同じで、レイヤー、マスク、トーンカーブも使えます。"
     },
     "rev:photocraft:v.good[1]": {
-      "h": "6dadcd6877bc",
-      "t": "**PhotoCraft は無料のオープンソースソフトで、アカウントも必要ありません。**Mac、Windows、Linux でオフライン作業ができます。"
+      "h": "12abbb80c998",
+      "t": "**無料で、アカウントも要りません。** Mac、Windows、Linuxでオフラインで作業できます。"
     },
     "rev:photocraft:v.bad[0]": {
-      "h": "47cbbf4e6f8d",
-      "t": "**ここでインストールするバージョンでは、ブラシのサイズと硬さが機能しませんでした。** 素早い曲線は滑らかに描かれましたが、Mac アプリでは小さく硬いブラシを使うと急なループに角が残りました。"
+      "h": "fffa9db247bd",
+      "t": "**ブラシには制限があります。** ここでインストールするバージョンでは、サイズや硬さを変えても効かないかもしれません。"
     },
     "rev:photocraft:v.bad[1]": {
-      "h": "ccb9eae94774",
-      "t": "**編集中のクラッシュが報告されています**。レイヤーの結合時も含まれます。一部のユーザーはメニューと調整の遅さも報告しています。"
+      "h": "b1156bb5fb83",
+      "t": "**クラッシュが報告されています。** PhotoCraftはまだアルファ版なので、コピーで作業してください。"
     },
     "rev:photocraft:v.bad[2]": {
-      "h": "88bfb781e9a4",
-      "t": "**切り抜きや大きな範囲の削除には手作業が必要です。**小さな星はきれいに消せましたが、バスを削除すると粗い跡が残り、コピースタンプで修正する必要がありました。"
+      "h": "0d5ed7d3f6fb",
+      "t": "**きれいな切り抜きには手作業が必要です。** 大きなものの削除も同じです。"
     },
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",
@@ -105,8 +105,8 @@
       "t": "Photoshop はフクロウの周りの背景を 1 回のクリックで除去した"
     },
     "rev:photocraft:perf": {
-      "h": "8239a45acc2a",
-      "t": "同じ Mac で、**Compositor は PhotoCraft より早く大きな Photoshop ファイルを開き、保存しました。** PNG の書き出しは PhotoCraft が先でした。ファイルを開いたのは Pixelmator Pro が両者より早かったです。"
+      "h": "afd8dbeebab6",
+      "t": "**大きなファイルは時間がかかります。** 開く、書き出す、サイズを変更する作業はPhotoshopの方が速いです。MacではCompositorもPhotoCraftより速く、しかも無料です。"
     },
     "rev:photocraft:method[0][0]": {
       "h": "8eb67fccb978",
@@ -117,8 +117,8 @@
       "t": "Photoshopは自身の形式の基準となるため、互換性は「ネイティブ形式」と表示します。総合評価には含めません。"
     },
     "rev:photocraft:method[2][0]": {
-      "h": "efaf87d299a4",
-      "t": "MacのChromeで行った別の確認では、PhotoCraft web 0.24.6でCommand-Oを使って3レイヤーのPSDを2つ開こうとしました。8,192 × 6,144のファイルはメモリ警告の後に開けました。アプリは10,240 × 7,680のファイルを拒否しました。どちらの結果も互換性評価には含まれません。\n\n2つのデザインサイトから入手した無料のPhotoshopテンプレートを、PhotoCraftのWeb版バージョン0.24.6とCompositor 1.9.5で使いました。各テンプレートがアプリとPhotoshopでどう見えるかを比較しました。次にアプリで1か所編集してPSDを保存し、Photoshopで開いて、Photoshopで同じ編集をした場合と比較しました。スクリプトで編集内容が反映されていることを確認しました。2人のAIレビュアーが、どのアプリで作られた画像かを知らない状態で比較し、意見が分かれた場合は3人目が判定しました。テンプレートは20点使う予定でしたが、テスト対象になったのは19点でした。1つのダウンロードファイルが、通常の上限である100 MBを超えていました。他の候補が対象外になった後、これを含めるために上限を250 MBに引き上げました。PhotoCraftで開いたときに問題があったテンプレートの主な点は、テクスチャ、光沢、陰影が欠けているか、平坦に見えることでした（3点）。3点とも、保存したファイルはPhotoshopで正しく表示されました。"
+      "h": "19f35dc03acd",
+      "t": "MacのChromeで行った別の確認では、PhotoCraft web 0.24.6でCommand-Oを使ってレイヤー付きのPSDを2つ開こうとしました。8,192 × 6,144のファイルはメモリ警告の後に開けました。アプリは10,240 × 7,680のファイルを拒否しました。どちらの結果も互換性評価には含まれません。2026年12月30日、Web版リリース0.25.0は2レイヤーのその大きいファイルを開き、当ストアがインストールする版（大きなファイル向けの変更を加えた0.24.6）も開きました。\n\n2つのデザインサイトから入手した無料のPhotoshopテンプレートを、PhotoCraftのWeb版バージョン0.24.6とCompositor 1.9.5で使いました。各テンプレートがアプリとPhotoshopでどう見えるかを比較しました。次にアプリで1か所編集してPSDを保存し、Photoshopで開いて、Photoshopで同じ編集をした場合と比較しました。スクリプトで編集内容が反映されていることを確認しました。2人のAIレビュアーが、どのアプリで作られた画像かを知らない状態で比較し、意見が分かれた場合は3人目が判定しました。テンプレートは20点使う予定でしたが、テスト対象になったのは19点でした。1つのダウンロードファイルが、通常の上限である100 MBを超えていました。他の候補が対象外になった後、これを含めるために上限を250 MBに引き上げました。PhotoCraftで開いたときに問題があったテンプレートの主な点は、テクスチャ、光沢、陰影が欠けているか、平坦に見えることでした（3点）。3点とも、保存したファイルはPhotoshopで正しく表示されました。"
     },
     "rev:photocraft:method[3][0]": {
       "h": "a500be5de97d",
@@ -133,8 +133,8 @@
       "t": "Getを選ぶと、Agent-NativeがパッケージしたWeb版がインストールされます。PhotoshopテンプレートはWeb版で、小さなサンプルファイルとポスターはPhotoCraftのMacアプリで開きました。RAW写真1点はWeb版で現像し、10点はMacアプリのコマンドラインツールで現像しました。Agent-Native Desktop 0.2.2425のGetからインストールしたPhotoCraft 0.24.6でhuesaturation_rgb.psdを開き、レイヤーの表示状態を変えずに書き出しました。PhotoshopがPSDに保存した合成画像と同じ箇所を比較しました。機能表からテスト結果と開発元のドキュメントを確認できます。"
     },
     "rev:photocraft:method[5][0]": {
-      "h": "985d4ff51243",
-      "t": "PhotoCraftのMacアプリを使って、ブラシストロークをPhotoshopと比較しました。Web版でも素早いカーブを描きましたが、サイズと硬さのコントロールを変更してもストロークは変わりませんでした。切り抜き、オブジェクトの除去、Smart Objectの置き換えにはMacアプリを使いました。切り抜き、オブジェクトの除去、置き換えではデフォルト設定を使いました。"
+      "h": "1f97b0a58159",
+      "t": "PhotoCraftのMacアプリを使って、ブラシのストロークをPhotoshopと比較しました。Web版でも素早いカーブを描きましたが、サイズと硬さのコントロールを変えてもストロークは変わりませんでした。切り抜き、オブジェクトの除去、Smart Objectの置き換えにはMacアプリを使いました。切り抜き、オブジェクトの除去、置き換えではデフォルト設定を使いました。Web版では、オブジェクト選択でフクロウの目とくちばしは残りましたが、両方の耳羽と体は見逃されました。 "
     },
     "rev:photocraft:method[5][1]": {
       "h": "4aa70c3663f9",
@@ -185,44 +185,44 @@
       "t": "Photoshopの画像：このファイルではタイトルが画像になっているため、文言を変えるには文字部分を差し替える必要があります。"
     },
     "rev:photocraft:compat.heading": {
-      "h": "4d391812085f",
-      "t": "PhotoCraft で PSD を開いても見た目は同じですか？"
+      "h": "0c2fd5aca122",
+      "t": "Photoshopのファイルは同じように見えますか？"
     },
     "rev:photocraft:compat.body": {
-      "h": "60f71ee7f492",
-      "t": "**編集前にテクスチャ、影、ハイライトを確認してください。** PhotoCraft では一部が平坦に見えましたが、保存したファイルを Photoshop で開き直すと元の見た目に戻りました。\n\n**ファイルを送り返すときは文字も確認してください。** 見出しは編集できる状態でも位置がずれることがあります。"
+      "h": "1b0d11a4f534",
+      "t": "**試したPhotoshopテンプレートのほとんどは正しく見えます。** ただし、影には気をつけてください。PhotoCraftでは薄すぎて見えるのに、Photoshopに戻すと正しく見えることもあります。ファイルを送り返す場合、ずっと問題なかった影を「修正」してしまうかもしれません。\n\n承認済みのデザインのPNGも、Photoshopファイルと一緒に受け取ってください。実際に直すべきものが分かるようになります。"
     },
     "rev:photocraft:compat.evidence": {
       "h": "c7db2f782044",
       "t": "26件すべての結果を見る"
     },
     "rev:photocraft:story:brush-strokes.heading": {
-      "h": "1f60b98faff2",
-      "t": "マウスで描いた曲線は、どれくらい滑らかになりますか？"
+      "h": "bdb9484a82ee",
+      "t": "レタッチに使えますか？"
     },
     "rev:photocraft:story:brush-strokes.b[0].t[0]": {
-      "h": "86a94df38b6a",
-      "t": "**PhotoCraft for Macでは、大きく柔らかいブラシで滑らかなカーブが描けました。** 小さく硬いブラシでは、マウスで素早く描いた緊密なループが角ばってしまいました。Photoshopではそれらのループも滑らかに描画されました。"
+      "h": "15885f8a0b4b",
+      "t": "**頼る前にブラシを試してください。** ここでインストールするバージョンでは、サイズや硬さを変えても効かないかもしれません。"
     },
     "rev:photocraft:story:cutouts.heading": {
       "h": "fd2eff02ddbb",
       "t": "切り抜きはどれくらいきれいですか？"
     },
     "rev:photocraft:story:cutouts.b[0].t[0]": {
-      "h": "40949e8e2bd4",
-      "t": "**髪、毛、羽の周りは手作業で塗ることを想定してください。**Photoshopでは1回のクリックで細い羽毛が残りましたが、PhotoCraftでは背景の多くが付いたままでした。"
+      "h": "d00058aed650",
+      "t": "**細かい縁は手で直すつもりでいてください。** Photoshopなら、このフクロウの顔まわりの細い羽毛もワンクリックで残せます。PhotoCraftのMacアプリでは背景の多くが残り、選択をきつくすると羽毛が一部失われます。ここでインストールするバージョンでは、被写体の一部がまるごと抜けることもあります。"
     },
     "rev:photocraft:story:cutouts.b[1].t[0]": {
-      "h": "5619d43b1b90",
-      "t": "フクロウをボックスで囲むと改善しましたが、顔沿いの羽が切れ、頭の後ろや耳の間には背景が残りました。最近のMacをお使いなら、同じフクロウの背景をほぼすべて削除できた無料エディター、"
+      "h": "3e55319ca753",
+      "t": "最近のMacなら、"
     },
     "rev:photocraft:story:cutouts.b[1].t[1]": {
       "h": "2348fb633b0b",
       "t": "Compositor"
     },
     "rev:photocraft:story:cutouts.b[1].t[2]": {
-      "h": "3d8feb6f02ef",
-      "t": "を試してみてください。"
+      "h": "2e74352da0c2",
+      "t": "を試してみてください。それも無料で、この作業はずっと上手にできます。"
     },
     "rev:photocraft:story:cutouts.credit[0]": {
       "h": "a27a4e22587f",
@@ -237,12 +237,12 @@
       "t": "CC BY 2.0"
     },
     "rev:photocraft:story:removing-objects.heading": {
-      "h": "99914add5936",
-      "t": "PhotoCraft でオブジェクトを取り除いた後の空白は、どれくらいきれいに埋められますか？"
+      "h": "22387a2f7eb5",
+      "t": "写真から何かを取り除けますか？"
     },
     "rev:photocraft:story:removing-objects.b[0].t[0]": {
-      "h": "81108904207a",
-      "t": "**小さな汚れなら簡単に消せますが、大きなオブジェクトでは輪郭が目立つことがあります。**Photoshopでは空いた部分が自然な地面で塗りつぶされた一方、PhotoCraftでは同じテクスチャが繰り返されました。"
+      "h": "0d8fe81dadf9",
+      "t": "**単調な背景の小さな汚れなら、はい。** もっと大きなものを取り除くと、跡が見えるかもしれません。バスがあった場所の地面を見てください。Photoshopなら自然に埋められますが、PhotoCraftでは同じ岩の部分が繰り返されます。"
     },
     "rev:photocraft:story:removing-objects.b[1].img[0].alt": {
       "h": "21786ee1ce0e",
@@ -256,41 +256,13 @@
       "h": "005e74d618b4",
       "t": "PhotoCraftでバスを粗く繰り返した岩模様で覆った画像"
     },
-    "rev:photocraft:story:removing-objects.b[2].t[0]": {
-      "h": "28e18d377046",
-      "t": "無地の背景にある小さな点なら、ずっと簡単に消せます。どちらの Mac アプリでも、柔らかな星雲を背景にした明るい星をきれいに消せました。"
-    },
-    "rev:photocraft:story:removing-objects.b[3].img[0].alt": {
-      "h": "7a71b19bc307",
-      "t": "柔らかな星雲を背景にした明るい星"
-    },
-    "rev:photocraft:story:removing-objects.b[3].img[1].alt": {
-      "h": "a59746f6843f",
-      "t": "Photoshopで星を消した画像"
-    },
-    "rev:photocraft:story:removing-objects.b[3].img[2].alt": {
-      "h": "967d93465ef6",
-      "t": "PhotoCraftで星を消した画像"
-    },
     "rev:photocraft:story:removing-objects.b[4].t[0]": {
-      "h": "c69c1b3a9b02",
-      "t": "**PhotoCraft には独自の Generative Fill がないため**、プロンプトを入力してオブジェクトを追加したり、シーンを拡張したりすることはできません。"
+      "h": "b87add8796fd",
+      "t": "スライダーで編集前後を比較"
     },
     "rev:photocraft:story:removing-objects.b[4].t[1]": {
-      "h": "06471c99e112",
-      "t": "機能の要望"
-    },
-    "rev:photocraft:story:removing-objects.b[4].t[2]": {
-      "h": "ebc0c9edfa30",
-      "t": "は、2026年12月時点で未対応でした。"
-    },
-    "rev:photocraft:story:removing-objects.b[5].t[0]": {
-      "h": "cbccc3ad7aa2",
-      "t": "OpenFill"
-    },
-    "rev:photocraft:story:removing-objects.b[5].t[1]": {
-      "h": "ea35374a3718",
-      "t": "はベータ版の無料アドオンで、最近のグラフィックカードまたは Apple シリコン搭載 Mac であれば、どちらの操作もできるとしています。こちらでは試しておらず、ガイドに記載されている PhotoCraft のバージョンは 0.23 までです。"
+      "h": "a8806fe70bf5",
+      "t": "を使うと、元の画像と修正後の間を区切る線をドラッグでき、繰り返しパターンを見つけやすくなります。"
     },
     "rev:photocraft:story:removing-objects.credit[0]": {
       "h": "3198150cc692",
@@ -325,8 +297,8 @@
       "t": "開発者はレイヤーを個別に自動書き出しできますか？"
     },
     "rev:photocraft:qa[0][1]": {
-      "h": "bd36fdaa581b",
-      "t": "PhotoCraftの単体コマンドラインアプリには、AIアシスタントがドキュメントを確認してレイヤーを書き出せるMCPサーバーがあります。サーバーは実行せずにコードを確認しました。"
+      "h": "849d7a21433a",
+      "t": "PhotoCraftの別のコマンドラインアプリには、AIアシスタントがドキュメントを確認してレイヤーを書き出せるMCPサーバーがあります。私たちは試していません。"
     },
     "rev:photocraft:qa[0][2]": {
       "h": "9554575bfbf8",
@@ -361,8 +333,8 @@
       "t": "プロジェクトを開き直したあとにマスクを変更できますか？"
     },
     "rev:photocraft:qa[3][1]": {
-      "h": "7f4341883f46",
-      "t": "**はい。Macで保存済みのプロジェクトを開き直し、同じマスクに描画できました。**キャンバスの表示が更新されていないように見える場合は、プロジェクトを開き直してください。"
+      "h": "51dd6748d51a",
+      "t": "**はい。** プロジェクトを保存して、後で戻ってきて、同じマスクに描き続けられます。キャンバスが古いままのように見えるときは、プロジェクトを開き直してください。"
     },
     "rev:photocraft:qa[3][2]": {
       "h": "617f846ce27b",
@@ -373,8 +345,8 @@
       "t": "PhotoCraftで背景を削除できますか？"
     },
     "rev:photocraft:qa[4][1]": {
-      "h": "3885535f91ff",
-      "t": "PhotoCraftのMacアプリでは、ワンクリックでフクロウの周りの背景の多くが残りました。四角形を描くと改善しましたが、まだ端を整える必要がありました。"
+      "h": "82557b063086",
+      "t": "**はい、ただし縁は手で直すつもりでいてください。** ここでインストールするバージョンでは、被写体の一部がまるごと抜けることもあります。"
     },
     "rev:photocraft:qa[4][2]": {
       "h": "df6c6447ef65",
@@ -385,8 +357,8 @@
       "t": "スマートオブジェクト内の画像を差し替えられますか？"
     },
     "rev:photocraft:qa[5][1]": {
-      "h": "31e08ac87a7e",
-      "t": "**はい。Macで1回差し替えると、ポスター内の両方のコピーが更新され、マスクとぼかしもそのまま残りました。** 旗がはためくような変形した画像には、Photoshopを使い続けてください。PhotoCraftでは、警告なしに差し替え画像が統合されることがあります。"
+      "h": "e6c70ca56283",
+      "t": "**はい、Macアプリならできます。** 画像を置き換えても、マスクとぼかしはそのまま残ります。はためく旗のような歪んだ画像にはPhotoshopを使い続けてください。新しい画像が警告なしに平らになることがあるためです。"
     },
     "rev:photocraft:qa[5][2]": {
       "h": "565c47e8d8d9",
@@ -417,56 +389,24 @@
       "t": "Hacker News、2024年7月8日"
     },
     "rev:photocraft:st:color-adjustments.heading": {
-      "h": "7c3dcc86c51e",
-      "t": "色調補正はPhotoshopでも同じように見えますか？"
+      "h": "685a6afdea53",
+      "t": "色は信じてよいですか？"
     },
     "rev:photocraft:st:color-adjustments.body": {
-      "h": "f354a63dee15",
-      "t": "**緑の帯が戻りました。** 下の画像は以前の Hue/Saturation テストのものです。PhotoCraft では帯の大部分が灰色になっていました。Agent-Native Desktop 0.2.2541 で同じ PSD を再テストしたところ緑は戻りましたが、左側の色は引き続き Photoshop が保存した画像と異なっていました。"
-    },
-    "rev:photocraft:st:color-adjustments.img[0].detail": {
-      "h": "e9118208e303",
-      "t": "（元の画像と一致）"
-    },
-    "rev:photocraft:st:color-adjustments.img[0].alt": {
-      "h": "04796c713944",
-      "t": "PhotoshopがPSDに保存した画像の鮮やかな緑の帯"
-    },
-    "rev:photocraft:st:color-adjustments.img[1].alt": {
-      "h": "d617d87fbaf0",
-      "t": "PhotoCraftで書き出した画像では帯の大部分がグレーで、右側に細い緑の帯が残っている"
-    },
-    "rev:photocraft:st:color-adjustments.credit[0]": {
-      "h": "98bff13d64bb",
-      "t": "psd-tools © 2019 Kota Yamaguchi"
-    },
-    "rev:photocraft:st:color-adjustments.credit[1]": {
-      "h": "d03502c43d74",
-      "t": ", "
-    },
-    "rev:photocraft:st:color-adjustments.credit[2]": {
-      "h": "e5dcffe836b6",
-      "t": "MIT"
+      "h": "85e904e9e5fd",
+      "t": "**いつもとは限りません。** 色相や彩度の変更は、2つのアプリで違って見えることがあります。クライアントが正確な色を求めるなら、最終画像をPhotoshopで確認してください。"
     },
     "rev:photocraft:st:color-adjustments.clip.alt": {
       "h": "ab75d9df8d83",
       "t": "写真編集ソフトに表示されたキンギョソウの花と葉。色相を -90 回転すると、オレンジと黄色の花が紫とピンクに変わり、茶色の葉が緑になり、その後、元の色に戻る。"
     },
-    "rev:photocraft:st:color-adjustments.clip.caption": {
-      "h": "9ca25b76e0a0",
-      "t": "動画では PhotoCraft でオレンジ色のキンギョソウが紫色に変わります。下の画像で、別の PSD の緑の帯が Photoshop と PhotoCraft でどう見えるか比べてみてください。"
-    },
     "rev:photocraft:st:template-test.heading": {
-      "h": "778d5d28b0ab",
-      "t": "チームメンバーは Photoshop で PSD を引き継いで作業できますか？"
+      "h": "1f57304cac5b",
+      "t": "誤字を直してファイルを送り返せますか？"
     },
     "rev:photocraft:st:template-test.result": {
-      "h": "01e7d9c6862f",
-      "t": "**簡単なテキストなら可能です。** 見出しは同じフォント、サイズ、字間でPhotoshopでも編集可能でした。テキストが少し左にずれていたため、印刷前に配置を確認してください。"
-    },
-    "rev:photocraft:st:template-test.advice": {
-      "h": "3b48be5bc4d8",
-      "t": "ポスターでは気づきにくいずれも、名刺では目立つことがあります。Photoshopで文字を編集すると位置が整ったため、印刷に使うアプリで最終レイアウトを確認してください。"
+      "h": "9358221fc8d3",
+      "t": "**はい、簡単なテキストなら。** 同僚はPhotoshopで変更できます。中央揃えの単語が少しずれることがあるので、印刷前に配置を確認してください。"
     },
     "rev:photocraft:st:template-test.evidence": {
       "h": "4c067a4c65ac",
@@ -704,21 +644,9 @@
       "h": "a27a4e22587f",
       "t": "indygnome"
     },
-    "rev:photocraft:story:cutouts.b[2].t[0]": {
-      "h": "e896984049a5",
-      "t": "PhotoCraft の Web 版では、オブジェクト選択ツールでフクロウの目とくちばしは保持されましたが、両方の耳の房と体は見逃されました。レイヤーマスクを適用すると、その選択範囲以外のすべてが隠れます。"
-    },
-    "rev:photocraft:story:cutouts.b[3].img[0].alt": {
-      "h": "69afae2c877d",
-      "t": "PhotoCraft でフクロウの周囲を四角く囲んだ後の画像。頭の後ろと耳の間に背景が残っています"
-    },
-    "rev:photocraft:story:cutouts.b[3].img[0].detail": {
-      "h": "498b3f19aa47",
-      "t": "ボックスで囲む"
-    },
     "rev:photocraft:story:brush-strokes.b[1].t[0]": {
-      "h": "e1672df8a3cf",
-      "t": "ここでインストールするバージョンでは、素早いマウスストロークが滑らかに見えましたが、**ブラシのサイズや硬さを変更しても線は変わりませんでした**。"
+      "h": "b1595f0a958b",
+      "t": "別にあるMacアプリではブラシは効きますが、素早く描いたきついループに角が出ることがあります。Photoshopなら滑らかです。"
     },
     "rev:photocraft:story:brush-strokes.clip.alt": {
       "h": "6db52bff5e06",
@@ -733,32 +661,68 @@
       "t": "非常に大きな PSD はウェブ版で開けない場合があります。"
     },
     "rev:photocraft:compat.sampleDetails": {
-      "h": "b8acfac569b9",
-      "t": "**Text、Levels、Curves は、小規模な Mac サンプルでは問題ありませんでした。** マスク、パターン、Hue/Saturation、ブレンドモード付きのクリッピングには差異がありました。\n\n**大きなPSDはWebアプリのメモリ上限を超えることがあります。** PhotoCraftは604 MBのファイルを開けましたが、708 MBのファイルは拒否しました。ピクセルだけで2.84 GBのメモリが必要と見積もられ、2.15 GBの上限を超えていました。"
+      "h": "4032290aba40",
+      "t": "**Text、Levels、Curves は、小規模な Mac サンプルでは問題ありませんでした。** マスク、パターン、Hue/Saturation、ブレンドモード付きのクリッピングには差異がありました。\n\n**大きなPSDはWebアプリのメモリ上限を超えることがあります。** PhotoCraftのWeb版リリース0.24.6は604 MBのファイルを開けましたが、708 MBのファイルは拒否しました。ピクセルだけで2.84 GBのメモリが必要と見積もられ、2.15 GBの上限を超えていました。2026年12月30日、リリース0.25.0はその大きいファイルを開き、当ストアがインストールする版（大きなファイル向けの変更を加えた0.24.6）も開きました。"
     },
     "rev:photocraft:slides[0].alt": {
       "h": "b79972337e75",
       "t": "PhotoCraftのLayersパネルで開かれた山の写真。"
     },
     "rev:photocraft:story:removing-objects.clip.caption": {
-      "h": "6a5edb5fdb41",
-      "t": "PhotoCraft の修復ツールを使うと、救命浮輪に筋が残りました。その後、映像は元の写真に戻ります。"
+      "h": "f40f41469182",
+      "t": "オブジェクトがあった場所に筋がないか見てみてください。"
     },
-    "rev:photocraft:story:cutouts.b[4].t[0]": {
+    "rev:photocraft:story:cutouts.b[2].img[0].alt": {
+      "h": "69afae2c877d",
+      "t": "PhotoCraft でフクロウの周囲を四角く囲んだ後の画像。頭の後ろと耳の間に背景が残っています"
+    },
+    "rev:photocraft:story:cutouts.b[2].img[0].detail": {
+      "h": "498b3f19aa47",
+      "t": "ボックスで囲む"
+    },
+    "rev:photocraft:story:cutouts.b[3].t[1]": {
       "h": "5be74e428b88",
       "t": "フリンジを確認"
     },
-    "rev:photocraft:story:cutouts.b[4].t[1]": {
-      "h": "7f8517d3aff5",
-      "t": "を使うと、マスクの縁に残る明るい色や暗い色のにじみが強調され、ブラシで修正する位置がわかります。ピクセルは変更されません。"
+    "rev:photocraft:story:removing-objects.b[2].img[0].alt": {
+      "h": "7a71b19bc307",
+      "t": "柔らかな星雲を背景にした明るい星"
     },
-    "rev:photocraft:story:removing-objects.b[6].t[0]": {
-      "h": "b87add8796fd",
-      "t": "スライダーで編集前後を比較"
+    "rev:photocraft:story:removing-objects.b[2].img[1].alt": {
+      "h": "a59746f6843f",
+      "t": "Photoshopで星を消した画像"
     },
-    "rev:photocraft:story:removing-objects.b[6].t[1]": {
-      "h": "7dbf070650ed",
-      "t": "では、仕切りをドラッグして元の写真と修正後の写真を比較できます。物を消した場所に同じ模様が繰り返されていないか確認しましょう。"
+    "rev:photocraft:story:removing-objects.b[2].img[2].alt": {
+      "h": "967d93465ef6",
+      "t": "PhotoCraftで星を消した画像"
+    },
+    "rev:photocraft:story:removing-objects.b[3].t[3]": {
+      "h": "cbccc3ad7aa2",
+      "t": "OpenFill"
+    },
+    "rev:photocraft:story:cutouts.b[3].t[0]": {
+      "h": "b344d80e24a3",
+      "t": "この"
+    },
+    "rev:photocraft:story:cutouts.b[3].t[2]": {
+      "h": "5aec0a1b04f7",
+      "t": "モッドは、明るい輪郭や暗い輪郭のどの部分を直すべきか教えてくれます。消えた羽毛は戻せません。"
+    },
+    "rev:photocraft:story:removing-objects.b[3].t[0]": {
+      "h": "ee3bab75df6f",
+      "t": "組み込みの"
+    },
+    "rev:photocraft:story:removing-objects.b[3].t[1]": {
+      "h": "2ca4fd3abcab",
+      "t": "生成塗りつぶし"
+    },
+    "rev:photocraft:story:removing-objects.b[3].t[2]": {
+      "h": "b6cb926c3300",
+      "t": "はありません。無料のアドオンの"
+    },
+    "rev:photocraft:story:removing-objects.b[3].t[4]": {
+      "h": "2284c450c6ac",
+      "t": "がそれをうたっていますが、ベータ版で、ここのバージョンではまだ動かないかもしれません。"
     }
   }
 }

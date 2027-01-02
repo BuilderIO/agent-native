@@ -337,8 +337,8 @@
       "t": "我可以使用 Chrome 扩展程序吗？"
     },
     "rev:zen:qa[3][1]": {
-      "h": "885c4c8976d0",
-      "t": "**不能原样使用，因为 Zen 使用 Firefox 附加组件。** 从 Chrome 导入时，它可能会重新提供其中某个：Dark Reader 点一次即装好。请确认你的密码管理器有 Firefox 附加组件。"
+      "h": "682882dc28f3",
+      "t": "**Chrome 扩展在 Zen 里无法运行。** 导入器向我们提供了 Dark Reader 的 Firefox 版本，一次点击即可安装。切换之前，请确认你的密码管理器有 Firefox 附加组件。"
     },
     "rev:zen:qa[3][2]": {
       "h": "f93ac185fd14",

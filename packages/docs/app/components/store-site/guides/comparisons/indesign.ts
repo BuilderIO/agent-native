@@ -12,7 +12,7 @@ export const indesign: GuideData = {
         id: "open-indd-files",
         name: "Open .indd files",
         values: ["verified", "partial", "missing"],
-        note: "On Linux, DesignCraft opened an .indd flyer and kept our headline edit in its own format. Its command-line tool opened all four .indd files we tried separately, but each lost text. Three lacked the original fonts. DesignCraft also drops endnotes without warning. Scribus needs an IDML copy, and even then most layouts needed repairs or opened empty.",
+        note: "DesignCraft kept our headline edit in its own format on Linux, but the flyer’s text overflowed with substitute fonts. Its separate command-line tool lost text in every .indd file we tried, even one with the original fonts. DesignCraft also drops endnotes without warning. Scribus needs an IDML copy, and even then most layouts needed repairs or opened empty.",
         sources: [
           "https://helpx.adobe.com/indesign/desktop/get-started/system-and-product-info/supported-file-formats.html",
           "https://github.com/storytold/designcraft/issues/3941",
@@ -81,7 +81,7 @@ export const indesign: GuideData = {
         id: "pdf-x-files-for-printers",
         name: "PDF/X files for printers",
         values: ["verified", "partial", "verified"],
-        note: "Ordinary photos pass in DesignCraft’s PDF/X-4, while RGB colors in the layout or a placed PDF can fail its check. The older PDF/X-1a converts RGB automatically, though an open report describes gray or brown bands in blue gradients. Scribus exports PDF/X-1a, PDF/X-3 and PDF/X-4.",
+        note: "We checked DesignCraft’s PDF/X files only with the command-line tool. Ordinary photos passed its PDF/X-4 check, but RGB colors in the layout or a placed PDF can fail it. PDF/X-1a converts RGB automatically, though a user reported gray or brown bands in blue gradients. Scribus exports PDF/X-1a, PDF/X-3 and PDF/X-4.",
         sources: [
           "https://helpx.adobe.com/indesign/desktop/print/print-production-and-file-creation/produce-print-ready-pdf-files.html",
           "https://github.com/storytold/designcraft/issues/4194",
@@ -149,7 +149,7 @@ export const indesign: GuideData = {
         id: "open-and-save-idml",
         name: "Open and save IDML",
         values: ["verified", "partial", "partial"],
-        note: "IDML is the exchange format for moving a layout between the two. DesignCraft’s makers say the return trip isn’t proven on real files, and DesignCraft drops endnotes when it opens an IDML file. Scribus imports IDML. It cannot save IDML back.",
+        note: "DesignCraft can send an editable IDML file back to InDesign, but most layouts we tried changed on return. DesignCraft silently drops endnotes on import. Scribus can import IDML but can’t export it.",
         sources: [
           "https://helpx.adobe.com/indesign/desktop/get-started/system-and-product-info/supported-file-formats.html",
           "https://github.com/storytold/designcraft/blob/main/docs/gaps.md#3-idml-round-trip-isnt-proven-on-real-files-ff",
@@ -161,7 +161,7 @@ export const indesign: GuideData = {
         name: "Contents, indexes and multi-file books",
         values: ["verified", "partial", "partial"],
         tested: [1],
-        note: "In DesignCraft, choose New Book, add each chapter and use Update Numbering. Our two chapters filled pages 1–4 and 5–8 of one PDF. We didn’t test a shared index. Scribus builds a table of contents, but its stable data sheet lists no index. We found no multi-file book sync in its data sheet.",
+        note: "In DesignCraft, choose New Book, add each chapter and use Update Numbering. Page numbers continued across chapters in our PDF. We didn’t test a shared index. Scribus builds a table of contents, but its stable data sheet lists neither an index nor a way to sync chapters across files.",
         sources: [
           "https://helpx.adobe.com/indesign/desktop/indexes-and-references/add-a-table-of-contents/generate-maintain-tocs.html",
           "https://github.com/storytold/designcraft/blob/main/docs/gaps.md#15-long-documents-in-depth-f",
@@ -194,7 +194,7 @@ export const indesign: GuideData = {
     ],
   },
   gridIntro:
-    "**InDesign pulls ahead on long books, big tables and team reviews.** All three cover everyday layout work.\n\nOn a Mac, DesignCraft in Agent-Native opened a page of text and an eight-page brochure with pictures. It replaced missing fonts in both. Our edits survived in DesignCraft copies, but you can’t save back to .indd. Our PDF/X results cover only the command-line tool.",
+    "All three apps handle everyday page layout. **InDesign pulls ahead** for long books, big tables and team reviews.\n\nIf you need to return an editable .indd file, keep InDesign. DesignCraft’s web edition kept our edits in its own copies and substituted missing fonts. It can’t save .indd. Our DesignCraft PDF/X results cover only the command-line tool.",
   feedback: [
     {
       name: "Adobe InDesign",
@@ -227,7 +227,7 @@ export const indesign: GuideData = {
   questions: [
     [
       "Can DesignCraft open my .indd files?",
-      "Yes. Save a DesignCraft copy to keep editing. On a Mac, both files reopened with our edits. The Linux app opened a flyer, though four fonts were missing. We also tried four files with the command-line tool. Even with the original fonts installed, some text no longer fit its frames. Endnotes disappear without warning.",
+      "**Yes, some of them. Try a copy before you cancel.** DesignCraft’s web edition kept our edits in its own files. On Linux, our flyer had missing fonts and overflowing text. The separate command-line tool lost text in every file we tried, even a booklet with its original fonts installed. DesignCraft also drops endnotes without warning.",
       "The open report about endnotes",
       "https://github.com/storytold/designcraft/issues/3941",
     ],
@@ -239,7 +239,7 @@ export const indesign: GuideData = {
     ],
     [
       "Is DesignCraft ready for paid print work?",
-      "For a simple flyer or booklet, with a printed proof, it can be. Its makers still call it an early test version.",
+      "For a simple flyer or booklet, it can be. Get a printed proof first, because DesignCraft is still pre-alpha. We checked PDF/X only with the command-line tool. RGB colors or a placed PDF can fail its PDF/X-4 check, and a user reported banding in blue gradients with PDF/X-1a.",
       "What DesignCraft still lacks",
       "https://github.com/storytold/designcraft/blob/main/docs/gaps.md",
     ],

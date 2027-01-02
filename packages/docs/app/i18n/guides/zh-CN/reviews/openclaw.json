@@ -37,8 +37,8 @@
       "t": "功能：OpenClaw 能取代 Manus 吗？"
     },
     "rev:openclaw:tradeoff": {
-      "h": "452d5b0d9957",
-      "t": "**在此处安装的版本会关闭定时任务和聊天应用；OpenClaw 自带的下载包含这两项功能。** Manus 的文档介绍了如何在应用中编辑幻灯片和网站，但 OpenClaw 的指南中没有类似的编辑器。"
+      "h": "d5ed45b0f211",
+      "t": "**在此处安装的版本会关闭定时任务和聊天应用，而 OpenClaw 自带的下载包含这两项功能。** Manus 的文档介绍了如何在应用中编辑幻灯片和网站，但 OpenClaw 的指南中没有类似的编辑器。"
     },
     "rev:openclaw:takeaway": {
       "h": "036585dc5dab",
@@ -137,8 +137,8 @@
       "t": "手动下载"
     },
     "rev:openclaw:compat.table.row[0].c[1]": {
-      "h": "e04bc0017823",
-      "t": "将文件从 Manus 下载到 OpenClaw 的工作文件夹中；已完成的报告不会带上生成它的任务。"
+      "h": "1a081211d455",
+      "t": "将文件从 Manus 下载到 OpenClaw 的工作文件夹中。已完成的报告不会带上生成它的任务。"
     },
     "rev:openclaw:compat.table.row[1].c[0]": {
       "h": "8df539ea23b8",
@@ -153,8 +153,8 @@
       "t": "必须重新设置"
     },
     "rev:openclaw:compat.table.row[2].c[1]": {
-      "h": "0aa5fa2dbb79",
-      "t": "**重新连接账户并再次设置定时任务**；Agent-Native 版本会关闭定时任务和聊天应用。"
+      "h": "8e8ef81fdaa9",
+      "t": "**重新连接账户并再次设置定时任务。** Agent-Native 版本会关闭定时任务和聊天应用。"
     },
     "rev:openclaw:story:research.heading": {
       "h": "587f38c777dc",
@@ -165,8 +165,8 @@
       "t": "**OpenClaw 比较完两趟行程后，还能继续盯着票价。**它的文档展示了 Victoria 与 Vancouver 的费用比较，紧接着是降价提醒。"
     },
     "rev:openclaw:story:research.b[1].t[0]": {
-      "h": "56a8fd8ab9f3",
-      "t": "Manus 提供屏幕上的幻灯片和网站编辑器；我们没有在 OpenClaw 中找到类似的可视化编辑器。"
+      "h": "a8cab8509b48",
+      "t": "Manus 提供屏幕上的幻灯片和网站编辑器，而我们没有在 OpenClaw 中找到类似的可视化编辑器。"
     },
     "rev:openclaw:story:research.b[2].img[0].alt": {
       "h": "90cd7585fb80",
@@ -465,8 +465,8 @@
       "t": "在模型方面，用户反馈速度和成本之间需要大幅取舍。如果设置不合适，本地模型在笔记本电脑上可能运行得很慢；而前沿托管模型即使处理简短提示，也可能很快耗尽令牌。"
     },
     "rev:openclaw:story:browser-and-models.b[2].t[0]": {
-      "h": "bccb540b1612",
-      "t": "Agent-Native 版本将网关限制在回环地址并使用令牌身份验证；它会把状态数据存放在自己的文件夹中，不会触碰现有的 OpenClaw 设置，并且会停用计划任务、聊天渠道、钩子、Tailscale 和自动更新。"
+      "h": "c36202d1d8d7",
+      "t": "Agent-Native 版本只接受来自你本机电脑的连接，保留各自独立的设置文件夹而不会触碰现有的 OpenClaw 设置，并且会关闭定时任务、聊天应用、hooks、Tailscale 和自动更新。"
     },
     "rev:openclaw:story:browser-and-models.credit[0]": {
       "h": "949b2bad4e06",
@@ -677,16 +677,20 @@
       "t": "Manus 在桌面消息框中输入文字的速度更快。OpenClaw 切换界面的速度更快。我们没有测量任一助手的回答速度。"
     },
     "rev:openclaw:story:skills.clip.alt": {
-      "h": "42cbd0053570",
-      "t": "虚构演示工作区的 Linux 终端中，cat 显示 demo-notes SKILL.md 文件，openclaw skills info demo-notes 在本地识别该技能且不执行任何内容，然后 clear 回到干净的提示符"
+      "h": "dc225d90d49a",
+      "t": "虚构演示工作区的 Linux 终端中，cat 显示 demo-notes SKILL.md 文件，openclaw skills info demo-notes 在本地识别该技能且不执行任何内容。"
     },
     "rev:openclaw:story:browser-and-models.b[3].img[0].alt": {
-      "h": "e04bb99c27b0",
-      "t": "隔离本地配置文件中的 OpenClaw Settings Models 页面，显示包括 OpenAI、Anthropic、Google 和 Copilot 在内的 15 个未连接的托管提供商，位于用于 Ollama 和 llmman 的本地 Pull a Model 部分之上，未连接任何帐户也未发送任何提示"
+      "h": "d1cb46ba7925",
+      "t": "OpenClaw 的 Models 设置页面，在面向 Ollama 和 llmman 的本地 Pull a Model 部分上方列出了 OpenAI、Anthropic、Google 和 Copilot 等托管提供商"
     },
     "rev:openclaw:story:browser-and-models.b[3].img[0].detail": {
       "h": "f873c1e1b69c",
       "t": "模型设置"
+    },
+    "orig:manus:perf.scope": {
+      "h": "bec2f0036a3f",
+      "t": "在一台 Mac 上每个任务的中间时间 · 打字和删除各测五轮，切换测三轮 · 2026年12月27日"
     }
   }
 }

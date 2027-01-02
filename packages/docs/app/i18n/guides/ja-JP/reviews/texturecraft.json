@@ -13,8 +13,8 @@
       "t": "無料で使えるオープンソースのSubstance 3D Painter代替アプリ"
     },
     "rev:texturecraft:reason": {
-      "h": "ec53f7a9a47a",
-      "t": "TextureCraftでは、新しい小物をペイントするためのツールが見慣れた場所にあります。**元のPainterレイヤーが必要なプロジェクトはPainterで開きましょう。**"
+      "h": "2b9651fc6a8f",
+      "t": "TextureCraft は無料で、レイヤーは Painter で期待する場所にそのまま入ります。塗りかけのモデルで、**止めた所から再開できますか**。"
     },
     "rev:texturecraft:headline": {
       "h": "f276cd696e68",
@@ -48,13 +48,17 @@
       "h": "be52d520875c",
       "t": "Painter と TextureCraft の同じ16機能を確認しました。"
     },
+    "rev:texturecraft:gradeNote": {
+      "h": "6a604cacf1d7",
+      "t": "TextureCraft の総合評価は、C の基準をわずかに上回ります。"
+    },
     "rev:texturecraft:desc": {
       "h": "309897ed5dec",
       "t": "TextureCraftは、3Dモデルをペイントできる無料のオープンソースアプリです。Painterと同じように、左にマテリアル、中央にモデル、右にレイヤーが表示されます。SPPファイルを読み込めないため、共有されたPainterプロジェクトはPainterで開く必要があります。"
     },
     "rev:texturecraft:v.intro": {
-      "h": "d76186bcd725",
-      "t": "**TextureCraft** は Painter から書き出したテクスチャを使えます。元のレイヤーの手直しには引き続き Painter が必要です。"
+      "h": "0864d60d78bd",
+      "t": "新しい小物には **TextureCraft** を試してください。既存プロジェクトのレイヤーやマスクを編集する必要がある場合は Painter を残します。"
     },
     "rev:texturecraft:v.good[0]": {
       "h": "b3e6ff7d76fc",
@@ -65,8 +69,8 @@
       "t": "**ブラシを使わずに質感を作れます。** 塗りレイヤー、マスク、エッジ摩耗を重ねることで、1つのモデルに革、金属、ガラスを組み合わせられます。"
     },
     "rev:texturecraft:v.good[2]": {
-      "h": "692ef45ae19b",
-      "t": "**まずブラウザで試してみましょう。** Get でインストールされるのはウェブ版です。別途提供されているデスクトップアプリも無料です。"
+      "h": "39fee16787fb",
+      "t": "**まずブラウザで試します。** それがここからインストールする版で、別のデスクトップアプリも無料です。"
     },
     "rev:texturecraft:v.bad[0]": {
       "h": "fae53cf9af98",
@@ -105,8 +109,8 @@
       "t": "TextureCraftのベイクモードでグレー表示されたカメラ。左にベイクするマップの一覧があります"
     },
     "rev:texturecraft:perf": {
-      "h": "40e07e95b080",
-      "t": "この評価は、Get でインストールされる TextureCraft のウェブ版に対するものです。同じ Mac 上で比較したところ、開発元の Mac アプリよりもはるかに低速でした。負荷の高い作業には開発元の Mac アプリを使用してください。Substance Painter と速度を比較したのはその Mac アプリです。"
+      "h": "d820d589e037",
+      "t": "Mac での重い作業には、**TextureCraft 自身の Mac アプリをダウンロードしてください**。ここからインストールするウェブ版では、プロジェクトの作成と書き出しに約10倍の時間がかかり、ベイクも遅かったです。この評価はウェブ版を対象としています。Painter との比較には Mac アプリを使いました。"
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",
@@ -121,8 +125,8 @@
       "t": "Mac の TextureCraft 0.7.3 で OBJ の回避策を確認しました。リリースノートには、Mac と Linux での筆圧対応の追加と、Windows 11 の 0.7.0 から 0.7.2 で報告された起動時の問題を受けたメモリチェックの削除も記載されています。"
     },
     "rev:texturecraft:method[3][0]": {
-      "h": "de84388b8ce4",
-      "t": "TextureCraft は Windows、Mac、Linux 向けのデスクトップアプリを提供しています。Get でインストールされるのは 0.7.3 のウェブ版です。"
+      "h": "1f6f1086b84c",
+      "t": "TextureCraft は Windows、Mac、Linux 向けのデスクトップアプリを提供しています。ここからインストールする版はウェブ版です。"
     },
     "rev:texturecraft:method[4][0]": {
       "h": "4bf5e47f4a84",
@@ -141,8 +145,8 @@
       "t": "12件すべて開けませんでした。このテストはウェブ版では繰り返していません。"
     },
     "rev:texturecraft:method[8][0]": {
-      "h": "5ed7b232e02d",
-      "t": "MacでTextureCraft 0.7.4をSubstance 3D Painter 12.2.1と比較して計測しました。NVIDIA L4グラフィックカードを使った別のLinuxテストでは、ArmorPaint 1.1とMaterial Maker 1.8と比較しました。"
+      "h": "8f70bb63d3f6",
+      "t": "MacでTextureCraft 0.7.4をSubstance 3D Painter 12.2.1と比較して計測しました。NVIDIA L4グラフィックカードを使った別のLinuxテストでは、Web版をArmorPaint 1.1およびMaterial Maker 1.8と比較しました。"
     },
     "rev:texturecraft:method[9][0]": {
       "h": "c14723ffe982",
@@ -217,8 +221,8 @@
       "t": "SPPリーダーなし"
     },
     "rev:texturecraft:compat.table.row[0].c[1]": {
-      "h": "76cd9c25ff23",
-      "t": "**Painterプロジェクト12件すべてが拒否されました**。TextureCraftのロードマップによれば、SPPリーダーはありません。"
+      "h": "cba54a4e711a",
+      "t": "TextureCraft のコマンドラインツールは、Linux で私たちが試したすべての Painter プロジェクトを拒否しました。ウェブ版で SPP ファイルを開くことはテストしていません。"
     },
     "rev:texturecraft:compat.table.row[1].c[0]": {
       "h": "7a312ff52de6",
@@ -257,8 +261,8 @@
       "t": "モデルに直接ペイントできますか？"
     },
     "rev:texturecraft:story:painting-by-hand.body": {
-      "h": "8d4f7e8152d0",
-      "t": "**平らなテクスチャにマークを付けるには向いていますが、ペンタブレットはテストしていません。** 平らなテクスチャに描画し、ストロークがモデル上にどこに現れるか確認できます。逆向きにも機能します。球体上に引いたこのストロークは、その平らなテクスチャにも現れます。\n\n平らなテクスチャに描いたマークは、エクスポートしたカラーマップとラフネスマップに引き継がれました。TextureCraftでは、裏面にマークを付けずにモデル上でシームを横切って描画することもできると説明されています。\n\n**ペン対応はPainterよりも新しいです。** TextureCraftのリリースノートでは、MacとLinuxでの圧力対応が説明されていますが、ガイドではデスクトップ・ブラウザでは対応しないとされています。\n\nあるユーザーは、ペンでブラシ・サイズを変えようとすると硬さも変わってしまい難しいと述べています。Adobeによれば、Painterでは圧力でサイズとフローを調整します。\n\nどちらのアプリでもタブレットはテストしていません。"
+      "h": "ca46137b51ad",
+      "t": "**どちらのビューでもペイントします。** Mac では、平面テクスチャへのストロークがモデル上にどこに現れるか（その逆も）を画面で確認できます。平面テクスチャに描いたマークは、書き出したカラーマップとラフネスマップにも現れました。TextureCraft によると、モデルの裏側にマークせずに継ぎ目を横切ってペイントできます。\n\n**ペンプレッシャーが要りますか。** TextureCraft は Mac と Linux のアプリで対応をうたっていますが、デスクトップブラウザでは対応していないとしています。ペンを使ったあるユーザーは、硬さを変えずにブラシサイズを調整しにくいと感じました。Adobe は Painter でのサイズと流量に対するプレッシャーを文書化しています。どちらのアプリでもタブレットはテストしていません。"
     },
     "rev:texturecraft:story:game-textures.heading": {
       "h": "41bedfd6f5cf",
@@ -293,8 +297,8 @@
       "t": "TextureCraft がクラッシュしたら、作業内容は失われますか？"
     },
     "rev:texturecraft:qa[1][1]": {
-      "h": "b79823352f52",
-      "t": "**ここではクラッシュ復旧は確認できていません。** 0.7.4のリリースノートに記載された復旧オプションは、Getがインストールするエディションよりも新しく、私たちはテストしていません。"
+      "h": "f9cea8f3af75",
+      "t": "**クラッシュ復旧はここでは確認できていません。** TextureCraft の最新版リリースノートには、ここからインストールする版より新しい復旧オプションが記載されていますが、私たちはテストしていません。"
     },
     "rev:texturecraft:qa[1][2]": {
       "h": "66c7115e5999",
@@ -365,8 +369,8 @@
       "t": "Hacker News、2022年9月21日"
     },
     "rev:texturecraft:note:painter-projects": {
-      "h": "d1b838a2e1d6",
-      "t": "TextureCraft のバージョン 0.6.1 のロードマップには、Painter の .spp ファイルを読み込む機能はないと記載されています。"
+      "h": "9c6b0376b794",
+      "t": ".spp ファイルを開き直す必要があるなら Painter を残します。TextureCraft のロードマップには、Painter プロジェクトは読めないと書かれています。"
     },
     "rev:texturecraft:note:studio-color": {
       "h": "77641f7e8ca7",

@@ -92,7 +92,7 @@ export const todoistAlternatives: AlternativesGuide = {
         {
           lead: true,
           src: "/store-preview/guides/super-productivity/super-productivity-timer-close.png",
-          alt: "Super Productivity web app, tight crop: the running Sketch the garden layout pill with pause button, Without break 1m, estimates of 10m and 15m, and the highlighted task row showing 1m spent against its 30m estimate",
+          alt: "Super Productivity web app showing the running Sketch the garden layout timer pill with pause button, Without break 1m, estimates of 10m and 15m, and the highlighted task row showing 1m spent against its 30m estimate",
           width: 325,
           height: 302,
         },
@@ -120,7 +120,7 @@ export const todoistAlternatives: AlternativesGuide = {
           "**Use the official Mac app for Todoist imports.** Its guide says the importer brings in open tasks, subtasks, labels and due dates without changing your list. It needs a Todoist settings key and can’t read CSV files.",
         ],
         bad: [
-          "**The version Get installs doesn’t sync.** For the same list on phone and computer, get the apps from its maker’s site and connect each device to a sync service.",
+          "**The version you install here doesn’t sync.** For the same list on phone and computer, get the apps from its maker’s site and connect each device to a sync service.",
           "**Moving in flattens some of your order.** Projects that sat inside other projects end up side by side, and subtasks lose their labels.",
           "**The iPhone app needs you to open it.** A reminder you set on your computer only reaches the iPhone once you’ve opened the app there.",
         ],
@@ -160,7 +160,7 @@ export const todoistAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I use Super Productivity on my phone and computer together?",
-            a: "Yes, once you’ve set up syncing on both. Its makers describe the Dropbox route as stable, and their own service (still in testing) encrypts everything with a password only you hold; the version Get installs keeps tasks on one computer, so you’d get the apps from the maker’s site for this.",
+            a: "Yes, once you’ve set up syncing on both. Its makers describe the Dropbox route as stable, and their own service (still in testing) encrypts everything with a password only you hold. Get the apps from the maker’s site for this, because the version you install here keeps tasks on one computer.",
             sources: [
               [
                 "Super Productivity’s guide",
@@ -212,7 +212,7 @@ export const todoistAlternatives: AlternativesGuide = {
         good: [
           "**You can share a project by link.** Guests don’t need an account. To assign tasks to teammates on Vikunja’s hosted service, choose a Family or Organization plan.",
           "**You can still type tasks the way you talk.** Type “every 2 weeks” or “next monday at 10:00” and Vikunja sets the repeat, date, and time, and picks up labels and one priority.",
-          "**You can run it on your own server for free.** Projects, tasks and people are unlimited there; a few extras, such as a built-in timer, need a paid add-on still in private testing.",
+          "**You can run it on your own server for free.** Projects, tasks and people are unlimited there. A few extras, such as a built-in timer, need a paid add-on still in private testing.",
         ],
         bad: [
           "**Someone has to keep the server going.** Updates and backups are yours to handle. If you’d rather not, hosting starts at €4 a month for one person and €10 for a household of up to five.",
@@ -292,7 +292,7 @@ export const todoistAlternatives: AlternativesGuide = {
         },
       ],
     },
-    body: "**Check your due dates after importing a CSV into Vikunja.** Dates can disappear or shift a day early, and priorities can reverse. We didn’t try the direct Todoist importer.",
+    body: "**Check your due dates after importing a CSV into Vikunja.** Every date we imported came out wrong. Most disappeared, and the rest landed a day early. Priorities came through reversed. We didn’t try the direct Todoist importer.",
     evidence: {
       label: "Vikunja’s guide to import and export",
       href: "https://vikunja.io/help/import-and-export/",

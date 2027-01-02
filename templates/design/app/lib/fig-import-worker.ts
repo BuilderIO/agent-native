@@ -2,7 +2,12 @@ import { createFigImportSession } from "./fig-import-worker-session";
 
 export type FigImportWorkerRequest =
   | { id: number; type: "prepare"; file: File }
-  | { id: number; type: "render"; selection?: ReadonlySet<string> };
+  | {
+      id: number;
+      type: "render";
+      selection?: ReadonlySet<string> | undefined;
+      maxFrameHtmlBytes?: number | undefined;
+    };
 
 export type FigImportWorkerResponse =
   | { id: number; ok: true; result: unknown }
@@ -25,7 +30,10 @@ self.onmessage = async (event: MessageEvent<FigImportWorkerRequest>) => {
       });
       return;
     }
-    const rendered = session.render(request.selection);
+    const rendered = session.render(
+      request.selection,
+      request.maxFrameHtmlBytes,
+    );
     const images = rendered.images.map((image) => ({
       ...image,
       bytes: image.bytes.slice(),

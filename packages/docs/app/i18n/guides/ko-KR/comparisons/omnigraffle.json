@@ -169,8 +169,8 @@
       "t": "**축척 도면 기능이나 전문적인 완성도는 기대하기 어렵습니다.** 평면도를 그릴 때 필요한 눈금자나 실제 단위가 없으며, 한 사용자는 손으로 그린 듯한 모양이 고객에게 보여 주는 다이어그램에는 전문성이 떨어져 보인다고 지적했습니다."
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[1]": {
-      "h": "d55917223d36",
-      "t": "**기존 OmniGraffle 그림은 넘어오지 않습니다.** Excalidraw는 OmniGraffle 파일을 열 수 없으며, 내보낸 SVG는 편집할 수 없는 하나의 평면 사진으로 도착할 수 있습니다(저희 파일이 그랬습니다)."
+      "h": "0e451374422b",
+      "t": "**기존 OmniGraffle 그림은 넘어오지 않습니다.** Excalidraw는 OmniGraffle 파일을 열 수 없으며, 내보낸 SVG는 편집할 수 없는 하나의 평면 그림으로 도착할 수 있습니다."
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[2]": {
       "h": "201f01b76c3d",
@@ -333,7 +333,7 @@
       "t": "스프레드시트로 Graphviz 지도를 만들 수 있나요?"
     },
     "alt:omnigraffle:app:graphviz.rev.qa[0].a": {
-      "h": "0d59b26f5963",
+      "h": "a511db63f5e0",
       "t": "네, 스프레드시트에서 연결 목록을 만들 수 있습니다. 두 열에는 연결된 장소를 적고 세 번째 열에는 \"London\" -> \"Rome\"처럼 연결 관계를 입력하세요. 여기에 digraph { … }를 씌우면 Graphviz Online에 붙여 넣을 수 있는 DOT 지도가 됩니다."
     },
     "alt:omnigraffle:app:graphviz.rev.qa[0].sources[0]": {
@@ -377,7 +377,7 @@
       "t": "Excalidraw의 마이그레이션 도구 계획"
     },
     "alt:omnigraffle:compat.table.takeaway": {
-      "h": "5bbc63995d30",
+      "h": "5f2da4fc1e99",
       "t": "**그림을 계속 수정해야 한다면 OmniGraffle 파일을 보관하세요.** 옮기는 작업은 새로 그리는 것으로 생각하세요."
     },
     "alt:omnigraffle:compat.table.caption": {
@@ -417,8 +417,8 @@
       "t": "DOT 텍스트만 입력 가능"
     },
     "alt:omnigraffle:compat.table.row[1].c[2]": {
-      "h": "e2b3aa70d4fd",
-      "t": "Graphviz Online에서는 상자를 끌어 옮길 수 없으므로 DOT 텍스트를 편집하거나 레이아웃을 바꾸세요. OmniGraffle 7.26.1은 DOT 언어의 일부만 읽지만 저희 DOT 파일을 레이블과 함께 가져왔습니다."
+      "h": "c485246a6d00",
+      "t": "Graphviz Online에서는 상자를 끌어 옮길 수 없으므로 DOT 텍스트를 편집하거나 레이아웃을 바꾸세요. OmniGraffle은 DOT 언어의 일부만 읽지만 저희 DOT 파일을 레이블과 함께 가져왔습니다."
     },
     "orig:omnigraffle:win.alt": {
       "h": "49189b596706",
@@ -465,8 +465,8 @@
       "t": "**간단한 순서도나 대략적인 와이어프레임을 만들거나 동료가 모두 Mac을 쓰지 않는다면 Excalidraw로 전환하세요.**\n\n**시스템, 경로, 가계도처럼 주로 연결 관계를 그리며 직접 입력해도 괜찮다면 Graphviz Online으로 전환하세요.**\n\n**축척에 맞춰 그리거나 여러 레이어에 걸쳐 정확하게 배치해야 한다면 OmniGraffle을 계속 사용하세요. 이 페이지의 다른 앱은 그런 작업에서 OmniGraffle에 미치지 못합니다.**"
     },
     "cmp:omnigraffle:method": {
-      "h": "a898deed3a7b",
-      "t": "OmniGraffle은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다.\n\nExcalidraw에서는 Mermaid 텍스트를 상자 세 개와 화살표 두 개로 변환했습니다. 다른 사람들이 OmniGraffle에서 만들고 공개적으로 공유한 OmniGraffle 파일 두 개와 SVG 하나도 시험했습니다. Excalidraw는 파일 두 개를 모두 열지 못했고, SVG는 하나의 평면 이미지로 표시됐습니다. Mac의 Chrome 159에서 Graphviz Online 웹 편집기(ecaf161a)를 로컬로 실행했습니다. 코드에서 입력한 텍스트를 DOT 파서로 보내는 것을 확인했고, Share가 다이어그램 텍스트를 외부 링크 단축 서비스 두 곳으로 전송하는지도 코드를 확인했습니다. 공개된 .graffle 파일 두 개의 전체 텍스트를 입력했으며, 두 파일 모두 첫 줄에서 구문 오류가 발생했습니다. DOT 다이어그램은 각 시도 전후에 정상적으로 작동했습니다. 도형 라이브러리를 포함한 Excalidraw의 미시험 기능은 설명서와 소스 코드를 참고했습니다. OmniGraffle에 대한 나머지 내용은 자체 페이지와 사용자들의 의견을 참고했습니다. 계정 없이 OmniGraffle에서 DOT 파일 하나를 열어 보려 했지만 열리지 않았습니다. 그림은 Omni Group에서 제공했으며 제작자가 직접 만든 다이어그램을 보여 줍니다. OmniGraffle은 Omni Group의 상표입니다. 경로 데이터는 Postgres Professional의 Airlines 데모 데이터베이스에서 가져왔습니다. 인용문에는 원문 게시물 링크가 있습니다."
+      "h": "7ed0b49d0b1a",
+      "t": "OmniGraffle은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다.\n\nExcalidraw에서는 Mermaid 텍스트를 상자 세 개와 화살표 두 개로 변환했습니다. 다른 사람들이 OmniGraffle에서 만들고 공개적으로 공유한 OmniGraffle 파일 두 개와 SVG 하나도 시험했습니다. Excalidraw는 파일 두 개를 모두 열지 못했고, SVG는 하나의 평면 이미지로 표시됐습니다. Mac의 Chrome 159에서 Graphviz Online 웹 편집기(ecaf161a)를 로컬로 실행했습니다. 코드에서 입력한 텍스트를 DOT 파서로 보내는 것을 확인했고, Share가 다이어그램 텍스트를 외부 링크 단축 서비스 두 곳으로 전송하는지도 코드를 확인했습니다. 공개된 .graffle 파일 두 개의 전체 텍스트를 입력했으며, 두 파일 모두 첫 줄에서 구문 오류가 발생했습니다. DOT 다이어그램은 각 시도 전후에 정상적으로 작동했습니다. 도형 라이브러리를 포함한 Excalidraw의 미시험 기능은 설명서와 소스 코드를 참고했습니다. OmniGraffle에 대한 나머지 내용은 자체 페이지와 사용자들의 의견을 참고했습니다. OmniGraffle 7.26.1 체험판에서는 저희 DOT 파일을 레이블과 함께 가져왔습니다. 계정 없이 시도한 이전 테스트에서는 DOT 파일이 열리지 않았습니다. 그림은 Omni Group에서 제공했으며 제작자가 직접 만든 다이어그램을 보여 줍니다. OmniGraffle은 Omni Group의 상표입니다. 경로 데이터는 Postgres Professional의 Airlines 데모 데이터베이스에서 가져왔습니다. 인용문에는 원문 게시물 링크가 있습니다."
     },
     "cmp:omnigraffle:row:place-shapes.note": {
       "h": "8c6e177d6f0c",
@@ -701,7 +701,7 @@
       "t": "Visio 파일을 여는 앱은 무엇인가요?"
     },
     "cmp:omnigraffle:qa[4][1]": {
-      "h": "f5f38ce681f0",
+      "h": "5aae3f7a99f5",
       "t": "**OmniGraffle만 해당하며, Pro가 필요하다.** Omni Group은 Visio 가져오기를 Pro 기능으로 열거하며, 저희는 여기서 Visio 파일을 테스트하지 않았다."
     },
     "cmp:omnigraffle:qa[4][2]": {
@@ -740,10 +740,6 @@
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
     },
-    "cmp:omnigraffle:speed[Excalidraw]": {
-      "h": "9b19e8f36645",
-      "t": "Excalidraw의 속도 등급은 tldraw와의 좌석 배치도 테스트에서 나왔습니다. 두 편집기 모두 차트당 좌석 수 3,240석인 자체 테스트 페이지에서 오프라인으로 실행했습니다. 그 테스트에는 OmniGraffle가 포함되지 않았습니다."
-    },
     "cmp:omnigraffle:add[0].scope": {
       "h": "8415a66a196a",
       "t": "Graphviz Online과 Mermaid Live Editor에서 세 차례에 걸쳐 네 가지 작업을 수행한 시간의 중앙값 · Linux · 2026년 12월 27일"
@@ -763,10 +759,6 @@
     "cmp:omnigraffle:add[0].gn[Mermaid Live Editor]": {
       "h": "c269fd84207c",
       "t": "이 별도의 Linux 테스트는 Graphviz Online과 Mermaid Live Editor만 비교합니다. 등급에는 draw.io, Excalidraw, tldraw가 포함되지 않습니다."
-    },
-    "cmp:omnigraffle:speed[Graphviz Online]": {
-      "h": "4c8bde0c9645",
-      "t": "Linux 결과에서는 Graphviz Online과 Mermaid Live Editor를 비교합니다. OmniGraffle은 이 테스트에 포함되지 않았습니다."
     },
     "cmp:omnigraffle:add[1].scope": {
       "h": "77bb340d2881",

@@ -105,8 +105,8 @@
       "t": "O Super Productivity é uma lista de tarefas gratuita com **um cronômetro para cada tarefa e um planejamento para cada dia**."
     },
     "alt:todoist:app:super-productivity.slides[0].alt": {
-      "h": "f01b11d7fc7a",
-      "t": "App web Super Productivity, recorte fechado: o indicador em andamento Sketch the garden layout com botão de pausa, Without break 1m, estimativas de 10m e 15m, e a linha da tarefa destacada mostrando 1m gasto frente à sua estimativa de 30m"
+      "h": "29fcebfeb1a2",
+      "t": "App web Super Productivity mostrando o indicador de cronômetro em execução Sketch the garden layout com botão de pausa, Without break 1m, estimativas de 10m e 15m, e a linha da tarefa destacada mostrando 1m gasto frente à sua estimativa de 30m"
     },
     "alt:todoist:app:super-productivity.slides[1].alt": {
       "h": "2e33db863653",
@@ -141,8 +141,8 @@
       "t": "**Use o app oficial para Mac para importações do Todoist.** Seu guia diz que o importador traz tarefas abertas, subtarefas, etiquetas e datas de vencimento sem alterar sua lista. Ele precisa de uma chave nas configurações do Todoist e não consegue ler arquivos CSV."
     },
     "alt:todoist:app:super-productivity.rev.bad[0]": {
-      "h": "e96bd9d19344",
-      "t": "**A versão instalada por Get não sincroniza.** Para ter a mesma lista no celular e no computador, baixe os aplicativos no site do desenvolvedor e conecte cada dispositivo a um serviço de sincronização."
+      "h": "702a39c9d6f2",
+      "t": "**A versão que você instala aqui não sincroniza.** Para ter a mesma lista no celular e no computador, baixe os apps do site do desenvolvedor e conecte cada dispositivo a um serviço de sincronização."
     },
     "alt:todoist:app:super-productivity.rev.bad[1]": {
       "h": "9789869f2c2f",
@@ -185,8 +185,8 @@
       "t": "Posso usar o Super Productivity no celular e no computador juntos?"
     },
     "alt:todoist:app:super-productivity.rev.qa[1].a": {
-      "h": "6b55be53fce1",
-      "t": "Sim, depois de configurar a sincronização nos dois. Os desenvolvedores descrevem a opção do Dropbox como estável, e o serviço próprio deles, ainda em fase de testes, criptografa tudo com uma senha que só você conhece. A versão instalada por Get mantém as tarefas em um único computador. Para isso, baixe os aplicativos no site do desenvolvedor."
+      "h": "eea6f7437c8c",
+      "t": "Sim, depois que você configurar a sincronização nos dois. Os desenvolvedores descrevem a opção do Dropbox como estável, e o serviço próprio deles, ainda em fase de testes, criptografa tudo com uma senha que só você tem. Baixe os apps no site do fabricante para isso, porque a versão que você instala aqui mantém as tarefas em um único computador."
     },
     "alt:todoist:app:super-productivity.rev.qa[1].sources[0]": {
       "h": "fa51c1d50053",
@@ -241,7 +241,7 @@
       "t": "**Você ainda pode digitar tarefas do jeito que fala.** Digite “every 2 weeks” ou “next monday at 10:00” e o Vikunja define a repetição, a data e a hora, e reconhece rótulos e uma prioridade."
     },
     "alt:todoist:app:vikunja.rev.good[2]": {
-      "h": "300db012de49",
+      "h": "d036874c2f8f",
       "t": "**Você pode executá-lo no seu próprio servidor gratuitamente.** Os projetos, as tarefas e as pessoas são ilimitados. Alguns extras, como um cronômetro integrado, ainda exigem um complemento pago que está em testes privados."
     },
     "alt:todoist:app:vikunja.rev.bad[0]": {
@@ -325,8 +325,8 @@
       "t": "Posso trazer meus projetos e tarefas do Todoist?"
     },
     "alt:todoist:compat.body": {
-      "h": "670b165e2c2c",
-      "t": "**Confira suas datas de vencimento após importar um CSV para o Vikunja.** As datas podem sumir ou adiantar um dia, e as prioridades podem ser invertidas. Não testamos o importador direto do Todoist."
+      "h": "6f9f2c6d3e6a",
+      "t": "**Confira suas datas de vencimento após importar um CSV para o Vikunja.** Todas as datas que importamos vieram erradas. A maioria desapareceu, e o restante caiu um dia antes. As prioridades vieram invertidas. Não testamos o importador direto do Todoist."
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
@@ -729,12 +729,12 @@
       "t": "Esta nota cobre abrir, recarregar e pesquisar um projeto com 3,000 tarefas. O servidor do Vikunja rodou localmente."
     },
     "orig:todoist:ch[0].fit": {
-      "h": "00a6325c05d9",
-      "t": "para listas e lembretes simples e gratuitos; não é de código aberto"
+      "h": "90a6e8b0bf9b",
+      "t": "para listas e lembretes simples e gratuitos (não é de código aberto)"
     },
     "orig:todoist:ch[1].fit": {
-      "h": "fc0de212854a",
-      "t": "para visualizações de tarefas e calendário, gratuito até 9 listas com 99 tarefas cada; não é de código aberto"
+      "h": "6a91c525e689",
+      "t": "para visualizações de tarefas e calendário, gratuito até 9 listas com 99 tarefas cada (não é de código aberto)"
     }
   }
 }

@@ -1,6 +1,12 @@
 import type { GradeReasons } from "../components/store-site/store-grade-reasons";
 import enUS from "../i18n/en-US";
 
+const meetingNotesSpeed = {
+  sentence:
+    "Only launch met the one-second threshold. We need three qualifying tasks to grade speed.",
+  status: "Not graded",
+} as const;
+
 // Only the entries for the current page travel to the browser.
 export const gradeReasons: Partial<
   Record<string, Record<string, GradeReasons>>
@@ -389,8 +395,8 @@ export const gradeReasons: Partial<
     Granola: {
       Performance: {
         sentence:
-          "We didn’t play our test call to Granola, so we can’t say how long it would take to summarize it.",
-        status: "Can't test yet",
+          "Granola’s terms don’t allow benchmarking, so we didn’t time it.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence: "We haven’t counted firsthand opinions about Granola yet.",
@@ -400,14 +406,10 @@ export const gradeReasons: Partial<
     Meetily: {
       Compatibility: {
         sentence:
-          "Meetily has no way to bring in old Granola notes that we could find.",
-        status: "Can't test yet",
-      },
-      Performance: {
-        sentence:
-          "All three apps used the same speech model, but we couldn’t find three jobs that all of them can do and that take long enough to compare fairly, so we don’t grade speed.",
+          "We couldn’t find a way to import Granola notes into Meetily.",
         status: "Not tested",
       },
+      Performance: meetingNotesSpeed,
       "User feedback": {
         sentence:
           "We found fewer than 3 firsthand opinions about Meetily, too few for a grade.",
@@ -416,15 +418,10 @@ export const gradeReasons: Partial<
     },
     Anarlog: {
       Compatibility: {
-        sentence:
-          "We haven’t tried moving a Granola library, because that needs a Granola account with real meetings in it.",
-        status: "Can't test yet",
-      },
-      Performance: {
-        sentence:
-          "All three apps used the same speech model, but we couldn’t find three jobs that all of them can do and that take long enough to compare fairly, so we don’t grade speed.",
+        sentence: "We haven’t tested Anarlog with a real Granola export.",
         status: "Not tested",
       },
+      Performance: meetingNotesSpeed,
       "User feedback": {
         sentence:
           "We found fewer than 3 firsthand opinions about Anarlog, too few for a grade.",
@@ -433,15 +430,10 @@ export const gradeReasons: Partial<
     },
     Yogurt: {
       Compatibility: {
-        sentence:
-          "We haven’t tried moving a Granola library, because that needs a Granola account with real meetings in it.",
-        status: "Can't test yet",
-      },
-      Performance: {
-        sentence:
-          "All three apps used the same speech model, but we couldn’t find three jobs that all of them can do and that take long enough to compare fairly, so we don’t grade speed.",
+        sentence: "We haven’t tested Yogurt with a real Granola export.",
         status: "Not tested",
       },
+      Performance: meetingNotesSpeed,
       "User feedback": {
         sentence:
           "We found fewer than 3 firsthand opinions about Yogurt, too few for a grade.",

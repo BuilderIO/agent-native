@@ -240,7 +240,7 @@ export type OriginalScores = {
   performanceRange?: ScoreRange | undefined;
   /** What readers need to know beside the speed grade. */
   performanceNote?: string | undefined;
-  /** Set while we’re timing the speed grade’s test again. */
+  /** Set while the speed grade’s test has a limitation worth a note. */
   retiming?: Retiming | undefined;
   feedback: number | null;
   development: number | null;
@@ -264,7 +264,7 @@ export type GradeValue = {
   gone?: boolean | undefined;
   /** A borderline speed grade’s lowest and highest score. */
   range?: ScoreRange | undefined;
-  /** Set on a speed grade while we’re timing its test again. */
+  /** Set on a speed grade whose test has a limitation worth a note. */
   retiming?: Retiming | undefined;
   /** What readers need to know beside this grade. Shown under the table. */
   note?: string | undefined;
@@ -308,9 +308,9 @@ export const gradeColumns: (keyof GradeReasons)[] = [
 ];
 
 /** Which edition the Features grade is for, when an app is sold in more than one. */
-const editionNotes: Partial<Record<string, string>> = {
+export const editionNotes: Partial<Record<string, string>> = {
   "Pixelmator Pro":
-    "We graded version 5.0 of Pixelmator Pro, which comes with Apple’s subscription. We haven’t run the $49.99 one-time app, so it may lack some of these features.", // i18n-ignore: English comparison guides.
+    "Pixelmator Pro’s grades are for the version that comes with Apple’s subscription. We haven’t tried the $49.99 one-time app, so it may lack some of these features.", // i18n-ignore: English comparison guides.
 };
 
 /** Said beside a file count without a letter when the app has an Overall. */
@@ -723,73 +723,19 @@ export function fileNotes(products: ProductGrades[]) {
 }
 
 /**
- * Tests we’re timing again, so their speed grades may move. A test says which
- * one it is, and the note goes beside its grades for the apps named here.
+ * Limits of a speed test that could move its grades. A test says which one
+ * applies, and the note goes beside its grades for the apps named here.
  */
 export const retimings = {
-  spreadsheet: {
-    apps: ["Google Sheets", "LibreOffice Calc", "Univer Sheets"],
-    textKey: "speed.retimingSpreadsheets",
-    note: "We’re retiming how these spreadsheets recalculate, paste and sort, so these speed grades may change.",
+  audio: {
+    apps: ["Adobe Audition", "Audacity", "SoundCraft"],
+    textKey: "speed.noteAudioCheck",
+    note: "Audacity’s A is uncertain. These grades come from separate Macs of the same model. A December 31 check of all three apps on one Mac put Audacity at B (89.0, against 92.8 here). An unrelated text recognition job ran through all five rounds of that check, averaging about one processor core, with an unknown effect. The published grades are unchanged.",
   },
-  photos: {
-    apps: ["Google Photos", "Immich"],
-    textKey: "speed.retimingPhotos",
-    note: "We’re retiming how these two photo apps upload and make albums, so these speed grades may change.",
-  },
-  open: {
-    apps: ["Microsoft PowerPoint", "DeckCraft", "Open Slide"],
-    textKey: "speed.retimingOpen",
-    note: "We’re retiming how these apps open, so these speed grades may change.",
-  },
-  retest: {
-    apps: [
-      "FilmCraft",
-      "Final Cut Pro",
-      "Premiere Pro",
-      "CapCut",
-      "Concat",
-      "Kdenlive",
-      "Shotcut",
-      "Agent-Native Calendar",
-      "Google Calendar",
-      "Squoosh",
-      "TinyPNG",
-      "MAZANOKE",
-      "Microsoft Excel",
-      "LibreOffice Calc",
-      "GridCraft",
-      "GenOffice Sheets",
-      "Google Slides",
-      "DeckCraft",
-    ],
-    textKey: "speed.retimingTest",
-    note: "We’re retiming this test, so these speed grades may change.",
-  },
-  copies: {
-    apps: ["Finder", "RustyFiles", "muCommander"],
-    textKey: "speed.retimingCopies",
-    note: "We’re retiming this test, so these speed grades may change. The copy times are being redone because we can’t confirm they were all copies.",
-  },
-  month: {
-    apps: ["Google Calendar", "Thunderbird"],
-    textKey: "speed.retimingMonth",
-    note: "We’re retiming how these two calendars change months. The speed grades haven’t changed.",
-  },
-  painting: {
-    apps: ["ArmorPaint", "TextureCraft (Linux)", "TextureCraft"],
-    textKey: "speed.retimingPainting",
-    note: "We’re retiming ArmorPaint against TextureCraft, so the speed grades from that test may change.",
-  },
-  viewing: {
-    apps: ["Figma", "FigCraft"],
-    textKey: "speed.retimingViewing",
-    note: "We’re retiming how these two apps show a design, so these speed grades may change.",
-  },
-  slides: {
-    apps: ["Pitch", "Open Slide", "DeckCraft"],
-    textKey: "speed.retimingSlides",
-    note: "We’re retiming how these three slide apps open decks, replace pictures and export PDFs, so these speed grades may change.",
+  halfSize: {
+    apps: ["Final Cut Pro", "Kdenlive", "FilmCraft", "Shotcut"],
+    textKey: "speed.noteHalfSizeRecordings",
+    note: "For Final Cut Pro, Kdenlive, FilmCraft and Shotcut, half-size recordings may have missed small changes at the end of opening and jumping, so their speed grades may change.",
   },
 } as const;
 export type Retiming = keyof typeof retimings;

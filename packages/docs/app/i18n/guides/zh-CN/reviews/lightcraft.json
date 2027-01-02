@@ -9,8 +9,8 @@
       "t": "2026年12月评测 · Alpha"
     },
     "rev:lightcraft:intro": {
-      "h": "c7115694f7b2",
-      "t": "把一组照片从 Lightroom 迁出，不只是打开 RAW 文件。你还需要为客户保留**一致的色彩和原尺寸导出**。"
+      "h": "cd37129df6e6",
+      "t": "LightCraft 看起来很像 Lightroom，而且是免费的。在一次拍摄中途切换，还能给客户一张全尺寸 JPEG 的**同样外观**吗？"
     },
     "rev:lightcraft:choice": {
       "h": "6ee90657584b",
@@ -29,12 +29,12 @@
       "t": "在两个应用中，**胶片条都在照片下方，滑块都在右侧**。这款 Mac 应用仍处于 alpha 阶段，也没有云备份。"
     },
     "rev:lightcraft:result": {
-      "h": "62ba512381bd",
-      "t": "重启后，星级评定仍可能保留在导出的 JPEG 中（我们的保留了）。"
+      "h": "6b96094091d9",
+      "t": "用星标标记你要以 JPEG 发送的精选集。元数据设为 All 时，我们在 Mac 上导出的文件重启后仍保留星级评定。"
     },
     "rev:lightcraft:snag": {
-      "h": "8d114d55e9bf",
-      "t": "“挑选”（Pick）标记可能不会带入导出的 JPEG（我们的没有），因此发送精选集时请用星级。"
+      "h": "a0f14b1e0b8a",
+      "t": "别指望 Pick 标记。我们在导出的 JPEG 里找不到它。"
     },
     "rev:lightcraft:comparison": {
       "h": "5697d03daef4",
@@ -45,8 +45,8 @@
       "t": "**如果您需要在手机上编辑照片、同步云端或创建共享网页相册，请选择 Lightroom。**LightCraft 会将一次拍摄的照片保存在一台电脑上，因此您需要自行寻找分享方式。"
     },
     "rev:lightcraft:takeaway": {
-      "h": "4a1bcf00eac1",
-      "t": "**如果你能接受 alpha 阶段的限制和不同的 RAW 颜色，LightCraft适合单台电脑编辑。**\n\n如果你在手机上编辑、分享网页相册，或需要多年前的成品编辑保持原样，就保留 Lightroom。"
+      "h": "198f3450db61",
+      "t": "如果你在一台电脑上编辑，并有自己的备份，可以试试 **LightCraft**。它仍处于 alpha 阶段，所以先用在一次新的拍摄上，确定前先检查 RAW 颜色。\n\n如果你在手机上编辑、分享网页相册，或需要多年前的成品编辑保持同样外观，就保留 Lightroom。"
     },
     "rev:lightcraft:feedback": {
       "h": "463db13fb849",
@@ -57,8 +57,8 @@
       "t": "LightCraft 的布局让人感觉很熟悉，和 Lightroom 类似。即使 Lightroom 设置相同，颜色也可能不同。"
     },
     "rev:lightcraft:v.intro": {
-      "h": "3061773df65a",
-      "t": "**LightCraft** 提供了你熟悉的 Lightroom 控制项来编辑 RAW 照片。即使 Lightroom 设置相同，颜色也可能不同。"
+      "h": "a9cc50329c5c",
+      "t": "先在一次新的拍摄上试试 **LightCraft**。如果客户已经在 Lightroom 里批准了颜色，你可能需要重做编辑才能与之匹配。"
     },
     "rev:lightcraft:v.good[0]": {
       "h": "ef3a42ccd28d",
@@ -73,16 +73,16 @@
       "t": "**原始照片会保留在原处。**桌面应用会在您的电脑上单独保存编辑内容。"
     },
     "rev:lightcraft:v.bad[0]": {
-      "h": "c8a36c86d394",
-      "t": "**请用 Mac 版导入 Lightroom Classic 目录。**这里安装的版本无法导入，而且即使是 Mac 版，也会把智能收藏集变成普通相册。"
+      "h": "2c31428ebf6d",
+      "t": "**导入目录需要独立应用。**LightCraft 的指南说，Mac 应用会把智能收藏集变成普通相册。这里安装的版本无法导入 Lightroom Classic 目录。"
     },
     "rev:lightcraft:v.bad[1]": {
       "h": "f92bfc77cfd8",
       "t": "**RAW 颜色可能与 Lightroom 不一致。** LightCraft 对许多相机是根据内嵌 JPEG 估算颜色的，所以把滑块调到一致也可能得到不同的图片。"
     },
     "rev:lightcraft:v.bad[2]": {
-      "h": "a4ea315b07ea",
-      "t": "**自动蒙版可能溢出到背景，或漏掉主体。** Sky 和 Subject 没有用 AI 模型，只遵循简单规则（我们的测试把山体拉进了天空蒙版，还在中间选了一片柔和区域作为主体）。"
+      "h": "fed009f7c371",
+      "t": "改动光线前先**检查自动蒙版**。在网页应用中，Sky 选了山体的一部分，Subject 漏掉了主体。两个按钮都用简单规则，没有 AI 模型。"
     },
     "rev:lightcraft:v.bad[3]": {
       "h": "a2e26dd2b2e5",
@@ -117,8 +117,8 @@
       "t": "LightCraft 的照片网格中有金鱼草、马特洪峰和海岸灯塔。马特洪峰照片放大显示在下方一排小图上方，随后返回网格视图。"
     },
     "rev:lightcraft:perf": {
-      "h": "5262814b4442",
-      "t": "在我们的测试中，**Lightroom Classic 导出 RAW 照片的速度接近 darktable 的两倍。**RawTherapee 用时更长，LightCraft 最慢。\n\n打开新文件夹时，darktable 和 RawTherapee 几乎是瞬间完成，darktable 提亮一批照片最快。"
+      "h": "be9a936e3c7a",
+      "t": "时间紧的话，我们会选 **Lightroom Classic**。它导出 JPEG 只用了 darktable 约一半的时间。RawTherapee 用时更长。LightCraft 的 Agent-Native 网页版需要几分钟，而 Classic 几秒就完成了同样的工作。\n\nRawTherapee 最先显示新照片。它只需打开文件夹。Lightroom Classic 和 darktable 还会把照片加入图库。四个应用中，darktable 提亮整批照片最快。"
     },
     "rev:lightcraft:method[0][0]": {
       "h": "c013dbbc61ce",
@@ -165,8 +165,8 @@
       "t": "你提供的内容"
     },
     "rev:lightcraft:compat.table.takeaway": {
-      "h": "15dad8addf0e",
-      "t": "**LightCraft 在配备 16 GB 内存的 Mac 上全尺寸导出了一张 6100 万像素的 Sony RAW 照片**。"
+      "h": "4d292401c940",
+      "t": "**全尺寸导出仍可能看起来不同。**我们最大的 Sony RAW 照片以全尺寸导出，但颜色可能与 Lightroom 给你的结果不匹配，所以两边都检查一下。"
     },
     "rev:lightcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -181,24 +181,24 @@
       "t": "61 MP · 原尺寸"
     },
     "rev:lightcraft:compat.table.row[0].c[1]": {
-      "h": "55efcceaa0ed",
-      "t": "重新打开 JPEG 后，尺寸为 9504 × 6336 像素。"
+      "h": "c25e105cf797",
+      "t": "JPEG 保留了我们 Sony RAW 照片的完整分辨率。"
     },
     "rev:lightcraft:compat.table.row[1].c[0]": {
       "h": "73dc739235b1",
       "t": "7/7 · 原尺寸"
     },
     "rev:lightcraft:compat.table.row[1].c[1]": {
-      "h": "021f017f18d7",
-      "t": "混合批次中的七张照片都能从 ZIP 文件中以原尺寸打开。"
+      "h": "a1cd3a32dc42",
+      "t": "混合批次中的每张照片都能从 ZIP 中以全尺寸打开。"
     },
     "rev:lightcraft:compat.table.row[2].c[0]": {
       "h": "3e1bfa679d7c",
       "t": "在 Mac 上应用了两种格式"
     },
     "rev:lightcraft:compat.table.row[2].c[1]": {
-      "h": "c129221cf3ad",
-      "t": "我们的 XMP 预设提高了曝光和对比度，.lrtemplate 预设则同时降低了两者。网页应用的预设选择器未能打开。LightCraft 无法读取 Adobe 的独立颜色配置文件，因此依赖此类文件的预设可能看起来不同或没有明显效果。"
+      "h": "979037036f96",
+      "t": "两个预设在 Mac 上都改变了曝光和对比度。网页应用的预设选择器打不开。LightCraft 读取不了单独的 Adobe 颜色配置文件，所以需要这种配置文件的预设可能看起来不同，或什么都不会变。"
     },
     "rev:lightcraft:story:compare-shots.heading": {
       "h": "70a720a71b30",
@@ -213,8 +213,8 @@
       "t": "LightCraft 能把相似照片分组，并找出模糊照片，但检测不出合影里闭着的眼睛。"
     },
     "rev:lightcraft:story:compare-shots.b[2].t[0]": {
-      "h": "d60a14f3101f",
-      "t": "**星标比旗标保留得更好。** 将元数据显示为“全部”时，导出的 JPEG 保留了全部 5 颗星，但丢失了精选旗标。"
+      "h": "af3b810b09b2",
+      "t": "**精选集用星标。**元数据设为 All 时，我们从 Mac 应用导出的 JPEG 保留了星级评定，但找不到 Pick 标记。"
     },
     "rev:lightcraft:story:compare-shots.b[3].t[0]": {
       "h": "4e5b46eb5a68",
@@ -481,16 +481,16 @@
       "t": "适合整理大型照片收藏"
     },
     "orig:lightroom:perf.summary": {
-      "h": "5262814b4442",
-      "t": "在我们的测试中，**Lightroom Classic 导出 RAW 照片的速度接近 darktable 的两倍。**RawTherapee 用时更长，LightCraft 最慢。\n\n打开新文件夹时，darktable 和 RawTherapee 几乎是瞬间完成，darktable 提亮一批照片最快。"
+      "h": "2531692edb95",
+      "t": "在我们的测试中，**Lightroom Classic 导出 RAW 照片的速度接近 darktable 的两倍。**RawTherapee 用时更长，LightCraft 最慢。\n\n打开新文件夹时，RawTherapee 几乎是瞬间完成，darktable 不到一秒。darktable 提亮一批照片也是最快的。"
     },
     "orig:lightroom:perf.scope": {
-      "h": "fc6d92ee8954",
-      "t": "20 张 RAW 照片的三项任务中位耗时 · 每项五轮 · 2026 年 12 月 24 日至 26 日"
+      "h": "5ea8518600b9",
+      "t": "20 张 RAW 照片的三项任务中位用时 · 每项进行五轮 · 2026 年 12 月 31 日"
     },
     "orig:lightroom:perf.method": {
-      "h": "510647f24cd1",
-      "t": "我们于 2026 年 12 月 25 日在三台同型号 Mac mini（M4，10 核，16 GB 内存，macOS 26.6.2）上计时测试了 darktable 5.8.0 和 Lightroom Classic 16.1，并于 2026 年 12 月 24 日测试了 RawTherapee 5.13。我们计时的是自制的 Agent-Native 网页版 LightCraft 0.23.0（发布于 Agent-Native Desktop 0.2.2233），其中包含我们修复大型 RAW 导出崩溃问题的补丁；LightCraft 官方版本不含此修复。我们于 2026 年 12 月 26 日在第四台同型号 Mac mini 上，通过 Google Chrome 159.0.8154.113 运行该版本。在四台 Mac 上进行的标准速度检查中，处理器速度差异不超过 0.6%（单核 0.05%，多核 0.59%），磁盘写入差异不超过 8.0%，均在我们的处理器 5%、磁盘 25% 限值内。RawTherapee 使用了计时器的较早构建版本进行测试，规则相同。每个应用都使用同一组 20 张 RAW 照片，来自 Canon、Sony、Nikon 和 Fujifilm 相机。结果取中间值。四个应用都对每项任务进行了五次测试。JPEG 以质量 90、sRGB 格式保存。画面停止变化或最后一个文件完成时，计时停止。每项任务允许每个应用有十分之一秒的余量，不扣分。另一位检查者在看不到耗时的情况下检查了图片。"
+      "h": "96391bf64714",
+      "t": "我们于 2026 年 12 月 31 日在一台配备 M4 芯片、16 GB 内存和 1920 × 1080 屏幕的 Mac mini 上运行了 darktable 5.8.0、Lightroom Classic 16.1、RawTherapee 5.13 和 LightCraft 0.23.0。LightCraft 在 Google Chrome 159 中以我们自己构建的 Agent-Native 网页版（发布于 Agent-Native Desktop 0.2.2731）运行，其中包含我们针对大型 RAW 导出崩溃问题的补丁；LightCraft 自己发布的版本不含此修复。每款应用都处理了同样的 20 张 RAW 照片，分别来自 Canon、Sony、Nikon 和 Fujifilm 相机；最小的一张为 11.7 百万像素。各应用按轮换顺序交替测试五轮，取中间用时。JPEG 以质量 90、sRGB 格式保存。当画面停止变化或最后一个文件完成时，计时停止。会自动关闭的提示不计入时间。每款应用每项任务有 0.1 秒的宽限时间，不扣分。"
     },
     "orig:lightroom:perf.limits": {
       "h": "f98effd1bce4",
@@ -601,8 +601,8 @@
       "t": "在 Mac 上，LightCraft 应用了我们制作的两份预设（一份 XMP、一份 .lrtemplate）中的曝光和对比度设置。需要单独 Adobe 颜色配置文件的预设可能呈现不同效果或看不出变化。"
     },
     "rev:lightcraft:note:export-photo": {
-      "h": "ebdc61180caa",
-      "t": "两个应用都能调整 JPEG 大小和质量。在一台配备 16 GB 内存的 Mac 上，LightCraft 以原尺寸导出了一张 6100 万像素的索尼 RAW 照片。混合批次中的七张照片都能从 ZIP 文件中以原尺寸打开。"
+      "h": "f2c43dfe040c",
+      "t": "两个应用都能调整 JPEG 大小和质量。这里安装的 LightCraft 以全尺寸导出了我们最大的 Sony RAW 照片和一个混合批次。LightCraft 自己的网页应用在我们试的最大的文件上会崩溃。"
     },
     "rev:lightcraft:note:ratings-and-flags": {
       "h": "79a58c93c374",
@@ -621,8 +621,8 @@
       "t": "Adobe Lightroom 和 LightCraft 都可以根据评分或相机等规则，自动为您整理相册。"
     },
     "rev:lightcraft:note:find-by-date-or-keyword": {
-      "h": "d73fbd52acda",
-      "t": "LightCraft 按日期对照片进行了分组。我们添加了一个关键词并按其筛选，从 27 张照片中找到了唯一匹配的那一张。Lightroom 还可以按相机型号筛选。"
+      "h": "c9c09c281877",
+      "t": "LightCraft 按日期对照片分组，你可以用已添加的任意关键词筛选。Lightroom 还能按相机型号筛选。"
     },
     "rev:lightcraft:note:clean-up-noise": {
       "h": "15533cb37ec6",
@@ -833,12 +833,12 @@
       "t": "Canon RAW，相同滑杆"
     },
     "rev:lightcraft:story:develop-and-export.b[4].t[0]": {
-      "h": "7cd73cc0c1b1",
-      "t": "**在一台配备 16 GB 内存的 Mac 上，LightCraft 以原尺寸导出了一张 6100 万像素的索尼 RAW 照片。**重新打开 JPEG 后，尺寸为 9504 × 6336 像素。"
+      "h": "189bb25ec2a8",
+      "t": "**截止日期前先试你最大的 RAW 文件。**LightCraft 自己的网页应用在我们试的每张 45 兆像素或以上的照片上都会崩溃。这里安装的版本有修复。"
     },
     "rev:lightcraft:story:develop-and-export.b[5].t[0]": {
-      "h": "021f017f18d7",
-      "t": "混合批次中的七张照片都能从 ZIP 文件中以原尺寸打开。"
+      "h": "bd33cc03771e",
+      "t": "在那里，一张 61 MP 的 Sony 照片和一个混合批次都以全尺寸导出。"
     },
     "rev:lightcraft:story:develop-and-export.b[3].img[0].detail": {
       "h": "cedbb1899378",
@@ -857,8 +857,8 @@
       "t": "分享前，打开导出的 JPEG，检查图片尺寸和颜色。"
     },
     "rev:lightcraft:story:develop-and-export.b[7].t[0]": {
-      "h": "bd09e723f729",
-      "t": "通过“文件 → 备份图库”保存了一个包含原始照片及其曝光设置的 ZIP 文件。请在浏览器之外保留一份副本，以防浏览器存储被清除。"
+      "h": "cede6de7b1d6",
+      "t": "清除浏览器存储前先**备份你的网页图库**。选择“文件 → 备份图库”，把 ZIP 保存到浏览器之外。我们的 ZIP 包含了原始照片及其曝光设置。"
     },
     "rev:lightcraft:story:develop-and-export.b[8].img[0].alt": {
       "h": "02b1c366b7a9",
@@ -873,8 +873,8 @@
       "t": "LightCraft 可以根据 GPS 轨迹添加位置吗？"
     },
     "rev:lightcraft:qa[6][1]": {
-      "h": "211fd3b82c06",
-      "t": "在 LightCraft 中，选择 Photo → Metadata → Auto-Tag from Tracklog 并打开一个 GPX 文件。将时区设置为与相机一致，然后选择 Add Locations。选择 UTC 后，LightCraft 报告已根据一条轨迹为我们的这一张照片添加了位置标签。"
+      "h": "b3eb7ac994a5",
+      "t": "在 LightCraft 中，选择 Photo → Metadata → Auto-Tag from Tracklog 并打开一个 GPX 文件。把时区设为与你的相机一致，然后选择 Add Locations。选择 UTC 后，LightCraft 说已添加位置。我们没有检查导出照片中的坐标。"
     },
     "rev:lightcraft:qa[6][2]": {
       "h": "9cd6db540c83",

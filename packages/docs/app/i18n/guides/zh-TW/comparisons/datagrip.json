@@ -193,8 +193,8 @@
       "t": "**免費比對只到結構為止。**Community 可以列出結構描述之間的差異。比較兩張完整表格的列內容需要 Enterprise 或 Ultimate。"
     },
     "alt:datagrip:app:dbeaver.rev.bad[2]": {
-      "h": "dc95d02470b8",
-      "t": "**重新命名不會更新已儲存的 SQL。** DataGrip 會在重新命名前列出使用該欄位的查詢。在我們的 SQLite 測試中，DBeaver 26.3.1 沒有顯示這樣的清單。"
+      "h": "500a77f0928f",
+      "t": "**重新命名不會更新已儲存的 SQL。** DataGrip 會在重新命名前列出使用該欄位的查詢。DBeaver 在 SQLite 上沒有顯示這樣的清單，因此重新命名欄位前請先搜尋已儲存的查詢。"
     },
     "alt:datagrip:app:dbeaver.rev.q[0].text": {
       "h": "2175fe278c1e",
@@ -429,8 +429,8 @@
       "t": "**匯入 DataGrip 專案資料夾**，再重新輸入密碼並重新設定 SSH 通道。產生符合綱要的指令碼或比較完整資料表需要 Enterprise 或 Ultimate。"
     },
     "alt:datagrip:compat.table.row[2].c[0]": {
-      "h": "f02a9ee342da",
-      "t": "可開啟 SQL 檔案；不能匯入連線"
+      "h": "d3db9c540089",
+      "t": "可開啟 SQL 檔案，無法匯入連線"
     },
     "alt:datagrip:compat.table.row[2].c[1]": {
       "h": "8f19e9cb65d3",
@@ -697,8 +697,8 @@
       "t": "如果您工作時會使用多種資料庫，並想找一款免費應用程式，可以改用 DBeaver。\n\nDbGate Community 也可免費用於工作，並支援 MongoDB。\n\n如果您一天大多數時間都在撰寫複雜的 SQL，建議繼續使用 DataGrip。**免費應用程式無法同時提供它的程式碼補全、安全重新命名和比較功能。**\n\nDataGrip 會顯示重新命名會影響哪些查詢，並產生腳本，讓兩個結構描述保持一致。付費工作需要訂閱，但個人專案可免費使用。"
     },
     "cmp:datagrip:method": {
-      "h": "a58df6eb1851",
-      "t": "需要另行付費版本的功能不計分。DBeaver Community 在資料比對項目獲得半分，因為 Compare results 模組只會檢查兩個已開啟結果中已載入的資料列。"
+      "h": "75297c3afee4",
+      "t": "需要另行付費版本的功能不計分。DBeaver Community 在資料比對項目獲得半分，因為 Compare results 模組只會檢查兩個已開啟結果中已載入的資料列。我們在「應用程式與模組」中收錄了 DBeaver，並為它製作自己的模組。"
     },
     "cmp:datagrip:row:browse-tables.note": {
       "h": "1d9351da7011",
@@ -733,8 +733,8 @@
       "t": "DataGrip 和 DBeaver 都能匯出表格或查詢結果。DbGate 也匯出 CSV 和 JSON。"
     },
     "cmp:datagrip:row:safe-rename.note": {
-      "h": "e869ec24fbee",
-      "t": "DataGrip 會更新使用舊名稱的地方，並先給你看清單。DBeaver 沒有跨一份已存腳本重新命名別名的方法；那仍是公開請求。DbGate 可以重新命名欄位，但我們沒有找到更新使用舊名稱的已存查詢的方法。"
+      "h": "176f0b3c1671",
+      "t": "DataGrip 會更新使用舊名稱的地方，並先給你看清單。DBeaver 沒有跨一份已存腳本重新命名別名的方法，那仍是公開請求。DbGate 可以重新命名欄位，但我們沒有找到更新使用舊名稱的已存查詢的方法。"
     },
     "cmp:datagrip:row:join-completion.note": {
       "h": "0f36ab16e589",

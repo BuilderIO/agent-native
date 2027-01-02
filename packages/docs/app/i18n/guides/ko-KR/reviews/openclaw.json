@@ -37,7 +37,7 @@
       "t": "기능: OpenClaw가 Manus를 대체할 수 있을까요?"
     },
     "rev:openclaw:tradeoff": {
-      "h": "452d5b0d9957",
+      "h": "d5ed45b0f211",
       "t": "**여기서 설치하는 버전에서는 일정 관리와 채팅 앱이 꺼져 있습니다. OpenClaw 자체 다운로드에는 두 기능이 모두 포함되어 있습니다.** Manus 가이드에는 앱에서 슬라이드와 웹사이트를 편집하는 방법이 나와 있지만, OpenClaw 가이드에는 이와 비슷한 편집기가 없습니다."
     },
     "rev:openclaw:takeaway": {
@@ -137,7 +137,7 @@
       "t": "수동 다운로드"
     },
     "rev:openclaw:compat.table.row[0].c[1]": {
-      "h": "e04bc0017823",
+      "h": "1a081211d455",
       "t": "Manus에서 파일을 다운로드해 OpenClaw 작업 폴더에 넣으세요. 완성된 보고서에는 그 보고서를 만든 작업이 포함되지 않습니다."
     },
     "rev:openclaw:compat.table.row[1].c[0]": {
@@ -153,7 +153,7 @@
       "t": "다시 설정해야 함"
     },
     "rev:openclaw:compat.table.row[2].c[1]": {
-      "h": "0aa5fa2dbb79",
+      "h": "8e8ef81fdaa9",
       "t": "**계정을 다시 연결하고 예약 작업을 다시 설정해야 합니다.** Agent-Native 버전에서는 예약 작업과 채팅 앱이 꺼져 있습니다."
     },
     "rev:openclaw:story:research.heading": {
@@ -165,8 +165,8 @@
       "t": "**OpenClaw은 두 여행을 비교한 뒤에도 요금을 계속 지켜볼 수 있습니다.** 문서에는 Victoria와 Vancouver의 비용 비교에 이어 가격이 떨어졌을 때 알림을 받는 예시가 나옵니다."
     },
     "rev:openclaw:story:research.b[1].t[0]": {
-      "h": "56a8fd8ab9f3",
-      "t": "Manus에는 화면에서 슬라이드와 웹사이트를 편집하는 도구가 포함되어 있습니다. OpenClaw에는 이에 해당하는 시각적 편집기가 없는 것으로 확인했습니다."
+      "h": "a8cab8509b48",
+      "t": "Manus에는 화면에서 슬라이드와 웹사이트를 편집하는 도구가 포함되어 있지만, OpenClaw에는 이에 해당하는 시각적 편집기가 없는 것으로 확인했습니다."
     },
     "rev:openclaw:story:research.b[2].img[0].alt": {
       "h": "90cd7585fb80",
@@ -465,8 +465,8 @@
       "t": "모델을 사용할 때는 속도와 비용 사이에서 큰 차이가 난다는 사용자 의견이 있습니다. 적절한 설정이 없는 노트북에서는 로컬 모델이 느리게 느껴질 수 있고, 성능이 뛰어난 호스팅 모델은 짧은 프롬프트에도 토큰을 빠르게 소모할 수 있습니다."
     },
     "rev:openclaw:story:browser-and-models.b[2].t[0]": {
-      "h": "bccb540b1612",
-      "t": "Agent-Native 버전은 토큰 인증을 사용하고 게이트웨이를 로컬 루프백에 유지합니다. 기존 OpenClaw 설정을 건드리지 않고 자체 폴더에 상태를 저장하며, 일정, 채팅 채널, 후크, Tailscale 및 자동 업데이트를 사용 중지합니다."
+      "h": "c36202d1d8d7",
+      "t": "Agent-Native 버전은 본인 컴퓨터에서의 연결만 허용하며, 기존 OpenClaw 설정을 건드리지 않고 자체 설정 폴더를 유지하고, 일정, 채팅 앱, 후크, Tailscale, 자동 업데이트를 끕니다."
     },
     "rev:openclaw:story:browser-and-models.credit[0]": {
       "h": "949b2bad4e06",
@@ -677,16 +677,20 @@
       "t": "Manus는 데스크톱 메시지 상자에서 더 빠르게 텍스트를 입력했습니다. OpenClaw는 화면을 더 빠르게 전환했습니다. 두 어시스턴트 중 어느 쪽이 더 빠르게 답변하는지는 측정하지 않았습니다."
     },
     "rev:openclaw:story:skills.clip.alt": {
-      "h": "42cbd0053570",
-      "t": "가상의 데모 워크스페이스에서 cat이 demo-notes SKILL.md 파일을 표시하고 openclaw skills info demo-notes가 아무것도 실행하지 않고 스킬을 로컬에서 인식하며, clear를 하면 깨끗한 프롬프트로 돌아가는 Linux 터미널"
+      "h": "dc225d90d49a",
+      "t": "가상의 데모 워크스페이스에서 cat이 demo-notes SKILL.md 파일을 표시하고 openclaw skills info demo-notes가 아무것도 실행하지 않고 스킬을 로컬에서 인식하는 Linux 터미널."
     },
     "rev:openclaw:story:browser-and-models.b[3].img[0].alt": {
-      "h": "e04bb99c27b0",
-      "t": "격리된 로컬 프로필의 OpenClaw Settings Models 페이지에 OpenAI, Anthropic, Google, Copilot을 포함한 연결되지 않은 호스팅 제공업체 15개가 Ollama와 llmman을 위한 로컬 Pull a Model 섹션 위에 표시되며 연결된 계정이나 전송된 프롬프트는 없습니다"
+      "h": "d1cb46ba7925",
+      "t": "OpenAI, Anthropic, Google, Copilot 같은 호스팅 제공업체가 Ollama와 llmman용 로컬 Pull a Model 섹션 위에 나열된 OpenClaw의 Models 설정 페이지"
     },
     "rev:openclaw:story:browser-and-models.b[3].img[0].detail": {
       "h": "f873c1e1b69c",
       "t": "모델 설정"
+    },
+    "orig:manus:perf.scope": {
+      "h": "bec2f0036a3f",
+      "t": "한 대의 Mac에서 작업당 중간 시간 · 타이핑과 삭제 5라운드, 전환 3라운드 · 2026년 12월 27일"
     }
   }
 }

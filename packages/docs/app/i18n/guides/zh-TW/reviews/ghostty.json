@@ -9,8 +9,8 @@
       "t": "檢查日期：2026 年 12 月 · Ghostty 1.4.0 · Mac 和 Linux"
     },
     "rev:ghostty:intro": {
-      "h": "5470035104bf",
-      "t": "Ghostty 是一款免費終端機，開啟後會直接進入命令列。你可以將視窗分割成窗格，無需帳號即可開始工作。"
+      "h": "dd0305a9e0a5",
+      "t": "Ghostty 是一款免費終端機，開啟後直接進入你的 shell，沒有帳號也沒有內建 AI，**捨棄 Warp 的指令輔助工具，換取一個純粹的視窗。**"
     },
     "rev:ghostty:choice": {
       "h": "3b70a85d663a",
@@ -69,8 +69,8 @@
       "t": "**它可以滑出來覆蓋在其他應用程式上。**設定快捷鍵後，Ghostty 就會出現，讓你快速輸入指令，接著再隱藏起來。Mac 和部分 Linux 桌面環境都能使用，但 GNOME 或 X11 不行。\n\nWarp 也有這項功能。"
     },
     "rev:ghostty:v.bad[0]": {
-      "h": "73c07cd3c2a0",
-      "t": "**指令得靠你自己處理。**Ghostty 不會在你輸入時建議指令；fish 等 shell 可以。若沒有費工安裝的 Mac 模組，它就無法根據描述撰寫指令。\n\nWarp 兩者都能做到，也能讓你像編輯段落一樣編輯長指令。"
+      "h": "7ac0c64bc73a",
+      "t": "**指令得靠你自己處理。** Ghostty 不會在你輸入時建議指令，fish 等 shell 可以。若沒有費工安裝的 Mac 模組，它就無法根據描述撰寫指令。\n\nWarp 兩者都能做到，也能讓你像編輯段落一樣編輯長指令。"
     },
     "rev:ghostty:v.bad[1]": {
       "h": "0288e9431fd2",
@@ -85,8 +85,8 @@
       "t": "Ghostty 在已變更檔案與 git status 旁顯示 Git log。"
     },
     "rev:ghostty:perf": {
-      "h": "be55ce466205",
-      "t": "**Ghostty 處理大量輸出的速度遠快於 Warp**，包括有顏色的輸出與日文文字。"
+      "h": "77c124c0f848",
+      "t": "**Ghostty 處理數 GB 等級輸出的速度遠快於 Warp**，包括有顏色的記錄與日文文字。這些是針對龐大文字串流的壓力測試，並非日常輸入或簡短指令的輸出。"
     },
     "rev:ghostty:method[0][0]": {
       "h": "ffa316e2a66c",
@@ -509,8 +509,8 @@
       "t": "在 Ghostty 中，使用 Fish 4.1 或更新版本，以及 Nushell 0.111 或更新版本時，按一下就能移動游標。在其他 shell 中則取決於 Ghostty 的 shell 整合功能。"
     },
     "rev:ghostty:note:suggestions": {
-      "h": "ec60338f9841",
-      "t": "Warp 會在您輸入時建議並補全指令。Ghostty 本身不提供這項功能；在任一終端機中，Fish 等 shell 都可以建議指令。"
+      "h": "2cc2ed47b725",
+      "t": "Warp 會在您輸入時建議並補全指令。Ghostty 本身不提供這項功能。在任一終端機中，Fish 等 shell 都可以建議指令。"
     },
     "rev:ghostty:note:command-blocks": {
       "h": "d0d8cc767242",
@@ -601,8 +601,8 @@
       "t": "Warp 可以將單一指令及其結果放到網頁上。如果您經常分享輸出內容，這樣更快；但任何拿到連結的人都能閱讀，請先確認內容。"
     },
     "rev:ghostty:story:one-result.b[1].img[0].alt": {
-      "t": "Ghostty 1.4.0 終端機在 fieldnotes 提示符下顯示三條合成命令，僅第二條命令的三行輸出在 Command 三擊後反白，命令列、提示符和相鄰輸出未被選取",
-      "h": "8677792ab28b"
+      "h": "67213057ec20",
+      "t": "Ghostty 在 Command 三擊後僅反白顯示單一指令的三行輸出，提示符與相鄰輸出未被選取"
     },
     "rev:ghostty:slides[0].alt": {
       "h": "2cca66c00fca",

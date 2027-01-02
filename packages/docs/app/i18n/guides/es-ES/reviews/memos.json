@@ -141,8 +141,8 @@
       "t": "No las abre"
     },
     "rev:memos:compat.table.row[0].c[1]": {
-      "h": "a60323480796",
-      "t": "**Pegue el texto nota por nota.** El importador espera un archivo ZIP de Memos, así que rechazó los diez archivos Markdown de Apple Notes en Linux."
+      "h": "df47bc00da08",
+      "t": "**Pegue el texto nota por nota.** El importador espera un archivo ZIP de Memos y rechazó todos los archivos Markdown exportados de Apple Notes que probamos."
     },
     "rev:memos:compat.table.row[1].c[0]": {
       "h": "ead77453ad19",
@@ -269,8 +269,8 @@
       "t": "¿Memos puede escanear papel o tomar notas a mano?"
     },
     "rev:memos:qa[4][1]": {
-      "h": "4170c2d11da7",
-      "t": "**Para escanear y escribir a mano directamente en una nota, usa Apple Notes.** En la aplicación web de Memos, pudimos volver a abrir tanto un boceto como una imagen anotada para editarlos tras iniciar sesión de nuevo."
+      "h": "1735f89c2f9d",
+      "t": "**Para escanear y escribir a mano directamente en una nota, usa Apple Notes.** En la aplicación web, Memos abre un lienzo de dibujo separado y mantiene editables los bocetos y las anotaciones en imágenes cuando vuelves."
     },
     "rev:memos:qa[4][2]": {
       "h": "cb356457f310",
@@ -289,8 +289,8 @@
       "t": "La persona que administra un servidor de Memos puede leer las notas privadas que contiene."
     },
     "rev:memos:note:handwriting": {
-      "h": "adfa4bcb207b",
-      "t": "Memos abre un lienzo separado. Nuestro boceto y las marcas que añadimos a una imagen seguían allí tras volver a iniciar sesión."
+      "h": "bee7fe44332a",
+      "t": "Memos abre un lienzo de dibujo separado y mantiene editables los bocetos y las anotaciones en imágenes cuando vuelves."
     },
     "rev:memos:note:import-folder": {
       "h": "5756fdf9e208",
@@ -529,8 +529,8 @@
       "t": "GitHub, 2026"
     },
     "rev:memos:story:share-a-list.b[1].img[0].alt": {
-      "h": "bd7d73fe481c",
-      "t": "Memos mostrando un cuadro de diálogo Share this memo sobre una lista de verificación ficticia Weekend camping pack list, con opciones de vencimiento Never, 1 day, 7 days y 30 days y un botón Create new link"
+      "h": "44732397120a",
+      "t": "Memos mostrando un cuadro de diálogo Share this memo sobre una lista de verificación Weekend camping pack list, con opciones de vencimiento Never, 1 day, 7 days y 30 days y un botón Create new link"
     },
     "rev:memos:story:share-a-list.b[2].t[0]": {
       "h": "ca8922e6de56",

@@ -246,6 +246,82 @@ describe("classifyErrorNoise — browser", () => {
     ).toBeNull();
   });
 
+  it("drops the minified Vector visitor ID fetch without dropping other errors", () => {
+    const stack = [
+      "@https://slides.agent-native.com/assets/m-mIBxH8yx.js:9:254",
+      "@https://cdn.vector.co/pixel.js:2:36394",
+      "@https://cdn.vector.co/pixel.js:2:33619",
+      "@https://cdn.vector.co/pixel.js:2:34452",
+      "s@https://cdn.vector.co/pixel.js:2:35319",
+      "a@https://cdn.vector.co/pixel.js:2:36819",
+      "@https://cdn.vector.co/pixel.js:2:36878",
+      "Promise@[native code]",
+      "o@https://cdn.vector.co/pixel.js:2:36770",
+      "@https://cdn.vector.co/pixel.js:2:36916",
+      "value@https://cdn.vector.co/pixel.js:2:37048",
+      "@https://cdn.vector.co/pixel.js:2:15613",
+      "@https://cdn.vector.co/pixel.js:2:8457",
+      "@https://cdn.vector.co/pixel.js:2:9290",
+      "d@https://cdn.vector.co/pixel.js:2:9463",
+      "a@https://cdn.vector.co/pixel.js:2:9666",
+      "@https://cdn.vector.co/pixel.js:2:9725",
+      "Promise@[native code]",
+      "@https://cdn.vector.co/pixel.js:2:9617",
+      "@https://cdn.vector.co/pixel.js:2:19645",
+      "@https://cdn.vector.co/pixel.js:2:235133",
+      "@https://cdn.vector.co/pixel.js:2:227685",
+      "@https://cdn.vector.co/pixel.js:2:228518",
+      "g@https://cdn.vector.co/pixel.js:2:229385",
+      "a@https://cdn.vector.co/pixel.js:2:229588",
+    ].join("\n");
+    const minifiedEvent = {
+      value: "Load failed (api.vector.co)",
+      firstPartyHosts: ["slides.agent-native.com"],
+      pageUrl: "https://slides.agent-native.com/settings/*",
+      stack,
+    };
+
+    expect(reason(browser(minifiedEvent))).toBe("third-party-origin");
+    expect(
+      reason(
+        browser({
+          ...minifiedEvent,
+          value: "Cannot read properties of undefined",
+        }),
+      ),
+    ).toBeNull();
+    expect(
+      reason(
+        browser({
+          ...minifiedEvent,
+          stack: stack.replace(
+            "@https://cdn.vector.co/pixel.js:2:19645",
+            "@https://cdn.vector.co/pixel.js:2:19646",
+          ),
+        }),
+      ),
+    ).toBeNull();
+    expect(
+      reason(
+        browser({
+          ...minifiedEvent,
+          stack: stack.replace(
+            "@https://cdn.vector.co/pixel.js:2:19645",
+            "@https://cdn.vector.co/pixel.js:2:196450",
+          ),
+        }),
+      ),
+    ).toBeNull();
+    expect(
+      reason(
+        browser({
+          ...minifiedEvent,
+          value: "Load failed (api.vector.co.evil.com)",
+        }),
+      ),
+    ).toBeNull();
+  });
+
   it("attributes a vendor fetch failure to the vendor, not to our fetch wrapper", () => {
     expect(
       reason(

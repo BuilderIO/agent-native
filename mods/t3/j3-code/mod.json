@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "j3-code",
+  "app": "t3",
+  "title": "J3 Code",
+  "description": "Start with one line per chat, a tinted desktop workspace and a shorter composer. Type / to see available skills first. Use the archive button beside Settled to review the number of loaded chats and confirm before archiving. Custom row layouts take precedence. Includes Workspace Panel and Image Switcher.",
+  "summary": "Fit more chats in the sidebar, group workspace details and jump between images.",
+  "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "video": "assets/demo.mp4",
+  "screenshots": ["assets/preview-1.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Fit more chats in the sidebar, group workspace details and jump between images.",
+    "checks": [
+      {
+        "file": "apps/web/src/components/sidebar/sidebarRowLayout.ts",
+        "includes": "j3Defaults"
+      },
+      {
+        "file": "apps/web/src/components/chat/threadDetailsSections.logic.ts",
+        "includes": "groupThreadDetailsSections"
+      },
+      {
+        "file": "apps/web/src/components/chat/ExpandedImageDialog.tsx",
+        "includes": "navigateImage(position - index)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,297 @@
+diff --git a/crates/gpu/src/adv3d.rs b/crates/gpu/src/adv3d.rs
+index 6c9e8b6a..341cc921 100644
+--- a/crates/gpu/src/adv3d.rs
++++ b/crates/gpu/src/adv3d.rs
+@@ -554,6 +554,8 @@ pub(crate) fn render(g: &GpuContext, s: &Scene) -> Option<Target> {
+                     let (color, zout) = raster_into(&mut e, s)?;
+                     e.read_texture_async(&color, s.width, s.height, 8, d.start(kc, s.width, s.height, [0.0; 2], 1.0));
+                     e.read_texture_async(&zout, s.width, s.height, 4, d.start(kz, s.width, s.height, [0.0; 2], 1.0));
++                    color.destroy();
++                    zout.destroy();
+                     d.miss();
+                     return Some(empty_target(s.width, s.height));
+                 }
+diff --git a/crates/gpu/src/context.rs b/crates/gpu/src/context.rs
+index 20333b88..54081935 100644
+--- a/crates/gpu/src/context.rs
++++ b/crates/gpu/src/context.rs
+@@ -393,6 +393,7 @@ impl Pool {
+         let b = tex_bytes(&t);
+         let budget = self.budget();
+         if b > budget {
++            t.destroy();
+             return;
+         }
+         let mut evicted = 0;
+@@ -410,6 +411,7 @@ impl Pool {
+             let Some(q) = self.free.get_mut(&oldest) else { break };
+             if let Some((old, _)) = q.pop_front() {
+                 self.bytes -= tex_bytes(&old);
++                old.destroy();
+                 evicted += ob;
+                 self.evicted += 1;
+             }
+@@ -430,6 +432,7 @@ impl Pool {
+             }
+         }
+         if self.bytes + b > budget {
++            t.destroy();
+             return;
+         }
+         self.bytes += b;
+@@ -507,6 +510,7 @@ impl Pool {
+ 
+     fn release_owned(&mut self, t: wgpu::Texture, owner: u64, generation: u64) {
+         if generation != self.generation {
++            t.destroy();
+             return;
+         }
+         if let Some(m) = self.owned.get_mut(&owner) {
+@@ -613,6 +617,11 @@ impl Pool {
+     }
+ 
+     fn clear(&mut self) {
++        for q in self.free.values_mut() {
++            for (t, _) in q.drain(..) {
++                t.destroy();
++            }
++        }
+         self.free.clear();
+         self.bytes = 0;
+     }
+@@ -622,8 +631,15 @@ impl Pool {
+     /// encoders' bookkeeping stays, so reuse remains ordered.
+     fn discard(&mut self) {
+         self.clear();
+-        self.released.clear();
++        for (t, _) in self.released.drain(..) {
++            t.destroy();
++        }
+         for kept in self.owned.values_mut() {
++            for v in kept.values_mut() {
++                for t in v.drain(..) {
++                    t.destroy();
++                }
++            }
+             kept.clear();
+         }
+         self.generation = self.generation.wrapping_add(1);
+@@ -1208,11 +1224,13 @@ impl GpuContext {
+         let ticket = match self.readbacks.start(done) {
+             Ok(t) => t,
+             Err(e) => {
++                buffer.destroy();
+                 log::error!("gpu: {e}");
+                 return;
+             }
+         };
+         if !ticket.active() {
++            buffer.destroy();
+             return;
+         }
+         let mapping = Arc::new(crate::readback::Mapping::new());
+@@ -1221,19 +1239,23 @@ impl GpuContext {
+         buffer.map_async(wgpu::MapMode::Read, .., move |r| {
+             if let Err(e) = r {
+                 callback_mapping.failed();
++                b.destroy();
+                 ticket.complete(Err(format!("GPU buffer mapping: {e}")));
+                 return;
+             }
+             if !callback_mapping.mapped() {
++                b.destroy();
+                 return;
+             }
+             if !ticket.active() {
+                 callback_mapping.unmap(|| b.unmap());
++                b.destroy();
+                 return;
+             }
+             let result =
+                 b.get_mapped_range(..).map_err(|e| format!("GPU mapped range: {e}")).and_then(|view| crate::readback::packed(&view, row, stride, height));
+             callback_mapping.unmap(|| b.unmap());
++            b.destroy();
+             ticket.complete(result);
+         });
+     }
+@@ -1916,6 +1938,11 @@ impl GpuContext {
+             p.clear();
+         }
+         if let Ok(mut s) = self.staging.lock() {
++            for v in s.values_mut() {
++                for b in v.drain(..) {
++                    b.destroy();
++                }
++            }
+             s.clear();
+         }
+     }
+@@ -1949,6 +1976,10 @@ pub(crate) struct Enc<'g> {
+     owner: u64,
+     /// `owner` is lent ([`Enc::lent`]) and outlives this `Enc`.
+     lent: bool,
++    /// Temporary buffers (uniforms) destroyed once this encoder's work is submitted or discarded.
++    retire_buffers: Vec<wgpu::Buffer>,
++    /// Per-`Enc` storage buffers (e.g. `image_rows`) destroyed when this `Enc` drops.
++    enc_buffers: Vec<wgpu::Buffer>,
+ }
+ 
+ /// Images bound to a compute kernel's source, optional auxiliary and output slots.
+@@ -1971,13 +2002,19 @@ impl Drop for Enc<'_> {
+                 p.unregister(self.owner);
+             }
+         }
++        for b in self.retire_buffers.drain(..) {
++            b.destroy();
++        }
++        for b in self.enc_buffers.drain(..) {
++            b.destroy();
++        }
+     }
+ }
+ 
+ impl<'g> Enc<'g> {
+     pub fn new(g: &'g GpuContext) -> Enc<'g> {
+         let owner = g.pool.lock().map(|mut p| p.register()).unwrap_or(0);
+-        Enc { g, enc: None, last_submit: None, pending: 0, missing: false, owner, lent: false }
++        Enc { g, enc: None, last_submit: None, pending: 0, missing: false, owner, lent: false, retire_buffers: Vec::new(), enc_buffers: Vec::new() }
+     }
+ 
+     /// An `Enc` for self-contained work (an effect chain): once it is dropped, its working
+@@ -1989,7 +2026,7 @@ impl<'g> Enc<'g> {
+     /// effect's intermediates stayed allocated until the frame ended.
+     pub(crate) fn lent(g: &'g GpuContext) -> Enc<'g> {
+         let owner = g.pool.lock().map(|mut p| p.lend()).unwrap_or(0);
+-        Enc { g, enc: None, last_submit: None, pending: 0, missing: false, owner, lent: true }
++        Enc { g, enc: None, last_submit: None, pending: 0, missing: false, owner, lent: true, retire_buffers: Vec::new(), enc_buffers: Vec::new() }
+     }
+ 
+     /// `img` is used by this `Enc`: if another `Enc` made it, that one must not reuse it at once
+@@ -2130,6 +2167,7 @@ impl<'g> Enc<'g> {
+             }
+             pass.dispatch_workgroups(groups.0.max(1), groups.1.max(1), 1);
+         }
++        self.retire_buffers.push(ub);
+         self.pending += 1;
+         // Keep command buffers (and the transient textures they hold) bounded.
+         if self.pending >= 256 {
+@@ -2191,6 +2229,9 @@ impl<'g> Enc<'g> {
+                 p.close(id);
+             }
+         }
++        for b in self.retire_buffers.drain(..) {
++            b.destroy();
++        }
+         self.pending = 0;
+     }
+ 
+@@ -2305,12 +2346,25 @@ impl<'g> Enc<'g> {
+         if let Ok(mut s) = self.g.staging.lock() {
+             let held: u64 = s.iter().map(|(k, v)| k.saturating_mul(v.len() as u64)).sum();
+             if held.saturating_add(size) > STAGING_BUDGET {
+-                s.retain(|k, _| *k == size);
++                s.retain(|k, v| {
++                    if *k == size {
++                        true
++                    } else {
++                        for b in v.drain(..) {
++                            b.destroy();
++                        }
++                        false
++                    }
++                });
+             }
+             let v = s.entry(size).or_default();
+             if v.len() < 2 && size <= STAGING_BUDGET {
+                 v.push(buf);
++            } else {
++                buf.destroy();
+             }
++        } else {
++            buf.destroy();
+         }
+         Some(out)
+     }
+@@ -2401,6 +2455,7 @@ impl<'g> Enc<'g> {
+             },
+             wgpu::Extent3d { width: img.width, height: img.height, depth_or_array_layers: 1 },
+         );
++        self.enc_buffers.push(buf.clone());
+         (buf, row / 16)
+     }
+ 
+diff --git a/crates/gpu/src/particles.rs b/crates/gpu/src/particles.rs
+index 07435f89..b3fe0452 100644
+--- a/crates/gpu/src/particles.rs
++++ b/crates/gpu/src/particles.rs
+@@ -254,6 +254,9 @@ pub(crate) fn simulate(g: &GpuContext, req: &SimRequest) -> Option<Vec<SimPartic
+     }
+     enc.copy_buffer_to_buffer(&next, 0, &read, 0, size);
+     g.queue.submit([enc.finish()]);
++    births.destroy();
++    producers.destroy();
++    ub.destroy();
+     #[cfg(test)]
+     DISPATCHES.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+     if let (Some(d), Some(k)) = (&deferred, key) {
+@@ -268,6 +271,7 @@ pub(crate) fn simulate(g: &GpuContext, req: &SimRequest) -> Option<Vec<SimPartic
+     }
+     let row = usize::try_from(size).ok()?;
+     let bytes = g.read_buffer(&read, row, row, 1).map_err(|e| log::error!("gpu particle readback: {e}")).ok()?;
++    read.destroy();
+     let parts = parse(&bytes);
+     keep_checkpoint(g, req, n, next, &producer_prefix);
+     Some(parts)
+diff --git a/crates/gpu/src/upload.rs b/crates/gpu/src/upload.rs
+index 9825fb33..e233e017 100644
+--- a/crates/gpu/src/upload.rs
++++ b/crates/gpu/src/upload.rs
+@@ -142,7 +142,9 @@ impl Staging {
+     /// when their mapping completes.
+     pub(crate) fn clear(&self) {
+         let mut s = self.lock();
+-        s.ready.clear();
++        for b in s.ready.drain(..) {
++            b.destroy();
++        }
+         // (buffers still in flight are no longer counted: they drop when their mapping ends)
+         s.total = 0;
+         s.generation = s.generation.wrapping_add(1);
+@@ -155,15 +157,20 @@ impl Staging {
+         let state = Arc::downgrade(&self.state);
+         let buffer = buffer.clone();
+         move |res: Result<(), wgpu::BufferAsyncError>| {
+-            let Some(state) = state.upgrade() else { return };
++            let Some(state) = state.upgrade() else {
++                buffer.destroy();
++                return;
++            };
+             let mut s = state.lock().unwrap_or_else(PoisonError::into_inner);
+             if s.generation != generation {
++                buffer.destroy();
+                 return;
+             }
+             if res.is_ok() {
+                 s.ready.push(buffer);
+             } else {
+                 s.total = s.total.saturating_sub(buffer.size());
++                buffer.destroy();
+             }
+         }
+     }
+@@ -194,6 +201,7 @@ impl Staging {
+                         && let Some(b) = s.ready.pop()
+                     {
+                         s.total = s.total.saturating_sub(b.size());
++                        b.destroy();
+                     }
+                     if s.total.saturating_add(need) <= STAGING_BUDGET {
+                         s.total += need;
+@@ -220,6 +228,7 @@ impl Staging {
+                 if s.generation == generation {
+                     s.total = s.total.saturating_sub(buffer.size());
+                 }
++                buffer.destroy();
+                 return false;
+             };
+             let src: &[u8] = bytemuck::cast_slice(&img.data);

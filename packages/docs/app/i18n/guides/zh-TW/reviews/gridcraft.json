@@ -29,8 +29,8 @@
       "t": "**熟悉 Excel 的使用者會認得功能區、公式列和工作表索引標籤。**檔案會留在您的電腦上，不會使用 Copilot 或 OneDrive。"
     },
     "rev:gridcraft:result": {
-      "h": "2ec70d73683f",
-      "t": "您可能會先注意到，本來應該顯示銷售數字的欄位裡，出現了一整欄的 # 號。"
+      "h": "c514fc2fa56b",
+      "t": "一整欄寫滿 # 號，會讓你以為銷售額不見了。"
     },
     "rev:gridcraft:snag": {
       "h": "ca66aa4a1ac5",
@@ -41,8 +41,8 @@
       "t": "功能"
     },
     "rev:gridcraft:tradeoff": {
-      "h": "57c76fcd27f5",
-      "t": "**GridCraft 提供公式、篩選器、圖表和樞紐分析表，適合自行管理活頁簿。**如果您每週會用 Power Query 更新資料、與同事即時共同編輯，或執行 Excel 巨集，請繼續使用 Excel。"
+      "h": "31c7f82c836c",
+      "t": "**GridCraft 涵蓋公式、篩選器、圖表和樞紐分析表等日常試算表工作。** 若你以 Power Query 更新資料、與同事即時共同編輯，或執行 Excel 巨集，請繼續使用 Excel。"
     },
     "rev:gridcraft:takeaway": {
       "h": "f181357f310e",
@@ -57,16 +57,16 @@
       "t": "GridCraft 於 2026 年 10 月首次推出。"
     },
     "rev:gridcraft:desc": {
-      "h": "c3a6bae4d909",
-      "t": "GridCraft 是免費的開源試算表，版面和 XLSX 檔案都與 Excel 相似。巨集、Power Query 和共用活頁簿則是 Excel 不同之處。"
+      "h": "74e9ad6dede4",
+      "t": "GridCraft 的介面看起來像 Excel，並免費儲存 XLSX 檔案。若涉及巨集、Power Query 與同事即時編輯，我們會繼續使用 Excel。"
     },
     "rev:gridcraft:v.intro": {
-      "h": "9edff0e80f10",
-      "t": "即使布局改變，你在 **GridCraft** 中的修改也可能在回到 Excel 後保留下來。"
+      "h": "98401e4f207c",
+      "t": "自己管理的活頁簿，我們會用 **GridCraft**。把報告傳回 Excel 之前，請先檢查它在那裡的樣子。"
     },
     "rev:gridcraft:v.good[0]": {
-      "h": "9f4811d473e9",
-      "t": "**您可以馬上開始使用。** 工作表標籤、名稱方塊和公式列都在 Excel 熟悉的位置，因此您大多能沿用原本的使用方式。"
+      "h": "6dd71c0792f5",
+      "t": "**版面很熟悉。** 工作表標籤、名稱方塊和公式列，和你在 Excel 裡找到的位置一樣。"
     },
     "rev:gridcraft:v.good[1]": {
       "h": "aeee28f410ba",
@@ -89,8 +89,8 @@
       "t": "**刪除篩選後的資料列可能會讓資料消失。** GridCraft 的開發者表示，隱藏的資料列也會一起刪除。篩選器開啟時，請勿刪除資料列。"
     },
     "rev:gridcraft:v.bad[2]": {
-      "h": "523105374ee9",
-      "t": "**大多數試算表的編輯雖然保留下來，外觀卻改變了。** 一位使用者也表示，即使使用「另存新檔」，仍無法儲存 CSV 檔案。"
+      "h": "a3f29b772f38",
+      "t": "**請在兩個應用程式中都檢查版面。** 我們的活頁簿大多至少在其中一個應用程式裡看起來不同，儘管都保留了我們的編輯。還有一位使用者即使使用「另存新檔」也無法儲存 CSV 檔案。"
     },
     "rev:gridcraft:slides[0].alt": {
       "h": "d3fd1ebdf58a",
@@ -101,8 +101,8 @@
       "t": "**Excel 開啟和儲存大型活頁簿大約快三倍。** 兩者貼上都幾乎瞬間完成。"
     },
     "rev:gridcraft:method[0][0]": {
-      "h": "3731d9f9c021",
-      "t": "我們在 GridCraft 的網頁編輯器中編輯並儲存了 20 份工作簿。20 份全都保留了我們的編輯，11 份在 Excel 中看起來正確，六份在兩個應用程式中都看起來正確。在 Mac 上的另一項檢查中，GridCraft 先把日期當成金額相加之後，我們手動將 180 筆銷售依月份分組。樞紐分析表與 Excel 的總計 $147,567 吻合。在 Excel 中重新開啟時，數字保留了下來，但美元符號遺失了。"
+      "h": "a3d9db276057",
+      "t": "在 GridCraft 的網頁版中，將項目 ID 從 EQ-101 改為 EQ-102 後，XLOOKUP 的價格從 129 變為 179。我們在 GridCraft 網頁編輯器中編輯並儲存了 20 份活頁簿。全部 20 份都保留了我們的編輯，11 份在 Excel 中看起來正確，6 份在兩個應用程式中都正確。在 Mac 上進行的一項獨立檢查中，由於 GridCraft 最初把日期當金額相加，我們手動將 180 筆銷售依月份分組。樞紐分析表的合計與 Excel 的總計 $147,567 一致。在 Excel 中重新開啟時，數字保留下來了，但美元符號消失了。"
     },
     "rev:gridcraft:method[1][0]": {
       "h": "e88c776dff37",
@@ -169,8 +169,8 @@
       "t": "20 份中有 6 份完整保留"
     },
     "rev:gridcraft:compat.table.row[0].c[1]": {
-      "h": "4e3706b5f00a",
-      "t": "**即使版面改變，編輯也可能留存下來。** 20 份全都保留了編輯，但只有 11 份在 Excel 中看起來正確，六份在兩個應用程式中都正確。"
+      "h": "8b99eac85ea5",
+      "t": "**每一份活頁簿都保留了我們的編輯。** 在 Excel 中看起來正確的超過一半，但在兩個應用程式中都正確的不到三分之一。"
     },
     "rev:gridcraft:compat.table.row[1].c[0]": {
       "h": "d2975b6a34a9",
@@ -217,8 +217,8 @@
       "t": "Microsoft Excel 中的相同 XLOOKUP 公式，結果也相同"
     },
     "rev:gridcraft:story:formulas.b[2].t[0]": {
-      "h": "44bbbf93b424",
-      "t": "在網頁版中，將其中一個項目 ID 從 EQ-101 改為 EQ-102，價格就會從 129 更新為 179。打開價格儲存格，就能看到 XLOOKUP 用了哪些欄。"
+      "h": "57356c2f3080",
+      "t": "在網頁版中，修改項目 ID 來查不同的價格。開啟價格儲存格，就能看到 XLOOKUP 使用了哪些欄。"
     },
     "rev:gridcraft:story:formulas.b[4].t[0]": {
       "h": "e3ec406e823c",
@@ -253,20 +253,20 @@
       "t": "會移除其中的巨集。"
     },
     "rev:gridcraft:story:macros.b[2].t[0]": {
-      "h": "8a2afc08bc19",
-      "t": "GridCraft 的命令列工具在六個可編輯的 .xlsm 檔案中保留了巨集程式碼。我們尚未驗證這些巨集在 Excel 中是否還能執行，或桌面應用程式是否會保留它們。"
+      "h": "94b1d3267cf9",
+      "t": "GridCraft 的命令列工具為它能編輯的 .xlsm 檔案保留了巨集程式碼。我們還沒有查證這些巨集在 Excel 中是否還能執行，也沒有查證桌面應用程式是否保留它們。"
     },
     "rev:gridcraft:story:pivottables.heading": {
       "h": "8d883765936d",
       "t": "我能在資料透視表中按月份分組銷售資料嗎？"
     },
     "rev:gridcraft:story:pivottables.b[0].t[0]": {
-      "h": "dad7ca0a8471",
-      "t": "**GridCraft 一開始把我們的日期加起來，就像銷售數字一樣。** 我們得把日期移入按月分組。"
+      "h": "985190212733",
+      "t": "**在 GridCraft 裡請自行依月份分組日期。** 否則，它可能會把日期當成銷售數字加在一起。"
     },
     "rev:gridcraft:story:pivottables.b[1].t[0]": {
-      "h": "8cb8756e42ea",
-      "t": "Excel 自動把日期分了組。兩款 Mac 應用程式隨後都得出相同總計。"
+      "h": "38b09dd7d22a",
+      "t": "Excel 自動將日期分組。我們在 GridCraft 裡分組之後，在 Mac 上的合計一致了。"
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].alt": {
       "h": "84fff51e4b12",
@@ -449,8 +449,8 @@
       "t": "GridCraft 當機時會遺失工作嗎？"
     },
     "rev:gridcraft:qa[4][1]": {
-      "h": "ce06f8c0a58f",
-      "t": "**有一位使用者在 GridCraft 未經提示就關閉時失去了工作成果。** 我們尚未檢查它在當機後會復原什麼。"
+      "h": "75a943ee6cee",
+      "t": "**Agent-Native 安裝的版本會在當機後復原未儲存的變更。** 2026年12月，我們在活頁簿尚未儲存時強制結束應用程式，它帶著「(Recovered)」標示回來了。有密碼的活頁簿不會以這種方式保留，請經常儲存。有一位使用者因 GridCraft 未詢問是否儲存就關閉而遺失了工作成果。"
     },
     "rev:gridcraft:qa[4][2]": {
       "h": "209012f27ef1",
@@ -605,16 +605,16 @@
       "t": "在 Microsoft Excel 中開啟的 Microsoft Project Planner 範本"
     },
     "orig:excel:perf.summary": {
-      "h": "1d1425384330",
-      "t": "**GenOffice Sheets 開啟大型活頁簿的速度遠快於 Excel**，LibreOffice Calc 和 GridCraft 則遠遠落後。\n\nExcel、GridCraft 和 LibreOffice Calc 貼上大型表格花不到半秒，而 GenOffice Sheets 花了將近四秒。儲存最快的是 Excel，GenOffice Sheets 緊追在後。\n\n我們在 12 月 30 日重新測試了全部四款應用程式，Calc 在 12 月 28 日的較慢耗時沒有再出現。\n\n**較早的測試（12 月 22 日）：** Calc 重新計算和篩選活頁簿最快。Calc 和 GridCraft 的 Mac 應用程式排序速度遠快於 Excel。那次五項工作的測試以指令碼操作各 Mac 應用程式，Excel 得 C，GridCraft 得 D，LibreOffice Calc 得 B。這些結果不計入評級。"
+      "h": "d189373d8c59",
+      "t": "**GenOffice Sheets 開啟大型活頁簿的耗時約為 Excel 的一半**，LibreOffice Calc 和 GridCraft 則遠遠落後。\n\nExcel、GridCraft 和 LibreOffice Calc 貼上大型表格花不到半秒，而 GenOffice Sheets 花了約三秒半。儲存最快的是 Excel，GenOffice Sheets 緊追在後。\n\n**篩選不列入評級**，因為 GenOffice Sheets 在畫面上保留了舊的合計。GridCraft 完成這項工作明顯最慢。這是我們看到耗時之後決定的。如果計入這項工作，Excel 的速度評級會從 B 降到 C，GenOffice 會從 D 升到 C，而且 GridCraft 的總評會落後於 GenOffice。\n\n**較早的測試（12 月 22 日）：** Calc 重新計算和篩選活頁簿最快。Calc 和 GridCraft 的 Mac 應用程式排序速度遠快於 Excel。那次五項工作的測試以指令碼操作各 Mac 應用程式，Excel 得 C，GridCraft 得 D，LibreOffice Calc 得 B。這些結果不計入評級。"
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
       "t": "所有四款應用程式都在同一部配備 M4 Max 的 Mac 上執行。"
     },
     "orig:excel:perf.method": {
-      "h": "9957f578b421",
-      "t": "2026 年 12 月 28 日，我們在 Chrome 159 中為 Excel 16.118、LibreOffice Calc 26.8.4.1、GenOffice Sheets 0.15.893 以及 GridCraft 網頁版 0.20.0進行計時。四款應用程式全都在同一部配備 M4 Max、48 GB 記憶體和 macOS 27.2 的 MacBook Pro 上執行。該活頁簿有 120,000 列和約 600,000 個公式。\n\n我們選擇這三項工作是因為所有四款應用程式都能完成它們。較早的測試也涵蓋了重新計算、篩選、排序和 PivotTable，但 GenOffice Sheets 無法重新計算這份活頁簿，並拒絕進行排序或重新整理其 PivotTable。將 B2 從 1 變更為 1.1 後，即使重新計算並儲存，H5 仍停留在 2,471.6，而不是 2,718.76。GenOffice Sheets 表示 120,000 列數量過多而無法排序。\n\n我們使用真實的點擊和按鍵。開啟從按一下「開啟」開始，到儲存格最後一次大幅變更結束。我們從應用程式外部將這些列複製為純文字，貼上從 Command-V 開始。儲存包含等待儲存視窗以及隨後等待完成的檔案。Calc 在貼上時也會顯示匯入視窗，並在儲存時詢問檔案格式。等待這些視窗的時間會計入，但我們回應這些視窗所花的時間則不計入。\n\n我們在每輪中改變應用程式的順序，並採用每項工作的中位數時間。在 Excel、GridCraft 和 Calc 中，貼上時間的差異超過 15%；在 Excel、Calc 和 GenOffice Sheets 中，儲存時間也是如此。我們貼上 10,000 列是因為 GridCraft 網頁版 0.20.0 可能會截斷使用 Command-V 進行的較大貼上。Agent-Native Desktop 0.2.2395 及更新版本已修正此問題。我們計時測試的是其開發者發布的網頁版。Get 安裝的是同一版本的 Agent-Native 自有建置。在另一台 Mac 上，這兩個建置在三項任務中的耗時差距都在 4% 以內。\n\n在我們計時的工作期間，其他程式使用了 Mac 處理器的 19% 至 38%。Excel 開啟檔案時的視窗比其他應用程式大。在另一項單獨檢查中，較小的視窗並未讓它變快。我們檢查了儲存副本中的每個公式數量和每個貼上的儲存格。"
+      "h": "efe63233e444",
+      "t": "2026 年 12 月 30 日，我們在 Chrome 159 中為 Excel 16.118、LibreOffice Calc 26.8.4.1、GenOffice Sheets 0.15.893 以及 GridCraft 網頁版 0.20.0進行計時。四款應用程式全都在同一部配備 M4 Max、48 GB 記憶體和 macOS 27.2 的 MacBook Pro 上執行。該活頁簿有 120,000 列和約 600,000 個公式。\n\n我們對開啟、貼上和儲存評級。我們也對篩選至單一區域進行計時，每款應用程式都顯示相同的 14,911 列。上方的合計應隨之改變。Excel、Calc 和 GridCraft 做到了，GenOffice Sheets 沒有，而在畫面上留下錯誤合計的應用程式並未完成工作。我們在測試前寫下的規則表示這一點不會對 GenOffice Sheets 不利，看到耗時之後我們改變了這項規定。較早的測試也涵蓋了重新計算、排序和 PivotTable，但 GenOffice Sheets 無法重新計算這份活頁簿，並拒絕進行排序或重新整理其 PivotTable。將 B2 從 1 變更為 1.1 後，即使重新計算並儲存，H5 仍停留在 2,471.6，而不是 2,718.76。GenOffice Sheets 表示 120,000 列數量過多而無法排序。\n\n我們使用真實的點擊和按鍵。開啟從按一下「開啟」開始，到儲存格最後一次大幅變更結束。我們從應用程式外部將這些列複製為純文字，貼上從 Command-V 開始。儲存包含等待儲存視窗以及隨後等待完成的檔案。Calc 在貼上時也會顯示匯入視窗，並在儲存時詢問檔案格式。等待這些視窗的時間會計入，但我們回應這些視窗所花的時間則不計入。儲存視窗在停止變化時即視為已出現，預設按鈕變藍除外。以點按開始的計時包含滑鼠按鍵按住的 40 毫秒。篩選從按一下套用篩選器開始，到包含狀態列在內的應用程式視窗停止變化時結束。\n\n我們在每輪中改變應用程式的順序，並採用每項工作的中位數時間。我們貼上 10,000 列是因為 GridCraft 網頁版 0.20.0 可能會截斷使用 Command-V 進行的較大貼上。Agent-Native Desktop 0.2.2395 及更新版本已修正此問題。我們計時測試的是 Get 安裝的網頁版，即 Agent-Native 自有建置的 GridCraft 0.20.0。\n\n在我們計時的工作期間，其他程式使用了 Mac 處理器的 4% 至 24%。Excel 開啟檔案時的視窗比其他應用程式大。在另一項單獨檢查中，較小的視窗並未讓它變快。我們檢查了儲存副本中的每個公式數量和每個貼上的儲存格。"
     },
     "orig:excel:perf.limits": {
       "h": "c3ed9deff432",
@@ -851,6 +851,10 @@
     "rev:gridcraft:story:compare-and-reshape.clip.caption": {
       "h": "fab6d8cfc937",
       "t": "選用的 Unpivot Columns 模組將兩個地區三個月的銷售額轉換為六列。"
+    },
+    "orig:excel:perf.short[6039680b2b2b]": {
+      "h": "ffa0bd744cb3",
+      "t": "篩選（不評級）"
     }
   }
 }

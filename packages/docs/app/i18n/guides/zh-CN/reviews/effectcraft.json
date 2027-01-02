@@ -5,8 +5,8 @@
       "t": "EffectCraft 评测：2027 年免费的 After Effects 替代软件"
     },
     "rev:effectcraft:edition": {
-      "h": "d1f9475c3c70",
-      "t": "2026 年 12 月 · 我们在此处安装的版本（网页版 0.26.0）中测试了项目文件和导出，并通过 0.27.0 Mac 命令行工具测试了更多导出选项"
+      "h": "aad728ff814c",
+      "t": "2026 年 12 月 · 网页编辑器和 Mac 命令行工具"
     },
     "rev:effectcraft:choice": {
       "h": "ed08e203c1cf",
@@ -69,12 +69,12 @@
       "t": "**标题可以保留透明背景。**命令行导出的 ProRes 4444 可以在另一片段之上保持透明，不过我们在此处安装的版本中尚未尝试。"
     },
     "rev:effectcraft:v.bad[0]": {
-      "h": "01490ab5dc52",
-      "t": "**先测试一次短导出。** EffectCraft 在 Mac 上的 Chrome 中导出了一个 12 秒的 1080p MP4。此前三次尝试均失败。"
+      "h": "46ff3eea6364",
+      "t": "**先测试一次短导出。**Mac 上的网页编辑器可能无法导出 MP4。"
     },
     "rev:effectcraft:v.bad[1]": {
-      "h": "a0649cde7dc2",
-      "t": "**你的 After Effects 项目无法干净迁移。**在我们的项目中，重新链接素材和保存要么丢弃了视频图层，要么让颜色条在 After Effects 中留存，且 After Effects 插件和 .ffx 预设无法使用。"
+      "h": "363e6299f6c6",
+      "t": "**你的 After Effects 项目无法干净迁移。**重新链接片段再保存可能损坏视频。After Effects 插件和 .ffx 预设也无法使用。"
     },
     "rev:effectcraft:v.bad[2]": {
       "h": "cbbe80914aef",
@@ -153,8 +153,8 @@
       "t": "EffectCraft 能与 After Effects 交换项目吗？"
     },
     "rev:effectcraft:compat.body": {
-      "h": "6a8df2a0d3f7",
-      "t": "**如果 After Effects 显示彩条，把片段放进和项目相同的文件夹可能有帮助。** 我们试的那个项目就是这样恢复视频的。\n\nArial 标题在 EffectCraft 里看起来可能比在 After Effects 里略宽，但保存的文件保留了 Arial。"
+      "h": "6e17f508dbf6",
+      "t": "**如果 After Effects 显示彩条，把片段放进和项目相同的文件夹可能有帮助。**\n\nArial 标题在 EffectCraft 里看起来可能比在 After Effects 里略宽，但保存的文件保留了 Arial。"
     },
     "rev:effectcraft:compat.evidence": {
       "h": "115f27adba93",
@@ -165,8 +165,8 @@
       "t": "导入内容"
     },
     "rev:effectcraft:compat.table.takeaway": {
-      "h": "672ba400674e",
-      "t": "重新链接缺失片段并保存，导致我们全部 20 个项目的视频损坏；只改标题时不动缺失片段，视频就能保持完好。"
+      "h": "dfe09ac6837b",
+      "t": "修改标题时别重新链接缺失片段，请另存副本。保存前重新链接后，所有项目的视频都出了问题。"
     },
     "rev:effectcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -189,16 +189,16 @@
       "t": "20 项中有 0 项保持完整"
     },
     "rev:effectcraft:compat.table.row[1].c[1]": {
-      "h": "023d1263f8f5",
-      "t": "保存前必须重新选择缺失的片段。**我们 20 个项目中有八个在保存时丢失了视频图层。**"
+      "h": "6bc2aee001da",
+      "t": "**我们 20 个项目中有八个在保存时丢失了视频图层。**"
     },
     "rev:effectcraft:compat.table.row[2].c[0]": {
       "h": "4313794497c3",
       "t": "12 个项目中没有一个显示视频"
     },
     "rev:effectcraft:compat.table.row[2].c[1]": {
-      "h": "aeff5fdca0ec",
-      "t": "在保留视频图层的 12 个项目中，After Effects 显示的是**色条，而不是视频**。"
+      "h": "a1db8f05d85f",
+      "t": "After Effects 显示的是**彩条而不是视频**。"
     },
     "rev:effectcraft:compat.table.row[3].c[0]": {
       "h": "75ec63744b00",
@@ -213,16 +213,16 @@
       "t": "可以把项目发回 After Effects 吗？"
     },
     "rev:effectcraft:story:back-to-after-effects.b[0].t[0]": {
-      "h": "430fc638e5a2",
-      "t": "**如果里面含视频，最好不要这样做。**在我们的项目中，重新连接缺失片段并保存要么丢弃了视频图层，要么让 After Effects 显示颜色条。"
+      "h": "f082a281d5b3",
+      "t": "**如果里面含视频，最好不要这样做。**重新链接缺失片段再保存，可能会丢失视频图层，或在 After Effects 中只看到彩条。"
     },
     "rev:effectcraft:story:back-to-after-effects.b[1].t[0]": {
-      "h": "ca3f97f08ded",
-      "t": "**小幅修改标题会安全得多。** 当我们只修改了一个标题和一个关键帧，且不去动缺失的片段时，After Effects 依然能正常显示所有视频。"
+      "h": "ca8bca9a68a0",
+      "t": "**只改标题？**别动缺失的片段。另存副本，在 After Effects 能找到素材的电脑上打开。"
     },
     "rev:effectcraft:story:back-to-after-effects.b[2].t[0]": {
-      "h": "e957ecb57ac7",
-      "t": "**导出前，EffectCraft 会列出副本将遗漏或更改的内容。** 对这部影片，它列出了 2 个效果和 12 个文本图层。"
+      "h": "fecfc9f59575",
+      "t": "**导出前，EffectCraft 会列出副本将遗漏或更改的内容。**"
     },
     "rev:effectcraft:story:back-to-after-effects.b[3].t[0]": {
       "h": "9f419f3f1b5a",
@@ -345,8 +345,8 @@
       "t": "EffectCraft 能在浏览器中运行吗？"
     },
     "rev:effectcraft:qa[1][1]": {
-      "h": "5c46750ffcb5",
-      "t": "**可以，但建议先试着导出一小段视频。** 我们在 Mac 上用 Chrome 成功导出了 MP4 和 ProRes，不过之前几次导出 MP4 都失败了。"
+      "h": "ac0b91ff1f58",
+      "t": "**可以，但建议先试着导出一小段视频。**在 Mac 上，如果 Chrome 中导出 MP4 失败，可以试试 ProRes。"
     },
     "rev:effectcraft:qa[1][2]": {
       "h": "0b40b9281ccb",
@@ -405,8 +405,8 @@
       "t": "EffectCraft 内置绿幕抠像器。"
     },
     "rev:effectcraft:note:mp4": {
-      "h": "a1d8cc3f2571",
-      "t": "EffectCraft 0.26.0 在 Mac 上的 Chrome 中导出了一个 12 秒的 1080p MP4。此前三次尝试均失败。"
+      "h": "a27aef6f878e",
+      "t": "Mac 上的网页编辑器可能无法导出 MP4。在 Mac 上，可在渲染队列中选择 H.264 并关闭空闲时的帧缓存。"
     },
     "rev:effectcraft:note:mattes": {
       "h": "6509470e55db",
@@ -465,28 +465,28 @@
       "t": "在 EffectCraft 中将虚构的 Harbor Nights 标题图层字号从 72px 放大到 92px。"
     },
     "rev:effectcraft:perf": {
-      "h": "8d60d9824d63",
-      "t": "**After Effects 和 HyperFrames 的渲染速度基本相同。**EffectCraft 网页版渲染同一视频的耗时约为前两者的 11 倍，但打开项目最快。保存单帧图片时，After Effects 和 EffectCraft 都比 HyperFrames 快。"
+      "h": "ca83ad77d984",
+      "t": "**在 12 月 30 日的测试中，渲染同一段片段，旧版本构建的 EffectCraft 网页版耗时约为 After Effects 或 HyperFrames 的十倍。** **重新启动后，它最先完成项目的打开，但 HyperFrames 更早显示出主预览。**After Effects 和 EffectCraft 导出静帧都比 HyperFrames 快。**EffectCraft 的结果和评级只适用于该构建。**"
     },
     "rev:effectcraft:story:back-to-after-effects.b[4].img[0].alt": {
       "h": "183b8faec48e",
       "t": "EffectCraft 列出的 After Effects 工程副本将省略或更改的内容列表"
     },
     "orig:after-effects:perf.summary": {
-      "h": "8d60d9824d63",
-      "t": "**After Effects 和 HyperFrames 的渲染速度基本相同。**EffectCraft 网页版渲染同一视频的耗时约为前两者的 11 倍，但打开项目最快。保存单帧图片时，After Effects 和 EffectCraft 都比 HyperFrames 快。"
+      "h": "ca83ad77d984",
+      "t": "**在 12 月 30 日的测试中，渲染同一段片段，旧版本构建的 EffectCraft 网页版耗时约为 After Effects 或 HyperFrames 的十倍。** **重新启动后，它最先完成项目的打开，但 HyperFrames 更早显示出主预览。**After Effects 和 EffectCraft 导出静帧都比 HyperFrames 快。**EffectCraft 的结果和评级只适用于该构建。**"
     },
     "orig:after-effects:perf.scope": {
-      "h": "f841c80b9a0e",
-      "t": "打开与保存静帧各三轮，渲染五轮 · Mac · 2026 年 12 月 28 日"
+      "h": "c8574618afe6",
+      "t": "打开项目和保存静帧各测五轮，H.264 视频四轮，ProRes 和大项目各三轮 · Mac · 2026年12月30日 · EffectCraft 来自 Desktop 0.2.2425"
     },
     "orig:after-effects:perf.method": {
-      "h": "63ee3e1b5ce5",
-      "t": "在同一台 Mac 上，我们为 2,400 个矩形制作了 12 秒的 1080p、25 帧/秒动画。打开项目的计时截止到首个完整预览画面出现。对于 H.264 视频和 PNG 静帧，导出计时截止到文件写入完成。条形图显示每项任务的中位用时。"
+      "h": "ece1de4283cd",
+      "t": "在同一台 Mac 上，我们让 2,400 个矩形以 1080p、每秒 25 帧做了 12 秒动画。每次测试前都退出并重新启动各个应用。打开操作计时到所有预览画面不再变化为止，导出计时到文件写入完成为止。我们还导出了 ProRes 视频，并打开了一个包含 24,000 个矩形的项目。评级计入两项打开任务和两项视频渲染，但不计静帧，因为所有应用都在一秒内完成保存；按照计时前定下的规则，这使 ProRes 和大项目被纳入，我们在看到用时之后确认沿用该规则。柱状图显示每项任务的中间用时。"
     },
     "orig:after-effects:perf.limits": {
-      "h": "64369a1d07c4",
-      "t": "三项任务开始时，After Effects 27.0.1 和 Chrome 中的 EffectCraft 0.26.0 均已处于打开状态。HyperFrames 0.10.42 从执行命令开始计时，每次导出都会启动浏览器。其默认视频码率为 9.7 Mbps，相比之下，After Effects 为 14.8，EffectCraft 为 15.0。EffectCraft 五次渲染耗时 106 至 143 秒。该场景不含视频素材、文字或特效。不评分：12 月 26 日对 After Effects 和 EffectCraft 网页版的测试。为流畅播放准备全部 300 帧分别用时 9.36 秒和 12.83 秒。以全分辨率显示 8 帧分别用时 1.15 秒和 3.15 秒。它已被加入 HyperFrames 的三应用测试取代。我们没有记录原因。"
+      "h": "43247d152797",
+      "t": "我们在 Chrome 中使用了 After Effects 27.0.1、HyperFrames 0.10.42，以及 EffectCraft 0.26.0。测试用的 EffectCraft 构建随 Agent-Native Desktop 0.2.2425 提供，EffectCraft 的时间和评级只适用于它。之后的 Desktop 版本包含不同的 EffectCraft 构建。我们在另一台 Mac 上将其中一个（来自 Desktop 0.2.2705）与旧构建做了对比。它的视频渲染时间变化较大，需要重新测试全部三款应用。我们尚未进行该测试，因此不给它或之后的任何构建评级。打开 HyperFrames 项目时，它的预览服务器已在运行。它最先显示出该项目的主预览（473 毫秒），但缩略图用时更长。我们没有测量在已运行的应用中重新打开项目的时间。静帧用 HyperFrames 编辑器中的按钮保存，视频则用它的命令渲染，该命令每次导出都会启动一个浏览器。三个应用测量的都是同一帧的第二次导出。HyperFrames 的 H.264 视频在默认画质下为 9.7 Mbps，After Effects 为 14.8，EffectCraft 为 15.0。EffectCraft 的 H.264 渲染在我们 16 GB 的 Mac 上额外占用了超过 15 GB 的磁盘空间，磁盘空间不足时我们两次中止了它。H.264 渲染原计划测五轮。我们中止了 EffectCraft 的第五轮，也没有运行另外两个应用的第五轮，因此任何应用的第五次渲染都不计入。我们检查了 EffectCraft 计入结果的四次 H.264 渲染中最后捕获的 30 帧。其中三次（第二轮到第四轮）在写入视频文件之前，出现了图形设备已丢失的警告。视频的全部 300 帧都完成了解码。我们不知道这是否改变了渲染时间。两次被中止的尝试中也有一次出现了该警告，这两次都不计入。场景不含视频素材、文字或特效。本次测试取代 12 月 28 日的测试；那次测试中 After Effects 和 EffectCraft 一直保持打开，HyperFrames 从命令开始计时。不评级：12 月 26 日对 After Effects 和 EffectCraft 网页版的测试。为流畅播放准备全部 300 帧分别用时 9.36 秒和 12.83 秒。以全分辨率显示 8 帧分别用时 1.15 秒和 3.15 秒。包含 HyperFrames 的三应用测试取代了它。我们没有记录原因。"
     },
     "orig:after-effects:perf.evidence": {
       "h": "807d499e54d6",
@@ -509,12 +509,12 @@
       "t": "GitHub, 2026"
     },
     "rev:effectcraft:story:title-over-video.b[1].t[0]": {
-      "h": "9513d66fb992",
-      "t": "**若需透明标题，请使用 Mac 命令行工具。** 在我们检查的帧中，其 ProRes 4444 导出保留了透明背景。我们尚未在网页编辑器中验证透明度。"
+      "h": "41040d96b735",
+      "t": "**要导出透明背景的标题，请用 Mac 命令行工具导出 ProRes 4444。**"
     },
     "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "fec491ba3b2f",
-      "t": "在我们的标题中, 下方的视频透过一条半透明的条显示出来。我们从命令行导出, 并在 FFmpeg 中合并了片段。我们还没有在此处安装的版本中尝试这项功能。"
+      "h": "46686d563132",
+      "t": "交付前叠到视频上检查效果。这里安装的网页编辑器能否保留透明度尚未验证。"
     },
     "rev:effectcraft:story:title-over-video.clip.alt": {
       "h": "03702415ce75",

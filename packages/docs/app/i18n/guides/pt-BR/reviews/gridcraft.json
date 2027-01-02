@@ -29,8 +29,8 @@
       "t": "**Quem usa Excel vai reconhecer a faixa de opções, a barra de fórmulas e as guias das planilhas.** Os arquivos ficam no seu computador, sem Copilot nem OneDrive."
     },
     "rev:gridcraft:result": {
-      "h": "2ec70d73683f",
-      "t": "A primeira surpresa pode ser uma coluna de sinais # no lugar dos números de vendas."
+      "h": "c514fc2fa56b",
+      "t": "Uma coluna cheia de sinais # pode fazer parecer que seus números de vendas sumiram."
     },
     "rev:gridcraft:snag": {
       "h": "ca66aa4a1ac5",
@@ -41,8 +41,8 @@
       "t": "Recursos"
     },
     "rev:gridcraft:tradeoff": {
-      "h": "57c76fcd27f5",
-      "t": "**O GridCraft oferece fórmulas, filtros, gráficos e Tabelas Dinâmicas para você gerenciar sua própria pasta de trabalho.** Continue com o Excel se você usa o Power Query para atualizar dados toda semana, edita arquivos ao vivo com colegas ou usa macros do Excel."
+      "h": "31c7f82c836c",
+      "t": "**O GridCraft cobre o trabalho diário com planilhas**, como fórmulas, filtros, gráficos e Tabelas Dinâmicas. Continue com o Excel se você atualiza dados com o Power Query, edita ao vivo com colegas ou executa macros do Excel."
     },
     "rev:gridcraft:takeaway": {
       "h": "f181357f310e",
@@ -57,16 +57,16 @@
       "t": "O GridCraft foi lançado pela primeira vez em outubro de 2026."
     },
     "rev:gridcraft:desc": {
-      "h": "c3a6bae4d909",
-      "t": "O GridCraft é uma planilha gratuita e de código aberto, com o layout do Excel e suporte a arquivos XLSX. Macros, Power Query e pastas de trabalho compartilhadas são alguns dos diferenciais do Excel."
+      "h": "74e9ad6dede4",
+      "t": "O GridCraft se parece com o Excel e salva arquivos XLSX gratuitamente. Manteríamos o Excel para macros, Power Query e edição ao vivo com colegas."
     },
     "rev:gridcraft:v.intro": {
-      "h": "9edff0e80f10",
-      "t": "Suas edições no **GridCraft** podem sobreviver à volta para o Excel mesmo quando o layout muda."
+      "h": "98401e4f207c",
+      "t": "Usaríamos o **GridCraft** para uma pasta de trabalho que gerenciamos nós mesmos. Antes de enviar um relatório de volta ao Excel, confira como fica lá."
     },
     "rev:gridcraft:v.good[0]": {
-      "h": "9f4811d473e9",
-      "t": "**Você pode começar a trabalhar na hora.** As guias, a Caixa de Nome e a barra de fórmulas ficam nos mesmos lugares que no Excel, então a maior parte do que você já sabe continua valendo."
+      "h": "6dd71c0792f5",
+      "t": "**O layout é familiar.** As guias de planilha, a Caixa de Nome e a barra de fórmulas ficam onde você as encontraria no Excel."
     },
     "rev:gridcraft:v.good[1]": {
       "h": "aeee28f410ba",
@@ -89,8 +89,8 @@
       "t": "**Excluir linhas filtradas pode apagar dados.** Segundo os criadores do GridCraft, as linhas ocultas também são excluídas. Não exclua linhas com um filtro ativo."
     },
     "rev:gridcraft:v.bad[2]": {
-      "h": "523105374ee9",
-      "t": "**A maioria das pastas de trabalho mudou de aparência** mesmo com a edição preservada. Um usuário também não conseguiu salvar um arquivo CSV, nem mesmo com Salvar como."
+      "h": "a3f29b772f38",
+      "t": "**Confira o layout nos dois aplicativos.** A maioria das nossas pastas de trabalho ficou diferente em pelo menos um deles, mesmo com todas mantendo nossa edição. Um usuário também não conseguiu salvar um arquivo CSV, nem mesmo com Salvar como."
     },
     "rev:gridcraft:slides[0].alt": {
       "h": "d3fd1ebdf58a",
@@ -101,8 +101,8 @@
       "t": "**O Excel abriu e salvou uma pasta de trabalho grande cerca de três vezes mais rápido.** Colar foi quase instantâneo nos dois."
     },
     "rev:gridcraft:method[0][0]": {
-      "h": "3731d9f9c021",
-      "t": "Editamos e salvamos 20 pastas de trabalho no editor da web do GridCraft. Todas as 20 mantiveram nossa edição, 11 ficaram corretas de volta no Excel e seis ficaram corretas nos dois apps. Em uma verificação separada em um Mac, agrupamos 180 vendas por mês manualmente depois que o GridCraft somou as datas como valores primeiro. A Tabela Dinâmica igualou o total do Excel de $147,567. Ao ser reaberta no Excel, ela manteve os números, mas perdeu os sinais de dólar."
+      "h": "a3d9db276057",
+      "t": "Na edição web do GridCraft, mudar o ID do item de EQ-101 para EQ-102 mudou o preço do XLOOKUP de 129 para 179. Editamos e salvamos 20 pastas de trabalho no editor web do GridCraft. Todas as 20 mantiveram nossa edição, 11 ficaram corretas de volta no Excel e seis ficaram corretas nos dois aplicativos. Em uma verificação separada em um Mac, agrupamos manualmente 180 vendas por mês depois que o GridCraft primeiro adicionou as datas como valores. A Tabela Dinâmica igualou o total do Excel de $147,567. Ao ser reaberta no Excel, ela manteve os números, mas perdeu os sinais de dólar."
     },
     "rev:gridcraft:method[1][0]": {
       "h": "e88c776dff37",
@@ -169,8 +169,8 @@
       "t": "6 de 20 sem alterações"
     },
     "rev:gridcraft:compat.table.row[0].c[1]": {
-      "h": "4e3706b5f00a",
-      "t": "**Uma edição pode sobreviver mesmo quando o layout muda.** Todas as 20 mantiveram a edição, mas apenas 11 ficaram corretas no Excel e seis nos dois apps."
+      "h": "8b99eac85ea5",
+      "t": "**Cada pasta de trabalho manteve nossa edição.** Mais da metade ficou correta de volta no Excel, mas menos de um terço ficou correta nos dois aplicativos."
     },
     "rev:gridcraft:compat.table.row[1].c[0]": {
       "h": "d2975b6a34a9",
@@ -217,8 +217,8 @@
       "t": "A mesma fórmula XLOOKUP no Microsoft Excel, com o mesmo resultado"
     },
     "rev:gridcraft:story:formulas.b[2].t[0]": {
-      "h": "44bbbf93b424",
-      "t": "Na edição web, alterar um ID de item de EQ-101 para EQ-102 atualiza o preço de 129 para 179. Abra a célula do preço para ver quais colunas o XLOOKUP usa."
+      "h": "57356c2f3080",
+      "t": "Na edição web, altere o ID do item para buscar outro preço. Abra a célula do preço para ver quais colunas o XLOOKUP usa."
     },
     "rev:gridcraft:story:formulas.b[4].t[0]": {
       "h": "e3ec406e823c",
@@ -253,20 +253,20 @@
       "t": " removeu suas macros."
     },
     "rev:gridcraft:story:macros.b[2].t[0]": {
-      "h": "8a2afc08bc19",
-      "t": "A ferramenta de linha de comando do GridCraft manteve o código da macro em seis arquivos .xlsm editáveis. Não verificamos se as macros ainda executam no Excel ou se o app de desktop as preserva."
+      "h": "94b1d3267cf9",
+      "t": "A ferramenta de linha de comando do GridCraft manteve o código de macro nos arquivos .xlsm que ela pôde editar. Não verificamos se as macros ainda são executadas no Excel ou se o app para desktop as preserva."
     },
     "rev:gridcraft:story:pivottables.heading": {
       "h": "8d883765936d",
       "t": "Posso agrupar vendas por mês em uma Tabela Dinâmica?"
     },
     "rev:gridcraft:story:pivottables.b[0].t[0]": {
-      "h": "dad7ca0a8471",
-      "t": "**O GridCraft inicialmente somou nossas datas como se fossem valores de vendas.** Tivemos que mover as datas para grupos mensais."
+      "h": "985190212733",
+      "t": "**Agrupe você mesmo as datas por mês** no GridCraft. Caso contrário, ele pode somar as datas como se fossem números de vendas."
     },
     "rev:gridcraft:story:pivottables.b[1].t[0]": {
-      "h": "8cb8756e42ea",
-      "t": "O Excel agrupou as datas automaticamente. Os dois apps para Mac então nos deram os mesmos totais."
+      "h": "38b09dd7d22a",
+      "t": "O Excel agrupou as datas automaticamente. Depois de agrupá-las no GridCraft, os totais bateram no Mac."
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].alt": {
       "h": "84fff51e4b12",
@@ -449,8 +449,8 @@
       "t": "Vou perder meu trabalho se o GridCraft travar?"
     },
     "rev:gridcraft:qa[4][1]": {
-      "h": "ce06f8c0a58f",
-      "t": "**Uma pessoa perdeu trabalho quando o GridCraft fechou sem perguntar se queria salvar.** Não verificamos o que ele recupera após uma falha."
+      "h": "75a943ee6cee",
+      "t": "**A versão instalada pelo Agent-Native restaura alterações não salvas depois de uma falha.** Em dezembro de 2026, forçamos o encerramento do app com uma pasta de trabalho não salva, e ela voltou marcada como “(Recovered)”. Pastas com senha não são guardadas assim, então salve-as com frequência. Uma pessoa perdeu trabalho quando o GridCraft fechou sem pedir para salvar."
     },
     "rev:gridcraft:qa[4][2]": {
       "h": "209012f27ef1",
@@ -605,16 +605,16 @@
       "t": "O modelo Project Planner da Microsoft aberto no Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "1d1425384330",
-      "t": "**O GenOffice Sheets abriu uma pasta de trabalho grande muito antes do Excel**, com o LibreOffice Calc e o GridCraft bem atrás.\n\nO Excel, o GridCraft e o LibreOffice Calc colaram uma tabela grande em menos de meio segundo, enquanto o GenOffice Sheets levou quase quatro segundos. O Excel foi o mais rápido para salvar, com o GenOffice Sheets logo atrás.\n\nTestamos novamente os quatro aplicativos em 30 de dezembro, e os tempos mais lentos do Calc de 28 de dezembro não se repetiram.\n\n**Teste anterior, 22 de dezembro:** o Calc recalculou e filtrou a pasta de trabalho mais rápido. O Calc e o app para Mac do GridCraft a ordenaram muito mais rápido que o Excel. Aquele teste de cinco tarefas usou os apps para Mac com scripts e deu C ao Excel, D ao GridCraft e B ao LibreOffice Calc. Esses resultados não fazem parte das notas."
+      "h": "d189373d8c59",
+      "t": "**O GenOffice Sheets abriu uma pasta de trabalho grande em cerca de metade do tempo do Excel**, com o LibreOffice Calc e o GridCraft bem atrás.\n\nO Excel, o GridCraft e o LibreOffice Calc colaram uma tabela grande em menos de meio segundo, enquanto o GenOffice Sheets levou cerca de três segundos e meio. O Excel foi o mais rápido para salvar, com o GenOffice Sheets logo atrás.\n\n**A filtragem não recebe nota**, porque o GenOffice Sheets deixou o total antigo na tela. O GridCraft foi de longe o mais lento nela. Decidimos isso depois de ver os tempos. Contá-la baixaria a nota de velocidade do Excel de B para C, subiria a do GenOffice de D para C e deixaria o GridCraft atrás do GenOffice no geral.\n\n**Teste anterior, 22 de dezembro:** o Calc recalculou e filtrou a pasta de trabalho mais rápido. O Calc e o app para Mac do GridCraft a ordenaram muito mais rápido que o Excel. Aquele teste de cinco tarefas usou os apps para Mac com scripts e deu C ao Excel, D ao GridCraft e B ao LibreOffice Calc. Esses resultados não fazem parte das notas."
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
       "t": "Todos os quatro aplicativos rodaram no mesmo Mac com um M4 Max."
     },
     "orig:excel:perf.method": {
-      "h": "9957f578b421",
-      "t": "Em 28 de dezembro de 2026, cronometramos o Excel 16.118, o LibreOffice Calc 26.8.4.1, o GenOffice Sheets 0.15.893 e a edição web 0.20.0 do GridCraft no Chrome 159. Todos os quatro rodaram no mesmo MacBook Pro com um M4 Max, 48 GB de memória e macOS 27.2. A pasta de trabalho tem 120.000 linhas e cerca de 600.000 fórmulas.\n\nEscolhemos essas três tarefas porque todos os quatro aplicativos conseguem concluí-las. Um teste anterior também cobriu recálculo, filtragem, ordenação e PivotTables, mas o GenOffice Sheets não recalculou esta pasta de trabalho e recusou-se a ordená-la ou atualizar sua PivotTable. Mudar B2 de 1 para 1,1 deixou H5 em 2.471,6 em vez de 2.718,76, mesmo após recalcular e salvar. O GenOffice Sheets informou que as 120.000 linhas eram demais para ordenar.\n\nUsamos cliques e teclas reais. A abertura começa com o clique em Open e termina com a última grande mudança nas células. Copiamos as linhas como texto simples de fora dos aplicativos, e a colagem começa com Command-V. Salvar cobre a espera pela janela de salvamento e, em seguida, pelo arquivo finalizado. O Calc também exibe uma janela de importação ao colar e pergunta sobre o formato do arquivo ao salvar. A espera por essas janelas conta, mas o tempo gasto para respondê-las, não.\n\nAlteramos a ordem dos aplicativos em cada rodada e usamos o tempo mediano de cada tarefa. Os tempos de colagem variaram mais de 15% no Excel, GridCraft e Calc, assim como os tempos de salvamento no Excel, Calc e GenOffice Sheets. Colamos 10.000 linhas porque a edição web 0.20.0 do GridCraft pode cortar colagens maiores feitas com Command-V. O Agent-Native Desktop 0.2.2395 e versões posteriores corrigem isso. Cronometramos a edição web publicada pelos seus criadores. O Get instala a própria compilação da Agent-Native da mesma versão. Em outro Mac, as duas compilações ficaram a até 4% uma da outra nas três tarefas.\n\nOutros programas usaram de 19% a 38% do processador do Mac durante as tarefas que contamos. O Excel abriu o arquivo em uma janela maior do que os outros aplicativos. Em uma verificação separada, uma janela menor não o tornou mais rápido. Conferimos a contagem de cada fórmula e cada célula colada nas cópias salvas."
+      "h": "efe63233e444",
+      "t": "Em 30 de dezembro de 2026, cronometramos o Excel 16.118, o LibreOffice Calc 26.8.4.1, o GenOffice Sheets 0.15.893 e a edição web 0.20.0 do GridCraft no Chrome 159. Todos os quatro rodaram no mesmo MacBook Pro com um M4 Max, 48 GB de memória e macOS 27.2. A pasta de trabalho tem 120.000 linhas e cerca de 600.000 fórmulas.\n\nDamos nota para abrir, colar e salvar. Também cronometramos a filtragem por uma região, e todos os aplicativos mostraram as mesmas 14.911 linhas. O total acima delas deveria mudar de acordo. Mudou no Excel, no Calc e no GridCraft, mas não no GenOffice Sheets, e um aplicativo que deixa um total errado na tela não concluiu a tarefa. As regras que escrevemos antes do teste diziam que isso não contaria contra o GenOffice Sheets, e mudamos isso depois de ver os tempos. Um teste anterior também cobriu recálculo, ordenação e PivotTables, mas o GenOffice Sheets não recalculou esta pasta de trabalho e recusou-se a ordená-la ou atualizar sua PivotTable. Mudar B2 de 1 para 1,1 deixou H5 em 2.471,6 em vez de 2.718,76, mesmo após recalcular e salvar. O GenOffice Sheets informou que as 120.000 linhas eram demais para ordenar.\n\nUsamos cliques e teclas reais. A abertura começa com o clique em Open e termina com a última grande mudança nas células. Copiamos as linhas como texto simples de fora dos aplicativos, e a colagem começa com Command-V. Salvar cobre a espera pela janela de salvamento e, em seguida, pelo arquivo finalizado. O Calc também exibe uma janela de importação ao colar e pergunta sobre o formato do arquivo ao salvar. A espera por essas janelas conta, mas o tempo gasto para respondê-las, não. Uma janela de salvamento é considerada aberta quando para de mudar, exceto pelo botão padrão ficando azul. Os tempos que começam com um clique incluem os 40 ms em que o botão do mouse ficou pressionado. A filtragem começa com o clique que aplica o filtro e termina quando a janela do aplicativo, incluindo a barra de status, para de mudar.\n\nAlteramos a ordem dos aplicativos em cada rodada e usamos o tempo mediano de cada tarefa. Colamos 10.000 linhas porque a edição web 0.20.0 do GridCraft pode cortar colagens maiores feitas com Command-V. O Agent-Native Desktop 0.2.2395 e versões posteriores corrigem isso. Cronometramos a edição web que o Get instala, a compilação própria da Agent-Native do GridCraft 0.20.0.\n\nOutros programas usaram de 4% a 24% do processador do Mac durante as tarefas que contamos. O Excel abriu o arquivo em uma janela maior do que os outros aplicativos. Em uma verificação separada, uma janela menor não o tornou mais rápido. Conferimos a contagem de cada fórmula e cada célula colada nas cópias salvas."
     },
     "orig:excel:perf.limits": {
       "h": "c3ed9deff432",
@@ -851,6 +851,10 @@
     "rev:gridcraft:story:compare-and-reshape.clip.caption": {
       "h": "fab6d8cfc937",
       "t": "O mod opcional Unpivot Columns transforma três meses de vendas de duas regiões em seis linhas."
+    },
+    "orig:excel:perf.short[6039680b2b2b]": {
+      "h": "ffa0bd744cb3",
+      "t": "Filtrar (sem nota)"
     }
   }
 }

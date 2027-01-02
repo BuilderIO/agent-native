@@ -50,6 +50,54 @@
     "width": 1280,
     "height": 800
   },
+  "photocraft-turbo": {
+    "id": "photocraft-turbo",
+    "src": "/store-preview/mods/photocraft-turbo.mp4?v=1b73576fc8",
+    "width": 1280,
+    "height": 800
+  },
+  "captains": {
+    "id": "captains",
+    "src": "/store-preview/mods/captains.mp4?v=5bdfde86ad",
+    "width": 1280,
+    "height": 800
+  },
+  "foyer-activity": {
+    "id": "foyer-activity",
+    "src": "/store-preview/mods/foyer-activity.mp4?v=f10a81d949",
+    "width": 1280,
+    "height": 800
+  },
+  "foyer-fleet": {
+    "id": "foyer-fleet",
+    "src": "/store-preview/mods/foyer-fleet.mp4?v=19d3bdf3a6",
+    "width": 1280,
+    "height": 800
+  },
+  "foyer": {
+    "id": "foyer",
+    "src": "/store-preview/mods/foyer.mp4?v=4550bb1157",
+    "width": 1280,
+    "height": 720
+  },
+  "image-switcher": {
+    "id": "image-switcher",
+    "src": "/store-preview/mods/image-switcher.mp4?v=d2d639f523",
+    "width": 1280,
+    "height": 720
+  },
+  "j3-code": {
+    "id": "j3-code",
+    "src": "/store-preview/mods/j3-code.mp4?v=8b7433791e",
+    "width": 1280,
+    "height": 720
+  },
+  "workspace-panel": {
+    "id": "workspace-panel",
+    "src": "/store-preview/mods/workspace-panel.mp4?v=2c36cb3e85",
+    "width": 1280,
+    "height": 720
+  },
   "vscode-agent-workbench": {
     "id": "vscode-agent-workbench",
     "src": "/store-preview/mods/vscode-agent-workbench.mp4?v=4d29896a09",

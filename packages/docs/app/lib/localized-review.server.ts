@@ -4,6 +4,8 @@ import {
   sitePathForLocale,
 } from "../components/docs-locale";
 import { reviewFor, reviewOriginal } from "../components/store-site/guides";
+import { creditTexts } from "../components/store-site/guides/picture-credits";
+import { switchingCopy } from "../components/store-site/guides/switching";
 import { questionsFor } from "../components/store-site/store-comparison-questions";
 import type { Trial } from "../components/store-site/store-fieldwork";
 import {
@@ -11,7 +13,7 @@ import {
   gradingTrialIndex,
   missingPairedNotes,
 } from "./comparison-bundle.server";
-import { localizedEvidenceLabels } from "./evidence-labels.server";
+import { localizedEvidenceLabels, pageStrings } from "./evidence-labels.server";
 import {
   localizeFeatureGrid,
   localizedFeatureRows,
@@ -132,6 +134,11 @@ export async function loadLocalizedReview(
       ...item,
       method: translated.method,
       summary: translated.summary,
+      ...(translated.scope && { scope: translated.scope }),
+      ...(translated.untimedReviewNote && {
+        untimedReviewNote: translated.untimedReviewNote,
+      }),
+      ...(translated.timesNote && { timesNote: translated.timesNote }),
     };
     if (translated.gradeNotes) localized.gradeNotes = translated.gradeNotes;
     else delete localized.gradeNotes;
@@ -175,7 +182,12 @@ export async function loadLocalizedReview(
     trials: base.trials.map(translateTrial),
     panelTrials: base.panelTrials.map(translateTrial),
     ...labels,
-    evidenceLabels: localizedEvidenceLabels(locale, base.grid.apps),
+    evidenceLabels: localizedEvidenceLabels(locale, [
+      ...base.grid.apps,
+      ...pageStrings([base, applied.rev, original]),
+      ...switchingCopy(review.original),
+      ...creditTexts(),
+    ]),
     grid: localizeFeatureGrid(locale, slug, grid, labels),
     taskLabels: localizedTaskLabels(locale, [
       ...base.trials,

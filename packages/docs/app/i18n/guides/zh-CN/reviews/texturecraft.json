@@ -13,8 +13,8 @@
       "t": "免费的开源 Substance 3D Painter 替代品"
     },
     "rev:texturecraft:reason": {
-      "h": "ec53f7a9a47a",
-      "t": "TextureCraft 把绘制新道具所需的工具放在熟悉的位置。**需要保留原始 Painter 图层的项目仍需在 Painter 中处理。**"
+      "h": "2b9651fc6a8f",
+      "t": "TextureCraft 是免费的，图层放在你期望在 Painter 里看到的位置。对一个画了一半的模型，你能**从停下的地方接着画**吗？"
     },
     "rev:texturecraft:headline": {
       "h": "f276cd696e68",
@@ -48,13 +48,17 @@
       "h": "be52d520875c",
       "t": "我们用相同的 16 项功能对比了 Painter 和 TextureCraft。"
     },
+    "rev:texturecraft:gradeNote": {
+      "h": "6a604cacf1d7",
+      "t": "TextureCraft 的总评仅略高于 C 的门槛。"
+    },
     "rev:texturecraft:desc": {
       "h": "309897ed5dec",
       "t": "TextureCraft 是一款免费开源的 3D 模型绘画应用，布局和 Painter 相似：左侧是材质，中间是模型，右侧是图层。它无法读取 SPP 文件，因此共享的 Painter 项目仍需在 Painter 中打开。"
     },
     "rev:texturecraft:v.intro": {
-      "h": "d76186bcd725",
-      "t": "**TextureCraft** 能用从 Painter 导出的纹理。要修改原来的图层，还得用 Painter。"
+      "h": "0864d60d78bd",
+      "t": "新道具可以试试 **TextureCraft**。如果需要编辑已有项目的图层或蒙版，请保留 Painter。"
     },
     "rev:texturecraft:v.good[0]": {
       "h": "b3e6ff7d76fc",
@@ -65,8 +69,8 @@
       "t": "**无需画笔也能做出饰面。**叠加填充层、遮罩和边缘磨损，即可在单个模型上组合皮革、金属与玻璃。"
     },
     "rev:texturecraft:v.good[2]": {
-      "h": "692ef45ae19b",
-      "t": "**先在浏览器中试用。**Get 安装的就是这个版本，独立桌面应用也免费。"
+      "h": "39fee16787fb",
+      "t": "**先在浏览器里试试。** 那就是你在这里安装的版本，单独的桌面应用也是免费的。"
     },
     "rev:texturecraft:v.bad[0]": {
       "h": "fae53cf9af98",
@@ -105,8 +109,8 @@
       "t": "TextureCraft 烘焙模式中的灰色相机，左侧列出待烘焙的贴图"
     },
     "rev:texturecraft:perf": {
-      "h": "40e07e95b080",
-      "t": "此等级针对的是 TextureCraft 网页版，也就是 Get 安装的版本。在同一台 Mac 上，它比开发者的 Mac 应用慢得多。处理重度工作时，请使用开发者的 Mac 应用。这也是我们与 Substance Painter 进行计时对比的版本。"
+      "h": "d820d589e037",
+      "t": "在 Mac 上做重活，请**下载 TextureCraft 自己的 Mac 应用**。在这里安装的网页版创建项目和导出大约慢了十倍，烘焙也更慢。这个等级针对网页版。我们和 Painter 的对比用了 Mac 应用。"
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",
@@ -121,8 +125,8 @@
       "t": "我们在 Mac 上用 TextureCraft 0.7.3 验证了 OBJ 变通方法。其发行说明还介绍了 Mac 和 Linux 上压感功能的加入，以及在 Windows 11 上报告 0.7.0 至 0.7.2 启动问题后移除内存检查的情况。"
     },
     "rev:texturecraft:method[3][0]": {
-      "h": "de84388b8ce4",
-      "t": "TextureCraft 提供 Windows、Mac 和 Linux 桌面应用。Get 安装的是 0.7.3 网页版。"
+      "h": "1f6f1086b84c",
+      "t": "TextureCraft 提供 Windows、Mac 和 Linux 桌面应用。你在这里安装的是网页版。"
     },
     "rev:texturecraft:method[4][0]": {
       "h": "4bf5e47f4a84",
@@ -141,8 +145,8 @@
       "t": "这 12 个项目都无法打开。我们没有在网页版中重复这项测试。"
     },
     "rev:texturecraft:method[8][0]": {
-      "h": "5ed7b232e02d",
-      "t": "我们在 Mac 上将 TextureCraft 0.7.4 与 Substance 3D Painter 12.2.1 进行了计时对比。另一项使用 NVIDIA L4 显卡的 Linux 测试将它与 ArmorPaint 1.1 和 Material Maker 1.8 做了比较。"
+      "h": "8f70bb63d3f6",
+      "t": "我们在 Mac 上将 TextureCraft 0.7.4 与 Substance 3D Painter 12.2.1 进行了计时对比。另一项使用 NVIDIA L4 显卡的 Linux 测试将它的网页版与 ArmorPaint 1.1 和 Material Maker 1.8 做了比较。"
     },
     "rev:texturecraft:method[9][0]": {
       "h": "c14723ffe982",
@@ -217,8 +221,8 @@
       "t": "无法读取 SPP"
     },
     "rev:texturecraft:compat.table.row[0].c[1]": {
-      "h": "76cd9c25ff23",
-      "t": "**全部 12 个 Painter 项目都被拒绝**，TextureCraft 的路线图表示其暂无 SPP 读取器。"
+      "h": "cba54a4e711a",
+      "t": "TextureCraft 的命令行工具拒绝了我们在 Linux 上试过的每一个 Painter 项目。我们没有在网页版中测试 SPP 文件。"
     },
     "rev:texturecraft:compat.table.row[1].c[0]": {
       "h": "7a312ff52de6",
@@ -257,8 +261,8 @@
       "t": "我能直接在模型上手绘吗？"
     },
     "rev:texturecraft:story:painting-by-hand.body": {
-      "h": "8d4f7e8152d0",
-      "t": "**在平面纹理上标记位置很好用，不过我们还没有测试过手绘板。** 你可以在平面纹理上涂抹，并看到笔触落在模型哪里。反过来也一样。在球体上画出的这一笔，也会出现在它的平面纹理上。\n\n我们在平面纹理上画的一个标记传到了导出的颜色图和粗糙度图里。TextureCraft 还说可以直接在模型上跨接缝涂抹，不会在背面留痕。\n\n**压感支持比 Painter 的更新。** TextureCraft 的发行说明提到 Mac 和 Linux 上支持压感，但它的指南说桌面浏览器里不支持。\n\n有人说，用手写笔改变笔刷大小时很难不连带改变硬度。Adobe 的文档说明 Painter 里压感控制的是大小和流量。\n\n我们没有在任何一个应用里测试过手绘板。"
+      "h": "ca46137b51ad",
+      "t": "**在任意视图里涂抹。** 在 Mac 上，你能看到平纹理上的一笔落到模型哪里，反之亦然。我们在平纹理上画的痕迹也出现在导出的颜色图和粗糙度图里。TextureCraft 说，你可以在模型上跨接缝绘制，而不会在背面留下痕迹。\n\n**需要压感吗？** TextureCraft 在其 Mac 和 Linux 应用中宣称支持压感，但排除了桌面浏览器。一位使用数位笔的用户发现，不改硬度很难调整画笔大小。Adobe 文档记录了 Painter 中大小和流量对压感的响应。我们在两个应用中都没有测试过数位板。"
     },
     "rev:texturecraft:story:game-textures.heading": {
       "h": "41bedfd6f5cf",
@@ -293,8 +297,8 @@
       "t": "如果 TextureCraft 崩溃，我会丢失作品吗？"
     },
     "rev:texturecraft:qa[1][1]": {
-      "h": "b79823352f52",
-      "t": "**这里没有验证崩溃恢复。** 0.7.4 发行说明里描述的恢复选项比 Get 安装的版本更新，我们还没有测试。"
+      "h": "f9cea8f3af75",
+      "t": "**这里没有验证崩溃恢复。** TextureCraft 最新版发行说明里有比你在这里安装的版本更新的恢复选项，我们没有测试过。"
     },
     "rev:texturecraft:qa[1][2]": {
       "h": "66c7115e5999",
@@ -365,8 +369,8 @@
       "t": "Hacker News，2022年9月21日"
     },
     "rev:texturecraft:note:painter-projects": {
-      "h": "d1b838a2e1d6",
-      "t": "TextureCraft 0.6.1 版本路线图称，它没有读取 Painter 的 .spp 文件的功能。"
+      "h": "9c6b0376b794",
+      "t": "如果需要重新打开 .spp 文件，请保留 Painter。TextureCraft 的路线图说它读不了 Painter 项目。"
     },
     "rev:texturecraft:note:studio-color": {
       "h": "77641f7e8ca7",

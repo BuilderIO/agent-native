@@ -35,7 +35,7 @@ const koKR = {
       "wispr-flow":
         "Linux 테스트에서 Hex는 커서 위치에 붙여넣고 군더더기 단어를 제거했으며 오프라인에서도 계속 작동했습니다. Handy는 단순한 오프라인 음성 입력이고 OpenWhispr은 정리와 번역을 더합니다. 어떤 앱을 선택하든 각 앱에서 같은 이름과 같은 문장을 말하고, 어휘에 추가한 이름을 포함해 작성된 이름을 확인하세요.",
       "openai-skydive":
-        "Freefall, Opensky, DeskDive, LocalDive는 선택한 모델로 로컬에서 실행됩니다. Linux 테스트에서는 어느 것도 테스트 셀을 변경하지 못했습니다. 맡기기 전에 작은 작업을 직접 실행해 보세요.",
+        "Mac에서는 Freefall이 무료로 Skydive에 가장 가까워요. Opensky, DeskDive, LocalDive는 더 확인이 필요해요. 어느 것을 써 보든 작은 것부터 시작하고 파일을 열어 제대로 됐는지 확인하세요.",
       tldraw:
         "팀원과 함께 아이디어를 빠르게 스케치하려면 종단 간 암호화를 지원하는 Excalidraw의 실시간 공동 편집을 사용해 보세요. 한 파일에서 여러 다이어그램을 페이지별로 정리하려면 tldraw가 편리합니다.",
       "google-docs":
@@ -237,6 +237,55 @@ const koKR = {
           "스레드를 우클릭하고 Compaction → Loop를 선택하세요. 매번 스레드 메모로 새로 시작합니다. 루프 아이콘으로 메모를 편집할 수 있으며 전체 기록도 그대로 볼 수 있습니다.",
         alt: "Compaction 메뉴에 Standard, Eager, Stateless, Loop가 있고 Loop가 선택되어 있습니다.",
       },
+      captains: {
+        task: "에이전트마다 역할 지정하기",
+        workflow:
+          "사이드바에서 캡틴을 만들고 작업을 설명하세요. 캡틴을 열면 대화를 이어 가거나 캡틴이 만든 스레드를 찾을 수 있습니다.",
+        alt: "T3 Code 스레드 위에 표시된 캡틴의 픽셀 초상화.",
+        link: "Captains · @be_arsh",
+      },
+      foyer: {
+        link: "Foyer · @_spacepi",
+        task: "확인이 필요한 작업 모아 보기",
+        workflow:
+          "홈에서 질문에 답하고 실패한 작업을 확인하거나 대화를 이어 가세요. Customize Foyer에서 카드와 배경을 선택하세요. Fleet과 실시간 활동이 포함됩니다.",
+        alt: "받은 편지함과 최근 대화가 있는 홈 화면",
+      },
+      "foyer-fleet": {
+        link: "Foyer · @_spacepi",
+        task: "캔버스에 대화 배치하기",
+        workflow:
+          "검색 옆의 Fleet을 열고 관련 카드를 끌어서 모으세요. Live로 필터링하거나 제목을 클릭해 대화를 여세요.",
+        alt: "한 컴퓨터에 연결된 대화 카드 여섯 개",
+      },
+      "foyer-activity": {
+        link: "Foyer · @_spacepi",
+        task: "에이전트가 읽고 수정하는 파일 확인하기",
+        workflow:
+          "대화에서 맥박 아이콘을 누르고 Touched에서 파일을 선택해 기록을 확인하세요. Files의 Follow를 켜면 폴더 이동을 따라갑니다.",
+        alt: "대화 옆에 표시된 수정 파일 세 개",
+      },
+      "j3-code": {
+        link: "J3 Code · @worlz_",
+        task: "T3 Code에 컴팩트한 글래스 스타일 워크스페이스 적용",
+        workflow:
+          "채팅을 기본 한 줄 목록으로 간결하게 보고, / 메뉴에서 스킬을 먼저 열며, 정리된 채팅은 확인 후 보관할 수 있습니다. 워크스페이스 패널과 이미지 전환기가 함께 포함됩니다.",
+        alt: "출시 체크리스트 채팅과 워크스페이스 세부 정보가 표시된 컴팩트 스레드.",
+      },
+      "workspace-panel": {
+        link: "J3 Code · @worlz_",
+        task: "워크스페이스 세부 정보와 사용량을 한 사이드 패널에 모으기",
+        workflow:
+          "기본 스레드 세부 정보 컨트롤에서 J3에서 영감을 받은 컴팩트한 오른쪽 사이드 패널을 열어 워크스페이스 세부 정보와 사용량을 함께 확인하고 필요한 섹션만 펼쳐 보세요.",
+        alt: "사이드 패널에 표시된 워크스페이스와 사용량.",
+      },
+      "image-switcher": {
+        link: "J3 Code · @worlz_",
+        task: "이미지 그룹 사이를 바로 이동하기",
+        workflow:
+          "데스크톱용 T3 Code에서 이미지 그룹을 열고 미리보기 아래의 이름 붙은 버튼을 클릭해 원하는 이미지로 바로 이동하세요. 화살표 키도 그대로 작동합니다.",
+        alt: "Dusk.png와 Sunrise.png 사이에서 Glacier.png가 선택되어 있습니다.",
+      },
       "actual-budget-check-balances": {
         task: "YNAB 내보내기 파일을 가져오기 전에 확인하기",
         workflow:
@@ -307,6 +356,16 @@ const koKR = {
         alt: "PhotoCraft에서 작은 브러시로 몬타라 등대 사진의 하늘에 빠르게 그린 검은 필기체 장식 곡선입니다. Smooth brush를 사용하면 곡선이 더 둥글어집니다.",
         beforeAlt:
           "Smooth brush가 없는 PhotoCraft에서는 같은 검은 장식 곡선이 마우스 위치가 이어지는 지점에 모서리를 보입니다.",
+      },
+      "photocraft-turbo": {
+        task: "PSD 열기, PNG 내보내기, 이미지 크기 조절 속도 향상",
+        workflow:
+          "레이어가 있는 PSD 열기, 레이어 합성, PNG 내보내기, 쌍입방 방식의 크기 조절이 빨라집니다. 그래프는 다른 이미지로 측정했습니다. Turbo는 동일한 픽셀 행을 재사용하므로 일반 사진보다 반복 무늬에서 효과가 더 큽니다.",
+        alt: "Chrome에서 4,400만 화소 사진 크기 조절에 PhotoCraft는 2.29초, Turbo는 1.06초가 걸렸습니다.",
+        detailAlt:
+          "반복 무늬 이미지에서 PhotoCraft와 Turbo의 소요 시간은 각각 PSD 열기 1.75초와 0.73초, PNG 내보내기 2.04초와 0.53초, 크기 조절 2.22초와 0.51초입니다.",
+        actionAlt:
+          "이미지 크기에서 비율을 고정하고 3,840 × 2,880픽셀과 쌍입방을 선택한 모습입니다.",
       },
       "photocraft-check-fringes": {
         task: "누끼 가장자리의 헤일로 찾기",
@@ -727,6 +786,15 @@ const koKR = {
       },
     },
     listing: {
+      drawio: {
+        features: {
+          "0": "순서도와 네트워크 도형 라이브러리",
+          "1": "도형을 옮기면 따라오는 연결선",
+          "2": "다이어그램 하나에 여러 페이지",
+          "3": "Visio(.vsdx) 가져오기",
+          "4": "PNG, SVG, PDF로 내보내기",
+        },
+      },
       handy: {
         overview:
           "단축키를 누르고 말하면 Handy가 입력 중인 위치에 말한 내용을 붙여넣습니다. 음성 모델은 컴퓨터에서 실행됩니다.\n\nGet을 누르면 Apple silicon Mac에 Handy가 설치됩니다. Handy는 마이크와 손쉬운 사용 권한을 요청하고, 첫 받아쓰기 전에 선택한 음성 모델을 내려받습니다.\n\n음성 스니펫과 말로 하는 서식은 Handy 기록에서 붙여넣은 텍스트의 사본에서 작동합니다. 스니펫은 저장한 문구를 펼칩니다. 서식은 “new line”과 “new paragraph”를 줄 바꿈으로 바꿉니다. 둘 다 받아쓰는 동안 Handy가 입력하는 내용은 바꾸지 않습니다.",
@@ -810,6 +878,13 @@ const koKR = {
       "figcraft-pdf-page-order": "PDF 페이지 순서",
       "thread-notifications": "스레드별 알림",
       "thread-compaction": "스레드 압축 모드",
+      captains: "Captains",
+      foyer: "Foyer",
+      "foyer-fleet": "Foyer Fleet",
+      "foyer-activity": "실시간 활동",
+      "j3-code": "J3 Code",
+      "workspace-panel": "워크스페이스 패널",
+      "image-switcher": "이미지 전환기",
       "excalidraw-run-diagram": "다이어그램 실행",
       "drawdb-copy-join": "JOIN 복사",
       "drawdb-find-unindexed-keys": "인덱스 없는 키 찾기",
@@ -876,6 +951,7 @@ const koKR = {
       "texturecraft-check-seams": "이음새 확인",
       "texturecraft-budget-maps": "맵 메모리 예산",
       "photocraft-keep-the-warp": "휨 유지",
+      "photocraft-turbo": "PhotoCraft Turbo",
       "photocraft-check-fringes": "프린지 확인",
       "photocraft-smooth-brush": "부드러운 브러시",
       "posthog-rotate-dashboards": "대시보드 순환 표시",
@@ -1037,6 +1113,17 @@ const koKR = {
         "스레드를 우클릭해 해당 대화만 알림, 소리 또는 무음으로 설정하세요.",
       "thread-compaction":
         "T3 Code 스레드마다 유지할 기록을 정하고 짧은 인계 메모로 루프를 시작하세요.",
+      captains:
+        "에이전트와 스레드를 사이드바 상단에 모아 둡니다. 제작자 @be_arsh.",
+      foyer: "확인이 필요한 작업 모아 보기",
+      "foyer-fleet": "캔버스에 대화 배치하기",
+      "foyer-activity": "에이전트가 읽고 수정하는 파일 확인하기",
+      "j3-code":
+        "기본 한 줄 컴팩트 채팅, 글래스 스타일 워크스페이스, / 메뉴 스킬 우선 표시, 확인 후 정리된 채팅 보관 기능을 제공합니다. 워크스페이스 패널과 이미지 전환기가 포함됩니다.",
+      "workspace-panel":
+        "워크스페이스 세부 정보와 사용량을 접을 수 있는 섹션으로 묶은 J3 스타일의 컴팩트한 오른쪽 사이드 패널입니다. 기본 스레드 세부 정보 컨트롤로 엽니다.",
+      "image-switcher":
+        "데스크톱용 T3 Code에서 이미지 그룹을 열고 미리보기 아래 이름 버튼으로 바로 이동하세요. 화살표 키도 계속 사용할 수 있습니다.",
       "excalidraw-run-diagram":
         "재생 버튼을 눌러 화살표를 따라 움직이는 빛을 확인하세요.",
       "mailspring-check-recipients":
@@ -1174,6 +1261,8 @@ const koKR = {
         "전체 해상도와 절반 해상도에서 텍스처의 예상 그래픽 메모리 사용량을 비교하세요.",
       "photocraft-keep-the-warp":
         "스마트 오브젝트에 Replace Contents를 사용할 때 4 × 2, 2 × 4, 4 × 4 뒤틀기를 유지합니다.",
+      "photocraft-turbo":
+        "레이어가 있는 PSD 열기, 레이어 합성, PNG 내보내기, 쌍입방 방식의 크기 조절이 빨라집니다.",
       "photocraft-check-fringes":
         "오려낸 이미지 주변의 밝거나 어두운 테두리를 찾고 Select and Mask에서 하나씩 이동하세요.",
       "photocraft-smooth-brush":
@@ -1654,8 +1743,7 @@ const koKR = {
       pireel: "클립을 다듬고 자막을 넣어 MP4로 내보내세요.",
       presenton: "직접 또는 원하는 AI 모델로 슬라이드 초안을 만드세요.",
 
-      anarlog:
-        "macOS 26 이상을 실행하는 Apple 실리콘 Mac에서 회의록을 작성하고 음성을 받아씁니다.",
+      anarlog: "회의를 녹음하고 메모하세요.",
       kdenlive:
         "Apple 실리콘 Mac에서 멀티트랙 타임라인으로 동영상을 편집합니다.",
       audacity: "팟캐스트, 인터뷰, 내레이션의 잡음을 줄이고 잘라 내세요.",
@@ -1773,7 +1861,8 @@ const koKR = {
     useCasesIntro:
       "반복해서 하는 업무를 선택하거나 {{articles}}에서 템플릿과 사용 방법을 찾아보세요.",
     articles: "글",
-    articlesIntro: "AI 에이전트와 함께하는 반복 업무를 위한 가이드와 해설.",
+    articlesIntro:
+      "AI 코딩 도구 실험과, 매주 하는 회의·보고서·프레젠테이션을 돕는 단계별 가이드입니다.",
     articleCount_other: "글 {{count}}개",
     copyPage: "페이지 복사",
     enlargeImage: "이미지 확대",
@@ -4777,12 +4866,16 @@ const koKR = {
     sourceLink: "무료 오픈 소스",
   },
   speed: {
+    timedApart:
+      "{{app}}와(과) {{original}}은(는) 서로 다른 테스트에서 측정했으므로 속도 등급을 직접 비교할 수 없습니다.",
+    stepsOnly:
+      "이 시간에는 표시된 단계만 포함됩니다. 작은 차이는 백그라운드 활동 때문일 수 있습니다.",
     linkedTests:
       "{{shared}}은(는) 두 테스트에 모두 참여했고, 이를 기준으로 {{extra}}을(를) {{other}} 테스트와 같은 척도에 놓았습니다. 그 작업에서도 {{extra}}와(과) {{shared}}의 차이가 같다고 가정한 것입니다.",
     separateTests:
       "{{shared}} 앱은 두 가지 비교에 포함됩니다. 이 앱의 등급은 {{other}} 테스트에서 나온 것입니다. {{extra}}의 등급은 {{shared}} 대비 별도 테스트에서 나온 것입니다.",
     timedVersion:
-      "{{app}} {{timed}} 버전의 속도를 측정했습니다. 이 페이지에서 대부분의 확인에 사용한 {{checked}} 버전은 측정하지 않았습니다.",
+      "{{app}} 시간은 {{timed}}에 대한 것입니다. 이 페이지의 대부분이 다루는 버전인 {{checked}}는 측정하지 않았습니다.",
     timedMacDocs:
       "Mac에서 {{app}} {{timed}} 버전의 속도를 측정했습니다. 이 페이지의 다른 확인 항목은 대부분 {{checked}} 버전 문서를 바탕으로 합니다.",
     lightroomClassicTimed:
@@ -4797,28 +4890,18 @@ const koKR = {
       "직접 만든 로컬 테스트 페이지에서 tldraw와 Excalidraw만 테스트했습니다. 좌석 배치도마다 3,240석을 배치했습니다. AFFiNE은 이번 테스트에서 제외했습니다.",
     drawioTimed:
       "draw.io는 B를 받았고 A에 조금 못 미쳤습니다. 점수는 89.9점이며 A는 90점부터입니다. 한 회씩 제외한 점수는 89.79점에서 90.15점 사이였습니다. 즉, B와 A의 경계선에 딱 걸쳐 있습니다. 각각 3,240석인 좌석 배치도 8개로 draw.io를 Excalidraw와 비교해 평가했습니다. 두 편집기 모두 로컬에서 오프라인으로 실행했습니다. Lucidchart는 이번 테스트에 포함되지 않았습니다. Excalidraw의 A 등급은 tldraw와 비교한 별도 테스트에서 나온 결과입니다.",
-    retimingSpreadsheets:
-      "이 스프레드시트들의 재계산, 붙여넣기, 정렬 시간을 다시 측정하고 있어 속도 등급이 바뀔 수 있습니다.",
-    retimingPhotos:
-      "이 두 사진 앱의 업로드와 앨범 만들기 시간을 다시 측정하고 있어 속도 등급이 바뀔 수 있습니다.",
-    retimingOpen:
-      "이 앱들의 열기 시간을 다시 측정하고 있어 속도 등급이 바뀔 수 있습니다.",
-    retimingTest:
-      "이 테스트를 다시 측정하고 있어 속도 등급이 바뀔 수 있습니다.",
-    retimingCopies:
-      "이 테스트를 다시 측정하고 있어 속도 등급이 바뀔 수 있습니다. 모두 복사였는지 확인할 수 없어 복사 시간을 다시 측정하고 있습니다.",
-    retimingMonth:
-      "두 캘린더의 월 전환 시간을 다시 측정하고 있습니다. 속도 등급은 바뀌지 않았습니다.",
-    retimingPainting:
-      "ArmorPaint와 TextureCraft를 비교하는 속도 테스트를 다시 측정하고 있어, 이 테스트의 속도 등급은 바뀔 수 있습니다.",
-    retimingSlides:
-      "세 슬라이드 앱이 덱을 열고, 사진을 바꾸고, PDF를 내보내는 시간을 다시 측정하고 있어 속도 등급이 바뀔 수 있습니다.",
-    retimingViewing:
-      "두 앱이 디자인을 표시하는 시간을 다시 측정하고 있어 속도 등급이 바뀔 수 있습니다.",
+    noteAudioCheck:
+      "Audacity의 A 등급은 확실하지 않습니다. 이 등급은 같은 모델의 서로 다른 Mac에서 나온 것입니다. 12월 31일에 세 앱을 Mac 한 대에서 확인했을 때 Audacity는 B였습니다(여기의 92.8 대비 89.0). 그 확인의 다섯 라운드 내내 관련 없는 문자 인식 작업이 평균 프로세서 코어 약 1개를 쓰며 실행되었고, 그 영향은 알 수 없습니다. 게시된 등급은 그대로입니다.",
+    noteHalfSizeRecordings:
+      "Final Cut Pro, Kdenlive, FilmCraft, Shotcut은 절반 크기 녹화에서 열기와 이동이 끝날 때의 작은 변화를 놓쳤을 수 있으므로 속도 등급이 바뀔 수 있습니다.",
     mailAppsTimed:
       "MailCraft와 Thunderbird에 대한 속도 등급은 Linux에서 가상의 메시지 100,000개로 두 앱만 비교한 것입니다. MailCraft의 데스크톱 앱을 Linux에서 측정했습니다. Outlook은 해당 테스트에 포함되지 않았습니다.",
   },
   grades: {
+    noScores: "이 앱들은 이 비교에서 점수가 없습니다.",
+    seeResults: "편집 결과 보기",
+    notGradedWeighted:
+      "미평가: {{columns}}. 이 점수는 나머지 등급의 가중 평균입니다.",
     app: "앱",
     tableLabel: "앱별 등급",
     about: "이 등급에 대해",
@@ -4928,6 +5011,7 @@ const koKR = {
       "{{name}}에 **추가하고 싶은 기능**을 Agent-Native에 설명하세요. 아래 모드는 아직 설치할 수 없습니다.",
   },
   guideSections: {
+    switchHeading: "{{from}}에서 {{apps}}(으)로 무엇을 가져갈 수 있나요?",
     chartScale:
       "차트마다 눈금이 다르므로 막대 높이가 아니라 숫자를 비교하세요. ‘보통’은 건수가 있었던 주 또는 달의 중간값입니다.",
     downloadMeasurements: "측정값 {{count}}개 다운로드(CSV)",
@@ -4974,13 +5058,13 @@ const koKR = {
   },
   gradePreview: {
     takeaway: {
-      weekAll:
-        "{{total}}주 모두 변경이 있었고, 보통 한 주에 약 {{usual}}건이었습니다.",
-      weekNew:
-        "시작한 뒤 {{total}}주 모두 변경이 있었고, 보통 한 주에 약 {{usual}}건이었습니다.",
-      weekSome:
-        "{{total}}주 중 {{busy}}주에 변경이 있었고, 그런 주에는 보통 약 {{usual}}건이었습니다.",
-      weekFew: "{{total}}주 중 {{busy}}주에만 변경이 있었습니다.",
+      weekAll: "코드가 매주 바뀝니다.",
+      weekNew: "시작한 뒤로 코드가 매주 바뀌었습니다.",
+      weekAlmost: "코드가 거의 매주 바뀝니다.",
+      weekMost: "코드가 대부분의 주에 바뀝니다.",
+      weekHalf: "코드가 전체 주의 절반 정도에 바뀝니다.",
+      weekRare: "코드가 가끔씩만 바뀝니다.",
+      weekFew: "{{total}}주 중 {{busy}}주에만 코드가 바뀌었습니다.",
       weekNone: "이 {{total}}주 동안 집계된 변경이 없었습니다.",
       monthAll: "매달 개선이 있었고, 보통 한 달에 약 {{usual}}건이었습니다.",
       monthAllLeast:
@@ -5170,11 +5254,11 @@ const koKR = {
     omegaOriginal: "원본",
     omegaPhotoCraftMac: "Mac용 PhotoCraft",
     templateMethod:
-      "두 디자인 사이트의 무료 Photoshop 템플릿을 PhotoCraft 웹 버전(0.24.6)과 Compositor 1.9.5에서 사용했습니다. 각 템플릿이 해당 앱과 Photoshop에서 어떻게 보이는지 비교한 뒤, 앱에서 한 가지 편집을 하고 PSD로 저장하여 Photoshop에서 같은 편집을 한 결과와 비교했습니다. 스크립트로 각 편집 사항이 유지되었는지 확인했습니다. 두 명의 AI 검토자가 어느 앱에서 만든 이미지인지 모르는 상태로 결과를 비교했으며, 의견이 엇갈리면 세 번째 AI 검토자가 판정했습니다. 원래 20개의 템플릿을 계획했지만 19개만 검사를 통과했습니다. 그중 한 파일은 평소 기준인 100 MB 제한보다 컸지만, 다른 파일들이 제외된 뒤 이를 포함하기 위해 제한을 250 MB로 높였습니다. PhotoCraft에서 실패한 템플릿의 주요 문제는 파일을 열었을 때 질감, 광택 또는 음영이 빠지거나 평면적으로 보이는 경우(3개)였습니다. 세 파일 모두 저장한 사본은 Photoshop에서 정상적으로 보였습니다. Compositor에서 실패한 템플릿의 주요 문제는 질감, 빛 또는 음영이 빠지거나 평면적으로 보이는 경우(7개)와 색상이 뚜렷하게 달라진 경우(2개)였습니다.",
+      "템플릿은 두 디자인 사이트의 무료 Photoshop 파일입니다. 앱은 PhotoCraft 웹 버전 0.24.6과 Compositor 1.9.5였습니다. 각 템플릿이 앱과 Photoshop에서 어떻게 보이는지 비교했습니다. 그런 다음 앱에서 한 가지 편집을 하고 PSD로 저장하여, Photoshop에서 같은 편집을 한 결과와 비교했습니다. 스크립트로 각 편집이 반영되었는지 확인했습니다. 두 명의 AI 검토자가 어느 앱이 만들었는지 모르는 상태로 그림을 비교했습니다. 의견이 엇갈리면 세 번째 검토자가 결정했습니다. 원래 20개 템플릿을 계획했지만 검사를 통과한 것은 19개뿐이었습니다. 다운로드 하나는 평소 100 MB 제한보다 컸습니다. 다른 파일들이 제외된 뒤 이를 포함하기 위해 제한을 250 MB로 높였습니다. PhotoCraft에서 실패한 템플릿의 주요 문제: 파일을 열었을 때 질감, 광택 또는 음영이 빠지거나 평평해졌습니다(3개). 세 파일 모두 저장한 사본은 Photoshop에서 제대로 보였습니다. Compositor에서 실패한 템플릿의 주요 문제: 질감, 빛 또는 음영이 빠지거나 평평해졌고(7개), 색상이 뚜렷이 달랐습니다(2개).",
     gradeLabel:
       "PhotoCraft는 비교 가능한 22개 파일 중 17개를 통과했습니다. Compositor는 9개를 통과했습니다. 그 9개 중 5개는 색상 보정이 사라지거나 스마트 오브젝트, 모양, 칠 레이어가 일반 픽셀로 바뀌어 편집하기 어려워졌습니다. 이 {{total}}개의 작은 샘플 파일은 등급에 반영되지 않습니다.",
     soloGrade:
-      "이 {{total}}개의 작은 샘플 파일은 등급에 반영되지 않습니다. 원래 테스트에서는 Hue/Saturation 조정이 초록색 영역을 회색으로 바꿨습니다. Agent-Native Desktop 0.2.2541에서는 초록색이 돌아왔지만 왼쪽 색상은 여전히 달랐습니다.",
+      "이 {{total}}개의 작은 샘플 파일은 등급에 반영되지 않습니다. 색조와 채도 변경은 Photoshop에서도 여전히 다르게 보일 수 있습니다.",
     soloHandoff:
       "PhotoCraft의 PSD 26개 모두 레이어가 유지된 채 Photoshop에서 다시 열렸습니다. 빈 레이어 하나만 추가하는 편집을 했기 때문에 이 결과에는 마스크, 텍스트 또는 필터 변경 사항이 포함되지 않습니다.",
     handoff: "두 Mac 앱 비교",
@@ -5224,7 +5308,7 @@ const koKR = {
     switchOr: "{{a}} 또는 {{b}}",
     switchBring: "가져오는 항목",
     switchLead:
-      "**일부 PSD 디자인은 다른 편집기에서 질감, 광택 또는 음영이 사라집니다.** PhotoCraft와 Compositor 모두 Photoshop의 모든 효과를 완벽히 일치시키지는 못합니다.",
+      "**먼저 그림자, 질감, 광택을 확인하세요.** PhotoCraft도 Compositor도 Photoshop의 모든 효과를 재현하지는 못합니다.",
     switchRowTemplates: "Photoshop 템플릿",
     switchLookedRight: "{{total}}개 중 {{passed}}개가 정상적으로 보임",
     switchRowLayer: "템플릿에서 레이어 하나 이동 또는 숨기기",
@@ -5234,10 +5318,10 @@ const koKR = {
     switchOpenedSmall: "작은 테스트 파일 열기 성공",
     switchDidntOpen: "열리지 않음",
     switchNoteWebSamples:
-      "**PhotoCraft 웹 버전(0.24.6)에서는 작은 PSD 샘플 22개 중 12개가 Photoshop 색상과 정확히 일치했습니다.** 32-bit 파일 3개와 자르기 영역이 다른 파일 1개를 제외하면, 5개 파일이 추가로 색상 채널당 8단계 이내에 들어왔습니다(22개 중 17개가 해당 범위 내). 이 샘플들은 템플릿과는 별개입니다. ",
+      "**대부분의 색상은 일치하거나 비슷합니다.** 작은 샘플 파일 중 몇 개는 뚜렷이 다르게 보였으니, 틀리면 안 되는 색상은 꼭 확인하세요. ",
     switchNoteResultsLink: "결과",
     switchNoteBackInPs:
-      "**PhotoCraft에서 다르게 보이는 파일도 Photoshop으로 돌아오면 정상적으로 보일 수 있습니다.** 8비트 샘플 23개 모두 Photoshop에서 다시 열었을 때 원본과 정확히 일치했습니다. 웹 버전에서는 빈 레이어 하나만 추가했습니다. 26개 파일 모두 해당 레이어와 동일한 크기, 색 심도, 레이어 유형을 유지한 채 다시 열렸습니다. ",
+      "**PhotoCraft에서 다르게 보이는 파일도 Photoshop으로 돌아오면 제대로 보일 수 있습니다.** 파일을 돌려보내기 전에 Photoshop에서 직접 편집 결과를 확인하세요. ",
     switchNoteBackInPsLink: "Photoshop에서 다시 연 파일",
     photoshopVerdict:
       "**익숙한 레이어와 단축키를 원한다면 PhotoCraft를 선택하세요.** 수정을 위해 레이어가 포함된 PSD를 다시 보낼 수 있지만, 먼저 Photoshop에서 확인하세요.\n\n더 단순한 작업 공간을 선호하고 주로 완성된 이미지를 전달한다면 Mac에서 빠른 편집용으로 Compositor를 선택하세요. 필터와 스크립팅에는 GIMP가 적합합니다.\n\n클라이언트가 PSD의 모든 요소를 편집 가능한 상태로 유지해야 하거나 팀이 플러그인, 액션, 재사용 가능한 스마트 오브젝트 목업에 의존한다면 Photoshop을 유지하세요.",

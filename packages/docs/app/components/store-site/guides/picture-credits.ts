@@ -29,6 +29,35 @@ function note(text: PictureNote, ...files: string[]) {
 }
 
 credit(
+  {
+    text: "Defender by Romain Guy (cropped and resized)",
+    href: "https://commons.wikimedia.org/wiki/File:Defender_-_Flickr_-_romainguy.jpg",
+    license: {
+      name: "CC0",
+      href: "https://creativecommons.org/publicdomain/zero/1.0/",
+    },
+  },
+  "/store-preview/mods/photocraft-turbo.mp4",
+  "/store-preview/mods/photocraft-turbo.webp",
+  "/store-preview/mods/photocraft-turbo-action.webp",
+);
+credit(
+  {
+    text: "Foyer video by @_spacepi (excerpt)",
+    href: "https://x.com/_spacepi/status/2138711609396941103",
+  },
+  "/store-preview/mods/foyer.mp4",
+);
+credit(
+  {
+    text: "J3 Code video by @worlz_ (excerpt)",
+    href: "https://x.com/worlz_/status/2138319201064419771",
+  },
+  "/store-preview/mods/j3-code.mp4",
+  "/store-preview/mods/workspace-panel.mp4",
+  "/store-preview/mods/image-switcher.mp4",
+);
+credit(
   ["02", "09", "05"].map((number) => ({
     text: "Ocean surface waves " + number + " by Mostafameraji (trimmed)",
     href:
@@ -252,7 +281,7 @@ credit(
   [
     works.desertBus,
     {
-      text: "Bus repainted with local ComfyUI SD 1.5 inpainting on an M4 Mac",
+      text: "Bus repainted with local ComfyUI SD 1.5 inpainting",
       href: "https://www.comfy.org/",
     },
   ],
@@ -260,7 +289,7 @@ credit(
 );
 credit(
   {
-    text: "ComfyUI inpainting workflow run locally on an M4 Mac",
+    text: "ComfyUI inpainting workflow run on our own computer",
     href: "https://www.comfy.org/",
   },
   "/store-preview/guides/comfyui/comfyui-ui-workflow.webp",
@@ -1249,3 +1278,9 @@ credit({
   text: "ChatGPT desktop app showing Codex in the sidebar · OpenAI",
   href: "https://openai.com/codex/",
 });
+
+/** Every credit line, for looking up the ones written in English words. */
+export const creditTexts = () =>
+  [...pictures.values()].flatMap(({ credits }) =>
+    credits.map(({ text }) => text),
+  );

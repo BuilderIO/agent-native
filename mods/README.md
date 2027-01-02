@@ -35,6 +35,10 @@ ffmpeg -i recording.mov -map 0:v:0 -t 6 -an -map_metadata -1 -vf "fps=24,scale=1
 
 Run the pin and catalog commands above to refresh the package digest and public Store assets.
 
+## Editor builds
+
+[editor-builds.json](editor-builds.json) pins the upstream repository, version, commit and any shared fonts and translations for the patched web editors. The release script reads these same inputs for each editor. Keep the numbered patches beside the app's mods. When updating a pin, check the patches against that commit and test both a clean install and an existing project with mods. Keep the previous working edition until the replacement passes.
+
 ## Shared Desktop code
 
 - [Embedded web app mods](../packages/mods/desktop/localWeb) contain guest scripts, styles and extension installers. Desktop supplies the app launcher and Electron lifecycle.
@@ -43,5 +47,7 @@ Run the pin and catalog commands above to refresh the package digest and public 
 - [App routing](../packages/core/src/manifest/routing.ts) and [native capability declarations](../packages/core/src/app-config/native-capabilities.ts) live in core. The [browser control engine](../packages/browser-control-extension-core) accepts approved tab and origin grants from Desktop. Permission prompts, grants, profile state and OS access stay in the host.
 
 ## Publish a Store listing
+
+Start with [Mod listings](../packages/docs/.agents/skills/store-editorial/SKILL.md#mod-listings) for card copy, the full description and gallery. The website uses separate fields for the summary and the opened page.
 
 For a public app, add the mod to `packages/docs/app/components/store-site/store-mods-data.ts` and include its localized name, summary and guide in the docs catalogs. Use the same recognizable icon and preview as Desktop. Show the feature in the app, check that the controls read at card size and remove private details. Check the app’s Mods tab, site search, Desktop search and the share card. Catalog generation checks for a listing, icon and preview before a new source mod ships.

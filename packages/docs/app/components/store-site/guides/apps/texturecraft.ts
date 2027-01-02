@@ -14,14 +14,14 @@ export const texturecraft: AppGuide = {
   edition: "Reviewed December 2026",
   choice: "A free, open-source Substance 3D Painter alternative",
   reason:
-    "TextureCraft puts the tools for painting a new prop in familiar places. **Projects that need their original Painter layers stay in Painter.**",
+    "TextureCraft is free and puts your layers right where you’d expect them in Painter. Can you **pick up where you left off** on a half-painted model?",
   verdict: {
     intro:
-      "**TextureCraft** can use textures exported from Painter. To touch up the original layers, you’ll still need Painter.",
+      "Try **TextureCraft** for a new prop. Keep Painter if you need to edit an existing project’s layers or masks.",
     good: [
       "**You can check your painting as you go.** On Mac, a stroke on the flat texture shows up on the 3D model, so you can catch a misplaced mark early.",
       "**You can build a finish without a brush.** Stack fill layers, masks and edge wear to combine leather, metal and glass across one model.",
-      "**Try it in a browser first.** That’s the edition Get installs, and the separate desktop apps are free too.",
+      "**Try it in a browser first.** That’s the edition you install here, and the separate desktop apps are free too.",
     ],
     bad: [
       "**Earlier Windows releases hit startup crashes.** A Windows user reported crashes at launch before the makers disabled a memory check they suspected.",
@@ -72,7 +72,7 @@ export const texturecraft: AppGuide = {
   tradeoff:
     "**Keep Painter if your studio shares SPP projects or adjustable SBSAR materials from Designer.** TextureCraft uses its own project format.\n\nPainter also supports OpenColorIO color settings. TextureCraft shows the setting but leaves it disabled.",
   performance:
-    "This grade is for TextureCraft’s web version, which is what Get installs. It was much slower than the maker’s Mac app on the same Mac. For heavy work, use the maker’s Mac app. That’s the one we timed against Substance Painter.",
+    "For heavy work on a Mac, **download TextureCraft’s own Mac app**. Creating a project and exporting took roughly ten times as long in the web edition you install here, and baking was slower too. This grade covers the web edition. We used the Mac app for the comparison with Painter.",
   compatibility: {
     heading: "Can I carry on with my Painter projects?",
     table: {
@@ -85,7 +85,7 @@ export const texturecraft: AppGuide = {
           app: "Painter project (.spp)",
           cells: [
             { status: "missing", text: "No SPP reader" },
-            "**All 12 Painter projects were rejected**, and TextureCraft’s roadmap says it has no SPP reader.",
+            "TextureCraft’s command-line tool rejected every Painter project we tried on Linux. We haven’t tested SPP files in the web edition.",
           ],
         },
         {
@@ -135,7 +135,7 @@ export const texturecraft: AppGuide = {
       kind: "images",
       id: "painting-by-hand",
       heading: "Can I paint on the model by hand?",
-      body: "**Good for placing marks on the flat texture, though we haven’t tested a pen tablet.** You can paint on the flat texture and see where the stroke lands on the model. It works the other way too. This stroke on a ball appears on its flat texture.\n\nA mark we painted on the flat texture carried through to exported color and roughness maps. TextureCraft also describes painting across seams directly on the model without marking the back.\n\n**Pen support is newer than Painter’s.** TextureCraft’s release notes describe pressure support on Mac and Linux, but its guide rules it out in desktop browsers.\n\nOne person says it’s hard to change brush size with a pen without also changing hardness. Adobe documents pressure for size and flow in Painter.\n\nWe haven’t tested a tablet in either app.",
+      body: "**Paint on either view.** On Mac, you can see where a stroke on the flat texture lands on the model and vice versa. A mark we painted on the flat texture also showed up in the exported color and roughness maps. TextureCraft says you can paint across seams on the model without marking the back.\n\n**Need pen pressure?** TextureCraft lists support in its Mac and Linux apps and rules it out in desktop browsers. One pen user found it hard to adjust brush size without changing hardness. Adobe documents pressure for size and flow in Painter. We haven’t tested a tablet in either app.",
       images: [],
       clip: texturecraftPaint,
     },
@@ -165,6 +165,7 @@ export const texturecraft: AppGuide = {
   takeaway:
     "**TextureCraft fits new props** when you want familiar layers and masks for free. It’s still in alpha and its project format may change, so finished textures are safer than relying on saved projects alone.\n\n**Stay with Painter** if your team exchanges SPP files, adjusts SBSAR materials or relies on OpenColorIO. A folder of exported images can’t give you those editing controls.",
   feedback: "We checked the same 16 features for Painter and TextureCraft.",
+  gradeNote: "TextureCraft is just over a C overall.",
   method: [
     [
       "We used TextureCraft 0.7.4’s command-line tool for layers and masks, edge wear, baking and rendering, then opened the finished camera on Mac. We also painted and exported textures in TextureCraft 0.7.3 on Mac.",
@@ -176,7 +177,7 @@ export const texturecraft: AppGuide = {
       "We checked the OBJ workaround with TextureCraft 0.7.3 on Mac. Its release notes also describe the addition of pen pressure on Mac and Linux and the removal of a memory check after startup problems reported on Windows 11 in 0.7.0 through 0.7.2.",
     ],
     [
-      "TextureCraft offers desktop apps for Windows, Mac and Linux. Get installs the web edition of 0.7.3.",
+      "TextureCraft offers desktop apps for Windows, Mac and Linux. The version you install here is the web edition.",
     ],
     ["Full support earns one point and partial support earns half."],
     [
@@ -187,7 +188,7 @@ export const texturecraft: AppGuide = {
     ],
     ["It rejected all 12. We didn’t repeat this test in the web edition."],
     [
-      "We timed TextureCraft 0.7.4 against Substance 3D Painter 12.2.1 on a Mac. A separate Linux test with an NVIDIA L4 graphics card compared it with ArmorPaint 1.1 and Material Maker 1.8.",
+      "We timed TextureCraft 0.7.4 against Substance 3D Painter 12.2.1 on a Mac. A separate Linux test with an NVIDIA L4 graphics card compared its web edition with ArmorPaint 1.1 and Material Maker 1.8.",
     ],
     [
       "Bug reports illustrate problems and don’t count toward user feedback grades.",
@@ -230,7 +231,7 @@ export const texturecraft: AppGuide = {
   studies: {},
   notes: {
     "painter-projects":
-      "TextureCraft’s roadmap for version 0.6.1 says it has no reader for Painter’s .spp files.",
+      "Keep Painter if you need to reopen a .spp file. TextureCraft’s roadmap says it can’t read Painter projects.",
     "studio-color":
       "TextureCraft shows the OpenColorIO setting but doesn’t let you use it.",
     "pen-pressure":
@@ -270,7 +271,7 @@ export const texturecraft: AppGuide = {
     ],
     [
       "Will I lose my work if TextureCraft crashes?",
-      "**Crash recovery isn’t verified here.** The recovery options described in the 0.7.4 release notes are newer than the edition Get installs, and we haven’t tested them.",
+      "**Crash recovery isn’t verified here.** TextureCraft’s latest release notes describe recovery options that are newer than the version you install here, and we haven’t tested them.",
       "TextureCraft 0.7.4 release notes",
       "https://github.com/storytold/texturecraft/releases/tag/v0.7.4",
     ],

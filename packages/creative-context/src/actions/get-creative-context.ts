@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, fail } from "@agent-native/core/action";
 import { z } from "zod";
 
 import {
@@ -42,7 +42,11 @@ export default defineAction({
       args.itemId,
       args.itemVersionId,
     );
-    if (!context) throw new Error("Context item not found or not accessible");
+    if (!context)
+      fail("Context item not found or not accessible", {
+        errorCode: "not_found",
+        statusCode: 404,
+      });
     const publicContext = serializePublicContextDetail(context);
     const nativeArtifact = nativeCreativeArtifactFromMetadata(
       context.version.metadata,

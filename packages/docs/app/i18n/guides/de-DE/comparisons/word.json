@@ -137,8 +137,8 @@
       "t": "Die Vorlage „Open Studio Handbook“ in WordCraft 0.21.0. Wenn Sie auf die Überschrift „Why share a studio?“ klicken und „Center align“ wählen, wird sie auf der Seite zentriert. Mit einem Klick auf „Left align“ rückt sie wieder an den linken Rand. Ein letzter Klick setzt den Cursor zurück in den Titel."
     },
     "alt:word:app:wordcraft.rev.intro": {
-      "h": "37d5cae0674c",
-      "t": "WordCraft fühlt sich beim Überarbeiten eines Entwurfs vertraut an, von Randkommentaren bis zur Registerkarte Verweise. Der PDF-Export funktionierte in der Desktop-App, schlug aber in der Version fehl, die Get installiert."
+      "h": "76b7efe70093",
+      "t": "WordCraft fühlt sich beim Überarbeiten eines Entwurfs vertraut an, von Randkommentaren bis zur Registerkarte Verweise. Der PDF-Export funktionierte in der Desktop-App, schlug aber in der Version fehl, die Sie hier installieren."
     },
     "alt:word:app:wordcraft.rev.good[0]": {
       "h": "fed8a97c1921",
@@ -193,8 +193,8 @@
       "t": "Was passiert, wenn WordCraft während des Schreibens abstürzt?"
     },
     "alt:word:app:wordcraft.rev.qa[0].a": {
-      "h": "0293de1fdbf7",
-      "t": "**Speichere vor dem Neuladen von WordCraft im Browser.** In der Web-Edition schien AutoSave ausgeschaltet zu sein. Wir bestätigten die Neulade-Warnung des Browsers und verloren unsere ungespeicherte Bearbeitung.\n\nWordCraft gibt an, dass seine Desktop-App Wiederherstellungskopien speichert, außer bei passwortgeschützten Dateien. Absturz-Wiederherstellung oder Neuladen mit eingeschaltetem AutoSave haben wir nicht getestet."
+      "h": "4b011c141ae9",
+      "t": "**WordCraft aus dem Store stellt nach einem Absturz keine ungespeicherte Arbeit wieder her, also speichere oft.** In der Web-Edition schien AutoSave ausgeschaltet zu sein. Wir bestätigten die Neulade-Warnung des Browsers und verloren unsere ungespeicherte Bearbeitung.\n\nWordCraft gibt an, dass die eigene Desktop-App der Entwickler Wiederherstellungskopien speichert, außer bei passwortgeschützten Dateien. Diese App haben wir nicht getestet."
     },
     "alt:word:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",
@@ -481,8 +481,8 @@
       "t": "**Sie wählen, wessen KI es ist.** GenOffice sagt, Sie können sich mit Genspark anmelden, Ihren eigenen API-Schlüssel für OpenAI, Claude oder Gemini hinzufügen oder ein lokales Modell verwenden."
     },
     "alt:word:app:genoffice-docs.rev.good[2]": {
-      "h": "c68333c91811",
-      "t": "**Sie können offline arbeiten.** GenOffice sagt, Sie können den Assistenten schließen und Dateien auf Ihrem Computer ohne Account bearbeiten; nur ein Online-Assistent sendet Text hinaus."
+      "h": "9151fdc65827",
+      "t": "**Sie können offline arbeiten.** GenOffice sagt, Sie können den Assistenten schließen und Dateien auf Ihrem Computer ohne Account bearbeiten. Nur ein Online-Assistent sendet Text hinaus."
     },
     "alt:word:app:genoffice-docs.rev.bad[0]": {
       "h": "7648343f5203",
@@ -557,8 +557,8 @@
       "t": "**Seitenumbrüche, Fußnoten und erste Seiten können sich ändern**, wenn Sie den Editor wechseln."
     },
     "alt:word:compat.table.caption": {
-      "h": "10d2a6e428f5",
-      "t": "12 GOV.UK-Dokumente bearbeitet und in Word erneut geöffnet, plus eine gesonderte PDF-Prüfung von 22 Dateien (GenOffice schloss 21 ab). Siehe „Wie wir benoten“ für die Edition oder das Tool, das pro App verwendet wurde."
+      "h": "9930db491f33",
+      "t": "Bearbeitete Word-Dokumente, erneut in Word geöffnet, plus eine gesonderte Prüfung der PDF-Seitenzahlen. Siehe „How we grade“ für genaue Zahlen und die pro App verwendete Edition oder das Tool."
     },
     "alt:word:compat.table.col[0]": {
       "h": "ce8c9bff91dd",
@@ -573,48 +573,48 @@
       "t": "Was Sie erwarten können"
     },
     "alt:word:compat.table.row[0].c[0]": {
-      "h": "00bc00b667ab",
-      "t": "4 von 12"
+      "h": "e359d038c1f6",
+      "t": "Ein Drittel bestanden"
     },
     "alt:word:compat.table.row[0].c[1]": {
-      "h": "4373c0a057ee",
-      "t": "18 von 22"
+      "h": "4877ee9649ba",
+      "t": "Die meisten behielten Seitenzahl"
     },
     "alt:word:compat.table.row[0].c[2]": {
       "h": "b938fcfcff70",
       "t": "In einem Dokument verlor eine Tabelle ihre schwarze Schattierung. Dadurch erschienen weiße Überschriften schwarz auf weiß."
     },
     "alt:word:compat.table.row[1].c[0]": {
-      "h": "4b51f2c50447",
-      "t": "2 von 12"
+      "h": "91b706ee84f1",
+      "t": "Sehr wenige bestanden"
     },
     "alt:word:compat.table.row[1].c[1]": {
-      "h": "fa9eded4271d",
-      "t": "15 von 22"
+      "h": "754f28b18feb",
+      "t": "Zwei Drittel behielten Seitenzahl"
     },
     "alt:word:compat.table.row[1].c[2]": {
       "h": "bb58e7ff8ec3",
       "t": "Die meisten Dokumente sahen in Word anders aus. In einem begannen die **Fußnoten bei 8 statt bei 1**."
     },
     "alt:word:compat.table.row[2].c[0]": {
-      "h": "00bc00b667ab",
-      "t": "4 von 12"
+      "h": "e359d038c1f6",
+      "t": "Ein Drittel bestanden"
     },
     "alt:word:compat.table.row[2].c[1]": {
-      "h": "4373c0a057ee",
-      "t": "18 von 22"
+      "h": "4877ee9649ba",
+      "t": "Die meisten behielten Seitenzahl"
     },
     "alt:word:compat.table.row[2].c[2]": {
       "h": "13b3bf1ad76c",
       "t": "In einigen anderen Dateien, die im Desktop-Fenster gespeichert wurden, verloren **ausgeblendete Kommentare ihre Verknüpfung mit der Seite** und Wörter liefen in Bildunterschriften zusammen."
     },
     "alt:word:compat.table.row[3].c[0]": {
-      "h": "fe07d64b91d0",
-      "t": "6 von 12"
+      "h": "5715fb6cbc8e",
+      "t": "Die Hälfte bestanden"
     },
     "alt:word:compat.table.row[3].c[1]": {
-      "h": "614f4f4597ec",
-      "t": "18 von 21"
+      "h": "4877ee9649ba",
+      "t": "Die meisten behielten Seitenzahl"
     },
     "alt:word:compat.table.row[3].c[2]": {
       "h": "87ac5b91d4ff",
@@ -761,8 +761,8 @@
       "t": "**Für lange Berichte beginnen Sie mit LibreOffice Writer**, oder probieren Sie WordCraft oder ONLYOFFICE für ein vertrautes Word-Layout.\n\n**ONLYOFFICE behandelt gemeinsame Entwürfe** über einen verbundenen Dienst, während GenOffice Docs einen KI-Assistenten neben die Seite stellt.\n\n**Bleiben Sie bei Word, wenn andere Menschen Ihre Dokumente jeden Tag bearbeiten**, wenn Sie Word-Makros ausführen oder wenn ein Vertrag von genauen Seitenumbrüchen abhängt."
     },
     "cmp:word:method": {
-      "h": "6c52c509c695",
-      "t": "WordCraft behielt in 13 von 22 PDFs mindestens 95% der Wörter innerhalb von etwa 2 mm ihrer Positionen in Word. ONLYOFFICE tat dies in sieben, und ein separater Vergleich eines Herstellers eines konkurrierenden Tools umfasste 1,000 Dateien.\n\nWir öffneten Kopien, die im Web-Editor von WordCraft bearbeitet wurden, in Word und verwendeten sein Befehlszeilentool für den PDF-Vergleich. Das Budget der Vereinten Nationen wuchs von 44 auf 53 Seiten.\n\nWord ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein.\n\nDie Version, die Sie hier installieren, erhielt keine Punkte für den PDF-Export oder das Vergleichen zweier Entwürfe. Der PDF-Export funktionierte bei einem kurzen Dokument in der Mac-App, aber die Web-Edition gab uns keine Datei. Zwei Entwürfe zu vergleichen braucht die Desktop-App von WordCraft.\n\nHomebrew führt in jedem der 12 geprüften Monate eine neue Version von Word für Mac auf.\n\nWir testeten Word 16.118 selbst am 23. Dezember 2026 für Zitate, sein KI-Schreibpanel, Textspalten und Suchen-und-Ersetzen. Am 24. Dezember suchten wir die Seitenauswahl in den Druckfenstern von Word, ONLYOFFICE 10.0.0 und GenOffice Docs 0.15.259, ohne zu drucken. In Chrome druckte WordCraft die Seiten 2 und 3 in eine PDF. Ein signierter Build von Agent-Native öffnete die PDF von WordCraft in Preview, aber wir haben das Drucken ausgewählter Seiten von dort nicht geprüft. Desktop Word hat keine Linux-Version von Microsoft, sodass Runs on Linux für Word als null zählt und seinen Features-Buchstaben unverändert lässt.\n\nUm Zeilen- und Seitenumbrüche zu vergleichen, probierten wir 22 veröffentlichte Word-Dateien mit jedem der Befehlszeilentools der vier Alternativen aus. Für WordCraft war das das Befehlszeilentool von Version 0.21.0 auf einem Mac. GenOffice Docs beendete 21, und die anderen beendeten alle 22. Wir verglichen die Seiten mit PDFs, die ihre Autoren in Word erstellt hatten. WordCraft und ONLYOFFICE behielten die Seitenzahl in 18 von 22 Dateien, GenOffice Docs in 18 der 21, die es beendete, und LibreOffice Writer in 15 von 22. Wir ließen eine arabische und eine chinesische Datei aus, weil wir ihre Schriftarten nicht übereinstimmen konnten. Agent-Native installiert die Web-Edition von WordCraft, die wir nicht durch diese Prüfungen mit 22 Dateien geschickt haben. Wir testeten sein Export-Menü separat. Wir exportierten außerdem ein kurzes Dokument als PDF in der Mac-App von WordCraft, Version 0.21.0. Ein separater Benchmark rangierte die Server-Edition von ONLYOFFICE an erster Stelle und ein älteres WordCraft, 0.19.1, an zweiter Stelle unter diesen vier.\n\nWir nahmen 20 Word-Dokumente, die auf GOV.UK, der Website der britischen Regierung, veröffentlicht wurden. Ein KI-Agent wählte für 18 davon selbst die Webseiten aus, und eine feste Regel wählte die anderen beiden. Von den 12, die zählen, wählte der Agent 11 aus. Beide Seitenlisten standen fest, bevor eine App eine Kopie speicherte. Später ersetzten wir drei Dokumente mit E-Mail-Adressen durch andere aus denselben Seitenlisten, die unsere Prüfungen bestanden. Einige Apps hatten bis dahin bereits Kopien dieser drei gespeichert, aber wir hatten diese drei noch nicht in Word geöffnet. Ein Skript nahm in jedem Dokument eine kleine Änderung vor und speicherte es. Wir verwendeten die Web-Edition von WordCraft 0.21.0, die Agent-Native installiert, das eigene Fenster von ONLYOFFICE 10.0.0 und LibreOffice Writer 26.8.4 ohne Fenster. Für GenOffice Docs 0.15.259 verwendeten wir sein Befehlszeilentool, nicht das Fenster, in dem Sie arbeiten würden. Wir öffneten die gespeicherten Kopien in Microsoft Word 16.118 auf einem Mac und verglichen ihre Seiten mit den Originalen. Nur 12 der Dokumente zählen, weil die anderen acht Schriftarten verwenden, die nicht auf beiden unserer Test-Macs vorhanden waren.\n\nBei allen vier Apps musste das Original im Editor richtig aussehen und die bearbeitete Kopie anschließend in Word ebenfalls richtig aussehen. KI-Modelle verglichen die zurückgegebenen Seiten, ohne zu wissen, welche App sie gespeichert hatte. Nach unserer ersten Zählung fügten wir eine Prüfung hinzu. In acht dieser 12 Dokumente konnte die Bearbeitung selbst etwas verschoben haben, deshalb nahmen wir dieselbe Bearbeitung in Word vor und verglichen erneut. Eine Änderung, die Word ebenfalls vornimmt, geht nicht zu Lasten einer App. Wir legten diese Regel fest, bevor wir die neuen Ergebnisse sahen. Ein KI-Modell, Claude Opus 5.6, führte diesen zweiten Vergleich durch. Es änderte fünf Ergebnisse. Ein weiteres Dokument kam von allen vier Apps richtig zurück, und ein anderes scheiterte an seiner Rückkehr aus WordCraft.\n\nIn WordCraft selbst sahen 5 der 12 Originale so aus wie in Word. Von diesen fünf kamen vier ebenfalls richtig zurück. Für diese Prüfung verwendeten wir einen WordCraft-Befehl, der die eigenen Schriftarten des Macs lädt. Sie müssen ihn selbst zur Symbolleiste hinzufügen. Sieben Originale sahen in GenOffice Docs auf einem Mac richtig aus. Sechs davon kamen richtig zurück, und das Befehlszeilentool verlor die Textfeld-Bearbeitung im siebten. Von den drei Dokumenten, die von Writer richtig zurückkamen, sahen zwei im Fenster von Writer auf einem Mac mit den Originalschriftarten ebenfalls richtig aus. Im dritten wanderten zwei Checklistenpunkte von Seite 10 auf Seite 9. Der separate Öffnungstest unter Linux verwendete Ersatzschriftarten. Vier Originale sahen in ONLYOFFICE 10.0.0 auf einem Mac mit allen fünf installierten Schriftarten richtig aus. Alle vier gehörten zu den neun bearbeiteten Kopien, die in Word richtig zurückkamen.\n\nIn einer früheren Prüfung von Bearbeiten und Speichern (einschließlich nachverfolgter Änderungen) verwendeten wir das eigene Fenster von ONLYOFFICE, ein Skript, das LibreOffice Writer ohne Öffnen eines Fensters ausführte, und die Befehlszeilentools für WordCraft und GenOffice Docs. Die Befehlszeilen-Kopien von WordCraft behielten bestehende nachverfolgte Änderungen, obwohl wir diese Kopien nicht in Word öffneten. Das Befehlszeilentool von GenOffice Docs speicherte eine neue Bearbeitung als gewöhnlichen Text, selbst mit eingeschaltetem Nachverfolgen. ONLYOFFICE ließ manchmal Leerstellen aus Bildunterschriften fallen oder verlor die Verknüpfung zwischen einem versteckten Kommentar und der Seite. In GenOffice Docs 0.15.893 auf einem Mac tippten wir „early“ und löschten „blue“ in zwei identischen Word-Dateien, einmal mit aktiviertem Track Changes und einmal ohne. Nur die erste Datei speicherte beide Revisionen und zeigte nach dem erneuten Öffnen zwei ausstehende Änderungen an. Accept oder Reject haben wir nicht ausprobiert. Wir haben die Live-Bearbeitung in zwei Browser-Sitzungen auf demselben Computer über unseren eigenen ONLYOFFICE Docs Community 10.0.0-169-Server getestet. Co-Authoring in Desktop Editors oder den KI-Assistenten in GenOffice Docs haben wir nicht getestet. Zitationsstile und Zotero-Unterstützung von WordCraft stammen aus seiner Dokumentation, und die ungetesteten Funktionen von Word aus der Dokumentation von Microsoft.\n\nWir zählen einen Bericht für einen Editor nur, wenn er diesen Editor konkret bespricht oder eine für ihn einzigartige Funktion bewertet. Allgemeine Kommentare zur Office-Suite zählen nicht. Wir fanden 17 Berichte aus erster Hand zu GenOffice Docs."
+      "h": "95f5ec0f0911",
+      "t": "WordCraft behielt in 13 von 22 PDFs mindestens 95% der Wörter innerhalb von etwa 2 mm ihrer Positionen in Word. ONLYOFFICE tat dies in sieben, und ein separater Vergleich eines Herstellers eines konkurrierenden Tools umfasste 1,000 Dateien.\n\nWir öffneten Kopien, die im Web-Editor von WordCraft bearbeitet wurden, in Word und verwendeten sein Befehlszeilentool für den PDF-Vergleich. Das Budget der Vereinten Nationen wuchs von 44 auf 53 Seiten.\n\nWord ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein.\n\nDie Version, die Sie hier installieren, erhielt keine Punkte für den PDF-Export oder das Vergleichen zweier Entwürfe. Der PDF-Export funktionierte bei einem kurzen Dokument in der Mac-App, aber die Web-Edition gab uns keine Datei. Zwei Entwürfe zu vergleichen braucht die Desktop-App von WordCraft.\n\nHomebrew führt in jedem der 12 geprüften Monate eine neue Version von Word für Mac auf.\n\nWir testeten Word 16.118 selbst am 23. Dezember 2026 für Zitate (mit einer erfundenen Quelle), sein KI-Schreibpanel, Textspalten (wobei eine Tabelle mit fester Breite über den rechten Rand hinausragte) und Suchen-und-Ersetzen (13 Vorkommen in einem Schritt). Am 24. Dezember suchten wir die Seitenauswahl in den Druckfenstern von Word, ONLYOFFICE 10.0.0 und GenOffice Docs 0.15.259, ohne zu drucken. In Chrome druckte WordCraft die Seiten 2 und 3 in eine PDF. Ein signierter Build von Agent-Native öffnete die PDF von WordCraft in Preview, aber wir haben das Drucken ausgewählter Seiten von dort nicht geprüft. Desktop Word hat keine Linux-Version von Microsoft, sodass Runs on Linux für Word als null zählt und seinen Features-Buchstaben unverändert lässt.\n\nUm Zeilen- und Seitenumbrüche zu vergleichen, probierten wir 22 veröffentlichte Word-Dateien mit jedem der Befehlszeilentools der vier Alternativen aus. Für WordCraft war das das Befehlszeilentool von Version 0.21.0 auf einem Mac. GenOffice Docs beendete 21, und die anderen beendeten alle 22. Wir verglichen die Seiten mit PDFs, die ihre Autoren in Word erstellt hatten. WordCraft und ONLYOFFICE behielten die Seitenzahl in 18 von 22 Dateien, GenOffice Docs in 18 der 21, die es beendete, und LibreOffice Writer in 15 von 22. Wir ließen eine arabische und eine chinesische Datei aus, weil wir ihre Schriftarten nicht übereinstimmen konnten. Agent-Native installiert die Web-Edition von WordCraft, die wir nicht durch diese Prüfungen mit 22 Dateien geschickt haben. Wir testeten sein Export-Menü separat. Wir exportierten außerdem ein kurzes Dokument als PDF in der Mac-App von WordCraft, Version 0.21.0. Ein separater Benchmark rangierte die Server-Edition von ONLYOFFICE an erster Stelle und ein älteres WordCraft, 0.19.1, an zweiter Stelle unter diesen vier.\n\nWir nahmen 20 Word-Dokumente, die auf GOV.UK, der Website der britischen Regierung, veröffentlicht wurden. Ein KI-Agent wählte für 18 davon selbst die Webseiten aus, und eine feste Regel wählte die anderen beiden. Von den 12, die zählen, wählte der Agent 11 aus. Beide Seitenlisten standen fest, bevor eine App eine Kopie speicherte. Später ersetzten wir drei Dokumente mit E-Mail-Adressen durch andere aus denselben Seitenlisten, die unsere Prüfungen bestanden. Einige Apps hatten bis dahin bereits Kopien dieser drei gespeichert, aber wir hatten diese drei noch nicht in Word geöffnet. Ein Skript nahm in jedem Dokument eine kleine Änderung vor und speicherte es. Wir verwendeten die Web-Edition von WordCraft 0.21.0, die Agent-Native installiert, das eigene Fenster von ONLYOFFICE 10.0.0 und LibreOffice Writer 26.8.4 ohne Fenster. Für GenOffice Docs 0.15.259 verwendeten wir sein Befehlszeilentool, nicht das Fenster, in dem Sie arbeiten würden. Wir öffneten die gespeicherten Kopien in Microsoft Word 16.118 auf einem Mac und verglichen ihre Seiten mit den Originalen. Nur 12 der Dokumente zählen, weil die anderen acht Schriftarten verwenden, die nicht auf beiden unserer Test-Macs vorhanden waren.\n\nBei allen vier Apps musste das Original im Editor richtig aussehen und die bearbeitete Kopie anschließend in Word ebenfalls richtig aussehen. KI-Modelle verglichen die zurückgegebenen Seiten, ohne zu wissen, welche App sie gespeichert hatte. Nach unserer ersten Zählung fügten wir eine Prüfung hinzu. In acht dieser 12 Dokumente konnte die Bearbeitung selbst etwas verschoben haben, deshalb nahmen wir dieselbe Bearbeitung in Word vor und verglichen erneut. Eine Änderung, die Word ebenfalls vornimmt, geht nicht zu Lasten einer App. Wir legten diese Regel fest, bevor wir die neuen Ergebnisse sahen. Ein KI-Modell, Claude Opus 5.6, führte diesen zweiten Vergleich durch. Es änderte fünf Ergebnisse. Ein weiteres Dokument kam von allen vier Apps richtig zurück, und ein anderes scheiterte an seiner Rückkehr aus WordCraft.\n\nIn WordCraft selbst sahen 5 der 12 Originale so aus wie in Word. Von diesen fünf kamen 4 von 12 ebenfalls richtig zurück. Für diese Prüfung verwendeten wir einen WordCraft-Befehl, der die eigenen Schriftarten des Macs lädt. Sie müssen ihn selbst zur Symbolleiste hinzufügen. Sieben Originale sahen in GenOffice Docs auf einem Mac richtig aus. 6 von 12 kamen richtig zurück, und das Befehlszeilentool verlor die Textfeld-Bearbeitung im siebten. Von den drei Dokumenten, die von Writer richtig zurückkamen, sahen 2 von 12 im Fenster von Writer auf einem Mac mit den Originalschriftarten ebenfalls richtig aus. Im dritten wanderten zwei Checklistenpunkte von Seite 10 auf Seite 9. Der separate Öffnungstest unter Linux verwendete Ersatzschriftarten. Vier Originale sahen in ONLYOFFICE 10.0.0 auf einem Mac mit allen fünf installierten Schriftarten richtig aus. Alle 4 von 12 gehörten zu den neun bearbeiteten Kopien, die in Word richtig zurückkamen.\n\nIn einer früheren Prüfung von Bearbeiten und Speichern (einschließlich nachverfolgter Änderungen) verwendeten wir das eigene Fenster von ONLYOFFICE, ein Skript, das LibreOffice Writer ohne Öffnen eines Fensters ausführte, und die Befehlszeilentools für WordCraft und GenOffice Docs. Die Befehlszeilen-Kopien von WordCraft behielten bestehende nachverfolgte Änderungen, obwohl wir diese Kopien nicht in Word öffneten. Das Befehlszeilentool von GenOffice Docs speicherte eine neue Bearbeitung als gewöhnlichen Text, selbst mit eingeschaltetem Nachverfolgen. ONLYOFFICE ließ manchmal Leerstellen aus Bildunterschriften fallen oder verlor die Verknüpfung zwischen einem versteckten Kommentar und der Seite. In GenOffice Docs 0.15.893 auf einem Mac tippten wir „early“ und löschten „blue“ in zwei identischen Word-Dateien, einmal mit aktiviertem Track Changes und einmal ohne. Nur die erste Datei speicherte beide Revisionen und zeigte nach dem erneuten Öffnen zwei ausstehende Änderungen an. Accept oder Reject haben wir nicht ausprobiert. Wir haben die Live-Bearbeitung in zwei Browser-Sitzungen auf demselben Computer über unseren eigenen ONLYOFFICE Docs Community 10.0.0-169-Server getestet. Co-Authoring in Desktop Editors oder den KI-Assistenten in GenOffice Docs haben wir nicht getestet. Zitationsstile und Zotero-Unterstützung von WordCraft stammen aus seiner Dokumentation, und die ungetesteten Funktionen von Word aus der Dokumentation von Microsoft.\n\nWir zählen einen Bericht für einen Editor nur, wenn er diesen Editor konkret bespricht oder eine für ihn einzigartige Funktion bewertet. Allgemeine Kommentare zur Office-Suite zählen nicht. Wir fanden 17 Berichte aus erster Hand zu GenOffice Docs."
     },
     "cmp:word:row:word-files.note": {
       "h": "28b8d47c0b24",
@@ -777,8 +777,8 @@
       "t": "Ändern Sie einmal eine Überschriftenvorlage, und alle passenden Überschriften werden angepasst."
     },
     "cmp:word:row:find-and-replace.note": {
-      "h": "0893634203b4",
-      "t": "WordCraft, LibreOffice Writer, ONLYOFFICE und GenOffice Docs können ein Wort im ganzen Dokument ersetzen. In Word für Mac ersetzte „Replace All“ 13 Vorkommen in einem Schritt. Die Änderung blieb nach dem Speichern und erneuten Öffnen erhalten."
+      "h": "90723f04ffb1",
+      "t": "WordCraft, LibreOffice Writer, ONLYOFFICE und GenOffice Docs können ein Wort im ganzen Dokument ersetzen. In Word für Mac aktualisierte Replace All jedes Vorkommen in unserem Dokument in einem Schritt und behielt die Änderung nach dem Speichern bei."
     },
     "cmp:word:row:tables.note": {
       "h": "93edc08ac2ee",
@@ -841,12 +841,12 @@
       "t": "Mit Word und LibreOffice Writer können Sie Serienbriefe drucken oder per E-Mail versenden. WordCraft und GenOffice Docs erstellen die Briefe, versenden sie aber nicht. ONLYOFFICE bietet den Seriendruck für online gespeicherte Dokumente, nicht für Dateien auf Ihrem Computer."
     },
     "cmp:word:row:citations.note": {
-      "h": "31d5ec05adb1",
-      "t": "WordCraft und LibreOffice Writer haben integrierte Zitierwerkzeuge. ONLYOFFICE nutzt dafür Plugins für Zotero oder Mendeley. GenOffice Docs funktioniert mit Zotero. In Word für Mac funktionierten „Insert Citation“ und „Works Cited“ in unserem eigenen Testdokument mit einer erfundenen Quelle."
+      "h": "4f93a597c3e0",
+      "t": "WordCraft und LibreOffice Writer haben integrierte Zitierwerkzeuge. ONLYOFFICE nutzt dafür Plugins für Zotero oder Mendeley. GenOffice Docs funktioniert mit Zotero. In Word für Mac fügten Insert Citation und Works Cited einen Beleg hinzu und formatierten ihn in unserem Dokument."
     },
     "cmp:word:row:columns.note": {
-      "h": "26a6f45df7a8",
-      "t": "Mit WordCraft, LibreOffice Writer, ONLYOFFICE und GenOffice Docs können Sie Text in Spalten setzen, etwa für einen Newsletter. In Word für Mac blieben zwei Spalten für das gesamte Dokument nach dem Speichern und erneuten Öffnen erhalten. Die Tabelle mit fester Breite in unserem Testdokument ragte rechts über den Rand hinaus."
+      "h": "0efeeedf545e",
+      "t": "Mit WordCraft, LibreOffice Writer, ONLYOFFICE und GenOffice Docs können Sie Text in Spalten setzen, etwa für einen Newsletter. In Word für Mac blieb ein zweispaltiges Layout nach dem Speichern intakt, allerdings ragte eine Tabelle mit fester Breite rechts über den Rand hinaus."
     },
     "cmp:word:row:equations.note": {
       "h": "7ac54eeb0a5e",

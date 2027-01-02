@@ -149,16 +149,16 @@
       "t": "**Zeigen Sie einen Plan im Maßstab.** Der Guide von CADCraft beschreibt, wie man den Maßstab einer Ansicht auf einem Blatt festlegt. Sie können die Zeichnung selbst in voller Größe behalten."
     },
     "alt:autocad:app:cadcraft.rev.good[1]": {
-      "h": "3b0dbc504866",
-      "t": "**Ein Panel ausfüllen, ohne die Löcher zu verdecken.** Das Muster auf unserem Panel druckte in Schwarz und blieb in der gespeicherten DXF bearbeitbar."
+      "h": "0144e84dd558",
+      "t": "**Ein Panel ausfüllen, ohne die Löcher zu verdecken.** Die Schraffur lässt sich schwarz drucken und bleibt in der DXF bearbeitbar."
     },
     "alt:autocad:app:cadcraft.rev.bad[0]": {
       "h": "59c179a0cf89",
       "t": "**Es befindet sich noch in der Pre-Alpha-Phase und erschien erstmals im Oktober 2026.** Die Entwickler raten davon ab, es für Kundenarbeit zu verwenden."
     },
     "alt:autocad:app:cadcraft.rev.bad[1]": {
-      "h": "d91eb9341d58",
-      "t": "**Die hier angebotene Version braucht DXF für AutoCAD-Zeichnungen.** Sie kann keine DWGs öffnen und hat kein autosave, sodass das Schließen des Tabs ungespeicherte Arbeit verlieren kann."
+      "h": "66cd263de147",
+      "t": "**Die hier angebotene Version braucht DXF für AutoCAD-Zeichnungen.** Sie kann keine DWGs öffnen. Sie stellt ungespeicherte Arbeit nach einem geschlossenen Tab oder einem Absturz wieder her, speichert dein DXF aber nicht für dich."
     },
     "alt:autocad:app:cadcraft.rev.bad[2]": {
       "h": "f7c73f1d03b6",
@@ -245,8 +245,8 @@
       "t": "**DXF verwenden, um mit einzelnen Layern zu arbeiten.** Unser Hausplan behielt seinen separaten Verglasungslayer."
     },
     "alt:autocad:app:librecad.bad": {
-      "h": "3c5779aa4e98",
-      "t": "**Keine unserer fünf DWGs öffnete sich** im grundlegenden Importer von LibreCAD, darunter beide älteren R14-Zeichnungen."
+      "h": "01fb4fa9540c",
+      "t": "**Selbst ältere DWGs lassen sich nicht immer öffnen.** Bitten Sie um eine DXF-Kopie."
     },
     "alt:autocad:app:librecad.slides[0].alt": {
       "h": "96644ed64e72",
@@ -269,16 +269,16 @@
       "t": "**DXF verwenden, um mit einzelnen Layern zu arbeiten.** Unser Hausplan behielt seinen separaten Verglasungslayer."
     },
     "alt:autocad:app:librecad.rev.good[1]": {
-      "h": "7fa4d48558c2",
-      "t": "**Ein Symbol einmal bearbeiten, um jede Kopie zu aktualisieren.** Alle drei Kopien unseres Pflanzensymbols behielten den neuen Ring in der gespeicherten Zeichnung."
+      "h": "1e1b50d5ba3e",
+      "t": "**Ein Symbol einmal bearbeiten, um jede Kopie zu aktualisieren.** Fügen Sie die Kopien über die Blockliste ein, damit sie denselben Block verwenden."
     },
     "alt:autocad:app:librecad.rev.bad[0]": {
-      "h": "3c5779aa4e98",
-      "t": "**Keine unserer fünf DWGs öffnete sich** im grundlegenden Importer von LibreCAD, darunter beide älteren R14-Zeichnungen."
+      "h": "01fb4fa9540c",
+      "t": "**Selbst ältere DWGs lassen sich nicht immer öffnen.** Bitten Sie um eine DXF-Kopie."
     },
     "alt:autocad:app:librecad.rev.bad[1]": {
-      "h": "8a0643c4b74c",
-      "t": "**Beide benannten Blätter verschwanden.** LibreCAD behielt den Grundriss, ersetzte die Blätter aber durch ein leeres Layout."
+      "h": "f6f519da57ea",
+      "t": "**Der Grundriss kann bleiben, während die Blätter verschwinden.** Aus zwei benannten Blättern wurde ein leeres Layout."
     },
     "alt:autocad:app:librecad.rev.q[0].text": {
       "h": "44f15dd0b33c",
@@ -345,8 +345,8 @@
       "t": "Kann ich aus LibreCAD maßstabsgetreu drucken?"
     },
     "alt:autocad:app:librecad.rev.qa[2].a": {
-      "h": "2aa71e98ba18",
-      "t": "**Ja, zu einem PDF.** Mit korrekt eingestellten Zeichnungseinheiten war unser 1:50-PDF auf den nächsten Millimeter genau.\n\nWir haben keinen Papierausdruck gemessen."
+      "h": "fe8c57fd6283",
+      "t": "**Ja, zu einem PDF.** Bei der 13,5 m langen Strecke stimmte das Maß im PDF im Maßstab 1:50 auf den Millimeter genau. Prüfen Sie den Maßstab nochmals auf Papier."
     },
     "alt:autocad:app:librecad.rev.qa[2].sources[0]": {
       "h": "e4c00d2e6f2a",
@@ -409,8 +409,8 @@
       "t": "**Der DWG-Import verschwindet, wenn die Professional-Testversion endet.** Keine unserer drei R14-Zeichnungen öffnete sich in Community."
     },
     "alt:autocad:app:qcad.rev.bad[1]": {
-      "h": "eaecbc9dd664",
-      "t": "**Beide Blätter in unserem gespeicherten DXF verloren ihre Planbilder.** Blatt-Ansichtsfenster und verknüpfte Zeichnungen brauchen QCAD Professional."
+      "h": "28922cbeba84",
+      "t": "**Bilder auf den Blättern können verschwinden**, wenn Sie eine DXF speichern. Blatt-Ansichtsfenster und verknüpfte Zeichnungen brauchen QCAD Professional."
     },
     "alt:autocad:app:qcad.rev.q[0].text": {
       "h": "eb76f137959c",
@@ -497,8 +497,8 @@
       "t": "**Ein bearbeitetes DXF kann richtig aussehen und trotzdem Daten verlieren.** Keine der drei kostenlosen Apps gab alle Zeichnungsdetails über unseren Satz hinweg intakt zurück."
     },
     "alt:autocad:compat.table.caption": {
-      "h": "340ba39e68b0",
-      "t": "Alle drei Apps begannen mit denselben 20 öffentlichen Zeichnungen. Eine Zeichnung kann in AutoCAD richtig aussehen, selbst wenn ihre Einheiten oder Layer sich geändert haben."
+      "h": "36259b6eaf2c",
+      "t": "Ein ungenutzter Linientyp zählt ebenso als Änderung wie ein fehlendes Blatt. Prüfen Sie die Zeichnung vor dem Versand in AutoCAD."
     },
     "alt:autocad:compat.table.col[0]": {
       "h": "bb90152769d2",
@@ -517,36 +517,36 @@
       "t": "Desktop-App dokumentiert; Web-Edition braucht DXF"
     },
     "alt:autocad:compat.table.row[0].c[1]": {
-      "h": "14f50feaae0a",
-      "t": "18 von 20 Zeichnungen geöffnet"
+      "h": "737a9ac7b84c",
+      "t": "Alle DXFs geöffnet"
     },
     "alt:autocad:compat.table.row[0].c[2]": {
-      "h": "40cf319e53b2",
-      "t": "**AutoCAD konnte eine gespeicherte Kopie nicht öffnen.** CADCraft schnitt in einer Zeichnung zwei Linien unter den Bohrhinweisen kurz ab und fügte 17 von 18 Kopien eine leere Ebene hinzu."
+      "h": "6b21f731f226",
+      "t": "**AutoCAD konnte eine gespeicherte Kopie nicht öffnen.** Die meisten Kopien erhielten eine leere Ebene. Bei einer Zeichnung waren zwei Linien unter den Bohrhinweisen verkürzt."
     },
     "alt:autocad:compat.table.row[1].c[0]": {
       "h": "15bf4a1d94b3",
       "t": "Keines unserer DWGs öffnete sich unter Linux"
     },
     "alt:autocad:compat.table.row[1].c[1]": {
-      "h": "14f50feaae0a",
-      "t": "18 von 20 Zeichnungen geöffnet"
+      "h": "737a9ac7b84c",
+      "t": "Alle DXFs geöffnet"
     },
     "alt:autocad:compat.table.row[1].c[2]": {
-      "h": "e7aa02d1fc73",
-      "t": "**Drei Zeichnungen, die richtig aussahen, änderten Einheiten**, und vier Kopien verloren Seiten-Tabs. Alle 18 Kopien gewannen ungenutzte Linientypen hinzu, und AutoCAD konnte eine nicht öffnen."
+      "h": "1dcde4f2ca6e",
+      "t": "**Einheiten können sich ändern und Layout-Reiter verschwinden.** Eine Kopie ließ sich in AutoCAD nicht öffnen."
     },
     "alt:autocad:compat.table.row[2].c[0]": {
       "h": "15bf4a1d94b3",
       "t": "Keines unserer DWGs öffnete sich unter Linux"
     },
     "alt:autocad:compat.table.row[2].c[1]": {
-      "h": "14f50feaae0a",
-      "t": "18 von 20 Zeichnungen geöffnet"
+      "h": "737a9ac7b84c",
+      "t": "Alle DXFs geöffnet"
     },
     "alt:autocad:compat.table.row[2].c[2]": {
-      "h": "69c36fc64170",
-      "t": "**AutoCAD konnte eine gespeicherte Kopie nicht öffnen.** QCAD fügte 14 von 18 Kopien einen leeren Seiten-Tab und 17 ungenutzte Linientypen hinzu."
+      "h": "d3c7035dfdd5",
+      "t": "**AutoCAD konnte eine gespeicherte Kopie nicht öffnen.** Selbst einwandfrei aussehende Zeichnungen erhielten einen leeren Reiter und ungenutzte Linientypen."
     },
     "orig:autocad:win.alt": {
       "h": "8c287fe57078",
@@ -586,15 +586,15 @@
     },
     "orig:autocad:perf.short[e282ff9a505c]": {
       "h": "ed12b0a84a6e",
-      "t": "Eine Zeichnung mit 300,000 Objekten öffnen"
+      "t": "Eine Zeichnung mit 300.000 Objekten öffnen"
     },
     "orig:autocad:st:librecad-stretch-dimensions.heading": {
       "h": "40b12433c04e",
       "t": "Passt das Teil nach einer neuen Messung noch?"
     },
     "orig:autocad:st:librecad-stretch-dimensions.body": {
-      "h": "0241eeea2a4a",
-      "t": "**Das Maß aktualisierte sich, aber das Teil änderte seine Form.** Unser erstes Strecken in LibreCAD ließ das alte Maß stehen.\n\nAls wir die Maßpunkte einbezogen, änderte sich das Maß von 37 auf 47, aber die aufrechten Kanten begannen sich zu neigen."
+      "h": "a6baf1cfad9b",
+      "t": "**Prüfen Sie neben dem Maß auch die Form.** Beim Strecken in LibreCAD kann das alte Maß stehen bleiben. Mit ausgewählten Maßpunkten kann es stimmen, obwohl gerade Kanten schräg werden."
     },
     "orig:autocad:st:librecad-stretch-dimensions.img[0].alt": {
       "h": "ff59c1498ae5",
@@ -609,12 +609,12 @@
       "t": "**CADCraft in Agent-Native kann DWG nicht öffnen oder verlinkte Zeichnungen laden.** CADCrafts eigene Desktop-App unterstützt beides, aber das Speichern einer DWG kann Objekte verwerfen.\n\nQCAD erfordert Professional für DWG-Dateien, Kopien entlang eines Pfads, Bemaßungsstile, Blattansichtsfenster und verlinkte Zeichnungen. Diese fünf Werkzeuge fehlen in QCAD Community.\n\nFür einfache 2D-Pläne beginnen Sie mit Layern, Blöcken, Fangfunktionen und DXF."
     },
     "cmp:autocad:takeaway": {
-      "h": "890fe60cf91a",
-      "t": "**Behalte AutoCAD, wenn Kunden bearbeitbare DWGs erwarten**, du in 3D modellierst oder Blätter über Zeichnungen verwaltest. Selbst ein DXF, das richtig aussieht, kann mit geänderten Einheiten, zusätzlichen Ebenen oder fehlenden Seiten-Tabs zurückkommen.\n\nProbiere CADCraft für persönliche 2D-Pläne, die nicht nach AutoCAD zurückmüssen. DXF-Dateien sind der Weg hinein aus einem Browser, und das Schließen eines Tabs kann ungespeicherte Bearbeitungen verlieren, weil es kein autosave gibt.\n\nProbiere LibreCAD für DXF-Arbeit auf einem einzigen Blatt, besonders wenn du Symbole wiederverwendest oder ein skaliertes PDF brauchst. Ein leeres Layout ersetzte in unserem Plan beide benannten Blätter.\n\nProbiere QCAD Community für Tastatur-Entwerfen, wenn dein Team DXF 2000 akzeptiert. Beide Blätter in unserem gespeicherten DXF verloren ihre Planbilder."
+      "h": "ae69209373fc",
+      "t": "**Behalte AutoCAD, wenn Kunden bearbeitbare DWGs erwarten**, du in 3D modellierst oder Blätter über Zeichnungen verwaltest. Selbst ein DXF, das richtig aussieht, kann mit geänderten Einheiten, zusätzlichen Ebenen oder fehlenden Seiten-Tabs zurückkommen.\n\nProbiere CADCraft für persönliche 2D-Pläne, die nicht nach AutoCAD zurückmüssen. DXF-Dateien sind der Weg hinein aus einem Browser. Ungespeicherte Bearbeitungen kommen nach einem geschlossenen Tab oder einem Absturz zurück, aber du speicherst das DXF selbst.\n\nProbiere LibreCAD für DXF-Arbeit auf einem einzigen Blatt, besonders wenn du Symbole wiederverwendest oder ein skaliertes PDF brauchst. Ein leeres Layout ersetzte in unserem Plan beide benannten Blätter.\n\nProbiere QCAD Community für Tastatur-Entwerfen, wenn dein Team DXF 2000 akzeptiert. Beide Blätter in unserem gespeicherten DXF verloren ihre Planbilder."
     },
     "cmp:autocad:method": {
-      "h": "48907c18778f",
-      "t": "Ergänzend zur Autodesk-Dokumentation haben wir AutoCAD 2027 für Mac vor allem mit Skripten getestet, die Zeichnungsdaten prüften. Nach dem Bearbeiten und erneuten Öffnen einer DWG verglichen wir die Objektzahlen. Wir haben nicht jedes Objekt auf Änderungen geprüft. Wir verwendeten CADCraft Web 0.21.0, um das Jubilee-Heckpanel von Joshua Vasquez (CC BY 4.0) auszufüllen, ein monochromes PDF mit der cyanfarbenen Schraffur in Schwarz auf einer A4-Seite zu drucken und die Schraffur nach dem erneuten Öffnen der DXF zu bearbeiten. Wir versuchten außerdem, eine DWG und eine DXF als Referenzen anzuhängen. Wir verwendeten die Quellen zu Web 0.21.0 für DWG, Schraffuren, Plotstile, 3D-Modellierung, Blattlayouts und DXF. Auf einem Mac mit Agent-Native Desktop 0.2.2508 installierten wir CADCraft über Get, erstellten eine zweispaltige Tabelle und wählten eine CSV in der Mac-Dateiauswahl aus. Wir lasen außerdem die Desktop-Dokumentation zu 0.22.1 für DWG, CSV-Verknüpfungen und verlinkte Zeichnungen. Die übrigen Zeilen verwenden Quellen zu 0.22.1.\n\nWir testeten LibreCAD 2.2.1.6 und QCAD Community 27.1.0.0 in ihren Fenstern unter Linux. Wir bauten die kostenlose QCAD-Edition aus dem Quellcode mit kleinen Codeänderungen für Linux- und Qt-Kompatibilität.\n\nFür unsere Funktionsprüfungen unter Linux versuchten wir jede DWG mindestens zweimal. LibreCAD konnte keine von fünf DWGs öffnen, darunter keine der beiden R14-Zeichnungen. QCAD Community konnte keine der drei R14-Dateien öffnen, die wir versuchten. Wir prüften gespeicherte DXFs in jeder App und verwendeten Skripte, um Blattinhalte zu untersuchen. In beiden versuchten wir außerdem Fangfunktionen, Layer, Blöcke, Schraffuren, formatierte Hinweise, schwarz-weiße PDFs und runde Kopien.\n\nLibreCAD führte den Verglasungslayer in einem Hausplan mit drei Schlafzimmern auf. Der Ring, den wir zu einem Pflanzensymbol hinzufügten, erschien nach dem erneuten Öffnen in allen drei Kopien. Weitere Funktionsdetails stammen aus der Dokumentation und dem öffentlichen Quellcode der Anbieter.\n\nJede Funktion zählt gleich, mit halben Punkten für teilweise Unterstützung. Für LibreCAD und QCAD Community markierten wir eine Funktion als fehlend, wenn wir sie nicht in der Dokumentation des Anbieters oder im öffentlichen Quellcode für die getestete Version fanden. Werkzeuge, die QCAD Professional erfordern, erhalten für Community keine Punkte.\n\nFür die Kompatibilität verwendeten wir denselben Satz von 20 Zeichnungen für CADCraft Web 0.21.0, QCAD Community und LibreCAD. Die 20 Zeichnungen sind öffentliche Dateien, die Maschinenteile, Panels und Bauteile zeigen und von sieben Unternehmen und Open-Hardware-Projekten veröffentlicht wurden. Die meisten zeigen ein einzelnes Teil, und acht haben weniger als 20 Formen. Sie zeigen nicht, wie eine App einen vollständigen Satz von Bauplänen handhabt. Eine Zeichnung musste in der getesteten App und anschließend wieder in AutoCAD richtig aussehen. Wir zählten nur Kopien, die unsere Bearbeitung ohne andere Änderungen behielten. Ungenutzte Einträge, die eine App hinzufügt oder entfernt, etwa ein leerer Layer oder ein zusätzlicher Linientyp, zählen als Änderung. LibreCAD fügte zu allen 18 Kopien, die es speicherte, ungenutzte Linientypen hinzu und konnte die beiden DWGs nicht öffnen, sodass keine der 20 bestand. In 12 sah die Zeichnung selbst in beiden Apps richtig aus. LibreCAD änderte außerdem die Einheiten in drei dieser 12 und verlor in vier der 18 Kopien Blattregister. Unsere erste Ansicht von zwei anderen zeigte nur eine Ecke, sodass wir nicht beurteilen konnten, wie sie aussahen. QCAD Community konnte die beiden DWGs ebenfalls nicht öffnen, und keine der 20 bestand. In 12 sah die Zeichnung selbst in beiden Apps richtig aus. QCAD Community fügte zu 14 Kopien, darunter jene 12, ein leeres Blattregister hinzu und zu 17 der 18 Kopien, die es speicherte, ungenutzte Linientypen. CADCraft fügte zu 17 Kopien einen leeren Layer hinzu. In einer anderen wurden zwei Linien unter den Bohrungshinweisen gekürzt. Es konnte die beiden DWGs nicht öffnen, und keine der 20 bestand. In 14 sah die Zeichnung selbst in beiden Apps richtig aus. AutoCAD konnte eine der Kopien von jeder dieser drei Apps nicht öffnen. AutoCAD ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein.\n\nFehlerberichte zählen nicht zum Nutzerfeedback. Zuletzt aktualisiert Dezember 2026."
+      "h": "fa146eb3825a",
+      "t": "Ergänzend zur Autodesk-Dokumentation haben wir AutoCAD 2027 für Mac vor allem mit Skripten getestet, die Zeichnungsdaten prüften. Nach dem Bearbeiten und erneuten Öffnen einer DWG verglichen wir die Objektzahlen. Wir haben nicht jedes Objekt auf Änderungen geprüft. Wir verwendeten CADCraft Web 0.21.0, um das Jubilee-Heckpanel von Joshua Vasquez (CC BY 4.0) auszufüllen, ein monochromes PDF mit der cyanfarbenen Schraffur in Schwarz auf einer A4-Seite zu drucken und die Schraffur nach dem erneuten Öffnen der DXF zu bearbeiten. Wir versuchten außerdem, eine DWG und eine DXF als Referenzen anzuhängen. Wir verwendeten die Quellen zu Web 0.21.0 für DWG, Schraffuren, Plotstile, 3D-Modellierung, Blattlayouts und DXF. Auf einem Mac mit Agent-Native Desktop 0.2.2508 installierten wir CADCraft über Get, erstellten eine zweispaltige Tabelle und wählten eine CSV in der Mac-Dateiauswahl aus. Wir lasen außerdem die Desktop-Dokumentation zu 0.22.1 für DWG, CSV-Verknüpfungen und verlinkte Zeichnungen. Die übrigen Zeilen verwenden Quellen zu 0.22.1.\n\nWir testeten LibreCAD 2.2.1.6 und QCAD Community 27.1.0.0 in ihren Fenstern unter Linux. Wir bauten die kostenlose QCAD-Edition aus dem Quellcode mit kleinen Codeänderungen für Linux- und Qt-Kompatibilität.\n\nFür unsere Funktionsprüfungen unter Linux versuchten wir jede DWG mindestens zweimal. LibreCAD konnte keine von fünf DWGs öffnen, darunter keine der beiden R14-Zeichnungen. QCAD Community konnte keine der drei R14-Dateien öffnen, die wir versuchten. Wir prüften gespeicherte DXFs in jeder App und verwendeten Skripte, um Blattinhalte zu untersuchen. In beiden versuchten wir außerdem Fangfunktionen, Layer, Blöcke, Schraffuren, formatierte Hinweise, schwarz-weiße PDFs und runde Kopien.\n\nLibreCAD führte den Verglasungslayer in einem Hausplan mit drei Schlafzimmern auf. Der Ring, den wir zu einem Pflanzensymbol hinzufügten, erschien nach dem erneuten Öffnen in allen drei Kopien. Weitere Funktionsdetails stammen aus der Dokumentation und dem öffentlichen Quellcode der Anbieter.\n\nJede Funktion zählt gleich, mit halben Punkten für teilweise Unterstützung. Für LibreCAD und QCAD Community markierten wir eine Funktion als fehlend, wenn wir sie nicht in der Dokumentation des Anbieters oder im öffentlichen Quellcode für die getestete Version fanden. Werkzeuge, die QCAD Professional erfordern, erhalten für Community keine Punkte.\n\nFür die Kompatibilität verwendeten wir denselben Satz von 20 Zeichnungen für CADCraft Web 0.21.0, QCAD Community und LibreCAD. Die 20 Zeichnungen sind öffentliche Dateien, die Maschinenteile, Panels und Bauteile zeigen und von sieben Unternehmen und Open-Hardware-Projekten veröffentlicht wurden. Die meisten zeigen ein einzelnes Teil, und acht haben weniger als 20 Formen. Sie zeigen nicht, wie eine App einen vollständigen Satz von Bauplänen handhabt. Eine Zeichnung musste in der getesteten App und anschließend wieder in AutoCAD richtig aussehen. Wir zählten nur Kopien, die unsere Bearbeitung ohne andere Änderungen behielten. Ungenutzte Einträge, die eine App hinzufügt oder entfernt, etwa ein leerer Layer oder ein zusätzlicher Linientyp, zählen als Änderung. LibreCAD fügte zu allen 18 Kopien, die es speicherte, ungenutzte Linientypen hinzu und konnte die beiden DWGs nicht öffnen, sodass keine der 20 bestand. In 12 sah die Zeichnung selbst in beiden Apps richtig aus. LibreCAD änderte außerdem die Einheiten in drei dieser 12 und verlor in vier der 18 Kopien Blattregister. Unsere erste Ansicht von zwei anderen zeigte nur eine Ecke, sodass wir nicht beurteilen konnten, wie sie aussahen. QCAD Community konnte die beiden DWGs ebenfalls nicht öffnen, und keine der 20 bestand. In 12 sah die Zeichnung selbst in beiden Apps richtig aus. QCAD Community fügte zu 14 Kopien, darunter jene 12, ein leeres Blattregister hinzu und zu 17 der 18 Kopien, die es speicherte, ungenutzte Linientypen. CADCraft fügte zu 17 Kopien einen leeren Layer hinzu. In einer anderen wurden zwei Linien unter den Bohrungshinweisen gekürzt. Es konnte die beiden DWGs nicht öffnen, und keine der 20 bestand. In 14 sah die Zeichnung selbst in beiden Apps richtig aus. AutoCAD konnte eine der Kopien von jeder dieser drei Apps nicht öffnen. AutoCAD ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein.\n\nFehlerberichte zählen nicht zum Nutzerfeedback. Zuletzt aktualisiert Dezember 2026.\n\nIn LibreCAD blieb beim ersten Strecken das alte Maß stehen. Mit ausgewählten Maßpunkten wechselte es von 37 auf 47. Bei 1:50 maßen wir im PDF für 13,5 m 270,065 mm statt 270 mm. Einen Ausdruck haben wir nicht vermessen."
     },
     "cmp:autocad:row:dwg-files.note": {
       "h": "89f3a5191ad4",
@@ -657,8 +657,8 @@
       "t": "Der Texteditor von CADCraft zeigt die endgültige Platzierung von Tabs, Einrückungen und Spalten beim Tippen nicht. LibreCAD und QCAD Community können Schriftarten und Zeilenabstand ändern, aber keiner der Editoren hat Steuerelemente für Tabs, Einrückungen oder Spalten."
     },
     "cmp:autocad:row:dxf-files.note": {
-      "h": "4413c53603bd",
-      "t": "Wir öffneten die gespeicherte DXF in CADCraft erneut, wählten die Schraffur aus und änderten ihren Maßstab auf 3. Laut Dokumentation speichert CADCraft DXF-Dateien von 2000 bis 2018. R12 kann nicht gespeichert werden, und einzelne Linien, die mehrere Pfeile mit einer Notiz verbinden, können zusammengeführt werden. Unter Linux speicherte LibreCAD eine DXF-Kopie im Format 2007. QCAD Community öffnete einige DXF 2018-Zeichnungen, bot zum Speichern aber nur DXF 2000 (R15) an. Beide Linux-Apps verloren Inhalte auf Papierblättern."
+      "h": "db4d598134d6",
+      "t": "Laut Dokumentation speichert CADCraft DXF-Dateien von 2000 bis 2018. R12 kann nicht gespeichert werden, und einzelne Linien, die mehrere Pfeile mit einer Notiz verbinden, können zusammengeführt werden. Unter Linux speicherte LibreCAD eine DXF-Kopie im Format 2007. QCAD Community öffnete einige DXF 2018-Zeichnungen, bot zum Speichern aber nur DXF 2000 (R15) an. Beide Linux-Apps verloren Inhalte auf Papierblättern."
     },
     "cmp:autocad:row:plot-styles.note": {
       "h": "f85c44805fe2",
@@ -685,8 +685,8 @@
       "t": "CADCraft fehlt AutoCADs Trace-Werkzeug, um eine Zeichnung zu markieren, ohne das Original zu ändern. LibreCAD und QCAD Community fehlt eines ebenfalls. Das Markieren auf einem separaten Layer ändert die Zeichnung weiterhin."
     },
     "cmp:autocad:row:linked-tables.note": {
-      "h": "8dc288e55588",
-      "t": "Nach dem Aktualisieren der Verknüpfung zeigte die Tabelle in unserer AutoCAD-Zeichnung die neuen Excel-Werte. Wählen Sie in CADCraft den Tabellenrahmen aus und wählen Sie Insert → Data Link. Durch die Auswahl einer CSV wurde unsere Tabelle mit Namen und Städten gefüllt. Wir haben nicht geprüft, ob spätere Änderungen an der Datei übernommen wurden. Sie können weder einen Excel-Bereich verknüpfen noch Änderungen zurückschreiben. LibreCAD kann Punkte aus einer Textdatei importieren, und QCAD Community kann anhand einer CSV zeichnen. Wir fanden in keiner der beiden Apps eine Möglichkeit, eine Tabelle mit der Datei verknüpft zu halten."
+      "h": "cc3045ccbe0b",
+      "t": "Nach dem Aktualisieren der Verknüpfung zeigte die Tabelle in unserer AutoCAD-Zeichnung die neuen Excel-Werte. Wählen Sie in CADCraft den Tabellenrahmen aus und wählen Sie Insert → Data Link. Wählen Sie eine CSV-Datei, um die Tabelle zu füllen. Wir haben nicht geprüft, ob spätere Änderungen an der Datei übernommen wurden. Sie können weder einen Excel-Bereich verknüpfen noch Änderungen zurückschreiben. LibreCAD kann Punkte aus einer Textdatei importieren, und QCAD Community kann anhand einer CSV zeichnen. Wir fanden in keiner der beiden Apps eine Möglichkeit, eine Tabelle mit der Datei verknüpft zu halten."
     },
     "cmp:autocad:row:geometric-constraints.note": {
       "h": "0a58faed190b",

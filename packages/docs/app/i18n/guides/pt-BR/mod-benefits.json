@@ -3739,6 +3739,30 @@
     "mod:drawio-compare-revisions:howTo": {
       "h": "7c00340884fd",
       "t": "Ative o mod, escolha Compare revisions na barra de menus e selecione o arquivo anterior e o mais novo."
+    },
+    "mod:photocraft-turbo:intro": {
+      "h": "29e7762f943d",
+      "t": "Espere menos ao trabalhar com **imagens grandes em camadas**. O Turbo funciona automaticamente com os controles habituais do PhotoCraft."
+    },
+    "mod:photocraft-turbo:points.0": {
+      "h": "6915a0959383",
+      "t": "**Abra um PSD com camadas** em Arquivo → Abrir. O Turbo lê as camadas RGB de 8 bits diretamente na tela e mantém cada uma editável."
+    },
+    "mod:photocraft-turbo:points.1": {
+      "h": "8e2d61d8d913",
+      "t": "**Componha camadas mais rápido.** Quando uma camada opaca cobre as de baixo, o Turbo pode ignorar os pixels ocultos. Máscaras e efeitos usam a renderização habitual."
+    },
+    "mod:photocraft-turbo:points.2": {
+      "h": "2be3776406da",
+      "t": "**Exporte um PNG mais rápido.** Com o padrão repetido, a exportação rápida como PNG levou 0,53 s em vez de 2,04 s. O arquivo ficou 4,8% maior com pixels idênticos."
+    },
+    "mod:photocraft-turbo:points.3": {
+      "h": "e22e88dd6541",
+      "t": "**Redimensione uma foto** em Imagem → Tamanho da imagem. Em Reamostrar, escolha Bicúbica. No vídeo, a foto de 44 MP reapareceu em 1,06 s com o Turbo e em 2,29 s sem ele."
+    },
+    "mod:photocraft-turbo:howTo": {
+      "h": "0b217edf9d1b",
+      "t": "O gráfico usa outra imagem. O Turbo reaproveita linhas de pixels idênticas, por isso padrões repetidos ganham mais velocidade do que a maioria das fotos."
     }
   }
 }

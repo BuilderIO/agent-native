@@ -141,8 +141,8 @@
       "t": "Ne les ouvre pas"
     },
     "rev:memos:compat.table.row[0].c[1]": {
-      "h": "a60323480796",
-      "t": "**Collez le texte une note à la fois.** L’importateur attend un fichier ZIP Memos. Il a donc refusé les dix fichiers Markdown Apple Notes sous Linux."
+      "h": "df47bc00da08",
+      "t": "**Collez le texte une note à la fois.** L’importateur attend un fichier ZIP Memos et a rejeté tous les fichiers Markdown exportés d’Apple Notes que nous avons essayés."
     },
     "rev:memos:compat.table.row[1].c[0]": {
       "h": "ead77453ad19",
@@ -269,8 +269,8 @@
       "t": "Memos peut-il numériser des documents ou prendre en charge l’écriture manuscrite ?"
     },
     "rev:memos:qa[4][1]": {
-      "h": "4170c2d11da7",
-      "t": "**Pour numériser et écrire à la main directement dans une note, utilisez Apple Notes.** Dans l’application web de Memos, nous avons pu rouvrir un croquis comme une image annotée pour les modifier après une nouvelle connexion."
+      "h": "1735f89c2f9d",
+      "t": "**Pour numériser et écrire à la main directement dans une note, utilisez Apple Notes.** Dans l’application web, Memos ouvre une zone de dessin distincte et garde les croquis et les annotations d’image modifiables à votre retour."
     },
     "rev:memos:qa[4][2]": {
       "h": "cb356457f310",
@@ -289,8 +289,8 @@
       "t": "La personne qui gère un serveur Memos peut lire les notes privées qui s’y trouvent."
     },
     "rev:memos:note:handwriting": {
-      "h": "adfa4bcb207b",
-      "t": "Memos ouvre une zone de dessin distincte. Notre croquis et les annotations ajoutées à une image étaient toujours là après une nouvelle connexion."
+      "h": "bee7fe44332a",
+      "t": "Memos ouvre une zone de dessin distincte et garde les croquis et les annotations d’image modifiables à votre retour."
     },
     "rev:memos:note:import-folder": {
       "h": "5756fdf9e208",
@@ -529,8 +529,8 @@
       "t": "GitHub, 2026"
     },
     "rev:memos:story:share-a-list.b[1].img[0].alt": {
-      "h": "bd7d73fe481c",
-      "t": "Memos affichant une boîte de dialogue Share this memo par-dessus une liste de contrôle fictive intitulée Weekend camping pack list, avec les options d'expiration Never, 1 day, 7 days et 30 days et un bouton Create new link"
+      "h": "44732397120a",
+      "t": "Memos affichant une boîte de dialogue Share this memo par-dessus une liste de contrôle Weekend camping pack list, avec les options d’expiration Never, 1 day, 7 days et 30 days et un bouton Create new link"
     },
     "rev:memos:story:share-a-list.b[2].t[0]": {
       "h": "ca8922e6de56",

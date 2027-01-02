@@ -141,8 +141,8 @@
       "t": "열리지 않음"
     },
     "rev:memos:compat.table.row[0].c[1]": {
-      "h": "a60323480796",
-      "t": "**텍스트를 메모별로 하나씩 붙여 넣으세요.** 가져오기 기능은 Memos ZIP 파일을 요구하므로 Linux에서 Apple Notes Markdown 파일 10개를 모두 거부했습니다."
+      "h": "df47bc00da08",
+      "t": "**텍스트를 메모별로 하나씩 붙여 넣으세요.** 가져오기 기능은 Memos ZIP 파일을 요구하며, 저희가 시도한 내보낸 Apple Notes Markdown 파일을 모두 거부했습니다."
     },
     "rev:memos:compat.table.row[1].c[0]": {
       "h": "ead77453ad19",
@@ -269,8 +269,8 @@
       "t": "Memos로 종이를 스캔하거나 손글씨를 쓸 수 있나요?"
     },
     "rev:memos:qa[4][1]": {
-      "h": "4170c2d11da7",
-      "t": "**노트에 직접 스캔하거나 손글씨를 쓰려면 Apple Notes를 사용하세요.** Memos 웹 앱에서는 다시 로그인한 뒤에도 스케치와 표시를 남긴 사진 모두 편집용으로 다시 열 수 있었습니다."
+      "h": "1735f89c2f9d",
+      "t": "**노트에 직접 스캔하거나 손글씨를 쓰려면 Apple Notes를 사용하세요.** 웹 앱에서 Memos는 별도의 그리기 캔버스를 열며, 다시 돌아왔을 때도 스케치와 이미지 표시를 계속 편집할 수 있게 유지합니다."
     },
     "rev:memos:qa[4][2]": {
       "h": "cb356457f310",
@@ -289,8 +289,8 @@
       "t": "Memos 서버를 관리하는 사람은 서버에 있는 비공개 메모를 읽을 수 있습니다."
     },
     "rev:memos:note:handwriting": {
-      "h": "adfa4bcb207b",
-      "t": "Memos는 별도 캔버스를 엽니다. 다시 로그인한 뒤에도 스케치와 사진에 남긴 표시가 그대로 남아 있었습니다."
+      "h": "bee7fe44332a",
+      "t": "Memos는 별도의 그리기 캔버스를 열며, 다시 돌아왔을 때도 스케치와 이미지 표시를 계속 편집할 수 있게 유지합니다."
     },
     "rev:memos:note:import-folder": {
       "h": "5756fdf9e208",
@@ -529,8 +529,8 @@
       "t": "GitHub, 2026"
     },
     "rev:memos:story:share-a-list.b[1].img[0].alt": {
-      "h": "bd7d73fe481c",
-      "t": "Memos에서 가상의 Weekend camping pack list 체크리스트 위에 Share this memo 대화상자가 떠 있으며, 만료 선택지인 Never, 1 day, 7 days, 30 days와 Create new link 버튼이 보입니다"
+      "h": "44732397120a",
+      "t": "Memos에서 Weekend camping pack list 체크리스트 위에 Share this memo 대화상자가 떠 있으며, 만료 선택지인 Never, 1 day, 7 days, 30 days와 Create new link 버튼이 보입니다"
     },
     "rev:memos:story:share-a-list.b[2].t[0]": {
       "h": "ca8922e6de56",

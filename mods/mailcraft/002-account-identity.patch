@@ -1,0 +1,47 @@
+diff --git a/crates/ui-egui/src/account_setup.rs b/crates/ui-egui/src/account_setup.rs
+index e9e5d44..175ff5b 100644
+--- a/crates/ui-egui/src/account_setup.rs
++++ b/crates/ui-egui/src/account_setup.rs
+@@ -784,12 +784,8 @@ impl AccountSetup {
+     }
+ 
+-    fn with_identity(app: &MailApp, email: &str, display_name: &str) -> AccountSetup {
++    fn with_identity(_app: &MailApp, email: &str, display_name: &str) -> AccountSetup {
+         let mut w = AccountSetup::blank(Page::Address);
+         w.email = line(email, LINE);
+         w.name = line(display_name, LINE);
+-        if w.name.is_empty() {
+-            // Whoever writes from here already most likely adds another address of their own.
+-            w.name = app.session.mailbox.default_account().filter(|a| !a.email.is_empty()).map(|a| line(&a.display_name, LINE)).unwrap_or_default();
+-        }
+         w
+     }
+@@ -3942,12 +3938,24 @@ mod tests {
+     }
+ 
++    #[test]
++    fn new_account_uses_its_own_identity() {
++        let a = app(true);
++        let mut w = AccountSetup::with_identity(&a, "", "");
++        w.email = "noor.haddad@example.org".into();
++        let address = mailcraft_model::Address::new(w.name, w.email);
++        assert_eq!(address.full(), "noor.haddad@example.org");
++        assert_eq!(address.initials(), "NH");
++
++        let named = AccountSetup::with_identity(&a, "work@example.org", "Ada Lee");
++        let address = mailcraft_model::Address::new(named.name, named.email);
++        assert_eq!(address.full(), "Ada Lee <work@example.org>");
++        assert_eq!(address.initials(), "AL");
++    }
++
+     #[test]
+     fn the_address_and_the_name_can_be_given() {
+-        // Someone who writes from here already most likely adds another address of their own.
+         let a = app(true);
+-        let own = a.session.mailbox.default_account().unwrap().display_name.clone();
+-        assert!(!own.is_empty());
+         let w = AccountSetup::open(&a, &json!({"email": " noor@example.org "})).unwrap();
+-        assert_eq!((w.email.as_str(), w.name.as_str(), w.title().as_str()), ("noor@example.org", own.as_str(), "Add Account"));
++        assert_eq!((w.email.as_str(), w.name.as_str(), w.title().as_str()), ("noor@example.org", "", "Add Account"));
+         let w = AccountSetup::open(&a, &json!({"displayName": "Noor Haddad"})).unwrap();
+         assert_eq!((w.email.as_str(), w.name.as_str()), ("", "Noor Haddad"));

@@ -305,7 +305,7 @@ export const zen: AppGuide = {
     ],
     [
       "Can I use my Chrome extensions?",
-      "**Not as they are, because Zen uses Firefox add-ons.** Its Chrome import can offer one again: Dark Reader installed after one click. Check that your password manager has a Firefox add-on.",
+      "**Chrome extensions don’t run in Zen.** The importer offered us the Firefox version of Dark Reader, which installed in one click. Check that your password manager has a Firefox add-on before you switch.",
       "Zen’s FAQ",
       "https://docs.zen-browser.app/faq",
     ],

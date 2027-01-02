@@ -16,6 +16,8 @@ import {
   type Trial,
   WorkflowTrial,
 } from "./store-fieldwork";
+import { guideScore } from "./store-file-results";
+import { originalValues } from "./store-scoring";
 
 afterEach(cleanup);
 
@@ -130,18 +132,18 @@ it("grades RustyFiles, muCommander and Finder on both pages", () => {
   assert(guide && review);
   const comparison = guideScores(guide);
   const page = reviewReport(review);
+  // oracle-change: The December 30 test, all three apps in one session, replaces the December 24 to 27 one.
   for (const scores of [comparison.originalScores, page.originalScores]) {
-    expect(scores.performance).toBeCloseTo(50.01, 2);
-    expect(scores.performanceRange?.[0]).toBeCloseTo(49.11, 2);
-    expect(scores.performanceRange?.[1]).toBeCloseTo(54.48, 2);
+    expect(scores.performance).toBeCloseTo(54.43, 2);
+    expect(scores.performanceRange).toBeUndefined();
   }
   const rusty = comparison.rows.find((row) => row.id === "rustyfiles");
   for (const scores of [rusty, page.score]) {
-    expect(scores?.performance).toBeCloseTo(70.33, 2);
+    expect(scores?.performance).toBeCloseTo(71.88, 2);
     expect(scores?.performanceRange).toBeUndefined();
   }
   const mu = comparison.rows.find((row) => row.id === "mucommander");
-  expect(mu?.performance).toBeCloseTo(31.66, 2);
+  expect(mu?.performance).toBeCloseTo(37.12, 2);
   expect(mu?.performanceRange).toBeUndefined();
   expect(page.trials[0]?.runs).toEqual(comparison.fieldwork?.trial?.runs);
   expect(
@@ -149,7 +151,7 @@ it("grades RustyFiles, muCommander and Finder on both pages", () => {
   ).toEqual([
     [5, 5, 5],
     [5, 5, 5],
-    [7, 7, 7],
+    [5, 5, 5],
   ]);
 });
 
@@ -188,7 +190,8 @@ it("keeps all three browsers in the speed comparison on both guides and reviews"
   expect(arc.originalScores.performance).toBeNull();
   // oracle-change: The shorter Arc note still excludes Arc from the timed browsers.
   const note =
-    "Arc wasn’t timed here, so these grades don’t say how they compare with Arc.";
+    // oracle-change: The same gap, said as what it leaves unanswered.
+    "We have no speed results for Arc, so we can’t say whether Zen or Brave is faster than Arc.";
   for (const page of [chrome, arc]) {
     const brave = page.rows.find((row) => row.id === "brave");
     expect(brave?.performance).toBeCloseTo(page === arc ? 49.33 : 47.41, 2);
@@ -227,7 +230,8 @@ it("grades local video editing on the Mac and keeps Linux downloads separate", (
   assert(guide && review);
   const comparison = guideScores(guide);
   // oracle-change: the December 30 online rerun replaced the December 27 times. Keep local recording and editing separate.
-  expect(comparison.originalScores.performance).toBeCloseTo(80.7, 1);
+  // oracle-change: A December 31 five-round rerun with a stricter end replaces the December 30 times.
+  expect(comparison.originalScores.performance).toBeCloseTo(82.39, 1);
   const recordings =
     storeFieldwork("en-US", "loom")?.additionalTrials?.filter((t) => t.apart) ??
     [];
@@ -247,9 +251,17 @@ it("grades local video editing on the Mac and keeps Linux downloads separate", (
   const apps = ["Loom", "Agent-Native Clips"];
   const hosted = speedScores(apps, recording);
   // oracle-change: Clips stopped and reopened sooner in the rerun.
-  expect(hosted[0]?.score).toBeCloseTo(80.7, 1);
+  // oracle-change: Same December 31 rerun.
+  expect(hosted[0]?.score).toBeCloseTo(82.39, 1);
   expect(hosted[1]?.score).toBe(100);
-  expect(recording.gradeNotes?.Loom).toContain("Clips is ours");
+  // oracle-change: The note now says “Clips is our own app”.
+  expect(recording.gradeNotes?.Loom).toContain("Clips is our own app");
+  // oracle-change: The close call stays, without the decimal score.
+  expect(recording.gradeNotes?.Loom).toContain(
+    "Without our first round, it would get a C.",
+  );
+  // Clips had not finished one Stop when the screen recording ended.
+  expect(recording.runs[1]?.tasks[1]).toMatchObject({ moreThan: [4] });
   expect(comparison.rows.find((row) => row.app === "Cap")?.performance).toBe(
     100,
   );
@@ -266,8 +278,12 @@ it("grades local video editing on the Mac and keeps Linux downloads separate", (
     speedScores(["Cap", "Agent-Native Clips"], editing).map((result) =>
       result?.score.toFixed(2),
     ),
-  ).toEqual(["52.96", "26.36"]);
-  expect(editing.timesNote).toContain("gives Cap a C and Clips a D");
+    // oracle-change: The December 31 editing rerun on a newer Clips build replaces the December 30 times.
+  ).toEqual(["86.34", "45.88"]);
+  // oracle-change: The same two letters in plainer words.
+  expect(editing.timesNote).toContain("Cap gets a B and Clips a D");
+  // oracle-change: In the December 31 rerun two Clips imports had not finished when recording stopped.
+  expect(editing.runs[1]?.tasks[1]).toMatchObject({ moreThan: [2, 4] });
   const linux = storeFieldwork("en-US", "loom")?.additionalTrials?.[0];
   expect(linux?.platform).toBe("linux");
   expect(linux?.graded).toBeFalsy();
@@ -317,13 +333,48 @@ it("grades the four spreadsheet apps together and the GenOffice and Calc pair ap
     "GridCraft",
     "GenOffice Sheets",
   ]);
-  // oracle-change: All four apps were retimed on December 30.
-  expect(score(trial)).toEqual([81.5, 53, 41.6, 40.1]);
+  // oracle-change: A second December 30 run replaces the morning one.
+  expect(score(trial)).toEqual([80.7, 56.6, 41, 41.7]);
+  // oracle-change: The summary leads with the risk to the reader, and the method says how the grades would change.
+  expect(trial.summary).toContain(
+    "then left the old total on screen after we filtered the table",
+  );
+  expect(trial.summary).toContain("GridCraft is by far the slowest to filter.");
+  expect(trial.method).toContain(
+    "Counting it would lower Excel’s speed grade from B to C",
+  );
+  // Filter times are shown, and no grade counts them.
+  expect(
+    matchedTasks(
+      trial.runs.map((run) => run.app),
+      trial,
+    ).map((row) => row.task),
+  ).toEqual([
+    "Open a workbook with 120,000 rows",
+    "Paste 10,000 rows",
+    "Save an Excel copy",
+  ]);
   const rows = render(<ApartGrades trial={pair} />).getAllByRole("listitem");
   expect(score(pair)).toEqual([67, 100]);
   score(pair).forEach((value, index) =>
     expect(rows[index]?.textContent).toContain(String(value)),
   );
+});
+
+it("keeps the Excel page's overall letters and order", () => {
+  const guide = alternatives.find((page) => page.slug === "excel");
+  assert(guide);
+  const { originalScores, rows } = guideScores(guide);
+  const overall = (name: string) => {
+    const row = rows.find((item) => item.app === name);
+    assert(row);
+    return guideScore(row).score ?? 0;
+  };
+  expect(originalValues(originalScores).overall).toBeCloseTo(83.0, 0);
+  expect(overall("LibreOffice Calc")).toBeCloseTo(68.5, 0);
+  expect(overall("GridCraft")).toBeCloseTo(60.5, 0);
+  expect(overall("GenOffice Sheets")).toBeCloseTo(60.3, 0);
+  expect(overall("GridCraft")).toBeGreaterThan(overall("GenOffice Sheets"));
 });
 
 // oracle-change: One Chrome 159 session timed all four chat apps, so it replaces the separate draft tests. Saved chats are listed without a grade.

@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:loom:lead": {
-      "h": "1596beb46823",
-      "t": "Precisa **enviar um link** assim que parar de gravar? Se você for editar antes, um arquivo de vídeo local oferece mais controle."
+      "h": "c6ede6f37299",
+      "t": "O plano gratuito do Loom para em 25 vídeos, e você não consegue cortar nenhum deles sem pagar. Um **gravador gratuito** pode assumir?"
     },
     "alt:loom:quickTake": {
-      "h": "5baba4a1d67b",
-      "t": "Use o **Loom** para gravar no celular e compartilhar um link hospedado.\n**Cap** edita localmente e exporta em até 4K de graça.\n**Agent-Native Clips** oferece cortes gratuitos, mas gravações longas podem esgotar a memória do navegador."
+      "h": "566aa6fb59bc",
+      "t": "Experimente o **Cap** para gravar e editar no seu próprio computador. O download para desktop é grátis para uso pessoal, mas uso comercial precisa de uma licença paga.\nExperimente o **Agent-Native Clips** para cortes grátis e links de compartilhamento no trabalho. Ele está em beta, e você conecta o armazenamento.\nFique com o **Loom** se você grava no celular ou quer que armazenem seus vídeos por você."
     },
     "alt:loom:overview": {
-      "h": "a8dcbf427180",
-      "t": "O Cap tem um editor mais completo. Se você baixar o app para desktop do Cap, precisará de uma licença paga para gravar para o trabalho. O Agent-Native Clips também é grátis para o trabalho, mas está em beta e você configura o armazenamento por conta própria. **Nenhum dos dois substitui o Loom no celular.**"
+      "h": "9f23ff1ebd0a",
+      "t": "O Cap tem o editor mais completo, e uma gravação pode ficar no seu computador até você ficar satisfeito com ela. O Agent-Native Clips funciona mais como o Loom, com uma página para cada vídeo onde as pessoas podem comentar. **Nenhum dos dois substitui o Loom no celular.**"
     },
     "alt:loom:orig.intro": {
       "h": "fa861e98ff79",
@@ -105,8 +105,8 @@
       "t": "**Você pode importar vídeos do Loom e usar seu próprio armazenamento.** Com o Cap Pro, você pode importar vídeos do Loom e guardar gravações em um armazenamento alugado por você ou no Google Drive. Também é possível executar o Cap no seu próprio servidor."
     },
     "alt:loom:app:cap.rev.bad[0]": {
-      "h": "ee64ce31bd15",
-      "t": "**O download do Cap para desktop é pago para o trabalho.** Até mesmo uma demonstração para a sua equipe conta. A licença comercial não se aplica se você compilar o app a partir do código-fonte."
+      "h": "86aff548f113",
+      "t": "**O download do Cap para desktop custa dinheiro para uso comercial.** Até uma mensagem para seus colegas de trabalho conta. A licença comercial não vale se você compilar o app a partir do código-fonte."
     },
     "alt:loom:app:cap.rev.bad[1]": {
       "h": "f8b1ca6e0182",
@@ -117,12 +117,12 @@
       "t": "**Para compartilhar, é preciso ter uma conta.** É necessário entrar na conta para criar um link compartilhável. Um projeto Studio fica no seu computador até você escolher compartilhá-lo."
     },
     "alt:loom:app:cap.rev.qa[0].q": {
-      "h": "5eee4429b1cf",
-      "t": "Posso usar o Cap para gravar vídeos de trabalho no plano grátis?"
+      "h": "f68e55750bdc",
+      "t": "Posso gravar uma demo para minha empresa com o Cap de graça?"
     },
     "alt:loom:app:cap.rev.qa[0].a": {
-      "h": "37d7bb8eb486",
-      "t": "**Apenas se você mesmo compilar o app.** Para o app para desktop que o Cap distribui, você precisa de uma Desktop License ou do Cap Pro para gravar para o trabalho. Isso inclui mensagens para colegas de equipe e demonstrações do produto do seu empregador."
+      "h": "bc745d8a88fa",
+      "t": "**Só se você mesmo compilar o app.** Para o app para desktop que o Cap distribui, você precisa de uma Desktop License ou do Cap Pro para gravações comerciais. Isso inclui mensagens para colegas de equipe e demos do produto do seu empregador."
     },
     "alt:loom:app:cap.rev.qa[0].sources[0]": {
       "h": "d5b1bc33dc5f",
@@ -161,8 +161,8 @@
       "t": "Comparação de planos do Cap no código do produto"
     },
     "alt:loom:app:clips.intro": {
-      "h": "3ba33ae06167",
-      "t": "O Agent-Native Clips é um gravador de tela grátis e de código aberto, com links para compartilhar e comentários. **É uma boa opção para quem só paga pelo Loom para cortar vídeos ou adicionar senhas.** Nós o desenvolvemos, e ele está em beta."
+      "h": "78e6a462feff",
+      "t": "O Agent-Native Clips é um gravador de tela gratuito e de código aberto com links de compartilhamento e comentários. **Vale a pena dar uma olhada se você só paga pelo Loom para cortar ou adicionar senhas.** Nós o desenvolvemos, e ele está em beta."
     },
     "alt:loom:app:clips.slides[0].alt": {
       "h": "45fe5ce1736e",
@@ -249,8 +249,8 @@
       "t": "**O Clips só pode incorporar um vídeo do Loom quando o Loom não oferece MP4.**"
     },
     "alt:loom:compat.table.caption": {
-      "h": "428a621674e1",
-      "t": "Clips e Cap abriram gravações MP4 comuns da documentação do VS Code da Microsoft. Não testamos o importador do Loom em nenhum dos aplicativos."
+      "h": "cec588c1967f",
+      "t": "Não testamos o importador de Loom de nenhum dos dois aplicativos. Ambos abriram as gravações MP4 comuns que demos a eles."
     },
     "alt:loom:compat.table.col[0]": {
       "h": "7244613426bf",
@@ -309,8 +309,8 @@
       "t": "para criar aulas e tutoriais"
     },
     "cmp:loom:takeaway": {
-      "h": "df8d9df54638",
-      "t": "**Experimente o Cap se quiser gravar e editar no seu próprio computador.** Para o trabalho, o app para desktop que você baixa do Cap exige uma licença paga ou o Cap Pro. Você também pode compilá-lo a partir do código-fonte.\n\n**Experimente o Agent-Native Clips se você atingiu o limite de 25 vídeos do Loom ou não quer pagar para cortar os vídeos.** Ele ainda está em beta, e você conecta o armazenamento por conta própria.\n\n**Continue com o Loom se você grava pelo celular** ou quer deixar que o Loom cuide dos seus vídeos."
+      "h": "a4412c10bd30",
+      "t": "**Experimente o Cap se você quer gravar e editar no seu próprio computador.** Para uso comercial, o app para desktop que você baixa do Cap exige uma Desktop License ou o Cap Pro. Você também pode compilá-lo a partir do código-fonte.\n\n**Experimente o Agent-Native Clips se você atingiu o limite de 25 vídeos do Loom ou não quer pagar para cortar.** Ele ainda está em beta, e você conecta o armazenamento por conta própria.\n\n**Fique com o Loom se você grava pelo celular** ou quer que o Loom cuide dos seus vídeos."
     },
     "cmp:loom:method": {
       "h": "74d7c683813f",
@@ -533,52 +533,52 @@
       "t": "Visibilidade padrão das gravações no Clips"
     },
     "orig:loom:perf.summary": {
-      "h": "62b0e3965c88",
-      "t": "O Clips importou um vídeo de dois minutos muito antes: em 1,25 s, contra 9,12 s do Cap. Já tínhamos permitido que o Clips lesse a área de transferência. Para um usuário novo, o navegador pergunta cerca de 1,1 s depois do início da importação, e a importação espera a resposta. O Cap exportou um vídeo muito antes, em 1,52 s contra 12,33 s do Clips, e cortou e exportou um muito antes, em 1,24 s contra 9,63 s. O Cap converte o vídeo inteiro em uma cópia própria antes de abrir o editor, enquanto o Clips mantém seu arquivo como está e só cria um novo MP4 quando você exporta. O Clips gerou um arquivo menor."
+      "h": "81d9c7677d8e",
+      "t": "**O Cap devolve um vídeo editado para você muito antes do Clips, nosso próprio aplicativo.** Ele foi quase quatro vezes mais rápido ao exportar um vídeo cortado e cerca de três vezes mais rápido ao importar um.\n\nO Clips também envia e transcreve o vídeo enquanto você o importa, e isso pode passar de um minuto e meio. Se você não editou nada, o Clips entrega o arquivo antes, porque devolve o original."
     },
     "orig:loom:perf.scope": {
-      "h": "6388fdc8a0d7",
-      "t": "Mediana de três execuções por tarefa · Mac · 30 de dezembro de 2026"
+      "h": "97182292ea23",
+      "t": "Mediana de cinco execuções por tarefa · Mac · 31 de dezembro de 2026"
     },
     "orig:loom:perf.method": {
-      "h": "990630d2b114",
-      "t": "Usamos vídeos sintéticos em 720p a 30 quadros por segundo em um Mac M4 com 16 GB de memória e macOS 26.3.1. O Clips rodou no Chrome 159 como build de produção, com banco de dados e armazenamento locais no mesmo Mac. O editor de vídeo do Clips é uma configuração do Labs desativada por padrão, então nós a ativamos. Para a exportação simples, usamos a linha de comando integrada do Cap 0.7.1 com a qualidade padrão e Export MP4 no Clips. Cronometramos ambos até a conclusão do novo arquivo. Para importar, escolhemos um vídeo de dois minutos na janela de arquivos do Mac e apertamos reproduzir assim que o botão apareceu. Cronometramos até o primeiro quadro em movimento depois da reprodução. Vale a primeira importação depois de abrir cada aplicativo: 9,12 s no Cap e 1,25 s no Clips. A seguinte levou 9,06 s no Cap e 1,19 s no Clips. Para a terceira tarefa, cortamos os primeiros cinco segundos e exportamos os 15 restantes. Usamos uma faixa de áudio silenciosa nos dois aplicativos porque o Clips falhou ao cortar um vídeo sem faixa de áudio. Relatamos esse bug."
+      "h": "185f9bdb8fbe",
+      "t": "Usamos vídeos sintéticos em 720p a 30 quadros por segundo em um Mac M4 com 16 GB de memória e macOS 27.3, com upload de 774 a 829 Mbps. Testamos o Cap 0.7.1 e a nossa versão hospedada do Clips, que é o que o Get abre, no Chrome 159. Importar no Clips também envia o vídeo. O editor de vídeo é um ajuste do Labs que vem desativado, então nós o ativamos. Fizemos cinco rodadas e alternamos qual app ia primeiro. Antes de cada rodada reabrimos o Cap e abrimos uma nova aba do Clips, sem reiniciar o Chrome. O Cap já tinha dados de testes anteriores, e nós o ocultamos durante as tarefas do Clips. A importação foi cronometrada desde a abertura do arquivo até o vídeo tocar e tudo na tela terminar, incluindo a transcrição do Clips. Dois leitores de IA que não viram nenhum tempo concordaram sobre o fim de cada importação dentro de uma mudança de imagem, embora os apps sejam reconhecíveis na tela. Os salvamentos e as exportações foram cronometrados até o novo arquivo estar completo. O Cap exportou pela linha de comando, ajustado para 720p 30, e o Clips pela própria janela com Export MP4. Na primeira tarefa, salvar o vídeo sem edição, o Clips baixa o original guardado enquanto o Cap o recodifica, então isso não diz nada sobre velocidade de exportação nem sobre conversão de formatos. Na terceira tarefa, cortamos os cinco primeiros segundos de um vídeo com uma faixa de áudio silenciosa e exportamos os outros 15."
     },
     "orig:loom:perf.limits": {
-      "h": "a0b5c6c8aa60",
-      "t": "A exportação conta em duas das três tarefas. Alternamos a ordem depois de um treino e usamos o tempo do meio de três execuções."
+      "h": "2103bcede132",
+      "t": "O Clips é nosso. Testamos de novo depois de corrigir problemas que este teste encontrou no nosso app. Em duas de cinco importações o vídeo estava tocando, mas o Clips ainda estava transcrevendo quando nossa gravação parou, então mostramos esses tempos como mais de 100 segundos. Ambas foram rodadas em que o Clips foi primeiro, então o tempo do meio dele se baseia nas três importações concluídas. Cinco rodadas não conseguem mostrar o porquê. O tempo do meio de importação do Clips, cerca de 28 segundos, é o mais lento das três importações que terminaram. O Cap salvou e exportou pela própria linha de comando. Depois do corte, o arquivo do Clips tinha 13,2 MB e o do Cap, 11,9 MB. Sem edição, o Clips devolveu o arquivo original de 6,7 MB byte por byte e o novo arquivo do Cap tinha 15,7 MB. Sem o salvamento sem edição, restam só duas tarefas, poucas demais para uma nota. O teste de gravação usou o mesmo build do Clips."
     },
     "cmp:loom:trial.scope": {
-      "h": "6388fdc8a0d7",
-      "t": "Mediana de três execuções por tarefa · Mac · 30 de dezembro de 2026"
+      "h": "97182292ea23",
+      "t": "Mediana de cinco execuções por tarefa · Mac · 31 de dezembro de 2026"
     },
     "cmp:loom:trial.summary": {
-      "h": "62b0e3965c88",
-      "t": "O Clips importou um vídeo de dois minutos muito antes: em 1,25 s, contra 9,12 s do Cap. Já tínhamos permitido que o Clips lesse a área de transferência. Para um usuário novo, o navegador pergunta cerca de 1,1 s depois do início da importação, e a importação espera a resposta. O Cap exportou um vídeo muito antes, em 1,52 s contra 12,33 s do Clips, e cortou e exportou um muito antes, em 1,24 s contra 9,63 s. O Cap converte o vídeo inteiro em uma cópia própria antes de abrir o editor, enquanto o Clips mantém seu arquivo como está e só cria um novo MP4 quando você exporta. O Clips gerou um arquivo menor."
+      "h": "81d9c7677d8e",
+      "t": "**O Cap devolve um vídeo editado para você muito antes do Clips, nosso próprio aplicativo.** Ele foi quase quatro vezes mais rápido ao exportar um vídeo cortado e cerca de três vezes mais rápido ao importar um.\n\nO Clips também envia e transcreve o vídeo enquanto você o importa, e isso pode passar de um minuto e meio. Se você não editou nada, o Clips entrega o arquivo antes, porque devolve o original."
     },
     "cmp:loom:trial.method": {
-      "h": "3ac81260a657",
-      "t": "Usamos vídeos sintéticos em 720p a 30 quadros por segundo em um Mac M4 com 16 GB de memória e macOS 26.3.1. O Clips rodou no Chrome 159 como build de produção, com banco de dados e armazenamento locais no mesmo Mac. O editor de vídeo do Clips é uma configuração do Labs desativada por padrão, então nós a ativamos. Para a exportação simples, usamos a linha de comando integrada do Cap 0.7.1 com a qualidade padrão e Export MP4 no Clips. Cronometramos ambos até a conclusão do novo arquivo. Para importar, escolhemos um vídeo de dois minutos na janela de arquivos do Mac e apertamos reproduzir assim que o botão apareceu. Cronometramos até o primeiro quadro em movimento depois da reprodução. Vale a primeira importação depois de abrir cada aplicativo: 9,12 s no Cap e 1,25 s no Clips. A seguinte levou 9,06 s no Cap e 1,19 s no Clips. Para a terceira tarefa, cortamos os primeiros cinco segundos e exportamos os 15 restantes. Usamos uma faixa de áudio silenciosa nos dois aplicativos porque o Clips falhou ao cortar um vídeo sem faixa de áudio. Relatamos esse bug. A exportação conta em duas das três tarefas. Alternamos a ordem depois de um treino e usamos o tempo do meio de três execuções."
+      "h": "5f780471ca4b",
+      "t": "Usamos vídeos sintéticos em 720p a 30 quadros por segundo em um Mac M4 com 16 GB de memória e macOS 27.3, com upload de 774 a 829 Mbps. Testamos o Cap 0.7.1 e a nossa versão hospedada do Clips, que é o que o Get abre, no Chrome 159. Importar no Clips também envia o vídeo. O editor de vídeo é um ajuste do Labs que vem desativado, então nós o ativamos. Fizemos cinco rodadas e alternamos qual app ia primeiro. Antes de cada rodada reabrimos o Cap e abrimos uma nova aba do Clips, sem reiniciar o Chrome. O Cap já tinha dados de testes anteriores, e nós o ocultamos durante as tarefas do Clips. A importação foi cronometrada desde a abertura do arquivo até o vídeo tocar e tudo na tela terminar, incluindo a transcrição do Clips. Dois leitores de IA que não viram nenhum tempo concordaram sobre o fim de cada importação dentro de uma mudança de imagem, embora os apps sejam reconhecíveis na tela. Os salvamentos e as exportações foram cronometrados até o novo arquivo estar completo. O Cap exportou pela linha de comando, ajustado para 720p 30, e o Clips pela própria janela com Export MP4. Na primeira tarefa, salvar o vídeo sem edição, o Clips baixa o original guardado enquanto o Cap o recodifica, então isso não diz nada sobre velocidade de exportação nem sobre conversão de formatos. Na terceira tarefa, cortamos os cinco primeiros segundos de um vídeo com uma faixa de áudio silenciosa e exportamos os outros 15. O Clips é nosso. Testamos de novo depois de corrigir problemas que este teste encontrou no nosso app. Em duas de cinco importações o vídeo estava tocando, mas o Clips ainda estava transcrevendo quando nossa gravação parou, então mostramos esses tempos como mais de 100 segundos. Ambas foram rodadas em que o Clips foi primeiro, então o tempo do meio dele se baseia nas três importações concluídas. Cinco rodadas não conseguem mostrar o porquê. O tempo do meio de importação do Clips, cerca de 28 segundos, é o mais lento das três importações que terminaram. O Cap salvou e exportou pela própria linha de comando. Depois do corte, o arquivo do Clips tinha 13,2 MB e o do Cap, 11,9 MB. Sem edição, o Clips devolveu o arquivo original de 6,7 MB byte por byte e o novo arquivo do Cap tinha 15,7 MB. Sem o salvamento sem edição, restam só duas tarefas, poucas demais para uma nota. O teste de gravação usou o mesmo build do Clips."
     },
     "cmp:loom:trial.timesNote": {
-      "h": "b7b6cf8dbe58",
-      "t": "Avaliado sozinho, este teste de edição dá C ao Cap e D ao Clips. A nota de velocidade acima vem do teste de gravação. Aqui o Clips é mais lento em duas tarefas: exportar um vídeo (Cap 1,52 s, Clips 12,33 s) e cortar e exportar (Cap 1,24 s, Clips 9,63 s)."
+      "h": "cb176f163cc7",
+      "t": "As notas de velocidade acima vêm da gravação, não da edição. Só nestas tarefas de edição, o Cap recebe um B e o Clips um D. Só uma tarefa impediu o Cap de ter uma nota melhor: salvar um vídeo que você não editou, em que o Clips simplesmente devolve o arquivo original."
     },
     "cmp:loom:trial.gn[Loom]": {
-      "h": "72288dc5e55a",
-      "t": "O Clips é nosso. Comparamos os dois serviços online. Os dois tempos de início incluem a contagem regressiva de cada app. A nota do Cap cobre a gravação em comparação com o Loom."
+      "h": "05088194db88",
+      "t": "O Clips é nosso próprio aplicativo. Esta nota cobre a gravação online, em comparação com o Clips. O B do Loom foi por pouco. Sem nossa primeira rodada, ele receberia um C. Comparamos o Cap com o Loom separadamente."
     },
     "cmp:loom:trial.gn[Cap]": {
-      "h": "ab91adb878e2",
-      "t": "O Cap usou a própria linha de comando nas duas exportações."
+      "h": "c73026ef00ec",
+      "t": "O Cap foi mais rápido ao importar um vídeo e exportar um cortado. Ele só perdeu pontos por salvar um vídeo sem edição, em que cria um arquivo novo e o Clips devolve o original."
     },
     "cmp:loom:trial.gn[Agent-Native Clips]": {
-      "h": "9957dcb134f4",
-      "t": "O Clips gerou um arquivo menor. Esta comparação cobre edição e exportação com o Clips e o Cap. A tabela principal compara gravação com o Clips e o Loom."
+      "h": "0dae121c5d0e",
+      "t": "O Clips foi mais lento que o Cap ao importar um vídeo e exportar um cortado. O vídeo cortado dele ficou mais próximo do original, num arquivo um pouco maior. Se você não editar, o Clips devolve seu original, que tinha menos da metade do tamanho da cópia do Cap. A nota da tabela principal cobre a gravação, não a edição."
     },
     "cmp:loom:add[0].summary": {
-      "h": "791c9a7cce9a",
-      "t": "No Linux, o Cap importou a gravação muito mais rápido que o Clips. Pular pelo vídeo foi uma disputa mais apertada: o Cap terminou um pouco mais cedo, mas os tempos variaram bastante nos dois apps."
+      "h": "78df758f2b6d",
+      "t": "**No Linux, o Cap importa um vídeo longo muito antes do Clips.** Levou bem menos da metade do tempo. Ao pular pelo vídeo, os dois ficaram bem próximos, e ambos foram irregulares."
     },
     "cmp:loom:add[0].method": {
       "h": "cc889737c295",
@@ -601,32 +601,32 @@
       "t": "O Loom pausou aos sete segundos de uma gravação do gráfico de elevação de Juniper Pass"
     },
     "cmp:loom:add[1].scope": {
-      "h": "35924cf6baa6",
-      "t": "Gravação online · Três rodadas em um Mac · 30 de dezembro de 2026"
+      "h": "c3710e44c395",
+      "t": "Gravação online · Cinco rodadas em um Mac · 31 de dezembro de 2026"
     },
     "cmp:loom:add[1].summary": {
-      "h": "c04b29ce0b75",
-      "t": "Os dois começaram a gravar quase na mesma velocidade. No nosso teste destas versões em 30 de dezembro de 2026, o Clips reproduziu antes a gravação salva depois de Stop e a reabriu antes."
+      "h": "06113aebec65",
+      "t": "**Você normalmente consegue assistir à sua gravação antes no Clips, nosso próprio aplicativo, do que no Loom.** Isso vale logo depois que você para e quando volta a ela mais tarde. O Clips pode atrasar, porém. Uma vez, ele ainda estava transcrevendo mais de meio minuto depois que paramos.\n\nOs dois começam a gravar quase na mesma velocidade."
     },
     "cmp:loom:add[1].method": {
-      "h": "3a3d65adb7f0",
-      "t": "Usamos os dois serviços online no Chrome 159 em um Mac M4 de 16 GB com macOS 27.3 e 797 Mbps de upload. Gravamos a mesma aba sem áudio nem câmera. A conta do Loom estava em um teste gratuito e usamos apenas recursos do plano gratuito. Medimos de Share, incluindo a contagem regressiva, até o início da gravação; de Stop, incluindo upload e processamento, até o primeiro quadro em movimento; e da reabertura em uma nova aba até a reprodução. Stop foi um clique nos dois apps. Antes de cada gravação medida e de cada reabertura, fechamos as abas do app e abrimos uma nova, sem reiniciar o Chrome. Alternamos qual app vinha primeiro e usamos o tempo do meio de três rodadas em cada tarefa. Os dois apps tornam as novas gravações públicas por padrão. Definimos as do Loom como restritas antes de cada gravação. O proprietário, conectado à conta, reproduziu todas as gravações. No Stop, o link do Loom estava restrito e o do Clips ainda era público; na reabertura, os dois estavam restritos. Os dois apps fazem uma contagem regressiva antes de gravar, e os dois tempos de início a incluem. O Clips rodou em clips.agent-native.com. O redirecionamento automático para o site beta, que vale apenas para contas @builder.io, estava desativado. Mais uma gravação do Clips, restrita desde o início, foi reproduzida após 4.76 s."
+      "h": "7ed48650104d",
+      "t": "Usamos os dois serviços online no Chrome 159 em um Mac M4 com 16 GB de memória e macOS 27.3, com upload de 749 a 826 Mbps. Gravamos a mesma aba animada por cerca de 11 segundos sem áudio nem câmera. A conta do Loom estava em um teste gratuito e usamos apenas recursos do plano gratuito. Fizemos cinco rodadas e alternamos qual app ia primeiro. Antes de cada gravação medida e de cada reabertura, fechamos as abas daquele app e abrimos uma nova, sem reiniciar o Chrome. O proprietário, conectado à conta, reproduziu todas as gravações. Definimos a do Loom como restrita antes de cada gravação. Em Stop, o link do Loom estava restrito e o do Clips ainda era público; na reabertura, os dois estavam restritos.\n\nO início vai do momento em que soltamos o botão Share até a gravação começar, incluindo a contagem regressiva. Stop e a reabertura terminam quando a gravação salva está sendo reproduzida e tudo na tela foi concluído, incluindo as edições automáticas de IA do Loom e a transcrição do Clips. Esse final é mais rigoroso do que no nosso teste de 30 de dezembro e no teste do Cap, que param na primeira imagem em movimento, então não compare esses tempos. Pela primeira imagem em movimento, os tempos do meio em Stop foram de 5,41 segundos para o Loom e 4,64 para o Clips, e a reabertura levou 1,86 e 1,13 segundo. Nessa leitura, o Loom fica com B deixando qualquer rodada de fora. Na leitura mais rigorosa, deixar a primeira rodada de fora dá um C ao Loom.\n\nO Clips é feito por nós. Testamos novamente depois de corrigir problemas que nossos testes encontraram. Em uma rodada, ele ainda estava transcrevendo quando nossa gravação terminou, cerca de 34 segundos depois de Stop, então mostramos esse tempo como mais de 34 segundos. Dois revisores de IA que não viram tempos nem nomes de arquivo concordaram em todos os 30 pontos finais, embora os apps sejam reconhecíveis na tela."
     },
     "cmp:loom:add[1].gn[Loom]": {
-      "h": "72288dc5e55a",
-      "t": "O Clips é nosso. Comparamos os dois serviços online. Os dois tempos de início incluem a contagem regressiva de cada app. A nota do Cap cobre a gravação em comparação com o Loom."
+      "h": "05088194db88",
+      "t": "O Clips é nosso próprio aplicativo. Esta nota cobre a gravação online, em comparação com o Clips. O B do Loom foi por pouco. Sem nossa primeira rodada, ele receberia um C. Comparamos o Cap com o Loom separadamente."
     },
     "cmp:loom:add[1].gn[Agent-Native Clips]": {
-      "h": "72288dc5e55a",
-      "t": "O Clips é nosso. Comparamos os dois serviços online. Os dois tempos de início incluem a contagem regressiva de cada app. A nota do Cap cobre a gravação em comparação com o Loom."
+      "h": "f5c1b06c85b6",
+      "t": "O Clips é nosso próprio aplicativo. Esta nota cobre a gravação online, em comparação com o Loom. Comparamos o Cap com o Loom separadamente."
     },
     "cmp:loom:add[2].scope": {
       "h": "da91f3222bcc",
       "t": "Três rodadas em um Mac · 27 de dezembro de 2026"
     },
     "cmp:loom:add[2].summary": {
-      "h": "a668038df694",
-      "t": "**O Cap começou a gravar mais cedo e reproduziu o vídeo mais cedo nas duas vezes.** O Cap salva no Mac. O Loom envia a gravação, e seu tempo de início inclui uma contagem regressiva. A nota do Loom na tabela vem de sua comparação separada com o Clips."
+      "h": "07488f49ab55",
+      "t": "**O Cap começa a gravar e reproduz seu vídeo muito antes do Loom.** Ele salva no seu Mac, enquanto o Loom primeiro faz a contagem regressiva e depois envia a gravação. No entanto, você só terá um link para enviar depois de compartilhar o vídeo a partir do Cap.\n\nA nota do Loom na tabela vem da comparação separada dele com o Clips."
     },
     "cmp:loom:add[2].method": {
       "h": "e7109f62b867",
@@ -635,10 +635,6 @@
     "cmp:loom:add[2].metric": {
       "h": "dd89ddec49f8",
       "t": "Gravação local com o Cap e online com o Loom"
-    },
-    "cmp:loom:speed[Agent-Native Clips]": {
-      "h": "72288dc5e55a",
-      "t": "O Clips é nosso. Comparamos os dois serviços online. Os dois tempos de início incluem a contagem regressiva de cada app. A nota do Cap cobre a gravação em comparação com o Loom."
     },
     "alt:loom:app:clips.rev.bad[2]": {
       "h": "c7938ecd1859",

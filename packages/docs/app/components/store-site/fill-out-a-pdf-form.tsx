@@ -17,7 +17,8 @@ export default function FillPdfForm() {
   return (
     <>
       <TaskHero app="pdfcraft" title={t("store.howto.fillForm.title")}>
-        <PdfIntro text={t("store.howto.fillForm.description")} />
+        <Instruction text={t("store.howto.fillForm.preview")} />
+        <PdfIntro text={t("store.howto.pdfcraft")} />
         <a
           className="underline"
           href={media + "/Trail-Permit-Application-blank.pdf"}
@@ -75,6 +76,10 @@ export default function FillPdfForm() {
       </TaskStep>
       <FurtherReading
         links={[
+          [
+            t("store.howto.fillForm.previewLink"),
+            "https://support.apple.com/guide/preview/fill-out-and-sign-pdf-forms-prvw35725/mac",
+          ],
           [t("store.howto.forms"), "/apps/reviews/pdfcraft/#forms"],
           [t("store.howto.combine"), "/apps/guides/combine-pdfs/"],
         ]}

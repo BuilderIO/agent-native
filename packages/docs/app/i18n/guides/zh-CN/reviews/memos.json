@@ -141,8 +141,8 @@
       "t": "无法打开"
     },
     "rev:memos:compat.table.row[0].c[1]": {
-      "h": "a60323480796",
-      "t": "**每次粘贴一条笔记的文本。**导入器需要 Memos ZIP 文件，因此在 Linux 上拒绝了全部十个 Apple Notes Markdown 文件。"
+      "h": "df47bc00da08",
+      "t": "**每次粘贴一条笔记的文本。** 导入器需要 Memos ZIP 文件，并拒绝了我们尝试过的每一个导出的 Apple Notes Markdown 文件。"
     },
     "rev:memos:compat.table.row[1].c[0]": {
       "h": "ead77453ad19",
@@ -269,8 +269,8 @@
       "t": "Memos 能扫描纸张或记录手写内容吗？"
     },
     "rev:memos:qa[4][1]": {
-      "h": "4170c2d11da7",
-      "t": "**若需直接在笔记内扫描和手写，请使用 Apple Notes。** 在 Memos 网页应用中，重新登录后我们仍可以重新打开草图和标注过的图片继续编辑。"
+      "h": "1735f89c2f9d",
+      "t": "**若需直接在笔记内扫描和手写，请使用 Apple Notes。** 在网页应用中，Memos 会打开一个单独的绘图画布，并在你回来时保留草图和图片标注的可编辑状态。"
     },
     "rev:memos:qa[4][2]": {
       "h": "cb356457f310",
@@ -289,8 +289,8 @@
       "t": "管理 Memos 服务器的人可以读取服务器上的私人笔记。"
     },
     "rev:memos:note:handwriting": {
-      "h": "adfa4bcb207b",
-      "t": "Memos 会打开独立画布。重新登录后，我们的草图以及在图片上添加的标记仍然保留。"
+      "h": "bee7fe44332a",
+      "t": "Memos 会打开一个单独的绘图画布，并在你回来时保留草图和图片标注的可编辑状态。"
     },
     "rev:memos:note:import-folder": {
       "h": "5756fdf9e208",
@@ -529,8 +529,8 @@
       "t": "GitHub，2026"
     },
     "rev:memos:story:share-a-list.b[1].img[0].alt": {
-      "h": "bd7d73fe481c",
-      "t": "Memos 显示了一个 Share this memo 对话框，覆盖在一份虚构的 Weekend camping pack list 清单上方，对话框中有 Never、1 day、7 days 和 30 days 等有效期选项，以及一个 Create new link 按钮。"
+      "h": "44732397120a",
+      "t": "Memos 显示了一个 Share this memo 对话框，覆盖在一份 Weekend camping pack list 清单上方，对话框中有 Never、1 day、7 days 和 30 days 等有效期选项，以及一个 Create new link 按钮"
     },
     "rev:memos:story:share-a-list.b[2].t[0]": {
       "h": "ca8922e6de56",

@@ -11,6 +11,7 @@ import { MseVideoLoader, isMediaSourceSupported } from "@/lib/mse-video-loader";
 
 const ACCESS_PASS_QUERY_PARAMS = [
   "t",
+  "cb",
   "password",
   "X-Amz-Algorithm",
   "X-Amz-Credential",

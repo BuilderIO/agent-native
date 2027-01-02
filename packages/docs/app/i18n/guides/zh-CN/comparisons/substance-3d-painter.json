@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "5b5cfb2af567",
-      "t": "为新模型绘制贴图，比接手**队友的** Substance 工程有更多自由度。"
+      "h": "6c5eac742d40",
+      "t": "你可以不花钱给新模型上色，不必用 Substance 3D Painter。如果队友发来一个 Painter 项目，让你**只改一层**，会发生什么？"
     },
     "alt:substance-3d-painter:quickTake": {
-      "h": "540b14bf80ce",
-      "t": "需要协作共享 SPP 工程时继续用 **Substance 3D Painter**。\n给新道具上材质且想要熟悉工具，试试 **TextureCraft**。\n免订阅直接绘制贴图选 **ArmorPaint**。"
+      "h": "04bb65979ed6",
+      "t": "要编辑现有的 SPP 项目，请保留 **Substance 3D Painter**。\n新的小道具可以试试 **TextureCraft**，它有熟悉的图层和蒙版。因为项目格式可能会变，请随手导出纹理。\n想直接在模型上绘制，请选 **ArmorPaint**，一次付 19 美元，或自己构建就免费。\n如果想设计可重复的表面并用它来绘制，可以试试 **Material Maker**。"
     },
     "alt:substance-3d-painter:overview": {
-      "h": "c40d2ce5a2cf",
-      "t": "TextureCraft 的项目格式可能会变，因此也请导出完成后的图像。ArmorPaint 的现成应用售价 $19；如果您想自己制作材质，Material Maker 会很合适。"
+      "h": "6022047f26c8",
+      "t": "如果你只需要成品表面，请趁还有 Painter 时导出纹理图。保持模型原有的 UV 布局，这样纹理才能对齐。"
     },
     "alt:substance-3d-painter:orig.intro": {
       "h": "ed8d317a5631",
@@ -117,8 +117,8 @@
       "t": "**智能体可以为多个道具重复应用同一种效果。**TextureCraft 将烘焙贴图、添加图层、绘制和导出列为智能体可执行的任务。我们没有使用智能体就完成了摄像机。"
     },
     "alt:substance-3d-painter:app:texturecraft.rev.bad[0]": {
-      "h": "42fff7b6d2ba",
-      "t": "**如果 OBJ 文件不能直接打开，请试试“文件”（File）>“新建项目”（New Project）。** 直接打开模型失败时，这样做管用。"
+      "h": "43f55c4e6566",
+      "t": "**如果 OBJ 打不开**，请试试 File > New Project。我们在 Mac 上这样解决了。"
     },
     "alt:substance-3d-painter:app:texturecraft.rev.bad[1]": {
       "h": "3f9400890478",
@@ -245,8 +245,8 @@
       "t": "Material Maker 里一面砖木墙，中间是连接块，图案是平图，完成的墙在一立方体上"
     },
     "alt:substance-3d-painter:app:material-maker.rev.intro": {
-      "h": "f0fed39fdbdf",
-      "t": "Material Maker 从另一头做纹理。你先连块搭材质，再用它涂。它是用 Godot 游戏引擎做的。"
+      "h": "470b05dece9c",
+      "t": "在 Material Maker 中，你连接节点块构建材质，然后用它绘制。这款应用是用 Godot 构建的。\n\n**在 Mac 上请检查你的烘焙。** 在我们试过的两台 Mac 上，Material Maker 在默认设置的 4K 环境光遮蔽烘焙时退出，让我们没有拿到贴图。"
     },
     "alt:substance-3d-painter:app:material-maker.rev.good[0]": {
       "h": "265b66e80e10",
@@ -321,8 +321,8 @@
       "t": "我能继续做我的 Painter 项目吗？"
     },
     "alt:substance-3d-painter:compat.body": {
-      "h": "db862d159d3f",
-      "t": "**TextureCraft 自有项目格式尚未定稿。** 开发方称其为 alpha 版本，这些替代品都打不开 SPP 项目。"
+      "h": "97c903b77e43",
+      "t": "如果改用 TextureCraft，请**保留成品纹理的一份副本**。开发者说 alpha 的项目格式可能会变，所以未来的版本可能读不了你保存的项目。"
     },
     "alt:substance-3d-painter:compat.evidence": {
       "h": "4ff818425c5c",
@@ -389,8 +389,8 @@
       "t": "从头开始"
     },
     "alt:substance-3d-painter:compat.table.row[3].c[2]": {
-      "h": "886f57b700e0",
-      "t": "它的代码只加载自家两种项目类型，所以 Painter 项目按自家格式从模型重新开始。"
+      "h": "03765a245f47",
+      "t": "从展开好的模型开始。Material Maker 只能打开它自己的项目格式，所以你得重新创建图层。"
     },
     "orig:substance-3d-painter:plans": {
       "h": "59000196b8ee",
@@ -405,8 +405,8 @@
       "t": "Substance 3D Painter 中一台绿色绘画机器和几罐颜料，左侧显示材质，右侧显示图层"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "a4c8104e21fc",
-      "t": "**在 Mac 上，TextureCraft 创建项目并烘焙贴图的速度快于 Substance 3D Painter**，而 Painter 在处理器上进行烘焙。Painter 导出纹理的速度则快得多。\n\nPainter 旁的 B 对应 TextureCraft 的 Mac 应用。Get 安装的是更慢的网页版，它在与 Mac 应用的对比中获得了 D。"
+      "h": "3016d790e8e0",
+      "t": "**在 Mac 上，TextureCraft 比 Substance 3D Painter 更快创建项目并烘焙贴图**，Painter 在处理器上烘焙。导出纹理则 Painter 快得多。\n\nPainter 旁边的 B 指的是 TextureCraft 的 Mac 应用。你在这里安装的是更慢的网页版，与 Mac 应用相比得了 D。"
     },
     "orig:substance-3d-painter:perf.scope": {
       "h": "222bdd362aa6",
@@ -449,8 +449,8 @@
       "t": "**如果要和团队共享项目**或完成旧项目，请继续使用 Substance 3D Painter。这些替代品都打不开我们的 SPP 项目。\n\n**新道具如果能接受早期版本，可以试用 TextureCraft 的熟悉图层和蒙版。** 其项目格式仍是 alpha，可能变化。\n\n**如果宁愿一次性付费买一个超过 1.0 的应用，可以看看 ArmorPaint**；**如果你喜欢制作材质，只是偶尔绘制，可以选择 Material Maker**。"
     },
     "cmp:substance-3d-painter:method": {
-      "h": "566664a34511",
-      "t": "在 Mac 上又检查了四个工具（包括贴图烘焙和边缘磨损）之后，我们把 Material Maker 的功能评级定为 D。\n\nSubstance 3D Painter 的功能取自 Adobe 的文档。SPP 是 Painter 自己的格式，因此兼容性显示为“原生格式”。总体评分不计入这一项。\n\n我们在 Linux 上用 TextureCraft 0.7.3 命令行工具、按标签26.11从源代码构建的 ArmorPaint 和 Material Maker 1.8 试了同样的12个已发布项目。没有一个能打开。\n\n我们在 TextureCraft 网页版中没有测试 SPP 文件。Get 安装的是 TextureCraft 网页版（0.7.3）。\n\n我们用 TextureCraft 0.7.4 以命令行工具导入相机模型、烘焙它，用带遮罩和边缘磨损的方式加上皮革、金属和玻璃，再渲染它。这覆盖了16行中的四行：图层和遮罩、边缘磨损的材质、从模型烘焙贴图、逼真预览。其余12行来自其厂商的文档和源代码。我们还在 Mac 应用中打开了成品相机。我们在 Mac 上用 TextureCraft 0.7.3 试了 OBJ 变通办法。TextureCraft 0.7.3 的发布说明增加了 Mac 和 Linux 的数位笔压感支持，并禁用了一项在 Windows 启动崩溃报告中被怀疑的内存检查，那些报告涉及0.7.0到0.7.2版。一个用户报告称项目用四个大纹理块超过1 GB，那来自 TextureCraft 0.3。\n\nArmorPaint 在2026年达到了1.0。我们在 Linux 上从源代码构建了 ArmorPaint 1.1，试了它的图层、遮罩、烘焙、鞋子上由烘焙贴图得到的边缘磨损、导出和纹理瓦片。我们没有购买19美元那款应用。\n\n我们在 Linux 和 Mac 上检查了 Material Maker 1.8。在 Linux 上我们试了遮罩、填充平面布局中的一块，以及让图片弯曲贴合表面。在 Mac 上我们检查了烘焙、边缘磨损、工作室颜色设置和逼真预览。它的“加载”（Load）窗口和项目读取器只接受 .ptex 和 .mmpp 文件。每一行都说明我们试了什么，其余来自各应用的手册和源代码。\n\n我们算两次功能得分，先跳过未知项，再把未知项算作缺失。如果两次字母评级一致，我们采用较低的得分。如果字母不一致，或未知功能超过五分之一，我们不给评级。功能评级涵盖16个工具：完整支持计1分，部分支持计半分，每个工具权重相同。我们把直接在模型上绘画排除在功能表之外，因为我们在 Substance 3D Painter 里试不了它。我们在同一个65,536三角网格和4K任务上用 NVIDIA L4 GPU 对 TextureCraft 0.7.4 和 Material Maker 1.8（五轮）计时，还对按标签26.11无代码改动的 ArmorPaint 1.1 自行构建的 Linux 版本（在同类型第二台 Linux 机器上三轮，已在 Material Maker 上验证误差在0.7%以内）计时；Substance 3D Painter 需要 Adobe 登录，因此未参加这项 Linux 测试。相机是 Rajil Jose Macatangay 的 Camera 01，来自 Poly Haven。最后更新于2026年12月。"
+      "h": "9660d3df5fb5",
+      "t": "在 Mac 上又检查了四个工具（包括贴图烘焙和边缘磨损）之后，我们把 Material Maker 的功能评级定为 D。\n\nSubstance 3D Painter 的功能取自 Adobe 的文档。SPP 是 Painter 自己的格式，因此兼容性显示为“原生格式”。总体评分不计入这一项。\n\n我们在 Linux 上用 TextureCraft 0.7.3 命令行工具、按标签26.11从源代码构建的 ArmorPaint 和 Material Maker 1.8 试了同样的12个已发布项目。没有一个能打开。\n\n我们在 TextureCraft 网页版中没有测试 SPP 文件。Get 安装的是 TextureCraft 网页版（0.7.3）。\n\n我们用 TextureCraft 0.7.4 以命令行工具导入相机模型、烘焙它，用带遮罩和边缘磨损的方式加上皮革、金属和玻璃，再渲染它。这覆盖了16行中的四行：图层和遮罩、边缘磨损的材质、从模型烘焙贴图、逼真预览。其余12行来自其厂商的文档和源代码。我们还在 Mac 应用中打开了成品相机。我们在 Mac 上用 TextureCraft 0.7.3 试了 OBJ 变通办法。TextureCraft 0.7.3 的发布说明增加了 Mac 和 Linux 的数位笔压感支持，并禁用了一项在 Windows 启动崩溃报告中被怀疑的内存检查，那些报告涉及0.7.0到0.7.2版。一个用户报告称项目用四个大纹理块超过1 GB，那来自 TextureCraft 0.3。\n\nArmorPaint 在2026年达到了1.0。我们在 Linux 上从源代码构建了 ArmorPaint 1.1，试了它的图层、遮罩、烘焙、鞋子上由烘焙贴图得到的边缘磨损、导出和纹理瓦片。我们没有购买19美元那款应用。\n\n我们在 Linux 和 Mac 上检查了 Material Maker 1.8。在 Linux 上我们试了遮罩、填充平面布局中的一块，以及让图片弯曲贴合表面。在 Mac 上我们检查了烘焙、边缘磨损、工作室颜色设置和逼真预览。它的“加载”（Load）窗口和项目读取器只接受 .ptex 和 .mmpp 文件。每一行都说明我们试了什么，其余来自各应用的手册和源代码。\n\n我们算两次功能得分，先跳过未知项，再把未知项算作缺失。如果两次字母评级一致，我们采用较低的得分。如果字母不一致，或未知功能超过五分之一，我们不给评级。功能评级涵盖16个工具：完整支持计1分，部分支持计半分，每个工具权重相同。我们把直接在模型上绘画排除在功能表之外，因为我们在 Substance 3D Painter 里试不了它。我们在同一个65,536三角网格和4K任务上用 NVIDIA L4 GPU 对 TextureCraft 0.7.3 网页版、Material Maker 1.8 和按标签26.11无代码改动自行构建的 ArmorPaint 1.1 Linux 版各测试三轮；Substance 3D Painter 需要 Adobe 登录，因此未参加这项 Linux 测试。相机是 Rajil Jose Macatangay 的 Camera 01，来自 Poly Haven。最后更新于2026年12月。"
     },
     "cmp:substance-3d-painter:row:painter-projects.note": {
       "h": "c961f374982e",
@@ -461,8 +461,8 @@
       "t": "使用遮罩将图层限制在模型的一部分。在 TextureCraft 中，遮罩让皮革只出现在相机金属顶盖以下的位置。在 Linux 上，ArmorPaint 中的遮罩隐藏了鞋上的金色扣件；Material Maker 中也添加了遮罩图层。"
     },
     "cmp:substance-3d-painter:row:mesh-map-baking.note": {
-      "h": "646bd2addf63",
-      "t": "烘焙会记录表面曲率等细节，让遮罩能够沿着边缘变化。TextureCraft 为我们的相机模型烘焙了贴图；在 Linux 上，ArmorPaint 自带的插件为一只鞋烘焙了三张贴图。在 Mac 上，Material Maker 为一个测试模型顺利完成了烘焙；另一个模型则生成空白贴图，且没有警告，因此绘画前请检查结果。"
+      "h": "540c80e4a27c",
+      "t": "烘焙的作用是记录表面细节，让蒙版能沿着模型的边缘。在 Material Maker 中，**绘制前请检查贴图**。在 Mac 上，一个模型烘焙干净利落，另一个则没提示就生成了空白贴图。TextureCraft 烘焙了我们相机模型的贴图，ArmorPaint 附带的插件在 Linux 上烘焙了贴图。"
     },
     "cmp:substance-3d-painter:row:export-presets.note": {
       "h": "a8b9f639866b",
@@ -521,12 +521,16 @@
       "t": "**更直观的画笔控件。** 早期 Windows 版本也曾因启动崩溃遭到抱怨。"
     },
     "cmp:substance-3d-painter:trial.summary": {
-      "h": "a4c8104e21fc",
-      "t": "**在 Mac 上，TextureCraft 创建项目并烘焙贴图的速度快于 Substance 3D Painter**，而 Painter 在处理器上进行烘焙。Painter 导出纹理的速度则快得多。\n\nPainter 旁的 B 对应 TextureCraft 的 Mac 应用。Get 安装的是更慢的网页版，它在与 Mac 应用的对比中获得了 D。"
+      "h": "3016d790e8e0",
+      "t": "**在 Mac 上，TextureCraft 比 Substance 3D Painter 更快创建项目并烘焙贴图**，Painter 在处理器上烘焙。导出纹理则 Painter 快得多。\n\nPainter 旁边的 B 指的是 TextureCraft 的 Mac 应用。你在这里安装的是更慢的网页版，与 Mac 应用相比得了 D。"
     },
     "cmp:substance-3d-painter:trial.method": {
       "h": "5fcc3d09d48c",
       "t": "2026年12月30日，我们在一台配备 Apple M4、16 GB 内存和 macOS 26.6.2 的 Mac mini 上运行 Substance 3D Painter 12.2.1 和 TextureCraft 0.7.4 的 Mac 应用。测试球体包括一个 12,288 面的低精度模型和一个 589,824 面的高精度模型。任务包括：用低精度模型创建含三个纹理集的 4,096 像素项目；将球体作为一个纹理集，在 4,096 像素、不抗锯齿下烘焙法线、环境光遮蔽和曲率贴图；以及导出 18 个 4,096 像素、8 位的 PNG 文件。烘焙使用 64 条环境光遮蔽射线。每次运行前都关闭并重新打开应用，除窗口已关闭、在后台运行的 Adobe Creative Cloud 外，只打开该应用。计时从启动任务的操作开始，到结果在屏幕上完整可读时停止。烘焙以三张贴图全部完成并可见为止，导出以最后一个文件写入或结果在屏幕上完整显示中较晚者为止。自行消失的通知、成功提示，以及任一像素在 255 级中变化不超过 8 的细微变化均不计入。每次导出约一秒后 Painter 重绘窗口就是这样一种变化。若计入，Painter 的导出约为 2.57 秒而不是 1.55 秒。各应用轮流先开始，取三轮的中间时间。第一轮中有一次 Painter 导出是在该轮其他任务完成约 22 分钟后计时的。每项任务每个应用有十分之一秒的宽限，不扣分。Painter 在处理器上烘焙，因为它在这台 Mac 上不提供图形芯片烘焙。TextureCraft 在图形芯片上烘焙。TextureCraft 的 18 个文件总体积大 26%，因为它还会填充部分贴图的空白区域。ArmorPaint 和 Material Maker 在 Linux 上计时，Painter 和 TextureCraft 在 Mac 上计时。"
+    },
+    "cmp:substance-3d-painter:trial.gn[TextureCraft Mac app]": {
+      "h": "53df916557fb",
+      "t": "这个等级针对的是 TextureCraft 的 Mac 应用。你在这里安装的是更慢的网页版，与 Mac 应用相比速度是 D。"
     },
     "cmp:substance-3d-painter:qa[0][0]": {
       "h": "638ce21fabf7",
@@ -673,16 +677,16 @@
       "t": "Material Maker 1.8 正在构建一种木材质，中间连接着 Warp 和 Blend 模块块，左侧是模块库，右下角的 3D 预览中圆角立方体上显示着木纹"
     },
     "cmp:substance-3d-painter:add[0].summary": {
-      "h": "ff734220b054",
-      "t": "**ArmorPaint 整体感觉最快**，尤其在打开精细模型和烘焙4K贴图时。TextureCraft 导出成品4K游戏纹理稍快，而 Material Maker 在烘焙上远远落后。\n\n在更重的多瓦片项目上速度可能不同。"
+      "h": "66a0fb0f3635",
+      "t": "**ArmorPaint 在 Linux 和 Mac 上烘焙贴图都比 TextureCraft 快**，打开模型也更早。\n\n你在这里安装的 TextureCraft 网页版是慢的那一个。早先的版本在 Linux 上烘焙一张 4K 贴图要约 47 分钟。新的在 Mac 上约 35 秒。\n\n导出方面，TextureCraft 自己的桌面应用最快。那个应用要从开发者那里下载。"
     },
     "cmp:substance-3d-painter:add[0].method": {
-      "h": "c9c19e2ac5b5",
-      "t": "我们于 2026 年 12 月 26 日测试了 TextureCraft 0.7.4 和 Material Maker 1.8（各进行五轮交替测试），以及 ArmorPaint 1.1（进行三轮测试，在同类型的第二台 Linux 机器上单独计时；先在这台机器上核对 Material Maker 与此前的中位数：8.46 秒对 8.51 秒、25.05 秒对 24.94 秒、6.40 秒对 6.40 秒，差异均在 0.7% 以内）。三款应用都原生运行于 Ubuntu 24.04 Linux，使用 Vulkan 和 NVIDIA L4 GPU（16 个虚拟 CPU、62 GB 内存、23 GB VRAM、驱动版本 595.112.07、1920x1080 Xorg 显示器，未使用浏览器）。每次只打开一款应用，在全新进程中运行，使用已预热的 Vulkan 着色器缓存，并处理同一个自制的 65,536 三角面雕刻球体；模型带有深槽和凹陷，并具有完整的单瓦片 UV。ArmorPaint 1.1 是我们使用其公开源码在 26.11 标签上自行构建的 Release 版本，启用了 Vulkan 光线追踪，未修改代码。每项任务计入各应用的中位用时，按每 0.1 秒计分，不作扣分；只有至少一款应用耗时达到 1 秒的任务才计入。打开网格的计时从启动应用开始，直到 2048 像素的绘画视口绘制出雕刻模型并稳定为止：ArmorPaint 和 TextureCraft 从全新启动后直接打开 OBJ（包括启动时间）；Material Maker 则计入其 2048x2048“New paint project”对话框中的两次等待。模型绘制完成并静止、可以开始绘画时，打开任务结束。对于 TextureCraft，我们还等到着色器提示消失。在另外三次检查打开的过程中，提示都已在此之前消失。烘焙时，每个像素使用 64 条 Vulkan GPU 光线，分辨率为 4096x4096，不进行降噪或抗锯齿；直到磁盘上生成经核实的 8 位 4096x4096 PNG 文件为止（TextureCraft 和 Material Maker 的光线距离为 3.555 个世界单位；ArmorPaint 中使用半径 0.36，即 3.6 个世界单位，因为它的滑块只接受两位小数）。在 ArmorPaint 的 Bake Mesh Maps 插件中，每轮都先选择输出文件夹，再点击 Bake；我们等到 4K PNG 写入磁盘且对话框恢复空闲状态。TextureCraft 的烘焙用时包括在 3D 视图中烘焙和导出 8 位 PNG。导出任务会写入三张 4096x4096、8 位、sRGB 的 Unreal Engine PBR PNG（Base Color 或 Albedo、Normal，以及一张 ORM 贴图，其中烘焙的 4K 环境光遮蔽位于红色通道，粗糙度位于绿色通道，蓝色通道的金属度为零）；直到磁盘上的文件不再变化为止。我们在配备 NVIDIA L4 显卡的 Linux 上进行了测试，没有在 macOS 或 Windows 上测试。Substance 3D Painter 需要登录 Adobe 账号，因此没有纳入这次 Linux 测试。ArmorPaint 1.1 是我们使用公开源码在 26.11 标签上自行构建的 Linux 版本，未修改代码；我们在同类型的第二台机器上单独计时（测试三轮，其他两款应用测试五轮）。在 ArmorPaint 的 Bake Mesh Maps 插件中，GPU 烘焙前必须先选择输出文件夹；其 Radius 滑块只接受两位小数（因此使用 3.6 个世界单位，而不是 3.555）。Material Maker 1.8 的绘画视口默认最高为 2048 像素（4096 像素的绘画项目显示为黑色剪影），所以三款应用打开网格时都使用了 2048 像素绘画视口。Material Maker 1.8 的绘画项目导出总是生成 128x128 PNG，不受项目分辨率影响（这是绘画导出脚本中的一个问题）；因此，Material Maker 从连接了烘焙后 4K 环境光遮蔽 PNG 的材质编辑器中，导出了相同的三张 4096x4096、8 位 Unreal Engine 5 PBR 贴图。五轮测试中，我们的测试都在计时的导出完成后立刻触发了 Material Maker 的第二次导出。我们只计算第一次导出，即使第二次导出耗时翻倍，Material Maker 的评级仍为 D。各应用计算和保存环境光遮蔽贴图的方式不同，因此贴图亮度略有差异（ArmorPaint 平均值为 202.8，TextureCraft 为 208.2，Material Maker 为 230.0）；各应用对贴图边缘的扩展方式和表面光线偏移也有所不同。这次测试只涵盖一个 65,536 三角面单瓦片网格和一次环境光遮蔽烘焙；多 UDIM 道具、曲率或厚度烘焙，以及包含大量图层的项目，结果可能不同。"
+      "h": "3b98a4482af7",
+      "t": "2026 年 12 月 30 日，我们在同一台 Linux 机器上对 ArmorPaint 1.1、TextureCraft 0.7.3 网页版和 Material Maker 1.8 各测试三轮：Ubuntu 24.04，NVIDIA L4 显卡（16 个虚拟 CPU、62 GB 内存、驱动 595.112.13、1920x1080 显示），每次只运行一个应用且为全新进程，使用同一个我们自制的 65,536 三角形雕刻球体。网页版是当时 Get 安装的版本，运行在 Agent-Native Desktop 0.2.2671 中。ArmorPaint 是我们用标签 26.11 的公开源码、不改代码自行构建的版本，Material Maker 是其作者提供的 Linux 下载版，两者都不是来自 Get。文件通过各应用自己的选择器打开，用时由看不到我们计时结果的读者从录屏中读取。每项任务取三次的中间值，0.1 秒以内的差距不扣分。打开时间包括应用启动（TextureCraft 为启动 Desktop 并在其中打开 TextureCraft）、选好文件后的等待，以及直到模型显示完毕、可以绘制的等待。烘焙使用 64 条环境光遮蔽光线，4096x4096，无降噪和抗锯齿，到 8 位 PNG 保存完成为止（光线距离 3.555 世界单位，ArmorPaint 为 3.6）。导出写出三张 4096x4096 8 位 Unreal Engine 贴图，网页版打包为 zip 文件。 评分来自使用 NVIDIA L4 显卡的 Linux，不代表 macOS 或 Windows。Substance 3D Painter 需要 Adobe 登录，因此未参加这项 Linux 测试。本次测试中使用的较早 TextureCraft 网页版构建用显卡绘制画面，但只用一个处理器核心烘焙。TextureCraft 0.7.4 桌面应用在同一台机器上计时，未评分。Material Maker 1.8 的绘制视口默认上限为 2048 像素，因此所有应用都以 2048 像素绘制打开网格。它的绘制导出总是写出 128x128 图片，所以改从材质编辑器导出同样的三张贴图。计时的导出之后又自动导出了一次，我们只计第一次。各应用计算和保存环境光遮蔽的方式不同，贴图亮度略有差异。本测试只涵盖一个单 UV 块网格和一次烘焙，其他项目结果可能不同。在一台 M4 Mac（macOS 26.6.2）和一台 M1 Mac（macOS 26.7.1）上，Material Maker 1.8 能打开测试模型，但在默认设置下烘焙 4,096 像素环境光遮蔽时退出，没有写出贴图。"
     },
     "cmp:substance-3d-painter:add[0].scope": {
-      "h": "8b2c72547a14",
-      "t": "Linux（NVIDIA L4）上的 3D 网格、4K GPU 烘焙和 4K PBR 导出三项任务的中位用时；TextureCraft 和 Material Maker 各测试五轮，ArmorPaint 测试三轮 · 2026 年 12 月 26 日"
+      "h": "26aa6510806c",
+      "t": "Linux（NVIDIA L4）上的 3D 网格、4K 烘焙和 4K PBR 导出三项任务的中位用时，各测试三轮 · 2026 年 12 月 30 日"
     },
     "cmp:substance-3d-painter:add[0].metric": {
       "h": "4c68a180519a",
@@ -697,16 +701,16 @@
       "t": "一台 M4 芯片 Mac 上三项任务的中位时间 · 2026年12月30日"
     },
     "cmp:substance-3d-painter:add[1].scope": {
-      "h": "5dd67cccd9f9",
-      "t": "单台 Mac 三轮测试 · 2026 年 12 月 28 日"
+      "h": "759708f41310",
+      "t": "在一台搭载 M4 芯片的 Mac mini 上各运行五轮 · 2026 年 12 月 31 日"
     },
     "cmp:substance-3d-painter:add[1].summary": {
-      "h": "30c861037af8",
-      "t": "**Mac 应用烘焙贴图的速度远快于浏览器中的 TextureCraft。** 它导入模型和导出图像的速度也更快。本次对比未包含 Painter。"
+      "h": "0d1eb5f647a9",
+      "t": "**你在这里安装的 TextureCraft 网页版会比开发者的 Mac 应用等更久**。导出用了约 27 秒，而不是 3 秒；创建项目用了约 5 秒，而不是半秒。烘焙接近一些，是约 35 秒，而不是 23 秒。我们在这次对比中没有给 Painter 计时。"
     },
     "cmp:substance-3d-painter:add[1].method": {
-      "h": "4a25b8de0039",
-      "t": "Get 安装的是网页版 TextureCraft 0.7.3。我们在同一台配备 M4 芯片和 16 GB 内存的 Mac 上，交替进行了三轮测试，将其与开发者的 Mac 应用 0.7.4 进行对比。Chrome 使用了图形芯片。烘焙的中间用时在网页版约为 11 分钟，在应用中为 23 秒。导出 18 张图像分别耗时约 26 秒和 3.5 秒，导入分别耗时 5.3 秒和 0.5 秒。网页在烘焙期间出现卡死，因此我们使用秒表计时，直到出现“Bake finished”提示。Mac 应用的用时包含返回绘制模式的时间。网页版导出用时为近似值，取的是延迟重绘前的可见完成时刻。由于有一次测试中按钮在点击前变色，记录器对该轮进行了标记。"
+      "h": "9310a026684d",
+      "t": "我们比较了 TextureCraft 0.7.3 的两个版本：Get 安装的网页版（2026 年 12 月 31 日发布的构建），在我们的桌面应用 Agent-Native Desktop 0.2.2715 中打开；以及开发者的 Mac 应用。开发者此后已将 Mac 应用更新到 0.7.4，本次对比未对其计时。两者都在同一台搭载 M4 芯片、16 GB 内存、macOS 26.6.2 的 Mac mini 上运行，各五轮，交替进行。创建项目的中位时间为网页版 5.3 秒、Mac 应用 0.49 秒。烘焙分别用时 34.6 秒和 22.8 秒，导出 18 张图片分别用时 26.9 秒和 3.3 秒。网页版在图形芯片上烘焙。计时从按下时开始，到画面最后一次完成或最后一个文件写完时结束。网页版导出时会打开“存储”对话框，我们扣除了自己按下“存储”前的等待时间。两个窗口打开时大小不同（网页 1204x854，Mac 应用 1600x960）。两者的高度图都以 16 位导出，其他图片以 8 位导出。创建项目后，网页版会再重绘一次 3D 模型，这部分也计入了时间。如果创建和烘焙在仅剩少量像素变化时就算结束，导出在画面完成时结束，则中位时间为网页版 4.0、34 和 28 秒，Mac 应用 0.5、23 和 3.4 秒，等级相同。每一轮计入成绩的测试中，我们都阻止了 Mac 应用更新。"
     }
   }
 }

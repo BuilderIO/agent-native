@@ -101,8 +101,8 @@
       "t": "**C’est la seule application gratuite ici qui peut exécuter les macros Excel,** sans toutefois les exécuter toutes."
     },
     "alt:excel:app:libreoffice.rev.good[2]": {
-      "h": "81f3b8975383",
-      "t": "**Il transforme moins volontiers les valeurs en dates.** Lors de notre test, la référence 1-2 est restée du texte dans Calc. Excel pour Mac et GenOffice Sheets l’ont traitée comme une date."
+      "h": "39fb90b1c8d4",
+      "t": "**Il transforme moins volontiers les valeurs en dates.** Notre référence 1-2 est restée du texte dans Calc. Excel pour Mac et GenOffice Sheets l’ont transformée en date."
     },
     "alt:excel:app:libreoffice.rev.bad[0]": {
       "h": "6e66719c94e0",
@@ -225,8 +225,8 @@
       "t": "GridCraft avec un tableau de comptages d’oiseaux pour huit endroits, avec un total pour chaque endroit à la fin de sa ligne"
     },
     "alt:excel:app:gridcraft.rev.intro": {
-      "h": "eef3321d7b09",
-      "t": "**Les utilisateurs d’Excel reconnaîtront le ruban, la barre de formule et les onglets de feuille.** La version installée avec Get s’exécute localement et télécharge une copie quand vous enregistrez."
+      "h": "a0344d27b6b9",
+      "t": "**Les utilisateurs d’Excel reconnaîtront le ruban, la barre de formule et les onglets des feuilles.** La version que vous installez ici fonctionne sur votre ordinateur et télécharge une copie lorsque vous enregistrez."
     },
     "alt:excel:app:gridcraft.rev.good[0]": {
       "h": "3e145777bacd",
@@ -309,8 +309,8 @@
       "t": "GridCraft conservera-t-il les macros de mon fichier ?"
     },
     "alt:excel:app:gridcraft.rev.qa[1].a": {
-      "h": "ba89a22ceb7d",
-      "t": "L’éditeur web a enregistré notre calculateur au format .xlsx **sans ses macros**.\n\nL’outil en ligne de commande a conservé les macros dans les fichiers que nous pouvions modifier, mais il a refusé une feuille protégée. Nous n’avons pas vérifié la fenêtre de bureau ni exécuté les macros enregistrées dans Excel."
+      "h": "d17f5bb5d567",
+      "t": "L’éditeur web a enregistré notre calculateur au format .xlsx **sans ses macros**.\n\nL’outil en ligne de commande a conservé les macros dans les fichiers que nous pouvions modifier, mais il a refusé une feuille protégée. Nous n’avons pas vérifié la fenêtre du bureau ni exécuté les macros enregistrées dans Excel, alors essayez les vôtres là-bas avant de vous y fier."
     },
     "alt:excel:app:gridcraft.rev.qa[1].sources[0]": {
       "h": "fd6ca4e3ae53",
@@ -369,8 +369,8 @@
       "t": "**Un total peut rester obsolète.** Dans un classeur importé, nous avons modifié un nombre et GenOffice Sheets a conservé l’ancien total, même après recalcul."
     },
     "alt:excel:app:genoffice.rev.bad[1]": {
-      "h": "aa4377966b0b",
-      "t": "**Enregistrez une copie avant de coller par-dessus des données.** Dans GenOffice Sheets 0.15.893 sur Mac, nous avons collé 10 000 lignes et appuyé une fois sur Command-Z. Les lignes 122 à 10 000 étaient vides dans la copie enregistrée. Dans la copie enregistrée, les formules des lignes 5 à 121 avaient été remplacées par des nombres. Le fichier d’origine est resté intact."
+      "h": "e01305a2d2aa",
+      "t": "**Enregistrez une copie avant de coller par-dessus des données.** Dans GenOffice Sheets sur Mac, nous avons collé des milliers de lignes et appuyé une fois sur Command-Z. La plupart des lignes étaient vides dans la copie que nous avons enregistrée, et certaines formules étaient devenues de simples nombres. Le fichier d’origine est resté intact."
     },
     "alt:excel:app:genoffice.rev.bad[2]": {
       "h": "1342fd87ad41",
@@ -573,16 +573,16 @@
       "t": "Le modèle Project Planner de Microsoft ouvert dans Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "1d1425384330",
-      "t": "**GenOffice Sheets a ouvert un grand classeur bien plus vite qu'Excel**, LibreOffice Calc et GridCraft étant loin derrière.\n\nExcel, GridCraft et LibreOffice Calc ont collé un grand tableau en moins d’une demi-seconde, tandis que GenOffice Sheets a mis près de quatre secondes. Excel a été le plus rapide à enregistrer, GenOffice Sheets suivant de près.\n\nNous avons retesté les quatre applications le 30 décembre, et les temps plus lents de Calc du 28 décembre ne se sont pas reproduits.\n\n**Test précédent, 22 décembre :** Calc a recalculé et filtré le classeur le plus vite. Calc et l'application Mac de GridCraft l'ont trié bien plus vite qu'Excel. Ce test à cinq tâches utilisait les applications Mac avec des scripts et donnait un C à Excel, un D à GridCraft et un B à LibreOffice Calc. Ces résultats ne font pas partie des notes."
+      "h": "3454fae6a421",
+      "t": "**GenOffice Sheets ouvre un gros classeur le plus vite, mais vérifiez ses totaux.** Il a mis environ moitié moins de temps qu’Excel, puis a laissé l’ancien total à l’écran quand nous avons filtré le tableau. Les autres ont mis le leur à jour.\n\nExcel enregistre le plus vite. Il colle aussi un gros tableau presque instantanément, tout comme Calc et GridCraft, alors que GenOffice Sheets vous fait attendre quelques secondes. GridCraft est de loin le plus lent pour filtrer.\n\nSi vous recalculez, filtrez et triez de gros tableaux toute la journée, essayez Calc. Lors d’un test antérieur, il a été plus rapide qu’Excel sur les trois tâches."
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
       "t": "Les quatre applications ont tourné sur le même Mac doté d’une puce M4 Max."
     },
     "orig:excel:perf.method": {
-      "h": "60c469a483ab",
-      "t": "Le 30 décembre 2026, nous avons chronométré Excel 16.118, LibreOffice Calc 26.8.4.1, GenOffice Sheets 0.15.893 et l’édition web 0.20.0 de GridCraft dans Chrome 159. Les quatre ont tourné sur le même MacBook Pro équipé d’une puce M4 Max, de 48 Go de mémoire et de macOS 27.2. Le classeur compte 120 000 lignes et environ 600 000 formules.\n\nNous avons choisi ces trois tâches car les quatre applications peuvent les accomplir. Un test antérieur couvrait également le recalcul, le filtrage, le tri et les PivotTable, mais GenOffice Sheets n’a pas recalculé ce classeur et a refusé de le trier ou d’actualiser son PivotTable. Changer B2 de 1 à 1,1 a laissé H5 à 2 471,6 au lieu de 2 718,76, même après recalcul et enregistrement. GenOffice Sheets a indiqué que les 120 000 lignes étaient trop nombreuses pour être triées.\n\nNous avons utilisé de vrais clics et de vraies touches. L’ouverture commence par le clic sur Ouvrir et se termine au dernier grand changement dans les cellules. Nous avons copié les lignes sous forme de texte brut depuis l’extérieur des applications, et le collage commence avec Command-V. L’enregistrement couvre l’attente de la fenêtre d’enregistrement puis du fichier final. Calc affiche également une fenêtre d’importation lors du collage et demande le format de fichier lors de l’enregistrement. L’attente de ces fenêtres compte, mais le temps passé à y répondre ne compte pas. Les temps qui commencent par un clic incluent les 40 ms pendant lesquelles le bouton de la souris était enfoncé.\n\nNous avons modifié l’ordre des applications à chaque série et retenu le temps médian pour chaque tâche. Les temps d’ouverture de Calc variaient de plus de 15 %. Nous avons collé 10 000 lignes car l’édition web 0.20.0 de GridCraft peut tronquer les collages plus volumineux effectués avec Command-V. Agent-Native Desktop 0.2.2395 et les versions ultérieures corrigent cela. Nous avons chronométré l’édition web publiée par ses créateurs. Get installe la propre compilation d’Agent-Native de cette même version. Sur un autre Mac, les deux compilations affichaient un écart inférieur à 4 % sur les trois tâches.\n\nD’autres programmes utilisaient de 6 % à 25 % du processeur du Mac pendant les tâches mesurées. Excel a ouvert le fichier dans une fenêtre plus grande que les autres applications. Lors d’une vérification distincte, une fenêtre plus petite ne l’a pas rendu plus rapide. Nous avons vérifié chaque décompte de formules et chaque cellule collée dans les copies enregistrées."
+      "h": "55a76c25c10b",
+      "t": "Le 30 décembre 2026, nous avons chronométré Excel 16.118, LibreOffice Calc 26.8.4.1, GenOffice Sheets 0.15.893 et l’édition web 0.20.0 de GridCraft dans Chrome 159. Les quatre ont tourné sur le même MacBook Pro équipé d’une puce M4 Max, de 48 Go de mémoire et de macOS 27.2. Le classeur compte 120 000 lignes et environ 600 000 formules.\n\nNous notons l’ouverture, le collage et l’enregistrement. Nous avons aussi chronométré le filtrage sur une région, et chaque application a affiché les mêmes 14 911 lignes. Le total placé au-dessus devait changer en conséquence. Il l’a fait dans Excel, Calc et GridCraft, mais pas dans GenOffice Sheets, et une application qui laisse un total faux à l’écran n’a pas terminé la tâche. Nos règles écrites avant le test prévoyaient que cela ne compterait pas contre GenOffice Sheets, et nous avons changé cela après avoir vu les temps. Si on en tenait compte, la note de vitesse d’Excel tomberait de B à C, celle de GenOffice monterait de D à C et GridCraft passerait derrière GenOffice au classement général. Un test antérieur couvrait également le recalcul, le tri et les PivotTable, mais GenOffice Sheets n’a pas recalculé ce classeur et a refusé de le trier ou d’actualiser son PivotTable. Changer B2 de 1 à 1,1 a laissé H5 à 2 471,6 au lieu de 2 718,76, même après recalcul et enregistrement. GenOffice Sheets a indiqué que les 120 000 lignes étaient trop nombreuses pour être triées.\n\nNous avons utilisé de vrais clics et de vraies touches. L’ouverture commence par le clic sur Ouvrir et se termine au dernier grand changement dans les cellules. Nous avons copié les lignes sous forme de texte brut depuis l’extérieur des applications, et le collage commence avec Command-V. L’enregistrement couvre l’attente de la fenêtre d’enregistrement puis du fichier final. Calc affiche également une fenêtre d’importation lors du collage et demande le format de fichier lors de l’enregistrement. L’attente de ces fenêtres compte, mais le temps passé à y répondre ne compte pas. Une fenêtre d’enregistrement est considérée comme apparue lorsqu’elle cesse de changer, hormis son bouton par défaut qui devient bleu. Les temps qui commencent par un clic incluent les 40 ms pendant lesquelles le bouton de la souris était enfoncé. Le filtrage commence par le clic qui applique le filtre et se termine quand la fenêtre de l’application, barre d’état comprise, cesse de changer.\n\nNous avons modifié l’ordre des applications à chaque série et retenu le temps médian pour chaque tâche. Nous avons collé 10 000 lignes car l’édition web 0.20.0 de GridCraft peut tronquer les collages plus volumineux effectués avec Command-V. Agent-Native Desktop 0.2.2395 et les versions ultérieures corrigent cela. Nous avons chronométré l’édition web installée par Get, la propre compilation d’Agent-Native de GridCraft 0.20.0.\n\nD’autres programmes utilisaient de 4 % à 24 % du processeur du Mac pendant les tâches mesurées. Excel a ouvert le fichier dans une fenêtre plus grande que les autres applications. Lors d’une vérification distincte, une fenêtre plus petite ne l’a pas rendu plus rapide. Nous avons vérifié chaque décompte de formules et chaque cellule collée dans les copies enregistrées."
     },
     "orig:excel:perf.limits": {
       "h": "c3ed9deff432",
@@ -841,12 +841,12 @@
       "t": "Ouvrir, coller et enregistrer un grand classeur"
     },
     "cmp:excel:trial.summary": {
-      "h": "1d1425384330",
-      "t": "**GenOffice Sheets a ouvert un grand classeur bien plus vite qu'Excel**, LibreOffice Calc et GridCraft étant loin derrière.\n\nExcel, GridCraft et LibreOffice Calc ont collé un grand tableau en moins d’une demi-seconde, tandis que GenOffice Sheets a mis près de quatre secondes. Excel a été le plus rapide à enregistrer, GenOffice Sheets suivant de près.\n\nNous avons retesté les quatre applications le 30 décembre, et les temps plus lents de Calc du 28 décembre ne se sont pas reproduits.\n\n**Test précédent, 22 décembre :** Calc a recalculé et filtré le classeur le plus vite. Calc et l'application Mac de GridCraft l'ont trié bien plus vite qu'Excel. Ce test à cinq tâches utilisait les applications Mac avec des scripts et donnait un C à Excel, un D à GridCraft et un B à LibreOffice Calc. Ces résultats ne font pas partie des notes."
+      "h": "3454fae6a421",
+      "t": "**GenOffice Sheets ouvre un gros classeur le plus vite, mais vérifiez ses totaux.** Il a mis environ moitié moins de temps qu’Excel, puis a laissé l’ancien total à l’écran quand nous avons filtré le tableau. Les autres ont mis le leur à jour.\n\nExcel enregistre le plus vite. Il colle aussi un gros tableau presque instantanément, tout comme Calc et GridCraft, alors que GenOffice Sheets vous fait attendre quelques secondes. GridCraft est de loin le plus lent pour filtrer.\n\nSi vous recalculez, filtrez et triez de gros tableaux toute la journée, essayez Calc. Lors d’un test antérieur, il a été plus rapide qu’Excel sur les trois tâches."
     },
     "cmp:excel:trial.method": {
-      "h": "60c469a483ab",
-      "t": "Le 30 décembre 2026, nous avons chronométré Excel 16.118, LibreOffice Calc 26.8.4.1, GenOffice Sheets 0.15.893 et l’édition web 0.20.0 de GridCraft dans Chrome 159. Les quatre ont tourné sur le même MacBook Pro équipé d’une puce M4 Max, de 48 Go de mémoire et de macOS 27.2. Le classeur compte 120 000 lignes et environ 600 000 formules.\n\nNous avons choisi ces trois tâches car les quatre applications peuvent les accomplir. Un test antérieur couvrait également le recalcul, le filtrage, le tri et les PivotTable, mais GenOffice Sheets n’a pas recalculé ce classeur et a refusé de le trier ou d’actualiser son PivotTable. Changer B2 de 1 à 1,1 a laissé H5 à 2 471,6 au lieu de 2 718,76, même après recalcul et enregistrement. GenOffice Sheets a indiqué que les 120 000 lignes étaient trop nombreuses pour être triées.\n\nNous avons utilisé de vrais clics et de vraies touches. L’ouverture commence par le clic sur Ouvrir et se termine au dernier grand changement dans les cellules. Nous avons copié les lignes sous forme de texte brut depuis l’extérieur des applications, et le collage commence avec Command-V. L’enregistrement couvre l’attente de la fenêtre d’enregistrement puis du fichier final. Calc affiche également une fenêtre d’importation lors du collage et demande le format de fichier lors de l’enregistrement. L’attente de ces fenêtres compte, mais le temps passé à y répondre ne compte pas. Les temps qui commencent par un clic incluent les 40 ms pendant lesquelles le bouton de la souris était enfoncé.\n\nNous avons modifié l’ordre des applications à chaque série et retenu le temps médian pour chaque tâche. Les temps d’ouverture de Calc variaient de plus de 15 %. Nous avons collé 10 000 lignes car l’édition web 0.20.0 de GridCraft peut tronquer les collages plus volumineux effectués avec Command-V. Agent-Native Desktop 0.2.2395 et les versions ultérieures corrigent cela. Nous avons chronométré l’édition web publiée par ses créateurs. Get installe la propre compilation d’Agent-Native de cette même version. Sur un autre Mac, les deux compilations affichaient un écart inférieur à 4 % sur les trois tâches.\n\nD’autres programmes utilisaient de 6 % à 25 % du processeur du Mac pendant les tâches mesurées. Excel a ouvert le fichier dans une fenêtre plus grande que les autres applications. Lors d’une vérification distincte, une fenêtre plus petite ne l’a pas rendu plus rapide. Nous avons vérifié chaque décompte de formules et chaque cellule collée dans les copies enregistrées."
+      "h": "55a76c25c10b",
+      "t": "Le 30 décembre 2026, nous avons chronométré Excel 16.118, LibreOffice Calc 26.8.4.1, GenOffice Sheets 0.15.893 et l’édition web 0.20.0 de GridCraft dans Chrome 159. Les quatre ont tourné sur le même MacBook Pro équipé d’une puce M4 Max, de 48 Go de mémoire et de macOS 27.2. Le classeur compte 120 000 lignes et environ 600 000 formules.\n\nNous notons l’ouverture, le collage et l’enregistrement. Nous avons aussi chronométré le filtrage sur une région, et chaque application a affiché les mêmes 14 911 lignes. Le total placé au-dessus devait changer en conséquence. Il l’a fait dans Excel, Calc et GridCraft, mais pas dans GenOffice Sheets, et une application qui laisse un total faux à l’écran n’a pas terminé la tâche. Nos règles écrites avant le test prévoyaient que cela ne compterait pas contre GenOffice Sheets, et nous avons changé cela après avoir vu les temps. Si on en tenait compte, la note de vitesse d’Excel tomberait de B à C, celle de GenOffice monterait de D à C et GridCraft passerait derrière GenOffice au classement général. Un test antérieur couvrait également le recalcul, le tri et les PivotTable, mais GenOffice Sheets n’a pas recalculé ce classeur et a refusé de le trier ou d’actualiser son PivotTable. Changer B2 de 1 à 1,1 a laissé H5 à 2 471,6 au lieu de 2 718,76, même après recalcul et enregistrement. GenOffice Sheets a indiqué que les 120 000 lignes étaient trop nombreuses pour être triées.\n\nNous avons utilisé de vrais clics et de vraies touches. L’ouverture commence par le clic sur Ouvrir et se termine au dernier grand changement dans les cellules. Nous avons copié les lignes sous forme de texte brut depuis l’extérieur des applications, et le collage commence avec Command-V. L’enregistrement couvre l’attente de la fenêtre d’enregistrement puis du fichier final. Calc affiche également une fenêtre d’importation lors du collage et demande le format de fichier lors de l’enregistrement. L’attente de ces fenêtres compte, mais le temps passé à y répondre ne compte pas. Une fenêtre d’enregistrement est considérée comme apparue lorsqu’elle cesse de changer, hormis son bouton par défaut qui devient bleu. Les temps qui commencent par un clic incluent les 40 ms pendant lesquelles le bouton de la souris était enfoncé. Le filtrage commence par le clic qui applique le filtre et se termine quand la fenêtre de l’application, barre d’état comprise, cesse de changer.\n\nNous avons modifié l’ordre des applications à chaque série et retenu le temps médian pour chaque tâche. Nous avons collé 10 000 lignes car l’édition web 0.20.0 de GridCraft peut tronquer les collages plus volumineux effectués avec Command-V. Agent-Native Desktop 0.2.2395 et les versions ultérieures corrigent cela. Nous avons chronométré l’édition web installée par Get, la propre compilation d’Agent-Native de GridCraft 0.20.0.\n\nD’autres programmes utilisaient de 4 % à 24 % du processeur du Mac pendant les tâches mesurées. Excel a ouvert le fichier dans une fenêtre plus grande que les autres applications. Lors d’une vérification distincte, une fenêtre plus petite ne l’a pas rendu plus rapide. Nous avons vérifié chaque décompte de formules et chaque cellule collée dans les copies enregistrées."
     },
     "cmp:excel:trial.gn[GridCraft]": {
       "h": "b23971b1334a",
@@ -861,8 +861,8 @@
       "t": "Recalcul, collage et tri dans Excel pour Mac et l’édition web de GridCraft"
     },
     "cmp:excel:add[1].summary": {
-      "h": "5c1805ffe5fb",
-      "t": "**Excel a généralement recalculé un grand classeur et collé un grand tableau plus vite que l'édition web de GridCraft.** GridCraft a trié tout le classeur plus tôt.\n\nCe test précédent ne fait pas partie des notes de vitesse. Quand nous avons retiré la note le 28 décembre, Excel avait B (88,0) et GridCraft D (35,9) pour ces trois tâches. Une nouvelle série de quatre tâches est en cours."
+      "h": "eae0d0790144",
+      "t": "**Excel a généralement été plus rapide que l’édition web de GridCraft pour recalculer et coller.** GridCraft a été plus rapide pour trier tout le classeur."
     },
     "cmp:excel:add[1].method": {
       "h": "b48efdb9b9b8",
@@ -909,8 +909,8 @@
       "t": "Quelles applications protègent mon travail en cas de plantage ?"
     },
     "cmp:excel:qa[3][1]": {
-      "h": "2d521257fac7",
-      "t": "**LibreOffice Calc enregistre des copies de récupération pendant que vous travaillez.** Dans GenOffice Sheets, enregistrez le fichier une fois et activez AutoSave. Dans la version web de GridCraft, Save télécharge une copie. Nous n’avons pas testé ce que l’une ou l’autre application récupère après un plantage. Univer Sheets laisse l’enregistrement à l’application dans laquelle il est intégré."
+      "h": "52bdf37a3539",
+      "t": "**LibreOffice Calc enregistre des copies de récupération pendant que vous travaillez.** Dans GenOffice Sheets, enregistrez le fichier une fois et activez l’enregistrement automatique. Nous n’avons pas testé ce qu’il récupère après un plantage. Le GridCraft installé par Agent-Native rétablit les modifications non enregistrées après un plantage, sauf dans les classeurs protégés par mot de passe. Univer Sheets laisse l’enregistrement à l’application qui l’intègre."
     },
     "cmp:excel:qa[3][2]": {
       "h": "4ef04600779c",
@@ -973,8 +973,8 @@
       "t": "Ouverture, recherche et enregistrement sur un Mac"
     },
     "cmp:excel:add[2].summary": {
-      "h": "3dbf92277147",
-      "t": "**Sur un Mac, Calc a ouvert le fichier plus vite que GenOffice Sheets et a terminé la recherche plus vite**, lors des trois séries. L’enregistrement d’une copie s’est soldé par une égalité.\n\nLes notes présentées ici comparent seulement ces deux applications sur ces trois tâches. Les notes de vitesse du tableau viennent d’un autre test, dans lequel quatre applications ouvraient, collaient et enregistraient. Sur le classeur du test Excel, GenOffice n’a pas réussi à recalculer, trier ni actualiser un tableau croisé dynamique."
+      "h": "423693c9e7f0",
+      "t": "**Ne choisissez pas entre ces deux uniquement pour la vitesse.** Ici, Calc a ouvert un gros fichier plus tôt, et GenOffice Sheets l’a fait lors de notre test à quatre apps sur un autre Mac avec un autre fichier. GenOffice Sheets peut aussi laisser un ancien total à l’écran, alors vérifiez vos totaux avant de changer.\n\nCalc a aussi été plus rapide pour trouver quelque chose. Enregistrer une copie a pris à peu près le même temps."
     },
     "cmp:excel:add[2].method": {
       "h": "56b91ce68b57",
@@ -1021,8 +1021,8 @@
       "t": "Recalculer, filtrer, trier, actualiser un PivotTable et enregistrer"
     },
     "cmp:excel:add[0].summary": {
-      "h": "4de3a20b5936",
-      "t": "**Trier un gros classeur a été bien plus rapide dans l’application Mac de GridCraft et Calc que dans Excel.** Pour recalculer et filtrer, Calc a devancé Excel et Excel a battu GridCraft.\n\nExcel a enregistré le classeur et actualisé un PivotTable le plus vite. Ce test antérieur ne fait pas partie des notes de vitesse."
+      "h": "42c1f27b009b",
+      "t": "**Si vous triez souvent de gros tableaux, Calc et l’app Mac de GridCraft sont bien plus rapides qu’Excel.** Calc a aussi été le plus rapide pour recalculer et filtrer, devant Excel puis GridCraft.\n\nExcel a été le plus rapide pour enregistrer et actualiser une PivotTable."
     },
     "cmp:excel:add[0].method": {
       "h": "10c772447c06",
@@ -1069,8 +1069,8 @@
       "t": "Ouverture, collage et enregistrement sur un Mac"
     },
     "cmp:excel:add[3].summary": {
-      "h": "2ecf9868b258",
-      "t": "**Sans note.** GenOffice Sheets a ouvert le classeur Excel en moins de la moitié du temps de l’app Mac de GridCraft. L’app Mac de GridCraft a ouvert le CSV, collé 20 001 lignes et enregistré une copie plus tôt.\n\nNous ne notons pas ce test, car il utilisait l’app Mac de GridCraft et non l’édition que Get installe."
+      "h": "3fc4d9e5b26d",
+      "t": "**GenOffice Sheets a ouvert un gros classeur bien plus tôt, mais l’app Mac de GridCraft a été plus rapide pour le reste.** Il s’agissait d’ouvrir un CSV, de coller un gros tableau et d’enregistrer une copie.\n\nGet vous donne l’édition web de GridCraft, pas cette app Mac, attendez-vous donc à des vitesses différentes."
     },
     "cmp:excel:add[3].method": {
       "h": "9f9b1608966d",
@@ -1085,16 +1085,20 @@
       "t": "Lancement de l’app et ouverture d’un gros classeur"
     },
     "cmp:excel:add[4].summary": {
-      "h": "db2d006fd5d4",
-      "t": "**Sans note.** En partant d’une app fermée, Excel a ouvert le classeur environ une seconde et demie plus tôt que l’app Mac de GridCraft."
+      "h": "fe35cbf4aaec",
+      "t": "**Depuis une app fermée, Excel vous fait entrer plus tôt dans un gros classeur.** Il avait environ une seconde et demie d’avance sur l’app Mac de GridCraft."
     },
     "cmp:excel:add[4].method": {
       "h": "63d8c0541f68",
       "t": "Nous avons aussi chronométré le lancement de chaque app avec l’ouverture du classeur, mais ces temps ne comptent pas dans la note, car chaque app s’ouvrait avec sa propre taille de fenêtre. Pour les cinq autres tâches, toutes les fenêtres avaient la même taille."
     },
     "cmp:excel:add[1].timesNote": {
-      "h": "1d94f6531024",
-      "t": "Quand nous avons retiré la note le 28 décembre, Excel avait B (88,0) et GridCraft D (35,9) pour ces trois tâches. Une nouvelle série de quatre tâches est en cours. Le collage chronométré utilisait la touche Entrée, car Commande-V dans la version web 0.20.0 de GridCraft ne collait qu’une partie des lignes. Agent-Native Desktop 0.2.2395 a corrigé ce défaut."
+      "h": "a0346a0a1ded",
+      "t": "Quand nous avons retiré la note le 28 décembre, Excel avait B (88,0) et GridCraft D (35,9) pour ces trois tâches. Le collage chronométré utilisait la touche Entrée, car Commande-V dans la version web 0.20.0 de GridCraft ne collait qu’une partie des lignes. Agent-Native Desktop 0.2.2395 a corrigé ce défaut."
+    },
+    "orig:excel:perf.short[6039680b2b2b]": {
+      "h": "ffa0bd744cb3",
+      "t": "Filtrer (non noté)"
     }
   }
 }

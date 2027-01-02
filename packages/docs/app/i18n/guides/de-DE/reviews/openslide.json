@@ -29,8 +29,8 @@
       "t": "Die Terminal-Version läuft im Browser. Ihre Präsentation bleibt in einem Ordner auf Ihrem Computer."
     },
     "rev:openslide:snag": {
-      "h": "872d7d0e72e8",
-      "t": "Über Get wird Open Slide ohne Agent-Panel installiert. Installieren Sie dafür Node.js und lassen Sie während der Arbeit ein Terminalfenster geöffnet."
+      "h": "6683760e1bee",
+      "t": "Die Version, die Sie hier installieren, lässt das Agent-Panel weg. Installieren Sie dafür Node.js und lassen Sie während der Arbeit ein Terminalfenster geöffnet."
     },
     "rev:openslide:comparison": {
       "h": "c3cfb8ca5ffb",
@@ -93,8 +93,8 @@
       "t": "Am 23. Dezember 2026 haben wir Makros, das Ändern einer Schriftart und das Drucken von Handouts in PowerPoint für Mac 16.118 ausprobiert. Am 24. Dezember haben wir dort ein Bild und ein Diagramm hinzugefügt. Googles Vergleich mit PowerPoint bestätigt, dass mehrere Personen eine Präsentation gemeinsam auf SharePoint oder OneDrive bearbeiten können. Wir haben das nicht selbst ausprobiert."
     },
     "rev:openslide:method[2][0]": {
-      "h": "64b9af6f5fce",
-      "t": "Wir haben keine Möglichkeit gefunden, PowerPoint-Dateien in Open Slide zu importieren, daher gab es null Punkte für Kompatibilität. In der anderen Richtung exportierten wir drei Textfolien aus der Agent-Native-Version von Open Slide 2.6.0 in Chrome und prüften Textreihenfolge und Zeilenumbrüche in PowerPoint für Mac 16.118. Den reinen Bildexport haben wir nicht getestet. Separat ließ sich eine sechsseitige Präsentation aus Open Slide core 2.6.0 und CLI 2.0.1 in PowerPoint für Mac 16.118 ohne Reparaturmeldung öffnen. Windows und Video haben wir nicht geprüft. In einem separaten lokalen Build von Open Slide 2.6.0 gaben wir einem Rechteck im Code eine 600-ms-Einblendung und ließen ein anderes statisch. Wir schalteten im Present-Modus vor und zurück, um die Einblendung zu sehen. Beide Formen waren im XML der exportierten Folie enthalten, ohne Animations-Timing. Diese Datei haben wir in PowerPoint nicht abgespielt."
+      "h": "b87222ccbc12",
+      "t": "Wir haben keine Möglichkeit gefunden, PowerPoint-Dateien in Open Slide zu importieren, daher gab es null Punkte für Kompatibilität. In der anderen Richtung exportierten wir drei Textfolien aus der Agent-Native-Version von Open Slide 2.6.0 in Chrome und prüften Textreihenfolge und Zeilenumbrüche in PowerPoint für Mac 16.118. Den reinen Bildexport haben wir nicht getestet. Separat ließ sich eine mit Claude Code entworfene sechsseitige Präsentation aus Open Slide core 2.6.0 und CLI 2.0.1 in PowerPoint für Mac 16.118 ohne Reparaturmeldung öffnen und behielt die Sprechernotizen bei (Überschriften ersetzten das fehlende Fraunces durch eine andere Schrift, die Tabelle zerfiel in einzelne Kästen und Linien, und das Diagramm wurde zu einem Bild). Windows und Video haben wir nicht geprüft. In einem separaten lokalen Build von Open Slide 2.6.0 gaben wir einem Rechteck im Code eine 600-ms-Einblendung und ließen ein anderes statisch. Wir schalteten im Present-Modus vor und zurück, um die Einblendung zu sehen. Beide Formen waren im XML der exportierten Folie enthalten, ohne Animations-Timing. Diese Datei haben wir in PowerPoint nicht abgespielt."
     },
     "rev:openslide:method[3][0]": {
       "h": "d122444353f7",
@@ -145,16 +145,16 @@
       "t": "Tabelle zerfällt in Kästen"
     },
     "rev:openslide:compat.table.row[1].c[1]": {
-      "h": "5ffdd7c92c66",
-      "t": "**Text und Formen blieben bearbeitbar, Tabelle und Diagramm jedoch nicht.** Unsere Präsentation mit sechs Folien ließ sich in PowerPoint für Mac 16.118 samt Sprechernotizen ohne Reparaturwarnung öffnen. Die Tabelle kam als einzelne Kästchen und Linien an, das Diagramm als Bild, und eine auf dem Mac fehlende Überschriftenschrift erschien als schlichte Standardschrift. In einem separaten Test mit einer Folie wurde ein Rechteck während der Open-Slide-Präsentation eingeblendet. Die PPTX-Datei behielt das Rechteck bei, enthielt dafür aber kein Animations-Timing."
+      "h": "622500a9d130",
+      "t": "**Text und Formen blieben bearbeitbar, Tabelle und Diagramm jedoch nicht.** Unser exportiertes Deck ließ sich in PowerPoint für Mac mit intakten Sprechernotizen öffnen, aber die Tabelle kam als einzelne Kästen und Linien an, das Diagramm wurde zu einem Bild, und eine fehlende Überschriftenschrift fiel auf eine schlichte Schrift zurück. Eine exportierte Einblendung behielt die Form bei, trug aber kein Animations-Timing."
     },
     "rev:openslide:story:agent.heading": {
       "h": "30bb2b0d3bce",
       "t": "Wie viel vom Design kann ich der KI überlassen?"
     },
     "rev:openslide:story:agent.body": {
-      "h": "239c182c28a8",
-      "t": "**Claude Code schrieb sechs Folien, die sich alle in Open Slide öffnen ließen.** Der erste Entwurf blendete Aufzählungspunkte und Listennummern aus, daher passten wir die Styles einmal an, um sie zurückzubringen.\n\nAlle sechs Folien behielten ihre Sprechernotizen in PowerPoint für Mac. Die Überschriften sahen anders aus, weil PowerPoint die fehlende Schriftart Fraunces durch eine andere ersetzte.\n\nWir verwendeten die Schreibanleitung von Open Slide im Terminal. Das Bild zeigt das integrierte Agentenpanel in einer früheren Version, die wir nicht getestet haben."
+      "h": "3e1bfb24fa55",
+      "t": "**Ein Agent kann Folien anhand eines Prompts entwerfen, prüfen Sie jedoch das Styling.** Der erste Entwurf von Claude Code blendete Aufzählungspunkte und Listennummern aus, bis wir die Styles einmal anpassten. Sprechernotizen wurden in PowerPoint für Mac übernommen, allerdings fielen Überschriften auf eine andere Schriftart zurück, wenn PowerPoint die ursprüngliche nicht installiert hatte.\n\nWir haben den Entwurf im Terminal mit der Schreibanleitung von Open Slide erstellt. Das Bild zeigt ein früheres integriertes Agentenpanel, das wir nicht getestet haben."
     },
     "rev:openslide:story:agent.img[0].alt": {
       "h": "92b2ce864315",
@@ -217,16 +217,16 @@
       "t": "**Zum Ansehen können Sie eine Webseite oder ein PDF schicken.** Der Open-Slide-Leitfaden empfiehlt Chrome zum Erstellen des PDFs, da Safari das nicht kann."
     },
     "rev:openslide:story:share-the-deck.b[1].t[0]": {
-      "h": "ec29c23c4833",
-      "t": "**Dein Kunde kann Text und Formen in PowerPoint für Mac bearbeiten.** Änderungen an beidem waren nach dem Speichern und erneuten Öffnen der Präsentation mit sechs Folien immer noch vorhanden."
+      "h": "fc9586ae7486",
+      "t": "**Dein Kunde kann Text und Formen in PowerPoint für Mac bearbeiten.** Unsere Bearbeitungen an beidem überstanden das Speichern und erneute Öffnen unseres exportierten Decks."
     },
     "rev:openslide:qa[0][0]": {
       "h": "f3e9b810e3f7",
       "t": "Kann ich bearbeitbare PowerPoint-Folien exportieren?"
     },
     "rev:openslide:qa[0][1]": {
-      "h": "0f21646a46b5",
-      "t": "**Ja, für Text und Formen.** In PowerPoint für Mac zerfiel die Tabelle in bearbeitbare Kästchen und das Diagramm wurde zu einem Bild. Verlassen Sie sich nicht darauf, dass eine Einblendung übernommen wird. Auf einer anderen Folie in Open Slide wurde ein Rechteck eingeblendet, seine PPTX-Datei enthielt jedoch kein Animations-Timing. Diese Datei haben wir in PowerPoint nicht abgespielt."
+      "h": "0aadc9305f5f",
+      "t": "**Ja, für Text und Formen.** In PowerPoint für Mac zerfiel unsere Tabelle in bearbeitbare Kästchen und das Diagramm wurde zu einem Bild. Verlassen Sie sich nicht darauf, dass Übergänge oder Einblendungen übernommen werden, da unsere exportierte Einblendung in der PPTX kein Animations-Timing enthielt."
     },
     "rev:openslide:qa[0][2]": {
       "h": "b4533821b7d8",
@@ -441,8 +441,8 @@
       "t": "Das Deck, das Open Slide exportierte, geöffnet in PowerPoint mit ausgewählter SCIENCE-Textbox zum Bearbeiten"
     },
     "rev:openslide:perf": {
-      "h": "0b40a68f8af0",
-      "t": "**PowerPoint hat ein PDF aus einer sehr langen Präsentation am schnellsten erstellt**, vor Open Slide, während die Web-Edition von DeckCraft weit zurücklag. DeckCraft speicherte eine PowerPoint-Datei etwas schneller als PowerPoint, und PowerPoint öffnete die Präsentation zuerst. Der PDF-Export von DeckCraft ist inzwischen schneller geworden."
+      "h": "6090d84328b4",
+      "t": "**PowerPoint erstellte das PDF einer sehr langen Präsentation am schnellsten**, vor Open Slide, während die Web-Edition von DeckCraft weit zurücklag. Beim Öffnen der Präsentation und bis zur letzten Folie lagen DeckCraft und PowerPoint eng beieinander. DeckCraft war leicht vorn, doch der Vorsprung wird zu klein für einen klaren Sieger, wenn wir nicht auf die Copilot-Taste von PowerPoint warten. Der PDF-Export von DeckCraft ist inzwischen schneller geworden."
     },
     "rev:openslide:qa[6][0]": {
       "h": "10661b8e3939",
@@ -455,6 +455,14 @@
     "rev:openslide:qa[6][2]": {
       "h": "df9e0051ef43",
       "t": "Open Slide zum Export"
+    },
+    "orig:powerpoint:perf.summary": {
+      "h": "6090d84328b4",
+      "t": "**PowerPoint erstellte das PDF einer sehr langen Präsentation am schnellsten**, vor Open Slide, während die Web-Edition von DeckCraft weit zurücklag. Beim Öffnen der Präsentation und bis zur letzten Folie lagen DeckCraft und PowerPoint eng beieinander. DeckCraft war leicht vorn, doch der Vorsprung wird zu klein für einen klaren Sieger, wenn wir nicht auf die Copilot-Taste von PowerPoint warten. Der PDF-Export von DeckCraft ist inzwischen schneller geworden."
+    },
+    "orig:powerpoint:perf.scope": {
+      "h": "f3c1bc7b6746",
+      "t": "Fünf Durchgänge pro Aufgabe · Mac · 30. Dezember 2026"
     }
   }
 }

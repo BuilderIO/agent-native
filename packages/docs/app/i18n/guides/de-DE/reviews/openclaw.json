@@ -37,8 +37,8 @@
       "t": "Funktionen: Kann OpenClaw Manus ersetzen?"
     },
     "rev:openclaw:tradeoff": {
-      "h": "452d5b0d9957",
-      "t": "**Die Version, die Sie hier installieren, schaltet Zeitpläne und Chat-Apps aus; der eigene Download von OpenClaw enthält beides.** Manus beschreibt, wie Sie Folien und Websites in der App bearbeiten. In der Anleitung zu OpenClaw ist kein vergleichbarer Editor zu finden."
+      "h": "d5ed45b0f211",
+      "t": "**Die Version, die Sie hier installieren, schaltet Zeitpläne und Chat-Apps aus, während der eigene Download von OpenClaw beides enthält.** Manus beschreibt das Bearbeiten von Folien und Websites in der App, aber in der Anleitung zu OpenClaw erscheint kein vergleichbarer Editor."
     },
     "rev:openclaw:takeaway": {
       "h": "036585dc5dab",
@@ -137,8 +137,8 @@
       "t": "Manueller Download"
     },
     "rev:openclaw:compat.table.row[0].c[1]": {
-      "h": "e04bc0017823",
-      "t": "Laden Sie Dateien aus Manus in den Arbeitsordner von OpenClaw herunter. Ein fertiger Bericht enthält nicht die Aufgabe, mit der er erstellt wurde."
+      "h": "1a081211d455",
+      "t": "Laden Sie Dateien aus Manus in den Arbeitsordner von OpenClaw herunter. Ein fertiger Bericht überträgt nicht die Aufgabe, mit der er erstellt wurde."
     },
     "rev:openclaw:compat.table.row[1].c[0]": {
       "h": "8df539ea23b8",
@@ -153,8 +153,8 @@
       "t": "Muss neu eingerichtet werden"
     },
     "rev:openclaw:compat.table.row[2].c[1]": {
-      "h": "0aa5fa2dbb79",
-      "t": "**Verbinden Sie Konten erneut und richten Sie Zeitpläne wieder ein**; die Agent-Native-Version deaktiviert Zeitpläne und Chat-Apps."
+      "h": "8e8ef81fdaa9",
+      "t": "**Verbinden Sie Konten erneut und richten Sie Zeitpläne wieder ein.** Die Agent-Native-Version schaltet Zeitpläne und Chat-Apps aus."
     },
     "rev:openclaw:story:research.heading": {
       "h": "587f38c777dc",
@@ -165,8 +165,8 @@
       "t": "**OpenClaw kann Flugpreise weiterhin beobachten, nachdem es zwei Reisen verglichen hat.** Seine Dokumentation zeigt einen Kostenvergleich für Victoria und Vancouver, gefolgt von einer Benachrichtigung, wenn die Preise sinken."
     },
     "rev:openclaw:story:research.b[1].t[0]": {
-      "h": "56a8fd8ab9f3",
-      "t": "Manus bietet Editoren für Folien und Websites direkt auf dem Bildschirm. In OpenClaw haben wir keinen vergleichbaren visuellen Editor gefunden."
+      "h": "a8cab8509b48",
+      "t": "Manus bietet Editoren für Folien und Websites direkt auf dem Bildschirm, während wir in OpenClaw keinen vergleichbaren visuellen Editor gefunden haben."
     },
     "rev:openclaw:story:research.b[2].img[0].alt": {
       "h": "90cd7585fb80",
@@ -465,8 +465,8 @@
       "t": "Bei Modellen berichten Nutzer von einem deutlichen Zielkonflikt zwischen Geschwindigkeit und Kosten. Ohne die passende Einrichtung können lokale Modelle auf einem Laptop langsam sein. Gehostete Spitzenmodelle können selbst bei kurzen Prompts schnell viele Tokens verbrauchen."
     },
     "rev:openclaw:story:browser-and-models.b[2].t[0]": {
-      "h": "bccb540b1612",
-      "t": "Die Agent-Native-Version betreibt ihr Gateway auf Loopback mit Token-Authentifizierung. Sie speichert den Status in einem eigenen Ordner, statt eine bestehende OpenClaw-Einrichtung anzutasten, und deaktiviert Zeitpläne, Chat-Kanäle, Hooks, Tailscale und automatische Updates."
+      "h": "c36202d1d8d7",
+      "t": "Die Agent-Native-Edition akzeptiert nur Verbindungen von Ihrem eigenen Computer, nutzt einen eigenen separaten Einstellungsordner, statt eine bestehende OpenClaw-Einrichtung anzutasten, und schaltet Zeitpläne, Chat-Apps, Hooks, Tailscale und automatische Updates aus."
     },
     "rev:openclaw:story:browser-and-models.credit[0]": {
       "h": "949b2bad4e06",
@@ -677,16 +677,20 @@
       "t": "Manus gab Text schneller im Desktop-Nachrichtenfeld ein. OpenClaw wechselte schneller zwischen Bildschirmen. Wir haben nicht gemessen, wie schnell einer der beiden Assistenten antwortet."
     },
     "rev:openclaw:story:skills.clip.alt": {
-      "h": "42cbd0053570",
-      "t": "Ein Linux-Terminal in einem fiktiven Demo-Arbeitsbereich, bei dem cat die Datei demo-notes SKILL.md zeigt und openclaw skills info demo-notes die Fähigkeit lokal erkennt, ohne etwas auszuführen, und clear dann zur sauberen Eingabeaufforderung zurückkehrt"
+      "h": "dc225d90d49a",
+      "t": "Linux-Terminal in einem fiktiven Demo-Arbeitsbereich, in dem cat die Datei demo-notes SKILL.md zeigt und openclaw skills info demo-notes die Fähigkeit lokal erkennt, ohne etwas auszuführen."
     },
     "rev:openclaw:story:browser-and-models.b[3].img[0].alt": {
-      "h": "e04bb99c27b0",
-      "t": "OpenClaw Settings Models Seite in einem isolierten lokalen Profil mit 15 nicht verbundenen gehosteten Anbietern einschließlich OpenAI, Anthropic, Google und Copilot über dem lokalen Bereich Pull a Model für Ollama und llmman, ohne verbundenes Konto und ohne gesendeten Prompt"
+      "h": "d1cb46ba7925",
+      "t": "Die Einstellungsseite Models von OpenClaw mit gehosteten Anbietern wie OpenAI, Anthropic, Google und Copilot über dem lokalen Bereich Pull a Model für Ollama und llmman"
     },
     "rev:openclaw:story:browser-and-models.b[3].img[0].detail": {
       "h": "f873c1e1b69c",
       "t": "Modelleinstellungen"
+    },
+    "orig:manus:perf.scope": {
+      "h": "bec2f0036a3f",
+      "t": "Mittlere Zeit pro Aufgabe auf einem Mac · Fünf Runden Tippen und Löschen, drei Runden Wechseln · 27. Dezember 2026"
     }
   }
 }

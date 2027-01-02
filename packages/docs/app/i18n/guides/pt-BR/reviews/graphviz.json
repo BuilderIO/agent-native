@@ -149,8 +149,8 @@
       "t": "Executamos o editor web do Graphviz Online (ecaf161a) localmente no Chrome 159 em um Mac. Seu código envia o texto que você digita para o analisador DOT. Digitamos o texto completo de dois arquivos .graffle públicos. Os dois deram um erro de sintaxe na primeira linha. Um diagrama DOT funcionou antes e depois de cada tentativa. Nessa mesma cópia offline do navegador, recarregar enquanto um erro de sintaxe aparecia apagou edições não salvas sem aviso; não testamos outros navegadores nem a edição Mac do Agent-Native."
     },
     "rev:graphviz:method[3][0]": {
-      "h": "338752ee6ef5",
-      "t": "Comparamos oito layouts usando os mesmos 18 locais e 51 rotas. O Patchwork mostrou os 18 locais, mas nenhuma rota. Os outros sete mostraram todas as rotas."
+      "h": "60e8a29d672b",
+      "t": "Comparamos oito layouts usando os mesmos 18 locais e 51 rotas. O Patchwork mostrou os 18 locais, mas nenhuma rota. Os outros sete mostraram todas as rotas. Separadamente, o OmniGraffle 7.26.1 importou nosso arquivo DOT com seus rótulos."
     },
     "rev:graphviz:compat.heading": {
       "h": "75fa7d4c15cf",
@@ -193,8 +193,8 @@
       "t": "Nosso arquivo DOT foi importado"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "9f6282664aa9",
-      "t": "O OmniGraffle informa suporte a apenas parte da linguagem DOT. O OmniGraffle 7.26.1 importou nosso arquivo DOT com os rótulos."
+      "h": "c9ee280578b5",
+      "t": "O OmniGraffle informa suporte a apenas parte da linguagem DOT, embora tenha importado nosso arquivo DOT com seus rótulos."
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -229,8 +229,8 @@
       "t": "Você pode alternar entre layouts no menu Engine sem editar a lista DOT."
     },
     "rev:graphviz:story:arrange.b[3].t[0]": {
-      "h": "5882e73761d2",
-      "t": "**O Patchwork manteve todas as 18 cidades, mas descartou todas as 51 rotas.** Os outros sete layouts que testamos mostraram todas as conexões."
+      "h": "f79d0f62e31e",
+      "t": "**Pule o layout Patchwork se precisar ver as conexões.** Ele posicionou as formas, mas descartou todas as setas, enquanto os outros sete layouts as mantiveram."
     },
     "rev:graphviz:story:arrange.credit[0]": {
       "h": "949b2bad4e06",

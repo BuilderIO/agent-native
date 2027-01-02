@@ -157,8 +157,8 @@
       "t": "Aucun import de session indiqué"
     },
     "rev:audacity:compat.table.row[0].c[1]": {
-      "h": "c1a19f335808",
-      "t": "Nous n’avons pas testé ce transfert depuis Audition ; exportez chaque piste dans un fichier audio séparé."
+      "h": "f3392124cf10",
+      "t": "Nous n’avons pas testé ce transfert depuis Audition . Exportez chaque piste dans un fichier audio séparé."
     },
     "rev:audacity:compat.table.row[1].c[0]": {
       "h": "38fb0906fed7",
@@ -245,8 +245,8 @@
       "t": "Spectral Delete"
     },
     "rev:audacity:story:beep.b[2].t[2]": {
-      "h": "0f4ae25b50e5",
-      "t": " cible les fréquences que vous sélectionnez. Dans Audacity 4.0.2 pour Mac, nous avons sélectionné un bip aigu dans le spectrogramme et choisi Edit > Delete (Leave gap). Le bip a fortement chuté tandis que les fréquences vocales plus basses ont à peine bougé. Si un bip recouvre une partie d’un mot à la même hauteur, vous risquez aussi d’en perdre une partie."
+      "h": "205120f55af8",
+      "t": " cible les fréquences que vous sélectionnez. Sur Mac, sélectionnez le bip dans le spectrogramme et choisissez Edit > Delete (Leave gap). Vous pouvez ainsi atténuer un bip aigu sans raccourcir l’enregistrement. Si un bip recouvre une partie d’un mot à la même hauteur, vous risquez aussi d’en perdre une partie."
     },
     "rev:audacity:story:sibilance.heading": {
       "h": "168d5913a953",
@@ -265,7 +265,7 @@
       "t": "Audacity peut-il enregistrer avec un microphone ou une vieille cassette ?"
     },
     "rev:audacity:qa[0][1]": {
-      "h": "404995e1d72c",
+      "h": "b791aabca349",
       "t": "**Oui.** Audacity enregistre avec tout microphone reconnu par votre ordinateur. Vous pouvez aussi numériser des cassettes à l’aide de l’entrée audio de votre ordinateur ou d’un adaptateur audio USB.\n\nPour enregistrer, téléchargez Audacity depuis son propre site. Nous n’avons pas vérifié l’enregistrement avec la version Agent-Native."
     },
     "rev:audacity:qa[0][2]": {
@@ -289,8 +289,8 @@
       "t": "Audacity protège-t-il mes enregistrements ?"
     },
     "rev:audacity:qa[2][1]": {
-      "h": "82b3fdd3791a",
-      "t": "**La sauvegarde automatique est revenue, mais pas la récupération après plantage.** La version 4.0.2 a rétabli la sauvegarde automatique pendant l'enregistrement.\n\nLa récupération automatique après un plantage n'existe pour l'instant que dans la version de test de la 4.1, et les utilisateurs signalent toujours des plantages et des pertes de travail dans la 4.0."
+      "h": "2af45e1b3f42",
+      "t": "**Ne comptez pas uniquement sur la sauvegarde automatique.** Audacity 4.0.2 sauvegarde pendant l’enregistrement.\n\nLa récupération automatique après un plantage n'existe pour l'instant que dans la version de test de la 4.1, et les utilisateurs signalent toujours des plantages et des pertes de travail dans la 4.0."
     },
     "rev:audacity:qa[2][2]": {
       "h": "f0eed38ad345",
@@ -301,8 +301,8 @@
       "t": "Audacity peut-il modifier la vitesse sans changer la voix ?"
     },
     "rev:audacity:qa[3][1]": {
-      "h": "1b561436478c",
-      "t": "**Oui.** Vous pouvez étirer un clip sur la timeline ou saisir un pourcentage de vitesse précis tout en réglant séparément la hauteur du son.\n\nAudacity 4.0 ne peut pas lire un fichier plus vite uniquement pour l’écoute ; cette fonction revient dans la version 4.1."
+      "h": "5df2bc47b751",
+      "t": "**Oui.** Vous pouvez étirer un clip sur la timeline ou saisir un pourcentage de vitesse précis tout en réglant séparément la hauteur du son.\n\nAudacity 4.0 ne peut pas lire un fichier plus vite uniquement pour l’écoute . Cette fonction revient dans la version 4.1."
     },
     "rev:audacity:qa[3][2]": {
       "h": "2cc0389905a9",

@@ -45,12 +45,12 @@
       "t": "Fonctionnalités"
     },
     "rev:marktext:tradeoff": {
-      "h": "aac119facfb1",
-      "t": "MarkText vous donne gratuitement la façon d'écrire de Typora et **peut ouvrir plusieurs dossiers dans une seule fenêtre**. Notre Mac a accepté Typora mais a bloqué le téléchargement non signé de MarkText.\n\nMarkText modifie aussi parfois le texte ou l'espacement en dehors de la partie modifiée."
+      "h": "d41fe95dd194",
+      "t": "MarkText vous donne gratuitement la façon d’écrire de Typora et **peut ouvrir plusieurs dossiers dans une seule fenêtre**. macOS accepte Typora, tandis que le téléchargement Mac de MarkText n’est pas signé et est bloqué par défaut.\n\nMarkText modifie aussi parfois le texte ou l’espacement en dehors de la partie modifiée."
     },
     "rev:marktext:takeaway": {
-      "h": "b62420080ab6",
-      "t": "**Essayez MarkText pour des notes simples si vous voulez gratuitement la façon d'écrire de Typora.** Si vous utilisez déjà Typora sur un Mac, nous resterions avec lui.\n\nNotre Mac a accepté Typora mais a bloqué le téléchargement non signé de MarkText. Nous avons utilisé Linux pour les vérifications de modification.\n\n**Les tableaux larges peuvent perdre du texte à l'enregistrement dans l'une ou l'autre application.** Sur un Mac, Typora a aussi perdu des cellules supplémentaires dans des lignes plus larges que leurs en-têtes lorsque nous avons modifié le tableau et enregistré.\n\nModifier un paragraphe en dessous a laissé les cellules intactes."
+      "h": "86cc0b92efaf",
+      "t": "**Essayez MarkText pour des notes simples si vous voulez gratuitement la façon d’écrire de Typora.** Si vous utilisez déjà Typora sur un Mac, nous resterions avec lui.\n\nLe téléchargement Mac de MarkText n’est pas signé, donc macOS le bloque par défaut. Nous avons vérifié la modification sous Linux.\n\n**Les tableaux larges peuvent perdre du texte à l’enregistrement dans l’une ou l’autre application.** Dans Typora sur Mac, modifier une ligne de tableau comportant plus de cellules que d’en-têtes peut effacer les cellules supplémentaires à l’enregistrement. Modifier un paragraphe sous le tableau les a laissées intactes."
     },
     "rev:marktext:desc": {
       "h": "f1130ff09f98",
@@ -73,16 +73,16 @@
       "t": "**Il est gratuit et reçoit de nouveau des mises à jour.** Après plus de quatre ans sans nouvelle version, les mises à jour ont repris en mai 2026. Typora coûte $14.99 en paiement unique, hors taxes."
     },
     "rev:marktext:v.bad[0]": {
-      "h": "2e366df19122",
-      "t": "**Faites une copie avant de modifier un tableau contenant un | dans une cellule.** L’enregistrement d’un fichier a fait perdre environ 8 000 mots sur 212 lignes. Le passage en vue source (Ctrl+E) avant la modification a permis de conserver le texte."
+      "h": "79ae40a212fe",
+      "t": "**Faites une copie avant de modifier un tableau contenant un | dans une cellule.** L’enregistrement peut effacer le reste des lignes concernées. Passer d’abord en vue source (Ctrl+E) a conservé le texte intact."
     },
     "rev:marktext:v.bad[1]": {
-      "h": "c3f4f7621293",
-      "t": "**Notre Mac a bloqué le téléchargement.** Il n'est pas signé, vous devrez donc peut-être l'autoriser avant qu'il ne s'ouvre."
+      "h": "7a8318abf047",
+      "t": "**macOS bloque le téléchargement par défaut.** Il n’est pas signé, vous devez donc l’autoriser avant qu’il ne s’ouvre."
     },
     "rev:marktext:v.bad[2]": {
-      "h": "d3a4e210dac0",
-      "t": "**Les lignes de tableau collées et les images exportées peuvent se casser.** Du texte séparé par des tabulations collé dans un tableau réduisait les lignes à une seule cellule, et une page web exportée pointait vers une image sur notre propre ordinateur."
+      "h": "0894671145da",
+      "t": "**Les lignes de tableau collées et les images exportées peuvent se casser.** Le texte séparé par des tabulations peut se réduire à une seule cellule, et une page web exportée peut pointer vers une image sur votre propre ordinateur au lieu de l’intégrer."
     },
     "rev:marktext:win.alt": {
       "h": "5b8c70b63fd4",
@@ -121,8 +121,8 @@
       "t": "Sur un autre Mac, nous avons utilisé MarkText 0.24.0 avec Pandoc 3.15 pour exporter un court fichier Markdown. Nous avons vérifié la structure du document dans le fichier .docx (styles de titre, texte du paragraphe et numérotation des listes). Nous n’avons pas vérifié la mise en page dans Word. Lors d'un test Linux séparé de MarkText 0.24.0, nous avons déplacé une ligne de tableau vers le haut puis l'avons ramenée par glisser-déposer, sans tester le déplacement des colonnes. Nous avons vérifié le texte du PDF Linux. Pour le contrôle de la mise en page, nous avons compilé MarkText 0.24.0 depuis les sources, car le téléchargement Mac officiel n'ouvrait aucune fenêtre. Nous avons inspecté 12 pages sur 592. Le livre ne contenait ni images, ni tableaux, ni code. Le correcteur orthographique n'a signalé aucune de nos deux fautes, et nous n'avons pas pu en déterminer la raison : essayez donc sur votre propre ordinateur avant de vous y fier."
     },
     "rev:marktext:method[6][0]": {
-      "h": "bd7ed6060681",
-      "t": "Nous avons constaté nous-mêmes, deux fois, la disparition du texte dans les tableaux. Les informations sur la perte de modifications non enregistrées dans les versions précédentes viennent des utilisateurs et des développeurs. Le reste provient des guides de MarkText, de son code, de ses rapports de bogues publics et des messages publiés sur Hacker News. En décembre 2026, nous avons rouvert les copies enregistrées dans Typora 1.14.18 sur un Mac. Avec la version d’essai gratuite de Typora, nous avons essayé quatre petits fichiers contenant des cellules supplémentaires dans un tableau. La saisie dans le tableau suivie d’un enregistrement a supprimé ces cellules. La modification d’un paragraphe en dessous les a préservées."
+      "h": "833937b28212",
+      "t": "Nous avons constaté nous-mêmes la disparition du texte dans les tableaux à deux reprises (un fichier a perdu environ 8 000 mots sur 212 lignes et un autre a perdu deux lignes). MarkText a traité proprement 8 des 18 fichiers publics sous Linux, tandis que Typora en a traité 7 sur 18 sur un Mac. Sous Linux, coller deux lignes de texte séparées par des tabulations les a réduites à une seule cellule, et une page web exportée pointait vers un chemin d’image local. Les informations sur la perte de modifications non enregistrées dans les versions précédentes viennent des utilisateurs et des développeurs. Le reste provient des guides de MarkText, de son code, de ses rapports de bogues publics et des messages publiés sur Hacker News. En décembre 2026, nous avons rouvert les copies enregistrées dans Typora 1.14.18 sur un Mac. Avec la version d’essai gratuite de Typora, nous avons essayé quatre petits fichiers contenant des cellules supplémentaires dans un tableau. La saisie dans le tableau suivie d’un enregistrement a supprimé ces cellules. La modification d’un paragraphe en dessous les a préservées."
     },
     "rev:marktext:compat.heading": {
       "h": "7d7a1bc30658",
@@ -153,12 +153,12 @@
       "t": "À quoi s’attendre"
     },
     "rev:marktext:compat.table.row[0].c[0]": {
-      "h": "19a9fae66564",
-      "t": "8 fichiers réussis sur 18 sous Linux"
+      "h": "ce03194d808e",
+      "t": "Plus de la moitié a posé problème"
     },
     "rev:marktext:compat.table.row[0].c[1]": {
-      "h": "23cb41491a55",
-      "t": "Il n'y a rien à convertir, mais MarkText peut modifier du texte en dehors de la partie que vous modifiez. MarkText a correctement traité huit des 18 fichiers publics sur Linux. Typora en a traité sept sur un Mac."
+      "h": "27a385206d20",
+      "t": "Il n’y a rien à convertir, mais MarkText peut modifier du texte en dehors de la partie que vous modifiez. Essayez d’abord sur des copies."
     },
     "rev:marktext:compat.table.row[1].c[0]": {
       "h": "b57afe773953",
@@ -213,8 +213,8 @@
       "t": "MarkText peut-il enregistrer un PDF ou un document Word ?"
     },
     "rev:marktext:story:export-in-marktext.body": {
-      "h": "05afeccbba93",
-      "t": "**MarkText peut exporter un long livre en PDF, mais il omet les numéros de page.** Sur Linux, le texte exporté correspondait au livre lettre pour lettre. Sur un Mac, nous avons utilisé une copie construite depuis les sources. Les huit premières et les quatre dernières pages de son PDF de 592 pages avaient des en-têtes et des paragraphes nets, sans texte coupé.\n\nChoisissez Typora si vous avez besoin de numéros de page. Les deux éditeurs nécessitent un outil gratuit appelé Pandoc pour les fichiers Word. Dans MarkText, activez Enable Pandoc conversion sous Preferences → Images & export, puis choisissez File → Convert with Pandoc → Word (.docx). Notre fichier Word a conservé les deux niveaux de titre, le paragraphe et les trois puces. Nous n’avons pas testé l’export Word dans Typora."
+      "h": "551640a4aa8a",
+      "t": "**MarkText peut exporter un long livre en PDF, mais il omet les numéros de page.** Choisissez Typora si vous avez besoin de numéros de page.\n\nLes deux éditeurs nécessitent un outil gratuit appelé Pandoc pour les fichiers Word. Dans MarkText, activez Enable Pandoc conversion sous Preferences → Images & export, puis choisissez File → Convert with Pandoc → Word (.docx). Nous n’avons pas testé l’export Word dans Typora."
     },
     "rev:marktext:story:export-in-marktext.credit[0]": {
       "h": "5acbbc1e691b",
@@ -233,8 +233,8 @@
       "t": "Puis-je perdre des modifications non enregistrées en fermant MarkText ?"
     },
     "rev:marktext:story:files-in-marktext.body": {
-      "h": "673f14d59a15",
-      "t": "**Enregistrez tout avant de passer de la version 0.23 à une version ultérieure.** Les versions jusqu’à 0.23 pouvaient se fermer sans demander d’enregistrer, si bien que le texte non enregistré de l’ancienne version ne reviendra pas tout seul dans la nouvelle.\n\nDes personnes ont signalé avoir ainsi perdu des modifications entières, une personne deux fois, même si le texte revenait généralement à la prochaine ouverture de MarkText. Les développeurs affirment que la version 0.24 demande maintenant avant de se fermer.\n\nNotre titre non enregistré est revenu une fois après un arrêt forcé, mais l’enregistrement automatique est désactivé tant que vous ne l’activez pas, et du texte de l’ancienne version peut toujours se trouver dans un fichier laissé sur votre ordinateur.\n\nChanger une ligne peut modifier les lignes vides et l’espacement ailleurs. C’est gênant si vous partagez des fichiers via Git, où chaque changement est enregistré.\n\n**Les tableaux présentent un risque plus grand.** Un fichier contenant un | dans une cellule peut perdre les fins de ses lignes à l’enregistrement : l’un a perdu environ 8,000 mots sur 212 lignes, un autre a perdu deux lignes.\n\nLe texte avait déjà disparu à l’ouverture du fichier, et l’enregistrement l’a supprimé définitivement. Une modification préalable dans la vue source (Ctrl+E) conservait le texte."
+      "h": "a922cf4fae85",
+      "t": "**Enregistrez tout avant de passer de la version 0.23 à une version ultérieure.** Les versions jusqu’à 0.23 pouvaient se fermer sans demander d’enregistrer, si bien que le texte non enregistré de l’ancienne version ne reviendra pas tout seul dans la nouvelle.\n\nDes personnes ont signalé avoir ainsi perdu des modifications entières, une personne deux fois, même si le texte revenait généralement à la prochaine ouverture de MarkText. Les développeurs affirment que la version 0.24 demande maintenant avant de se fermer.\n\nL’enregistrement automatique est désactivé tant que vous ne l’activez pas. Une modification non enregistrée peut survivre à un arrêt forcé, et du texte d’une ancienne version peut toujours se trouver dans un fichier laissé sur votre ordinateur.\n\nChanger une ligne peut modifier les lignes vides et l’espacement ailleurs. C’est gênant si vous partagez des fichiers via Git, où chaque changement est enregistré.\n\n**Les tableaux présentent un risque plus grand.** Un fichier contenant un | dans une cellule peut perdre les fins de ses lignes à l’enregistrement. Le texte disparaît à l’ouverture du fichier, et l’enregistrement le supprime définitivement. Passez en vue source (Ctrl+E) avant de modifier pour conserver le texte."
     },
     "rev:marktext:story:files-in-marktext.img[0].alt": {
       "h": "65f53d617b08",
@@ -281,8 +281,8 @@
       "t": "Puis-je ouvrir MarkText sur un Mac ?"
     },
     "rev:marktext:qa[2][1]": {
-      "h": "fb223d4d8dac",
-      "t": "Notre Mac a bloqué le téléchargement non signé. Nous avons pu utiliser MarkText sous Linux et exporter un PDF sur un Mac avec une copie compilée depuis les sources."
+      "h": "fb19c63d46be",
+      "t": "Le téléchargement officiel pour Mac n’est pas signé, donc macOS le bloque par défaut. Vous devez l’autoriser dans les réglages de macOS ou le compiler depuis les sources."
     },
     "rev:marktext:qa[2][2]": {
       "h": "5e5e2f6e0e2d",
@@ -361,8 +361,8 @@
       "t": "Les deux mettent en forme votre texte au fur et à mesure que vous écrivez. Certains symboles restent visibles, et d’autres réapparaissent lorsque vous modifiez cette partie de la page."
     },
     "rev:marktext:note:tables": {
-      "h": "68b226094914",
-      "t": "MarkText peut perdre le texte des lignes de tableau plus larges que leurs en-têtes. Lorsque nous avons collé deux lignes de texte séparées par des tabulations, tout s’est retrouvé dans une seule cellule."
+      "h": "8bba25f7daba",
+      "t": "MarkText peut perdre le texte des lignes de tableau plus larges que leurs en-têtes, et le texte séparé par des tabulations collé peut se réduire à une seule cellule."
     },
     "rev:marktext:note:export-word": {
       "h": "e7dc0856ed0e",

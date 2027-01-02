@@ -1,8 +1,35 @@
-# Compositor and PhotoCraft for the web on a Mac
+# Compositor and PhotoCraft on a Mac
+
+## December 30, 2026: one Mac mini, five rounds
+
+The page uses this run. Compositor 2.2.1 (build 96) ran as a Mac app and PhotoCraft 0.24.6 inside Agent-Native Desktop 0.2.2685, both installed with Get, on one Mac mini (M4, 16 GB of memory, macOS 26.6.2, 1920 × 1080). The rule was written before the first counted round. Each time adds the waits from each click or key press to the last screen change, or for the last step of an export or save, to the complete file. Two AI readers set each end from pictures without times or scores. They agreed on 89 of 100 steps, differed by one picture on 10 and by two on 1, which a third reader judged. Where readers differed by one picture we used the reading that is worse for PhotoCraft.
+
+| Editor     | Job                    | Round 1 | Round 2 | Round 3 | Round 4 | Round 5 | Median |
+| ---------- | ---------------------- | ------: | ------: | ------: | ------: | ------: | -----: |
+| Compositor | Open the 604 MB PSD    |    1946 |    1968 |    1940 |    1977 |    1927 |   1946 |
+| Compositor | Export a full-size PNG |    1872 |    1791 |    1826 |    1838 |    1857 |   1838 |
+| Compositor | Write a layered PSD    |    4015 |    3989 |    3985 |    3903 |    3938 |   3985 |
+| PhotoCraft | Open the 604 MB PSD    |    6551 |    3386 |    3387 |   10262 |    7731 |   6551 |
+| PhotoCraft | Export a full-size PNG |    3297 |    3351 |    3292 |    3371 |    3327 |   3327 |
+| PhotoCraft | Write a layered PSD    |    4159 |    4146 |    4176 |    4168 |    4159 |   4159 |
+
+Compositor scores A (100.00) and PhotoCraft C (56.32) on this test.
+
+How much the choices matter:
+
+- **The late shift.** In rounds 1, 4 and 5, two divider lines in the Mac’s file window moved by one pixel seconds after it looked ready. We count it. In round 1 the readers split, and the third reader counted one picture less with a written doubt; we chose the later picture after seeing the times, which is also how rounds 4 and 5 were read. Without the shift PhotoCraft’s open times are 3267, 3386, 3387, 3378 and 3364 ms, a median of 3378, and its score is 70.2, still a C.
+- **Where opening starts.** Timing only from confirming the file, PhotoCraft scores 66.2, still a C.
+- **Compositor’s late changes.** The readers also split on a late change in two Compositor opens. Counting it, PhotoCraft scores 56.6.
+- **Export menu.** PhotoCraft’s Export submenu opened while the pointer rested on it, before the clock started. That favors PhotoCraft.
+- **Less firm.** Leaving a whole job out can give PhotoCraft a B, or a D without the PSD save.
+
+The PNG order is the reverse of the earlier December 30 run, where PhotoCraft’s web edition exported sooner. The Mac, the Compositor version and export route, and PhotoCraft’s edition all changed, so we can’t say which caused it. That run, on an M5 Pro Mac, is recorded [with Pixelmator Pro](../pixelmator-compositor/README.md#separate-three-app-check-on-december-30-2026); there PhotoCraft’s web edition still showed “Saving…” 90 seconds after writing the PSD.
+
+## December 26 and 27, 2026: the earlier test
+
+The rest of this file records this test.
 
 On December 26 and 27, 2026 we opened a 604 MB Photoshop document and exported a full-size PNG and a layered PSD in each editor. These measurements compare Compositor 1.9.5 (build 91) as a Mac app with PhotoCraft 0.24.6 for the web in Google Chrome 159.0.8154.113. In this test the scores were Compositor A (100.00) and PhotoCraft C (60.16). We haven’t timed Compositor 2.1.1, the version used for some feature checks on the page. We timed Photoshop in [a separate test with GIMP and PhotoCraft](../photoshop-gimp-photocraft/README.md).
-
-**December 30, 2026:** we timed Compositor and PhotoCraft again, with Pixelmator Pro, on one M5 Pro Mac. The page now uses [those times](../pixelmator-compositor/README.md#separate-three-app-check-on-december-30-2026). The rest of this file records the December 26 and 27 test it replaces.
 
 ## What we checked
 

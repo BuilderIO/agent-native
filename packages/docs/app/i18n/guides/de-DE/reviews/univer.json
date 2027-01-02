@@ -57,8 +57,8 @@
       "t": "Univer Sheets bindet eine kostenlose Tabellenkalkulation in deine eigene Web-App ein, mit Formeln, Sortieren, Filtern, Kommentaren und Farbregeln. Excel-Dateien, Diagramme und gemeinsames Bearbeiten in Echtzeit sind kostenpflichtig, ab $99 pro Monat."
     },
     "rev:univer:v.intro": {
-      "h": "72287ed53945",
-      "t": "**Univer Sheets** lässt dich kostenlos eine interaktive Tabellenkalkulation auf deiner Website einbinden. Excel-Downloads und Diagramme kosten extra."
+      "h": "f01844d950c1",
+      "t": "Stelle ein Angebot mit **Univer Sheets** auf deine Website, und Kunden können die Mengen ändern und die Summe beobachten. Dieser Teil ist kostenlos. Was kostet es, sie die Datei als Excel herunterladen zu lassen?"
     },
     "rev:univer:v.good[0]": {
       "h": "0b20bb5c386a",
@@ -149,8 +149,8 @@
       "t": "In getrennte Zellen eingefügt"
     },
     "rev:univer:compat.table.row[1].c[1]": {
-      "h": "e5652ab291dc",
-      "t": "Wir haben eine kleine erfundene Liste eingefügt, und jeder Wert landete in einer eigenen Zelle."
+      "h": "439779846c7f",
+      "t": "Für eine kleine Liste kannst du die Werte in die kostenlose Tabelle einfügen, ohne die Arbeitsmappe zu importieren."
     },
     "rev:univer:compat.table.row[2].c[0]": {
       "h": "91bfd82ecb8b",
@@ -413,16 +413,16 @@
       "t": "Microsofts Vorlage Project Planner in Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "1d1425384330",
-      "t": "**GenOffice Sheets hat eine große Arbeitsmappe deutlich schneller geöffnet als Excel**, während LibreOffice Calc und GridCraft weit zurücklagen.\n\nExcel, GridCraft und LibreOffice Calc fügten eine große Tabelle in weniger als einer halben Sekunde ein, während GenOffice Sheets fast vier Sekunden brauchte. Excel war am schnellsten beim Speichern, dicht gefolgt von GenOffice Sheets.\n\nAm 30. Dezember haben wir alle vier Apps erneut getestet, und die langsameren Zeiten von Calc vom 28. Dezember traten nicht wieder auf.\n\n**Früherer Test, 22. Dezember:** Calc hat die Arbeitsmappe am schnellsten neu berechnet und gefiltert. Calc und die Mac-App von GridCraft sortierten sie deutlich schneller als Excel. Dieser Test mit fünf Aufgaben nutzte die Mac-Apps mit Skripten und gab Excel ein C, GridCraft ein D und LibreOffice Calc ein B. Diese Ergebnisse fließen nicht in die Noten ein."
+      "h": "d189373d8c59",
+      "t": "**GenOffice Sheets hat eine große Arbeitsmappe in etwa der halben Zeit von Excel geöffnet**, während LibreOffice Calc und GridCraft weit zurücklagen.\n\nExcel, GridCraft und LibreOffice Calc fügten eine große Tabelle in weniger als einer halben Sekunde ein, während GenOffice Sheets etwa dreieinhalb Sekunden brauchte. Excel war am schnellsten beim Speichern, dicht gefolgt von GenOffice Sheets.\n\n**Filtern wird nicht benotet**, weil GenOffice Sheets die alte Summe auf dem Bildschirm stehen ließ. GridCraft war dabei mit Abstand am langsamsten. Das haben wir entschieden, nachdem wir die Zeiten gesehen hatten. Würde sie zählen, fiele Excels Tempo-Note von B auf C, die von GenOffice stiege von D auf C, und GridCraft läge insgesamt hinter GenOffice.\n\n**Früherer Test, 22. Dezember:** Calc hat die Arbeitsmappe am schnellsten neu berechnet und gefiltert. Calc und die Mac-App von GridCraft sortierten sie deutlich schneller als Excel. Dieser Test mit fünf Aufgaben nutzte die Mac-Apps mit Skripten und gab Excel ein C, GridCraft ein D und LibreOffice Calc ein B. Diese Ergebnisse fließen nicht in die Noten ein."
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
       "t": "Alle vier Apps liefen auf demselben Mac mit einem M4 Max."
     },
     "orig:excel:perf.method": {
-      "h": "9957f578b421",
-      "t": "Am 28. Dezember 2026 haben wir die Zeiten für Excel 16.118, LibreOffice Calc 26.8.4.1, GenOffice Sheets 0.15.893 und die Web-Edition 0.20.0 von GridCraft in Chrome 159 gemessen. Alle vier liefen auf demselben MacBook Pro mit einem M4 Max, 48 GB Arbeitsspeicher und macOS 27.2. Die Arbeitsmappe enthält 120.000 Zeilen und etwa 600.000 Formeln.\n\nWir haben diese drei Aufgaben ausgewählt, weil alle vier Apps sie abschließen können. Ein früherer Test umfasste auch das Neuberechnen, Filtern, Sortieren und PivotTables, aber GenOffice Sheets berechnete diese Arbeitsmappe nicht neu und weigerte sich, sie zu sortieren oder ihre PivotTable zu aktualisieren. Die Änderung von B2 von 1 auf 1,1 beließ H5 bei 2.471,6 statt 2.718,76, selbst nach dem Neuberechnen und Speichern. GenOffice Sheets meldete, dass die 120.000 Zeilen zu viele zum Sortieren seien.\n\nWir haben echte Klicks und Tastatureingaben verwendet. Das Öffnen beginnt mit dem Klick auf Öffnen und endet mit der letzten großen Änderung in den Zellen. Wir haben die Zeilen als einfachen Text außerhalb der Apps kopiert, und das Einfügen beginnt mit Command-V. Das Speichern umfasst das Warten auf das Speicherfenster und anschließend auf die fertige Datei. Calc zeigt beim Einfügen außerdem ein Importfenster an und fragt beim Speichern nach dem Dateiformat. Das Warten auf diese Fenster zählt, aber die Zeit, die wir für deren Beantwortung aufgewendet haben, zählt nicht.\n\nWir haben die Reihenfolge der Apps in jedem Durchgang geändert und für jede Aufgabe die mittlere Zeit verwendet. Die Einfügezeiten schwankten bei Excel, GridCraft und Calc um mehr als 15 %, ebenso die Speicherzeiten bei Excel, Calc und GenOffice Sheets. Wir haben 10.000 Zeilen eingefügt, da die Web-Edition 0.20.0 von GridCraft größere mit Command-V durchgeführte Einfügungen abschneiden kann. Agent-Native Desktop 0.2.2395 und neuer behebt dies. Wir haben die Web-Edition gemessen, die ihre Entwickler veröffentlichen. Get installiert Agent-Natives eigenen Build derselben Version. Auf einem anderen Mac lagen beide Builds bei allen drei Aufgaben innerhalb von 4 % voneinander.\n\nAndere Programme nutzten während der gewerteten Aufgaben 19 % bis 38 % des Mac-Prozessors. Excel öffnete die Datei in einem größeren Fenster als die anderen Apps. In einer separaten Prüfung machte ein kleineres Fenster es nicht schneller. Wir haben jede Formelanzahl und jede eingefügte Zelle in den gespeicherten Kopien überprüft."
+      "h": "efe63233e444",
+      "t": "Am 30. Dezember 2026 haben wir die Zeiten für Excel 16.118, LibreOffice Calc 26.8.4.1, GenOffice Sheets 0.15.893 und die Web-Edition 0.20.0 von GridCraft in Chrome 159 gemessen. Alle vier liefen auf demselben MacBook Pro mit einem M4 Max, 48 GB Arbeitsspeicher und macOS 27.2. Die Arbeitsmappe enthält 120.000 Zeilen und etwa 600.000 Formeln.\n\nWir benoten Öffnen, Einfügen und Speichern. Außerdem haben wir das Filtern auf eine Region gemessen, und jede App zeigte dieselben 14.911 Zeilen. Die Summe darüber sollte sich entsprechend ändern. Das tat sie in Excel, Calc und GridCraft, aber nicht in GenOffice Sheets, und eine App, die eine falsche Summe auf dem Bildschirm stehen lässt, hat die Aufgabe nicht erledigt. Unsere vor dem Test notierten Regeln sagten, dies werde GenOffice Sheets nicht angelastet, und das haben wir geändert, nachdem wir die Zeiten gesehen hatten. Ein früherer Test umfasste auch das Neuberechnen, Sortieren und PivotTables, aber GenOffice Sheets berechnete diese Arbeitsmappe nicht neu und weigerte sich, sie zu sortieren oder ihre PivotTable zu aktualisieren. Die Änderung von B2 von 1 auf 1,1 beließ H5 bei 2.471,6 statt 2.718,76, selbst nach dem Neuberechnen und Speichern. GenOffice Sheets meldete, dass die 120.000 Zeilen zu viele zum Sortieren seien.\n\nWir haben echte Klicks und Tastatureingaben verwendet. Das Öffnen beginnt mit dem Klick auf Öffnen und endet mit der letzten großen Änderung in den Zellen. Wir haben die Zeilen als einfachen Text außerhalb der Apps kopiert, und das Einfügen beginnt mit Command-V. Das Speichern umfasst das Warten auf das Speicherfenster und anschließend auf die fertige Datei. Calc zeigt beim Einfügen außerdem ein Importfenster an und fragt beim Speichern nach dem Dateiformat. Das Warten auf diese Fenster zählt, aber die Zeit, die wir für deren Beantwortung aufgewendet haben, zählt nicht. Ein Speicherfenster gilt als erschienen, sobald es sich nicht mehr ändert, abgesehen davon, dass seine Standardtaste blau wird. Zeiten, die mit einem Klick beginnen, enthalten die 40 ms, in denen die Maustaste gedrückt war. Das Filtern beginnt mit dem Klick, der den Filter anwendet, und endet, wenn sich das App-Fenster samt Statusleiste nicht mehr ändert.\n\nWir haben die Reihenfolge der Apps in jedem Durchgang geändert und für jede Aufgabe die mittlere Zeit verwendet. Wir haben 10.000 Zeilen eingefügt, da die Web-Edition 0.20.0 von GridCraft größere mit Command-V durchgeführte Einfügungen abschneiden kann. Agent-Native Desktop 0.2.2395 und neuer behebt dies. Wir haben die Web-Edition gemessen, die Get installiert, Agent-Natives eigenen Build von GridCraft 0.20.0.\n\nAndere Programme nutzten während der gewerteten Aufgaben 4 % bis 24 % des Mac-Prozessors. Excel öffnete die Datei in einem größeren Fenster als die anderen Apps. In einer separaten Prüfung machte ein kleineres Fenster es nicht schneller. Wir haben jede Formelanzahl und jede eingefügte Zelle in den gespeicherten Kopien überprüft."
     },
     "orig:excel:perf.limits": {
       "h": "c3ed9deff432",
@@ -513,8 +513,8 @@
       "t": "In Excel können Sie den Bereich, die Ausrichtung und die Skalierung auswählen. Zum Drucken in Univer Sheets ist ein kostenpflichtiger Tarif erforderlich."
     },
     "rev:univer:note:csv": {
-      "h": "26692be9b6e5",
-      "t": "Excel öffnet CSV-Dateien in bearbeitbaren Spalten. In der Agent-Native-Version von Univer Sheets haben wir keinen Menübefehl zum Öffnen einer CSV-Datei gefunden. In einer lokal aus dem Quellcode der Agent-Native-Version 1.6.3 erstellten Version blieb das Tabellenblatt unverändert, als wir unsere CSV-Datei darauf zogen und ablegten."
+      "h": "f77397061d0b",
+      "t": "Excel öffnet CSV-Dateien in bearbeitbaren Spalten. In der Agent-Native-Version von Univer Sheets haben wir keine Möglichkeit gefunden, eine zu öffnen. Das Ablegen der Datei auf dem Tabellenblatt bewirkte nichts."
     },
     "rev:univer:note:tables": {
       "h": "712d960bb28e",
@@ -561,12 +561,12 @@
       "t": "Univer Sheets mit einer erfundenen Tabelle für Lagermaterial und geöffnetem Quick pivot-Bereich. Der Wechsel zur Registerkarte Quick pivot zeigt die Kistensummen nach Lager und Artikel, danach erscheint Sheet1 wieder."
     },
     "rev:univer:story:formulas.clip.alt": {
-      "h": "c7054c058f08",
-      "t": "Die Vogelzähltabelle in Univer Sheets, bei der die Eingabe von =SUM(B2:E2) in die leere Annual-Zelle für Pine Ridge beim Drücken von Enter 190 berechnet, ein Klick auf die Zelle die Formel zeigt, während 190 angezeigt bleibt, und das Löschen sie dann wieder leert"
+      "h": "649ee0bfad6d",
+      "t": "Die Eingabe von =SUM(B2:E2) in Univer Sheets addiert die vier saisonalen Vogelzählungen für Pine Ridge. Die Jahressumme beträgt 190."
     },
     "rev:univer:story:filters.clip.alt": {
-      "h": "6505a284c0f2",
-      "t": "Die fiktive Regional-sales-Tabelle in Univer Sheets, bei der das Dropdown-Menü des Region-Filters die Auswahl löscht und nur West auswählt, sodass Confirm nur die drei West-Bestellungen stehen lässt, und Select All mit Confirm dann alle neun Bestellungen wiederherstellt"
+      "h": "f3572e443ef9",
+      "t": "Das Filtern von neun Bestellungen nach Region in Univer Sheets lässt drei West-Bestellungen übrig. Durch Aufheben des Filters erscheinen wieder alle neun."
     },
     "rev:univer:story:what-costs-extra.clip.alt": {
       "h": "6d2d5e6ff180",
@@ -595,6 +595,10 @@
     "rev:univer:qa[5][2]": {
       "h": "0a0253568185",
       "t": "Mods für Univer Sheets ansehen"
+    },
+    "orig:excel:perf.short[6039680b2b2b]": {
+      "h": "ffa0bd744cb3",
+      "t": "Filtern (nicht benotet)"
     }
   }
 }

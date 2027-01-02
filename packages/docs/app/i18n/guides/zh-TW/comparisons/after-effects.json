@@ -109,8 +109,8 @@
       "t": "EffectCraft 是免費的開源應用程式，可用來製作標題、動態圖像和特效鏡頭。**如果您熟悉 After Effects，圖層、關鍵影格和 Graph Editor 都會讓您覺得很熟悉。**"
     },
     "alt:after-effects:app:effectcraft.unique": {
-      "h": "f3281887a0bb",
-      "t": "**EffectCraft 是兩款免費應用程式中唯一能開啟 After Effects 專案的一款。** 重新連結遺失的片段，以及儲存時捨棄的影片圖層或遺留的色彩條，都出現在我們的專案中，因此完成的鏡頭仍必須在 After Effects 中渲染。"
+      "h": "ac5ae1679ea3",
+      "t": "**EffectCraft 是兩款免費應用程式中唯一能開啟 After Effects 專案的一款。**先在 After Effects 中算繪完成的鏡頭。在 EffectCraft 中重新連結遺失的片段再儲存可能損壞影片。"
     },
     "alt:after-effects:app:effectcraft.good": {
       "h": "2c7670166edd",
@@ -141,8 +141,8 @@
       "t": "EffectCraft 是最接近 After Effects 工作方式的免費選擇，**適合用來開始新專案，不適合用來完成客戶的專案**。"
     },
     "alt:after-effects:app:effectcraft.rev.good[0]": {
-      "h": "3ef99677c431",
-      "t": "**標題可以疊加在其他影片素材上。**EffectCraft 的命令列工具能輸出透明背景的標題，讓我們疊加在完成的片段上。"
+      "h": "21c4dcf3b1be",
+      "t": "**標題可以疊加在其他影片素材上。**在 Mac 上，用命令列匯出 ProRes 4444 格式的透明背景標題。"
     },
     "alt:after-effects:app:effectcraft.rev.good[1]": {
       "h": "e3bcfffbead3",
@@ -153,8 +153,8 @@
       "t": "**它能在 After Effects 無法執行的系統上運作。**有位使用者因為 macOS 版本太舊，無法安裝較新的 After Effects，所以改用它。"
     },
     "alt:after-effects:app:effectcraft.rev.bad[0]": {
-      "h": "3b7b2d6c027c",
-      "t": "**若要匯出 MP4，請將合成加入渲染佇列。** 我們選擇了 15 Mbps 的 H.264，並關閉閒置影格快取。全部 300 個影格都成功解碼。"
+      "h": "3bc2d597cbdf",
+      "t": "**先試著匯出一小段 MP4。**在 Mac 上，可在算繪佇列中選擇 H.264 並關閉閒置時的影格快取。"
     },
     "alt:after-effects:app:effectcraft.rev.bad[1]": {
       "h": "8db4fe722e51",
@@ -261,8 +261,8 @@
       "t": "**After Effects 運算式需要改寫。** HyperFrames 使用 JavaScript 控制動態效果。"
     },
     "alt:after-effects:app:hyperframes.rev.bad[1]": {
-      "h": "a105693d4987",
-      "t": "**您可能需要用命令列輸出 MP4。** 在 Mac 上，透過 Get 安裝的編輯器無法匯出，因為找不到 Chrome，也無法下載。命令列則可以正常匯出。"
+      "h": "99a294932b4f",
+      "t": "**您可能需要用命令列輸出 MP4。** 在 Mac 上，這裡安裝的編輯器無法匯出，因為找不到 Chrome，也無法下載。命令列則可以正常匯出。"
     },
     "alt:after-effects:app:hyperframes.rev.bad[2]": {
       "h": "09b008600598",
@@ -317,20 +317,20 @@
       "t": "我可以開啟舊的 After Effects 專案嗎？"
     },
     "alt:after-effects:compat.body": {
-      "h": "8d8714c3944e",
-      "t": "**如果您只想修改標題，請保留缺少的素材不動**，先另存副本，再到 After Effects 已經能找到原始素材的電腦上開啟。Arial 標題在 EffectCraft 裡可能會比在 After Effects 稍寬，但儲存的檔案仍保留 Arial。"
+      "h": "fabb4bdfa150",
+      "t": "**另存副本**，在 After Effects 找得到原始片段的電腦上開啟。Arial 標題在 EffectCraft 裡可能會比在 After Effects 稍寬，但儲存的檔案仍保留 Arial。"
     },
     "alt:after-effects:compat.evidence": {
       "h": "ef7f5d1c3c74",
       "t": "EffectCraft 可讀取 After Effects 專案中的內容"
     },
     "alt:after-effects:compat.table.takeaway": {
-      "h": "c619a5fe37ba",
-      "t": "兩款免費應用程式都無法將完成的影片專案完整乾淨地移轉；請先在 After Effects 中渲染完成鏡頭。"
+      "h": "5ced9b4f01d8",
+      "t": "先在 After Effects 中算繪完成的鏡頭。這兩款免費應用程式都無法可靠保留可編輯的影片專案。"
     },
     "alt:after-effects:compat.table.caption": {
-      "h": "1da021f2ba39",
-      "t": "在進行小幅標題或關鍵幀編輯時，如果不去處理遺失的片段，我們的 20 個專案回到 After Effects 後，畫面都完好無損。"
+      "h": "2d11073c100d",
+      "t": "修改標題時別動遺失的片段。這樣做的 20 個專案都保留了影片。"
     },
     "alt:after-effects:compat.table.col[0]": {
       "h": "c64fbb824e5b",
@@ -345,8 +345,8 @@
       "t": "開啟時有 16 個中的 13 個符合"
     },
     "alt:after-effects:compat.table.row[0].c[1]": {
-      "h": "9009208bc20a",
-      "t": "專案可以開啟，不過部分內容會有所差異，影片片段需要重新連結；重新連結後儲存時，**會捨棄影片圖層，或留下 After Effects 色彩條**。當 After Effects 顯示色彩條時，將片段放入與專案相同的資料夾，在我們試過的那一個專案中便讓影片恢復了顯示。"
+      "h": "37171d9e4f0f",
+      "t": "**重新連結遺失的片段再儲存，可能導致影片圖層遺失或只剩彩條。**如果在 After Effects 中看到彩條，試著把片段放到專案所在的資料夾。"
     },
     "alt:after-effects:compat.table.row[1].c[0]": {
       "h": "d6b2879e9da5",
@@ -413,8 +413,8 @@
       "t": "HyperFrames 示範如何用程式碼，讓漸層透過字母形狀顯現。我們無法確認它是否能用另一個影片軌道作為遮罩。"
     },
     "cmp:after-effects:row:mp4.note": {
-      "h": "720ff06714d6",
-      "t": "建議先測試短片匯出。EffectCraft 0.26.0 在 Mac 的 Chrome 上成功匯出了一段 12 秒的 1080p MP4，但前三次嘗試都失敗了。HyperFrames 可透過指令列產生 MP4，不過在我們先前的測試中，它的 Mac 編輯器找不到也無法下載 Chrome。"
+      "h": "b54b0525c1e5",
+      "t": "選定應用程式前先試著匯出一小段。Mac 上的 EffectCraft 有時無法匯出 MP4。如果 HyperFrames 找不到 Chrome，可以試試命令列。"
     },
     "cmp:after-effects:row:nesting.note": {
       "h": "202d2ab3d83f",
@@ -433,8 +433,8 @@
       "t": "HyperFrames 預設會關閉，您需要手動開啟。"
     },
     "cmp:after-effects:row:open-aep.note": {
-      "h": "fe87d52e1319",
-      "t": "EffectCraft 可開啟這些檔案，並列出它不支援的內容，不過部分檔案在開啟時有所差異，重新連結影片則讓我們儲存的 20 個專案全部損壞。HyperFrames 無法開啟 .aep 檔案，因此請渲染完成鏡頭或重建動畫。"
+      "h": "bb241ada0c0a",
+      "t": "EffectCraft 能開啟 After Effects 專案，但重新連結遺失的片段再儲存可能損壞影片。HyperFrames 無法開啟 .aep 檔案，因此請渲染完成鏡頭或重建動畫。"
     },
     "cmp:after-effects:row:plug-ins.note": {
       "h": "5ef2ca8f2b1f",
@@ -513,8 +513,8 @@
       "t": "我可以把 EffectCraft 專案傳給使用 After Effects 的人嗎？"
     },
     "cmp:after-effects:qa[1][1]": {
-      "h": "44d21c38e7d1",
-      "t": "**若其中含有影片，就不能安全地這樣做。** 在全部 20 個專案中，重新連結遺失的片段並儲存後，回到 After Effects 時都捨棄了影片圖層，或留下了色彩條。\n\n若只更改標題，放著遺失的片段不管，20 個專案中的影片都完整保留了。"
+      "h": "eb58ac100024",
+      "t": "**若其中含有影片，就不能安全地這樣做。**重新連結遺失的片段再儲存，可能會遺失影片圖層，或在 After Effects 中只看到彩條。\n\n修改標題時別重新連結遺失的片段，請另存副本。"
     },
     "cmp:after-effects:qa[1][2]": {
       "h": "4626a8007a73",
@@ -537,8 +537,8 @@
       "t": "哪一款可以匯出透明背景的標題？"
     },
     "cmp:after-effects:qa[3][1]": {
-      "h": "f91ce8761aa9",
-      "t": "**三款都可以。** 在 EffectCraft 中，隱藏背景圖層並匯出 ProRes 4444；在 Mac 上我們透過命令列成功做到了，不過尚未在 Get 安裝的版本中試過。\n\n在 HyperFrames 中，背景留空，匯出給影片編輯器使用的 MOV 或給網頁使用的 WebM。\n\n在 Kdenlive 和 Shotcut 中，影片透過我們 HyperFrames 標題的透明部分顯示出來；在 FilmCraft 網頁版中，影片也透過我們的 EffectCraft 標題顯示出來。若需要透明度，請使用這些格式，而不是標準的 H.264 MP4。"
+      "h": "dc65f185d756",
+      "t": "**三款都可以。**在 EffectCraft 隱藏背景圖層，用 Mac 命令列匯出 ProRes 4444。網頁編輯器能否保留透明度尚未確認。\n\n在 HyperFrames 中，背景留空，匯出給影片編輯器使用的 MOV 或給網頁使用的 WebM。\n\n若需要透明度，請使用這些格式，而不是標準的 H.264 MP4。"
     },
     "cmp:after-effects:qa[3][2]": {
       "h": "33d427a3b2a4",
@@ -593,20 +593,20 @@
       "t": "Hashnode，2026"
     },
     "orig:after-effects:perf.summary": {
-      "h": "8d60d9824d63",
-      "t": "**After Effects 和 HyperFrames 的算圖速度幾乎相同。**EffectCraft 網頁版為同一段影片算圖的耗時約為前兩者的 11 倍，但開啟專案最快。儲存單張影格時，After Effects 和 EffectCraft 都比 HyperFrames 快。"
+      "h": "ca83ad77d984",
+      "t": "**在 12 月 30 日的測試中，算繪同一段片段，舊版組建的 EffectCraft 網頁版耗時約為 After Effects 或 HyperFrames 的十倍。** **重新啟動後，它最先完成專案的開啟，但 HyperFrames 更早顯示出主預覽。**After Effects 和 EffectCraft 匯出靜態影格都比 HyperFrames 快。**EffectCraft 的結果和評等只適用於該組建。**"
     },
     "orig:after-effects:perf.scope": {
-      "h": "f841c80b9a0e",
-      "t": "開啟與儲存靜態影格各三輪，算圖五輪 · Mac · 2026 年 12 月 28 日"
+      "h": "c8574618afe6",
+      "t": "開啟專案與儲存靜態影格各測五輪，H.264 影片四輪，ProRes 與大型專案各三輪 · Mac · 2026年12月30日 · EffectCraft 來自 Desktop 0.2.2425"
     },
     "orig:after-effects:perf.method": {
-      "h": "63ee3e1b5ce5",
-      "t": "在同一台 Mac 上，我們製作了 2,400 個矩形、長達 12 秒的 1080p 動畫，每秒 25 影格。開啟專案的計時截止到第一個完整預覽畫面出現。針對 H.264 影片與 PNG 靜態影格，匯出計時截止到檔案寫入完成。長條圖顯示每項工作的中位耗時。"
+      "h": "ece1de4283cd",
+      "t": "在同一台 Mac 上，我們讓 2,400 個矩形以 1080p、每秒 25 格做了 12 秒動畫。每次測試前都結束並重新啟動各個應用程式。開啟操作計時到所有預覽畫面不再變化為止，匯出計時到檔案寫入完成為止。我們也匯出了 ProRes 影片，並開啟一個含 24,000 個矩形的專案。評等計入兩項開啟工作和兩項影片算繪，但不計靜態影格，因為所有應用程式都在一秒內完成儲存；依照計時前訂下的規則，這使 ProRes 與大型專案納入計算，我們在看到時間之後確認沿用此規則。長條顯示每項工作的中間時間。"
     },
     "orig:after-effects:perf.limits": {
-      "h": "64369a1d07c4",
-      "t": "三項工作開始時，After Effects 27.0.1 與 Chrome 中的 EffectCraft 0.26.0 都已開啟。HyperFrames 0.10.42 從執行指令開始計時，每次匯出都會啟動瀏覽器。其預設影片的位元率為 9.7 Mbps，相比之下 After Effects 為 14.8，EffectCraft 為 15.0。EffectCraft 五次算圖耗時 106 至 143 秒。該場景不含影片素材、文字或特效。不評分：12 月 26 日對 After Effects 和 EffectCraft 網頁版的測試。為流暢播放準備全部 300 個影格分別花了 9.36 秒和 12.83 秒。以全解析度顯示 8 個影格分別花了 1.15 秒和 3.15 秒。它已被加入 HyperFrames 的三款 App 測試取代。我們沒有記錄原因。"
+      "h": "43247d152797",
+      "t": "我們在 Chrome 中使用 After Effects 27.0.1、HyperFrames 0.10.42，以及 EffectCraft 0.26.0。測試用的 EffectCraft 組建隨 Agent-Native Desktop 0.2.2425 提供，EffectCraft 的時間和評等只適用於它。之後的 Desktop 版本包含不同的 EffectCraft 組建。我們在另一台 Mac 上將其中一個（來自 Desktop 0.2.2705）與舊組建做了比較。它的影片算繪時間變化較大，需要重新測試全部三款應用程式。我們尚未進行該測試，因此不給它或之後的任何組建評等。開啟 HyperFrames 專案時，它的預覽伺服器已在執行。它最先顯示出該專案的主預覽（473 毫秒），但縮圖耗時較長。我們沒有測量在已執行的應用程式中重新開啟專案的時間。靜態影格用 HyperFrames 編輯器中的按鈕儲存，影片則用它的指令算繪，該指令每次匯出都會啟動一個瀏覽器。三個應用程式測量的都是同一影格的第二次匯出。HyperFrames 的 H.264 影片在預設畫質下為 9.7 Mbps，After Effects 為 14.8，EffectCraft 為 15.0。EffectCraft 的 H.264 算繪在我們 16 GB 的 Mac 上額外占用超過 15 GB 的磁碟空間，磁碟空間不足時我們兩度中止了它。H.264 算繪原訂測五輪。我們中止了 EffectCraft 的第五輪，也沒有執行另外兩個應用程式的第五輪，因此任何應用程式的第五次算繪都不計入。我們檢查了 EffectCraft 計入結果的四次 H.264 算繪中最後擷取的 30 個影格。其中三次（第二輪到第四輪）在寫入影片檔案之前，出現了圖形裝置已遺失的警告。影片的全部 300 格都完成了解碼。我們不知道這是否改變了算繪時間。兩次被中止的嘗試中也有一次出現了該警告，這兩次都不計入。場景不含影片素材、文字或特效。本次測試取代 12 月 28 日的測試；該次測試中 After Effects 與 EffectCraft 一直保持開啟，HyperFrames 從指令開始計時。不評等：12 月 26 日對 After Effects 與 EffectCraft 網頁版的測試。為流暢播放準備全部 300 格分別耗時 9.36 秒和 12.83 秒。以全解析度顯示 8 格分別耗時 1.15 秒和 3.15 秒。包含 HyperFrames 的三應用程式測試取代了它。我們沒有記錄原因。"
     },
     "orig:after-effects:perf.evidence": {
       "h": "807d499e54d6",
@@ -621,12 +621,12 @@
       "t": "Mac 上的 After Effects、EffectCraft 與 HyperFrames"
     },
     "cmp:after-effects:trial.summary": {
-      "h": "8d60d9824d63",
-      "t": "**After Effects 和 HyperFrames 的算圖速度幾乎相同。**EffectCraft 網頁版為同一段影片算圖的耗時約為前兩者的 11 倍，但開啟專案最快。儲存單張影格時，After Effects 和 EffectCraft 都比 HyperFrames 快。"
+      "h": "ca83ad77d984",
+      "t": "**在 12 月 30 日的測試中，算繪同一段片段，舊版組建的 EffectCraft 網頁版耗時約為 After Effects 或 HyperFrames 的十倍。** **重新啟動後，它最先完成專案的開啟，但 HyperFrames 更早顯示出主預覽。**After Effects 和 EffectCraft 匯出靜態影格都比 HyperFrames 快。**EffectCraft 的結果和評等只適用於該組建。**"
     },
     "cmp:after-effects:trial.method": {
-      "h": "077396e94365",
-      "t": "在同一台 Mac 上，我們製作了 2,400 個矩形、長達 12 秒的 1080p 動畫，每秒 25 影格。開啟專案的計時截止到第一個完整預覽畫面出現。針對 H.264 影片與 PNG 靜態影格，匯出計時截止到檔案寫入完成。長條圖顯示每項工作的中位耗時。 三項工作開始時，After Effects 27.0.1 與 Chrome 中的 EffectCraft 0.26.0 都已開啟。HyperFrames 0.10.42 從執行指令開始計時，每次匯出都會啟動瀏覽器。其預設影片的位元率為 9.7 Mbps，相比之下 After Effects 為 14.8，EffectCraft 為 15.0。EffectCraft 五次算圖耗時 106 至 143 秒。該場景不含影片素材、文字或特效。不評分：12 月 26 日對 After Effects 和 EffectCraft 網頁版的測試。為流暢播放準備全部 300 個影格分別花了 9.36 秒和 12.83 秒。以全解析度顯示 8 個影格分別花了 1.15 秒和 3.15 秒。它已被加入 HyperFrames 的三款 App 測試取代。我們沒有記錄原因。"
+      "h": "356c243acfbe",
+      "t": "在同一台 Mac 上，我們讓 2,400 個矩形以 1080p、每秒 25 格做了 12 秒動畫。每次測試前都結束並重新啟動各個應用程式。開啟操作計時到所有預覽畫面不再變化為止，匯出計時到檔案寫入完成為止。我們也匯出了 ProRes 影片，並開啟一個含 24,000 個矩形的專案。評等計入兩項開啟工作和兩項影片算繪，但不計靜態影格，因為所有應用程式都在一秒內完成儲存；依照計時前訂下的規則，這使 ProRes 與大型專案納入計算，我們在看到時間之後確認沿用此規則。長條顯示每項工作的中間時間。我們在 Chrome 中使用 After Effects 27.0.1、HyperFrames 0.10.42，以及 EffectCraft 0.26.0。測試用的 EffectCraft 組建隨 Agent-Native Desktop 0.2.2425 提供，EffectCraft 的時間和評等只適用於它。之後的 Desktop 版本包含不同的 EffectCraft 組建。我們在另一台 Mac 上將其中一個（來自 Desktop 0.2.2705）與舊組建做了比較。它的影片算繪時間變化較大，需要重新測試全部三款應用程式。我們尚未進行該測試，因此不給它或之後的任何組建評等。開啟 HyperFrames 專案時，它的預覽伺服器已在執行。它最先顯示出該專案的主預覽（473 毫秒），但縮圖耗時較長。我們沒有測量在已執行的應用程式中重新開啟專案的時間。靜態影格用 HyperFrames 編輯器中的按鈕儲存，影片則用它的指令算繪，該指令每次匯出都會啟動一個瀏覽器。三個應用程式測量的都是同一影格的第二次匯出。HyperFrames 的 H.264 影片在預設畫質下為 9.7 Mbps，After Effects 為 14.8，EffectCraft 為 15.0。EffectCraft 的 H.264 算繪在我們 16 GB 的 Mac 上額外占用超過 15 GB 的磁碟空間，磁碟空間不足時我們兩度中止了它。H.264 算繪原訂測五輪。我們中止了 EffectCraft 的第五輪，也沒有執行另外兩個應用程式的第五輪，因此任何應用程式的第五次算繪都不計入。我們檢查了 EffectCraft 計入結果的四次 H.264 算繪中最後擷取的 30 個影格。其中三次（第二輪到第四輪）在寫入影片檔案之前，出現了圖形裝置已遺失的警告。影片的全部 300 格都完成了解碼。我們不知道這是否改變了算繪時間。兩次被中止的嘗試中也有一次出現了該警告，這兩次都不計入。場景不含影片素材、文字或特效。本次測試取代 12 月 28 日的測試；該次測試中 After Effects 與 EffectCraft 一直保持開啟，HyperFrames 從指令開始計時。不評等：12 月 26 日對 After Effects 與 EffectCraft 網頁版的測試。為流暢播放準備全部 300 格分別耗時 9.36 秒和 12.83 秒。以全解析度顯示 8 格分別耗時 1.15 秒和 3.15 秒。包含 HyperFrames 的三應用程式測試取代了它。我們沒有記錄原因。"
     },
     "alt:after-effects:app:effectcraft.slides[1].clip.alt": {
       "h": "03702415ce75",
@@ -649,12 +649,12 @@
       "t": "在另一項 Mac 測試中，我們將移動矩形、淡出標題以及圖片與影片混合的畫面匯出為 ProRes 422 HQ。每個場景皆為 12 秒、1080p、每秒 25 影格。每次匯出都計時到檔案寫入完成。"
     },
     "alt:after-effects:app:effectcraft.slides[3].alt": {
-      "h": "7f7cc23d213d",
-      "t": "在 EffectCraft 的圖表檢視中編輯曲線。"
+      "h": "744289aad285",
+      "t": "在 EffectCraft 時間軸上播放標題動畫。"
     },
     "alt:after-effects:app:effectcraft.slides[3].clip.alt": {
-      "h": "7f7cc23d213d",
-      "t": "在 EffectCraft 的圖表檢視中編輯曲線。"
+      "h": "744289aad285",
+      "t": "在 EffectCraft 時間軸上播放標題動畫。"
     },
     "orig:after-effects:ch[0].fit": {
       "h": "8932a3f505ba",
@@ -673,8 +673,12 @@
       "t": "適合製作動態圖形與合成，免費但非開源"
     },
     "cmp:after-effects:trial.scope": {
-      "h": "f841c80b9a0e",
-      "t": "開啟與儲存靜態影格各三輪，算圖五輪 · Mac · 2026 年 12 月 28 日"
+      "h": "c8574618afe6",
+      "t": "開啟專案與儲存靜態影格各測五輪，H.264 影片四輪，ProRes 與大型專案各三輪 · Mac · 2026年12月30日 · EffectCraft 來自 Desktop 0.2.2425"
+    },
+    "cmp:after-effects:trial.timesNote": {
+      "h": "6d41a28d057a",
+      "t": "EffectCraft 的時間和評等針對 Desktop 0.2.2425 中的組建。更新的組建尚未評等。"
     }
   }
 }

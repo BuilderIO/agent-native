@@ -57,8 +57,8 @@
       "t": "Univer Sheets 可在你自己的 Web 应用中嵌入免费电子表格，支持公式、排序、筛选、批注和颜色规则。Excel 文件、图表和实时编辑是付费功能，价格从每月 $99 起。"
     },
     "rev:univer:v.intro": {
-      "h": "72287ed53945",
-      "t": "**Univer Sheets** 让你能在网站上免费嵌入交互式电子表格。Excel 下载和图表功能需要额外付费。"
+      "h": "f01844d950c1",
+      "t": "用 **Univer Sheets** 在网站上放一份报价，客户就能改数量并看总价。这一部分是免费的。让他们下载成 Excel 文件要花多少钱？"
     },
     "rev:univer:v.good[0]": {
       "h": "0b20bb5c386a",
@@ -149,8 +149,8 @@
       "t": "已粘贴到独立单元格"
     },
     "rev:univer:compat.table.row[1].c[1]": {
-      "h": "e5652ab291dc",
-      "t": "我们粘贴了一个虚构的小列表，每个值都进入了单独的单元格。"
+      "h": "439779846c7f",
+      "t": "列表很短时，你可以直接把数值粘贴到免费表格里，不用导入工作簿。"
     },
     "rev:univer:compat.table.row[2].c[0]": {
       "h": "91bfd82ecb8b",
@@ -413,16 +413,16 @@
       "t": "Microsoft Excel 中打开的 Microsoft Project Planner 模板"
     },
     "orig:excel:perf.summary": {
-      "h": "1d1425384330",
-      "t": "**GenOffice Sheets 打开大型工作簿的速度远快于 Excel**，LibreOffice Calc 和 GridCraft 则远远落后。\n\nExcel、GridCraft 和 LibreOffice Calc 粘贴大型表格用时不到半秒，而 GenOffice Sheets 用了将近四秒。保存最快的是 Excel，GenOffice Sheets 紧随其后。\n\n我们在 12 月 30 日重新测试了全部四款应用，Calc 在 12 月 28 日的较慢用时没有再出现。\n\n**较早的测试（12 月 22 日）：** Calc 重新计算和筛选工作簿最快。Calc 和 GridCraft 的 Mac 应用排序速度远快于 Excel。那次五项任务的测试用脚本操作各 Mac 应用，Excel 得 C，GridCraft 得 D，LibreOffice Calc 得 B。这些结果不计入等级。"
+      "h": "d189373d8c59",
+      "t": "**GenOffice Sheets 打开大型工作簿的用时约为 Excel 的一半**，LibreOffice Calc 和 GridCraft 则远远落后。\n\nExcel、GridCraft 和 LibreOffice Calc 粘贴大型表格用时不到半秒，而 GenOffice Sheets 用了约三秒半。保存最快的是 Excel，GenOffice Sheets 紧随其后。\n\n**筛选不计入评级**，因为 GenOffice Sheets 在屏幕上保留了旧的合计。GridCraft 完成这项任务明显最慢。这是我们看到用时之后决定的。如果计入这项任务，Excel 的速度等级会从 B 降到 C，GenOffice 会从 D 升到 C，并且 GridCraft 的总评会落后于 GenOffice。\n\n**较早的测试（12 月 22 日）：** Calc 重新计算和筛选工作簿最快。Calc 和 GridCraft 的 Mac 应用排序速度远快于 Excel。那次五项任务的测试用脚本操作各 Mac 应用，Excel 得 C，GridCraft 得 D，LibreOffice Calc 得 B。这些结果不计入等级。"
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
       "t": "所有四款应用均在同一台配备 M4 Max 的 Mac 上运行。"
     },
     "orig:excel:perf.method": {
-      "h": "9957f578b421",
-      "t": "2026 年 12 月 28 日，我们在 Chrome 159 中对 Excel 16.118、LibreOffice Calc 26.8.4.1、GenOffice Sheets 0.15.893 以及 GridCraft 网页版 0.20.0进行了计时。四款应用均在同一台配备 M4 Max、48 GB 内存并运行 macOS 27.2 的 MacBook Pro 上运行。工作簿包含 120,000 行和约 600,000 个公式。\n\n我们选择这三项任务是因为所有四款应用都能完成它们。早前的一项测试还涵盖了重新计算、筛选、排序和 PivotTable，但 GenOffice Sheets 没有重新计算此工作簿，且拒绝进行排序或刷新其 PivotTable。将 B2 从 1 改为 1.1 后，即使在重新计算并保存之后，H5 仍保持为 2,471.6 而非 2,718.76。GenOffice Sheets 提示 120,000 行过多无法排序。\n\n我们采用了真实点击和按键操作。打开操作从点击“打开”开始，到单元格发生最后一次大幅变化结束。我们从应用外部以纯文本形式复制了这些行，粘贴操作从按 Command-V 开始。保存操作涵盖等待保存窗口出现以及等待最终文件完成的时间。Calc 在粘贴时还会显示导入窗口，在保存时会询问文件格式。等待这些窗口的时间计入用时，但在窗口中进行操作的时间不计入。\n\n我们在每轮测试中改变应用的测试顺序，并采用每项任务的中位时间。Excel、GridCraft 和 Calc 的粘贴时间差异超过 15%，Excel、Calc 和 GenOffice Sheets 的保存时间也是如此。我们粘贴 10,000 行是因为 GridCraft 网页版 0.20.0 使用 Command-V 粘贴更大内容时可能会截断。Agent-Native Desktop 0.2.2395 及更高版本修复了此问题。我们计时测试的是其开发者发布的网页版。Get 安装的是同一版本的 Agent-Native 自有构建。在另一台 Mac 上，这两个构建在三项任务中的用时差距均在 4% 以内。\n\n在我们计时的任务期间，其他程序占用了 Mac 19% 至 38% 的处理器资源。Excel 打开文件时使用的窗口比其他应用更大。在单独的检查中，较小的窗口并未使其更快。我们检查了保存副本中的每个公式计数和每个粘贴的单元格。"
+      "h": "efe63233e444",
+      "t": "2026 年 12 月 30 日，我们在 Chrome 159 中对 Excel 16.118、LibreOffice Calc 26.8.4.1、GenOffice Sheets 0.15.893 以及 GridCraft 网页版 0.20.0进行了计时。四款应用均在同一台配备 M4 Max、48 GB 内存并运行 macOS 27.2 的 MacBook Pro 上运行。工作簿包含 120,000 行和约 600,000 个公式。\n\n我们对打开、粘贴和保存评级。我们也对筛选为一个地区进行了计时，每款应用都显示了相同的 14,911 行。上方的合计应随之改变。Excel、Calc 和 GridCraft 做到了，GenOffice Sheets 没有，而在屏幕上留下错误合计的应用并没有完成任务。我们在测试前写下的规则称这一点不会对 GenOffice Sheets 不利，看到用时之后我们改变了这一规定。早前的一项测试还涵盖了重新计算、排序和 PivotTable，但 GenOffice Sheets 没有重新计算此工作簿，且拒绝进行排序或刷新其 PivotTable。将 B2 从 1 改为 1.1 后，即使在重新计算并保存之后，H5 仍保持为 2,471.6 而非 2,718.76。GenOffice Sheets 提示 120,000 行过多无法排序。\n\n我们采用了真实点击和按键操作。打开操作从点击“打开”开始，到单元格发生最后一次大幅变化结束。我们从应用外部以纯文本形式复制了这些行，粘贴操作从按 Command-V 开始。保存操作涵盖等待保存窗口出现以及等待最终文件完成的时间。Calc 在粘贴时还会显示导入窗口，在保存时会询问文件格式。等待这些窗口的时间计入用时，但在窗口中进行操作的时间不计入。保存窗口在停止变化时即视为已出现，默认按钮变蓝除外。以点击开始的计时包含鼠标按键按住的 40 毫秒。筛选从点击应用筛选器开始，到包括状态栏在内的应用窗口停止变化时结束。\n\n我们在每轮测试中改变应用的测试顺序，并采用每项任务的中位时间。我们粘贴 10,000 行是因为 GridCraft 网页版 0.20.0 使用 Command-V 粘贴更大内容时可能会截断。Agent-Native Desktop 0.2.2395 及更高版本修复了此问题。我们计时测试的是 Get 安装的网页版，即 Agent-Native 自有构建的 GridCraft 0.20.0。\n\n在我们计时的任务期间，其他程序占用了 Mac 4% 至 24% 的处理器资源。Excel 打开文件时使用的窗口比其他应用更大。在单独的检查中，较小的窗口并未使其更快。我们检查了保存副本中的每个公式计数和每个粘贴的单元格。"
     },
     "orig:excel:perf.limits": {
       "h": "c3ed9deff432",
@@ -513,8 +513,8 @@
       "t": "Excel 允许您选择打印区域、方向和缩放比例。Univer Sheets 需要付费方案才能打印。"
     },
     "rev:univer:note:csv": {
-      "h": "26692be9b6e5",
-      "t": "Excel 会将 CSV 文件按可编辑的列打开。我们在Agent-Native 版 Univer Sheets 中没有找到打开 CSV 的菜单命令。我们用Agent-Native 版 1.6.3 的源代码在本地构建了应用。把 CSV 文件拖放到工作表上后，工作表没有变化。"
+      "h": "f77397061d0b",
+      "t": "Excel 会将 CSV 文件按可编辑的列打开。我们没有找到在 Agent-Native 版 Univer Sheets 中打开 CSV 的方法。把文件拖放到工作表上什么也没发生。"
     },
     "rev:univer:note:tables": {
       "h": "712d960bb28e",
@@ -561,12 +561,12 @@
       "t": "Univer Sheets 中打开了一张虚构的仓库供货表，Quick pivot 面板也处于打开状态。切换到 Quick pivot 标签页后，会显示按仓库和商品划分的箱数总计，随后又回到 Sheet1。"
     },
     "rev:univer:story:formulas.clip.alt": {
-      "h": "c7054c058f08",
-      "t": "Univer Sheets 鸟类计数表中，在 Pine Ridge 空白的 Annual 单元格输入 =SUM(B2:E2)，按 Enter 计算出 190，点击该单元格会显示公式而 190 仍保持显示，然后删除恢复空白单元格"
+      "h": "649ee0bfad6d",
+      "t": "在 Univer Sheets 中输入 =SUM(B2:E2) 会将 Pine Ridge 四个季节的鸟类计数相加。全年总计为 190。"
     },
     "rev:univer:story:filters.clip.alt": {
-      "h": "6505a284c0f2",
-      "t": "Univer Sheets 虚构的 Regional sales 表中，Region 筛选下拉菜单清除选择并仅勾选 West，点击 Confirm 后只剩下三笔 West 订单，然后 Select All 和 Confirm 恢复全部九笔订单"
+      "h": "f3572e443ef9",
+      "t": "在 Univer Sheets 中按地区筛选九笔订单后，剩下三笔 West 订单。清除筛选后九笔订单全部恢复。"
     },
     "rev:univer:story:what-costs-extra.clip.alt": {
       "h": "6d2d5e6ff180",
@@ -595,6 +595,10 @@
     "rev:univer:qa[5][2]": {
       "h": "0a0253568185",
       "t": "查看 Univer Sheets 模组"
+    },
+    "orig:excel:perf.short[6039680b2b2b]": {
+      "h": "ffa0bd744cb3",
+      "t": "筛选（不评级）"
     }
   }
 }

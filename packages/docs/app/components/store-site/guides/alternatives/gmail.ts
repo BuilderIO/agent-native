@@ -9,7 +9,7 @@ export const gmailAlternatives: AlternativesGuide = {
       text: "Agent-Native Mail pictures: shown with our Priority Inbox and Unanswered questions mods.",
     },
     {
-      text: "Thunderbird clip: our recording of an invented Orders folder - no real messages.",
+      text: "Thunderbird clip: our recording of an invented Orders folder, with no real messages.",
     },
   ],
   lead: "A desktop app can read your Gmail offline, across accounts. Will **your iPhone** come along?",
@@ -160,7 +160,7 @@ export const gmailAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Disconnecting doesn’t delete what it stored.** Its privacy policy says you have to get in touch to have that removed.",
-          "**You need a connection.** Agent-Native Mail has no offline mode or phone app of its own.",
+          "**It won’t open offline.** A tab you already opened can still read downloaded mail, but Agent-Native Mail has no phone app of its own.",
         ],
         questions: [
           {
@@ -175,7 +175,7 @@ export const gmailAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I cut off its access to my Gmail later?",
-            a: "Yes. Open your Google Account, find it in linked apps and remove access to stop it reading your mail; ask for stored data to be deleted too, as the privacy policy describes.",
+            a: "Yes. Open your Google Account, find it in linked apps and remove access to stop it reading your mail. Ask for stored data to be deleted too, as the privacy policy describes.",
             sources: [
               [
                 "Google’s help page",

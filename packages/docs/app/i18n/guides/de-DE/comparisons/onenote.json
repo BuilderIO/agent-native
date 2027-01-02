@@ -5,8 +5,8 @@
       "t": "Jahrelange OneNote-Notizbücher umzuziehen ist schwieriger, als ein neues zu beginnen. **Stiftmarkierungen können sich verschieben**, selbst wenn der Text erhalten bleibt."
     },
     "alt:onenote:quickTake": {
-      "h": "ac8dec3ddc0e",
-      "t": "Bleib bei **OneNote** für geteilte Notizbücher und Stiftnotizen.\nNutze den separaten Mac-Importer für **NoteCraft**. Die Get-Edition konnte unsere Notizbücher nicht importieren.\nProbiere **AFFiNE** für neue Notizen und Skizzen."
+      "h": "2d7257f477af",
+      "t": "Bleib bei **OneNote** für geteilte Notizbücher und Stiftnotizen.\nNutze den separaten Mac-Importer für **NoteCraft**. Die Version, die du hier installierst, konnte die Dateiauswahl zum Importieren von Notizbüchern nicht öffnen.\nProbiere **AFFiNE** für neue Notizen und Skizzen."
     },
     "alt:onenote:overview": {
       "h": "71766fd668ce",
@@ -145,8 +145,8 @@
       "t": "Die Wahl der App ist wichtig, wenn Sie eine Sicherung möchten. NoteCrafts eigene Desktop-App speichert gewöhnliche Dateien, während die von Agent-Native installierte Version Notizen zwischen Neustarts in der App behält."
     },
     "alt:onenote:app:notecraft.rev.good[0]": {
-      "h": "95a74567a08f",
-      "t": "**Verwenden Sie das separate Importtool für alte Notizbücher.** In Agent-Native öffnete sich die Dateiauswahl nie. Das separate Tool hat alle fünf Notizbücher konvertiert, aber vor fehlenden Bildern oder Dateien gewarnt. Prüfen Sie daher wichtige Seiten anhand der Originale."
+      "h": "89885536e72f",
+      "t": "**Verwenden Sie das separate Importtool für alte Notizbücher.** In Agent-Native öffnete sich die Dateiauswahl nie. Das separate Tool wandelte jedes von uns getestete Notizbuch um, warnte aber vor fehlenden Bildern oder Dateien. Prüfen Sie daher wichtige Seiten anhand der Originale."
     },
     "alt:onenote:app:notecraft.rev.good[1]": {
       "h": "099423544e3c",
@@ -257,8 +257,8 @@
       "t": "**Behalten Sie Details zusammen.** Sie können eine Checkliste und eine Tabelle auf dieselbe Seite setzen."
     },
     "alt:onenote:app:affine.rev.bad[0]": {
-      "h": "fe81dd983a8a",
-      "t": "**Der OneNote-Import ist in AFFiNE experimentell.** Unserer hat einen Abschnitt als fehlerhaft abgelehnt und Handschrift verloren."
+      "h": "cc2038f4f0c1",
+      "t": "**Der OneNote-Import ist in AFFiNE experimentell.** Er kann Abschnitte als fehlerhaft ablehnen und Handschrift verlieren."
     },
     "alt:onenote:app:affine.rev.bad[1]": {
       "h": "6755872dd075",
@@ -305,8 +305,8 @@
       "t": "NoteCrafts Anleitung zum Verschieben von Notizen"
     },
     "alt:onenote:compat.table.takeaway": {
-      "h": "159eb019d4df",
-      "t": "**NoteCraft in Agent-Native konnte unsere Dateien nicht importieren.** Verwenden Sie den separaten Importer für eine Kopie und vergleichen Sie jede Seite mit dem Original."
+      "h": "2f1ff9ea715b",
+      "t": "**NoteCraft in Agent-Native konnte die Dateiauswahl zum Importieren von Dateien nicht öffnen.** Verwenden Sie den separaten Importer für eine Kopie und vergleichen Sie jede Seite mit dem Original."
     },
     "alt:onenote:compat.table.caption": {
       "h": "681a2493c9ae",
@@ -325,20 +325,20 @@
       "t": "Was Sie erwartet"
     },
     "alt:onenote:compat.table.row[0].c[0]": {
-      "h": "96d6b0cfe8ea",
-      "t": "5 von 5 umgewandelt"
+      "h": "f0a796ba3d5b",
+      "t": "Konvertiert, Bilder und Tinte prüfen"
     },
     "alt:onenote:compat.table.row[0].c[1]": {
       "h": "27617d109fef",
       "t": "Keine bearbeitbare Rücksendung gefunden"
     },
     "alt:onenote:compat.table.row[0].c[2]": {
-      "h": "d0ac6db7ceb4",
-      "t": "Der separate Mac-Importer meldete fehlende Bilder oder Dateien in zwei Notizbüchern. In dem Notizbuch, das wir geöffnet haben, **lagen Unterstreichungen und Markierungen auf beiden geprüften Seiten etwa zwei Zeilen über den zugehörigen Wörtern**."
+      "h": "c736d2f9cba2",
+      "t": "Der separate Mac-Importer wandelte jedes von uns getestete Notizbuch um, warnte jedoch in einigen vor fehlenden Bildern oder Dateien. **Unterstreichungen und Markierungen lagen auf den geprüften Seiten etwa zwei Zeilen über den zugehörigen Wörtern**."
     },
     "alt:onenote:compat.table.row[1].c[0]": {
-      "h": "9433d8d8ebec",
-      "t": "Experimentell; bei uns ging Handschrift verloren"
+      "h": "651e178cb298",
+      "t": "Experimentell, verliert Handschrift"
     },
     "alt:onenote:compat.table.row[1].c[1]": {
       "h": "c2151dc72faa",
@@ -365,8 +365,8 @@
       "t": "NoteCrafts eigene Desktop-App kann OneNote-Notizbücher importieren, aber **Bilder und Stiftstriche können sich beim Umzug verändern**. AFFiNE bezeichnet den OneNote-Import als experimentell."
     },
     "cmp:onenote:takeaway": {
-      "h": "88715362d6b9",
-      "t": "**Lade die Desktop-App von NoteCraft beim Hersteller herunter, um alte Notizbücher zu öffnen** und Seiten in Ordnern zu speichern, die du sichern kannst. Der Export schlug in der Version fehl, die über „Get“ installiert wird. **Wähle AFFiNE für einen Neuanfang**, der Schreiben und Skizzen mischt. Behalte OneNote für gemeinsame Notizbücher oder wenn Stiftmarkierungen genau dort bleiben müssen, wo du sie gesetzt hast.\n\nFrag bei deiner Schule oder deinem Arbeitgeber nach, bevor du eine Kopie eines Notizbuchs nimmst, das ihnen gehört."
+      "h": "c00fa20d287d",
+      "t": "**Lade die Desktop-App von NoteCraft beim Hersteller herunter, um alte Notizbücher zu öffnen** und Seiten in Ordnern zu speichern, die du sichern kannst. Der Export schlug in der Version fehl, die du hier installierst. **Wähle AFFiNE für einen Neuanfang**, der Schreiben und Skizzen mischt. Behalte OneNote für gemeinsame Notizbücher oder wenn Stiftmarkierungen genau dort bleiben müssen, wo du sie gesetzt hast.\n\nFrag bei deiner Schule oder deinem Arbeitgeber nach, bevor du eine Kopie eines Notizbuchs nimmst, das ihnen gehört."
     },
     "cmp:onenote:method": {
       "h": "36a3e16260c1",
@@ -393,24 +393,24 @@
       "t": "Die Desktop-App von NoteCraft nimmt Ton auf, die Agent-Native-Version kann es nicht. AFFiNE nimmt Meetings auf, nur auf einem Mac."
     },
     "cmp:onenote:row:ink-to-text.note": {
-      "h": "8f5f29c0adc9",
-      "t": "Die Desktop-App von OneNote kann Stiftstriche in getippten Text umwandeln. Die Auswahl von „Ink to Text“ brachte NoteCraft 0.0.42 in Agent-Native auf einem Mac beide Male zum Absturz. Unsere gespeicherten Stiftstriche blieben erhalten, wurden aber nicht in Text umgewandelt. Die Pinsel-Symbolleiste des Whiteboards von AFFiNE ändert nur Strichstärke und Farbe, und das Umwandeln von Strichen in Klartext gibt „Brush Stroke“ aus, ohne Handschrift zu lesen."
+      "h": "c98e3def8cb5",
+      "t": "Die Desktop-App von OneNote kann Stiftstriche in getippten Text umwandeln. Die Auswahl von „Ink to Text“ brachte NoteCraft in Agent-Native auf einem Mac zum Absturz und ließ gespeicherte Striche unkonvertiert zurück. Die Pinsel-Symbolleiste des Whiteboards von AFFiNE ändert nur Strichstärke und Farbe, und das Umwandeln von Strichen in Klartext gibt „Brush Stroke“ aus, ohne Handschrift zu lesen."
     },
     "cmp:onenote:row:history.note": {
-      "h": "45b34454423b",
-      "t": "In NoteCraft 0.0.42 in Agent-Native überlebten unsere Änderungen einen Neustart, aber Page Versions listete nur die aktuelle Seite auf. Wir konnten keine frühere Kopie wiederherstellen. Die kostenlose Cloud von AFFiNE behält sieben Tage."
+      "h": "d5b7a988956c",
+      "t": "In NoteCraft innerhalb von Agent-Native überstehen Änderungen einen Neustart, aber Page Versions listet nur die aktuelle Seite auf, sodass Sie keine frühere Kopie wiederherstellen können. Die kostenlose Cloud von AFFiNE behält sieben Tage."
     },
     "cmp:onenote:row:search-pictures.note": {
-      "h": "d43408e74ef1",
-      "t": "NoteCraft 0.0.42 in Agent-Native konnte keinen Text in unserem Bild lesen, weil die Dateien fehlten, die sein Textleser benötigt. AFFiNE durchsucht nur Bildunterschriften."
+      "h": "ca83d096fddf",
+      "t": "NoteCraft in Agent-Native konnte keinen Text in Bildern lesen, weil die Dateien seines Textlesers fehlten. AFFiNE durchsucht nur Bildunterschriften."
     },
     "cmp:onenote:row:password.note": {
       "h": "84285e517700",
       "t": "In OneNote wird jeweils ein Abschnitt gesperrt. Die Desktop-App von NoteCraft kann einen Abschnitt sperren, die Agent-Native-Version jedoch nicht. Beide können passwortgeschützte OneNote-Abschnitte nicht importieren. Im öffentlichen Code von AFFiNE haben wir keine Passwortsperre für Notizen gefunden, und eine entsprechende Anfrage ist noch offen."
     },
     "cmp:onenote:row:open-onenote.note": {
-      "h": "fec05882ec5e",
-      "t": "NoteCraft 0.0.42 in Agent-Native konnte auf unseren Macs keine Dateien importieren. Die Dateiauswahl öffnete sich nie. Das separate Mac-Importtool von NoteCraft wandelte alle fünf gegebenen Notizbücher um, warnte aber bei zweien vor fehlenden Bildern oder Dateien. Stiftmarkierungen saßen auf beiden geprüften Seiten etwa zwei Zeilen zu hoch. AFFiNE führt den OneNote-Import in seiner Desktop-App als experimentell. Wir haben ihn nicht ausprobiert."
+      "h": "5de20a66491d",
+      "t": "NoteCraft in Agent-Native konnte auf dem Mac keine Dateiauswahl zum Importieren von Notizbüchern öffnen. Das separate Mac-Importtool von NoteCraft wandelte jedes von uns getestete Notizbuch um, warnte aber in einigen vor fehlenden Bildern oder Dateien, und Stiftmarkierungen saßen etwa zwei Zeilen zu hoch. AFFiNE führt den OneNote-Import in seiner Desktop-App als experimentell. Wir haben ihn nicht ausprobiert."
     },
     "cmp:onenote:row:take-out.note": {
       "h": "d4d77260f6c5",
@@ -513,8 +513,8 @@
       "t": "Kann eine kostenlose App OneNote-Dateien öffnen?"
     },
     "cmp:onenote:qa[1][1]": {
-      "h": "5645eacfce49",
-      "t": "**Ja, die Desktop-App von NoteCraft** öffnet OneNote-Abschnitte und ganze Notizbücher, allerdings können sich Stiftstriche verschieben. NoteCraft 0.0.42 in Agent-Native konnte auf unseren Macs keine Dateien importieren. Die Dateiauswahl öffnete sich nie."
+      "h": "fb76e618f4a0",
+      "t": "**Ja, die Desktop-App von NoteCraft** öffnet OneNote-Abschnitte und ganze Notizbücher, allerdings können sich Stiftstriche verschieben. NoteCraft in Agent-Native konnte auf dem Mac keine Dateiauswahl zum Importieren von Dateien öffnen."
     },
     "cmp:onenote:qa[1][2]": {
       "h": "90e754cb0768",
@@ -549,8 +549,8 @@
       "t": "Ist NoteCraft sicher für wichtige Notizen?"
     },
     "cmp:onenote:qa[4][1]": {
-      "h": "70a3cf10ebc6",
-      "t": "**Die Hersteller von NoteCraft empfehlen ein Backup.** Ihre eigene Desktop-App speichert Seiten in Ordner, die du selbst kopieren kannst; der Export aus Agent-Native ist bei uns fehlgeschlagen."
+      "h": "c96cb3319988",
+      "t": "**Die Hersteller von NoteCraft empfehlen ein Backup.** Ihre eigene Desktop-App speichert Seiten in Ordner, die du selbst kopieren kannst. In der Agent-Native-Version ist der Export fehlgeschlagen."
     },
     "cmp:onenote:qa[4][2]": {
       "h": "6108bf063147",
@@ -609,8 +609,8 @@
       "t": "**Die Hersteller von NoteCraft nennen es eine frühe Version.** Zwei Personen, die sich ein Notizbuch teilen, müssen sich beim Bearbeiten abwechseln, weil NoteCraft Änderungen nicht zusammenführen kann."
     },
     "alt:onenote:app:notecraft.rev.bad[1]": {
-      "h": "1ec16dfb73eb",
-      "t": "**Der Notizbuch-Export schlug in Agent-Native fehl.** Das File-Menü fror ein und wir konnten kein Notizbuch exportieren, als wir es versuchten."
+      "h": "f081fbe5ba05",
+      "t": "**Der Notizbuch-Export schlug in Agent-Native fehl.** Das File-Menü fror ein und blockierte den Export."
     },
     "alt:onenote:app:notecraft.rev.bad[0]": {
       "h": "cbd274776546",

@@ -192,6 +192,36 @@ export async function exportMp4(
       ? parseEdits(editsJsonRaw)
       : (editsJsonRaw ?? parseEdits("{}"));
 
+  const kept = getKeptRanges(recording.durationMs, edits);
+  const effective = effectiveDuration(recording.durationMs, edits);
+  const singleKept = kept.length === 1 ? kept[0] : undefined;
+  const isUnedited =
+    singleKept !== undefined &&
+    singleKept.startMs === 0 &&
+    singleKept.endMs === recording.durationMs;
+  const safeTitle = (recording.title ?? `clip-${recording.id}`).replace(
+    /[^a-z0-9-_]+/gi,
+    "-",
+  );
+
+  // An unedited MP4 needs no WASM transcode; fetch and return it directly.
+  if (isUnedited && recording.videoFormat === "mp4") {
+    onProgress?.({ progress: 0, stage: "preparing" });
+    const response = await fetch(recording.videoUrl, {
+      credentials: "include",
+    });
+    if (!response.ok) {
+      throw new Error(`Could not download recording (${response.status})`);
+    }
+    const bytes = await response.arrayBuffer();
+    onProgress?.({ progress: 1, stage: "finalizing" });
+    return {
+      blob: new Blob([bytes], { type: "video/mp4" }),
+      durationMs: effective,
+      filename: `${safeTitle}.mp4`,
+    };
+  }
+
   onProgress?.({ progress: 0, stage: "loading-ffmpeg" });
   let lastProgress = 0;
   const onLog = (msg: string) => {
@@ -216,21 +246,14 @@ export async function exportMp4(
     const { fetchFile } = await import("@ffmpeg/util");
     await ffmpeg.writeFile(inputName, await fetchFile(recording.videoUrl));
 
-    const kept = getKeptRanges(recording.durationMs, edits);
-    const effective = effectiveDuration(recording.durationMs, edits);
-
-    if (
-      kept.length === 1 &&
-      kept[0].startMs === 0 &&
-      kept[0].endMs === recording.durationMs
-    ) {
+    if (isUnedited) {
       const exitCode = await ffmpeg.exec([
         "-i",
         inputName,
         "-c:v",
         "libx264",
         "-preset",
-        "veryfast",
+        "ultrafast",
         "-crf",
         "22",
         "-c:a",
@@ -275,7 +298,7 @@ export async function exportMp4(
         "-c:v",
         "libx264",
         "-preset",
-        "veryfast",
+        "ultrafast",
         "-crf",
         "22",
         ...audioArgs,
@@ -292,10 +315,6 @@ export async function exportMp4(
     const data = (await ffmpeg.readFile(outputName)) as Uint8Array;
     const blob = new Blob([data as BlobPart], { type: "video/mp4" });
 
-    const safeTitle = (recording.title ?? `clip-${recording.id}`).replace(
-      /[^a-z0-9-_]+/gi,
-      "-",
-    );
     return {
       blob,
       durationMs: effective,

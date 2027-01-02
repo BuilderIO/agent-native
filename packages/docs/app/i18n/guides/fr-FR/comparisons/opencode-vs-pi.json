@@ -153,7 +153,7 @@
       "t": "Application de bureau avec visionneuse de diffs"
     },
     "vs:opencode-vs-pi.grid.rows[1].note": {
-      "h": "e685bb33445a",
+      "h": "cf60b7894353",
       "t": "OpenCode propose une application de bureau multiplateforme avec un panneau Review intégré. Pi CLI reste dans le terminal et l’[extension pi-review-loop](https://github.com/earendil-works/pi-review-loop) d’Earendil ouvre une fenêtre native d’examen des diffs avec /diff-review. [Pi Roam](https://pi.dev/roam), disponible en version alpha sur macOS et dans le navigateur, dispose aussi d’un volet d’affichage des diffs."
     },
     "vs:opencode-vs-pi.grid.rows[2].name": {

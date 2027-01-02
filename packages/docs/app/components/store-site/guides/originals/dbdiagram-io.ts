@@ -28,7 +28,7 @@ export const dbdiagramIo: OriginalGuide = {
         {
           label: "drawDB, empty default",
           src: "/store-preview/guides/drawdb-review/empty-default-drawdb.webp",
-          alt: "Our small made-up books table in the drawDB edition Get installs, with the settings for the note column open and the Default field empty",
+          alt: "Our small made-up books table in the drawDB edition you install here, with the settings for the note column open and the Default field empty",
           width: 1440,
           height: 900,
         },

@@ -149,8 +149,8 @@
       "t": "GridCraft 網頁版中的樞紐分析表，顯示四個地區的虛構銷售資料。將 Month 從 Rows 移到 Columns，長清單就會變成每個月份各佔一欄的小表格，接著再把 Month 移回原處。"
     },
     "alt:google-sheets:app:gridcraft.rev.intro": {
-      "h": "f570d5da2478",
-      "t": "**GridCraft 可能在沒有警告的情況下給出錯誤總額。** 我們在以 Sheets 下載檔為範本的工作簿上自動編輯後看到了這種情況。"
+      "h": "2e8f2a472fe2",
+      "t": "**GridCraft 可能在沒有警告的情況下給出錯誤總額。**我們在以 Sheets 下載檔為範本的工作簿上看到了這種情況。"
     },
     "alt:google-sheets:app:gridcraft.rev.good[0]": {
       "h": "fda31650e140",
@@ -441,8 +441,8 @@
       "t": "**下載檔即使在數字變更後，仍可能顯示舊總額。**"
     },
     "alt:google-sheets:compat.table.caption": {
-      "h": "9b20742fdf80",
-      "t": "兩者的檔案評等皆非針對 Google 試算表下載檔進行測試：GridCraft 的評等涵蓋開啟 10 份已發布的 Excel 活頁簿（通過 8 份），而 Calc 則涵蓋 20 份 Excel 活頁簿（通過 7 份）。"
+      "h": "30cd61660da0",
+      "t": "兩者的檔案評等都不涵蓋從 Google 下載的試算表。兩者都來自 Excel 活頁簿。"
     },
     "alt:google-sheets:compat.table.col[0]": {
       "h": "c17f995c71bf",
@@ -545,8 +545,8 @@
       "t": "**若要在自己電腦上處理個人試算表，可以試試 GridCraft 或 LibreOffice Calc。** **若需要共用連結、權限控管與版本紀錄，請繼續使用 Google 試算表。**\n\n想在應用程式裡嵌入試算表，可以用 **Univer Sheets**。免費本機版沒有即時協作和版本記錄。\n\n如果共用預算表依賴 IMPORTRANGE 從其他檔案更新價格或總計，請將其保留在 Google 試算表中。"
     },
     "cmp:google-sheets:method": {
-      "h": "a7b3bfe948d5",
-      "t": "Univer Sheets 圖中顯示的是我們的測試頁面；Apps & Mods 中的版本外觀略有不同。\n\n關於 Google Sheets 列印，我們閱讀了 Google 說明和 Spreadsheet Point 2021 年 2 月 27 日的指南。我們在 2026 年 12 月 26 日查閱了這兩個來源。我們在 GridCraft 的 Mac 應用程式中建立了一個 PivotTable。我們以 GridCraft 的命令列工具檢查公式。我們在瀏覽器中以指令碼檢查 Univer Sheets 1.6.3 中的公式、排序和篩選。2026 年 12 月 24 日，我們在 Get 安裝的版本中設定了日期、貨幣、色彩和邊框格式。在 Chrome 中，GridCraft 可列印選取範圍、使用橫向方向，並將工作表縮至一頁。在 Agent-Native 中，PDF 在 Preview 中開啟，但延伸至空白欄位的文字可能被截斷。其他功能來自文件。Univer 將 Excel 匯入和匯出列為付費功能。分數為該應用程式涵蓋清單項目的比例，部分支援或透過模組支援者計為一半。A 為 90 分以上，B 為 75 分以上，C 為 50 分以上。我們為您在此安裝的 Univer Sheets 版本進行評分。需要單獨商業版本的功能未得分。\n\nGridCraft 首次推出於 2026 年 10 月。\n\n我們以廠商的免費套件組裝了 Univer Sheets 1.6.3，並開啟了每個選單。其中沒有任何功能可以開啟或儲存 Excel 檔案，包括自 Google Sheets 下載的檔案。第一輪檢查漏掉了四個小箭頭，因此我們檢查了兩輪。我們沒有試用鍵盤快速鍵、側邊面板，或將檔案拖放到工作表上。以 Get 安裝的版本還包含四個免費部件。我們在該版本中沒有試用 Excel 檔案，但搜尋了廠商為同一版本發布的程式碼，在其中也沒有發現開啟或儲存 Excel 檔案的方法。\n\nLibreOffice Calc 的相容性評級來自我們的 Excel 比對。指令碼在 Calc 中編輯並儲存了 20 份已發表的 Excel 工作簿。其中七份在 Calc 中外觀正確，在 Excel 中再次開啟時也保留了我們的編輯。我們以一份有 120,000 列的工作簿，將 Calc 與 GridCraft 進行計時比較。我們另外單獨將 Google Sheets 與 GridCraft 進行計時比較。我們沒有在 Calc 中測試 Google Sheets 下載檔。\n\nGridCraft 的檔案評級來自我們與 Excel 的比較：20 個公開活頁簿中有 6 個保留了我們的修改，在 GridCraft 中以及回到 Excel 後都顯示正確。\n\n另外做了一項不計入評級的檢查：我們開啟了另外 10 個公開活頁簿，其中 8 個開啟後工作表名稱和儲存格內容正確。Personal Scorecard 有數百個儲存格不同，Interactive Dashboard 在 7 個公式儲存格中顯示 #REF!。\n\n我們在未登入的情況下，於 Linux 上使用 GridCraft 0.20.0 的命令列工具。它與 Get 安裝的網頁版共用引擎和檔案讀取器。\n\n我們比對顯示值時考量了貨幣、百分比、日期和會計格式，並以該工具自身的檢查重新計算公式。由於以當日日期或隨機數字為基礎的公式每次結果可能不同，我們略過了這類公式。\n\n我們沒有比對圖表、圖片、色彩或頁面版面。我們尚未測試存回 Google Sheets。\n\n進行公式檢查時，我們製作了一份小型工作簿，其中公式的儲存方式與 Google Sheets 在 Excel 下載檔中的儲存方式相同。我們使用 GridCraft 的命令列工具開啟該工作簿、更改一個數字並將它儲存。SUM 以及具備一個條件的 FILTER 給出了新答案。QUERY 和 ARRAYFORMULA 本應改變，卻仍保留舊答案。在第二個檔案中，SPLIT 保留了舊答案，具備兩個條件的 FILTER 給出錯誤總額，而由高到低的 SORT 顯示錯誤。GridCraft 對凍結的公式或錯誤總額都沒有提出警告。我們沒有測試實際運作中的 IMPORTRANGE。GridCraft 的文件表示，這類公式會保留已儲存的數值。2026 年 12 月 17 日，一份關於缺少警告的回報在 0.20.0 版推出後結案，因此後續版本可能會通知你。\n\n每款應用程式的使用者回饋來源都隨其回報一併列出。評級為正面回報所佔比例，混合回報計為一半。我們不計算 Google Sheets iPhone 和 iPad 應用程式的評論。人們使用 GitHub 回報問題，因此他們在那裡的說法可能出現在引文中，但從不計入評級。\n\nGemini 模型協助在此頁面分類使用者評論。其廠商 Google 也是 Google Sheets 的廠商。\n\nGoogle Sheets 是 Google LLC 的商標。本指南未獲得 Google 以任何方式背書或與其有附屬關係。"
+      "h": "c4ad9213dc7e",
+      "t": "Univer Sheets 圖中顯示的是我們的測試頁面；Apps & Mods 中的版本外觀略有不同。\n\n關於 Google Sheets 列印，我們閱讀了 Google 說明和 Spreadsheet Point 2021 年 2 月 27 日的指南。我們在 2026 年 12 月 26 日查閱了這兩個來源。我們在 GridCraft 的 Mac 應用程式中建立了一個 PivotTable。我們以 GridCraft 的命令列工具檢查公式。我們在瀏覽器中以指令碼檢查 Univer Sheets 1.6.3 中的公式、排序和篩選。2026 年 12 月 24 日，我們在 Get 安裝的版本中設定了日期、貨幣、色彩和邊框格式。在 Chrome 中，GridCraft 可列印選取範圍、使用橫向方向，並將工作表縮至一頁。在 Agent-Native 中，PDF 在 Preview 中開啟，但延伸至空白欄位的文字可能被截斷。其他功能來自文件。Univer 將 Excel 匯入和匯出列為付費功能。分數為該應用程式涵蓋清單項目的比例，部分支援或透過模組支援者計為一半。A 為 90 分以上，B 為 75 分以上，C 為 50 分以上。我們為您在此安裝的 Univer Sheets 版本進行評分。需要單獨商業版本的功能未得分。\n\nGridCraft 首次推出於 2026 年 10 月。\n\n我們以廠商的免費套件組裝了 Univer Sheets 1.6.3，並開啟了每個選單。其中沒有任何功能可以開啟或儲存 Excel 檔案，包括自 Google Sheets 下載的檔案。第一輪檢查漏掉了四個小箭頭，因此我們檢查了兩輪。我們沒有試用鍵盤快速鍵、側邊面板，或將檔案拖放到工作表上。以 Get 安裝的版本還包含四個免費部件。我們在該版本中沒有試用 Excel 檔案，但搜尋了廠商為同一版本發布的程式碼，在其中也沒有發現開啟或儲存 Excel 檔案的方法。\n\nLibreOffice Calc 的相容性評級來自我們的 Excel 比對。指令碼在 Calc 中編輯並儲存了 20 份已發表的 Excel 工作簿。其中七份在 Calc 中外觀正確，在 Excel 中再次開啟時也保留了我們的編輯。我們以同一份有 120,000 列的工作簿，對 Google Sheets、GridCraft、Univer Sheets 和 LibreOffice Calc 進行計時。我們沒有在 Calc 中測試 Google Sheets 下載檔。\n\nGridCraft 的檔案評級來自我們與 Excel 的比較：20 個公開活頁簿中有 6 個保留了我們的修改，在 GridCraft 中以及回到 Excel 後都顯示正確。\n\n另外做了一項不計入評級的檢查：我們開啟了另外 10 個公開活頁簿，其中 8 個開啟後工作表名稱和儲存格內容正確。Personal Scorecard 有數百個儲存格不同，Interactive Dashboard 在 7 個公式儲存格中顯示 #REF!。\n\n我們在未登入的情況下，於 Linux 上使用 GridCraft 0.20.0 的命令列工具。它與 Get 安裝的網頁版共用引擎和檔案讀取器。\n\n我們比對顯示值時考量了貨幣、百分比、日期和會計格式，並以該工具自身的檢查重新計算公式。由於以當日日期或隨機數字為基礎的公式每次結果可能不同，我們略過了這類公式。\n\n我們沒有比對圖表、圖片、色彩或頁面版面。我們尚未測試存回 Google Sheets。\n\n進行公式檢查時，我們製作了一份小型工作簿，其中公式的儲存方式與 Google Sheets 在 Excel 下載檔中的儲存方式相同。我們使用 GridCraft 的命令列工具開啟該工作簿、更改一個數字並將它儲存。SUM 以及具備一個條件的 FILTER 給出了新答案。QUERY 和 ARRAYFORMULA 本應改變，卻仍保留舊答案。在第二個檔案中，SPLIT 保留了舊答案，具備兩個條件的 FILTER 給出錯誤總額，而由高到低的 SORT 顯示錯誤。GridCraft 對凍結的公式或錯誤總額都沒有提出警告。我們沒有測試實際運作中的 IMPORTRANGE。GridCraft 的文件表示，這類公式會保留已儲存的數值。2026 年 12 月 17 日，一份關於缺少警告的回報在 0.20.0 版推出後結案，因此後續版本可能會通知你。\n\n每款應用程式的使用者回饋來源都隨其回報一併列出。評級為正面回報所佔比例，混合回報計為一半。我們不計算 Google Sheets iPhone 和 iPad 應用程式的評論。人們使用 GitHub 回報問題，因此他們在那裡的說法可能出現在引文中，但從不計入評級。\n\nGemini 模型協助在此頁面分類使用者評論。其廠商 Google 也是 Google Sheets 的廠商。\n\nGoogle Sheets 是 Google LLC 的商標。本指南未獲得 Google 以任何方式背書或與其有附屬關係。"
     },
     "cmp:google-sheets:row:cell-formulas.note": {
       "h": "df76749627bd",
@@ -669,32 +669,24 @@
       "t": "**更多 Excel 功能**，以及處理大型試算表時更少的變慢或當機。"
     },
     "cmp:google-sheets:trial.scope": {
-      "h": "beb1853941bc",
-      "t": "重新計算共五輪，貼上與排序共三輪 · Mac · 2026 年 12 月 27 日"
+      "h": "b28c262c9552",
+      "t": "貼上與排序測五輪，重新計算測四輪 · 配備 M2 Pro 的 MacBook Pro · 2026 年 12 月 30 日與 31 日"
     },
     "cmp:google-sheets:trial.metric": {
       "h": "ab11486f7217",
       "t": "重新計算、貼上與排序一份 120,000 列的工作簿"
     },
     "cmp:google-sheets:trial.summary": {
-      "h": "d84ba036dfc1",
-      "t": "**GridCraft 重新計算大型工作表的速度遠快於 Google Sheets。**"
+      "h": "4bbcfb15e448",
+      "t": "**在 Mac 上，LibreOffice Calc 最先完成全部三項作業。** Google Sheets 很早就顯示出排序後的列。GridCraft 網頁版比 Google Sheets 更早完成重新計算。"
     },
     "cmp:google-sheets:trial.method": {
-      "h": "d618e60d8468",
-      "t": "2026 年 12 月 27 日 · 我們在兩款應用程式中使用同一份 Excel 工作簿，內含 120,000 列、12 欄，其中五欄有公式。Google Sheets 將它開啟為 Excel 檔案，沒有轉成 Google 自己的格式。我們沒有測試 Google 格式的工作表。兩款應用程式都在同一部配有 M4 晶片、16 GB 記憶體與 macOS 26.6.2 的 Mac 上，於 Chrome 159.0.8154.113 中執行。Google Sheets 在線上運作。GridCraft web 0.20.0 則從該部 Mac 上的副本執行。\n\n進行重新計算時，我們變更了一個匯率。我們將 60,000 列貼入新的工作表，並依三欄排序全部 120,000 列。在 Google Sheets 中，我們使用點按與按鍵操作；GridCraft 的指令則由腳本直接下達，因此 GridCraft 的時間不包含選單操作時間。我們在儲存格最後一次大幅變更完成時計時，並逐一檢查每個結果。\n\n每項工作我們採用中間值。第 1、3、4 輪由 Google Sheets 先行，第 2、5 輪則由 GridCraft 先行。我們為重新計算多加了兩輪，因為 Google 前三次的時間介於 5.6 秒至 12.4 秒之間。我們不知道其中一次為什麼花了 12.4 秒。Google 的時間包含其伺服器與我們的連線時間，第 3 輪之後測得連線速度約為 800 Mbps。\n\nGoogle Sheets 有一次依錯誤的欄位排序，因為我們的設定出錯，因此我們將那次時間排除，並重做排序。原本計畫也要計時篩選，但實際試作時失敗了兩次，於是改以貼上計時。使用 30,000 列的工作簿時，GridCraft 在不到一秒內便完成，因此我們選擇了較大的那份。"
+      "h": "72607efdbbf2",
+      "t": "2026 年 12 月 30 日與 31 日，我們在同一台 MacBook Pro（Mac14,10，M2 Pro，16 GB 記憶體，macOS 26.5.2）上為 Google Sheets、GridCraft 網頁版 0.20.0、Univer Sheets 1.7.0（免費版）和 LibreOffice Calc 26.8.4.1 計時。網頁應用程式在 Chrome 159.0.8154.113 中執行。另一項五輪檢查只將 GridCraft 與它自身比較：我們的商店隨 Agent-Native Desktop 0.2.2697 安裝的 GridCraft 0.20.0 組建，在全部三項任務中的中間時間與上述網頁版下載相差均不超過 5%。\n\n四者使用同一個 Excel 工作簿，共 120,000 列、12 欄，其中五欄含公式。Google Sheets 將它以 Excel 檔案開啟，沒有轉換。免費版 Univer Sheets 無法開啟 Excel 檔案，因此我們在計時前把相同的數值和公式載入其中。每項作業都從全新副本開始。我們在變更一個匯率後重新計算、將 60,000 列貼到新工作表，並依三個欄位排序全部 120,000 列，四個應用程式都使用實際的點按和按鍵。A 到 L 欄一直保留在畫面上，Google Sheets 縮放為 75%，GridCraft 和 Univer Sheets 為 100%，Calc 為 60%。四個應用程式中，貼上的公式欄都顯示 #VALUE!。\n\n貼上和排序時，Google Sheets 先顯示出各列，之後又花了更長時間完成公式和總計。\n\n對大多數作業而言，這些時間比我們之前展示的長得多。這台 Mac 比先前測試所用的那台慢，而且現在每次計時都持續到畫面顯示完成為止。就 Google Sheets 而言，貼上和排序多出的時間大部分發生在首批列出現之後：貼上時它還要填入公式欄，排序時還要更新一個摘要總計。貼上時，其進度列和儲存格計數之後還要再花幾秒鐘。在我們計時的版本中，GridCraft 貼上的日期欄顯示 #####，因為欄寬太窄。我們的商店現在安裝的版本可以顯示日期。\n\n我們測了五輪，每輪更換順序，並取中間時間。在兩段原始錄影中，GridCraft 漏掉了輸入的按鍵，因此匯率一直沒有變成 1.1：一次變成 11，一次停留在 1。第 1 輪的那次在任何人讀取錄影之前就對四個應用程式一併排除，因此重新計算使用四輪。第 4 輪的那次先前已因期間有大型檔案正在複製而重做過；以重做結果為準，漏鍵是在讀取原始錄影時才發現的。我們也重做了一次 Google Sheets 貼上，因為 Mac 當時負載過高。\n\n第 2、4、5 輪進行期間，有大型檔案透過我們的網路複製，因此我們重做了這些輪次，第 4 輪還做了第三次。這些重做是在看過第 1 至 3 輪結果之後決定的，要重做哪些僅依時鐘時間挑選。以重做結果為準。改用首次執行結果不會改變任何評級。\n\n第 1 至 3 輪的可用磁碟空間為 11 至 14 GB，之後納入結果的執行為 14 至 16 GB。每一輪中我們的桌面應用程式 Agent-Native 都處於開啟狀態，計時期間暫停了 Mac 的搜尋索引。我們略過了兩次不納入評級的 LibreOffice Calc 額外排序。\n\n兩個 AI 判讀者根據螢幕畫面決定每次計時的終點，看不到任何時間或分數。「Saving…」或「Saved」訊息從未延長計時。\n\n每項作業開始前，剪貼簿中有一行簡短的純文字。Calc 的排序時間取決於剪貼簿內容：從網頁複製之後，在四次不納入評級的嘗試中它大約需要 6 秒。"
     },
-    "cmp:google-sheets:add[0].scope": {
-      "h": "b7f76803eded",
-      "t": "每項工作三輪的中位數 · Mac · 2026年12月30日"
-    },
-    "cmp:google-sheets:add[0].summary": {
-      "h": "c2ee164e78c0",
-      "t": "**在 Mac 上，GridCraft 在三項工作（重新計算、貼上與排序）中都快於 Univer Sheets。**"
-    },
-    "cmp:google-sheets:add[0].method": {
-      "h": "e7512ae5338a",
-      "t": "2026年12月30日，我們在同一台配備 M4 晶片、16 GB 記憶體、執行 macOS 26.6.2 的 Mac 上，用 Chrome 159.0.8154.113 測量免費版 Univer Sheets 1.7.0 和 GridCraft 網頁版 0.20.0。兩者裝有同一個含公式的 120,000 列活頁簿。免費版 Univer Sheets 無法開啟 Excel 檔案，因此我們在計時前把相同的數值和公式載入其中。兩款應用程式各做三次：變更一個匯率後重新計算、貼上 60,000 列、依三欄排序，並交替先後順序。指令碼直接向兩款應用程式下達命令，因此時間不含選單操作。每次計時都在指令送出前一刻開始，在螢幕上每個結果儲存格都顯示新值時停止。我們核對了每個結果。貼上停止計時時，Univer Sheets 仍在計算公式，因此完成一次貼上至少需要這麼久。GridCraft 在我們的 Google Sheets 測試中做過相同工作，因此我們藉由它把 Univer Sheets 放到 Google Sheets 的尺度上。"
+    "cmp:google-sheets:trial.tableNote": {
+      "h": "84ba006c7bf1",
+      "t": "Google Sheets、LibreOffice Calc 和 Univer Sheets 的速度評級來自在同一台 Mac 上進行的同一項測試。GridCraft 也在其中執行了相同作業，但它在本表中的評級仍來自我們與 Excel 的比較，涵蓋開啟、貼上與儲存。\n\nLibreOffice Calc 的整體評級正好落在 B 與 C 的分界線上。它是 74.9 分的 C，任何一項分數只要有極小變化，就可能變成 B。"
     },
     "cmp:google-sheets:qa[0][0]": {
       "h": "675c8ccc8491",
@@ -725,8 +717,8 @@
       "t": "速度慢的 Google 試算表在 GridCraft 中會比較快嗎？"
     },
     "cmp:google-sheets:qa[2][1]": {
-      "h": "0d5a7ab7aca9",
-      "t": "**GridCraft 的網頁編輯器重新計算大型 Excel 試算表的速度幾乎是 Google Sheets 的三倍。**有些使用者報告，GridCraft 在處理大型檔案時會延遲或凍結。\n\n下載一份 Excel 副本，除了等待時間外，也要檢查總計是否正確。"
+      "h": "9ee4a65009bc",
+      "t": "**在我們的測試中，GridCraft 的網頁編輯器重新計算大型 Excel 試算表的速度大約是 Google Sheets 的兩倍。**有些使用者報告，GridCraft 在處理大型檔案時會延遲或凍結。\n\n下載一份 Excel 副本，除了等待時間外，也要檢查總計是否正確。"
     },
     "cmp:google-sheets:qa[2][2]": {
       "h": "bebed331b4f3",
@@ -792,13 +784,9 @@
       "h": "618c6229acd1",
       "t": "Univer Sheets：凍結選取範圍指令"
     },
-    "cmp:google-sheets:speed[LibreOffice Calc]": {
-      "h": "e29dee6f9cab",
-      "t": "LibreOffice Calc 的速度評級來自我們與 Excel 的測試。Google Sheets 未包含在該測試中。"
-    },
     "cmp:google-sheets:speed[GridCraft]": {
-      "h": "f53b7b6f057d",
-      "t": "GridCraft 的速度評級來自我們與 Excel 的對比測試。其網頁版也在我們與 Google Sheets 的單獨測試中執行過。這項評級涵蓋在 GridCraft 網頁版中的開啟、貼上與儲存，不包含重新計算、篩選、排序和 PivotTable。"
+      "h": "473ec8bf757b",
+      "t": "GridCraft 的速度評等是與 Excel 對比，不是與 Google 試算表對比。它涵蓋 GridCraft 網頁版中的開啟、貼上與儲存，不包含重新計算、篩選、排序和 PivotTable。下方的 GridCraft 時間來自另一項測試，不會改變該評等。"
     },
     "alt:google-sheets:app:libreoffice.slides[1].alt": {
       "h": "39ac72f3ca9c",
@@ -813,24 +801,12 @@
       "t": "LibreOffice Calc 樞紐分析圖片：我們的測試工作簿樞紐分析表在 Calc 中的畫面，2026 年 12 月，從較大的截圖裁切至 Calc 視窗範圍。"
     },
     "cmp:google-sheets:trial.gn[Google Sheets]": {
-      "h": "d68b9cace21f",
-      "t": "此評級涵蓋在 Chrome 中重新計算、貼上和排序一個 120,000 列的 Excel 試算表。Google Sheets 在線上執行，GridCraft 的網頁版則在本機 Mac 上執行。"
+      "h": "5feda31ab182",
+      "t": "這項評級涵蓋對一個 120,000 列的 Excel 工作簿重新計算、貼上與排序。Google Sheets 在 Chrome 中線上執行，GridCraft 網頁版和 Univer Sheets 從 Mac 上的副本在 Chrome 中執行，LibreOffice Calc 則以 Mac 應用程式執行。"
     },
     "cmp:google-sheets:trial.gn[GridCraft]": {
       "h": "53ee0af18f77",
       "t": "GridCraft 網頁版也參加了這次測試。表中顯示的是其在我們的 Excel 測試中得到的評級。"
-    },
-    "cmp:google-sheets:add[1].summary": {
-      "h": "96d09bd4763d",
-      "t": "**在 Mac 上，LibreOffice Calc 重新計算和貼上都比 GridCraft 網頁版快得多。**排序 120,000 列則是 GridCraft 快得多。"
-    },
-    "cmp:google-sheets:add[1].method": {
-      "h": "163dc3d37970",
-      "t": "2026 年 12 月 28 日，我們在一台配備 M4 晶片、16 GB 記憶體、macOS 26.6.2 的 Mac 上，用 Chrome 159.0.8154.113 測試了 LibreOffice Calc 26.8.4.1 和 GridCraft 網頁版 0.20.0。兩者使用同一個 120,000 列的活頁簿，每項工作都從新副本開始。每個應用程式在改動一個匯率後重新計算、貼上 60,000 列、依三欄排序，各做三次，先後順序輪流。指令碼直接向兩個應用程式下指令，所以時間不含選單操作。以儲存格最後一次明顯變化為終點，並核對了每個結果。GridCraft 在我們與 Google Sheets 的測試中做過相同工作，因此我們以它為基準，把 LibreOffice Calc 換算到 Google Sheets 的量尺上。"
-    },
-    "cmp:google-sheets:add[1].scope": {
-      "h": "18bbff5f9773",
-      "t": "每項工作三輪的中位數 · Mac · 2026 年 12 月 28 日"
     }
   }
 }

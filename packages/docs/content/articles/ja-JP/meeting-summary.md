@@ -100,12 +100,12 @@ faqs:
 
 アクションアイテムが実行されるのは、名前のある1人が担当し、期日を把握しているときです。**各アクションは、タスク、名前、期日の形で書きます**。たとえば「決済ベンダーと5月20日の日程を確認する（Marcus、金曜）」です。担当者を「私たち」や「チーム」にしてはいけません。
 
-誰がタスクを引き受けたかがメモからわからない場合は、送る前に確認します。期日の話が出なかった場合は、空欄にせず「次回の定例まで」と書きます。未解決の問いにも担当者を付けます。答えを確認してくる参加者です。Fernhillのリストは次のようになります。
+誰がタスクを引き受けたかがメモからわからない場合は、送る前に確認します。期日が決まっていない場合は「期日は要確認」と書き、担当者に確認します。未解決の問いにも担当者を付けます。答えを確認してくる参加者です。Fernhillのリストは次のようになります。
 
 - 決済ベンダーと5月20日の日程を確認する（Marcus、金曜）
 - トップページの最終的な写真ファイルをMarcusに送る（Dana、水曜）
 - リリースのお知らせメールは誰が書く？（定例に参加できなかったLenaに、Theoが金曜までに確認）
-- 古いブログのリンクは新しいサイトにリダイレクトする？（Marcusが次回の定例までに確認）
+- 古いブログのリンクは新しいサイトにリダイレクトする？（Marcus、期日は要確認）
 
 ### 4. 2文の概要を書く
 
@@ -163,8 +163,8 @@ Action items
 
 Open questions
 - Who writes the launch email? Theo asks Lena by Friday.
-- Do old blog links redirect to the new site? Marcus checks
-  by next sync.
+- Do old blog links redirect to the new site? Marcus, date to
+  confirm.
 
 Next sync: Tuesday, May 9
 ```
@@ -178,7 +178,7 @@ testing the new checkout.
 - @Marcus: confirm May 20 with the payments vendor, Fri
 - @Dana: send final photo files to Marcus, Wed
 - Open: launch email owner (@Theo asks Lena, Fri), old blog
-  links (@Marcus, next sync)
+  links (@Marcus, date to confirm)
 ```
 
 ## Agent-Native Clipsでミーティングの要約を書く方法

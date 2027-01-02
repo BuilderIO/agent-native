@@ -40,12 +40,12 @@ faqs:
   - q: How long should an MBR meeting be?
     a: An MBR usually runs 60 to 90 minutes. Keep at least half of it for the metrics that are off plan and the decisions they need. If the scorecard alone takes half the meeting, cut it to fewer metrics.
   - q: What's the difference between an MBR, a WBR and a QBR?
-    a: A weekly business review (WBR) tracks the same few operating metrics every week to spot what moved. A monthly business review (MBR) compares the month with the plan and corrects course. A quarterly business review (QBR) resets goals for the next quarter. A QBR held with a customer reviews the account's quarter; see how to make a QBR presentation.
+    a: A weekly business review (WBR) tracks the same few operating metrics every week to spot what moved. A monthly business review (MBR) compares the month with the plan and corrects course. A quarterly business review (QBR) resets goals for the next quarter. A QBR held with a customer reviews the account's quarter. See how to make a QBR presentation.
   - q: Who should attend an MBR?
-    a: An MBR's attendees are the team's leader, the owner of each scorecard metric, and a finance partner who knows the plan. Keep the group to people who own a number or a decision; others can read the deck and the action list instead of attending.
+    a: An MBR's attendees are the team's leader, the owner of each scorecard metric, and a finance partner who knows the plan. Keep the group to people who own a number or a decision. Others can read the deck and the action list instead of attending.
 ---
 
-A monthly business review (MBR) is a recurring meeting where a team compares the month with its plan and with last month. The team explains the gaps and agrees what to change. Because it repeats, set up the scorecard and the deck once; each month after that changes only the numbers, the reasons and the actions. This guide covers the scorecard, the deck and the meeting, with an example team.
+A monthly business review (MBR) is a recurring meeting where a team compares the month with its plan and with last month. The team explains the gaps and agrees what to change. Because it repeats, set up the scorecard and the deck once. Each month after that changes only the numbers, the reasons and the actions. This guide covers the scorecard, the deck and the meeting, with an example team.
 
 ![Four slides from an example October MBR deck for Brambleroot, a made-up online plant shop. They show today's decisions, the scorecard against plan and September, one off-plan metric, and the action log.](https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F5f0cf6d99ff04e7ebb640636390fed20)
 
@@ -60,7 +60,7 @@ A monthly business review (MBR) is a recurring meeting where a team compares the
 
 ### 1. Set up the scorecard once
 
-The scorecard is the fixed list of metrics the MBR reviews every month. **Pick 6 to 10 metrics that measure the plan**, each with a definition, source, owner and off-plan threshold; the monthly targets come from the plan. Pair results like revenue with metrics the team moves directly, here orders and on-time delivery. Brambleroot, a made-up online plant shop, uses this one:
+The scorecard is the fixed list of metrics the MBR reviews every month. **Pick 6 to 10 metrics that measure the plan**, each with a definition, source, owner and off-plan threshold, with monthly targets taken from the plan. Pair results like revenue with metrics the team moves directly, here orders and on-time delivery. Brambleroot, a made-up online plant shop, uses this one:
 
 | Metric                | Definition                     | Source         | Owner      | Off plan when       |
 | --------------------- | ------------------------------ | -------------- | ---------- | ------------------- |
@@ -81,7 +81,7 @@ If your numbers live in Stripe, HubSpot or Google Analytics, you can [ask Agent-
 
 ### 3. Compare each number with plan and last month
 
-Plan shows whether the team is on track, and last month shows the direction. Put **actual, plan, gap and last month** side by side for every metric. Mark each one on plan or off plan by its threshold; for a cost metric, a negative gap is good. When your business is seasonal, add the same month last year; here's Brambleroot's October:
+Plan shows whether the team is on track, and last month shows the direction. Put **actual, plan, gap and last month** side by side for every metric. Mark each one on plan or off plan by its threshold. For a cost metric, a negative gap is good. When your business is seasonal, add the same month last year. Here's Brambleroot's October:
 
 | Metric                | Plan     | Actual   | Gap    | September | Status   |
 | --------------------- | -------- | -------- | ------ | --------- | -------- |
@@ -157,7 +157,7 @@ Every decision becomes an action with one owner and a due date. **Write the acti
 
 ### 1. Duplicate last month's deck
 
-Open last month's MBR deck. Click the **Agent-Native** mark at the top left, then **File** and **Duplicate deck**. The copy opens private to you as "Copy of" plus the deck's name; rename it for this month.
+Open last month's MBR deck. Click the **Agent-Native** mark at the top left, then **File** and **Duplicate deck**. The copy opens private to you as "Copy of" plus the deck's name, so rename it for this month.
 
 For a first MBR, choose **Import file…** in the same menu to [bring in last month's PowerPoint deck](https://www.agent-native.com/docs/template-slides-features/) with its speaker notes. You can also describe a new deck on the Slides home screen.
 
@@ -217,4 +217,4 @@ A [weekly business review](https://www.agent-native.com/articles/weekly-business
 
 ### Who should attend an MBR?
 
-An MBR's attendees are the team's leader, the owner of each scorecard metric, and a finance partner who knows the plan. Keep the group to people who own a number or a decision; others can read the deck and the action list instead of attending.
+An MBR's attendees are the team's leader, the owner of each scorecard metric, and a finance partner who knows the plan. Keep the group to people who own a number or a decision. Others can read the deck and the action list instead of attending.

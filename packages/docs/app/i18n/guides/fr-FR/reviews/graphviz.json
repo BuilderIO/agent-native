@@ -149,8 +149,8 @@
       "t": "Nous avons exécuté l'éditeur web de Graphviz Online (ecaf161a) localement dans Chrome 159 sur un Mac. Son code envoie le texte saisi au parseur DOT. Nous avons saisi le texte intégral de deux fichiers .graffle publics. Les deux ont donné une erreur de syntaxe sur la première ligne. Un diagramme DOT a fonctionné avant et après chaque essai. Dans cette même copie navigateur hors ligne, recharger pendant l'affichage d'une erreur de syntaxe a effacé les modifications non enregistrées sans avertissement ; nous n'avons testé ni d'autres navigateurs ni l'édition Mac Agent-Native."
     },
     "rev:graphviz:method[3][0]": {
-      "h": "338752ee6ef5",
-      "t": "Nous avons comparé huit dispositions avec les mêmes 18 lieux et 51 itinéraires. Patchwork a affiché les 18 lieux, mais aucun itinéraire. Les sept autres ont affiché tous les itinéraires."
+      "h": "60e8a29d672b",
+      "t": "Nous avons comparé huit dispositions avec les mêmes 18 lieux et 51 itinéraires. Patchwork a affiché les 18 lieux, mais aucun itinéraire. Les sept autres ont affiché tous les itinéraires. Par ailleurs, OmniGraffle 7.26.1 a importé notre fichier DOT avec ses libellés."
     },
     "rev:graphviz:compat.heading": {
       "h": "75fa7d4c15cf",
@@ -193,8 +193,8 @@
       "t": "Notre fichier DOT a été importé"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "9f6282664aa9",
-      "t": "OmniGraffle n’annonce qu’une prise en charge partielle du langage DOT. OmniGraffle 7.26.1 a importé notre fichier DOT avec ses libellés."
+      "h": "c9ee280578b5",
+      "t": "OmniGraffle n’annonce qu’une prise en charge partielle du langage DOT, même s’il a importé notre fichier DOT avec ses libellés."
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -229,8 +229,8 @@
       "t": "Vous pouvez changer de disposition depuis le menu Engine sans modifier la liste DOT."
     },
     "rev:graphviz:story:arrange.b[3].t[0]": {
-      "h": "5882e73761d2",
-      "t": "**Patchwork a conservé les 18 villes mais a fait tomber les 51 routes.** Les sept autres mises en page que nous avons essayées montraient chaque connexion."
+      "h": "f79d0f62e31e",
+      "t": "**Évitez la disposition Patchwork si vous devez voir les connexions.** Elle a placé les formes mais supprimé toutes les flèches, tandis que les sept autres dispositions les ont conservées."
     },
     "rev:graphviz:story:arrange.credit[0]": {
       "h": "949b2bad4e06",

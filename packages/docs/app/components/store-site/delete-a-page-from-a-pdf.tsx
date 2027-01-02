@@ -17,7 +17,8 @@ export default function DeletePdfPage() {
   return (
     <>
       <TaskHero app="pdfcraft" title={t("store.howto.deletePage.title")}>
-        <PdfIntro text={t("store.howto.deletePage.description")} />
+        <Instruction text={t("store.howto.deletePage.preview")} />
+        <PdfIntro text={t("store.howto.pdfcraft")} />
         <a
           className="underline"
           href={media + "/sample5-original.pdf"}
@@ -67,6 +68,10 @@ export default function DeletePdfPage() {
       </TaskStep>
       <FurtherReading
         links={[
+          [
+            t("store.howto.deletePage.previewLink"),
+            "https://support.apple.com/guide/preview/add-delete-or-move-pdf-pages-prvw11793/mac",
+          ],
           [t("store.howto.combine"), "/apps/guides/combine-pdfs/"],
           [t("store.howto.review"), "/apps/reviews/pdfcraft/"],
         ]}

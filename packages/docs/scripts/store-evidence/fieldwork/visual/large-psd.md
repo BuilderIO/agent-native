@@ -121,3 +121,13 @@ Quit between runs and verify that the editor process has exited. Exclude first-t
 | Compositor | 1,292.458, 1,048.071, 1,193.090  |              1,193.090 |
 
 PhotoCraft went first in pairs one and three. Photoshop went first in pair two. Compositor ran last with a private home. Page and swap counters were stable. Each Photoshop launch included the time to recognize and dismiss a low scratch space warning. Photoshop used its installed profile and PhotoCraft used a private one. These results describe this Mac under those conditions. They cannot establish a typical cold start.
+
+## PhotoCraft and Tiles79.psd, December 30–31, 2026
+
+These are opening checks, not timings, and they give no grade. All ran on one Mac with an M4 chip, 16 GB of memory and macOS 26.6.2.
+
+| Edition                                                                             | Opens checked | Picture checked                                                                                  |
+| ----------------------------------------------------------------------------------- | ------------: | ------------------------------------------------------------------------------------------------ |
+| Store install in Agent-Native Desktop 0.2.2685 (0.24.6 with our large-file changes) |        6 of 6 | All six: we exported a full-size PNG, and no pixel value differed from the reference picture     |
+| PhotoCraft 0.25.0 web release in Chrome                                             |        4 of 4 | One by full-size PNG export with no differing value, three by looking at both layers on screen   |
+| PhotoCraft 0.24.6 web release in Chrome                                             |        0 of 1 | Refused: it estimated 2,835,595,296 bytes of pixel memory against a limit of 2,147,483,648 bytes |

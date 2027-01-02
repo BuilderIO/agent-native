@@ -21,12 +21,12 @@
       "t": "Premiere Pro에서 익숙했던 점은 무엇인가요?"
     },
     "rev:filmcraft:body": {
-      "h": "fae4c1c77a83",
-      "t": "**기본적인 컷팅 습관은 그대로 이어집니다.** 원본 클립과 편집본이 Premiere처럼 타임라인 위에 나란히 있고, Q와 W처럼 다듬기에 사용하는 키도 같습니다. 클립의 효과 설정은 여기에 표시된 것처럼 원본 옆 탭에서 열립니다.\n\n**촬영본을 찾는 데 오래 기다리지 않습니다.** Mac 앱에서는 HD 편집을 오가는 동안 그림이 나타날 때까지 거의 기다리지 않지만, ProRes로 내보내는 속도는 매우 느렸습니다. 여기서 설치하는 버전은 시간을 측정하지 않았습니다."
+      "h": "b34e732188c1",
+      "t": "**기본적인 컷팅 습관은 그대로 이어집니다.** 원본 클립과 편집본이 Premiere처럼 타임라인 위에 나란히 있고, Q와 W처럼 다듬기에 사용하는 키도 같습니다. 클립의 효과 설정은 여기에 표시된 것처럼 원본 옆 탭에서 열립니다.\n\n**Mac용 FilmCraft에서는 HD 편집본의 다른 지점으로 거의 지연 없이 이동할 수 있습니다.** 여기서 설치되는 것은 웹 버전입니다. Mac에서는 ProRes 내보내기 시간을 넉넉히 잡으세요."
     },
     "rev:filmcraft:result": {
-      "h": "5a2dac7514df",
-      "t": "**4K 내보내기는 파일을 남기지 않고 실패할 수 있습니다.** FilmCraft는 4K 클립으로 작업하던 중 두 번 멈췄으며, 한 번은 내보내기 끝부분이었지만 같은 설정의 다른 내보내기는 성공했습니다."
+      "h": "bcdf11a9ad6d",
+      "t": "**보내기 전에 완성된 파일을 확인하세요.** 4K 내보내기가 마지막 단계에서 실패할 수 있습니다."
     },
     "rev:filmcraft:snag": {
       "h": "186c6e1fd5f8",
@@ -61,12 +61,12 @@
       "t": "**캡션을 계속 편집할 수 있습니다.** SRT 파일을 가져와 문구를 수정한 다음 별도 파일로 다시 저장할 수 있습니다."
     },
     "rev:filmcraft:v.good[2]": {
-      "h": "be7d4eca60c6",
-      "t": "**들으면서 볼륨 변화를 기록하세요.** FilmCraft for Mac에서는 Write 모드가 페이더 움직임을 저장하고 프로젝트를 다시 열 때 재생했습니다."
+      "h": "4365af553c16",
+      "t": "**들으면서 볼륨 변화를 기록하세요.** Mac용 FilmCraft에서 Write 모드로 재생하며 트랙 페이더를 움직이세요. 믹스가 프로젝트에 저장됩니다."
     },
     "rev:filmcraft:v.bad[0]": {
-      "h": "970ca2c3b935",
-      "t": "**Premiere에서 편집을 옮기면 처음부터 다시 만들어야 할 수 있습니다.** FilmCraft는 Premiere 프로젝트를 열 수 없으며, Premiere에서 내보낸 모든 타임라인은 클립과의 연결을 잃었습니다."
+      "h": "74f1b7a71e1a",
+      "t": "**모든 샷을 일일이 다시 넣어야 할 수 있습니다.** Premiere에서 가져온 모든 타임라인에 컷 위치는 남았지만 원본 영상과의 연결은 끊겼습니다."
     },
     "rev:filmcraft:v.bad[1]": {
       "h": "6b79ae194600",
@@ -173,8 +173,8 @@
       "t": "Premiere Pro 프로젝트를 가져올 수 있나요?"
     },
     "rev:filmcraft:compat.body": {
-      "h": "87956f3c80e9",
-      "t": "**교체 샷이 잘못된 위치에서 시작할 수 있습니다.** FilmCraft의 From Bin 명령은 저희 컷이 아닌 클립 시작 부분에서 하나를 시작했습니다. 위치를 설정하자 Match Frame은 네 개 모두 정확히 맞췄습니다.\n\n**FilmCraft 자체 내보내기는 작업을 잃을 수 있습니다.** Final Cut Pro 7 XML이나 AAF로 편집을 저장하고 다시 열었을 때 제목 하나가 사라졌습니다. AAF는 속도 변경, 줌, 색상 조정도 잃었지만 XML은 유지했습니다.\n\n**Kdenlive 편집은 제목과 색상을 잃을 수 있습니다.** 시도한 영화 하나에서는 푸티지와 음악은 넘어왔지만 제목과 색상 조정이 누락되었고 전환 세 개가 크로스페이드로 바뀌었습니다."
+      "h": "02d05d54903d",
+      "t": "**교체한 각 장면의 첫 프레임을 확인하세요.** From Bin은 클립 처음부터 시작할 수 있습니다. Match Frame으로 시작점을 설정하세요.\n\n**원본 편집본을 보관하세요.** Final Cut Pro 7 XML과 AAF에서는 제목이, AAF에서는 속도 변경, 확대 및 색상 조정까지 사라질 수 있습니다.\n\n**Kdenlive에서 옮기시나요?** 제목과 색상을 확인하고 전환이 크로스페이드로 바뀌지 않았는지 살펴보세요."
     },
     "rev:filmcraft:compat.evidence": {
       "h": "f45c18b9eaf6",
@@ -185,8 +185,8 @@
       "t": "가져오는 항목"
     },
     "rev:filmcraft:compat.table.takeaway": {
-      "h": "ef504f83b5ef",
-      "t": "**자막은 넘어오지만 편집은 넘어오지 않습니다.** Premiere에서 내보낸 타임라인 12개 중 온전히 도착한 것은 없었습니다."
+      "h": "430a0dd318ba",
+      "t": "**자막은 넘어오지만 편집은 넘어오지 않습니다.**"
     },
     "rev:filmcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -209,8 +209,8 @@
       "t": "12개 중 온전하게 열린 파일 0개"
     },
     "rev:filmcraft:compat.table.row[1].c[1]": {
-      "h": "37eccdabcb4a",
-      "t": "컷은 도착했지만, Premiere에서 내보낸 타임라인 12개 모두 **모든 샷이 누락되어 있었습니다**."
+      "h": "12f7699fceb7",
+      "t": "**모든 샷이 사라졌습니다.** Locate로도 클립을 다시 연결할 수 없었습니다."
     },
     "rev:filmcraft:compat.table.row[2].c[0]": {
       "h": "2b4c8c6d38db",
@@ -225,8 +225,8 @@
       "t": "Premiere Pro에서 편집하던 프로젝트를 이어서 작업할 수 있나요?"
     },
     "rev:filmcraft:story:take-over-an-edit.b[0].t[0]": {
-      "h": "5d73d4542d1e",
-      "t": "**계속 작업해야 하는 프로젝트라면 적합하지 않습니다.** FilmCraft는 Premiere 프로젝트를 열 수 없고, Premiere에서 내보낸 타임라인 중 제대로 열린 것은 하나도 없었습니다."
+      "h": "9759a86a1d6f",
+      "t": "**프로젝트를 수정하려면 Premiere를 유지하세요.** FilmCraft는 .prproj 파일을 열지 못합니다."
     },
     "rev:filmcraft:story:take-over-an-edit.b[1].t[0]": {
       "h": "7904b2d3b615",
@@ -369,8 +369,8 @@
       "t": "누군가 말하기 시작하면 음악을 낮출 수 있나요?"
     },
     "rev:filmcraft:story:audio.body": {
-      "h": "bf90856c88e5",
-      "t": "**클립의 선이 평평해 보여도 믹서는 볼륨 변화를 기억합니다.** FilmCraft 0.21.1 for Mac에서는 프로젝트를 다시 연 뒤 트랙 페이더가 Write 모드에서 기록한 변화를 재생했습니다.\n\n**오디오 플러그인은 뒤에 남습니다.** FilmCraft는 VST3나 Audio Units를 불러올 수 없으므로, 그것에 의존하는 믹스는 다시 만들어야 합니다."
+      "h": "12b4c282905e",
+      "t": "**클립의 선이 평평해 보여도 믹서는 볼륨 변화를 기억합니다.** Mac에서는 Write 모드로 트랙 음량을 기록하세요.\n\n**오디오 플러그인은 뒤에 남습니다.** FilmCraft는 VST3나 Audio Units를 불러올 수 없으므로, 그것에 의존하는 믹스는 다시 만들어야 합니다."
     },
     "rev:filmcraft:story:audio.img[0].alt": {
       "h": "876f51a69c01",
@@ -473,16 +473,16 @@
       "t": "FilmCraft는 Premiere 프로젝트 파일을 열 수 없습니다."
     },
     "rev:filmcraft:note:multicam": {
-      "h": "a7fc8b54cf85",
-      "t": "Mac용 FilmCraft 0.21.1에서 재생 도중 카메라를 두 번 전환했습니다. 두 컷 모두 내보낸 MP4에 나타났습니다. Premiere Pro에서는 카메라 전환을 시도하지 않았습니다."
+      "h": "831fc315c00c",
+      "t": "Mac용 FilmCraft에서는 재생 중 카메라를 전환하고 MP4로 내보낼 때 컷을 유지할 수 있습니다."
     },
     "rev:filmcraft:note:nest": {
       "h": "db6d4236ea97",
       "t": "두 앱 모두 한 시퀀스를 다른 시퀀스 안의 클립으로 사용할 수 있습니다. 어느 앱에서도 중첩 편집은 해 보지 않았습니다."
     },
     "rev:filmcraft:note:mixer": {
-      "h": "07f5569b68ed",
-      "t": "Mac용 FilmCraft 0.21.1에서 트랙 페이더 움직임을 기록했습니다. Premiere Pro나 FilmCraft 웹 에디션에서는 시도하지 않았습니다."
+      "h": "6dc6fa0c1159",
+      "t": "Mac용 FilmCraft에서 Write 모드로 재생하며 트랙 페이더를 움직이세요. 믹스가 프로젝트에 저장됩니다. Premiere Pro나 FilmCraft 웹 에디션에서는 시도하지 않았습니다."
     },
     "rev:filmcraft:note:loudness": {
       "h": "cc2625e82048",
@@ -645,8 +645,12 @@
       "t": "FilmCraft의 Color Grading 작업 공간에서 Dawn.mp4 산악 풍경 클립의 Basic Correction Temperature(-55.2)를 조정하는 모습과 실시간 RGB Parade 스코프."
     },
     "rev:filmcraft:v.bad[3]": {
-      "h": "ec8351968a80",
-      "t": "**4K 작업 중 멈출 수 있습니다.** FilmCraft는 4K 클립을 다루는 동안 두 번 멈췄고, 그중 한 번은 내보내기 끝부분에서 발생했습니다."
+      "h": "d55afa8edb11",
+      "t": "**4K로 내보내기 전에 저장하세요.** 웹 버전은 동영상을 저장하지 못하고 멈출 수 있습니다."
+    },
+    "rev:filmcraft:gradeNote": {
+      "h": "e43eef08c5c8",
+      "t": "두 편집기의 속도 등급은 서로 다른 테스트에서 나온 결과라 직접 비교할 수 없습니다."
     }
   }
 }

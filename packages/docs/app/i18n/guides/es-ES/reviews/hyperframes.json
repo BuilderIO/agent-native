@@ -25,8 +25,8 @@
       "t": "**Tendrá que aprender una nueva forma de trabajar, salvo que ya cree páginas web.** Hay una vista previa y una línea de tiempo, pero la página web que hay detrás es el proyecto de verdad.\n\nSi no sabe HTML, un agente de IA puede hacer los cambios.\n\n**HyperFrames es ideal para vídeos que crea una y otra vez.** El trabajo de composición sigue haciéndose en After Effects."
     },
     "rev:hyperframes:result": {
-      "h": "bcd95346ace9",
-      "t": "**Planifica la exportación desde la línea de comandos.** Así conseguimos MP4 que funcionaban.\n\nEn la versión que instalas aquí, la exportación falló en un Mac porque no encontraba ni podía descargar Chrome."
+      "h": "a00f772d2bb4",
+      "t": "**Planifica la exportación desde la línea de comandos.**\n\nEn la versión que instalas aquí, la exportación falló en un Mac porque no encontraba ni podía descargar Chrome."
     },
     "rev:hyperframes:snag": {
       "h": "aa9849435053",
@@ -141,8 +141,8 @@
       "t": "Una exportación de Bodymovin es un archivo distinto. No hemos probado esa opción."
     },
     "rev:hyperframes:compat.table.row[2].c[0]": {
-      "h": "93cae3201cfe",
-      "t": "Funciona; falló la exportación desde el editor"
+      "h": "1099857558ed",
+      "t": "MP4 por línea de comandos"
     },
     "rev:hyperframes:compat.table.row[2].c[1]": {
       "h": "f8c9e50dfe22",
@@ -397,8 +397,8 @@
       "t": "GitHub, 2026, en Linux"
     },
     "rev:hyperframes:perf": {
-      "h": "8d60d9824d63",
-      "t": "**After Effects y HyperFrames empataron al renderizar.** La versión web de EffectCraft tardó unas once veces más en renderizar el mismo vídeo, pero abrió el proyecto más rápido. After Effects y EffectCraft guardaron un fotograma antes que HyperFrames."
+      "h": "ca83ad77d984",
+      "t": "**En nuestra prueba del 30 de diciembre, una compilación anterior de la edición web de EffectCraft tardó unas diez veces más que After Effects o HyperFrames en renderizar el mismo clip.** **Tras un arranque en frío fue la primera en terminar de abrir el proyecto, pero HyperFrames mostró antes su vista previa principal.** After Effects y EffectCraft exportaron fotogramas fijos más rápido que HyperFrames. **Los resultados y la nota de EffectCraft solo valen para esa compilación.**"
     },
     "rev:hyperframes:story:without-code.clip.alt": {
       "h": "1384cf00c551",
@@ -407,6 +407,10 @@
     "rev:hyperframes:intro": {
       "h": "819ddc83171b",
       "t": "HyperFrames convierte una página web en un vídeo que puedes actualizar con nuevas palabras o cifras. **Puede que necesites la línea de comandos para exportarlo.**"
+    },
+    "orig:after-effects:perf.scope": {
+      "h": "c8574618afe6",
+      "t": "Cinco rondas para abrir el proyecto y guardar un fotograma, cuatro para vídeo H.264 y tres para ProRes y el proyecto grande · Mac · 30 de diciembre de 2026 · EffectCraft de Desktop 0.2.2425"
     }
   }
 }

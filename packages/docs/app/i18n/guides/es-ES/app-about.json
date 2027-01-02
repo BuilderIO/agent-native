@@ -1713,20 +1713,20 @@
       "t": "Añade subtítulos"
     },
     "app:anarlog:overview": {
-      "h": "2a38be3d3018",
-      "t": "Toma notas junto a la transcripción de una reunión en un Mac con chip de Apple y macOS 26 o posterior."
+      "h": "5ff160fc82c5",
+      "t": "Graba sin cuenta en un Mac con chip de Apple y macOS 26 o posterior. Al pulsar Obtener se instala Anarlog 2.0.23.\n\nPara terminar la configuración, permite el acceso al micrófono para captar tu voz, al audio del sistema para oír a los demás y a Accesibilidad para leer los controles de la reunión y el chat visible. Si la configuración no avanza, cierra Anarlog y vuelve a abrirlo.\n\nEn nuestro Mac, Apple Speech requería una descarga. No pudimos verificar la transcripción.\n\nLa versión 2.0.23 de la tienda bloquea las conexiones a servidores de modelos locales como Ollama y LM Studio. No conseguimos generar un resumen local. La aplicación del desarrollador ofrece Pro o tu propia clave de API para los resúmenes. Dictar en otras aplicaciones requiere Pro."
     },
     "app:anarlog:features.0": {
       "h": "f775ebad5697",
       "t": "Escribe notas mientras grabas"
     },
     "app:anarlog:features.1": {
-      "h": "bc649e1cf2b3",
-      "t": "Lee la transcripción"
+      "h": "10da5852e506",
+      "t": "Volver a abrir una grabación guardada"
     },
     "app:anarlog:features.2": {
-      "h": "2b49de5edeff",
-      "t": "Resume una reunión"
+      "h": "d11c0d31900a",
+      "t": "Importar una transcripción"
     }
   }
 }

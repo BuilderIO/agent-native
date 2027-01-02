@@ -245,8 +245,8 @@
       "t": "So plant OpenCode Aufgaben"
     },
     "alt:claude-code:app:codex-cli.intro": {
-      "h": "e618d9e2c7e7",
-      "t": "Codex CLI ist OpenAIs quelloffener Programmieragent fürs Terminal. Er zeichnet sich durch einen Modus mit lokalem Modell aus, für den kein Konto nötig ist, sowie durch Cloud-Sitzungen, die weiterlaufen, wenn Ihr Computer ausgeschaltet ist."
+      "h": "12c7ed858f3b",
+      "t": "Codex CLI ist OpenAIs quelloffener Programmieragent fürs Terminal, der sich durch **einen Modus für lokale Modelle ohne Konto** und Cloud-Sitzungen auszeichnet, die weiterlaufen, während Ihr Computer ausgeschaltet ist."
     },
     "alt:claude-code:app:codex-cli.slides[0].alt": {
       "h": "0dec93bd1c22",
@@ -285,8 +285,8 @@
       "t": "**Es gibt kein Rückgängig für Dateiänderungen.** Zweimaliges Drücken von Esc geht im Chat zurück, stellt die Dateien aber nicht wieder her. Bewahre deine Arbeit in Git auf und prüfe jede Änderung."
     },
     "alt:claude-code:app:codex-cli.rev.bad[1]": {
-      "h": "5f1e0ee0001c",
-      "t": "**Selbst hinzugefügte Anbieter müssen sich im eigenen Format von OpenAI verbinden.** Codex unterstützt OpenAI, Amazon Bedrock, Google Cloud Vertex AI sowie Ollama und LM Studio lokal. Ein Anbieter, den Sie selbst hinzufügen, muss sich auf diese Weise verbinden. Das ältere Chat-Format funktioniert nicht mehr."
+      "h": "77eef4851f3c",
+      "t": "**Selbst hinzugefügte Anbieter müssen sich im eigenen Format von OpenAI verbinden.** Codex unterstützt standardmäßig OpenAI, Amazon Bedrock, Google Cloud Vertex AI sowie lokales Ollama oder LM Studio. Jeder Anbieter, den Sie selbst hinzufügen, muss sich auf diese Weise verbinden, weil das ältere Chat-Format nicht mehr funktioniert."
     },
     "alt:claude-code:app:codex-cli.rev.bad[2]": {
       "h": "c5876030b742",
@@ -337,8 +337,8 @@
       "t": "**Übernehmen Sie Anweisungen nach Möglichkeit in AGENTS.md,** und nutzen Sie Git zum Rückgängigmachen."
     },
     "alt:claude-code:compat.table.caption": {
-      "h": "f4b37b2328bc",
-      "t": "Wir haben Paketbeschreibungen in T3 Code von Hand bearbeitet. OpenCode und Codex CLI fügten mit geskripteten Antworten eine Leerzeile hinzu. Alle zehn Projekte behielten jede Änderung bei, aber nur die Agenten erledigten dieselbe Aufgabe."
+      "h": "ce01243ae9e7",
+      "t": "Änderungen blieben bei allen dreien erhalten. Vergleichen Sie T3 Code hier nicht mit den anderen beiden, weil seine Änderungen von Hand vorgenommen wurden."
     },
     "alt:claude-code:compat.table.col[0]": {
       "h": "cd20ee42e310",
@@ -376,10 +376,6 @@
       "h": "1d1677e183cd",
       "t": "Neue Threads in Claude Code nutzten unsere Claude-Skills und MCP-Tools ohne Import. Um ein Tool auch mit Codex zu teilen, füge es unter Settings → Tools hinzu."
     },
-    "alt:claude-code:cred[0].text": {
-      "h": "033f7d52de60",
-      "t": "Codex-CLI-Bilder: Frühere Versuche schlugen fehl, und einer beschädigte den Code."
-    },
     "orig:claude-code:win.alt": {
       "h": "e6196fdb30bd",
       "t": "Claude Code wartet im Projekt recipe-box auf eine Eingabe"
@@ -406,7 +402,7 @@
     },
     "orig:claude-code:perf.summary": {
       "h": "c02c0a43d8b9",
-      "t": "Claude Code und Codex CLI fühlten sich beim Lesen und Bearbeiten vieler Dateien gleich an und waren dort beide schneller als OpenCode. Suchen lagen bei allen drei nahe beieinander. Skriptierte Antworten lassen die Denkzeit eines echten Modells aus.\n\nMit skriptgesteuerten Antworten brauchte Claude Code in T3 Code etwa halb so lange wie im Terminal, um Dateigruppen zu lesen oder zu bearbeiten. Beim Suchen lagen beide nah beieinander, mit einem leichten Vorsprung für das Terminal."
+      "t": "Claude Code und Codex CLI fühlten sich beim Lesen und Bearbeiten vieler Dateien gleichauf an und waren dort beide schneller als OpenCode. Beim Suchen lagen alle drei nah beieinander. Skriptgesteuerte Antworten lassen die Denkzeit eines echten Modells aus.\n\nMit skriptgesteuerten Antworten brauchte Claude Code in T3 Code etwa halb so lange wie im Terminal, um Dateigruppen zu lesen oder zu bearbeiten. Beim Suchen lagen beide nah beieinander, mit einem leichten Vorsprung für das Terminal."
     },
     "orig:claude-code:perf.scope": {
       "h": "5894715ae997",
@@ -501,8 +497,8 @@
       "t": "**Wechsle zu OpenCode**, wenn du verschiedene Modellanbieter nutzen oder ein Modell lokal ausführen möchtest, einschließlich eines kostenlosen Modells in einem öffentlichen Projekt.\n\n**Wechsle zu Codex CLI**, wenn du Modelle von OpenAI im Terminal, ein Modell auf deinem eigenen Computer über Ollama oder LM Studio oder eine Sitzung in Codex Cloud möchtest. Die CLI ist kostenlos. OpenAI-Modelle nutzen dein berechtigtes ChatGPT-Kontingent oder einen separat abgerechneten API-Schlüssel. Ein lokales Modell braucht keines von beidem. **Codex CLI hat keine Rückgängig-Funktion für Dateibearbeitungen, daher ist Git dein Weg zurück.**\n\n**Probiere T3 Code aus**, wenn du Änderungen von Claude Code und Codex gemeinsam prüfen möchtest. Du nutzt weiterhin für jeden Agenten das jeweilige eigene Konto.\n\n**Bleibe bei Claude Code**, wenn du auf deine Claude-Einstellungen und Hooks angewiesen bist oder möchtest, dass Anthropic geplante Aufgaben ausführt, während dein Laptop zugeklappt ist."
     },
     "cmp:claude-code:method": {
-      "h": "57bd1dd71d3b",
-      "t": "Wir haben Codex CLI 0.180.0, Claude Code 2.1.355 und OpenCode 2.6.7 im Dezember 2026 geprüft. Für Funktionen haben wir die Dokumentation und den öffentlichen Code der Entwickler verwendet, für die Kosten deren Preislisten. Die Bewertungen geben nicht an, welche App besseren Code schreibt.\n\nWir haben drei skriptgesteuerte Aufträge im Terminal gemessen, ohne dass in einer der drei Apps ein KI-Modell lief.\n\nFür jede vollständig unterstützte Funktion gibt es einen Punkt, für teilweise Unterstützung einen halben Punkt. OpenCode erhält für geplante Aufgaben bei ausgeschaltetem Computer einen halben Punkt, weil dafür ein weiterer Rechner eingeschaltet bleiben muss. Codex CLI erhält für dieselbe Zeile ebenfalls einen halben Punkt, weil es zwar Cloud-Sitzungen gibt, die CLI aber keinen Befehl für geplante Aufgaben hat.\n\nNutzer-Feedback: Die Quellen zu jeder App sind bei den jeweiligen Berichten aufgeführt. Ein positiver Bericht zählt einen Punkt, ein gemischter einen halben Punkt.\n\nDie Screenshots von Claude Code und OpenCode stammen von den Entwicklern und zeigen unterschiedliche Projekte. Einige zeigen ältere Modelle. Beide Bilder von Codex CLI haben wir am 24. Dezember 2026 mit Version 0.180.0 und dem Modell qwen3:8b auf demselben Mac aufgenommen, ohne uns anzumelden. Eine Datei im Projekt erklärte dem Modell, wie es den jeweiligen Auftrag ausführen sollte. Frühere Versuche mit dem Test schlugen fehl. In einem Fall änderte das Modell den Code des Shops und behauptete trotzdem, alle Tests seien bestanden.\n\nAnthropic entwickelt Claude Code und das Claude-Modell, das den Entwurf dieses Leitfadens erstellt hat. OpenAIs GPT hat den Text bearbeitet. Googles Gemini und Metas Muse haben beim Sortieren von Nutzerberichten geholfen. OpenAI, Google und Meta entwickeln auch Programmierwerkzeuge."
+      "h": "fbb22710be56",
+      "t": "Wir haben Codex CLI 0.180.0, Claude Code 2.1.355 und OpenCode 2.6.7 im Dezember 2026 geprüft. Für Funktionen haben wir die Dokumentation und den öffentlichen Code der Entwickler verwendet, für die Kosten deren Preislisten. Die Bewertungen messen nicht, welche App besseren Code schreibt.\n\nWir haben drei skriptgesteuerte Aufträge im Terminal gemessen, ohne dass in einer der drei Apps ein KI-Modell lief. Bei der Prüfung zur Projektbearbeitung über 10 Projekte hinweg haben wir Paketbeschreibungen in T3 Code von Hand bearbeitet, während OpenCode und Codex CLI mit skriptgesteuerten Antworten eine Leerzeile hinzufügten.\n\nFür jede vollständig unterstützte Funktion gibt es einen Punkt, für teilweise Unterstützung einen halben Punkt. OpenCode erhält für geplante Aufgaben bei ausgeschaltetem Computer einen halben Punkt, weil dafür ein weiterer Rechner eingeschaltet bleiben muss. Codex CLI erhält für dieselbe Zeile ebenfalls einen halben Punkt, weil es zwar Cloud-Sitzungen gibt, die CLI aber keinen Befehl für geplante Aufgaben hat.\n\nNutzer-Feedback: Die Quellen zu jeder App sind bei den jeweiligen Berichten aufgeführt. Ein positiver Bericht zählt einen Punkt, ein gemischter einen halben Punkt.\n\nDie Screenshots von Claude Code und OpenCode stammen von den Entwicklern und zeigen unterschiedliche Projekte. Einige zeigen ältere Modelle. Beide Bilder von Codex CLI haben wir am 24. Dezember 2026 mit Version 0.180.0 und dem Modell qwen3:8b auf demselben Mac aufgenommen, ohne uns anzumelden. Eine Datei im Projekt erklärte dem Modell, wie es den jeweiligen Auftrag ausführen sollte. Frühere Versuche mit dem Test schlugen fehl. In einem Fall änderte das Modell den Code des Shops und behauptete trotzdem, alle Tests seien bestanden.\n\nAnthropic entwickelt Claude Code und das Claude-Modell, das den Entwurf dieses Leitfadens erstellt hat. OpenAIs GPT hat den Text bearbeitet. Googles Gemini und Metas Muse haben beim Sortieren von Nutzerberichten geholfen. OpenAI, Google und Meta entwickeln auch Programmierwerkzeuge."
     },
     "cmp:claude-code:row:project-instructions.note": {
       "h": "f21dd8818d8b",
@@ -513,8 +509,8 @@
       "t": "Die Regeln funktionieren unterschiedlich. In OpenCode gilt die zuletzt passende Regel. Codex CLI kombiniert eine Genehmigungseinstellung mit einer Sandbox-Einstellung für Befehle, zum Beispiel schreibgeschützt oder auf diesen Projektordner beschränkt."
     },
     "cmp:claude-code:row:undo.note": {
-      "h": "ea889e538c22",
-      "t": "Claude Code kann Dateien nicht rückgängig machen, die nur durch einen Shell-Befehl geändert wurden, und die meisten Änderungen von Helferagenten ebenfalls nicht. OpenCode setzt ein Git-Projekt voraus und überspringt ignorierte Dateien sowie neue Dateien über 2 MB. Codex CLI hat keinen Befehl, um Dateiänderungen rückgängig zu machen. Wenn Sie zweimal Esc drücken, gehen Sie im Chat einen Schritt zurück, aber die Dateien werden nicht wiederhergestellt. Bei Dateiänderungen hilft Git."
+      "h": "47939cfe13dc",
+      "t": "Claude Code kann eine Datei nicht rückgängig machen, die nur durch einen Shell-Befehl geändert wurde, und die meisten Änderungen von Helferagenten ebenfalls nicht. OpenCode setzt ein Git-Projekt voraus und überspringt ignorierte Dateien sowie neue Dateien über 2 MB. Codex CLI hat keinen Befehl, um Dateiänderungen rückgängig zu machen. Wenn Sie zweimal Esc drücken, gehen Sie im Chat einen Schritt zurück, aber die Dateien werden nicht wiederhergestellt, daher führt bei Dateiänderungen Git zurück."
     },
     "cmp:claude-code:row:model-choice.note": {
       "h": "bf2c454e0981",
@@ -622,7 +618,7 @@
     },
     "cmp:claude-code:trial.summary": {
       "h": "dd34aa124748",
-      "t": "**Claude Code und Codex CLI fühlten sich beim Lesen und Bearbeiten vieler Dateien gleich an und waren dort beide schneller als OpenCode.** Suchen lagen bei allen drei nahe beieinander. Skriptierte Antworten lassen die Denkzeit eines echten Modells aus.\n\nMit skriptgesteuerten Antworten brauchte Claude Code in T3 Code etwa halb so lange wie im Terminal, um Dateigruppen zu lesen oder zu bearbeiten. Beim Suchen lagen beide nah beieinander, mit einem leichten Vorsprung für das Terminal."
+      "t": "**Claude Code und Codex CLI fühlten sich beim Lesen und Bearbeiten vieler Dateien gleichauf an und waren dort beide schneller als OpenCode.** Beim Suchen lagen alle drei nah beieinander. Skriptgesteuerte Antworten lassen die Denkzeit eines echten Modells aus.\n\nMit skriptgesteuerten Antworten brauchte Claude Code in T3 Code etwa halb so lange wie im Terminal, um Dateigruppen zu lesen oder zu bearbeiten. Beim Suchen lagen beide nah beieinander, mit einem leichten Vorsprung für das Terminal."
     },
     "cmp:claude-code:trial.method": {
       "h": "d2793d2a8ac4",
@@ -645,8 +641,8 @@
       "t": "Kann ich meinen Claude-Tarif in OpenCode nutzen?"
     },
     "cmp:claude-code:qa[1][1]": {
-      "h": "defd24281f83",
-      "t": "**Ja.** Laut OpenCode müssen Sie zuerst Claude Code installieren und sich anmelden. Im Claude Agent-Modus läuft Claude Code auf Ihrem Computer, aber Ihre Claude-Code-Einstellungen, CLAUDE.md, Hooks, Skills, MCP-Server und der Speicher werden übersprungen."
+      "h": "3a985b5f4681",
+      "t": "**Ja.** Laut OpenCode müssen Sie zuerst Claude Code installieren und sich anmelden. Laut der Claude-Agent-Dokumentation übergibt Claude Agent die Datei AGENTS.md sowie Skills, Tools und Berechtigungen von OpenCode, während die eigenen Einstellungen von Claude Code, CLAUDE.md, Hooks, Skills, MCP-Server und der Speicher nicht geladen werden."
     },
     "cmp:claude-code:qa[1][2]": {
       "h": "18bdf2bf097a",
@@ -657,8 +653,8 @@
       "t": "Muss ich meine CLAUDE.md umschreiben?"
     },
     "cmp:claude-code:qa[2][1]": {
-      "h": "35c71303cb0a",
-      "t": "**Normalerweise können Sie sie behalten.** Laut OpenCode hat AGENTS.md Vorrang, wenn sich beide Dateien im selben Ordner befinden. Im Claude Agent-Modus werden Ihre Claude-Code-Anweisungen übersprungen."
+      "h": "2c6d130fa87f",
+      "t": "**Nicht in regulären OpenCode-Sitzungen.** Laut der OpenCode-Dokumentation zu Anweisungen greift es auf CLAUDE.md zurück, wenn keine AGENTS.md vorhanden ist. Der Claude-Agent-Modus ignoriert CLAUDE.md, behalten Sie daher eine AGENTS.md-Datei bei, wenn Sie Claude Agent nutzen."
     },
     "cmp:claude-code:qa[2][2]": {
       "h": "4297a56f5ed5",
@@ -717,8 +713,8 @@
       "t": "Können Sie Ihre Projekteinstellungen beibehalten?"
     },
     "cmp:claude-code:qa[7][1]": {
-      "h": "ad9f8f28bf4b",
-      "t": "**OpenCode findet Skills normalerweise in deinem .claude-Ordner.** **Berechtigungen sind getrennt.** OpenCode sagt, die letzte passende Regel gewinnt. Wenn du dich über Claude Agent verbindest, musst du auch die Einstellungen und Skills berücksichtigen, die dieser Modus überspringt."
+      "h": "135cce5ac23e",
+      "t": "**Die Skills-Dokumentation von OpenCode führt globale und projektbezogene Ordner .claude/skills für die Erkennung auf.** **Berechtigungen sind getrennt** (laut OpenCode gewinnt die letzte passende Regel). Im Claude-Agent-Modus werden laut OpenCode-Dokumentation die eigenen Einstellungen von Claude Code, CLAUDE.md, Hooks, Skills, Speicher und MCP-Server nicht geladen."
     },
     "cmp:claude-code:qa[7][2]": {
       "h": "4cd239e79765",
@@ -729,12 +725,12 @@
       "t": "Claude Code in T3 Code und im Terminal"
     },
     "cmp:claude-code:link[1]": {
-      "h": "c0aca1aa4cae",
-      "t": "T3 Code im Test"
+      "h": "6f07826b134d",
+      "t": "OpenCode vs. Claude Code"
     },
     "cmp:claude-code:link[2]": {
-      "h": "09ffc8a855e8",
-      "t": "Codex CLI: Anmeldung und Abrechnung"
+      "h": "c0aca1aa4cae",
+      "t": "T3 Code im Test"
     },
     "gr:alternatives/claude-code:Claude Code:Compatibility.s": {
       "h": "2a89f3794867",
@@ -765,16 +761,16 @@
       "t": "für einen kostenlosen Open-Source-Terminalhelfer, der jede Änderung in Git committet, mit einem Modell deiner Wahl"
     },
     "cmp:claude-code:link[5]": {
-      "h": "ddbfd197b92c",
-      "t": "Codex CLI"
-    },
-    "cmp:claude-code:link[4]": {
       "h": "a28c62554f55",
       "t": "Claude-Code-Einrichtung"
     },
-    "cmp:claude-code:link[3]": {
+    "cmp:claude-code:link[4]": {
       "h": "ffe0ceda3bac",
       "t": "MCP-Einstellungen von T3 Code"
+    },
+    "cmp:claude-code:link[3]": {
+      "h": "09ffc8a855e8",
+      "t": "Codex CLI: Anmeldung und Abrechnung"
     },
     "orig:claude-code:ch[3].fit": {
       "h": "6a1059012a0e",
@@ -793,6 +789,10 @@
       "t": "Codex CLI liest AGENTS.md. Sie können in den Einstellungen CLAUDE.md als alternativen Dateinamen hinzufügen. Dann wird die Datei gelesen, wenn AGENTS.md fehlt. Wenn Sie zweimal Esc drücken, gehen Sie nur im Chat einen Schritt zurück. Bei Dateiänderungen hilft Git."
     },
     "cmp:claude-code:link[6]": {
+      "h": "ddbfd197b92c",
+      "t": "Codex CLI"
+    },
+    "cmp:claude-code:link[7]": {
       "h": "9ac1a92890bd",
       "t": "ChatGPT-Desktop-App für Windows"
     }

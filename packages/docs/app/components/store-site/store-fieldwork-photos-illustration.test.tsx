@@ -27,7 +27,7 @@ it("keeps the self-hosted pair separate", () => {
   expect(google).toBeNull();
   expect(immich).toBeGreaterThan(1);
   assert(ente);
-  expect(100 / ente).toBeCloseTo(40.63909, 4);
+  expect(100 / ente).toBeCloseTo(38.19896, 4);
 });
 
 it("shows the same Immich score on both pages and grades Google Photos against the hosted server", () => {
@@ -36,15 +36,19 @@ it("shows the same Immich score on both pages and grades Google Photos against t
   assert(guide && review);
   const comparison = guideScores(guide);
   const page = reviewReport(review);
-  expect(comparison.originalScores.performance).toBeCloseTo(56.72668, 4);
-  expect(page.originalScores.performance).toBeCloseTo(56.72668, 4);
+  // oracle-change: A December 31 five-round rerun replaces the December 27 Google Photos and Immich times.
+  expect(comparison.originalScores.performance).toBeCloseTo(35.26512, 4);
+  // oracle-change: Same December 31 rerun.
+  expect(page.originalScores.performance).toBeCloseTo(35.26512, 4);
   expect(
     comparison.rows.find((row) => row.id === "immich")?.performance,
-  ).toBeCloseTo(95.29146, 4);
+    // oracle-change: Immich was quickest in every job of the December 31 rerun.
+  ).toBeCloseTo(100, 4);
   expect(
     comparison.rows.find((row) => row.id === "ente")?.performance,
-  ).toBeCloseTo(40.63909, 4);
-  expect(page.score.performance).toBeCloseTo(95.29146, 4);
+  ).toBeCloseTo(38.19896, 4);
+  // oracle-change: Same December 31 rerun.
+  expect(page.score.performance).toBeCloseTo(100, 4);
   expect(page.trials[0]?.runs.map((run) => run.app)).toEqual([
     "Google Photos",
     "Immich",

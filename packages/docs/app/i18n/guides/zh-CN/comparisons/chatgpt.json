@@ -136,10 +136,6 @@
       "h": "a84c6d3eecf5",
       "t": "**Open WebUI 适合想共用一个聊天应用的家庭或小团队**，前提是有人愿意负责维护。"
     },
-    "alt:chatgpt:app:open-webui.rev.clip.alt": {
-      "h": "436d70387991",
-      "t": "隔离的 Open WebUI 0.14.3 Admin Settings Web Search 页面中，开启 Enable Web Search 会显示 Web Search Confirmation 开关、关闭的 Web Search Engine 选择器、Search Limits 和 Domain Filter List，再次关闭后隐藏，且不输入 API 密钥、不选择引擎、不运行搜索"
-    },
     "alt:chatgpt:app:open-webui.rev.good[0]": {
       "h": "9de5e4ffd368",
       "t": "**您可以听听另一种意见。**它的指南展示了两个模型如何并排回答同一个问题，方便您选择要继续完善的回答。"
@@ -157,12 +153,12 @@
       "t": "**开始聊天前，您需要先准备一个模型。**Open WebUI 介绍了如何连接本地模型或托管模型；托管模型会收到您发送的内容。"
     },
     "alt:chatgpt:app:open-webui.rev.bad[1]": {
-      "h": "1678ae9a2a3a",
-      "t": "**为了一个聊天窗口，要装的软件实在太多了。**有人下载了 12 GB 后放弃安装；另一个人发现，在这台电脑上没有模型时，它也占用了 960 MB 内存。"
+      "h": "4adca82ba163",
+      "t": "**为了一个聊天窗口，要装的软件实在太多了。**有人下载了 12 GB 后放弃安装。另一个人发现，这台电脑上没有模型时，它也占用了 960 MB 内存。"
     },
     "alt:chatgpt:app:open-webui.rev.bad[2]": {
-      "h": "500b393b16b5",
-      "t": "**有些功能需要额外设置。**网页搜索需要管理员启用；文档搜索只在完整应用中可用，通过 Get 安装的版本没有这项功能。"
+      "h": "dd82cdb70e9e",
+      "t": "**有些功能需要额外设置。**网页搜索需要管理员启用。文档搜索只在完整应用中可用，你在此处安装的版本没有这项功能。"
     },
     "alt:chatgpt:app:open-webui.rev.q[0].text": {
       "h": "331ddcf0de52",
@@ -213,8 +209,8 @@
       "t": "Open WebUI 在手机上用起来怎么样？"
     },
     "alt:chatgpt:app:open-webui.rev.qa[1].a": {
-      "h": "41806f4d5823",
-      "t": "**若要在手机上访问，请运行您自己的 Open WebUI 服务器。**Get 安装的版本仅在您的电脑上打开。您手机的浏览器需要能够访问该服务器，且语音聊天需要 HTTPS 才能获取麦克风权限。"
+      "h": "0325e0e99e7e",
+      "t": "**若要在手机上访问，请运行您自己的 Open WebUI 服务器。**您在此处安装的版本仅在您的电脑上打开。您手机的浏览器需要能够访问该服务器，且语音聊天需要 HTTPS 才能获取麦克风权限。"
     },
     "alt:chatgpt:app:open-webui.rev.qa[1].sources[0]": {
       "h": "a8812b3f68ab",
@@ -281,8 +277,8 @@
       "t": "Jan 能帮我搜网页吗？"
     },
     "alt:chatgpt:app:jan.rev.qa[1].a": {
-      "h": "f2175d3828cb",
-      "t": "**用入门模型并不可靠。** Jan 的指南称，内置网页搜索默认开启，使用无需密钥的免费服务，并配有能调用工具的模型。在一台 16 GB 的 Mac 上，入门模型是没了空间而不是给出回答；从聊天工具栏关闭搜索即可避免这一点。"
+      "h": "32ddb3eeabea",
+      "t": "**用入门模型并不可靠。**Jan 的指南称，内置网页搜索默认开启，使用无需密钥的免费服务，并配有能调用工具的模型。在一台 16 GB 的 Mac 上，入门模型因空间不足而未能给出回答。从聊天工具栏关闭搜索即可避免这一点。"
     },
     "alt:chatgpt:app:jan.rev.qa[1].sources[0]": {
       "h": "ac32132d9752",
@@ -325,8 +321,8 @@
       "t": "**很多额外功能不用付费套餐也有。** 没有 Google AI 套餐时，Google 列出了 Deep Research、图片生成、音乐生成、Canvas 和 Gmail、Calendar 这类 Connected Apps 是可用的。视频生成和定时操作没有。"
     },
     "alt:chatgpt:app:gemini.rev.bad[0]": {
-      "h": "9afa5b3ff3ac",
-      "t": "**免费额度可能不通知就变。** 在达到每周额度之前，你的额度每 5 小时刷新一次，长聊天和更大的请求会更快用完。2026 年 12 月 26 日核查。"
+      "h": "e025cf8a70cd",
+      "t": "**免费额度可能不通知就变。**在达到每周额度之前，你的额度每 5 小时刷新一次，长聊天和更大的请求会更快用完。"
     },
     "alt:chatgpt:app:gemini.rev.bad[1]": {
       "h": "96d2f85dd5b9",
@@ -441,8 +437,8 @@
       "t": "要将 ChatGPT 对话导入 Gemini，您需要拥有个人 Google 账号且年满 18 岁。**目前，欧洲经济区、瑞士和英国暂不支持导入**。新聊天中的附件需要单独添加。"
     },
     "alt:chatgpt:cred[0].text": {
-      "h": "108b1ede46fb",
-      "t": "Open WebUI 图片：我们对 0.14.3 版的离线测试；附着的图片是 NASA 的 Cosmic Cliffs（NASA、ESA、CSA 和 STScI）。"
+      "h": "5e3251432682",
+      "t": "Open WebUI 图片：NASA 的 Cosmic Cliffs（NASA、ESA、CSA 和 STScI）。"
     },
     "orig:chatgpt:plans": {
       "h": "91a4a5147187",
@@ -473,12 +469,12 @@
       "t": "**转到 Open WebUI**，如果你想在自己运行的服务器上得到 ChatGPT 大部分日常工具，包括语音、跨聊天记忆、定时提示词，或者给家庭或团队的聊天。\n\n**转到 Jan**，如果你想下载一个应用，在自己电脑上用模型聊天，不用搭服务器。用它自家模型的聊天留在你电脑上，但那个模型很小，所以核查它给的事实。\n\n想在浏览器里随手提问又不想登录，可以试试 **Gemini**。要附加文件或保存聊天记录，则需要 Google 账号。\n\n**留在 ChatGPT**，如果你想要一个现成可用的模型，或者你依赖做图、实时视频或手机应用。\n\n你也可以用 ChatGPT 的内置工具，同时跑 Open WebUI 或 Jan 用本地模型处理你想留在电脑上的聊天。"
     },
     "cmp:chatgpt:method": {
-      "h": "10ddba30476b",
-      "t": "我们查阅了 OpenAI、Open WebUI、Jan 和 Google 的文档，核对了功能和限制。我们对您在此处安装的 Open WebUI 版本以及稳定的 Jan 桌面应用进行了评级。我们还在一台配有 16 GB 内存的 Mac mini 上，用 Jan 0.8.8 和它自带的模型进行了测试。\n\n我们用 OpenAI Cookbook 中的菜谱数据制作了 10 条各含两条消息的对话，并按 ChatGPT 的 conversations.json 格式保存。Open WebUI 0.14.3 在 Linux 上导入了全部 10 条。我们核对了保存的标题、每条对话的两条消息、发言者以及顺序。在另一项测试中，Linux 文件选择器隐藏了 ZIP 文件。我们解压出 conversations.json 并将其导入。该文件中的两条对话在刷新页面后都能重新打开。我们没有测试附件，也没有测试将对话迁回 ChatGPT。只有十条对话的测试计入导入评分，且不影响排名。\n\n用户反馈。每款应用的来源都列在其报告旁边。正向报告得一分，混合报告得半分。\n\n图片。ChatGPT 的图片来自 OpenAI 的 App Store 页面，是其官方图片。Jan 的两张图片都是我们拍的。\n\nOpenAI 开发了 ChatGPT 和编辑了本指南的 GPT 模型。Anthropic 的 Claude 起草了本指南，另外两款竞品助手 Google 的 Gemini 和 Meta 的 Muse 帮助整理了用户报告。"
+      "h": "00206ff6fa5d",
+      "t": "我们查阅了 OpenAI、Open WebUI、Jan 和 Google 的文档，核对了功能和限制（Gemini 额度于 2026 年 12 月 26 日核查）。我们对您在此处安装的 Open WebUI 版本以及稳定的 Jan 桌面应用进行了评级。我们还在一台配有 16 GB 内存的 Mac mini 上，用 Jan 0.8.8 和它自带的模型进行了测试，期间两次尝试网页搜索均报错停止。我们在离线服务器上创建了 Open WebUI 的首个本地管理员账号。\n\n我们用 OpenAI Cookbook 中的菜谱数据制作了 10 条各含两条消息的对话，并按 ChatGPT 的 conversations.json 格式保存。Open WebUI 0.14.3 在 Linux 上导入了全部 10 条。我们核对了保存的标题、每条对话的两条消息、发言者以及顺序。在另一项测试中，Linux 文件选择器隐藏了 ZIP 文件。我们解压出 conversations.json 并将其导入。该文件中的两条对话在刷新页面后都能重新打开。我们没有测试附件，也没有测试将对话迁回 ChatGPT。只有十条对话的测试计入导入评分，且不影响排名。\n\n用户反馈。每款应用的来源都列在其报告旁边。正向报告得一分，混合报告得半分。\n\n图片。ChatGPT 的图片来自 OpenAI 的 App Store 页面，是其官方图片。Jan 的两张图片都是我们拍的。\n\nOpenAI 开发了 ChatGPT 和编辑了本指南的 GPT 模型。Anthropic 的 Claude 起草了本指南，另外两款竞品助手 Google 的 Gemini 和 Meta 的 Muse 帮助整理了用户报告。"
     },
     "cmp:chatgpt:row:web-search.note": {
-      "h": "e8807c43fc7b",
-      "t": "Open WebUI 管理员需要开启网页搜索。其中一个搜索选项无需密钥。Jan 的网页搜索默认开启，也无需密钥，但我们在一台配有 16 GB 内存的 Mac 上用 Jan 自带模型试了两次，两次都报错停止。Gemini 的深度研究默认使用 Google 搜索。"
+      "h": "49c2e26e8957",
+      "t": "Open WebUI 管理员需要开启网页搜索。其中一个搜索选项无需密钥。Jan 的网页搜索默认开启，也无需密钥，但它的入门模型在 16 GB Mac 上会耗尽空间，因此如果回复失败请关闭搜索。Gemini 的深度研究默认使用 Google 搜索。"
     },
     "cmp:chatgpt:row:ask-about-picture.note": {
       "h": "64e1155bcdca",
@@ -497,8 +493,8 @@
       "t": "在 ChatGPT 中，通话时实时视频需要 Plus。Open WebUI 可以将摄像头画面作为静态图片分享，但需要搭配能识别图片的模型。Jan 稳定版桌面应用没有语音输入或聊天朗读功能。有人提交了功能请求，希望 Jan 开发团队添加语音输入。Gemini Live 可以在手机上进行双向对话。"
     },
     "cmp:chatgpt:row:phone.note": {
-      "h": "8556eae19420",
-      "t": "Get 安装的 Open WebUI 仅在您的电脑上运行。如果手机能连接到独立的 Open WebUI 服务器，手机浏览器就可以连接该服务器。Jan Web 与 Jan 的桌面应用是分开的。ChatGPT 和 Gemini 提供移动端应用。"
+      "h": "62384083cbc9",
+      "t": "您在此处安装的 Open WebUI 版本仅在您的电脑上运行。如果手机能连接到独立的 Open WebUI 服务器，手机浏览器就可以连接该服务器。Jan Web 与 Jan 的桌面应用是分开的。ChatGPT 和 Gemini 提供移动端应用。"
     },
     "cmp:chatgpt:row:group-chats.note": {
       "h": "191124049afa",
@@ -609,8 +605,8 @@
       "t": "在家里运行 Open WebUI 需要账号吗？"
     },
     "cmp:chatgpt:qa[0][1]": {
-      "h": "a4a91f215789",
-      "t": "在默认设置下，第一位用户会创建一个本地管理员账号。我们在一台离线服务器上完成了这一步。"
+      "h": "a2fdbf8ce9c8",
+      "t": "在默认设置下，第一位用户会创建一个本地管理员账号，离线时也能使用。"
     },
     "cmp:chatgpt:qa[0][2]": {
       "h": "9b54a5bcb8cb",
@@ -729,16 +725,12 @@
       "t": "**Jan 粘贴长草稿最快**，而 Gemini 替换草稿明显最慢。四款应用打开时的感受差不多。"
     },
     "cmp:chatgpt:trial.method": {
-      "h": "525a740baba6",
-      "t": "我们在同一次测试中，用一台配备 16 GB 内存、运行 macOS 26.6.2 的 M4 Mac 测试了 ChatGPT、Open WebUI 0.14.3、Jan 0.8.8 和 Gemini。三款网页应用在 Chrome 159 中运行。ChatGPT 和 Gemini 未登录，通过互联网加载。Open WebUI 的本地服务器已在运行，登录功能关闭。Jan 以桌面应用运行。所有应用都没有已保存的对话，我们也没有向 AI 发送任何内容。我们按下真实按键并录制屏幕，当我们输入的下一个字母出现时停止计时。打开测试从应用完全关闭时开始，网页应用的时间包括启动 Chrome。我们粘贴了一份 28,900 个字符、14,402 行的日志，用修订后的日志替换它，然后清空输入框。每次编辑后我们都检查了整份草稿。每轮首先测试的应用都不同。部分时间的波动超过 15%，因此我们进行了七轮，保留全部结果并取中间值。ChatGPT 打开用时 0.77 至 1.12 秒。Gemini 替换草稿有三轮约 8.2 秒，一轮 9.2 秒，另外三轮 11.5 至 11.9 秒。Jan 和 Gemini 清空输入框约 0.2 秒，相差约 0.03 秒。我们不清楚时间为何不同。这些任务不包括重新打开已保存的对话，也不包括等待 AI 回复。在 12 月 27 日的另一项测试中，打开一段已保存的 600 条消息对话，Jan 用时约 2.6 秒，Open WebUI 约 0.09 秒。该测试不计入这些评级。"
+      "h": "35c35aa8848b",
+      "t": "我们在同一次测试中，用一台配备 16 GB 内存、运行 macOS 26.6.2 的 M4 Mac 测试了 ChatGPT、Open WebUI 0.14.3、Jan 0.8.8 和 Gemini。三款网页应用在 Chrome 159 中运行。ChatGPT 和 Gemini 未登录，通过互联网加载。Open WebUI 的本地服务器已在运行，登录功能关闭。Jan 以桌面应用运行。所有应用都没有已保存的对话，我们也没有向 AI 发送任何内容。我们按下真实按键并录制屏幕，当我们输入的下一个字母出现时停止计时。打开测试从应用完全关闭时开始，网页应用的时间包括启动 Chrome。我们粘贴了一份 28,900 个字符、14,402 行的日志，用修订后的日志替换它，然后清空输入框。每次编辑后我们都检查了整份草稿。每轮首先测试的应用都不同。部分时间的波动超过 15%，因此我们进行了七轮，保留全部结果并取中间值。ChatGPT 打开用时 0.77 至 1.12 秒。Gemini 替换草稿有三轮约 8.2 秒，一轮 9.2 秒，另外三轮 11.5 至 11.9 秒。Jan 和 Gemini 清空输入框约 0.2 秒，相差约 0.03 秒。我们不清楚时间为何不同。这些任务不包括重新打开已保存的对话，也不包括等待 AI 回复。在 12 月 27 日的另一项测试中，打开一段已保存的 600 条消息对话，Jan 用时约 2.6 秒，Open WebUI 约 0.09 秒。该测试不计入这些评级。Open WebUI 是在其服务器已运行的情况下计时的。如果服务器处于停止状态，打开需要约 10 秒，Open WebUI 将得到 D 并排在最后。"
     },
     "orig:chatgpt:perf.evidence": {
       "h": "807d499e54d6",
       "t": "计时方法和每次运行的结果"
-    },
-    "cmp:chatgpt:speed[Open WebUI]": {
-      "h": "5ec5824b87f1",
-      "t": "该评分针对与 ChatGPT 比较的草稿编辑。与 Jan 的已保存聊天测试使用了不同的 Mac 和不同的任务。"
     },
     "orig:chatgpt:ch[1].chk": {
       "h": "7c05274264fb",

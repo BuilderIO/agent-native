@@ -13,48 +13,48 @@
       "t": "一款免費的 Gmail 電子郵件用戶端"
     },
     "rev:mail:reason": {
-      "h": "d41da20391a9",
-      "t": "我們製作了 Agent-Native Mail，這是一個免費收件匣，可以把多個 Gmail 帳號合併成一個鍵盤優先、可以一次搜尋的清單。**請在旁邊保留 Gmail，用於手機提醒和離線郵件。**"
+      "h": "96aaf998f2a3",
+      "t": "我們開發了 Agent-Native Mail，這是一款以鍵盤操作為主的免費收件匣，一次顯示一個 Gmail 帳號。**手機通知和離線開啟郵件，請同時保留 Gmail。**"
     },
     "rev:mail:headline": {
       "h": "aaec1702d1d7",
       "t": "Agent-Native Mail 看起來如何？"
     },
     "rev:mail:body": {
-      "h": "9795728350d2",
-      "t": "**用起來感覺像更安靜的 Gmail：每個對話一行、沿用你現有的 Gmail 標籤，還有可以用 Add Split 建立的自訂分頁。**\n\n我們在網頁應用程式中寫了工作坊議程並留在未寄出狀態。開頭圖片中的 High、Medium 和 Low 群組來自 Priority Inbox 模組。第二張圖庫圖片中的回覆框來自 Docked Compose。"
+      "h": "f101750a4525",
+      "t": "**用起來感覺像更安靜的 Gmail：每個對話一行、沿用你現有的 Gmail 標籤，還有可以用 Add Split 建立的自訂分頁。**\n\n開頭圖片中的 High、Medium 和 Low 群組來自可選的 Priority Inbox 模組。第二張圖庫圖片中的回覆框來自可選的 Docked Compose 模組。"
     },
     "rev:mail:result": {
       "h": "a4b2bc9a882e",
       "t": "**日常分流操作都可以留在鍵盤上。** 用 j 和 k 移動，按 E 表示完成，或按 H 設定提醒，並用 ⌘K 開啟 Mail Commands，不必開啟 Gmail 隱藏的快捷鍵設定。"
     },
     "rev:mail:snag": {
-      "h": "4630d3346fb7",
-      "t": "**Agent-Native Mail 目前仍是 alpha，運作需要即時連線。** 手機提醒和離線郵件仍由 Gmail 提供，雇主或學校也可能封鎖外部應用程式。"
+      "h": "3d39890214e8",
+      "t": "**Agent-Native Mail 目前仍是 alpha，沒有連線時無法開啟。** 手機提醒仍由 Gmail 提供，雇主或學校也可能封鎖外部應用程式。"
     },
     "rev:mail:comparison": {
       "h": "5697d03daef4",
       "t": "功能"
     },
     "rev:mail:tradeoff": {
-      "h": "95dbe8a89cf4",
-      "t": "**Agent-Native Mail 把多個 Gmail 帳號匯入電腦上的一個收件匣。** 在電腦版 Gmail 裡，你要一個帳號一個帳號切換，而 Gmail 的手機應用程式本身就有「All inboxes」檢視。\n\n**你會失去 Chrome 和 Gmail 手機應用程式的離線模式。** 兩個應用程式開啟的是同一個 Gmail 信箱，所以你不用搬家換信箱地址，也能試用 Agent-Native Mail。"
+      "h": "8b3403b34360",
+      "t": "**Agent-Native Mail 可以連接多個 Gmail 帳號，但一次只顯示一個。**電腦版 Gmail 同樣需要切換帳號，而 Gmail 手機應用程式已有「所有收件匣」檢視。**您會失去 Gmail 的手機應用程式，而且 Mail 只能在已開啟的分頁中離線使用。** 兩個應用程式開啟的是同一個 Gmail 信箱，所以你不用搬家換信箱地址，也能試用 Agent-Native Mail。"
     },
     "rev:mail:takeaway": {
-      "h": "b0ec1a8a5cc5",
-      "t": "**如果你在電腦上同時應付多個 Gmail 帳號，可以試試 Agent-Native Mail**，用鍵盤分流，還能自訂收件匣分區，不必離開你的 Gmail 地址。\n\n**如果你依賴 Chrome 離線存取，或需要手機和桌機共用一個應用程式，請繼續用 Gmail。** 如果你只想讓單一收件匣少一點雜亂，先關掉 Gmail 的 Promotions 和 Social 分頁。"
+      "h": "f64794edd1ae",
+      "t": "**如果你在電腦上需要在多個 Gmail 帳號之間切換，可以試試 Agent-Native Mail**，用鍵盤分流，還能自訂收件匣分區，不必離開你的 Gmail 地址。\n\n**如果你依賴 Chrome 離線存取，或需要手機和桌機共用一個應用程式，請繼續用 Gmail。** 如果你只想讓單一收件匣少一點雜亂，先關掉 Gmail 的 Promotions 和 Social 分頁。"
     },
     "rev:mail:feedback": {
-      "h": "1720b37a0859",
-      "t": "Builder.io 製作了 Agent-Native Mail 並營運這個網站。我們用同一套規則評分我們自己的應用程式。\n\n在 Linux 上，Agent-Native Mail 將兩個模擬 Gmail 帳戶整合到同一個收件匣中。一次搜尋就傳回了兩個測試帳戶的符合結果。我們尚未確認 Mail 如何為真實 Gmail 帳戶之間的結果排序。相容性評分涵蓋開啟已儲存的 .eml 與 .mbox 檔案。我們未測試 Gmail 規則、簽名或設定是否會沿用。我們未測試圖中展示的模組（Priority Inbox、Docked Compose、Unanswered questions 和 Split Reading Pane）。Gmail 功能的說明來自 Google 的說明頁面。"
+      "h": "e1239ccc0e44",
+      "t": "Builder.io 製作了 Agent-Native Mail 並營運這個網站。我們用同一套規則評分我們自己的應用程式。\n\n我們自家應用程式的來源連結會開啟需要登入的託管版應用程式，或 2026 年 12 月 30 日擷取的該應用程式畫面。相容性評分涵蓋開啟已儲存的 .eml 與 .mbox 檔案。我們未測試 Gmail 規則、簽名或設定是否會沿用。我們未測試圖中展示的模組（Priority Inbox、Docked Compose、Unanswered questions 和 Split Reading Pane）。Gmail 功能的說明來自 Google 的說明頁面。"
     },
     "rev:mail:desc": {
-      "h": "a3f43285b355",
-      "t": "Agent-Native Mail 把多個 Gmail 帳號匯入一個鍵盤優先的收件匣。看看它與 Gmail 並排時能處理什麼。"
+      "h": "1df55f1dea89",
+      "t": "Agent-Native Mail 是為您的 Gmail 帳號打造、以鍵盤操作為主的收件匣。看看它與 Gmail 並排時能處理什麼。"
     },
     "rev:mail:v.intro": {
-      "h": "923274ca1ed6",
-      "t": "**Agent-Native Mail** 在你的電腦上把 Gmail 帳號放在一起。手機提醒仍然需要 Gmail。"
+      "h": "379c84f6c318",
+      "t": "使用 **Agent-Native Mail**，您可以用鍵盤逐一處理 Gmail 帳號。手機提醒仍然需要 Gmail。"
     },
     "rev:mail:v.good[0]": {
       "h": "eaa71d40f8fc",
@@ -69,8 +69,8 @@
       "t": "**僅限 Gmail 帳號。** 它無法連接 Outlook、iCloud 或 Yahoo 郵件。"
     },
     "rev:mail:v.bad[1]": {
-      "h": "58f3b802a4c2",
-      "t": "**沒有離線模式，也沒有手機應用程式。** 你需要網際網路連線，而且還是會在手機上保留 Gmail，用於行動郵件和提醒。"
+      "h": "0ddb92839e95",
+      "t": "**沒有手機應用程式，離線時也無法開啟。**已開啟的分頁仍可閱讀已下載的郵件，手機上仍要保留 Gmail 處理行動郵件和提醒。"
     },
     "rev:mail:v.bad[2]": {
       "h": "9f45ebce5dc9",
@@ -89,8 +89,8 @@
       "t": "我們確認 Gmail 網頁版在五個月有更新。Google 的公告沒有告訴我們每次推送何時完成。"
     },
     "rev:mail:method[1][0]": {
-      "h": "bc450fcd2257",
-      "t": "我們檢查了產品清單、範本程式碼和截圖。在 Linux 上，Agent-Native Mail 將兩個模擬 Gmail 帳戶整合到同一個收件匣中。一次搜尋就傳回了兩個測試帳戶的符合結果。我們尚未確認 Mail 如何為真實 Gmail 帳戶之間的結果排序。我們未測試圖中展示的模組。"
+      "h": "b11a0cfbd8b4",
+      "t": "我們在 2026 年 12 月 30 日查看了產品頁面、螢幕截圖和託管版應用程式。我們自家應用程式的來源連結會開啟需要登入的託管版應用程式，或 2026 年 12 月 30 日擷取的該應用程式畫面。我們在網頁應用程式中撰寫了一份未寄出的工作坊議程草稿，並在我們連接的那一個信箱中透過主旨搜尋找到了正確的對話。在已開啟 Agent-Native Mail 的情況下，我們離線閱讀了已下載的郵件並將一封郵件標示為完成，重新連線後該變更已同步。我們未測試圖中展示的模組。"
     },
     "rev:mail:method[2][0]": {
       "h": "ab74ace2eaf3",
@@ -149,12 +149,12 @@
       "t": "只能連接 Gmail，不能連接 Outlook、iCloud 或 Yahoo。"
     },
     "rev:mail:compat.table.row[2].c[0]": {
-      "h": "53fb71a5127c",
-      "t": "兩個模擬帳戶"
+      "h": "56e4b18baf5d",
+      "t": "一次一個"
     },
     "rev:mail:compat.table.row[2].c[1]": {
-      "h": "e560484ef1fd",
-      "t": "**在同一個清單中閱讀多個帳號的郵件。** 在 Linux 上，Agent-Native Mail 將兩個模擬 Gmail 帳號整合到同一個收件匣中。一次搜尋就傳回了兩個測試帳號的符合結果。我們尚未確認 Mail 如何為真實 Gmail 帳號之間的結果排序。"
+      "h": "7ec192e16632",
+      "t": "**切換帳號。**Mail 可以連接多個 Gmail 帳號，但一次只顯示一個。"
     },
     "rev:mail:qa[0][0]": {
       "h": "242dec3ccd0c",
@@ -173,8 +173,8 @@
       "t": "Agent-Native Mail 能讀取和保留哪些內容？"
     },
     "rev:mail:qa[1][1]": {
-      "h": "cd26036de0f7",
-      "t": "**我們的隱私權政策說明，我們的 Mail 應用程式可以讀取你的訊息和附件、寄出你寫的郵件，並變更標籤以及 Gmail 設定（例如篩選器）。** 它沒有寫明指的是哪個版本；這些資料不會被出售、不會用於廣告，也不會用於訓練一般 AI 模型，而且 Mail 也會查尋你的聯絡人。\n\nGoogle 資料可能會與協助營運這項服務的公司分享，已刪除的資訊也可能在備份中保留一段時間。"
+      "h": "ea852f1b95c9",
+      "t": "**我們的隱私權政策說明，我們的 Mail 應用程式可以讀取你的訊息和附件、寄出你寫的郵件，並變更標籤以及 Gmail 設定（例如篩選器）。** 它沒有寫明指的是哪個版本。這些資料不會被出售、不會用於廣告，也不會用於訓練一般 AI 模型，而且 Mail 也會查尋你的聯絡人。\n\nGoogle 資料可能會與協助營運這項服務的公司分享，已刪除的資訊也可能在備份中保留一段時間。"
     },
     "rev:mail:qa[1][2]": {
       "h": "3b497187f026",
@@ -313,12 +313,12 @@
       "t": "尚未測試"
     },
     "rev:mail:note:accounts": {
-      "h": "ad54038895af",
-      "t": "Gmail 的手機應用程式有「所有收件匣」檢視模式，在電腦上則需要切換帳號。Agent-Native Mail 則將多個 Gmail 帳號整合在同一個收件匣中。"
+      "h": "cbdc5c6bd18d",
+      "t": "Gmail 的手機應用程式有「所有收件匣」檢視模式，在電腦上則需要切換帳號。Agent-Native Mail 可以連接多個 Gmail 帳號，但一次只顯示一個。"
     },
     "rev:mail:note:search-mail": {
-      "h": "26badea885a8",
-      "t": "Gmail 會依寄件者、主旨行和訊息內文中的詞彙搜尋。Agent-Native Mail 用 Gmail 搜尋語法，一次查詢就能跨所有已連線收件匣搜尋，也能篩選到單一帳號或儲存搜尋。"
+      "h": "06474ef7b879",
+      "t": "Gmail 會依寄件者、主旨行和訊息內文中的詞彙搜尋。Agent-Native Mail 使用 Gmail 搜尋語法搜尋您目前檢視的帳號，並可儲存搜尋。"
     },
     "rev:mail:note:attach-files": {
       "h": "2bc6ccb827be",
@@ -349,8 +349,8 @@
       "t": "Agent-Native Mail 可在您指定的時間延後寄出信件。"
     },
     "rev:mail:note:offline": {
-      "h": "98d101b7bd26",
-      "t": "開啟功能後，Gmail 可在 Chrome 中離線運作。Agent-Native Mail 則需要網路連線，我們在其中未發現離線模式。"
+      "h": "7b5f9d9b1634",
+      "t": "開啟功能後，Gmail 可在 Chrome 中離線運作。離線時無法從頭開啟 Agent-Native Mail，不過已經開啟的分頁可以讀取已下載的郵件，並在重新連線後同步變更。"
     },
     "rev:mail:note:summaries": {
       "h": "09e19c9fac61",
@@ -373,16 +373,16 @@
       "t": "我們的 Mail 頁面說明您可以繼續使用原有的 Gmail 帳號。"
     },
     "rev:mail:v.good[2]": {
-      "h": "eea49f399ec1",
-      "t": "**一次搜尋就能涵蓋所有已連結的收件匣。**我們在本機測試伺服器上看到了來自兩個帳戶的結果。"
+      "h": "31d3f0cca474",
+      "t": "**使用 Gmail 篩選條件搜尋並儲存搜尋。** 透過 from: 和 is:unread 等篩選條件縮小目前檢視的帳戶範圍，並儲存需要重複使用的搜尋。"
     },
     "rev:mail:story:multi-account-search.heading": {
       "h": "087204d8109b",
       "t": "我能一次搜尋多個 Gmail 帳號嗎？"
     },
     "rev:mail:story:multi-account-search.body": {
-      "h": "bcaf13a1d7ce",
-      "t": "**Mail 的說明文件寫明，一次搜尋就能涵蓋所有已連接的 Gmail 帳號。** 您可以使用 from: 和 is:unread 等 Gmail 篩選條件來縮小結果範圍。\n\n在我們連接的那一個信箱中，以主旨搜尋找到了正確的對話。我們也在本機伺服器上，透過一次搜尋找到了兩個模擬帳號的符合項目。"
+      "h": "e7b008d72a35",
+      "t": "**無法一次搜完。** Mail 搜尋您目前檢視的帳號，要搜尋其他帳號需先切換。您可以使用 from: 和 is:unread 等 Gmail 篩選條件來縮小結果範圍。"
     },
     "rev:mail:story:keyboard-triage.heading": {
       "h": "fc40a42d19cd",
@@ -423,6 +423,18 @@
     "rev:mail:story:keyboard-triage.clip.alt": {
       "h": "40b6883c2cf5",
       "t": "虛構帳號的 Agent-Native Mail 收件匣中，按 j 透過鍵盤在收件匣向下移動，按 h 開啟 Remind me 選單並反白顯示下週，按 Escape 關閉選單回到收件匣"
+    },
+    "orig:gmail:perf.scope": {
+      "h": "93b186a58030",
+      "t": "每項任務五輪的中位數 · Mac · 2026 年 12 月 27 日"
+    },
+    "rev:mail:compat.table.row[3].c[0]": {
+      "h": "74e8477e28e0",
+      "t": "不支援"
+    },
+    "rev:mail:compat.table.row[3].c[1]": {
+      "h": "aed7094006c0",
+      "t": "**Agent-Native Mail 無法開啟已儲存的郵件檔案。** 它改為從已連結的 Gmail 帳戶運作。我們沒有找到將 .eml 或 .mbox 檔案作為郵件開啟的方法。"
     }
   }
 }

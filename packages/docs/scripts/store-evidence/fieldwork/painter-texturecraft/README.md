@@ -27,12 +27,33 @@ This replaces the run of December 28, 2026 on the site.
 
 ## Web and Mac editions
 
-December 28, 2026. Chrome 159 with graphics acceleration and the Mac app alternated on one M4 Mac with 16 GB of memory. The page was 932 pixels tall and the app window 960. Painter did not run in this session. The web grade compares the two editions only. The Mac grade beside Painter still comes from the Painter session.
+December 31, 2026. TextureCraft 0.7.3 in both editions on one Mac mini with an M4 chip, 16 GB of memory and macOS 26.6.2, five counted rounds per edition and job in one session (05:57 to 06:38 PT), editions taking turns, a fresh process for every run. Painter did not run. No round from another session is mixed in. All 30 runs passed the method checks; none was rerun or dropped. The web grade compares the two editions only. The Mac grade beside Painter still comes from the Painter session.
 
-| Job                                | Rounds | Web 0.7.3 (ms)                    | Mac 0.7.4 (ms)          |
-| ---------------------------------- | ------ | --------------------------------- | ----------------------- |
-| Import at 4096, three texture sets | 4–6    | 5303, 5302, 5244                  | 498.5, 500.5, 495.6     |
-| Bake one texture set               | 1–3    | 679925, 684247, 682267            | 23018.7, 23150.6, 23094 |
-| Export 18 PNGs                     | 4–6    | approximately 25512, 25551, 25606 | 3604.8, 3537.2, 3538    |
+The web edition is the faster-bake build, installed by Get and opened inside Agent-Native Desktop 0.2.2715 (commit d0f1acfe4147). Its texturecraft.zip has SHA-256 914096a9ae1e60da9c0219337cd6f5a12e5c19e126c02638fb50f0939b10b3fc. It also calls itself 0.7.3.
 
-The web export ZIP was written after 24983.6, 25012.7 and 25065.5 ms. The table uses the visible finish before a small redraw about five seconds later. The automatic recorder flagged the first export because a hover highlight changed before the press. Only the other two automatic readings were valid. The ZIP contained 18 images. We checked the count only. The web bake used a stopwatch until the completion message because the page froze. The app bake includes returning to painting mode. A capture error required repeating the last app bake. Earlier import pairs failed the web start check before timing.
+Every visible picture and value had to be finished for the last time (more than 8 of 255 against the final frame), with self-closing notices masked. A file job ends when the file is complete.
+
+| Job                                | Web 0.7.3 (ms, rounds 1–5)        | Mac 0.7.3 (ms, rounds 1–5)        |
+| ---------------------------------- | --------------------------------- | --------------------------------- |
+| Create at 4096, three texture sets | 5268, 5250, 5300, 5281, 5306      | 495, 491, 497, 494, 486           |
+| Bake one texture set               | 34528, 34649, 34660, 34614, 34562 | 22793, 22779, 22776, 22712, 22779 |
+| Export 18 PNGs                     | 26734, 26852, 26860, 26792, 26906 | 3334, 3265, 3313, 3346, 3379      |
+
+Web 21.2 (D), Mac app 100 (A). Leaving out any one round keeps both letters.
+
+Frame check: two readers from different model families, who saw no times or scores, judged from a subset of frames when each run finished on screen. One matched the end used here in 23 of 30 runs and chose 17 to 33 ms later in the other 7. The other matched in 13, chose 117 ms earlier in 15 (both editions' bakes and the web project screen) and 33 ms later in 2. Scored with either reader's ends, the web edition is 21.2 to 21.3 (D) and the Mac app 100 (A). Neither reported a missing frame.
+
+Notes:
+
+- In every counted bake the web build drove the graphics chip up to 94% busy, with its renderer near one processor core. Its status bar still says GPU compositing of layers is unavailable.
+- The web export opens a Save box. Its time is the press to the Save box, plus Return to the complete ZIP. The script's own wait is left out. The Save box takes about 26.5 s to appear.
+- Default export preset in both: height maps 16-bit, the other 15 PNGs 8-bit, all 4096x4096.
+- The windows opened at different sizes: web page 1204x854, Mac app window 1600x960. Recordings are 1:1 native pixels.
+- The other reading (create and bake end when under 1,000 pixels are left to change, export when the screen finishes): web 4016, 34448 and 28142 ms, Mac 460, 22612 and 3397 ms, same letters.
+- Mac app updates were blocked and the version checked before every Mac run.
+
+Map check, in practice before the counted rounds and not part of the timed results: the maps baked by the web build and by the Mac app from the same project were compared over every pixel. Five were identical; ambient occlusion differed in under 0.001% of pixels, by at most 4 of 255.
+
+### The earlier web build (December 30, 2026)
+
+A separate session on the web build that baked on one processor core (web zip SHA-256 ea71c7c287b6677c04d00c2b74957206679dc54454273330f79855cc144280d0, Desktop 0.2.2685). Middle times, web and Mac app: create 5199 and 495 ms, bake 654520 and 22816 ms, export 26321 and 3310 ms; web 8.0 (D), Mac app 100 (A). Its bake took about 29 times as long as the Mac app's. Every round is in this file's history.

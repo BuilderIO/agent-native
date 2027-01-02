@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:lightroom:lead": {
-      "h": "2f6fed031660",
-      "t": "你是想保留**多年的图库编辑记录**，还是想摆脱订阅重新整理照片？换用新编辑器后，同一个 RAW 文件的渲染效果可能会有所不同。"
+      "h": "11d82ba25e34",
+      "t": "离开 Lightroom 时，你可以保留 RAW 文件。但不重做的话，能保留**多年的编辑**吗？"
     },
     "alt:lightroom:quickTake": {
-      "h": "0191cad56009",
-      "t": "免订阅批量修图选 **darktable**。\n如果客户正等着拿 JPEG 成片，或你需要现有目录库，保留 **Lightroom Classic**。"
+      "h": "d2b9c116d059",
+      "t": "想要无订阅地整理一次拍摄并批量编辑，就选 **darktable**。\n如果你已在文件夹中整理照片，可以试试 **RawTherapee**。\n想要熟悉的操作界面，可以试试 **LightCraft**，但在它还处于 alpha 阶段时，要检查颜色并保留备份。\n如果依赖目录，或客户在等 JPEG，就保留 **Lightroom Classic**。"
     },
     "alt:lightroom:overview": {
-      "h": "95f5093eb22b",
-      "t": "三款应用都可以让你把照片保存在电脑上。如果你依赖手机修图或在线共享相册，或者需要让现有的评级、相册和 RAW 色彩保持一致，就继续用 Lightroom。"
+      "h": "144210ca5662",
+      "t": "三款应用都让你在电脑上操作。如果你在手机上编辑或分享在线相册，就继续用 Lightroom。如果你的评级、相册和 RAW 颜色需要完全一致，在新应用中检查过之前先保留 Lightroom。"
     },
     "alt:lightroom:orig.intro": {
       "h": "fb862f49392f",
@@ -225,8 +225,8 @@
       "t": "我的 RAW 照片在 darktable 中看起来会一样吗？"
     },
     "alt:lightroom:app:darktable.rev.qa[1].a": {
-      "h": "a5b8ef1d1a7f",
-      "t": "**大多数 RAW 照片看起来比相机预览更暗。** 你很可能需要在与 Lightroom 导出匹配之前提高曝光。"
+      "h": "c98c7e51f974",
+      "t": "**先检查亮度。**我们大多数 darktable 导出结果比相机预览更暗，部分原因是我们把曝光设得低于 darktable 自己的起始值。为了与 Lightroom 导出匹配，你可能需要调高曝光。"
     },
     "alt:lightroom:app:darktable.rev.qa[1].sources[0]": {
       "h": "fe1cea5e56c3",
@@ -317,12 +317,12 @@
       "t": "LightCraft 打开内置的 LC01347 风景示例。将 Exposure 滑块从 0.00 拖到 +2.34，图像变亮，直方图向右移动；双击滑块后，Exposure 重置为 0.00。"
     },
     "alt:lightroom:app:lightcraft.rev.intro": {
-      "h": "2cf43cc437eb",
-      "t": "在 Mac 版 LightCraft 中，你不用离开应用，就能从对比两张照片直接进入调整光线。即使滑杆参数相同，它的 RAW 色彩渲染也与 Lightroom 不同。"
+      "h": "d43010ba521b",
+      "t": "在 Mac 上，你可以并排给两张照片评分，立刻开始编辑你喜欢的那张。要迁入 Classic 目录，你需要 LightCraft 厂商的 Mac 应用。"
     },
     "alt:lightroom:app:lightcraft.rev.good[0]": {
-      "h": "113ae0518017",
-      "t": "**用桌面应用导入 Classic 目录。** 它会导入评分、旗标、收藏集和许多编辑设置。"
+      "h": "b6cf6b20326a",
+      "t": "**用桌面应用导入 Classic 目录。**LightCraft 说评级、标记、收藏集和许多编辑都会迁过来，但智能收藏集会停止更新。我们没有亲自试过导入目录。"
     },
     "alt:lightroom:app:lightcraft.rev.good[1]": {
       "h": "7fcd8496c648",
@@ -333,8 +333,8 @@
       "t": "**并排比较照片。**在 Mac 版 LightCraft 中，我们可以给两张照片评级，并标记收藏照片。"
     },
     "alt:lightroom:app:lightcraft.rev.bad[0]": {
-      "h": "badde0509d3c",
-      "t": "**网页版无法导入 Lightroom 目录，也打不开它的预设选择器。** 目录和预设导入需要使用独立桌面应用。"
+      "h": "ccec309b65be",
+      "t": "**网页应用无法导入 Classic 目录。**它的预设选择器我们这边也打不开。两种导入都用独立桌面应用。"
     },
     "alt:lightroom:app:lightcraft.rev.bad[1]": {
       "h": "f13265445817",
@@ -485,8 +485,8 @@
       "t": "RawTherapee 支持我的相机吗？"
     },
     "alt:lightroom:app:rawtherapee.rev.qa[2].a": {
-      "h": "5b02e1acda58",
-      "t": "**RawTherapee 支持许多相机，不过有些文件需要额外步骤才能打开。** 我们试过的 20 个 Canon、Nikon、Sony 和 Fujifilm RAW 文件全部成功打开并导出。"
+      "h": "9f8af3523cea",
+      "t": "**试一张你相机的 RAW 文件。**RawTherapee 支持许多相机，但有些文件打开需要额外步骤。我们试的 Canon、Nikon、Sony 和 Fujifilm 样例全部成功打开并导出。"
     },
     "alt:lightroom:app:rawtherapee.rev.qa[2].sources[0]": {
       "h": "317aa2896496",
@@ -513,8 +513,8 @@
       "t": "darktable 关于从其他应用导入附属文件的手册"
     },
     "alt:lightroom:compat.table.takeaway": {
-      "h": "edc669a55564",
-      "t": "**三款应用没有一款能原封不动地迁入完整的 Lightroom 资料库。** RAW 文件能广泛打开，但目录、Smart Collections 和色彩渲染都会有所不同。"
+      "h": "cfb214ae0706",
+      "t": "**保留你的 Classic 目录。**没有一款应用能迁入全部内容。即使照片能打开，智能收藏集也可能停止更新，颜色也可能变化。"
     },
     "alt:lightroom:compat.table.caption": {
       "h": "0e8362a8c335",
@@ -541,8 +541,8 @@
       "t": "20/20 个已打开"
     },
     "alt:lightroom:compat.table.row[0].c[2]": {
-      "h": "17bde8f9eb39",
-      "t": "20 张全部以全尺寸导出。XMP 保存了评级、标签、标记、曝光和裁剪，但**Classic 目录打不开**。请预留调整亮度的工作量，因为大多数导出结果都比相机预览更暗。"
+      "h": "a6bb9d96f573",
+      "t": "**Classic 目录打不开。**XMP 文件可以携带评级、标签、标记、曝光和裁剪。我们的 RAW 文件以全尺寸导出，但大多数比相机预览更暗，所以要预备调整亮度。"
     },
     "alt:lightroom:compat.table.row[1].c[0]": {
       "h": "470e7dfc7529",
@@ -553,8 +553,8 @@
       "t": "61 MP · 原尺寸"
     },
     "alt:lightroom:compat.table.row[1].c[2]": {
-      "h": "5f2da37c7b12",
-      "t": "智能收藏集会变成普通相册。**在一台配备 16 GB 内存的 Mac 上，LightCraft 以原尺寸导出了一张 6100 万像素的索尼 RAW 照片。**"
+      "h": "8dda2aecb3ef",
+      "t": "**智能收藏集会停止更新。**在独立桌面应用中，它们会变成普通相册。这里安装的版本无法导入目录。"
     },
     "alt:lightroom:compat.table.row[2].c[0]": {
       "h": "60d8b1ef6970",
@@ -565,8 +565,8 @@
       "t": "20/20 个已打开"
     },
     "alt:lightroom:compat.table.row[2].c[2]": {
-      "h": "540614a1f0cd",
-      "t": "RawTherapee 从文件夹中打开了 20 张 RAW 照片，调整曝光后**将全部 20 张导出为原尺寸 JPEG**。我们没有尝试迁移目录或编辑内容。"
+      "h": "112e68ae82ef",
+      "t": "**从你的照片文件夹开始。**我们能调整整个文件夹的曝光并导出全尺寸 JPEG。我们没有试过迁移目录或编辑内容。"
     },
     "alt:lightroom:cred[0].text": {
       "h": "a27a4e22587f",
@@ -633,20 +633,20 @@
       "t": "适合免费开源的编辑器，称可在 Mac、Windows、Linux 或 Android 上导入 Lightroom Classic 目录"
     },
     "orig:lightroom:perf.summary": {
-      "h": "5262814b4442",
-      "t": "在我们的测试中，**Lightroom Classic 导出 RAW 照片的速度接近 darktable 的两倍。**RawTherapee 用时更长，LightCraft 最慢。\n\n打开新文件夹时，darktable 和 RawTherapee 几乎是瞬间完成，darktable 提亮一批照片最快。"
+      "h": "be9a936e3c7a",
+      "t": "时间紧的话，我们会选 **Lightroom Classic**。它导出 JPEG 只用了 darktable 约一半的时间。RawTherapee 用时更长。LightCraft 的 Agent-Native 网页版需要几分钟，而 Classic 几秒就完成了同样的工作。\n\nRawTherapee 最先显示新照片。它只需打开文件夹。Lightroom Classic 和 darktable 还会把照片加入图库。四个应用中，darktable 提亮整批照片最快。"
     },
     "orig:lightroom:perf.scope": {
-      "h": "fc6d92ee8954",
-      "t": "20 张 RAW 照片的三项任务中位用时 · 每项进行五轮 · 2026 年 12 月 24 日至 26 日"
+      "h": "5ea8518600b9",
+      "t": "20 张 RAW 照片的三项任务中位用时 · 每项进行五轮 · 2026 年 12 月 31 日"
     },
     "orig:lightroom:perf.method": {
-      "h": "510647f24cd1",
-      "t": "我们于 2026 年 12 月 25 日计时测试 darktable 5.8.0 和 Lightroom Classic 16.1，并于 2026 年 12 月 24 日测试 RawTherapee 5.13。测试使用三台同型号 Mac mini（M4、10 核、16 GB 内存、macOS 26.6.2）。我们测试了自己构建的 Agent-Native 网页版 LightCraft 0.23.0（发布于 Agent-Native Desktop 0.2.2233），其中包含我们针对大型 RAW 导出崩溃问题的补丁；LightCraft 自己发布的版本不含此修复。我们于 2026 年 12 月 26 日在第四台同型号 Mac mini 上，使用 Google Chrome 159.0.8154.113 运行测试。在四台 Mac 上进行的标准速度检查中，处理器速度差异保持在 0.6% 以内（单核 0.05%，多核 0.59%），磁盘写入速度差异在 8.0% 以内，均符合我们对处理器 5%、磁盘 25% 的限制。RawTherapee 使用我们计时工具的较早版本进行测试，规则相同。每款应用都处理了同样的 20 张 RAW 照片，分别来自 Canon、Sony、Nikon 和 Fujifilm 相机。我们取中间用时。四款应用都各自完成了每项任务五次。JPEG 以质量 90、sRGB 格式保存。当画面停止变化或最后一个文件完成时，计时停止。每款应用每项任务有 0.1 秒的宽限时间，不扣分。另一位评审在不知道用时的情况下检查了照片。"
+      "h": "96391bf64714",
+      "t": "我们于 2026 年 12 月 31 日在一台配备 M4 芯片、16 GB 内存和 1920 × 1080 屏幕的 Mac mini 上运行了 darktable 5.8.0、Lightroom Classic 16.1、RawTherapee 5.13 和 LightCraft 0.23.0。LightCraft 在 Google Chrome 159 中以我们自己构建的 Agent-Native 网页版（发布于 Agent-Native Desktop 0.2.2731）运行，其中包含我们针对大型 RAW 导出崩溃问题的补丁；LightCraft 自己发布的版本不含此修复。每款应用都处理了同样的 20 张 RAW 照片，分别来自 Canon、Sony、Nikon 和 Fujifilm 相机；最小的一张为 11.7 百万像素。各应用按轮换顺序交替测试五轮，取中间用时。JPEG 以质量 90、sRGB 格式保存。当画面停止变化或最后一个文件完成时，计时停止。会自动关闭的提示不计入时间。每款应用每项任务有 0.1 秒的宽限时间，不扣分。"
     },
     "orig:lightroom:perf.limits": {
-      "h": "e4f0d675fa0b",
-      "t": "darktable 提亮照片最快，Lightroom Classic 导出最快。Lightroom Classic 显示新文件夹耗时最长，RawTherapee 提亮照片耗时最长，LightCraft 导出耗时远超其他应用。我们计时的是 Lightroom Classic，即同一 Adobe 套餐涵盖的桌面应用。新版 Lightroom 应用没有被计时，因为它会打开已登录账户自己的图库。Lightroom Classic 的速度评级计入 Lightroom 的总分。显示新照片一直运行到全部 20 张缩略图完成为止。RawTherapee 只打开文件夹。darktable 和 Lightroom Classic 会把照片添加到其图库中。Lightroom Classic 的计时从我们的计时器把文件夹交给它时开始，因为它不会自己打开文件夹。这一交接计入其计时。RawTherapee 的计时从点击其文件夹开始，darktable 的计时从“add to library...”开始。交接耗时 0.05 秒。如果不计交接，Lightroom Classic 的得分是 32.3，仍然是 D 级。提亮是指把 +1.00 粘贴到全部 20 张照片上，直到每张缩略图都显示新版本。darktable 把提亮后的照片显示为 1.70，因为它会自行给每张 raw 照片加上 0.70。我们在每一轮之前都清空了 RawTherapee 保存的缩略图。Lightroom Classic 和 darktable 每轮都从空图库开始。LightCraft 以其网页版在 Google Chrome 159.0.8154.113 中运行，从按文件名排序的 Square Grid 空图库开始。我们对一张照片应用了 +1.00 曝光，并将其粘贴到全部 20 张照片上。它以质量 90、无锐化导出了全尺寸 sRGB JPEG。我们关闭了 Lightroom Classic 和 darktable 中的工具提示，否则指针停在按钮上时会显示提示。我们在 darktable 中选择了每行八张照片，而不是通常的五张，这样全部 20 张都能显示在屏幕上。各应用的 JPEG 质量标准不同，所以质量 90 在这四款应用中并不完全是同一设置。如果其中任何一台 Mac 快 5% 或慢 5%，所有等级字母都不会改变。计时器设置为如果另一个应用接管则停止，但我们没有记录是否有东西短暂遮住窗口。Lightroom Classic 的导入设置是在实际操作中核对的，不是每一轮都重新核对。"
+      "h": "273d11b3f6d1",
+      "t": "darktable 提亮照片最快，Lightroom Classic 导出最快。Lightroom Classic 显示新文件夹耗时最长，RawTherapee 提亮照片耗时最长，LightCraft 导出耗时远超其他应用。我们使用的是 Lightroom Classic，即同一 Adobe 套餐涵盖的桌面应用。新版 Lightroom 应用未包含在此，因为它会打开已登录账户自己的图库。Lightroom Classic 的速度评级计入 Lightroom 的总分。显示新照片一直运行到全部 20 张缩略图完成并变得清晰为止。RawTherapee 只打开文件夹。darktable 和 Lightroom Classic 会把照片添加到其图库中。每款应用都通过各自的命令、使用真实的点击和按键来打开文件夹。输入文件夹路径和移动指针不计入时间。Lightroom Classic 的导入窗口需要多点一次才会响应。我们将那一次点击排除在计时之外，这让 Lightroom Classic 拥有一次点击的优势。提亮是指把 +1.00 曝光粘贴到全部 20 张照片上，直到每张缩略图都显示新版本。LightCraft 将 20 张 JPEG 保存为一个 ZIP 文件，其导出计时一直持续到该文件完成为止。它的浏览器配置文件允许自动下载。darktable、Lightroom Classic 和 LightCraft 每轮都从空图库开始，我们清空了 RawTherapee 保存的缩略图。我们关闭了 Lightroom Classic 和 darktable 中的工具提示，在 darktable 中每行显示八张照片，并将 LightCraft 的 Square Grid 按文件名排序。各应用的 JPEG 质量标准不同，所以质量 90 在这四款应用中并不完全是同一设置。darktable 的 C 级取决于排除它会自动关闭的“imported 20 images”提示。单靠我们的计时器会把这条提示计入时间，同时还会计入 LightCraft 的“Added 1 photo”提示以及 Lightroom Classic 中不断变化的可用磁盘空间数字。计时器未经调整的结果为：darktable D (36.4)、Lightroom Classic D (34.9)、RawTherapee D (26.0) 和 LightCraft D (8.9)。更严格的判定会把那个数字以及 LightCraft 中的轻微淡出效果也计入，这会让 Lightroom Classic 得到 34.9 而不是 35.0。RawTherapee 的用时包含了一个面板中非常轻微的淡出效果。如果不算这个效果，得分将是：darktable C (60.5)、Lightroom Classic D (31.7)、RawTherapee D (26.0) 和 LightCraft D (8.9)。看不到用时或得分的 AI 评审员检查了每次显示新照片在何时结束。他们能看到各应用的窗口，因此能分辨出哪款是哪个应用。他们没有检查提亮或导出。由于我们盖在照片上的黑条挡住了 Lightroom Classic 的进度条，一位评审员关于 Lightroom Classic 的回答被作废，改由一位新的评审员重新作答。测试期间，我们调整了准备 Mac 的方式，四款应用采用了相同做法，且没有更改点击操作或计时终点。从第 2 轮的第 3 次尝试起，我们在每款应用上场前等待 Mac 安静下来。从第 3 轮的第 3 次尝试起，我们在那次等待之前先复制文件。第 4 轮和第 5 轮还在每项任务前增加了一次简短的静默检查。有八次尝试因为 macOS 后台任务（主要是跟踪文件更改）处于忙碌状态而被作废并重新运行。这是一次新测试，不是更正。12 月 24 日至 26 日的测试结果为：darktable C (67.9)、Lightroom Classic D (32.2)、RawTherapee D (23.2) 和 LightCraft D (7.3)。那次测试在四台 Mac 上运行，且是我们的计时器直接把文件夹交给 Lightroom Classic，而不是使用它的导入窗口。这一次，Lightroom Classic、darktable 和 RawTherapee 显示照片都花了更长时间。我们不知道 darktable 为什么会这样。"
     },
     "orig:lightroom:perf.evidence": {
       "h": "807d499e54d6",
@@ -749,8 +749,8 @@
       "t": "在 Mac 上，LightCraft 应用了我们制作的两份预设（一份 XMP、一份 .lrtemplate）中的曝光和对比度设置。需要单独 Adobe 颜色配置文件的预设可能呈现不同效果或看不出变化。darktable 不会将 Lightroom 预设文件作为预设导入；它可以从 Lightroom 保存在照片旁的小型设置文件（XMP）中读取曝光和裁剪等部分编辑，但开发者提醒结果不会完全一致。RawTherapee 加载自己的 PP3 配置文件；我们未找到加载 Lightroom 预设的方法。"
     },
     "cmp:lightroom:row:export-photo.note": {
-      "h": "3d6d249ed8f7",
-      "t": "四款应用都可以选择 JPEG 大小和质量。在一台配备 16 GB 内存的 Mac 上，LightCraft 以原尺寸导出了一张 6100 万像素的索尼 RAW 照片。混合批次中的七张照片都能从 ZIP 文件中以原尺寸打开。"
+      "h": "67fea68fb721",
+      "t": "四款应用都能选择 JPEG 大小和质量。这里安装的 LightCraft 以全尺寸导出了我们最大的 Sony RAW 照片和一个混合批次。LightCraft 自己的网页应用在我们试的最大的文件上会崩溃。"
     },
     "cmp:lightroom:row:ratings-and-flags.note": {
       "h": "db9e923e187e",
@@ -769,8 +769,8 @@
       "t": "Adobe Lightroom 和 LightCraft 都可以根据评分或相机等规则自动创建相册。darktable 将这类相册称为收藏夹：它会根据文件夹、评分、标签和相机信息筛选照片，并在这些信息变化时自动更新。你也可以手动添加标签。RawTherapee 可以浏览文件夹，但没有相册图库。"
     },
     "cmp:lightroom:row:find-by-date-or-keyword.note": {
-      "h": "269c190ac9d2",
-      "t": "LightCraft 按日期对照片进行了分组。我们添加了一个关键字并按其筛选，从 27 张照片中找到了唯一匹配的那一张。Lightroom 和 darktable 还可以按相机型号筛选。RawTherapee 可以按日期排列文件夹，但没有针对整个图库的关键字搜索。"
+      "h": "28235606e0d7",
+      "t": "LightCraft 按日期对照片分组，并可按你添加的关键词查找。Lightroom 和 darktable 还能按相机型号筛选。RawTherapee 可以按日期排序文件夹，但没有全图库关键词搜索。"
     },
     "cmp:lightroom:row:clean-up-noise.note": {
       "h": "8b85fe446ed0",
@@ -889,12 +889,12 @@
       "t": "Cameraderie，2026"
     },
     "cmp:lightroom:trial.summary": {
-      "h": "5262814b4442",
-      "t": "在我们的测试中，**Lightroom Classic 导出 RAW 照片的速度接近 darktable 的两倍。**RawTherapee 用时更长，LightCraft 最慢。\n\n打开新文件夹时，darktable 和 RawTherapee 几乎是瞬间完成，darktable 提亮一批照片最快。"
+      "h": "be9a936e3c7a",
+      "t": "时间紧的话，我们会选 **Lightroom Classic**。它导出 JPEG 只用了 darktable 约一半的时间。RawTherapee 用时更长。LightCraft 的 Agent-Native 网页版需要几分钟，而 Classic 几秒就完成了同样的工作。\n\nRawTherapee 最先显示新照片。它只需打开文件夹。Lightroom Classic 和 darktable 还会把照片加入图库。四个应用中，darktable 提亮整批照片最快。"
     },
     "cmp:lightroom:trial.method": {
-      "h": "5caab2632375",
-      "t": "我们于 2026 年 12 月 25 日在三台同型号 Mac mini（M4，10 核，16 GB 内存，macOS 26.6.2）上，对 darktable 5.8.0 和 Lightroom Classic 16.1 进行了计时，并于 2026 年 12 月 24 日对 RawTherapee 5.13 进行了计时。我们对自己 Agent-Native 的 LightCraft 0.23.0 网页构建版（发布于 Agent-Native Desktop 0.2.2233）进行了计时，其中包括我们修复大 RAW 文件导出崩溃的补丁；LightCraft 自己的发布版不包含该修复。我们于 2026 年 12 月 26 日在第四台同型号 Mac mini 的 Google Chrome 159.0.8154.113 中运行了它。在对四台 Mac 进行的标准速度检查中，处理器速度保持在 0.6% 以内（单核 0.05%，多核 0.59%），磁盘写入在 8.0% 以内，均在我们处理器 5% 和磁盘 25% 的限制之内。RawTherapee 使用了我们计时器的较早构建进行计时，但规则相同。每个应用都得到了来自 Canon、Sony、Nikon 和 Fujifilm 相机的同一组 20 张 raw 照片。以中间时间计。四款应用每项任务都做了五次。JPEG 以 sRGB、质量 90 保存。时钟在画面不再变化或最后一个文件完成时停止。每个应用每项任务有 0.1 秒宽限，不扣分。一位单独的评读者在不知道时间的情况下检查了图片。darktable 提亮照片最快，Lightroom Classic 导出最快。Lightroom Classic 显示新文件夹耗时最长，RawTherapee 提亮照片耗时最长，LightCraft 导出耗时远超其他应用。我们计时的是 Lightroom Classic，即同一 Adobe 套餐涵盖的桌面应用。新版 Lightroom 应用没有被计时，因为它会打开已登录账户自己的图库。Lightroom Classic 的速度评级计入 Lightroom 的总分。显示新照片一直运行到全部 20 张缩略图完成为止。RawTherapee 只打开文件夹。darktable 和 Lightroom Classic 会把照片添加到其图库中。Lightroom Classic 的计时从我们的计时器把文件夹交给它时开始，因为它不会自己打开文件夹。这一交接计入其计时。RawTherapee 的计时从点击其文件夹开始，darktable 的计时从“add to library...”开始。交接耗时 0.05 秒。如果不计交接，Lightroom Classic 的得分是 32.3，仍然是 D 级。提亮是指把 +1.00 粘贴到全部 20 张照片上，直到每张缩略图都显示新版本。darktable 把提亮后的照片显示为 1.70，因为它会自行给每张 raw 照片加上 0.70。我们在每一轮之前都清空了 RawTherapee 保存的缩略图。Lightroom Classic 和 darktable 每轮都从空图库开始。LightCraft 以其网页版在 Google Chrome 159.0.8154.113 中运行，从按文件名排序的 Square Grid 空图库开始。我们对一张照片应用了 +1.00 曝光，并将其粘贴到全部 20 张照片上。它以质量 90、无锐化导出了全尺寸 sRGB JPEG。我们关闭了 Lightroom Classic 和 darktable 中的工具提示，否则指针停在按钮上时会显示提示。我们在 darktable 中选择了每行八张照片，而不是通常的五张，这样全部 20 张都能显示在屏幕上。各应用的 JPEG 质量标准不同，所以质量 90 在这四款应用中并不完全是同一设置。如果其中任何一台 Mac 快 5% 或慢 5%，所有等级字母都不会改变。计时器设置为如果另一个应用接管则停止，但我们没有记录是否有东西短暂遮住窗口。Lightroom Classic 的导入设置是在实际操作中核对的，不是每一轮都重新核对。"
+      "h": "86d58a349dc6",
+      "t": "我们于 2026 年 12 月 31 日在一台配备 M4 芯片、16 GB 内存和 1920 × 1080 屏幕的 Mac mini 上运行了 darktable 5.8.0、Lightroom Classic 16.1、RawTherapee 5.13 和 LightCraft 0.23.0。LightCraft 在 Google Chrome 159 中以我们自己构建的 Agent-Native 网页版（发布于 Agent-Native Desktop 0.2.2731）运行，其中包含我们针对大型 RAW 导出崩溃问题的补丁；LightCraft 自己发布的版本不含此修复。每款应用都处理了同样的 20 张 RAW 照片，分别来自 Canon、Sony、Nikon 和 Fujifilm 相机；最小的一张为 11.7 百万像素。各应用按轮换顺序交替测试五轮，取中间用时。JPEG 以质量 90、sRGB 格式保存。当画面停止变化或最后一个文件完成时，计时停止。会自动关闭的提示不计入时间。每款应用每项任务有 0.1 秒的宽限时间，不扣分。darktable 提亮照片最快，Lightroom Classic 导出最快。Lightroom Classic 显示新文件夹耗时最长，RawTherapee 提亮照片耗时最长，LightCraft 导出耗时远超其他应用。我们使用的是 Lightroom Classic，即同一 Adobe 套餐涵盖的桌面应用。新版 Lightroom 应用未包含在此，因为它会打开已登录账户自己的图库。Lightroom Classic 的速度评级计入 Lightroom 的总分。显示新照片一直运行到全部 20 张缩略图完成并变得清晰为止。RawTherapee 只打开文件夹。darktable 和 Lightroom Classic 会把照片添加到其图库中。每款应用都通过各自的命令、使用真实的点击和按键来打开文件夹。输入文件夹路径和移动指针不计入时间。Lightroom Classic 的导入窗口需要多点一次才会响应。我们将那一次点击排除在计时之外，这让 Lightroom Classic 拥有一次点击的优势。提亮是指把 +1.00 曝光粘贴到全部 20 张照片上，直到每张缩略图都显示新版本。LightCraft 将 20 张 JPEG 保存为一个 ZIP 文件，其导出计时一直持续到该文件完成为止。它的浏览器配置文件允许自动下载。darktable、Lightroom Classic 和 LightCraft 每轮都从空图库开始，我们清空了 RawTherapee 保存的缩略图。我们关闭了 Lightroom Classic 和 darktable 中的工具提示，在 darktable 中每行显示八张照片，并将 LightCraft 的 Square Grid 按文件名排序。各应用的 JPEG 质量标准不同，所以质量 90 在这四款应用中并不完全是同一设置。darktable 的 C 级取决于排除它会自动关闭的“imported 20 images”提示。单靠我们的计时器会把这条提示计入时间，同时还会计入 LightCraft 的“Added 1 photo”提示以及 Lightroom Classic 中不断变化的可用磁盘空间数字。计时器未经调整的结果为：darktable D (36.4)、Lightroom Classic D (34.9)、RawTherapee D (26.0) 和 LightCraft D (8.9)。更严格的判定会把那个数字以及 LightCraft 中的轻微淡出效果也计入，这会让 Lightroom Classic 得到 34.9 而不是 35.0。RawTherapee 的用时包含了一个面板中非常轻微的淡出效果。如果不算这个效果，得分将是：darktable C (60.5)、Lightroom Classic D (31.7)、RawTherapee D (26.0) 和 LightCraft D (8.9)。看不到用时或得分的 AI 评审员检查了每次显示新照片在何时结束。他们能看到各应用的窗口，因此能分辨出哪款是哪个应用。他们没有检查提亮或导出。由于我们盖在照片上的黑条挡住了 Lightroom Classic 的进度条，一位评审员关于 Lightroom Classic 的回答被作废，改由一位新的评审员重新作答。测试期间，我们调整了准备 Mac 的方式，四款应用采用了相同做法，且没有更改点击操作或计时终点。从第 2 轮的第 3 次尝试起，我们在每款应用上场前等待 Mac 安静下来。从第 3 轮的第 3 次尝试起，我们在那次等待之前先复制文件。第 4 轮和第 5 轮还在每项任务前增加了一次简短的静默检查。有八次尝试因为 macOS 后台任务（主要是跟踪文件更改）处于忙碌状态而被作废并重新运行。这是一次新测试，不是更正。12 月 24 日至 26 日的测试结果为：darktable C (67.9)、Lightroom Classic D (32.2)、RawTherapee D (23.2) 和 LightCraft D (7.3)。那次测试在四台 Mac 上运行，且是我们的计时器直接把文件夹交给 Lightroom Classic，而不是使用它的导入窗口。这一次，Lightroom Classic、darktable 和 RawTherapee 显示照片都花了更长时间。我们不知道 darktable 为什么会这样。"
     },
     "cmp:lightroom:trial.urn": {
       "h": "9d9ca3d9a36d",
@@ -1025,8 +1025,8 @@
       "t": "**RapidRAW 批量导出的速度最快。** RawTherapee 最先显示新照片。在相同设置下，RapidRAW 导出的成片比 darktable 和 LightCraft 略亮一些。\n\nLightCraft Desktop 是开发者的 Mac 应用，“Get”安装的是 Lightroom 对比中展示的网页版。Lightroom 未参与本次测试。"
     },
     "cmp:lightroom:add[0].method": {
-      "h": "243c7758935d",
-      "t": "我们在同一台 Mac 上交替运行 RapidRAW 1.7.5、darktable 5.8.0、RawTherapee 5.13 和 LightCraft Desktop 0.24.0，并取五轮测试的中位数。每款编辑器都对相同的 20 张照片应用了 +1.00，但亮度控制方式有所不同。每次导出均生成 20 个全尺寸文件（8 位 JPEG 或 16 位 TIFF）。TIFF 耗时在 darktable 中波动最大，从 24.7 秒到 34.3 秒不等。Lightroom 对比使用的是另一台 Mac 以及 LightCraft 网页版 0.23.0。"
+      "h": "29063752d22a",
+      "t": "我们在同一台 Mac 上交替运行 RapidRAW 1.7.5、darktable 5.8.0、RawTherapee 5.13 和 LightCraft Desktop 0.24.0，并取五轮测试的中位数。每款编辑器都对相同的 20 张照片应用了 +1.00，但亮度控制方式有所不同。每次导出均生成 20 个全尺寸文件（8 位 JPEG 或 16 位 TIFF）。TIFF 耗时在 darktable 中波动最大，从 24.7 秒到 34.3 秒不等。Lightroom 对比是另一次运行，使用的是 LightCraft 网页版 0.23.0。"
     }
   }
 }

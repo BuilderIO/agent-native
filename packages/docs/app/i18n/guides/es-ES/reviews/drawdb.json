@@ -113,8 +113,8 @@
       "t": "**dbdiagram.io fue lo más rápido en importar y organizar un diagrama de base de datos grande. ChartDB respondió más rápido a cambios menores** como renombrar una columna o eliminar una tabla.\n\ndrawDB mostró el diagrama rápidamente y luego se congeló. Los tiempos incluyen esa espera. Los diagramas más pequeños pueden comportarse de forma distinta."
     },
     "rev:drawdb:method[0][0]": {
-      "h": "379254ec29c1",
-      "t": "De 20 diseños de nuestras aplicaciones, cinco no se abrieron en la versión que instalas aquí, incluidos los cuatro diseños con enlaces."
+      "h": "7dde06ea9491",
+      "t": "De 20 diseños de nuestras aplicaciones, solo 1 de 20 volvió completo: 5 no se abrieron en la versión que instalas aquí (incluidos los cuatro diseños con enlaces), 2 no volvían a abrirse después de guardar y 12 perdieron los valores predeterminados de texto vacío."
     },
     "rev:drawdb:method[1][0]": {
       "h": "a8862cd1f0f7",
@@ -141,8 +141,8 @@
       "t": "Empezamos con 24 diseños publicados: 19 en SQL y 5 en DBML. Tomamos el DBML de los 16 diseños que abrió dbdiagram.io y lo probamos en drawDB. De los 6 que se abrieron, cambiamos el nombre de una columna, exportamos el DBML e intentamos volver a abrir cada exportación en ambos editores. Solo 2 de 16 volvieron completos. Antes de cargar dbdiagram.io, bloqueamos Sentry, Crisp y community.dbdiagram.io. De esos tres, la página solo intentó ponerse en contacto con Sentry."
     },
     "rev:drawdb:method[7][0]": {
-      "h": "ab636ac18b7a",
-      "t": "Prueba de apertura, 26 de diciembre de 2026: abrimos los mismos 10 diseños DBML publicados en drawDB y ChartDB en Linux. Solo contamos un diseño si todas las tablas del archivo aparecían en el diagrama. drawDB abrió 7 y ChartDB abrió 4. Un archivo publicado no contenía tablas, así que lo apartamos y fijamos un esquema de reemplazo con 4 tablas antes de probarlo en cualquiera de los editores. Esta prueba abre archivos; no cambia el nombre de una columna ni exporta una copia. La nota usa estos recuentos de apertura, porque ambos editores probaron los mismos archivos."
+      "h": "cdc88eb8eb1b",
+      "t": "Prueba de solo apertura, 26 de diciembre de 2026: abrimos los mismos 10 diseños DBML publicados en drawDB y ChartDB en Linux y solo contamos un diseño cuando todas las tablas del archivo aparecían en el diagrama. drawDB abrió 7 de 10 (eliminando una tabla de un diseño de 56 tablas y rechazando otros dos archivos) y ChartDB abrió 4 de 10. Un archivo publicado no contenía tablas, así que lo apartamos y fijamos un esquema de reemplazo con 4 tablas antes de probarlo en cualquiera de los editores. Esta prueba abre archivos, no cambia el nombre de una columna ni exporta una copia de vuelta. La nota usa estos recuentos de apertura, porque ambos editores probaron los mismos archivos."
     },
     "rev:drawdb:method[8][0]": {
       "h": "b707eb5d6594",
@@ -165,8 +165,8 @@
       "t": "Lo que debe aportar"
     },
     "rev:drawdb:compat.table.takeaway": {
-      "h": "e2675200ea80",
-      "t": "La nota solo cuenta la apertura de 10 diseños publicados, no la ida y vuelta tras renombrar una columna. Conserva tu DBML original junto a cualquier copia que muevas."
+      "h": "44cbe6df24f0",
+      "t": "La nota cubre solo abrir archivos DBML, no devolver ediciones. Conserva tu DBML original junto a cualquier copia que muevas."
     },
     "rev:drawdb:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -177,28 +177,28 @@
       "t": "Qué puede esperar"
     },
     "rev:drawdb:compat.table.row[0].c[0]": {
-      "h": "c60e912d610e",
-      "t": "2 de 16 completos"
+      "h": "82788cfb59d8",
+      "t": "Muy pocos volvieron intactos"
     },
     "rev:drawdb:compat.table.row[0].c[1]": {
-      "h": "fc5a3a31e085",
-      "t": "Diez diseños no se abrieron. De los seis que editamos, **tres exportaciones no volvieron a abrirse** en drawDB ni en dbdiagram.io. Una perdió sus definiciones de clave compuesta con nombre y dos mantuvieron el antiguo nombre de columna en un índice. Algunas exportaciones tenían varios problemas."
+      "h": "74cf228e5204",
+      "t": "Más de la mitad de los diseños publicados que probamos no se abrió. De los que pudimos editar, **la mitad no volvió a abrirse tras exportar** en drawDB o dbdiagram.io, uno perdió definiciones de clave compuesta con nombre y dos dejaron un índice apuntando al antiguo nombre de columna."
     },
     "rev:drawdb:compat.table.row[1].c[0]": {
-      "h": "15781b751ca7",
-      "t": "7 de 10 se abrieron con todas las tablas"
+      "h": "8df7ab06e149",
+      "t": "La mayoría abrió con todas las tablas"
     },
     "rev:drawdb:compat.table.row[1].c[1]": {
-      "h": "f97463e23439",
-      "t": "En una prueba de apertura separada, drawDB eliminó una tabla de un diseño de 56 tablas y rechazó otros dos archivos."
+      "h": "8b97535dfcb1",
+      "t": "En nuestra comprobación de apertura, drawDB eliminó una tabla de un diseño grande y rechazó otros dos archivos."
     },
     "rev:drawdb:compat.table.row[2].c[0]": {
-      "h": "41d2998ef9bc",
-      "t": "1 de 20 completo"
+      "h": "db64a3cab4c3",
+      "t": "Casi ninguno volvió intacto"
     },
     "rev:drawdb:compat.table.row[2].c[1]": {
-      "h": "5263f2d32163",
-      "t": "La mayoría de los diseños no se abrían en la versión que instalas aquí, no se reabrían tras guardar o perdían los valores predeterminados de texto vacío (5 no se abrieron, 2 no se reabrieron y 12 perdieron los valores predeterminados de texto vacío)."
+      "h": "543275c9672c",
+      "t": "Casi todos los diseños de nuestras propias aplicaciones no se abrieron en la versión que instalas aquí, no se reabrían tras guardar o perdieron los valores predeterminados de texto vacío."
     },
     "rev:drawdb:compat.table.row[3].c[0]": {
       "h": "8a66a4e99f95",
@@ -449,8 +449,8 @@
       "t": "Dimos a los tres la misma base de datos inventada, con 1,600 tablas y 1,599 enlaces. Usamos el sitio web de dbdiagram.io sin iniciar sesión, y las versiones públicas de drawDB 1.9.0 y ChartDB 1.21.0 localmente desde el código fuente. Get instala una versión ligeramente distinta de drawDB. Usamos Chrome 159 sin ventana visible en un Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 26.7.4) el 27 de diciembre de 2026. Usamos el tiempo intermedio para cada tarea, obtenido de cinco rondas para dbdiagram.io y cuatro para los demás, y concedimos una décima de segundo por tarea antes de descontar puntos."
     },
     "orig:dbdiagram-io:perf.limits": {
-      "h": "c0c2d41051c6",
-      "t": "Cada tiempo va desde justo antes del primer clic o pulsación de tecla hasta que la página vuelve a estar lista para usarse: el diagrama terminado ya está ahí, la página responde y no empieza ningún bloqueo de más de un segundo en los dos segundos siguientes. Si empieza uno, cuenta su final. No contamos los resaltados que se desvanecen sobre contenido que ya estaba ahí. En dbdiagram.io se renombra y se elimina en el texto. Eliminamos la tabla y sus enlaces con un solo Replace All, mientras que las otras dos aplicaciones tienen un botón de eliminación. Cada aplicación ordenó las tablas desde su propia disposición inicial. No medimos cuánto tardaba en reabrirse un diagrama guardado, porque dbdiagram.io necesita una cuenta para eso. En nuestra prueba del 26 de diciembre, drawDB estuvo listo antes que ChartDB tras la reapertura. Después de la ronda 3 dejamos de contar cambios de color que nadie puede ver. Eso redujo tres tiempos de ChartDB. En cualquier caso, obtiene una D."
+      "h": "17baf1a3d71a",
+      "t": "Cada tiempo va desde justo antes del primer clic o pulsación de tecla hasta que la página vuelve a estar lista para usarse: el diagrama terminado ya está ahí, la página responde y no empieza ningún bloqueo de más de un segundo en los dos segundos siguientes. Si empieza uno, cuenta su final. No contamos los resaltados que se desvanecen sobre contenido que ya estaba ahí. En dbdiagram.io se renombra y se elimina en el texto. Eliminamos la tabla y sus enlaces con un solo Replace All, mientras que las otras dos aplicaciones tienen un botón de eliminación. Cada aplicación ordenó las tablas desde su propia disposición inicial. No medimos cuánto tardaba en reabrirse un diagrama guardado, porque dbdiagram.io necesita una cuenta para eso. En nuestra prueba del 26 de diciembre, drawDB estuvo listo antes que ChartDB tras la reapertura. Después de la ronda 3 dejamos de contar cambios de color que nadie puede ver. Eso redujo tres tiempos de ChartDB. En cualquier caso, obtiene una D. Comprobamos el final de la tarea Arrange de dbdiagram.io dos veces por segundo, así que ese tiempo puede ser hasta medio segundo más largo."
     },
     "orig:dbdiagram-io:perf.evidence": {
       "h": "807d499e54d6",
@@ -583,10 +583,6 @@
     "rev:drawdb:story:share.clip.alt": {
       "h": "e2b12a2a29a7",
       "t": "El menú de exportación del diagrama ofrece DBML."
-    },
-    "rev:drawdb:story:sql.clip.alt": {
-      "h": "56caf2e9145a",
-      "t": "El editor web de drawDB importa un archivo PostgreSQL ficticio con tres tablas y una vista, muestra Tables (3), Views (0) y Problems 0 sin ningún aviso y luego borra todo de nuevo al lienzo en blanco"
     },
     "rev:drawdb:story:empty-default.clip.alt": {
       "h": "836f5c302be4",

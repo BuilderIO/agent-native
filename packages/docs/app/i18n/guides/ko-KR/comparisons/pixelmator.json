@@ -117,8 +117,8 @@
       "t": "Pixelmator Pro에서 레이어가 있는 Photoshop 파일을 열 수 있나요?"
     },
     "alt:pixelmator:orig.rev.qa[1].a": {
-      "h": "f095e88bc852",
-      "t": "**네, 텍스트, 마스크, Curves 조정은 따로 유지됐습니다.** 구독 앱에서 레이어가 일곱 개인 포스터 하나를 편집하거나 Photoshop으로 되돌려 보내지 않고 열었습니다."
+      "h": "b867aa6e9841",
+      "t": "**네, 텍스트, 마스크, Curves 조정은 따로 유지됐습니다.** 구독 앱에서 포스터를 연 결과입니다. Photoshop용으로 다시 저장하는 과정은 확인하지 않았습니다."
     },
     "alt:pixelmator:orig.rev.qa[1].sources[0]": {
       "h": "978e6f6f5c72",
@@ -241,8 +241,8 @@
       "t": "**PhotoCraft의 Photoshop 스타일 패널은 레이어 작업에 잘 맞습니다.** 개발자는 별도의 명령줄 앱을 사용해 MCP를 통해 문서를 살펴볼 수 있습니다."
     },
     "alt:pixelmator:app:photocraft.unique": {
-      "h": "b5f91726c76b",
-      "t": "**PhotoCraft Mac 앱에서** 포스터의 도시 이름을 바꾸고 PSD로 저장했습니다. Photoshop에서 텍스트를 계속 편집할 수 있었습니다."
+      "h": "edfc1956fb23",
+      "t": "**Mac용 PhotoCraft**에서 오타를 고친 뒤에도 Photoshop에서 텍스트를 편집할 수 있습니다. 인쇄 전에 정렬을 확인하세요."
     },
     "alt:pixelmator:app:photocraft.good": {
       "h": "51d6ad701494",
@@ -253,12 +253,12 @@
       "t": "**초기 알파 단계인 PhotoCraft에서 충돌이 발생한다는 보고가 있습니다.** Mac에서는 오려내기에 정리가 필요했고, AI 확대 도구는 없습니다."
     },
     "alt:pixelmator:app:photocraft.rev.intro": {
-      "h": "f50ad89adb4b",
-      "t": "**Photoshop을 사용한다면 PhotoCraft의 패널이 익숙하게 느껴질 것입니다.** Mac 앱에서 포스터 편집과 누끼 따기를 확인했고, Get을 선택하면 웹 버전이 설치됩니다."
+      "h": "b17ea999f0ad",
+      "t": "**Photoshop을 사용한다면 PhotoCraft의 패널이 익숙하게 느껴질 것입니다.** Mac 앱에서 포스터 편집과 누끼 따기를 확인했고, 여기서는 웹 버전이 설치됩니다."
     },
     "alt:pixelmator:app:photocraft.rev.good[0]": {
-      "h": "7ceb7c1f95ad",
-      "t": "**編集可能なテキストをPhotoshopに戻せます。** PhotoCraftで街の名前を変更しても、PhotoshopでPSDを開けば引き続き編集できました。"
+      "h": "2c0edaedd2b7",
+      "t": "**편집 가능한 텍스트를 Photoshop으로 다시 보낼 수 있습니다.** 정렬부터 확인하세요. 가운데 정렬한 글자가 살짝 밀릴 수 있습니다."
     },
     "alt:pixelmator:app:photocraft.rev.good[1]": {
       "h": "577895e58689",
@@ -266,23 +266,23 @@
     },
     "alt:pixelmator:app:photocraft.rev.good[2]": {
       "h": "78f85ac9bd91",
-      "t": "**ほぼどの環境でも動作します。** Windows、Linux、Intel Mac、Apple silicon Mac向けのバージョンがあります。"
+      "t": "**거의 모든 환경에서 실행됩니다.** Windows, Linux, Intel Mac과 Apple Silicon Mac용 버전이 있습니다."
     },
     "alt:pixelmator:app:photocraft.rev.bad[0]": {
       "h": "821521b7c3a5",
       "t": "**편집 중 충돌이 발생한다는 보고가 있습니다.** 레이어를 합칠 때를 포함합니다. 제작사는 PhotoCraft를 초기 알파라고 설명합니다."
     },
     "alt:pixelmator:app:photocraft.rev.bad[1]": {
-      "h": "3040952732d4",
-      "t": "**오려낸 부분에 배경 얼룩이 남을 수 있습니다.** PhotoCraft는 부엉이 주변 배경을 많이 남겼고, 더 타이트한 선택을 해도 머리 뒤와 귀털 사이에 얼룩이 남았습니다."
+      "h": "b9cc1f26e413",
+      "t": "**오려낸 부분에 배경 얼룩이 남을 수 있습니다.** 선택 영역을 좁혀도 잔깃털 주변은 다듬어야 할 수 있습니다."
     },
     "alt:pixelmator:app:photocraft.rev.bad[2]": {
       "h": "1f7d77950238",
-      "t": "**画面がごちゃごちゃして感じられることがあります。** Photoshopを使ったことがない方には、たくさんのパネルに戸惑うかもしれません。"
+      "t": "**화면이 복잡하게 느껴질 수 있습니다.** Photoshop에 익숙하지 않다면 수많은 패널이 부담스러울 수 있습니다."
     },
     "alt:pixelmator:app:photocraft.rev.q[0].text": {
       "h": "0e6a6dd56e5a",
-      "t": "…PhotoCraftをダウンロードしてから…もう戻っていません。無料で、使い慣れた感じがあり、必要なことはすべてできます。"
+      "t": "…PhotoCraft를 다운로드하고 나서… 이전 앱으로 돌아갈 생각이 없어요. 무료이고 익숙한 데다 필요한 일을 모두 할 수 있거든요."
     },
     "alt:pixelmator:app:photocraft.rev.q[0].source": {
       "h": "dd17cd69c905",
@@ -290,35 +290,35 @@
     },
     "alt:pixelmator:app:photocraft.rev.clip.alt": {
       "h": "78cd38914280",
-      "t": "PhotoCraftで、金魚草を白黒調整レイヤーで白黒にし、その後カラーに戻します。"
+      "t": "PhotoCraft에서 흑백 조정 레이어로 금어초 꽃을 흑백으로 바꿨다가 다시 컬러로 되돌리는 모습"
     },
     "alt:pixelmator:app:photocraft.rev.qa[0].q": {
       "h": "463604dfa6e3",
-      "t": "PhotoCraftを使うにはPhotoshopの知識が必要ですか？"
+      "t": "PhotoCraft를 쓰려면 Photoshop을 알아야 하나요?"
     },
     "alt:pixelmator:app:photocraft.rev.qa[0].a": {
       "h": "cefa0b98823e",
-      "t": "**いいえ。ただし、パネルとメニューの配置はPhotoshopに沿っています。** Pixelmator Proから乗り換える場合は、ツールを探す時間を見込んでください。"
+      "t": "**아니요. 다만 패널과 메뉴 배치는 Photoshop을 따릅니다.** Pixelmator Pro에서 넘어왔다면 도구를 찾는 데 시간이 좀 걸릴 수 있습니다."
     },
     "alt:pixelmator:app:photocraft.rev.qa[0].sources[0]": {
       "h": "1b53f9d167b4",
-      "t": "PhotoCraftの文書"
+      "t": "PhotoCraft 문서"
     },
     "alt:pixelmator:app:photocraft.rev.qa[1].q": {
       "h": "f43fc9a09e46",
-      "t": "PhotoCraftで小さな写真をAIで拡大できますか？"
+      "t": "PhotoCraft에서 AI로 작은 사진을 확대할 수 있나요?"
     },
     "alt:pixelmator:app:photocraft.rev.qa[1].a": {
       "h": "a627913a184e",
-      "t": "**いいえ。** 写真のサイズは変更できますが、細部を補うAIツールはありません。"
+      "t": "**아니요.** 사진 크기를 바꿀 수는 있지만 세부 묘사를 더해 주는 AI 도구는 없습니다."
     },
     "alt:pixelmator:app:photocraft.rev.qa[1].sources[0]": {
       "h": "cd80eb65e095",
-      "t": "PhotoCraftでできないことの一覧"
+      "t": "PhotoCraft에서 지원하지 않는 기능 목록"
     },
     "alt:pixelmator:app:photocraft.rev.qa[2].q": {
       "h": "88a6f00baa6c",
-      "t": "カメラのRAW写真をPhotoCraftで開けますか？"
+      "t": "카메라의 RAW 사진을 PhotoCraft에서 열 수 있나요?"
     },
     "alt:pixelmator:app:photocraft.rev.qa[2].a": {
       "h": "cb96e6fe507d",
@@ -326,15 +326,15 @@
     },
     "alt:pixelmator:app:photocraft.rev.qa[2].sources[0]": {
       "h": "86c3551a39a5",
-      "t": "Web版でのRAWテスト"
+      "t": "웹 버전 RAW 테스트"
     },
     "alt:pixelmator:app:photocraft.rev.qa[2].sources[1]": {
       "h": "898350340843",
-      "t": "コマンドラインツールでのRAWテスト"
+      "t": "명령줄 도구 RAW 테스트"
     },
     "alt:pixelmator:compat.heading": {
       "h": "1d46ce53bdc7",
-      "t": "無料アプリでPixelmatorのファイルを開けますか？"
+      "t": "무료 앱에서 Pixelmator 파일을 열 수 있나요?"
     },
     "alt:pixelmator:compat.body": {
       "h": "773b7d2dfe10",
@@ -342,43 +342,43 @@
     },
     "alt:pixelmator:compat.evidence": {
       "h": "978e6f6f5c72",
-      "t": "Pixelmator Proで作成したポスター"
+      "t": "Pixelmator Pro에서 연 포스터"
     },
     "alt:pixelmator:compat.table.takeaway": {
       "h": "c8154d30ac66",
       "t": "**두 편집기 모두 Pixelmator 프로젝트를 열지 못했습니다.** PSD 사본은 디자인의 모습을 유지할 수 있지만 편집 가능한 레이어는 잃습니다."
     },
     "alt:pixelmator:compat.table.caption": {
-      "h": "cae51daaf30f",
-      "t": "PSD 집계는 Photoshop 템플릿을 포함한다. Pixelmator Pro는 포스터 하나를 열었을 때 텍스트, 마스크, Curves 조정을 분리해 유지했다. 저희는 편집하거나 Photoshop으로 다시 보내지 않았다."
+      "h": "f6831ab569d5",
+      "t": "PSD 결과는 Photoshop 템플릿에 해당합니다. Pixelmator 프로젝트를 변환한 뒤 어떻게 보일지는 알 수 없습니다."
     },
     "alt:pixelmator:compat.table.col[0]": {
       "h": "9648839c01d7",
-      "t": "Pixelmatorファイル (.pxd)"
+      "t": "Pixelmator 파일(.pxd)"
     },
     "alt:pixelmator:compat.table.col[1]": {
       "h": "7f27aeff595f",
-      "t": "レイヤー付きPSD"
+      "t": "레이어가 있는 PSD"
     },
     "alt:pixelmator:compat.table.col[2]": {
       "h": "7ef84dcd839c",
-      "t": "確認できたこと"
+      "t": "예상 결과"
     },
     "alt:pixelmator:compat.table.row[0].c[0]": {
       "h": "864952095595",
-      "t": "10件中0件を開けました"
+      "t": "10개 중 0개 열림"
     },
     "alt:pixelmator:compat.table.row[0].c[1]": {
       "h": "3770c5941d67",
-      "t": "1.9.5で19件中10件に合格"
+      "t": "1.9.5에서 19개 중 10개 통과"
     },
     "alt:pixelmator:compat.table.row[0].c[2]": {
-      "h": "7fff229e4ecf",
-      "t": "**PXD 파일 열 개 중 어느 것도 열리지 않았습니다.** Compositor 1.9.5에서 통과한 PSD 열 개는 모두 편집 가능성이 떨어진 채 돌아왔고, 2.1.1에서는 전체 비교를 반복하지 않았습니다."
+      "h": "0b34cebac8c6",
+      "t": "**Compositor 프로젝트를 보관하세요.** 1.9.5에서는 정상으로 보이는 PSD도 편집 가능한 부분이 줄었습니다. 2.1.1에서는 전체 비교를 반복하지 않았습니다."
     },
     "alt:pixelmator:compat.table.row[1].c[0]": {
       "h": "864952095595",
-      "t": "10件中0件を開けました"
+      "t": "10개 중 0개 열림"
     },
     "alt:pixelmator:compat.table.row[1].c[1]": {
       "h": "bf066bfe41d3",
@@ -398,7 +398,7 @@
     },
     "alt:pixelmator:cred[2].text": {
       "h": "37edf03c6c73",
-      "t": "白黒と明るさの動画は、PhotoCraftのWeb版を示しています。"
+      "t": "흑백 및 밝기 영상은 PhotoCraft 웹 버전을 보여 줍니다."
     },
     "orig:pixelmator:plans": {
       "h": "599608ac1b02",
@@ -445,8 +445,8 @@
       "t": "브라우저에서 PSD를 빠르게 편집하는 경우"
     },
     "orig:pixelmator:perf.summary": {
-      "h": "3ad7f0729bac",
-      "t": "**Pixelmator Pro는 큰 PSD를 더 빨리 열고 크기를 조정했으므로, 편집을 시작하기까지 기다리는 시간이 줄어듭니다.**\n\n속도 등급은 Compositor 1.9.5와 Pixelmator Pro를 대상으로 합니다. 이 페이지의 Compositor 기능 대부분은 2.1.1 기준입니다.\n\nPhotoCraft의 속도 등급은 별도의 비교에서 사용한 다른 이미지를 반영합니다."
+      "h": "7644777e1088",
+      "t": "**Pixelmator Pro는 큰 PSD를 더 빨리 열고 크기를 조정했으므로, 편집을 시작하기까지 기다리는 시간이 줄어듭니다.**\n\n속도 등급은 Compositor 1.9.5와 Pixelmator Pro를 대상으로 합니다. 이 페이지의 Compositor 기능 대부분은 2.1.1 기준입니다.\n\nPhotoCraft의 속도 등급 문자는 더 작은 파일로 진행한 이전 테스트에서 나온 것입니다."
     },
     "orig:pixelmator:perf.scope": {
       "h": "ed9fc251a7ba",
@@ -493,12 +493,12 @@
       "t": "**이전 .pxd 프로젝트를 다시 열어야 하거나** 준비된 템플릿에 의존해야 한다면 Pixelmator Pro를 계속 사용하세요. 무료 편집기 중 어느 것도 Pixelmator Pro 파일을 직접 열지 못합니다.\n\n이미 한 번 비용을 냈고 앱이 필요한 작업을 한다면 계속 사용하세요. Warp만 필요하다면 두 대안 모두 무료로 제공합니다.\n\n**빠른 보정, 포스터, 표지가 필요하다면 macOS 26 이상을 실행하는 Apple silicon Mac에서 Compositor를 선택하세요.** 배울 패널이 더 적지만, PSD를 내보내면 텍스트가 픽셀로 바뀝니다.\n\n**Photoshop 파일을 주고받거나** Windows 또는 Linux도 사용한다면 PhotoCraft를 선택하세요. PhotoCraft의 Mac 앱에서는 편집 가능한 텍스트가 유지됐지만, 누끼는 다듬기가 필요했고 제작진은 아직 이를 초기 알파라고 부릅니다."
     },
     "cmp:pixelmator:method": {
-      "h": "16832a83a142",
-      "t": "Agent-Native 0.2.2490 · 메모리가 16GB인 Mac 한 대에서 LightCraft로 소니 61MP RAW 사진을 원본 크기로 내보냈습니다. JPEG를 다시 열었을 때 크기는 9504 × 6336픽셀이었습니다. 여러 종류의 사진을 일괄 내보낸 ZIP에서 일곱 장 모두 원본 크기로 열렸습니다.\n\n이전 웹 버전 테스트 · LightCraft 웹 앱에서는 42메가픽셀 RAW 사진이 든 배치 8개 중 6개가 충돌했습니다. 45메가픽셀에서 60메가픽셀 사이의 개별 내보내기 4개도 모두 충돌했습니다.\n\n기능은 각 앱의 설명서와 앱을 직접 사용한 경험에서 가져왔습니다. 점수는 앱이 목록 중 차지하는 비율이며, 부분 지원은 절반으로 계산합니다. A는 90 이상, B는 75 이상, C는 50 이상이고, 그보다 낮은 것은 D입니다.\n\nPixelmator Pro 5.0, 즉 Apple Creator Studio의 구독 버전을 등급 매겼습니다. $49.99 일회성 앱은 실행하지 않았으므로 일부 기능이 없을 수 있습니다. 5.0에서는 레이어가 7개인 PSD 하나를 열고 제목, 마스크, Curves 조정 레이어를 각각 선택할 수 있었습니다. 편집하거나 Photoshop으로 다시 보내지는 않았습니다.\n\n올빼미 사진에는 배경 제거(Remove Background)를 한 번 사용했고, 버스 사진에는 선택 영역 복구(Repair Selection)를 한 번 사용했습니다. 버스 주변 윤곽선은 무료 앱에서 사용한 것과 동일했습니다. 더 넓은 브러시로 먼저 시도해 사진의 훨씬 더 많은 부분을 덮어 결과가 더 나빴던 경우는 계산하지 않습니다. AI 리뷰어 두 명이 어느 앱이 만들었는지 모른 채 버스 사진 세 장을 평가했습니다. 두 명 모두 Compositor에 대해 부분적이라고 했습니다. Pixelmator Pro에 대해서는 의견이 달랐습니다. 한 명은 그렇다고 했고 한 명은 부분적이라고 했습니다. 그런 경우 부분적으로 하기로 미리 정해 두었습니다. PhotoCraft에 대해서도 의견이 달랐습니다. 한 명은 부분적이라고 했고 한 명은 아니라고 했습니다. 거기에도 부분적으로 적용했습니다. 5.0에서는 샘플 파일로 기능 8개를 더 시도했습니다. 펜 도구로 그리기, SVG 편집, 비디오 트리밍, 웹용 내보내기, CMYK로 저장, Warp, 복제 도구, Super Resolution입니다. 색상 컨트롤을 보여주기 위해 Pixelmator Pro 5.0에서 나비 사진을 열었습니다.\n\n이미지 설명 상자는 열었지만 그림은 생성하지 않았습니다. 이미지 생성, 크롭과 곧게 펴기, iPad 편집은 2026년 12월 26일 Apple 설명서에서 확인했습니다. 나머지 기능은 Apple 사용자 가이드, 제품 페이지, App Store 목록에서 가져왔습니다.\n\nPhotoCraft는 RAW 사진에서 절반의 점수를 받습니다. Get이 설치하는 웹 에디션은 시도한 RAW 파일을 현상하고 저장했지만, 미리보기는 비어 있었습니다.\n\nPhotoCraft는 버전 0.24.6이었습니다. Mac 앱에서 레이어 PSD를 편집하고 누끼와 객체 제거 검사를 실행했습니다.\n\n커맨드라인 도구로 RAW 파일 10개를 현상했습니다. 웹 에디션에서는 Canon CR2 하나를 밝게 조정해 PSD로 저장했습니다.\n\nGet은 웹 에디션을 설치하며, 이 역시 버전 0.24.6입니다. PhotoCraft의 다른 기능은 설명서에서 가져왔습니다.\n\nCompositor는 버전 2.1.1이었습니다. Mac 앱에서는 같은 사진으로 누끼와 객체 제거 검사를 실행했습니다. PSD 검사는 버전 1.9.5에서 실행했습니다. 두 개가 잘못 나와 2.1.1에서 반복했습니다. 둘 다 여전히 잘못 나왔습니다. 2.1.1 테스트 사본에서는 인터넷 접근, 업데이트 확인, AI 코딩 도구가 사용하는 폴더 접근을 끄고 다른 설정은 변경하지 않았습니다. Compositor의 다른 기능은 설명서와 코드에서 가져왔습니다.\n\nPixelmator Pro는 자체 포맷의 기준이므로 호환성은 Native라고 표기합니다. 전체 등급에서는 이를 제외합니다.\n\nChrome 159에서 Compositor 2.1.1과 PhotoCraft 웹 에디션 0.24.6으로 게시된 동일한 .pxd 파일 10개를 Mac에서 시도했습니다. Compositor는 읽지 못했고 PhotoCraft는 파일 형식을 거부했습니다.\n\nPhotoCraft가 PSD 템플릿 검사 19개 중 16개를 통과한 것은 웹 에디션에서였습니다. 무료 앱 리뷰의 PSD 파일 수는 Pixelmator Pro가 아닌 Photoshop에 대한 것입니다.\n\n각 앱의 사용자 피드백 출처는 보고서와 함께 나열합니다. 등급은 긍정적인 보고서의 비율이며, 혼합 보고서는 절반으로 계산합니다. 앱은 등급을 받으려면 보고서가 최소 3개 필요합니다. GitHub 댓글은 절대 계산하지 않습니다. 사람들이 그곳에 문제를 신고하러 가기 때문입니다."
+      "h": "bc648c71f13a",
+      "t": "Agent-Native 0.2.2490 · 메모리가 16GB인 Mac 한 대에서 LightCraft로 소니 61MP RAW 사진을 원본 크기로 내보냈습니다. JPEG를 다시 열었을 때 크기는 9504 × 6336픽셀이었습니다. 여러 종류의 사진을 일괄 내보낸 ZIP에서 일곱 장 모두 원본 크기로 열렸습니다.\n\n이전 웹 버전 테스트 · LightCraft 웹 앱에서는 42메가픽셀 RAW 사진이 든 배치 8개 중 6개가 충돌했습니다. 45메가픽셀에서 60메가픽셀 사이의 개별 내보내기 4개도 모두 충돌했습니다.\n\n기능은 각 앱의 설명서와 앱을 직접 사용한 경험에서 가져왔습니다. 점수는 앱이 목록 중 차지하는 비율이며, 부분 지원은 절반으로 계산합니다. A는 90 이상, B는 75 이상, C는 50 이상이고, 그보다 낮은 것은 D입니다.\n\nPixelmator Pro 5.0, 즉 Apple Creator Studio의 구독 버전을 등급 매겼습니다. $49.99 일회성 앱은 실행하지 않았으므로 일부 기능이 없을 수 있습니다. 5.0에서는 레이어가 7개인 PSD 하나를 열고 제목, 마스크, Curves 조정 레이어를 각각 선택할 수 있었습니다. 편집하거나 Photoshop으로 다시 보내지는 않았습니다.\n\n올빼미 사진에는 배경 제거(Remove Background)를 한 번 사용했고, 버스 사진에는 선택 영역 복구(Repair Selection)를 한 번 사용했습니다. 버스 주변 윤곽선은 무료 앱에서 사용한 것과 동일했습니다. 더 넓은 브러시로 먼저 시도해 사진의 훨씬 더 많은 부분을 덮어 결과가 더 나빴던 경우는 계산하지 않습니다. AI 리뷰어 두 명이 어느 앱이 만들었는지 모른 채 버스 사진 세 장을 평가했습니다. 두 명 모두 Compositor에 대해 부분적이라고 했습니다. Pixelmator Pro에 대해서는 의견이 달랐습니다. 한 명은 그렇다고 했고 한 명은 부분적이라고 했습니다. 그런 경우 부분적으로 하기로 미리 정해 두었습니다. PhotoCraft에 대해서도 의견이 달랐습니다. 한 명은 부분적이라고 했고 한 명은 아니라고 했습니다. 거기에도 부분적으로 적용했습니다. 5.0에서는 샘플 파일로 기능 8개를 더 시도했습니다. 펜 도구로 그리기, SVG 편집, 비디오 트리밍, 웹용 내보내기, CMYK로 저장, Warp, 복제 도구, Super Resolution입니다. 색상 컨트롤을 보여주기 위해 Pixelmator Pro 5.0에서 나비 사진을 열었습니다.\n\n이미지 설명 상자는 열었지만 그림은 생성하지 않았습니다. 이미지 생성, 크롭과 곧게 펴기, iPad 편집은 2026년 12월 26일 Apple 설명서에서 확인했습니다. 나머지 기능은 Apple 사용자 가이드, 제품 페이지, App Store 목록에서 가져왔습니다.\n\nPhotoCraft는 RAW 사진에서 절반의 점수를 받습니다. Get이 설치하는 웹 에디션은 시도한 RAW 파일을 현상하고 저장했지만, 미리보기는 비어 있었습니다.\n\nPhotoCraft는 버전 0.24.6이었습니다. Mac 앱에서 레이어 PSD를 편집하고 누끼와 객체 제거 검사를 실행했습니다.\n\n커맨드라인 도구로 RAW 파일 10개를 현상했습니다. 웹 에디션에서는 Canon CR2 하나를 밝게 조정해 PSD로 저장했습니다.\n\nGet은 웹 에디션을 설치하며, 이 역시 버전 0.24.6입니다. PhotoCraft의 다른 기능은 설명서에서 가져왔습니다.\n\nCompositor는 버전 2.1.1이었습니다. Mac 앱에서는 같은 사진으로 누끼와 객체 제거 검사를 실행했습니다. PSD 검사는 버전 1.9.5에서 실행했습니다. 두 개가 잘못 나와 2.1.1에서 반복했습니다. 둘 다 여전히 잘못 나왔습니다. 2.1.1 테스트 사본에서는 인터넷 접근, 업데이트 확인, AI 코딩 도구가 사용하는 폴더 접근을 끄고 다른 설정은 변경하지 않았습니다. Compositor의 다른 기능은 설명서와 코드에서 가져왔습니다.\n\nPixelmator Pro는 자체 포맷의 기준이므로 호환성은 Native라고 표기합니다. 전체 등급에서는 이를 제외합니다.\n\nChrome 159에서 Compositor 2.1.1과 PhotoCraft 웹 에디션 0.24.6으로 게시된 동일한 .pxd 파일 10개를 Mac에서 시도했습니다. Compositor는 읽지 못했고 PhotoCraft는 파일 형식을 거부했습니다.\n\nPhotoCraft가 PSD 템플릿 검사 19개 중 16개를 통과한 것은 웹 에디션에서였습니다. 무료 앱 리뷰의 PSD 파일 수는 Pixelmator Pro가 아닌 Photoshop에 대한 것입니다.\n\n각 앱의 사용자 피드백 출처는 보고서와 함께 나열합니다. 등급은 긍정적인 보고서의 비율이며, 혼합 보고서는 절반으로 계산합니다. 앱은 등급을 받으려면 보고서가 최소 3개 필요합니다. GitHub 댓글은 절대 계산하지 않습니다. 사람들이 그곳에 문제를 신고하러 가기 때문입니다.\n\nPixelmator Pro 5.0에서 Super Resolution으로 사진을 600 × 338에서 1800 × 1014로 확대했습니다. Mac용 PhotoCraft에서 포스터의 도시 이름을 바꾼 뒤에도 Photoshop에서 텍스트를 편집할 수 있었습니다. PNG에서 단어 중심은 Photoshop보다 3.5픽셀 왼쪽에 있었습니다."
     },
     "cmp:pixelmator:row:layers-and-groups.note": {
       "h": "cf8878e4f686",
-      "t": "3つともレイヤーをグループ化してまとめて移動できます。"
+      "t": "세 앱 모두 레이어를 그룹으로 묶어 함께 이동할 수 있습니다."
     },
     "cmp:pixelmator:row:crop.note": {
       "h": "8bd9004f5f9f",
@@ -506,11 +506,11 @@
     },
     "cmp:pixelmator:row:adjustment-layers.note": {
       "h": "94788ef171f1",
-      "t": "3つとも調整レイヤーに対応しているため、元の写真は下のレイヤーにそのまま残ります。"
+      "t": "세 앱 모두 조정 레이어를 지원하므로 아래의 원본 사진은 그대로 유지됩니다."
     },
     "cmp:pixelmator:row:remove-an-object.note": {
-      "h": "45c1bedba113",
-      "t": "3つのどのアプリでも、大きなものを削除した後は手直しが必要です。同じバスの写真で、輪郭を描いて自動塗りつぶしを各アプリで1回実行したところ、Pixelmator Proのサブスクリプション版が最も自然な仕上がりでしたが、丘の一部が複製され、岩の山が二重になりました。Compositorでは地平線に隙間ができ、PhotoCraftのMacアプリでは岩が繰り返し並んだような塊と、見える輪郭が残りました。無料アプリ2つでは小さな星を削除できましたが、Pixelmator Proでは試していません。"
+      "h": "262a3e0ee2e1",
+      "t": "**큰 물체를 지운 후 경계를 확인하세요.** 버스 사진에서는 구독형 Pixelmator Pro가 가장 자연스러웠지만 언덕 일부가 반복됐습니다. Compositor는 지평선이 끊겼고 Mac용 PhotoCraft는 윤곽이 남았습니다. 두 무료 앱은 작은 별을 지웠습니다. Pixelmator Pro에서는 시도하지 않았습니다."
     },
     "cmp:pixelmator:row:remove-a-background.note": {
       "h": "0a1f8c0eaded",
@@ -522,11 +522,11 @@
     },
     "cmp:pixelmator:row:layer-masks.note": {
       "h": "4847e52d992e",
-      "t": "3つのどのアプリでも、レイヤーの一部を隠して後から元に戻せます。"
+      "t": "세 앱 모두 레이어의 일부를 숨겼다가 나중에 다시 표시할 수 있습니다."
     },
     "cmp:pixelmator:row:web-formats.note": {
       "h": "f0b78cc6da64",
-      "t": "WebサイトやSNS投稿用の写真なら、どのアプリでも使えます。Pixelmator Proのサブスクリプション版では、3つの形式をまとめて書き出せました。"
+      "t": "웹사이트나 소셜 미디어용 이미지에는 세 앱 모두 적합합니다. Pixelmator Pro 구독 버전에서는 세 가지 형식으로 한 번에 내보낼 수 있었습니다."
     },
     "cmp:pixelmator:row:develop-raw-photos.note": {
       "h": "116a87fc2830",
@@ -534,11 +534,11 @@
     },
     "cmp:pixelmator:row:clone-stamp.note": {
       "h": "ded6095178e7",
-      "t": "写真のきれいな部分をコピーして、ほこりや配線、肌のシミなどを覆います。Pixelmator Proのサブスクリプション版では、水面の暗い点を隠しました。拡大すると、端に薄い跡が残っていました。"
+      "t": "사진의 깨끗한 부분을 복사해 먼지나 전선, 피부 잡티를 덮으세요. Pixelmator Pro 구독 버전에서 수면의 어두운 점을 가렸지만 확대하니 가장자리에 옅은 흔적이 남았습니다."
     },
     "cmp:pixelmator:row:draw-vector-shapes.note": {
       "h": "06f241f5756f",
-      "t": "Pixelmator Proのサブスクリプション版では、ペンツールで輪郭を描き、後から編集できました。Compositorには編集可能な長方形、楕円、線がありますが、自由な形を描くペンツールはありません。"
+      "t": "Pixelmator Pro 구독 버전에서는 펜 도구로 그린 윤곽선을 나중에도 편집할 수 있었습니다. Compositor는 사각형과 타원, 선을 편집할 수 있지만 직접 도형을 그릴 펜 도구는 없습니다."
     },
     "cmp:pixelmator:row:open-layered-psd-files.note": {
       "h": "16e527bd066f",
@@ -546,15 +546,15 @@
     },
     "cmp:pixelmator:row:save-layered-psd-files.note": {
       "h": "42bc1b09572a",
-      "t": "Appleによると、Pixelmator Proはレイヤー付きPSDを書き出せますが、テキストが編集可能なままかどうかは明記されていません。CompositorのPSDではレイヤーとマスクが保持されますが、テキストと効果はピクセルになり、調整レイヤーは書き出されません。"
+      "t": "Apple은 Pixelmator Pro가 레이어가 있는 PSD를 내보낸다고 안내하지만 텍스트를 계속 편집할 수 있는지는 밝히지 않습니다. Compositor의 PSD에는 레이어와 마스크가 유지되지만 텍스트와 효과는 픽셀로 바뀌고 조정 레이어는 빠집니다."
     },
     "cmp:pixelmator:row:edit-many-photos-at-once.note": {
       "h": "7c07afbf2546",
-      "t": "PhotoCraftでは手順を記録してフォルダ内の画像にまとめて実行できますが、一部のPhotoshopアクションは完全には読み込めません。Pixelmator Proでは、AppleのShortcutsアプリを使って同様の処理を作成できます。"
+      "t": "PhotoCraft는 작업 단계를 기록해 폴더 전체에 실행할 수 있지만 일부 Photoshop 액션은 완전히 불러오지 못합니다. Pixelmator Pro에서는 Apple 단축어 앱으로 이 과정을 구성합니다."
     },
     "cmp:pixelmator:row:enlarge-a-photo-with-ai.note": {
-      "h": "e62c04a9b0a7",
-      "t": "Pixelmator Proのサブスクリプション版では、Super Resolutionで写真を600 × 338から1800 × 1014ピクセルに拡大できました。雪の輪郭や枝はくっきりしましたが、岩の細かな質感はなめらかになりました。無料アプリでも写真のサイズは変更できますが、どちらもAIで細部を補う機能はありません。"
+      "h": "721a2d4fe751",
+      "t": "구독형 Pixelmator Pro는 사진의 가로와 세로를 각각 세 배로 늘릴 수 있습니다. Super Resolution은 나뭇가지를 선명하게 했지만 바위 질감은 매끈해졌습니다. 두 무료 편집기 모두 AI 확대를 지원하지 않습니다."
     },
     "cmp:pixelmator:row:make-images-from-text.note": {
       "h": "d3f565aaa96d",
@@ -653,12 +653,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:pixelmator:trial.summary": {
-      "h": "3ad7f0729bac",
-      "t": "**Pixelmator Pro는 큰 PSD를 더 빨리 열고 크기를 조정했으므로, 편집을 시작하기까지 기다리는 시간이 줄어듭니다.**\n\n속도 등급은 Compositor 1.9.5와 Pixelmator Pro를 대상으로 합니다. 이 페이지의 Compositor 기능 대부분은 2.1.1 기준입니다.\n\nPhotoCraft의 속도 등급은 별도의 비교에서 사용한 다른 이미지를 반영합니다."
+      "h": "7644777e1088",
+      "t": "**Pixelmator Pro는 큰 PSD를 더 빨리 열고 크기를 조정했으므로, 편집을 시작하기까지 기다리는 시간이 줄어듭니다.**\n\n속도 등급은 Compositor 1.9.5와 Pixelmator Pro를 대상으로 합니다. 이 페이지의 Compositor 기능 대부분은 2.1.1 기준입니다.\n\nPhotoCraft의 속도 등급 문자는 더 작은 파일로 진행한 이전 테스트에서 나온 것입니다."
     },
     "cmp:pixelmator:trial.method": {
-      "h": "f663d16ca270",
-      "t": "열기와 크기 조절은 2026년 12월 25일에 같은 모델의 개별 Mac mini(M4, 10코어, 메모리 16 GB, macOS 26.6.2)에서 각 앱을 실행해 측정했습니다. PNG 내보내기는 12월 28일에 메모리 48 GB와 macOS 27.2가 설치된 M5 Mac 한 대에서 두 앱을 모두 실행해 다시 측정했습니다. 처음 PNG 측정에서는 저장 창이 열려 있는 동안 Pixelmator Pro가 수행한 작업을 놓쳤고, Compositor의 “Working...” 표시가 사라질 때까지 기다리지 않았습니다. App Store의 Pixelmator Pro 5.0과 별도 테스트 사본의 Compositor 1.9.5를 사용했습니다. 이 페이지의 대부분 확인에 쓰인 Compositor 2.1.1은 측정하지 않았습니다. 각 앱은 모든 작업을 세 번씩 수행했고 중간값을 사용했습니다. 작업마다 0.1초는 감점 없이 허용하며, 적어도 한 앱이 1초 이상 걸린 작업만 집계합니다. 그림은 직접 만든 10,240 × 7,680픽셀, 2레이어 PSD입니다. 열기와 크기 조절에는 앱이 다시 응답하는지 확인하기 위해 다른 레이어를 클릭하는 동작이 포함됩니다. 내보내기는 첫 클릭부터 PNG 파일이 완전히 쓰이고 화면 변화가 멈추며 진행 표시가 사라질 때까지 측정합니다. 파일 이름과 폴더를 입력하는 시간은 그사이 앱이 작업 중이지 않은 한 포함하지 않습니다. 앱 실행 시간도 포함하지 않습니다. 측정된 열기 전에 앱은 이미 이 그림과 다른 그림 한 장을 열어 둔 상태였습니다. 모든 결과를 확인해 PNG는 모든 픽셀이 원본과 일치해야 했고, 축소한 그림은 정확한 크기와 두 레이어를 모두 유지해야 했습니다. PhotoCraft는 이 테스트에 포함되지 않았습니다. Pixelmator Pro는 저장 창이 파일 이름을 기다리는 약 0.5초 동안 계속 작업 중이었고 이를 시간에 포함했습니다. 이를 제외해도 Pixelmator Pro는 A를 유지하며 Compositor는 약 80점으로 여전히 B입니다. 별도의 3개 앱 테스트에서는 저장 창이 더 오래 열려 있어 이 작업 때문에 Pixelmator Pro의 PNG 내보내기에 6.7초가 더해졌습니다. 열기와 크기 조절에서는 두 대의 Mac을 사용했고, Compositor 쪽 Mac의 디스크 쓰기가 약 5% 느렸습니다. 그 측정에서 어느 앱의 시간을 5% 빠르게 하거나 느리게 해도 등급 문자는 바뀌지 않습니다. 작업마다 0.1초의 여유를 둡니다. 대신 클릭마다 적용하면 Compositor가 A를 받게 됩니다. 열기와 크기 조절에서 Pixelmator Pro의 그림이 측정보다 실제로 0.06초 늦게 끝났다면 Compositor 역시 A를 받게 됩니다. 크기 조절 방식은 두 앱 모두 Nearest Neighbor를 선택했습니다. Pixelmator Pro는 기본값이 Bilinear이므로 매 회차 전에 다시 그 값으로 되돌렸습니다. 방식을 고르는 시간은 두 앱 모두 포함하지 않습니다. 열기와 크기 조절에서는 다른 레이어를 클릭하기 전에 2초를 기다렸으며 이 대기 시간은 포함하지 않습니다. Compositor의 “Working...” 표시는 열기와 크기 조절에서 관찰하던 영역 밖에 있었으므로 그 시간들은 표시가 사라질 때까지 기다리지 않았습니다. Compositor의 PNG에는 투명도용 네 번째 채널이 있고 Pixelmator Pro의 PNG에는 없습니다. 두 파일 모두 모든 픽셀이 완전히 불투명합니다."
+      "h": "9539b622d3fb",
+      "t": "열기와 크기 조절은 2026년 12월 25일에 같은 모델의 개별 Mac mini(M4, 10코어, 메모리 16 GB, macOS 26.6.2)에서 각 앱을 실행해 측정했습니다. PNG 내보내기는 12월 28일에 메모리 48 GB와 macOS 27.2가 설치된 M5 Mac 한 대에서 두 앱을 모두 실행해 다시 측정했습니다. 처음 PNG 측정에서는 저장 창이 열려 있는 동안 Pixelmator Pro가 수행한 작업을 놓쳤고, Compositor의 “Working...” 표시가 사라질 때까지 기다리지 않았습니다. App Store의 Pixelmator Pro 5.0과 별도 테스트 사본의 Compositor 1.9.5를 사용했습니다. 이 페이지의 대부분 확인에 쓰인 Compositor 2.1.1은 측정하지 않았습니다. 각 앱은 모든 작업을 세 번씩 수행했고 중간값을 사용했습니다. 작업마다 0.1초는 감점 없이 허용하며, 적어도 한 앱이 1초 이상 걸린 작업만 집계합니다. 그림은 직접 만든 10,240 × 7,680픽셀, 2레이어 PSD입니다. 열기와 크기 조절에는 앱이 다시 응답하는지 확인하기 위해 다른 레이어를 클릭하는 동작이 포함됩니다. 내보내기는 첫 클릭부터 PNG 파일이 완전히 쓰이고 화면 변화가 멈추며 진행 표시가 사라질 때까지 측정합니다. 파일 이름과 폴더를 입력하는 시간은 그사이 앱이 작업 중이지 않은 한 포함하지 않습니다. 앱 실행 시간도 포함하지 않습니다. 측정된 열기 전에 앱은 이미 이 그림과 다른 그림 한 장을 열어 둔 상태였습니다. 모든 결과를 확인해 PNG는 모든 픽셀이 원본과 일치해야 했고, 축소한 그림은 정확한 크기와 두 레이어를 모두 유지해야 했습니다. PhotoCraft는 이 테스트에 포함되지 않았습니다. Pixelmator Pro는 저장 창이 파일 이름을 기다리는 약 0.5초 동안 계속 작업 중이었고 이를 시간에 포함했습니다. 이를 제외해도 Pixelmator Pro는 A를 유지하며 Compositor는 약 80점으로 여전히 B입니다. 열기와 크기 조절에서는 두 대의 Mac을 사용했고, Compositor 쪽 Mac의 디스크 쓰기가 약 5% 느렸습니다. 그 측정에서 어느 앱의 시간을 5% 빠르게 하거나 느리게 해도 등급 문자는 바뀌지 않습니다. 작업마다 0.1초의 여유를 둡니다. 대신 클릭마다 적용하면 Compositor가 A를 받게 됩니다. 열기와 크기 조절에서 Pixelmator Pro의 그림이 측정보다 실제로 0.06초 늦게 끝났다면 Compositor 역시 A를 받게 됩니다. 크기 조절 방식은 두 앱 모두 Nearest Neighbor를 선택했습니다. Pixelmator Pro는 기본값이 Bilinear이므로 매 회차 전에 다시 그 값으로 되돌렸습니다. 방식을 고르는 시간은 두 앱 모두 포함하지 않습니다. 열기와 크기 조절에서는 다른 레이어를 클릭하기 전에 2초를 기다렸으며 이 대기 시간은 포함하지 않습니다. Compositor의 “Working...” 표시는 열기와 크기 조절에서 관찰하던 영역 밖에 있었으므로 그 시간들은 표시가 사라질 때까지 기다리지 않았습니다. Compositor의 PNG에는 투명도용 네 번째 채널이 있고 Pixelmator Pro의 PNG에는 없습니다. 두 파일 모두 모든 픽셀이 완전히 불투명합니다."
     },
     "cmp:pixelmator:qa[0][0]": {
       "h": "64538a8a4cb6",
@@ -713,8 +713,8 @@
       "t": "주로 RAW 사진을 편집한다면 어떻게 해야 하나요?"
     },
     "cmp:pixelmator:qa[4][1]": {
-      "h": "177ea54c81f5",
-      "t": "**LightCraft의 무료 Mac 앱은 사진 컬렉션 전체를 정렬하고 편집할 수 있습니다.** 여기 있는 편집기는 한 번에 사진 한 장에 집중합니다.\n\n메모리가 16GB인 Mac 한 대에서 LightCraft로 소니 61MP RAW 사진을 원본 크기로 내보냈습니다."
+      "h": "16dcf62c4a26",
+      "t": "**LightCraft의 무료 Mac 앱은 사진 컬렉션 전체를 정렬하고 편집할 수 있습니다.** 여기 있는 편집기는 한 번에 사진 한 장에 집중합니다."
     },
     "cmp:pixelmator:qa[4][2]": {
       "h": "ee8612879576",
@@ -741,24 +741,44 @@
       "t": "GitHub, 2026"
     },
     "cmp:pixelmator:speed[PhotoCraft]": {
-      "h": "b00316911e26",
-      "t": "604 MB 레이어 PSD를 사용하는 M5 Pro Mac에서 Compositor와 비교해 여는 시간, PNG 내보내기, PSD 저장을 측정했습니다. PhotoCraft는 본 Pixelmator Pro 테스트에서 더 큰 파일을 열지 못했습니다."
+      "h": "517e7c2c3d8c",
+      "t": "이것은 12월 31일 테스트 이전부터 PhotoCraft가 가지고 있던 속도 등급 문자이며, 새 결과가 아닙니다. 12월 30일에 604 MB 파일로 PhotoCraft 웹 버전과 Compositor를 비교한 테스트에서 나온 것입니다. 12월 31일에는 더 큰 파일로 PhotoCraft 0.24.6이 Compositor 단독 비교에서 C를 받았습니다. Compositor의 열기와 PNG 시간이 Pixelmator Pro 테스트 때보다 15% 넘게 달라졌기 때문에, 그 C는 이 페이지의 기준에 올릴 수 없습니다. 새 테스트로 이 등급 문자가 내려갈 수는 있지만 올라갈 수는 없습니다. Pixelmator Pro는 두 번의 PhotoCraft 테스트 중 어느 쪽에도 포함되지 않았습니다."
     },
     "cmp:pixelmator:add[0].scope": {
       "h": "d139854e875f",
       "t": "M5 Mac 한 대에서 세 차례 테스트 · 2026년 12월 30일"
     },
     "cmp:pixelmator:add[0].summary": {
-      "h": "8a7754653864",
-      "t": "Pixelmator Pro가 Compositor나 PhotoCraft보다 먼저, 가장 빨리 파일을 열었습니다. 전체 PNG는 PhotoCraft가 가장 먼저 내보냈습니다. 레이어 PSD는 Compositor가 가장 먼저 저장했습니다. 이 결과는 주요 등급과 별개입니다."
+      "h": "cfc969db0a81",
+      "t": "Pixelmator Pro가 Compositor나 PhotoCraft보다 먼저, 가장 빨리 파일을 열었습니다. 레이어 PSD는 Compositor가 가장 먼저 저장했습니다. 이 결과는 주요 등급과 별개입니다."
+    },
+    "cmp:pixelmator:add[0].timesNote": {
+      "h": "22b25f57abb0",
+      "t": "Mac mini에서 진행한 Compositor와 PhotoCraft의 최신 테스트에서는 PNG 내보내기가 Compositor에서 더 빨랐습니다."
     },
     "cmp:pixelmator:add[0].method": {
       "h": "28d1e3201ac7",
       "t": "2026년 12월 30일, 같은 604 MB 합성 PSD(8192 × 6144, 래스터 레이어 3개)를 Compositor 1.9.5 (build 91), Pixelmator Pro 5.0 (Creator Studio, build 5.0.97), Chrome for Testing 159.0.8154.6에서 로컬로 실행한 웹용 PhotoCraft 0.24.6으로 열었습니다. 메모리 48 GB, macOS 27.2의 M5 Pro Mac 한 대를 사용했습니다. 작업마다 유효 라운드 3회를 실행했으며 가운데 시간을 반영합니다. 열기에서는 앱들이 번갈아 먼저 실행했습니다. 각 시간은 작업을 시작한 입력부터 화면에 완료된 결과가 보이고, 저장 파일이 있으면 그 변경이 멈출 때까지(둘 중 늦은 쪽)입니다. Compositor의 내보내기 창은 PSD로 열리므로 PNG를 고르는 클릭이 한 번 더 필요하며 이를 포함했습니다. PhotoCraft는 PSD를 쓴 지 90초가 지나도 “Saving…”을 표시했으므로 저장 시간은 90초 초과로 계산합니다. 파일 자체는 온전했습니다."
     },
+    "cmp:pixelmator:add[1].scope": {
+      "h": "314db46792de",
+      "t": "M4 Mac mini 한 대에서 5라운드 · 2026년 12월 31일"
+    },
+    "cmp:pixelmator:add[1].metric": {
+      "h": "a5f01f487958",
+      "t": "Mac 한 대에서 비교한 Compositor와 PhotoCraft"
+    },
+    "cmp:pixelmator:add[1].summary": {
+      "h": "1361cf9c3b15",
+      "t": "**Compositor가 PhotoCraft보다 아주 큰 그림을 더 빨리 열고, 내보내고, 축소했습니다.** Mac 한 대에서 두 앱을 비교한 이 테스트에서 Compositor는 속도 A를, PhotoCraft는 C를 받았습니다. PhotoCraft의 C는 D에 가깝습니다."
+    },
+    "cmp:pixelmator:add[1].method": {
+      "h": "3271a6a3059f",
+      "t": "2026년 12월 31일에 M4 칩, 메모리 16 GB, macOS 26.6.2가 설치된 Mac mini 한 대에서 Compositor 2.2.1과 대용량 파일용 변경을 적용한 PhotoCraft 0.24.6(저희 Store가 설치하는 버전)을 실행했습니다. PhotoCraft는 Agent-Native Desktop 0.2.2733 안에서 실행했습니다. 두 앱 모두 Pixelmator Pro 테스트에 쓴 10,240 × 7,680, 2레이어 PSD를 사용했습니다. 두 앱이 5라운드 동안 번갈아 먼저 실행했고, 중간값을 사용합니다. 열기와 축소에는 다른 레이어를 클릭하는 동작이 포함됩니다. 그 클릭 앞의 약 16초 대기 시간은 포함하지 않습니다. 저장 창이 열려 있는 동안처럼 저희 클릭 사이에 앱이 하는 작업은 포함합니다. 각 앱은 작업마다 0.1초를 감점 없이 받습니다. PhotoCraft는 5라운드 모두에서 PNG 내보내기부터 축소까지 “Memory is nearly full” 알림을 띄웠습니다. Compositor는 한 번도 띄우지 않았습니다.\n\nPhotoCraft는 54.8점으로 C를, Compositor는 100점을 받았습니다. 이 C는 아슬아슬합니다. 축소 작업을 빼면 PhotoCraft는 약 49점으로 D를 받게 됩니다. 클릭 사이의 작업을 빼면 PhotoCraft는 약 60점이 됩니다. 클릭할 때 버튼을 누르고 있는 40밀리초를 빼면 54.2점이 됩니다. 클릭 사이의 그 작업 때문에 축소 시간은 약 1.7초에서 2.3초까지 15% 넘게 들쭉날쭉했습니다. PhotoCraft의 Export 메뉴는 타이머가 시작되기 전에 포인터가 올려져 있는 동안 열렸으며, 이는 PhotoCraft에 유리합니다. Compositor가 자체 창에서 저희를 기다리는 동안 뜬 “Working...” 표시는 포함하지 않았습니다. 시간이나 점수를 보지 않은 AI 판독기 두 대가 각 단계가 끝난 시점을 정했고, 의견이 갈리면 세 번째가 결정했습니다. 확실하지 않을 때는 PhotoCraft에 더 불리한 쪽으로 판단했습니다. Pixelmator Pro는 이 테스트에 없었으므로, 이 시간들을 이전 결과와 비교하지 마세요.\n\n**PhotoCraft 웹 버전.** PhotoCraft의 자체 웹 버전인 릴리스 0.25.0도 같은 Mac의 Chrome에서 파일을 열었습니다. 등급은 매기지 않습니다. 위의 두 앱과 마찬가지로 클릭할 때 버튼을 누르고 있는 40밀리초를 포함하면 중간값은 열기 5.23초, PNG 내보내기 3.86초, 축소 2.26초로, 점수는 50.1점이 됩니다. 측정 전에 정한 이 테스트의 규칙에서는 그 누르는 시간을 빼며, 이 경우 5.15초, 3.78초, 2.10초로 점수는 49.5점이 됩니다. 두 점수가 C와 D 사이 경계의 양쪽에 놓여 있어 웹 버전은 등급 문자를 받지 않습니다. 클릭 사이의 작업을 빼면 약 64점이 됩니다. “Memory is nearly full” 알림 역시 5라운드 모두에서 떴습니다."
+    },
     "alt:pixelmator:app:photocraft.slides[0].alt": {
       "h": "69afae2c877d",
-      "t": "PhotoCraftでフクロウの周りに枠を描いた後の画像。頭の後ろと耳の間に背景が残っています"
+      "t": "PhotoCraft에서 올빼미 주위에 상자를 그린 뒤에도 머리 뒤와 귀깃 사이에 배경이 남은 모습"
     }
   }
 }

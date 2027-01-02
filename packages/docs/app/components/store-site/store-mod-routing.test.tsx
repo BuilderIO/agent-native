@@ -11,7 +11,6 @@ import deDE from "../../i18n/de-DE";
 import enUS from "../../i18n/en-US";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
 import Detail, { loader, meta } from "../../routes/apps.mods.$slug";
-import { agentNativeSocialImageUrl } from "../../seo";
 import { canonicalPathForPath } from "../docs-seo";
 import { SnackbarProvider } from "../website-redesign/ds/snackbar";
 import commandMods from "./store-command-mods.json" with { type: "json" };
@@ -83,6 +82,26 @@ async function openMod(id: string) {
     heading: await screen.findByRole("heading", { level: 1 }),
   };
 }
+
+it("credits the original Foyer film on the bundle page", async () => {
+  await openMod("foyer");
+  const link = screen.getByRole("link", { name: /Foyer video by @_spacepi/ });
+  expect(link.getAttribute("href")).toBe(
+    "https://x.com/_spacepi/status/2138711609396941103",
+  );
+});
+
+it.each(["j3-code", "workspace-panel", "image-switcher"])(
+  "credits the original video on the %s listing",
+  async (id) => {
+    await openMod(id);
+    const link = screen.getByRole("link", { name: /J3 Code video by @worlz_/ });
+    expect(link.getAttribute("href")).toBe(
+      "https://x.com/worlz_/status/2138319201064419771",
+    );
+  },
+);
+
 // oracle-change: the command opens from a button beside Get, or on its own where Desktop can't install the mod.
 it.each(published)(
   "offers $id only the ways it can be installed",
@@ -157,6 +176,7 @@ it.each(published)(
       ),
     ).toBe(true);
     const card = cardFor(mod.id);
+    expect(card).toBeTruthy();
     const head = meta({
       loaderData: { mod, ...(card && { card }) },
       matches: [],
@@ -165,7 +185,7 @@ it.each(published)(
     });
     expect(head).toContainEqual({
       property: "og:image",
-      content: card ?? agentNativeSocialImageUrl(modName(mod.id)),
+      content: card,
     });
     expect(JSON.stringify(head)).not.toContain("unrelated");
     expect(
@@ -318,9 +338,10 @@ it("indexes only complete records and shares cards while retaining original scre
       content: "noindex",
     });
     const pictures = [{ property: "og:image" }, { name: "twitter:image" }];
+    expect(card).toBeTruthy();
     expect(tags).toEqual(
       expect.arrayContaining(
-        detail ? pictures.map((tag) => ({ ...tag, content: card })) : [],
+        pictures.map((tag) => ({ ...tag, content: card })),
       ),
     );
     const indexable = isModIndexable(mod);

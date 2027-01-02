@@ -193,8 +193,8 @@
       "t": "**무료 비교는 구조에서 멈춥니다.** Community는 스키마 차이 나열이 가능합니다. 테이블 전체 두 개의 행을 비교하려면 Enterprise나 Ultimate가 필요합니다."
     },
     "alt:datagrip:app:dbeaver.rev.bad[2]": {
-      "h": "dc95d02470b8",
-      "t": "**이름을 바꿔도 저장한 SQL은 그대로입니다.** DataGrip은 이름을 바꾸기 전에 그 열을 쓰는 쿼리를 보여 줍니다. SQLite 테스트에서 DBeaver 26.3.1은 그런 목록을 보여 주지 않았습니다."
+      "h": "500a77f0928f",
+      "t": "**이름을 바꿔도 저장한 SQL은 그대로입니다.** DataGrip은 열 이름을 바꾸기 전에 그 열을 쓰는 쿼리를 보여 줍니다. DBeaver는 SQLite에서 그런 목록을 보여 주지 않았으므로 열 이름을 바꾸기 전에 저장된 쿼리를 직접 검색하세요."
     },
     "alt:datagrip:app:dbeaver.rev.q[0].text": {
       "h": "2175fe278c1e",
@@ -429,7 +429,7 @@
       "t": "**DataGrip 프로젝트 폴더를 가져온 다음** 비밀번호를 다시 입력하고 SSH 터널을 다시 설정하세요. 스키마를 일치시키는 스크립트 생성이나 전체 테이블 비교에는 Enterprise 또는 Ultimate가 필요합니다."
     },
     "alt:datagrip:compat.table.row[2].c[0]": {
-      "h": "f02a9ee342da",
+      "h": "d3db9c540089",
       "t": "SQL 파일은 열림, 연결 가져오기 없음"
     },
     "alt:datagrip:compat.table.row[2].c[1]": {
@@ -697,8 +697,8 @@
       "t": "직장에서 여러 종류의 데이터베이스를 사용하고 무료 앱 하나를 원한다면 DBeaver로 전환하세요.\n\nDbGate Community도 업무용으로 무료이며 MongoDB를 지원합니다.\n\n하루 대부분 복잡한 SQL을 작성한다면 DataGrip을 계속 사용하세요. **자동 완성, 안전한 이름 변경, 비교 기능을 함께 제공하는 점은 무료 앱들이 따라오지 못합니다.**\n\nDataGrip은 이름 변경이 어떤 쿼리에 영향을 주는지 보여주고, 두 스키마를 일치시키는 스크립트를 작성합니다. 유료 업무에는 구독이 필요하지만 개인 프로젝트는 무료입니다."
     },
     "cmp:datagrip:method": {
-      "h": "a58df6eb1851",
-      "t": "별도의 유료 에디션이 필요한 기능은 점수를 받지 못합니다. DBeaver Community는 Compare results 모드가 열려 있는 두 결과에 불러온 행만 비교하기 때문에 데이터 비교 항목에서 절반의 점수를 받습니다."
+      "h": "75297c3afee4",
+      "t": "별도의 유료 에디션이 필요한 기능은 점수를 받지 못합니다. DBeaver Community는 Compare results 모드가 열려 있는 두 결과에 불러온 행만 비교하기 때문에 데이터 비교 항목에서 절반의 점수를 받습니다. 저희는 앱 및 모드에 DBeaver를 소개하고 있으며, DBeaver용 모드도 직접 만듭니다."
     },
     "cmp:datagrip:row:browse-tables.note": {
       "h": "1d9351da7011",
@@ -733,7 +733,7 @@
       "t": "DataGrip과 DBeaver 모두 테이블이나 쿼리 결과를 내보냅니다. DbGate는 CSV와 JSON도 내보냅니다."
     },
     "cmp:datagrip:row:safe-rename.note": {
-      "h": "e869ec24fbee",
+      "h": "176f0b3c1671",
       "t": "DataGrip은 옛 이름을 쓰는 곳을 업데이트하고 먼저 목록을 보여 줍니다. DBeaver에는 저장 스크립트 하나의 별칭 이름 변경을 고칠 방법이 없고, 아직 열린 요청입니다. DbGate는 열 이름을 바꿀 수 있지만 옛 이름을 쓰는 저장 쿼리를 업데이트할 방법은 찾지 못했습니다."
     },
     "cmp:datagrip:row:join-completion.note": {

@@ -41,11 +41,11 @@
       "t": "**Considere quais grupos de pessoas você quer acompanhar.** O plano gratuito do PostHog permite salvar grupos com base no que as pessoas fizeram, como visitar a página de cadastro sem concluir o processo. O Amplitude lista grupos salvos no Plus.\n\nO plano gratuito do PostHog inclui jornadas básicas. Os recursos avançados, como agrupar páginas semelhantes, exigem um plano pago. Confira se a visualização básica mostra a jornada que você quer acompanhar."
     },
     "rev:posthog:takeaway": {
-      "h": "bb1966e9644c",
-      "t": "**Escolha o PostHog se os engenheiros investigam problemas no fluxo de cadastro.** Eles podem conferir gravações, atribuir erros e testar uma correção com um sinalizador de recurso.\n\nAntes de trocar, estime o custo com base na proporção de eventos associados a pessoas identificadas.\n\n**Continue com o Amplitude se a equipe já depende dos painéis dele** e o plano gratuito atende às suas necessidades. Você pode gravar mais visitas de graça e não precisa recriar esses gráficos."
+      "h": "68d69eea15a2",
+      "t": "**Escolha o PostHog se os engenheiros investigam problemas no fluxo de cadastro.** Eles podem conferir gravações, atribuir erros e testar uma correção com um sinalizador de recurso.\n\nAntes de trocar, estime o custo com base na proporção de eventos associados a pessoas identificadas.\n\n**Continue com o Amplitude se a equipe já depende dos painéis dele** e o plano gratuito atende às suas necessidades. Você não vai precisar recriar esses gráficos."
     },
     "rev:posthog:feedback": {
-      "h": "7005c5c2166b",
+      "h": "0fa201ba58f2",
       "t": "Usamos a documentação dos desenvolvedores para os recursos, preços e limites de migração do PostHog Cloud e do Amplitude. Testamos a importação do Amplitude no nosso próprio PostHog auto-hospedado. As imagens de reprodução e de funil são capturas do nosso próprio servidor executando o projeto de demonstração do PostHog com dados de amostra.\n\nO feedback dos usuários não inclui rastreadores de bugs. Última atualização: dezembro de 2026."
     },
     "rev:posthog:desc": {
@@ -85,8 +85,8 @@
       "t": "Posso levar meu histórico do Amplitude para o PostHog?"
     },
     "rev:posthog:compat.body": {
-      "h": "690dff3b43d9",
-      "t": "**O PostHog auto-hospedado recebeu nossa exportação fictícia do Amplitude.** Chegaram todos os 10 eventos e todos os 5 usuários, e todas as 248 verificações de propriedades passaram, datas incluídas. Os horários foram gravados com alguns milissegundos de atraso. Todos os eventos mostraram a versão do sistema do próprio importador (12.0.0) como a versão do sistema do visitante, então esse dado fica errado após a importação. Adicionamos o worker de importação manualmente e usamos nosso próprio armazenamento local de arquivos, então uma instalação padrão pode se comportar de outro jeito. Não testamos a via direta pela API do Amplitude, o PostHog Cloud, grupos nem importar duas vezes.\n\n**Use os dois serviços lado a lado antes de comparar os totais.** O PostHog informa que filtra bots por padrão, enquanto o Amplitude não. Por isso, a contagem de visitantes pode ser diferente."
+      "h": "c54506ebd72d",
+      "t": "**Confira os dados de versão de SO do visitante após uma importação do Amplitude.** Na nossa importação auto-hospedada de uma exportação fictícia, todos os eventos mantiveram suas propriedades e datas, mas mostraram a própria versão de SO do importador em vez da do visitante. Não testamos a importação do Amplitude no PostHog Cloud.\n\n**Use os dois serviços lado a lado antes de comparar os totais.** O PostHog informa que filtra bots por padrão, enquanto o Amplitude não. Por isso, a contagem de visitantes pode ser diferente."
     },
     "rev:posthog:compat.evidence": {
       "h": "68c27a499f3a",
@@ -165,8 +165,8 @@
       "t": " oferece o gráfico de resultados apenas nos planos Growth e Enterprise."
     },
     "rev:posthog:story:experiments.b[2].t[0]": {
-      "h": "a42be145a714",
-      "t": "A imagem mostra a própria tela de resultados do PostHog, rodando localmente com dados de exemplo inventados: o checkout original converteu a 25.00%, uma variante de uma etapa a 32.95% e uma variante expressa a 29.55%. Os valores ilustram a tela, não compradores reais."
+      "h": "5db331513b9f",
+      "t": "A imagem mostra a tela de resultados de experimento do PostHog com dados de amostra, para que você veja como as variantes são comparadas antes de lançar uma mudança."
     },
     "rev:posthog:story:experiments.b[3].img[0].alt": {
       "h": "63c43b2b368f",
@@ -181,8 +181,8 @@
       "t": "Posso pular direto para o clique que deu errado?"
     },
     "rev:posthog:story:session-replay.body": {
-      "h": "b88af1c02b76",
-      "t": "**O PostHog marca os cliques na linha do tempo laranja.** Selecione uma gravação na lista ao lado do player e pule direto para um clique.\n\nO PostHog e o Amplitude mascaram por padrão o que as pessoas digitam em formulários, mas outros textos da página ainda podem aparecer.\n\nRodamos o PostHog localmente com dados de exemplo. Quatro segundos em uma visita de onze segundos, o ponteiro está sobre o arquivo que o visitante abriu."
+      "h": "2ce28d977ad1",
+      "t": "**O PostHog marca os cliques na linha do tempo laranja.** Selecione uma gravação na lista ao lado do player e pule direto para um clique.\n\nO PostHog e o Amplitude mascaram por padrão o que as pessoas digitam em formulários, mas outros textos da página ainda podem aparecer.\n\nAqui, quatro segundos dentro de uma gravação de amostra, o ponteiro está sobre o arquivo que o visitante abriu."
     },
     "rev:posthog:story:session-replay.img[0].alt": {
       "h": "efe2338f7aa5",
@@ -357,8 +357,8 @@
       "t": "Hacker News, 2023"
     },
     "rev:posthog:note:behavioral-cohorts": {
-      "h": "b2e365438600",
-      "t": "A tabela de preços do Amplitude diz que salvar coortes exige um plano pago, mas em 28 de dezembro salvamos uma em um novo espaço de trabalho gratuito."
+      "h": "ace901b0a791",
+      "t": "O Amplitude lista coortes salvas como um recurso pago, embora um novo espaço de trabalho gratuito tenha permitido salvar uma."
     },
     "rev:posthog:note:error-tracking": {
       "h": "7345e9c30be6",
@@ -511,6 +511,18 @@
     "rev:posthog:story:funnels.clip.alt": {
       "h": "64de09c79a2a",
       "t": "O PostHog no Linux mostra um funil de cadastro fictício. De 403 visitantes da página inicial, 42 chegaram à página de cadastro e 21 se cadastraram. O gráfico mostra que 361 visitantes abandonaram na primeira etapa. Selecionar essa etapa abre uma lista de visitantes."
+    },
+    "orig:amplitude:perf.scope": {
+      "h": "d63962c323e7",
+      "t": "Mediana de três rodadas por tarefa · Mac · 27 de dezembro de 2026"
+    },
+    "rev:posthog:method[0][0]": {
+      "h": "5b078a5ed365",
+      "t": "Para a verificação de importação do Amplitude, importamos uma exportação fictícia para uma cópia auto-hospedada do PostHog: todos os 10 eventos e 5 usuários chegaram e todas as 248 verificações de propriedades passaram, datas incluídas, gravadas alguns milissegundos depois, enquanto cada evento mostrou a própria versão de sistema do importador (12.0.0) como a versão de SO do visitante. Adicionamos o worker de importação manualmente e usamos armazenamento local de arquivos, então uma instalação padrão pode se comportar de outro jeito. Não testamos a via direta pela API do Amplitude, o PostHog Cloud, grupos nem importar duas vezes."
+    },
+    "rev:posthog:method[1][0]": {
+      "h": "b19fb7dd3efc",
+      "t": "Em 28 de dezembro de 2026, salvamos uma coorte em um novo espaço de trabalho gratuito do Amplitude, embora o Amplitude liste coortes salvas como um recurso pago."
     }
   }
 }

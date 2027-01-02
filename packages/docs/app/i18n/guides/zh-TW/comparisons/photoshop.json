@@ -133,32 +133,32 @@
       "t": "**Photoshop 使用者會認得這些面板和快捷鍵。** PhotoCraft 可在 Mac、Windows 和 Linux 上離線使用，無需帳號或訂閱。"
     },
     "alt:photoshop:app:photocraft.rev.good[0]": {
-      "h": "d1fd0585de0d",
-      "t": "**隊友可以在 Photoshop 中接續編輯。** 海報上的新城市名稱在 PSD 中仍可編輯，並保留了字體、大小和間距。"
+      "h": "e9a7341a1bca",
+      "t": "**隊友可以在 Photoshop 中接續編輯。** 簡單的文字在你把 PSD 傳回去時仍可編輯。"
     },
     "alt:photoshop:app:photocraft.rev.good[1]": {
-      "h": "ec282e19a838",
-      "t": "**不用去背，也能混合兩張照片。**「Screen」混合模式會讓燈塔和海岸透過山景照片顯現，直到您切回「Normal」。"
+      "h": "c1c64344a1b3",
+      "t": "**不用去背，也能混合兩張照片。**「Screen」可以讓一張照片透到另一張上面，你隨時可以切回「Normal」。"
     },
     "alt:photoshop:app:photocraft.rev.good[2]": {
-      "h": "a90e99b3fe5e",
-      "t": "**你可以繼續編輯遮罩與曲線。** 在此處安裝的版本中，重新開啟 PSD 後，我們仍然可以在遮罩上繪圖並移動曲線上的點。"
+      "h": "1cd7ac5cb990",
+      "t": "**你可以繼續編輯遮罩與曲線。** 存檔後稍後回來，從停下的地方接著繼續。"
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
-      "h": "76bcf12071b2",
-      "t": "**大型 PSD 可能會超出網頁應用程式的記憶體上限。** PhotoCraft 0.24.6 開啟了我們的 604 MB 檔案，但拒絕了 708 MB 檔案，因為其像素所需記憶體超出了應用程式允許的範圍。"
+      "h": "a86fe870f2cf",
+      "t": "**如果超大型 PSD 打不開，請更新 PhotoCraft。** 舊版本可能會記憶體不足。"
     },
     "alt:photoshop:app:photocraft.rev.bad[1]": {
-      "h": "564d5af29c83",
-      "t": "**使用者回報當機和選單反應慢。** 一名使用者等了好幾秒選單才打開。"
+      "h": "a86f61a4b676",
+      "t": "**使用者回報當機和選單反應慢。** 請在副本上操作。"
     },
     "alt:photoshop:app:photocraft.rev.bad[2]": {
-      "h": "e6a11a6da05d",
-      "t": "**快速曲線在 Mac app 裡可能看起來有稜角。** 小號硬邊筆刷在緊密迴圈裡留下轉折點。在網頁版裡快速滑鼠一筆，看起來卻很平滑。"
+      "h": "38f811459ad2",
+      "t": "**筆刷功能有限。** 在此處安裝的版本中，更改它的大小或硬度可能不會有任何作用。在 Mac app 裡，快速又緊密的迴圈可能會出現轉折點。"
     },
     "alt:photoshop:app:photocraft.rev.bad[3]": {
-      "h": "a2f1520a5e0c",
-      "t": "**細邊緣要預期得靠手動修完。** PhotoCraft 在我們貓頭鷹的羽毛周圍留下了許多背景，Photoshop 則剪出乾淨的物件。"
+      "h": "75b4a1ef9dfa",
+      "t": "**細邊緣要預期得靠手動修完。** Photoshop 剪出的物件乾淨得多。"
     },
     "alt:photoshop:app:photocraft.rev.q[0].text": {
       "h": "0d2117d7eff4",
@@ -213,8 +213,8 @@
       "t": "PhotoCraft 能搭配繪圖板使用嗎？"
     },
     "alt:photoshop:app:photocraft.rev.qa[1].a": {
-      "h": "a84325712bf8",
-      "t": "我們尚未試過手寫板，但 PhotoCraft 列出 Mac、Windows 和 Linux 都支援壓力感應。在 Windows 上，傾斜需要相容的手寫板並啟用 WinTab。\n\n一名 Windows 使用者回報壓力感應突然跳動，另一份回報描述 0.24.6 中手寫板按鍵失效。"
+      "h": "cae81212e032",
+      "t": "我們沒有試過手寫板，但 PhotoCraft 列出在 Mac、Windows 和 Linux 上支援壓力感應。在 Windows 上，傾斜需要相容的手寫板並啟用 WinTab。\n\n一名 Windows 使用者回報壓力感應突然跳動，另一人的手寫板按鍵停止運作。"
     },
     "alt:photoshop:app:photocraft.rev.qa[1].sources[0]": {
       "h": "73501bcb3d0f",
@@ -245,8 +245,8 @@
       "t": "PhotoCraft 能在較舊的 Mac 或 Linux 上執行嗎？"
     },
     "alt:photoshop:app:photocraft.rev.qa[3].a": {
-      "h": "cdd2203d2547",
-      "t": "PhotoCraft 為 Linux 提供 Flatpak 和 AppImage，也支援 Apple silicon 和 Intel Mac。有幾位使用較舊 Intel Mac 並修補系統以執行 macOS 15 的使用者，無法啟動 Mac 版應用程式，包括 0.24.6 版。"
+      "h": "8544a2a4e550",
+      "t": "PhotoCraft 為 Linux 提供 Flatpak 和 AppImage，也支援 Apple silicon 和 Intel Mac。若您修補了較舊的 Intel Mac 讓它執行 macOS 15，Mac 版應用程式可能無法啟動。已有幾位使用者回報這種情況。"
     },
     "alt:photoshop:app:photocraft.rev.qa[3].sources[0]": {
       "h": "0d5e57808362",
@@ -277,8 +277,8 @@
       "t": "**使用者提出的功能確實會實作。**有人在 GitHub 上要求裁切和分層 PSD 匯出，這兩項功能現在都已加入應用程式。"
     },
     "alt:photoshop:app:compositor.rev.bad[0]": {
-      "h": "895d4bb4c4cb",
-      "t": "**顏色可能偏移，文字也可能消失。** Hubble 照片中的綠色陰影變成了黃色，城市名稱在畫面上和匯出的圖片中都少了最後一個字母。"
+      "h": "20126f3eec85",
+      "t": "**匯出前檢查色彩和文字。**在我們的檔案中，綠色陰影變成了黃色，城市名稱少了最後一個字母，匯出的圖片中也是如此。"
     },
     "alt:photoshop:app:compositor.rev.bad[1]": {
       "h": "afaa7de36f15",
@@ -329,8 +329,8 @@
       "t": "Compositor 能開啟我所有的 PSD 嗎？"
     },
     "alt:photoshop:app:compositor.rev.qa[1].a": {
-      "h": "c8947b261774",
-      "t": "**不行。** Compositor 拒絕了我們的 32-bit PSD，並在包含 Smart Objects 的兩個範例中都將其平面化了。請檢查匯入警告並保留你的原始 PSD。"
+      "h": "31db40ddc5c5",
+      "t": "**不行。**它拒絕了我們試過的 32 位元 PSD，並將所有智慧型物件都平面化。請檢查匯入警告，並保留你的原始 PSD。"
     },
     "alt:photoshop:app:compositor.rev.qa[1].sources[0]": {
       "h": "c847bd470969",
@@ -349,8 +349,8 @@
       "t": "Compositor 能編輯 RAW 照片嗎？"
     },
     "alt:photoshop:app:compositor.rev.qa[2].a": {
-      "h": "62632a019381",
-      "t": "**可以。** 在 Mac 上用 Compositor 開啟 RAW 檔案，在 Develop 中調整曝光，然後匯入即可繼續編輯。這在 Sony A7 III 的 .ARW 檔案上運作正常。"
+      "h": "728745d2146d",
+      "t": "**可以。**在 Mac 上用 Compositor 開啟 RAW 檔案，在 Develop 中調整曝光，然後匯入即可繼續編輯。這在我們試過的 Sony 相片上可行。"
     },
     "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
       "h": "699856419c03",
@@ -361,8 +361,8 @@
       "t": "Camera Raw 濾鏡"
     },
     "alt:photoshop:app:gimp.intro": {
-      "h": "bd486e5a98f0",
-      "t": "GIMP 是一款免費的相片編輯器，適合想要**自訂濾鏡或批次自動化處理圖片**的使用者。我們的速度測試結果涵蓋 Mac 上的 GIMP 3.2.8 和 Linux 上的 3.2.2。"
+      "h": "8af6d56ee79b",
+      "t": "GIMP 是一款免費相片編輯器，適合想**自訂濾鏡或自動化批次處理圖片**的人。"
     },
     "alt:photoshop:app:gimp.rev.intro": {
       "h": "e0ad8b205087",
@@ -385,12 +385,12 @@
       "t": "**熟悉的編輯方式可能需要重新學習。**一位 Photoshop 使用者表示，即使用了多年 GIMP，仍覺得基本操作很困難。"
     },
     "alt:photoshop:app:gimp.rev.bad[1]": {
-      "h": "cb77a23a6ae9",
-      "t": "**Photoshop 自動化仍是未知數。** 我們無法在 GIMP 中測試 Photoshop 動作或面板。"
+      "h": "ae176fd1c3f7",
+      "t": "**它無法執行你的 Photoshop 動作或面板。**GIMP 改用自己的指令碼和外掛程式。"
     },
     "alt:photoshop:app:gimp.rev.bad[2]": {
-      "h": "b05f65a36245",
-      "t": "**文字變成了像素，Curves 圖層回來時卻是空的。** 在這個 PSD 中，其他圖層和遮罩在匯入和匯出後都保留下來了。"
+      "h": "149cfc926043",
+      "t": "**若需要把文字取回來，就別把 Photoshop 檔案送進 GIMP。**我們的檔案回來時變成了像素，Curves 圖層是空的。其他圖層和遮罩保留了下來。"
     },
     "alt:photoshop:app:gimp.rev.q[0].text": {
       "h": "17c19626ff0b",
@@ -405,8 +405,8 @@
       "t": "我可以用指令碼批次處理 GIMP 檔案，而不用逐一手動處理嗎？"
     },
     "alt:photoshop:app:gimp.rev.qa[0].a": {
-      "h": "9f70db577e9b",
-      "t": "**可以，使用指令碼即可。** 在 Linux 上，一段簡短的 Python 指令碼一次就將三張大型 PNG 轉成較小的 JPEG。我們沒有找到內建的批次轉換選單項目，因此需要自行撰寫或尋找指令碼。"
+      "h": "97ee5a4ce64f",
+      "t": "**可以，只要您自行撰寫或找到指令碼。**一段簡短的 Python 指令碼在 Linux 上為我們將幾張 PNG 轉成了較小的 JPEG。我們在選單中沒有找到批次轉換。"
     },
     "alt:photoshop:app:gimp.rev.qa[0].sources[0]": {
       "h": "6b43dccbb671",
@@ -461,16 +461,16 @@
       "t": "適合不安裝任何軟體、直接在瀏覽器中編輯"
     },
     "orig:photoshop:perf.summary": {
-      "h": "07453b26b599",
-      "t": "**在 Mac 上，Photoshop 開啟大型 PSD 和調整尺寸最快完成。** Compositor 和 Photoshop 匯出時間相近。"
+      "h": "60c8c66a3f67",
+      "t": "**在 Mac 上處理我們的大型 PSD 時，Photoshop 最快。**Compositor 很接近，匯出速度一樣快。PhotoCraft 和 GIMP 會讓你等更久。"
     },
     "orig:photoshop:perf.scope": {
       "h": "12640775bc1f",
       "t": "兩項 Mac 測試和一項 Linux 測試，各三項工作 · 2026年12月26日至30日"
     },
     "orig:photoshop:perf.method": {
-      "h": "4a5f4fb7248c",
-      "t": "2026 年 12 月 30 日，我們在一台配備 48 GB 記憶體、執行 macOS 27.2 的 M5 Pro Mac 上，用 Mac 應用程式 Compositor 1.9.5 (build 91) 和在 Chrome for Testing 159.0.8154.6 中本機執行的 PhotoCraft 0.24.6 網頁版開啟同一個 604 MB 的合成 PSD（8192 × 6144，三個點陣圖層）。每項工作進行三輪計分測試，取中間耗時。開啟檔案時，各應用程式輪流先測。每個耗時從啟動工作的按鍵或點按開始，到螢幕顯示出完成的結果且儲存的檔案（如有）不再變動為止，以較晚者為準。Compositor 的匯出視窗預設為 PSD，選擇 PNG 需要多按一次，我們已計入。PhotoCraft 在寫完 PSD 90 秒後仍顯示“Saving…”，因此其儲存耗時按超過 90 秒計。檔案本身是完整的。我們沒有測試 Compositor 2.1.1（本頁部分功能檢查使用的版本）。這些只是簡單的影像圖層，因此測試無法說明文字、遮罩或效果能否保持可編輯。Photoshop 在與 GIMP、PhotoCraft 的另一項測試中計時，見下方。"
+      "h": "1492501ba747",
+      "t": "2026 年 12 月 30 日，我們在一台配備 M4 晶片、16 GB 記憶體、執行 macOS 26.6.2 的 Mac mini 上，用 Mac 應用程式 Compositor 2.2.1 (build 96) 和在 Agent-Native Desktop 0.2.2685 中執行的應用程式 PhotoCraft 0.24.6（兩者皆透過 Get 安裝）開啟同一個 604 MB 的合成 PSD（8192 × 6144，三個點陣圖層）。每項工作進行五輪計分測試，取中間耗時。各應用程式輪流先測。每個耗時會加總從每次點按或按鍵開始、直到畫面停止變動的等待時間；而在儲存的最後一步，則算到檔案完成為止。輸入檔案名稱與資料夾的時間不計入。\n\nPhotoCraft 的開啟耗時落差很大，大約在 3 到 10 秒之間，部分原因是 Mac 的檔案視窗在尾聲會出現一次輕微位移。我們有把這次位移算進去。如果不算它，PhotoCraft 的中間開啟耗時約為 3.4 秒而非 6.6 秒，但在這項測試中依然得到 C。在計時開始前，指標停在上面時 PhotoCraft 的匯出選單就已經開啟，這對 PhotoCraft 有利。\n\n兩個未曾看過耗時或評分的 AI 依據錄影畫面判定每個步驟的結束位置，第三個 AI 則裁定了唯一一處較大的差異。先前在另一台 Mac 上測試 PhotoCraft 網頁版時，它在寫完 PSD 90 秒後仍顯示“Saving…”。這次則沒有出現這種情況。這些只是簡單的影像圖層，因此測試無法說明文字、遮罩或效果能否保持可編輯。Photoshop 在與 GIMP、PhotoCraft 的另一項測試中計時，見下方。"
     },
     "orig:photoshop:perf.limits": {
       "h": "a0ce20177179",
@@ -641,32 +641,32 @@
       "t": "CC0 1.0"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "8239a45acc2a",
-      "t": "在同一台 Mac 上，**Compositor 比 PhotoCraft 更早開啟並儲存大型 Photoshop 檔案。** PhotoCraft 更早匯出 PNG。Pixelmator Pro 開啟該檔案比兩者都早。"
+      "h": "e26f07de66b7",
+      "t": "在同一台 Mac 上，**Compositor 比 PhotoCraft 更早開啟大型 Photoshop 檔案並匯出 PNG。** 兩者的圖層 PSD 儲存耗時相當接近。"
     },
     "cmp:photoshop:trial.method": {
-      "h": "4a5f4fb7248c",
-      "t": "2026 年 12 月 30 日，我們在一台配備 48 GB 記憶體、執行 macOS 27.2 的 M5 Pro Mac 上，用 Mac 應用程式 Compositor 1.9.5 (build 91) 和在 Chrome for Testing 159.0.8154.6 中本機執行的 PhotoCraft 0.24.6 網頁版開啟同一個 604 MB 的合成 PSD（8192 × 6144，三個點陣圖層）。每項工作進行三輪計分測試，取中間耗時。開啟檔案時，各應用程式輪流先測。每個耗時從啟動工作的按鍵或點按開始，到螢幕顯示出完成的結果且儲存的檔案（如有）不再變動為止，以較晚者為準。Compositor 的匯出視窗預設為 PSD，選擇 PNG 需要多按一次，我們已計入。PhotoCraft 在寫完 PSD 90 秒後仍顯示“Saving…”，因此其儲存耗時按超過 90 秒計。檔案本身是完整的。我們沒有測試 Compositor 2.1.1（本頁部分功能檢查使用的版本）。這些只是簡單的影像圖層，因此測試無法說明文字、遮罩或效果能否保持可編輯。Photoshop 在與 GIMP、PhotoCraft 的另一項測試中計時，見下方。"
+      "h": "1492501ba747",
+      "t": "2026 年 12 月 30 日，我們在一台配備 M4 晶片、16 GB 記憶體、執行 macOS 26.6.2 的 Mac mini 上，用 Mac 應用程式 Compositor 2.2.1 (build 96) 和在 Agent-Native Desktop 0.2.2685 中執行的應用程式 PhotoCraft 0.24.6（兩者皆透過 Get 安裝）開啟同一個 604 MB 的合成 PSD（8192 × 6144，三個點陣圖層）。每項工作進行五輪計分測試，取中間耗時。各應用程式輪流先測。每個耗時會加總從每次點按或按鍵開始、直到畫面停止變動的等待時間；而在儲存的最後一步，則算到檔案完成為止。輸入檔案名稱與資料夾的時間不計入。\n\nPhotoCraft 的開啟耗時落差很大，大約在 3 到 10 秒之間，部分原因是 Mac 的檔案視窗在尾聲會出現一次輕微位移。我們有把這次位移算進去。如果不算它，PhotoCraft 的中間開啟耗時約為 3.4 秒而非 6.6 秒，但在這項測試中依然得到 C。在計時開始前，指標停在上面時 PhotoCraft 的匯出選單就已經開啟，這對 PhotoCraft 有利。\n\n兩個未曾看過耗時或評分的 AI 依據錄影畫面判定每個步驟的結束位置，第三個 AI 則裁定了唯一一處較大的差異。先前在另一台 Mac 上測試 PhotoCraft 網頁版時，它在寫完 PSD 90 秒後仍顯示“Saving…”。這次則沒有出現這種情況。這些只是簡單的影像圖層，因此測試無法說明文字、遮罩或效果能否保持可編輯。Photoshop 在與 GIMP、PhotoCraft 的另一項測試中計時，見下方。"
     },
     "cmp:photoshop:trial.metric": {
       "h": "684529e354f6",
       "t": "Mac 上的 Compositor 與 PhotoCraft"
     },
     "cmp:photoshop:trial.gn[Compositor]": {
-      "h": "45144e553b05",
-      "t": "這些 Mac 結果比較的是瀏覽器中的 Compositor 與 PhotoCraft。Photoshop 不在此次測試中。"
+      "h": "7707a819979d",
+      "t": "這張圖表比較的是 Compositor 與 PhotoCraft。"
     },
     "cmp:photoshop:trial.gn[PhotoCraft]": {
-      "h": "45144e553b05",
-      "t": "這些 Mac 結果比較的是瀏覽器中的 Compositor 與 PhotoCraft。Photoshop 不在此次測試中。"
+      "h": "f3e118e02873",
+      "t": "這裡的 PhotoCraft 在 Agent-Native 中執行，開啟檔案比我們在 Photoshop 比較測試中用 Chrome 時更慢。Photoshop 匯出 PNG 比 PhotoCraft 快得多。"
     },
     "cmp:photoshop:add[0].metric": {
       "h": "c97e9d7f75cd",
       "t": "Linux 上的 GIMP 與 PhotoCraft"
     },
     "cmp:photoshop:add[0].summary": {
-      "h": "7994cc12ea75",
-      "t": "**GIMP 在 Linux 上的三項工作都較快。** 寫入圖層 PSD 時省最多時間，約只要 PhotoCraft 的一半。\n\n兩者都完整保留了 PNG 與 PSD 中的畫面。圖層都是簡單圖片，所以我們無法判斷文字或效果是否仍可編輯。"
+      "h": "881350688c5a",
+      "t": "**在 Linux 上，GIMP 比 PhotoCraft 更快。** 儲存大型圖層檔案時，你最能感受到這一點。"
     },
     "cmp:photoshop:add[0].method": {
       "h": "e227e061788d",
@@ -745,8 +745,8 @@
       "t": "GIMP 開啟 Hue-Saturation 對話框，並以分割預覽覆蓋於 Saturn 海報上方，左側顯示紫色色調偏移，右側為原始色彩，圖層面板中選取了 Saturn 圖層"
     },
     "cmp:photoshop:add[1].summary": {
-      "h": "edaa59d81054",
-      "t": "**Photoshop 開啟檔案和調整尺寸最快完成。** Compositor 和 Photoshop 匯出時間相近。"
+      "h": "00b9c85c9893",
+      "t": "**在較新的 Mac 上，Compositor 最接近 Photoshop。** 它匯出大型檔案的速度一樣快。"
     },
     "cmp:photoshop:add[1].method": {
       "h": "9519edb4ee27",

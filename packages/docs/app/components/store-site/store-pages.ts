@@ -256,6 +256,9 @@ function modMarkdown(
           ...("id" in detail && detail.secondary
             ? ["", `![${detail.secondary.alt}](${detail.secondary.screenshot})`]
             : []),
+          ...("id" in detail && detail.action
+            ? ["", `![${detail.action.alt}](${detail.action.screenshot})`]
+            : []),
         ]),
     ...("id" in detail && detail.discussion
       ? ["", `[${detail.discussion.label}](${detail.discussion.url})`]
@@ -363,6 +366,16 @@ export function buildModPages(
         markdown: modMarkdown(mod, page, page.detail, messages, locale),
       };
     });
+}
+
+export function buildLocalizedAppPages(
+  locale: DocsLocale,
+  messages: Pick<typeof enUS, "store">,
+) {
+  return storeApps.map((app) => {
+    const { path, title, description } = storeAppPage(app, messages.store);
+    return { path: sitePathForLocale(path, locale), title, description };
+  });
 }
 
 // The router loads the active Vite mode's environment before prerendering.

@@ -3,6 +3,7 @@ import { Fragment } from "react";
 
 import { localizeStoreHref, translatedTask } from "../../docs-locale";
 import { externalLinkProps } from "../../external-links";
+import { useEvidenceLabel } from "../store-evidence-labels";
 import { Highlights } from "../store-highlights";
 import { ImageRow } from "../store-image-row";
 import { ClipCredit, creditText } from "../store-picture-credit";
@@ -128,13 +129,14 @@ export function GuideStudies({ studies }: { studies: (Study | StoryStudy)[] }) {
 }
 
 export function ClipFigure({ clip }: { clip: StudyClip }) {
+  const translate = useEvidenceLabel();
   return (
     <figure className="m-0 grid w-full min-w-0 gap-2">
       <div className="rounded-lg">
         <StoreVideo clip={clip} poster={clip.poster} alt={clip.alt} />
       </div>
       <figcaption className="leading-relaxed text-[var(--b-text-secondary)] empty:hidden">
-        {clip.caption}
+        {clip.caption && translate(clip.caption)}
         <ClipCredit src={clip.src} className="mt-1" />
       </figcaption>
     </figure>
@@ -307,7 +309,7 @@ function EditSection({ study }: { study: EditStudy }) {
           <Highlights text={study.result} />
         </p>
         <TaskLink study={study} />
-        <p className={paragraph}>{study.advice}</p>
+        {study.advice && <p className={paragraph}>{study.advice}</p>}
         <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium [&_a]:underline! [&_a]:underline-offset-4">
           <a download href={original.download}>
             {original.action}
@@ -373,7 +375,7 @@ function ImageSection({ study }: { study: ImageStudy }) {
         {study.images.length > 0 && (
           <ImageRow beside images={study.images} pairs={study.pairs} />
         )}
-        {study.credit && (
+        {study.credit && study.credit.length > 0 && (
           <p className={"m-0 " + creditText}>
             <InlineText parts={study.credit} />
           </p>

@@ -35,7 +35,7 @@ const zhCN = {
       "wispr-flow":
         "在我们的 Linux 测试中，Hex 在光标处粘贴、去除了填充词，并持续离线工作。Handy 是简单的离线听写，OpenWhispr 则增加了清理和翻译。无论您选择哪款应用，都请在每个应用中说同一个名字和同一句话，并检查写出的名字，包括您已加入词表的名字。",
       "openai-skydive":
-        "Freefall、Opensky、DeskDive 和 LocalDive 都使用你选择的模型在本地运行。在我们的 Linux 测试中，它们都没有更改测试单元格，因此请先亲自运行一个小任务再依赖它们。",
+        "在 Mac 上，Freefall 免费且最接近 Skydive。Opensky、DeskDive 和 LocalDive 还需要多检查。无论试哪个，都先从小任务开始，打开文件确认对了再说。",
       tldraw:
         "想和同事一起快速画出想法，可以用 Excalidraw，它支持端到端加密的实时协作。如果想在同一个文件里分页整理多张图，选 tldraw 更方便。",
       "google-docs":
@@ -200,6 +200,55 @@ const zhCN = {
           "右键点击会话，选择 Compaction → Loop。每轮都会从会话笔记重新开始。点击循环图标可编辑笔记，完整记录仍可查看。",
         alt: "Compaction 菜单列出 Standard、Eager、Stateless 和 Loop，已选中 Loop。",
       },
+      captains: {
+        task: "为每个智能体分配固定任务",
+        workflow:
+          "在侧边栏新建队长并描述任务。打开队长即可继续对话或查找它发起的会话。",
+        alt: "T3 Code 会话上方的队长像素头像。",
+        link: "Captains · @be_arsh",
+      },
+      foyer: {
+        link: "Foyer · @_spacepi",
+        task: "查看需要你处理的事项",
+        workflow:
+          "在主页回答问题、检查失败的任务或继续最近的对话。在 Customize Foyer 中选择卡片和壁纸。包含 Fleet 和实时活动。",
+        alt: "显示收件箱和最近对话的主页",
+      },
+      "foyer-fleet": {
+        link: "Foyer · @_spacepi",
+        task: "在画布上排列对话",
+        workflow:
+          "打开搜索框旁的 Fleet，拖动卡片将相关对话放在一起。用 Live 筛选，点击标题打开对话。",
+        alt: "连接到同一台电脑的六张对话卡片",
+      },
+      "foyer-activity": {
+        link: "Foyer · @_spacepi",
+        task: "跟踪智能体读取和修改的文件",
+        workflow:
+          "点击对话中的脉冲图标，在 Touched 中选择文件即可查看历史记录。在 Files 中开启 Follow 即可跟随智能体切换文件夹。",
+        alt: "对话旁的三个已编辑文件",
+      },
+      "j3-code": {
+        link: "J3 Code · @worlz_",
+        task: "为 T3 Code 带来紧凑的玻璃质感工作区",
+        workflow:
+          "默认以紧凑单行显示会话，在 / 菜单中优先展示技能，并在确认后归档已完成的会话。同时包含工作区面板和图片切换器。",
+        alt: "发布检查清单会话以及带工作区详情的紧凑会话列表。",
+      },
+      "workspace-panel": {
+        link: "J3 Code · @worlz_",
+        task: "在一个侧边栏中查看工作区详情与用量",
+        workflow:
+          "通过原生会话详情控件打开受 J3 启发的紧凑右侧面板，集中查看工作区详情与用量，并可随时折叠不需要的分区。",
+        alt: "侧边栏中的工作区详情与用量。",
+      },
+      "image-switcher": {
+        link: "J3 Code · @worlz_",
+        task: "在一组图片之间直接跳转",
+        workflow:
+          "在桌面端 T3 Code 中打开一组图片，点击预览下方带名称的按钮即可直接切换，方向键依然可用。",
+        alt: "在 Dusk.png 与 Sunrise.png 之间选中了 Glacier.png。",
+      },
       "actual-budget-check-balances": {
         task: "导入前检查 YNAB 导出文件",
         workflow:
@@ -269,6 +318,16 @@ const zhCN = {
         alt: "在 PhotoCraft 中，用小画笔在蒙塔拉灯塔照片的天空上快速画出一条黑色花体曲线。使用平滑画笔后，曲线更圆润。",
         beforeAlt:
           "未安装平滑画笔的 PhotoCraft 中，同一条黑色花体曲线在鼠标位置相接处会显示拐角。",
+      },
+      "photocraft-turbo": {
+        task: "更快打开 PSD、导出 PNG 和调整图像大小",
+        workflow:
+          "加快分层 PSD 导入、图层合成、PNG 导出和双三次缩放。 图表测量的是另一张图片。Turbo 会重复利用相同的像素行，因此重复图案通常比照片提速更多。",
+        alt: "在 Chrome 中缩放一张 4400 万像素的照片，PhotoCraft 耗时 2.29 秒，Turbo 耗时 1.06 秒。",
+        detailAlt:
+          "重复图案测试中，PhotoCraft 和 Turbo 打开 PSD 分别用时 1.75 和 0.73 秒，导出 PNG 用时 2.04 和 0.53 秒，缩放用时 2.22 和 0.51 秒。",
+        actionAlt:
+          "在“图像大小”中锁定宽高比，设置为 3840 × 2880 像素并选择双三次。",
       },
       "photocraft-check-fringes": {
         task: "找出抠图边缘的光晕",
@@ -683,6 +742,15 @@ const zhCN = {
       },
     },
     listing: {
+      drawio: {
+        features: {
+          "0": "流程图和网络图的形状库",
+          "1": "连接线随形状移动",
+          "2": "一个图表可包含多个页面",
+          "3": "从 Visio（.vsdx）导入",
+          "4": "导出为 PNG、SVG 和 PDF",
+        },
+      },
       handy: {
         overview:
           "按下快捷键开口说话，Handy 会把文字粘贴到你正在输入的位置。语音模型在你的电脑上运行。\n\n点按“Get”即可在搭载 Apple 芯片的 Mac 上安装 Handy。Handy 会请求麦克风和辅助功能权限，并在第一次听写前下载你选择的语音模型。\n\n语音片段和口述格式处理的是你从 Handy 历史记录粘贴的文本副本。片段会展开保存的短语。格式功能把“new line”和“new paragraph”变成换行。两者都不会改变听写时 Handy 输入的内容。",
@@ -761,6 +829,13 @@ const zhCN = {
       "figcraft-pdf-page-order": "PDF 页面顺序",
       "thread-notifications": "会话通知",
       "thread-compaction": "会话压缩模式",
+      captains: "Captains",
+      foyer: "Foyer",
+      "foyer-fleet": "Foyer Fleet",
+      "foyer-activity": "实时活动",
+      "j3-code": "J3 Code",
+      "workspace-panel": "工作区面板",
+      "image-switcher": "图片切换器",
       "excalidraw-run-diagram": "运行图表",
       "drawdb-copy-join": "复制 JOIN",
       "drawdb-find-unindexed-keys": "查找未建索引的键",
@@ -827,6 +902,7 @@ const zhCN = {
       "texturecraft-check-seams": "检查接缝",
       "texturecraft-budget-maps": "贴图内存预算",
       "photocraft-keep-the-warp": "保持弯曲",
+      "photocraft-turbo": "PhotoCraft Turbo",
       "photocraft-check-fringes": "检查杂边",
       "photocraft-smooth-brush": "平滑画笔",
       "posthog-rotate-dashboards": "轮播仪表盘",
@@ -987,6 +1063,16 @@ const zhCN = {
       "thread-notifications": "右键点击会话，单独设置通知、声音或静音。",
       "thread-compaction":
         "为每个 T3 Code 会话设置保留的历史记录。每轮循环从简短的交接笔记开始。",
+      captains: "将智能体及其会话保留在侧边栏顶部。作者 @be_arsh。",
+      foyer: "查看需要你处理的事项",
+      "foyer-fleet": "在画布上排列对话",
+      "foyer-activity": "跟踪智能体读取和修改的文件",
+      "j3-code":
+        "默认单行紧凑会话、玻璃质感工作区、/ 菜单优先显示技能，以及确认后归档已完成会话。包含工作区面板和图片切换器。",
+      "workspace-panel":
+        "受 J3 启发的紧凑右侧面板，将工作区详情与用量收拢在可折叠分区中，可通过原生会话详情控件打开。",
+      "image-switcher":
+        "在桌面端 T3 Code 打开一组图片，通过预览下方带名称的按钮直接跳转切换，同时保留方向键操作。",
       "excalidraw-run-diagram": "按下播放按钮，观察光点沿图中的箭头移动。",
       "mailspring-check-recipients":
         "适用于已安装 Mailspring 的用户。发送前检查是否会回复所有人，并可改为仅回复发件人。",
@@ -1105,6 +1191,7 @@ const zhCN = {
         "比较纹理在全分辨率和半分辨率下的预计显存用量。",
       "photocraft-keep-the-warp":
         "对智能对象使用 Replace Contents 时，保留 4 × 2、2 × 4 或 4 × 4 的变形。",
+      "photocraft-turbo": "加快分层 PSD 导入、图层合成、PNG 导出和双三次缩放。",
       "photocraft-check-fringes":
         "找出抠图周围的亮边或暗边，并在 Select and Mask 中逐一跳转。",
       "photocraft-smooth-brush": "让快速画笔笔触更圆润，折角更少。",
@@ -1526,8 +1613,7 @@ const zhCN = {
       pireel: "修剪片段、添加字幕并导出 MP4。",
       presenton: "手动起草幻灯片，或使用你选择的 AI 模型。",
 
-      anarlog:
-        "在运行 macOS 26 或更高版本的 Apple 芯片 Mac 上记录会议笔记并转录语音。",
+      anarlog: "录制会议并记笔记。",
       kdenlive: "在配备 Apple 芯片的 Mac 上使用多轨时间线剪辑视频。",
       audacity: "清理并剪辑播客、访谈和旁白。",
       "chrome-devtools": "在 Chromium 中检查本地网页。",
@@ -1640,7 +1726,8 @@ const zhCN = {
     useCasesIntro:
       "选择你反复执行的工作，或浏览{{articles}}，查找模板和操作指南。",
     articles: "文章",
-    articlesIntro: "借助 AI 智能体完成重复性工作的指南和讲解。",
+    articlesIntro:
+      "AI 编程工具实验，以及每周要做的会议、报告和演示文稿的分步帮助。",
     articleCount_other: "{{count}} 篇文章",
     copyPage: "复制页面",
     enlargeImage: "放大图片",
@@ -4567,12 +4654,15 @@ const zhCN = {
     sourceLink: "免费且开源",
   },
   speed: {
+    timedApart:
+      "{{app}} 和 {{original}} 是在不同的测试中计时的，因此两者的速度评级不能直接比较。",
+    stepsOnly: "这些时间只涵盖所示步骤。细微差异可能来自后台活动。",
     linkedTests:
       "{{shared}} 参加了两项测试，我们借此把 {{extra}} 换算到与 {{other}} 测试相同的标尺上。这里假设在那些任务上 {{extra}} 与 {{shared}} 的差距相同。",
     separateTests:
       "{{shared}} 出现在两项对比中。它的评分来自与 {{other}} 的测试。{{extra}} 的评分来自与 {{shared}} 对比的单独测试。",
     timedVersion:
-      "我们对 {{app}} {{timed}} 进行了测速，尚未对本页大多数检查所用的 {{checked}} 版本测速。",
+      "{{app}} 的时间对应 {{timed}}。我们没有为 {{checked}} 计时，这正是本页大多数内容所涵盖的版本。",
     timedMacDocs:
       "我们在 Mac 上对 {{app}} {{timed}} 进行了测速。本页其余检查大多来自其 {{checked}} 版本文档。",
     lightroomClassicTimed:
@@ -4587,27 +4677,17 @@ const zhCN = {
       "我们在自建的本地测试页面中只测试了 tldraw 和 Excalidraw，每张座位图有 3,240 个座位。AFFiNE 未参与此次测试。",
     drawioTimed:
       "draw.io 获得 B 级，距 A 级只差一点。它得了 89.9 分，A 级从 90 分起。每次去掉一轮，得分在 89.79 到 90.15 之间。也就是说，它正好处在 B 级和 A 级的分界线上。我们用 8 张各有 3,240 个座位的座位图，将 draw.io 与 Excalidraw 进行比较，为 draw.io 评分。两个编辑器都在本地离线运行。Lucidchart 未参与此次测试。Excalidraw 的 A 级评分来自另一次与 tldraw 的对比测试。",
-    retimingSpreadsheets:
-      "我们正在重新测量这些电子表格的重新计算、粘贴和排序时间，因此这些速度评分可能会变化。",
-    retimingPhotos:
-      "我们正在重新测量这两款照片应用上传和创建相册的时间，因此这些速度评分可能会变化。",
-    retimingOpen:
-      "我们正在重新测量这些应用的打开时间，因此这些速度评分可能会变化。",
-    retimingTest: "我们正在重新测试这组对比，因此这些速度评级可能会变化。",
-    retimingCopies:
-      "我们正在重新测试这组对比，因此这些速度评级可能会变化。复制时间正在重测，因为我们无法确认这些操作全都是复制。",
-    retimingMonth:
-      "我们正在重新测量这两款日历切换月份的时间。速度评级没有变化。",
-    retimingPainting:
-      "我们正在重新测试 ArmorPaint 与 TextureCraft 的速度，因此该测试得出的速度评级可能会改变。",
-    retimingSlides:
-      "我们正在重新测量这三款幻灯片应用打开文稿、替换图片和导出 PDF 的时间，因此速度评级可能会变化。",
-    retimingViewing:
-      "我们正在重新测量这两款应用显示设计稿的时间，因此速度评级可能会变化。",
+    noteAudioCheck:
+      "Audacity 的 A 评级并不确定。这里的评级来自同一型号的不同 Mac。12 月 31 日在同一台 Mac 上对三款应用做的复核中，Audacity 得了 B（89.0，这里是 92.8）。复核的全部五轮期间，一个无关的文字识别任务一直在运行，平均占用约一个处理器核心，影响未知。已发布的评级保持不变。",
+    noteHalfSizeRecordings:
+      "Final Cut Pro、Kdenlive、FilmCraft 和 Shotcut 的录屏以一半尺寸保存，可能漏掉了打开和跳转结束时的细微变化，因此它们的速度评级可能会变化。",
     mailAppsTimed:
       "我们对 MailCraft 和 Thunderbird 的速度评级只比较这两款应用，在 Linux 上用 100,000 封虚构邮件进行测试。我们在 Linux 上为 MailCraft 桌面应用计时。Outlook 不在这次测试中。",
   },
   grades: {
+    noScores: "这些应用在本次对比中没有评分。",
+    seeResults: "查看编辑结果",
+    notGradedWeighted: "未评级：{{columns}}。此分数是其余评级的加权平均值。",
     app: "应用",
     tableLabel: "各应用评分",
     about: "关于这些评分",
@@ -4705,6 +4785,7 @@ const zhCN = {
       "告诉 Agent-Native 你想为 {{name}} **添加哪些功能**。下方的模组暂时无法安装。",
   },
   guideSections: {
+    switchHeading: "从 {{from}} 换到 {{apps}}，可以带走什么？",
     chartScale:
       "每张图都有自己的刻度，请比较数字，而不是条形的高度。“通常”指有记录的那些周或月的中位数。",
     downloadMeasurements: "下载 {{count}} 条测量数据（CSV）",
@@ -4751,12 +4832,13 @@ const zhCN = {
   },
   gradePreview: {
     takeaway: {
-      weekAll: "这 {{total}} 周每周都有改动，通常每周约 {{usual}} 项。",
-      weekNew:
-        "自开始以来的 {{total}} 周每周都有改动，通常每周约 {{usual}} 项。",
-      weekSome:
-        "{{total}} 周中有 {{busy}} 周有改动，这些周通常各约 {{usual}} 项。",
-      weekFew: "{{total}} 周中只有 {{busy}} 周有改动。",
+      weekAll: "代码每周都有改动。",
+      weekNew: "自开始以来，代码每周都有改动。",
+      weekAlmost: "代码几乎每周都有改动。",
+      weekMost: "代码在大多数周都有改动。",
+      weekHalf: "代码大约有一半的周有改动。",
+      weekRare: "代码只是偶尔有改动。",
+      weekFew: "{{total}} 周中只有 {{busy}} 周改动过代码。",
       weekNone: "这 {{total}} 周没有计入的改动。",
       monthAll: "每个月都有改进，通常每月约 {{usual}} 项。",
       monthAllLeast: "每个月都有改进，通常每月 {{usual}} 项或更多。",
@@ -4938,11 +5020,11 @@ const zhCN = {
     omegaOriginal: "原图",
     omegaPhotoCraftMac: "PhotoCraft Mac 版",
     templateMethod:
-      "我们使用来自两个设计网站的免费 Photoshop 模板，分别在 PhotoCraft 网页版（0.24.6）和 Compositor 1.9.5 中进行测试。我们先对比每个模板在应用内与 Photoshop 中的显示效果，然后在应用中做一处编辑、保存为 PSD，再拿到 Photoshop 中与直接在 Photoshop 里完成同一编辑的结果进行对比。脚本会检查每一处编辑是否保留。两位 AI 评审在不知晓图片出自哪款应用的情况下对比画面；意见不一致时，由第三位评审裁定。我们原计划测试 20 个模板，最终只有 19 个通过了前置检查。其中一个下载文件超过了我们常规的 100 MB 上限，在部分模板被淘汰后，我们将上限提高到 250 MB 以将其纳入。在 PhotoCraft 中未通过的模板主要问题是：打开文件时纹理、光泽或阴影缺失或变平（3 个），但这 3 个文件保存后的副本在 Photoshop 中显示正常。在 Compositor 中未通过的模板主要问题是：纹理、光照或阴影缺失或变平（7 个），以及颜色明显不同（2 个）。",
+      "这些模板是两个设计网站上的免费 Photoshop 文件。应用是 PhotoCraft 网页版 0.24.6 和 Compositor 1.9.5。我们对比了每个模板在应用中和 Photoshop 中的外观。然后在应用中做一处编辑，保存为 PSD，再与在 Photoshop 中直接做同样编辑的结果对比。脚本检查每处编辑是否保留。两位 AI 评审在不知道图片出自哪款应用的情况下对比画面。意见不一致时，由第三位裁定。我们原计划 20 个模板，但只有 19 个通过检查。有一次下载超过了我们通常的 100 MB 上限。其他文件退出后，我们把上限提高到 250 MB，把它包含进来。在 PhotoCraft 中不合格的模板主要问题是：打开文件时纹理、光泽或明暗缺失或变平（3 个）。这 3 个文件保存的副本在 Photoshop 中都显示正常。在 Compositor 中不合格的模板主要问题是：纹理、光线或明暗缺失或变平（7 个），以及颜色明显不同（2 个）。",
     gradeLabel:
       "在 22 个符合对比条件的文件中，PhotoCraft 通过了 17 个，Compositor 通过了 9 个。这 9 个文件中有 5 个重新打开后可编辑性下降：颜色调整被丢弃，或智能对象、形状和填充图层变成了普通像素。这 {{total}} 个小型示例文件不计入评分。",
     soloGrade:
-      "这 {{total}} 个小型示例文件不计入评分。在我们最初的测试中，一项“色相/饱和度”调整曾把绿色区域变成了灰色。在 Agent-Native Desktop 0.2.2541 中绿色已经恢复，不过左侧颜色仍有差异。",
+      "这 {{total}} 个小型示例文件不计入评分。色相和饱和度的改动在 Photoshop 里看起来仍可能不同。",
     soloHandoff:
       "全部 26 个 PhotoCraft 保存的 PSD 都在 Photoshop 中完整保留图层重新打开。由于唯一的编辑只是添加一个空图层，这些结果不包含对蒙版、文字或滤镜的修改。",
     handoff: "两款 Mac 应用的对比",
@@ -4991,7 +5073,7 @@ const zhCN = {
     switchOr: "{{a}} 或 {{b}}",
     switchBring: "迁移内容",
     switchLead:
-      "**部分 PSD 设计在其他编辑器中会丢失纹理、光泽或阴影。**PhotoCraft 和 Compositor 都无法完全还原所有 Photoshop 效果。",
+      "**先检查阴影、纹理和光泽。** PhotoCraft 和 Compositor 都无法完全还原 Photoshop 的所有效果。",
     switchRowTemplates: "Photoshop 模板",
     switchLookedRight: "{{total}} 个中有 {{passed}} 个显示正常",
     switchRowLayer: "移动或隐藏其中一个图层",
@@ -5001,10 +5083,10 @@ const zhCN = {
     switchOpenedSmall: "打开了我们的小型测试文件",
     switchDidntOpen: "未能打开",
     switchNoteWebSamples:
-      "**在 PhotoCraft 网页版（0.24.6）中，22 个小型 PSD 示例里有 12 个与 Photoshop 颜色完全一致。**另有 5 个在每个颜色通道的差异不超过 8 个色阶（22 个中有 17 个在此范围内），不包含 3 个 32-bit 文件和 1 个裁切不同的文件；这些示例与模板分开测试。 ",
+      "**大多数颜色都一致或接近。** 我们的几个小型示例文件看起来明显不同，所以对任何错不起的颜色，都请仔细检查。 ",
     switchNoteResultsLink: "查看结果",
     switchNoteBackInPs:
-      "**文件在 PhotoCraft 中显示不同，回到 Photoshop 后仍可能完全正常。**全部 23 个 8 位示例在回到 Photoshop 后都与原图完全一致。我们在网页版中只添加了一个空图层，全部 26 个文件重新打开后都保留了该图层，以及相同的尺寸、色深和图层类型。 ",
+      "**文件在 PhotoCraft 里看起来不同，回到 Photoshop 后仍可能完全正常。** 发回去之前，请在那边检查你自己的修改。 ",
     switchNoteBackInPsLink: "回到 Photoshop 中的文件",
     photoshopVerdict:
       "**如果你看重熟悉的图层和快捷键，请选择 PhotoCraft。** 你可以把带图层的 PSD 发回给对方修改，但请先在 Photoshop 中检查一遍。\n\n如果你更喜欢更简洁的工作区，且通常只需交付最终成品图，可在 Mac 上选择 Compositor 进行快速编辑。需要滤镜和脚本时，请选择 GIMP。\n\n当客户要求 PSD 的每个部分都保持可编辑，或者团队依赖插件、动作或可复用的智能对象样机时，请继续使用 Photoshop。",

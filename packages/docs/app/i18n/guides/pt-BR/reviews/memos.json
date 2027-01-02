@@ -141,8 +141,8 @@
       "t": "Não abre as notas"
     },
     "rev:memos:compat.table.row[0].c[1]": {
-      "h": "a60323480796",
-      "t": "**Cole o texto em uma nota por vez.** O importador espera um arquivo ZIP do Memos, então rejeitou os dez arquivos Markdown do Apple Notes no Linux."
+      "h": "df47bc00da08",
+      "t": "**Cole o texto em uma nota por vez.** O importador espera um arquivo ZIP do Memos e rejeitou todos os arquivos Markdown exportados do Apple Notes que testamos."
     },
     "rev:memos:compat.table.row[1].c[0]": {
       "h": "ead77453ad19",
@@ -269,8 +269,8 @@
       "t": "O Memos pode digitalizar papel ou capturar escrita à mão?"
     },
     "rev:memos:qa[4][1]": {
-      "h": "4170c2d11da7",
-      "t": "**Para digitalizar e escrever à mão diretamente em uma nota, use o Apple Notes.** No app web do Memos, conseguimos reabrir tanto um esboço quanto uma imagem anotada para edição após entrar novamente."
+      "h": "1735f89c2f9d",
+      "t": "**Para digitalizar e escrever à mão diretamente em uma nota, use o Apple Notes.** No app web, o Memos abre uma tela de desenho separada e mantém esboços e marcações em imagens editáveis quando você volta."
     },
     "rev:memos:qa[4][2]": {
       "h": "cb356457f310",
@@ -289,8 +289,8 @@
       "t": "Quem administra um servidor do Memos pode ler as notas privadas nele."
     },
     "rev:memos:note:handwriting": {
-      "h": "adfa4bcb207b",
-      "t": "O Memos abre uma tela separada. Nosso esboço e as marcações que adicionamos a uma imagem continuavam lá depois que entramos novamente."
+      "h": "bee7fe44332a",
+      "t": "O Memos abre uma tela de desenho separada e mantém esboços e marcações em imagens editáveis quando você volta."
     },
     "rev:memos:note:import-folder": {
       "h": "5756fdf9e208",
@@ -529,8 +529,8 @@
       "t": "GitHub, 2026"
     },
     "rev:memos:story:share-a-list.b[1].img[0].alt": {
-      "h": "bd7d73fe481c",
-      "t": "Memos mostrando uma caixa de diálogo Share this memo sobre uma lista fictícia Weekend camping pack list, com opções de expiração Never, 1 day, 7 days e 30 days e um botão Create new link"
+      "h": "44732397120a",
+      "t": "Memos mostrando uma caixa de diálogo Share this memo sobre uma lista de verificação Weekend camping pack list, com opções de expiração Never, 1 day, 7 days e 30 days e um botão Create new link"
     },
     "rev:memos:story:share-a-list.b[2].t[0]": {
       "h": "ca8922e6de56",

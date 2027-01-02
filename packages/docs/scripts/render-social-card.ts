@@ -14,10 +14,11 @@ import type { SocialCard } from "./social-cards";
 const logo = renderToStaticMarkup(
   createElement(Logo, { width: 188, height: 22 }),
 ).replaceAll("currentColor", "#FAF9F5");
-const fontFiles = resolveOgFontFiles()?.filter((file) =>
-  file.includes("Geist-"),
+const fontFiles = resolveOgFontFiles()?.filter(
+  (file) =>
+    file.includes("Geist-") || file.endsWith("LiberationSans-Regular.ttf"),
 );
-if (fontFiles?.length !== 2) throw new Error("Missing Geist fonts");
+if (fontFiles?.length !== 3) throw new Error("Missing social card fonts");
 export function cardRendererVersion() {
   const renderer = createHash("sha256")
     .update(readFileSync(new URL(import.meta.url)))
@@ -42,7 +43,7 @@ function svg(body: string, width = 1200, height = 630) {
 }
 
 function text(value: string, weight: number, size: number, y: number) {
-  return `<text x="56" y="${y}" font-family="Geist" font-weight="${weight}" font-size="${size}" letter-spacing="${size * (weight === 600 ? -0.04 : -0.02)}" fill="${weight === 600 ? "#FAF9F5" : "#B9B8B4"}">${escapeText(value)}</text>`;
+  return `<text x="56" y="${y}" font-family="Geist, Liberation Sans" font-weight="${weight}" font-size="${size}" letter-spacing="${size * (weight === 600 ? -0.04 : -0.02)}" fill="${weight === 600 ? "#FAF9F5" : "#B9B8B4"}">${escapeText(value)}</text>`;
 }
 function measure(value: string, weight: number) {
   const key = weight + value;
@@ -78,7 +79,7 @@ export function fitText(value: string, weight: 400 | 600, column = 340) {
   }
   for (const size of title ? [72, 64, 58, 52, 48, 44, 40, 36] : [28, 26, 24]) {
     let lines = wrap((column * 100) / size);
-    if (!lines || lines.length > (title ? 4 : 3)) continue;
+    if (!lines || lines.length > 4) continue;
     for (
       let width = column - 1;
       width > 0 && lines.length > paragraphs.length;

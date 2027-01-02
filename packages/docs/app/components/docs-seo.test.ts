@@ -76,6 +76,7 @@ describe("alternateLinksForPath", () => {
       "apps.alternatives.$slug",
       "apps.alternatives._index",
       "apps.mods.$slug",
+      "apps.store.$slug",
       "articles.$slug",
       "articles._index",
       "articles.page.$page",
@@ -85,7 +86,7 @@ describe("alternateLinksForPath", () => {
       "use-cases.$slug",
     ];
     // Their translations are marked noindex.
-    const notIndexed = ["apps._index", "apps.mods._index", "apps.store.$slug"];
+    const notIndexed = ["apps._index", "apps.mods._index"];
     // These show English text or lead to another page.
     const english = [
       "apps",
@@ -109,7 +110,11 @@ describe("alternateLinksForPath", () => {
       "terms",
       "use-cases._index",
     ];
-    const sharedLinks = ["apps.guides.$slug", "apps.guides._index"];
+    const sharedLinks = [
+      "apps.alternatives.visio",
+      "apps.guides.$slug",
+      "apps.guides._index",
+    ];
     const decided = [...sharedLinks, ...ownLinks, ...notIndexed, ...english];
     const undecided = readdirSync(new URL("../routes", import.meta.url))
       .filter((file) => /^\$locale\..+\.tsx$/.test(file))

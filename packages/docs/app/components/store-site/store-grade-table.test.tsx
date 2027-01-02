@@ -663,7 +663,10 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     "10 of 10 projects, exact blank-line saves only",
   );
   for (const app of ["Codex CLI", "OpenCode"]) {
-    expect(fileGrade("claude-code", app)?.note).toContain("all 74 files");
+    // oracle-change: The note says nothing else changed instead of counting the files.
+    expect(fileGrade("claude-code", app)?.note).toContain(
+      "changed nothing else",
+    );
   }
   const saved = fileGrade("vs-code", "Zed");
   assert(saved);
@@ -1556,26 +1559,25 @@ it("grades files from the results file alone", () => {
     instead: "No way to open Typora themes",
   });
   expect(fileGrade("typora", "MarkText", { typora })).toBeUndefined();
-  // oracle-change: the scope sentence is now the note shown with the grade,
-  // and the per-app fact moves to detail.
+  // oracle-change: The scope note is in plain words, and the count stays beside the grade.
   expect(fileGrade("audition", "Audacity")).toMatchObject({
     passed: 20,
     total: 20,
-    note: "Graded on 20 five-second recordings from one published collection. They don’t show how longer or multitrack projects open.",
+    note: "We used five-second recordings from one published collection. They don’t show how longer or multitrack projects open.",
     detail:
       "Audacity’s copies had very faint noise added outside the part we edited, too small to see in Audition’s normal view.",
   });
   expect(fileGrade("audition", "SoundCraft")).toMatchObject({
     passed: 20,
     total: 20,
-    note: "Graded on 20 five-second recordings from one published collection. They don’t show how longer or multitrack projects open.",
+    note: "We used five-second recordings from one published collection. They don’t show how longer or multitrack projects open.",
     detail:
       "SoundCraft saves 16-bit recordings as 24-bit files, so the copies are larger.",
   });
   expect(fileGrade("audition", "Adobe Audition")).toMatchObject({
     passed: 20,
     total: 20,
-    note: "Graded on 20 five-second recordings from one published collection. They don’t show how longer or multitrack projects open.",
+    note: "We used five-second recordings from one published collection. They don’t show how longer or multitrack projects open.",
     detail:
       "Audition added very faint noise inside the part we edited and faded the change in and out at its edges. Nothing else in the recordings changed.",
   });
@@ -1585,7 +1587,8 @@ it("grades files from the results file alone", () => {
   expect(fileGrade("acrobat", "PdfCraft")).toMatchObject({
     total: 23,
     passed: 10,
-    detail: expect.stringContaining("In 10 the pages looked right"),
+    // oracle-change: The passed count already shows beside the grade.
+    detail: expect.stringContaining("Six looked wrong"),
   });
   // oracle-change: GridCraft has a new Excel result.
   expect(fileGrade("excel", "GridCraft")).toMatchObject({
@@ -1788,7 +1791,8 @@ it("grades an original from at least 10 results and shows its evidence once", ()
   expect(text).toContain(
     "Audition added very faint noise inside the part we edited",
   );
-  expect(text.match(/Graded on 20/g)).toHaveLength(1);
+  // oracle-change: The sample note no longer repeats the count.
+  expect(text.match(/We used five-second recordings/g)).toHaveLength(1);
 
   const score = (passed: number, total: number) =>
     originalValues({
@@ -1805,7 +1809,8 @@ it("grades an original from at least 10 results and shows its evidence once", ()
   assert.isDefined(typora);
   const count = originalValues(guideScores(typora).originalScores).cells.at(1);
   expect(count?.value).toBeCloseTo(700 / 18);
-  expect(count?.fileResult?.detail).toContain("7 of 18");
+  // oracle-change: The count stays in the grade and the note says it in words.
+  expect(count?.fileResult?.detail).toContain("Fewer than half");
 });
 
 it("shows the original’s count in the open when no alternative has one", () => {
@@ -1853,7 +1858,8 @@ it.each([
     "excel",
     "D",
     // oracle-change: The Excel test now times GridCraft’s web edition.
-    "GridCraft’s speed grade comes from our test against Excel. Its web edition also ran in our separate test against Google Sheets. This grade covers opening, pasting and saving in GridCraft’s web edition. It leaves out recalculating, filtering, sorting and PivotTables.",
+    // oracle-change: The note now says which app the grade compares with.
+    "GridCraft’s speed grade compares it with Excel, not Google Sheets. It covers opening, pasting and saving in GridCraft’s web edition, and leaves out recalculating, filtering, sorting and PivotTables. The GridCraft times below are from a different test and don’t change that grade.",
   ],
 ] as const)(
   "links the %s speed grade to its original test",
@@ -1868,7 +1874,7 @@ it.each([
     assert(score && original && score.performance !== null);
     // oracle-change: Cursor joined the three-editor trial on December 27.
     // oracle-change: Google Sheets has its own speed test against GridCraft’s web edition.
-    expect(page.originalScores.performance?.toFixed(2)).toBe("26.11");
+    expect(page.originalScores.performance?.toFixed(2)).toBe("22.76");
     expect(score.performance).toBe(original.performance);
     expect(letterGrade(score.performance)).toBe(letter);
     expect(score.performanceRange).toEqual(original.performanceRange);
@@ -2046,13 +2052,15 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: ChatGPT’s page now grades all four apps from one session.
     // oracle-change: The two new Mac tests keep the Linux photo and Cap editing grades separate.
     // oracle-change: Google Calendar and Thunderbird now share a direct calendar test.
+    // oracle-change: The calendar comparison now times the hosted edition.
     "google-calendar":
-      "Google Calendar and Thunderbird are graded against each other. Agent-Native Calendar’s grade compares its local edition with Google Calendar.",
+      "Google Calendar and Thunderbird are graded against each other. Agent-Native Calendar’s grade compares its hosted edition with Google Calendar.",
     // oracle-change: The December 27 Mac test of Immich and Ente replaces the Linux one.
     "google-photos":
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Immich appears in both tests; its grade comes from the one with Google Photos.",
     // oracle-change: Cap and Loom now have a separate recording comparison.
-    loom: "Loom’s table grade covers recording against Clips. Cap recorded locally, while Loom uploaded the video. Their head-to-head results appear separately.",
+    // oracle-change: The same two tests, with the reason they’re separate said first.
+    loom: "Loom’s speed grade here comes from recording against Clips. We compared Cap with Loom separately, because Cap saves to your computer and Loom uploads the video.",
     // oracle-change: Both Umami tests now ran on Macs.
     amplitude:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. PostHog appears in both tests; its grade comes from the one with Amplitude.",
@@ -2077,8 +2085,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: One scale now, through Google Docs.
     // oracle-change: One five-app test grades the Google Docs page, so it needs no separate-tests note.
     // oracle-change: Calc is now linked through GridCraft, and Univer keeps its own test’s grade.
-    "google-sheets":
-      "Speed grades here come from separate tests. GridCraft ran the same jobs against Google Sheets, Univer Sheets and LibreOffice Calc on a Mac, and we used it to put Univer Sheets and LibreOffice Calc on Google Sheets’ scale. GridCraft’s table grade is from the Excel comparison and covers opening, pasting and saving.",
+    // oracle-change: One Mac test on December 30 and 31 times all four apps on the Google Sheets page.
     // oracle-change: These tests can’t be linked job by job, so each app keeps its own test’s grade.
     // oracle-change: One four-app test grades Illustrator’s page, so it needs no separate-tests note.
     // oracle-change: The shared layout trial replaces both paired tests.
@@ -2090,7 +2097,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     warp: "Speed grades here come from two tests. Warp ran in both, and we used it to put iTerm2 on the same scale as the Warp test. This assumes iTerm2 and Warp would differ by as much on those jobs.",
     // oracle-change: The three-app test is separate from the main pair grades.
     pixelmator:
-      "The table compares Pixelmator Pro with Compositor on one file and PhotoCraft with Compositor on another. The M5 test below uses the same file for all three and doesn’t affect Overall.",
+      "The table compares Pixelmator Pro with Compositor. PhotoCraft’s speed letter comes from an earlier test with Compositor, which the newest test below doesn’t raise.",
     // oracle-change: DbGate is now linked to the DBeaver test through DataGrip.
     datagrip:
       "Speed grades here come from two tests. DataGrip ran in both, and we used it to put DbGate on the same scale as the DataGrip test. This assumes DbGate and DataGrip would differ by as much on those jobs.",

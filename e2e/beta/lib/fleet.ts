@@ -13,6 +13,7 @@ export interface BetaSite {
   id: string;
   siteId: string;
   host: string;
+  apiOrigin?: string;
   redirectsTo?: string;
   e2e?: boolean;
 }
@@ -45,10 +46,31 @@ function readSites(): BetaSite[] {
         `${file}[${index}] host ${site.host} is not a beta host. This suite must never be pointed at production.`,
       );
     }
+    if (site.apiOrigin !== undefined) {
+      let parsedApiOrigin: URL;
+      try {
+        parsedApiOrigin = new URL(site.apiOrigin);
+      } catch {
+        throw new Error(
+          `${file}[${index}] apiOrigin ${JSON.stringify(site.apiOrigin)} is not a valid URL.`,
+        );
+      }
+      const expectedHost = `${site.id}-api.agent-native.com`;
+      if (
+        parsedApiOrigin.protocol !== "https:" ||
+        parsedApiOrigin.origin !== site.apiOrigin ||
+        parsedApiOrigin.hostname !== expectedHost
+      ) {
+        throw new Error(
+          `${file}[${index}] apiOrigin ${site.apiOrigin} must be https://${expectedHost}.`,
+        );
+      }
+    }
     return {
       id: site.id,
       siteId: site.siteId,
       host: site.host,
+      apiOrigin: site.apiOrigin,
       redirectsTo: site.redirectsTo,
       e2e: site.e2e,
     };
@@ -140,6 +162,11 @@ function disposableChatSite(): BetaSite | undefined {
 export function originFor(site: BetaSite | string): string {
   const host = typeof site === "string" ? siteById(site).host : site.host;
   return `https://${host}`;
+}
+
+export function authOriginFor(site: BetaSite | string): string {
+  const resolved = typeof site === "string" ? siteById(site) : site;
+  return resolved.apiOrigin ?? originFor(resolved);
 }
 
 export function authenticatedEntryPath(site: BetaSite | string): string {

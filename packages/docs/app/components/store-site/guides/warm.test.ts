@@ -24,6 +24,7 @@ describe("guide warmup", () => {
     expect(guideDataUrl("/de-DE/apps/alternatives/conductor")).toBe(
       "/de-DE/apps/alternatives/conductor.data?_routes=routes%2F%24locale.apps.alternatives.%24slug",
     );
+    expect(guideDataUrl("/de-de/apps/alternatives/visio/")).toBeUndefined();
     expect(guideDataUrl("/apps/reviews/")).toBeUndefined();
     expect(guideDataUrl("/oss-benchmarks/")).toBeUndefined();
   });

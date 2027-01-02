@@ -123,6 +123,9 @@ describe("docs agent web generation", () => {
         expect(byPath.get(path)?.title).toBe(guide.title);
         expect(directory?.markdown).toContain("](" + path + ")");
       }
+      const visio = sitePathForLocale("/apps/alternatives/visio/", locale);
+      expect(byPath.get(visio)?.title).toBe(copy.visio.title);
+      expect(directory?.markdown).toContain("](" + visio + ")");
       expect(byPath.has(prefix + "git-worktrees/")).toBe(false);
       expect(directory?.markdown).not.toContain("git-worktrees/");
     }
@@ -242,12 +245,13 @@ describe("docs agent web generation", () => {
     // oracle-change: Calc was retimed with Excel, GridCraft and GenOffice Sheets on December 28.
     // oracle-change: The speed grades are back, so LibreOffice Calc shows its Excel speed time again.
     // oracle-change: The December 30 retest (#12816) moved LibreOffice Calc from D 16.5 to C 53.
+    // oracle-change: The second December 30 run moved it to C 56.6.
     expect(rows?.find((line) => line.includes("[LibreOffice Calc]"))).toMatch(
-      /; Performance · C · 53\/100/,
+      /; Performance · C · 56\.6\/100/,
     );
-    // oracle-change: Zen keeps its score with the revised Arc timing caveat.
+    // oracle-change: Zen keeps its score, and the Arc caveat is in plainer words.
     expect(rows?.find((line) => line.includes("[Zen]"))).toMatch(
-      /; Performance · A · 100\/100 \(Arc wasn’t timed here, so these grades don’t say how they compare with Arc\./,
+      /; Performance · A · 100\/100 \(We have no speed results for Arc, so we can’t say whether Zen or Brave is faster than Arc\./,
     );
     expect(ranked).not.toHaveLength(0);
     expect(rows).toHaveLength(ranked.length);
@@ -285,8 +289,9 @@ describe("docs agent web generation", () => {
       const review = byPath.get(
         "/apps/reviews/" + app.toLowerCase() + "/",
       )?.markdown;
+      // oracle-change: The guide shows the grade and says “most” or “about half”. The review keeps the exact count.
       expect(byPath.get("/apps/alternatives/photoshop/")?.markdown).toContain(
-        passed + " of " + total + " templates",
+        grade,
       );
       expect(review).toContain(passed + " of " + total);
       expect(review).toContain(
@@ -373,11 +378,13 @@ describe("docs agent web generation", () => {
     )?.markdown;
     // oracle-change: LibreOffice Calc is now linked through GridCraft, and Univer Sheets no longer is.
     // oracle-change: GridCraft’s Excel grade now comes from the three jobs all four apps finished.
+    // oracle-change: One Mac test on December 30 and 31 times all four apps on the Google Sheets page.
     expect(sheets).toContain(
-      "Speed grades here come from separate tests. GridCraft ran the same jobs against Google Sheets, Univer Sheets and LibreOffice Calc on a Mac, and we used it to put Univer Sheets and LibreOffice Calc on Google Sheets’ scale. GridCraft’s table grade is from the Excel comparison and covers opening, pasting and saving.",
+      "Google Sheets, LibreOffice Calc and Univer Sheets get their speed grades from one test on one Mac. GridCraft ran the same jobs in it, but its grade in this table still comes from our Excel comparison and covers opening, pasting and saving.\n\nLibreOffice Calc’s overall grade sits right at the line between B and C. It’s a C at 74.9, and a tiny change in any of its scores could make it a B.",
     );
     expect(sheets).toContain(
-      "GridCraft’s speed grade comes from our test against Excel.",
+      // oracle-change: The note now says which app the grade compares with.
+      "GridCraft’s speed grade compares it with Excel, not Google Sheets.",
     );
     const finalCut = pages.find(
       ({ path }) => path === "/apps/alternatives/final-cut-pro/",
@@ -582,6 +589,9 @@ describe("docs agent web generation", () => {
       expect(
         paths.filter((path) => path.startsWith("/apps/store/")).sort(),
       ).toEqual(storeApps.map((app) => "/apps/store/" + app.id + "/").sort());
+      // Translated app pages are indexable, so each language's sitemap lists them.
+      expect(paths).toContain("/de-de/apps/store/figcraft/");
+      expect(paths).toContain("/ja-jp/apps/store/drawio/");
       for (const app of storeApps.filter((entry) =>
         entry.name.endsWith("Craft"),
       )) {

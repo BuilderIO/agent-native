@@ -14,7 +14,7 @@ export const superProductivity: AppGuide = {
   path: "/apps/reviews/super-productivity/",
   title: "Super Productivity review: does Todoist know how long your day is?",
   description:
-    "Super Productivity is a free to-do list with a timer and a day planner that adds up your time estimates, for people who plan their work by the hour. It suits one person at one computer; Todoist fits better if you add tasks from your phone all day or share projects.",
+    "Super Productivity is a free to-do list with a timer and a day planner that adds up your time estimates, for people who plan their work by the hour. It suits one person at one computer, while Todoist fits better if you add tasks from your phone all day or share projects.",
   edition:
     "Super Productivity · Mac, Windows, Linux, iPhone, iPad, Android and web",
   choice: "A free, open-source Todoist alternative with a timer",
@@ -28,7 +28,7 @@ export const superProductivity: AppGuide = {
     good: [
       "**You can compare your estimate with the time you spent.** A timer on each task shows where the hours went, which helps if you bill by the hour.",
       "**You can see if the work will fit.** The planner adds up your estimates for each day, and a task without an estimate adds nothing to the total, so allow for those yourself.",
-      "**Nothing costs extra.** No paid version, ads or account, and you choose each task’s reminder time; Todoist’s free plan uses one reminder setting for all timed tasks, and a separate one per task takes Pro.",
+      "**Nothing costs extra.** No paid version, ads or account, and you choose each task’s reminder time. Todoist’s free plan uses one reminder setting for all timed tasks, and a separate one per task takes Pro.",
       "**Use the official Mac app to import from Todoist.** The importer didn’t open in Agent-Native. Projects, tasks, labels and due dates come across and most English repeating tasks keep repeating, while sections, reminders and finished tasks stay behind, so check a project or two before you cancel Todoist.",
     ],
     bad: [
@@ -76,7 +76,7 @@ export const superProductivity: AppGuide = {
               source:
                 "https://super-productivity.com/docs/how-to/import-from-todoist/",
             },
-            "Super Productivity brought over our six tasks and one subtask, including due dates, a repeating schedule and a note.",
+            "Our tasks, subtask, due dates, repeating schedule and note came across.",
           ],
         },
       ],
@@ -131,7 +131,7 @@ export const superProductivity: AppGuide = {
       blocks: [
         {
           text: [
-            "**The built-in timer shows how much time you spent on each task.** On the web app, our test task showed 1m spent against a 30m estimate while Working today also read 1m.",
+            "**The built-in timer shows how much time you spent on each task.** It sits next to your estimate, so you can see how close you are. You also get a total for today.",
           ],
         },
         {
@@ -150,9 +150,6 @@ export const superProductivity: AppGuide = {
             "In Todoist, you’d add the Toggl Track browser extension and an account for it, and it works only in Todoist’s web app.",
           ],
         },
-      ],
-      credit: [
-        "Super Productivity 20.4.0WB web app on Linux, December 27, 2026. Native crop of the top of the Today screen. Opening Settings offline raised an NG0750 error below the crop, so Focus mode and Schedule are not shown.",
       ],
     },
     {
@@ -250,7 +247,7 @@ export const superProductivity: AppGuide = {
     ],
     [
       "Can Super Productivity remind me about a task?",
-      "**Yes, for free, and you choose when.** On iPhone, reminders set on another device arrive only after you open the app; in Todoist one setting covers every task for free, and a separate reminder per task needs Pro.",
+      "**Yes, for free, and you choose when.** On iPhone, reminders set on another device arrive only after you open the app. In Todoist, one setting covers every task for free, and a separate reminder per task needs Pro.",
       "Reminders in Super Productivity",
       "https://super-productivity.com/docs/how-to/manage-scheduled-tasks/",
     ],
@@ -349,7 +346,7 @@ export const superProductivity: AppGuide = {
   },
   method: [
     [
-      "We imported a test project from Todoist into the official Super Productivity 20.3.2 Mac app. In Agent-Native Desktop 0.2.2439, we tried both importers and checked which plugins were installed. We also used the app’s guides, the Agent-Native local build notes and user reports on the Linux app store, Bluesky, Lemmy and the Mac App Store.",
+      "We imported a test project of six tasks and one subtask from Todoist into the official Super Productivity 20.3.2 Mac app. In Agent-Native Desktop 0.2.2439, we tried both importers and checked which plugins were installed. The timer screenshot is a crop of the Today screen in Super Productivity 20.4.0WB web app on Linux (December 27, 2026); opening Settings offline raised an NG0750 error below the crop, so Focus mode and Schedule aren’t shown. We also used the app’s guides, the Agent-Native local build notes and user reports on the Linux app store, Bluesky, Lemmy and the Mac App Store.",
     ],
   ],
 };

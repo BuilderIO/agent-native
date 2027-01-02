@@ -127,7 +127,7 @@ const setups: Partial<Record<string, Setup>> = {
       },
       {
         note: [
-          "The version Get installs opens local source files in Restricted Mode, which blocks tasks until you trust the folder.",
+          "The version you install here opens local source files in Restricted Mode, which blocks tasks until you trust the folder.",
         ],
       },
     ],
@@ -182,7 +182,7 @@ const setups: Partial<Record<string, Setup>> = {
   },
   photoshop: {
     from: "Photoshop",
-    lead: "**Some PSD designs lose texture, shine or shading in another editor.** Neither PhotoCraft nor Compositor matches every Photoshop effect.",
+    lead: "**Check shadows, texture and shine first.** Neither PhotoCraft nor Compositor matches every Photoshop effect.",
     rows: [
       {
         bring: "Photoshop templates",
@@ -211,14 +211,14 @@ const setups: Partial<Record<string, Setup>> = {
       {
         app: "photocraft",
         note: [
-          "**In PhotoCraft’s web edition (0.24.6), 12 of 22 small PSD samples matched Photoshop colors exactly.** Five more were within eight levels per color channel (17 of 22 within that range), excluding three 32-bit files and one with a different crop; these samples are separate from the templates. ",
+          "**Most colors match or come close.** A few of our small sample files looked clearly different, so check any color you can’t afford to get wrong. ",
           { text: "Results", href: evidence + "psd-import/README.md" },
         ],
       },
       {
         app: "photocraft",
         note: [
-          "**A file can look different in PhotoCraft and still look right back in Photoshop.** All 23 eight-bit samples matched the originals exactly back in Photoshop. We added only an empty layer in the web edition. All 26 files reopened with that layer, the same dimensions, color depth and layer types. ",
+          "**A file can look different in PhotoCraft and still look right back in Photoshop.** Check your own edits there before you send a file back. ",
           {
             text: "Files back in Photoshop", // i18n-ignore: English comparison guides and reviews.
             href: evidence + "psd-import/handoff/README.md",
@@ -283,6 +283,8 @@ export function switchingFor(
     ...(written?.body.split("\n\n") ?? []),
   ].flatMap((text): Inline[][] => (text ? [[text]] : []));
   return {
+    from: setup.from,
+    names,
     heading: `What can I bring with me from ${setup.from} to ${listed(names)}?`, // i18n-ignore: English comparison guides and reviews.
     table: {
       rowLabel: "What you bring", // i18n-ignore: English comparison guides and reviews.
@@ -310,3 +312,30 @@ export function switchingFor(
   };
 }
 export type Switching = NonNullable<ReturnType<typeof switchingFor>>;
+
+/** A note with its links written out, so one label covers the whole note. */
+export const noteSource = (parts: readonly Inline[]) =>
+  parts
+    .map((part) =>
+      typeof part === "string" ? part : `[${part.text}](${part.href})`,
+    )
+    .join("");
+
+/** The English a page’s switching table can show, for looking up its labels. */
+export function switchingCopy(slug: string | undefined) {
+  const setup = slug === undefined ? undefined : setups[slug];
+  if (!setup) return [];
+  return [
+    "What you bring", // i18n-ignore: English label key.
+    found,
+    setup.lead,
+    cellText(untested),
+    ...setup.rows.flatMap(({ bring, results }) => [
+      bring,
+      ...Object.values(results).flatMap((cell) =>
+        cell ? [cellText(cell)] : [],
+      ),
+    ]),
+    ...setup.checked.map(({ note }) => noteSource(note)),
+  ];
+}

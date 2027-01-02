@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "foyer-activity",
+  "app": "t3",
+  "title": "Live Activity",
+  "description": "Click the pulse icon in a chat. Choose Touched and select a file to see its history, or turn on Follow in Files to track the agent across folders.",
+  "summary": "Follow the files your agent reads and changes.",
+  "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "video": "assets/demo.mp4",
+  "screenshots": ["assets/preview-1.webp"],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Follow the files your agent reads and changes.",
+    "checks": [
+      {
+        "file": "apps/web/src/components/ChatView.tsx",
+        "includes": "LiveActivityPanel,"
+      },
+      {
+        "file": "apps/web/src/components/chat/ChatHeader.tsx",
+        "includes": "hasActivityControl?: boolean;"
+      },
+      {
+        "file": "apps/web/src/components/chat/PanelLayoutControls.tsx",
+        "includes": "ActivityIcon,"
+      }
+    ]
+  }
+}

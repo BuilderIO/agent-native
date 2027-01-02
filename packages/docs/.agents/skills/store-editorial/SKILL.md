@@ -1,17 +1,45 @@
 ---
 name: store-editorial
-description: Write or review Store app guides, reviews, alternatives and head-to-head comparisons. Use before choosing the outline, writing the lead, requesting footage or changing a shared template.
+description: Write or review Store mod descriptions, listings, demos, galleries, guides, reviews, alternatives and comparisons. Use when adding a mod, updating copy, planning footage or changing a Store template.
 ---
 
-# Start with the reader's decision
+# Store editorial
+
+## Mod listings
+
+Read the card and the opened page separately. Can someone who has never used the mod tell what improves, where it works and how to try it?
+
+- **Card.** Give the mod a recognizable name and one short sentence about the outcome. Save the steps for the detail page.
+- **Detail page.** Lead with the benefit in the host app. For a mod that changes several things, give each meaningful improvement a concrete example. “Resize a large image” misses the point if the same mod also opens layered files and exports PNGs faster. Say which controls people already know, what happens automatically and which setting matters. Mention a tradeoff where it affects the choice.
+- **Demo and gallery.** Show the result in the running app. For speed, show the same input and settings side by side in real time, with clear labels and clocks that stop independently. Use a matching still for the poster. Let the next gallery items show different jobs or measured results. Keep setup and methodology with the evidence. Check that every number describes the operation on screen.
+
+In `packages/docs/app`, check `i18n` for `store.modNames`, `modSummaries` and `modGuides`. The [detail page](../../../app/components/store-site/store-mod-detail.tsx) can show different copy from the card and package README. For several benefits, use the existing [benefits entries](../../../app/components/store-site/store-mod-benefits.ts) with `intro`, `points` and `howTo`. Check translations in `i18n/guides/<locale>/mod-benefits.json` and the guide fallback (`task`, `workflow` and image descriptions). Keep the fallback useful on its own.
+
+Open the actual listing from the card at phone and desktop widths. Read the heading and first screen without playing the clip, then play it and step through the gallery. Check a translated page too. If the page still sells only one example, trace which fields the template rendered.
+
+## Start with the reader's decision
 
 Choose a real question a product designer, developer or product manager asks. Name the job, the app they already use and the payoff worth showing. Check search demand and existing coverage. Drop topics whose answer depends on switching away from the app in the query.
+
+## Draft the advice before choosing evidence
+
+Choose the questions people ask before reading test notes. Once you have checked the facts, close the notes and tell a friend how well each app handles the job, where it falls short and who should care. Build sections from that advice. A clip can show the steps while the writing explains the consequence.
+
+| Test note                                                                    | Useful takeaway                                                                                                |
+| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| We opened the file, moved the logo and checked the text.                     | Your designer can still edit the headline. Check the alignment before printing because type can shift.         |
+| We typed coordinates, then clicked where the lines crossed.                  | Wait for the intersection marker or you could dimension the wrong point.                                       |
+| The local run took 2.1 seconds versus 6.8. The shared run took 45 versus 48. | The edit feels faster locally. Teammates wait about as long either way because syncing takes most of the time. |
+
+Use these as examples of reasoning. Verify each actual claim separately. Once the point is clear, stop. A second sentence replaying the test weakens it. Keep timings in the chart and method. Keep a number in prose when the amount itself changes the decision.
+
+After checking facts, compare the final copy with the earlier draft. Did a correction replace advice with the steps that proved it? Narrow the claim to the supported edition or use case and move the rest to the method. Read each section, caption and proposed summary in isolation. What would someone do differently? If the answer is only a list of things the author did, rewrite from the reader's question.
 
 ## Review the first screen before polishing
 
 - Read the title, search description, lead and headings alone. The first sentence should make someone want the result. For example, “See how eight Ghostty shaders change the same terminal, then pick one to try.” Keep versions, licenses, installation, sample sizes, methodology and caveats out of the intro.
 - Challenge the outline, table columns and shot list as an impatient reader. What can go? Can you see the benefit before scrolling past setup? Review the first rough page with the actual MP4s. Repeat on mobile and check inherited text.
-- Prefer one heading, one useful point and one visual. Cut self-description, badges, metadata rows and filters for short lists. Put a limitation beside the action it changes. Fold testing notes, sources, versions, sample limits and uncertainty into a small disclosure with the site chevron. Remove test logs from visible copy.
+- Prefer one heading, one useful point and one visual. Cut self-description, badges, metadata rows and filters for short lists. Put a limitation beside the action it changes. Fold testing notes, sources, versions, sample limits and uncertainty into a small disclosure with the site chevron.
 
 ## Show the workflow
 
@@ -24,7 +52,7 @@ Choose a real question a product designer, developer or product manager asks. Na
 
 Apply the same editorial standard to alternatives and head-to-head pages, including StoreVersus. Give each part a different job.
 
-- **Opening.** In one or two short sentences, introduce a familiar decision and a surprising consequence the page can show. Leave the choice open. A question works when the reader cares about the answer. Avoid a feature inventory, a narrow test anecdote or a generic “Which is better?” Highlight only a few adjacent words once.
+- **Opening.** In one or two short sentences, introduce a familiar decision and a consequence the reader would care about. Leave the choice open. A question works when the reader cares about the answer. Avoid a feature inventory, a narrow test anecdote or a generic “Which is better?” Highlight only a few adjacent words once.
 - **Quick take.** Give one practical recommendation per line, emphasizing only the app name. Keep a dealbreaker with the choice it changes. Individual reviews use The good and The bad instead.
 - **Body.** Lead each section with its finding. Show what feels familiar, where the experience changes and why it matters. Save the later verdict for the cost of switching or a reason to stay. Keep the opening’s suspense out of instructions and evidence. Captions and section intros say what the reader can do. Recording names and steps belong in alt text or the method.
 - **Approved openings.** Check the guide source files for the five approved English openings instead of duplicating stale text: [figma.ts](../../../app/components/store-site/guides/alternatives/figma.ts) (leaving when teammates stay and designs risk losing details), [google-chrome.ts](../../../app/components/store-site/guides/alternatives/google-chrome.ts) (surprising reversal: leaving Chrome to keep Chrome extensions), [notion.ts](../../../app/components/store-site/guides/alternatives/notion.ts) (easy note export versus databases, relationships and workflows), [google-docs.ts](../../../app/components/store-site/guides/alternatives/google-docs.ts) (easy solo writing versus shared comments, suggestions and tables), and [photoshop.ts](../../../app/components/store-site/guides/alternatives/photoshop.ts) (files open cleanly until you try editing them). When updating an approved opening, verify the exact wording against rendered English copy and any synced locale updates.

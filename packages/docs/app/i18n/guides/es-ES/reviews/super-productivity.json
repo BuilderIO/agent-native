@@ -45,8 +45,8 @@
       "t": "**Cámbiese a Super Productivity si factura por horas, llena demasiado sus días de tareas o trabaja casi siempre en un mismo ordenador.** Quédese con Todoist si añade tareas desde el móvil durante todo el día o comparte proyectos con otras personas.\n\nTodoist requiere menos esfuerzo si solo necesita fechas límite."
     },
     "rev:super-productivity:desc": {
-      "h": "dd4c39d76f1d",
-      "t": "Super Productivity es una lista de tareas gratuita con temporizador y planificador diario que suma las estimaciones de tiempo, pensada para quienes planifican el trabajo por horas. Es adecuada para una persona en un solo ordenador; Todoist encaja mejor si añade tareas desde el móvil durante todo el día o comparte proyectos."
+      "h": "d578e01f61a1",
+      "t": "Super Productivity es una lista de tareas gratuita con temporizador y planificador diario que suma las estimaciones de tiempo, pensada para quienes planifican el trabajo por horas. Es adecuada para una persona en un solo ordenador, mientras que Todoist encaja mejor si añade tareas desde el móvil durante todo el día o comparte proyectos."
     },
     "rev:super-productivity:v.intro": {
       "h": "49ee39d04f8c",
@@ -61,8 +61,8 @@
       "t": "**Puede ver si el trabajo cabe en el día.** El planificador suma las estimaciones de cada día, y las tareas sin estimación no se añaden al total, así que tendrá que contar con ellas por su cuenta."
     },
     "rev:super-productivity:v.good[2]": {
-      "h": "365b87cc13cb",
-      "t": "**No hay ningún coste adicional.** No hay versión de pago, anuncios ni cuenta, y puede elegir la hora del recordatorio de cada tarea; el plan gratuito de Todoist usa una misma configuración de recordatorios para todas las tareas con hora, y para establecer un recordatorio distinto en cada tarea hace falta Pro."
+      "h": "abb8faa7b08d",
+      "t": "**No hay ningún coste adicional.** No hay versión de pago, anuncios ni cuenta, y puede elegir la hora del recordatorio de cada tarea. El plan gratuito de Todoist usa una misma configuración de recordatorios para todas las tareas con hora, y para establecer un recordatorio distinto en cada tarea hace falta Pro."
     },
     "rev:super-productivity:v.good[3]": {
       "h": "3953ea2db873",
@@ -89,8 +89,8 @@
       "t": "Tres tareas ficticias en la vista Hoy de Super Productivity. Al abrir el panel de detalles de Draft field report, se cambia su prioridad a High, luego se vuelve a None y se cierra el panel."
     },
     "rev:super-productivity:method[0][0]": {
-      "h": "d1c1295e38d2",
-      "t": "Importamos un proyecto de prueba desde Todoist a la aplicación oficial para Mac de Super Productivity 20.3.2. En Agent-Native Desktop 0.2.2439, probamos ambos importadores y comprobamos qué plugins estaban instalados. También usamos las guías de la aplicación, las notas de la compilación local de Agent-Native y las opiniones de los usuarios en la tienda de aplicaciones de Linux, Bluesky, Lemmy y la Mac App Store."
+      "h": "f1517a68ec1c",
+      "t": "Importamos un proyecto de prueba de seis tareas y una subtarea desde Todoist a la aplicación oficial para Mac de Super Productivity 20.3.2. En Agent-Native Desktop 0.2.2439, probamos ambos importadores y comprobamos qué plugins estaban instalados. La captura del temporizador es un recorte de la pantalla Today en la aplicación web Super Productivity 20.4.0WB en Linux (27 de diciembre de 2026), donde abrir Settings sin conexión mostró un error NG0750 debajo del recorte, así que el modo Focus y Schedule no se muestran. También usamos las guías de la aplicación, las notas de la compilación local de Agent-Native y las opiniones de los usuarios en la tienda de aplicaciones de Linux, Bluesky, Lemmy y la Mac App Store."
     },
     "rev:super-productivity:compat.heading": {
       "h": "c679699442dc",
@@ -141,8 +141,8 @@
       "t": "Importadas en la aplicación oficial para Mac"
     },
     "rev:super-productivity:compat.table.row[2].c[1]": {
-      "h": "8f4cd5173743",
-      "t": "Super Productivity transfirió nuestras seis tareas y una subtarea, incluyendo las fechas de vencimiento, una programación recurrente y una nota."
+      "h": "e324d5925c81",
+      "t": "Se transfirieron nuestras tareas, la subtarea, las fechas de vencimiento, la programación recurrente y la nota."
     },
     "rev:super-productivity:story:plan-a-day.heading": {
       "h": "400d67bba585",
@@ -165,8 +165,8 @@
       "t": "¿Es útil si cobras por horas?"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "5839c15cd9cb",
-      "t": "**El temporizador integrado muestra cuánto tiempo pasaste en cada tarea.** En la app web, nuestra tarea de prueba mostró 1m gastados frente a una estimación de 30m, mientras que Working today también marcaba 1m."
+      "h": "f1682b69e252",
+      "t": "**El temporizador integrado muestra cuánto tiempo pasaste en cada tarea.** Está junto a tu estimación, para que veas lo cerca que estás. También obtienes un total de hoy."
     },
     "rev:super-productivity:story:use-on-a-phone.heading": {
       "h": "0513e6033d1a",
@@ -225,8 +225,8 @@
       "t": "¿Super Productivity puede recordarme una tarea?"
     },
     "rev:super-productivity:qa[3][1]": {
-      "h": "cae8c5b5a5bb",
-      "t": "**Sí, gratis y cuando tú quieras.** En iPhone, los recordatorios configurados en otro dispositivo solo aparecen al abrir la aplicación; en Todoist, un ajuste permite recibir gratis recordatorios para todas las tareas, pero configurar uno para cada tarea requiere Pro."
+      "h": "426484cd1e4a",
+      "t": "**Sí, gratis y cuando tú quieras.** En iPhone, los recordatorios configurados en otro dispositivo solo llegan tras abrir la aplicación. En Todoist, un ajuste cubre gratis todas las tareas, y un recordatorio distinto por tarea requiere Pro."
     },
     "rev:super-productivity:qa[3][2]": {
       "h": "224bb1be9799",
@@ -487,10 +487,6 @@
     "rev:super-productivity:story:track-time.b[1].img[0].alt": {
       "h": "1363c0a1559b",
       "t": "Pantalla Hoy de Super Productivity en la app web: el temporizador está en marcha en la tarea Sketch the garden layout, mostrando 1m empleado frente a su estimación de 30m, y Working today marca 1m en el encabezado"
-    },
-    "rev:super-productivity:story:track-time.credit[0]": {
-      "h": "702cd22f85b1",
-      "t": "App web de Super Productivity 20.4.0WB en Linux, 27 de diciembre de 2026. Recorte nativo de la parte superior de la pantalla Hoy. Al abrir Settings sin conexión apareció un error NG0750 debajo del recorte, por lo que no se muestran Focus mode ni Schedule."
     },
     "rev:super-productivity:story:integrations-and-focus.clip.alt": {
       "h": "25ed5ba470b7",

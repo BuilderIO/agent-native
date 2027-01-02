@@ -1,0 +1,46 @@
+app,version,job,round,milliseconds
+Yogurt,0.3.127,Open after quitting,1,947.19
+Yogurt,0.3.127,Open after quitting,2,974.068
+Yogurt,0.3.127,Open after quitting,3,954.364
+Yogurt,0.3.127,Open after quitting,4,977.613
+Yogurt,0.3.127,Open after quitting,5,948.442
+Anarlog,2.0.23,Open after quitting,1,858.363
+Anarlog,2.0.23,Open after quitting,2,865.466
+Anarlog,2.0.23,Open after quitting,3,857.311
+Anarlog,2.0.23,Open after quitting,4,859.232
+Anarlog,2.0.23,Open after quitting,5,862.401
+Meetily,0.5.1,Open after quitting,1,1210.491
+Meetily,0.5.1,Open after quitting,2,1219.878
+Meetily,0.5.1,Open after quitting,3,1225.014
+Meetily,0.5.1,Open after quitting,4,1254.301
+Meetily,0.5.1,Open after quitting,5,1306.723
+Yogurt,0.3.127,Read a saved passage,1,238.111
+Yogurt,0.3.127,Read a saved passage,2,234.376
+Yogurt,0.3.127,Read a saved passage,3,225.333
+Yogurt,0.3.127,Read a saved passage,4,207.982
+Yogurt,0.3.127,Read a saved passage,5,205.75
+Anarlog,2.0.23,Read a saved passage,1,71.037
+Anarlog,2.0.23,Read a saved passage,2,70.91
+Anarlog,2.0.23,Read a saved passage,3,73.512
+Anarlog,2.0.23,Read a saved passage,4,71.787
+Anarlog,2.0.23,Read a saved passage,5,121.87
+Meetily,0.5.1,Read a saved passage,1,603.605
+Meetily,0.5.1,Read a saved passage,2,603.27
+Meetily,0.5.1,Read a saved passage,3,640.941
+Meetily,0.5.1,Read a saved passage,4,633.332
+Meetily,0.5.1,Read a saved passage,5,618.704
+Yogurt,0.3.127,Find a meeting by title,1,492.485
+Yogurt,0.3.127,Find a meeting by title,2,493.453
+Yogurt,0.3.127,Find a meeting by title,3,493.063
+Yogurt,0.3.127,Find a meeting by title,4,517.286
+Yogurt,0.3.127,Find a meeting by title,5,492.421
+Anarlog,2.0.23,Find a meeting by title,1,75.711
+Anarlog,2.0.23,Find a meeting by title,2,66.397
+Anarlog,2.0.23,Find a meeting by title,3,58.402
+Anarlog,2.0.23,Find a meeting by title,4,75.814
+Anarlog,2.0.23,Find a meeting by title,5,58.374
+Meetily,0.5.1,Find a meeting by title,1,68.114
+Meetily,0.5.1,Find a meeting by title,2,61.901
+Meetily,0.5.1,Find a meeting by title,3,68.361
+Meetily,0.5.1,Find a meeting by title,4,60.64
+Meetily,0.5.1,Find a meeting by title,5,66.153

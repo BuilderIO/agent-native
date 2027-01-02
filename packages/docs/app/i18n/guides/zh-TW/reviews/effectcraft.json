@@ -5,8 +5,8 @@
       "t": "EffectCraft 評測：2027 年免費的 After Effects 替代方案"
     },
     "rev:effectcraft:edition": {
-      "h": "d1f9475c3c70",
-      "t": "2026 年 12 月 · 我們在 您在此安裝的版本（0.26.0 網頁版）測試了專案檔和匯出，也用 0.27.0 Mac 命令列工具測試了更多匯出"
+      "h": "aad728ff814c",
+      "t": "2026 年 12 月 · 網頁編輯器及 Mac 命令列工具"
     },
     "rev:effectcraft:choice": {
       "h": "ed08e203c1cf",
@@ -69,12 +69,12 @@
       "t": "**標題可以保留透明背景。** 從命令列匯出的 ProRes 4444 能在其他片段上方保持透明，不過我們還沒有在 您在此安裝的版本中試過。"
     },
     "rev:effectcraft:v.bad[0]": {
-      "h": "01490ab5dc52",
-      "t": "**先測試一次短匯出。** EffectCraft 在 Mac 上的 Chrome 中匯出了一個 12 秒的 1080p MP4。此前三次嘗試均失敗。"
+      "h": "46ff3eea6364",
+      "t": "**先測試一次短匯出。**Mac 上的網頁編輯器可能無法匯出 MP4。"
     },
     "rev:effectcraft:v.bad[1]": {
-      "h": "a0649cde7dc2",
-      "t": "**你的 After Effects 作品無法乾淨地搬移過去。** 在我們的專案中，重新連結影片並儲存時，要不是遺失影片圖層，就是回到 After Effects 後留下色條，而且 After Effects 外掛和 .ffx 預設集無法運作。"
+      "h": "363e6299f6c6",
+      "t": "**你的 After Effects 作品無法乾淨地搬移過去。**重新連結片段再儲存可能損壞影片。After Effects 外掛和 .ffx 預設也無法使用。"
     },
     "rev:effectcraft:v.bad[2]": {
       "h": "cbbe80914aef",
@@ -153,8 +153,8 @@
       "t": "EffectCraft 能和 After Effects 交換專案嗎？"
     },
     "rev:effectcraft:compat.body": {
-      "h": "6a8df2a0d3f7",
-      "t": "**如果 After Effects 出現色條，將片段放進與專案相同的資料夾可能有幫助。** 在我們嘗試的那一個專案中，這樣就恢復了影片。\n\nArial 標題在 EffectCraft 中看起來可能略寬於 After Effects，但儲存的檔案仍保留 Arial。"
+      "h": "6e17f508dbf6",
+      "t": "**如果 After Effects 出現色條，將片段放進與專案相同的資料夾可能有幫助。**\n\nArial 標題在 EffectCraft 中看起來可能略寬於 After Effects，但儲存的檔案仍保留 Arial。"
     },
     "rev:effectcraft:compat.evidence": {
       "h": "115f27adba93",
@@ -165,8 +165,8 @@
       "t": "您帶入的內容"
     },
     "rev:effectcraft:compat.table.takeaway": {
-      "h": "672ba400674e",
-      "t": "重新連結遺失片段並儲存，會讓我們 20 個專案中的每一個影片都損壞；只編輯標題時不去動遺失片段，就能保持影片完整。"
+      "h": "dfe09ac6837b",
+      "t": "修改標題時別重新連結遺失的片段，請另存副本。儲存前重新連結後，所有專案的影片都出了問題。"
     },
     "rev:effectcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -189,16 +189,16 @@
       "t": "20 個中有 0 個保持不變"
     },
     "rev:effectcraft:compat.table.row[1].c[1]": {
-      "h": "023d1263f8f5",
-      "t": "儲存前必須重新選取遺失的片段。**我們的 20 個專案中有八個在儲存時遺失了影片圖層。**"
+      "h": "6bc2aee001da",
+      "t": "**我們的 20 個專案中有八個在儲存時遺失了影片圖層。**"
     },
     "rev:effectcraft:compat.table.row[2].c[0]": {
       "h": "4313794497c3",
       "t": "12 個專案都沒有顯示影片"
     },
     "rev:effectcraft:compat.table.row[2].c[1]": {
-      "h": "aeff5fdca0ec",
-      "t": "在保留影片圖層的 12 個專案中，After Effects 顯示的是**色條，而不是影片**。"
+      "h": "a1db8f05d85f",
+      "t": "After Effects 顯示的是**彩條而不是影片**。"
     },
     "rev:effectcraft:compat.table.row[3].c[0]": {
       "h": "75ec63744b00",
@@ -213,16 +213,16 @@
       "t": "可以把專案傳回 After Effects 嗎？"
     },
     "rev:effectcraft:story:back-to-after-effects.b[0].t[0]": {
-      "h": "430fc638e5a2",
-      "t": "**如果裡面有影片，搬回去並不安全。** 在我們的專案中，重新連接遺失的片段並儲存時，要不是遺失影片圖層，就是讓 After Effects 顯示色條。"
+      "h": "f082a281d5b3",
+      "t": "**如果裡面有影片，搬回去並不安全。**重新連結遺失的片段再儲存，可能會遺失影片圖層，或在 After Effects 中只看到彩條。"
     },
     "rev:effectcraft:story:back-to-after-effects.b[1].t[0]": {
-      "h": "ca3f97f08ded",
-      "t": "**微幅修改標題會比較安全。**當我們只編輯一個標題與一個關鍵影格，且不動遺失的片段時，After Effects 依然能顯示每一段影片。"
+      "h": "ca8bca9a68a0",
+      "t": "**只改標題？**別動遺失的片段。另存副本，在 After Effects 找得到素材的電腦上開啟。"
     },
     "rev:effectcraft:story:back-to-after-effects.b[2].t[0]": {
-      "h": "e957ecb57ac7",
-      "t": "**匯出前，EffectCraft 會列出副本將遺漏或改變的內容。** 對這部影片，它列出了兩個效果和 12 層文字圖層。"
+      "h": "fecfc9f59575",
+      "t": "**匯出前，EffectCraft 會列出副本將遺漏或改變的內容。**"
     },
     "rev:effectcraft:story:back-to-after-effects.b[3].t[0]": {
       "h": "9f419f3f1b5a",
@@ -345,8 +345,8 @@
       "t": "EffectCraft 能在瀏覽器中使用嗎？"
     },
     "rev:effectcraft:qa[1][1]": {
-      "h": "5c46750ffcb5",
-      "t": "**可以，但建議先試著匯出一小段影片。** 我們在 Mac 上用 Chrome 成功匯出了 MP4 和 ProRes，不過先前幾次匯出 MP4 都失敗了。"
+      "h": "ac0b91ff1f58",
+      "t": "**可以，但建議先試著匯出一小段影片。**在 Mac 上，如果 Chrome 匯出 MP4 失敗，可以試試 ProRes。"
     },
     "rev:effectcraft:qa[1][2]": {
       "h": "0b40b9281ccb",
@@ -405,8 +405,8 @@
       "t": "EffectCraft 內建綠幕去背工具。"
     },
     "rev:effectcraft:note:mp4": {
-      "h": "a1d8cc3f2571",
-      "t": "EffectCraft 0.26.0 在 Mac 的 Chrome 中匯出了一段 12 秒的 1080p MP4。先前三次嘗試都失敗了。"
+      "h": "a27aef6f878e",
+      "t": "Mac 上的網頁編輯器可能無法匯出 MP4。在 Mac 上，可在算繪佇列中選擇 H.264 並關閉閒置時的影格快取。"
     },
     "rev:effectcraft:note:mattes": {
       "h": "6509470e55db",
@@ -465,28 +465,28 @@
       "t": "在 EffectCraft 中將虛構的 Harbor Nights 標題圖層大小從 72px 放大至 92px。"
     },
     "rev:effectcraft:perf": {
-      "h": "8d60d9824d63",
-      "t": "**After Effects 和 HyperFrames 的算圖速度幾乎相同。**EffectCraft 網頁版為同一段影片算圖的耗時約為前兩者的 11 倍，但開啟專案最快。儲存單張影格時，After Effects 和 EffectCraft 都比 HyperFrames 快。"
+      "h": "ca83ad77d984",
+      "t": "**在 12 月 30 日的測試中，算繪同一段片段，舊版組建的 EffectCraft 網頁版耗時約為 After Effects 或 HyperFrames 的十倍。** **重新啟動後，它最先完成專案的開啟，但 HyperFrames 更早顯示出主預覽。**After Effects 和 EffectCraft 匯出靜態影格都比 HyperFrames 快。**EffectCraft 的結果和評等只適用於該組建。**"
     },
     "rev:effectcraft:story:back-to-after-effects.b[4].img[0].alt": {
       "h": "183b8faec48e",
       "t": "EffectCraft 列出的 After Effects 專案複本將省略或變更的項目清單"
     },
     "orig:after-effects:perf.summary": {
-      "h": "8d60d9824d63",
-      "t": "**After Effects 和 HyperFrames 的算圖速度幾乎相同。**EffectCraft 網頁版為同一段影片算圖的耗時約為前兩者的 11 倍，但開啟專案最快。儲存單張影格時，After Effects 和 EffectCraft 都比 HyperFrames 快。"
+      "h": "ca83ad77d984",
+      "t": "**在 12 月 30 日的測試中，算繪同一段片段，舊版組建的 EffectCraft 網頁版耗時約為 After Effects 或 HyperFrames 的十倍。** **重新啟動後，它最先完成專案的開啟，但 HyperFrames 更早顯示出主預覽。**After Effects 和 EffectCraft 匯出靜態影格都比 HyperFrames 快。**EffectCraft 的結果和評等只適用於該組建。**"
     },
     "orig:after-effects:perf.scope": {
-      "h": "f841c80b9a0e",
-      "t": "開啟與儲存靜態影格各三輪，算圖五輪 · Mac · 2026 年 12 月 28 日"
+      "h": "c8574618afe6",
+      "t": "開啟專案與儲存靜態影格各測五輪，H.264 影片四輪，ProRes 與大型專案各三輪 · Mac · 2026年12月30日 · EffectCraft 來自 Desktop 0.2.2425"
     },
     "orig:after-effects:perf.method": {
-      "h": "63ee3e1b5ce5",
-      "t": "在同一台 Mac 上，我們製作了 2,400 個矩形、長達 12 秒的 1080p 動畫，每秒 25 影格。開啟專案的計時截止到第一個完整預覽畫面出現。針對 H.264 影片與 PNG 靜態影格，匯出計時截止到檔案寫入完成。長條圖顯示每項工作的中位耗時。"
+      "h": "ece1de4283cd",
+      "t": "在同一台 Mac 上，我們讓 2,400 個矩形以 1080p、每秒 25 格做了 12 秒動畫。每次測試前都結束並重新啟動各個應用程式。開啟操作計時到所有預覽畫面不再變化為止，匯出計時到檔案寫入完成為止。我們也匯出了 ProRes 影片，並開啟一個含 24,000 個矩形的專案。評等計入兩項開啟工作和兩項影片算繪，但不計靜態影格，因為所有應用程式都在一秒內完成儲存；依照計時前訂下的規則，這使 ProRes 與大型專案納入計算，我們在看到時間之後確認沿用此規則。長條顯示每項工作的中間時間。"
     },
     "orig:after-effects:perf.limits": {
-      "h": "64369a1d07c4",
-      "t": "三項工作開始時，After Effects 27.0.1 與 Chrome 中的 EffectCraft 0.26.0 都已開啟。HyperFrames 0.10.42 從執行指令開始計時，每次匯出都會啟動瀏覽器。其預設影片的位元率為 9.7 Mbps，相比之下 After Effects 為 14.8，EffectCraft 為 15.0。EffectCraft 五次算圖耗時 106 至 143 秒。該場景不含影片素材、文字或特效。不評分：12 月 26 日對 After Effects 和 EffectCraft 網頁版的測試。為流暢播放準備全部 300 個影格分別花了 9.36 秒和 12.83 秒。以全解析度顯示 8 個影格分別花了 1.15 秒和 3.15 秒。它已被加入 HyperFrames 的三款 App 測試取代。我們沒有記錄原因。"
+      "h": "43247d152797",
+      "t": "我們在 Chrome 中使用 After Effects 27.0.1、HyperFrames 0.10.42，以及 EffectCraft 0.26.0。測試用的 EffectCraft 組建隨 Agent-Native Desktop 0.2.2425 提供，EffectCraft 的時間和評等只適用於它。之後的 Desktop 版本包含不同的 EffectCraft 組建。我們在另一台 Mac 上將其中一個（來自 Desktop 0.2.2705）與舊組建做了比較。它的影片算繪時間變化較大，需要重新測試全部三款應用程式。我們尚未進行該測試，因此不給它或之後的任何組建評等。開啟 HyperFrames 專案時，它的預覽伺服器已在執行。它最先顯示出該專案的主預覽（473 毫秒），但縮圖耗時較長。我們沒有測量在已執行的應用程式中重新開啟專案的時間。靜態影格用 HyperFrames 編輯器中的按鈕儲存，影片則用它的指令算繪，該指令每次匯出都會啟動一個瀏覽器。三個應用程式測量的都是同一影格的第二次匯出。HyperFrames 的 H.264 影片在預設畫質下為 9.7 Mbps，After Effects 為 14.8，EffectCraft 為 15.0。EffectCraft 的 H.264 算繪在我們 16 GB 的 Mac 上額外占用超過 15 GB 的磁碟空間，磁碟空間不足時我們兩度中止了它。H.264 算繪原訂測五輪。我們中止了 EffectCraft 的第五輪，也沒有執行另外兩個應用程式的第五輪，因此任何應用程式的第五次算繪都不計入。我們檢查了 EffectCraft 計入結果的四次 H.264 算繪中最後擷取的 30 個影格。其中三次（第二輪到第四輪）在寫入影片檔案之前，出現了圖形裝置已遺失的警告。影片的全部 300 格都完成了解碼。我們不知道這是否改變了算繪時間。兩次被中止的嘗試中也有一次出現了該警告，這兩次都不計入。場景不含影片素材、文字或特效。本次測試取代 12 月 28 日的測試；該次測試中 After Effects 與 EffectCraft 一直保持開啟，HyperFrames 從指令開始計時。不評等：12 月 26 日對 After Effects 與 EffectCraft 網頁版的測試。為流暢播放準備全部 300 格分別耗時 9.36 秒和 12.83 秒。以全解析度顯示 8 格分別耗時 1.15 秒和 3.15 秒。包含 HyperFrames 的三應用程式測試取代了它。我們沒有記錄原因。"
     },
     "orig:after-effects:perf.evidence": {
       "h": "807d499e54d6",
@@ -509,12 +509,12 @@
       "t": "GitHub, 2026"
     },
     "rev:effectcraft:story:title-over-video.b[1].t[0]": {
-      "h": "9513d66fb992",
-      "t": "**如需透明標題，請使用 Mac 命令列工具。**在我們檢查的影格中，其 ProRes 4444 匯出保留了透明背景。我們尚未在網頁編輯器中驗證透明度。"
+      "h": "41040d96b735",
+      "t": "**要輸出透明背景的標題，請用 Mac 命令列工具匯出 ProRes 4444。**"
     },
     "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "fec491ba3b2f",
-      "t": "下方的影片會透過我們標題中一條半透明的列條顯示出來。我們從命令行匯出，並在 FFmpeg 中合併這些片段。我們尚未試過在您在此安裝的版本中這樣做。"
+      "h": "46686d563132",
+      "t": "交付前疊到影片上檢查效果。這裡安裝的網頁編輯器能否保留透明度仍未確認。"
     },
     "rev:effectcraft:story:title-over-video.clip.alt": {
       "h": "03702415ce75",

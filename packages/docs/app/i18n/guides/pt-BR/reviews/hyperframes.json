@@ -25,8 +25,8 @@
       "t": "**Espere aprender um novo jeito de trabalhar, a menos que você já crie páginas da web.** Há uma prévia e uma linha do tempo, mas o projeto de verdade é a página da web por trás delas.\n\nSe você não conhece HTML, um agente de IA pode fazer as alterações.\n\n**HyperFrames é ideal para vídeos que você faz repetidamente.** Trabalhos de composição continuam no After Effects."
     },
     "rev:hyperframes:result": {
-      "h": "bcd95346ace9",
-      "t": "**Planeje exportar pela linha de comando.** Assim, conseguimos gerar arquivos MP4 que funcionaram.\n\nNa versão que você instala aqui, a exportação falhou no Mac porque ele não conseguiu encontrar nem baixar o Chrome."
+      "h": "a00f772d2bb4",
+      "t": "**Planeje exportar pela linha de comando.**\n\nNa versão que você instala aqui, a exportação falhou no Mac porque ele não conseguiu encontrar nem baixar o Chrome."
     },
     "rev:hyperframes:snag": {
       "h": "aa9849435053",
@@ -141,8 +141,8 @@
       "t": "Uma exportação do Bodymovin é um arquivo separado. Não testamos essa opção."
     },
     "rev:hyperframes:compat.table.row[2].c[0]": {
-      "h": "93cae3201cfe",
-      "t": "Funciona; exportação no editor falhou"
+      "h": "1099857558ed",
+      "t": "MP4 pela linha de comando"
     },
     "rev:hyperframes:compat.table.row[2].c[1]": {
       "h": "f8c9e50dfe22",
@@ -397,8 +397,8 @@
       "t": "GitHub, 2026, no Linux"
     },
     "rev:hyperframes:perf": {
-      "h": "8d60d9824d63",
-      "t": "**After Effects e HyperFrames empataram na renderização.** A versão web do EffectCraft levou cerca de onze vezes o tempo para renderizar o mesmo vídeo, mas abriu o projeto mais rápido. After Effects e EffectCraft salvaram um quadro mais rápido que o HyperFrames."
+      "h": "ca83ad77d984",
+      "t": "**No nosso teste de 30 de dezembro, uma compilação anterior da edição web do EffectCraft levou cerca de dez vezes mais tempo que o After Effects ou o HyperFrames para renderizar o mesmo clipe.** **Após uma inicialização do zero, ela terminou de abrir o projeto primeiro, mas o HyperFrames mostrou a pré-visualização principal antes.** O After Effects e o EffectCraft exportaram quadros estáticos mais rápido que o HyperFrames. **Os resultados e a nota do EffectCraft valem apenas para essa compilação.**"
     },
     "rev:hyperframes:story:without-code.clip.alt": {
       "h": "1384cf00c551",
@@ -407,6 +407,10 @@
     "rev:hyperframes:intro": {
       "h": "819ddc83171b",
       "t": "O HyperFrames transforma uma página web em um vídeo que você pode atualizar com novas palavras ou números. **Talvez você precise da linha de comando para exportá-lo.**"
+    },
+    "orig:after-effects:perf.scope": {
+      "h": "c8574618afe6",
+      "t": "Cinco rodadas para abrir o projeto e salvar um quadro, quatro para vídeo H.264 e três para ProRes e o projeto maior · Mac · 30 de dezembro de 2026 · EffectCraft do Desktop 0.2.2425"
     }
   }
 }

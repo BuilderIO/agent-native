@@ -3,15 +3,72 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { expect, it } from "vitest";
 
+import fileGrades from "../../../scripts/store-evidence/file-grades.json";
 import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { loadLocalizedReview } from "../../lib/localized-review.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
 import { DOCS_LOCALES } from "../docs-locale";
-import { alternativesGuide, reviews } from "./guides";
+import { alternativesGuide, reviewOriginal, reviews } from "./guides";
+import { creditTexts } from "./guides/picture-credits";
+import { switchingCopy } from "./guides/switching";
 import { StoreAlternatives } from "./store-alternatives";
 import { alternatives } from "./store-alternatives-data";
+import { notEnoughReviews } from "./store-community-data";
+import { options } from "./store-comparison-sources";
 import evidence from "./store-evidence-labels.json";
+import { fileNotesFor } from "./store-file-results";
 import { StoreReview } from "./store-review";
+import { editionNotes } from "./store-scoring";
+
+// The notes a reader can see beside a grade or an editor. A new one needs a line
+// in every language of store-evidence-labels.json.
+const readerNotes = [
+  ...new Set(
+    [
+      ...Object.values(fileGrades).flatMap((test) =>
+        Object.keys({
+          ...test.passed,
+          ...("counts" in test ? (test.counts as object) : {}),
+          ...("separate" in test ? (test.separate as object) : {}),
+        }).flatMap(fileNotesFor),
+      ),
+      ...Object.values(editionNotes),
+      notEnoughReviews + ".",
+      // A review also shows the other app’s pictures.
+      ...reviews.flatMap((review) =>
+        reviewOriginal(review).slides.map((slide) =>
+          "caption" in slide ? slide.caption : undefined,
+        ),
+      ),
+      ...Object.values(options).flatMap((item) => [
+        item?.note,
+        item?.docs?.label,
+      ]),
+    ].filter((note): note is string => Boolean(note)),
+  ),
+];
+
+// Screen readers hear a picture’s description, so it is checked as an attribute.
+const originalDescriptions = reviews.flatMap((review) =>
+  reviewOriginal(review).slides.map(
+    ({ alt }) =>
+      'alt="' +
+      alt
+        .replaceAll("&", "&amp;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#x27;") +
+      '"',
+  ),
+);
+
+it("translates every file, edition and editor note", () => {
+  const missing = Object.entries(evidence).flatMap(([locale, catalog]) =>
+    readerNotes
+      .filter((note) => !(note in catalog))
+      .map((note) => locale + ": " + note),
+  );
+  expect(missing).toEqual([]);
+});
 
 it.each(DOCS_LOCALES)(
   "resolves every guide fragment in %s",
@@ -24,12 +81,14 @@ it.each(DOCS_LOCALES)(
     const comparisonIntros: string[] = [];
     const quoteCounts: Record<string, number> = {};
     const missing: string[] = [];
+    const englishNotes: string[] = [];
     const openingErrors: string[] = [];
     let photoshopFilesLinked = false;
     let oldDrawingExercise: boolean | undefined;
     let phoneCredits = 0;
     let notionHtml = "";
     let cadHtml = "";
+    const filterPages: { html: string; times: string[] }[] = [];
     let docsHtml = "";
     let sheetsHtml = "";
     let photocraftHtml = "";
@@ -45,6 +104,23 @@ it.each(DOCS_LOCALES)(
         </AgentNativeI18nProvider>,
       );
       const slug = path.split("/").at(-2);
+      if (locale !== "en-US")
+        for (const note of readerNotes)
+          if (note.includes(" ") && html.includes(note))
+            englishNotes.push(path + ": " + note);
+      if (locale !== "en-US" && path.includes("/reviews/"))
+        for (const alt of originalDescriptions)
+          if (html.includes(alt)) englishNotes.push(path + ": " + alt);
+      // English pages keep both.
+      if (
+        locale === "en-US" &&
+        path.endsWith("/reviews/freecad/") &&
+        !(
+          html.includes("Needs the Premium plan.") &&
+          originalDescriptions.some((alt) => html.includes(alt))
+        )
+      )
+        englishNotes.push(path + ": lost its English caption or description");
       if (slug === "capcut" || slug === "google-photos") {
         comparisonIntros.push(html.slice(0, html.indexOf("<table")));
       }
@@ -76,6 +152,14 @@ it.each(DOCS_LOCALES)(
             ?.match(/Super Productivity \(MIT\)/g)?.length ?? 0;
       }
       if (path.endsWith("/alternatives/autocad/")) cadHtml = html;
+      // The GridCraft review compares only Excel and GridCraft.
+      if (path.endsWith("/alternatives/excel/"))
+        filterPages.push({
+          html,
+          times: ["0.80 s", "0.50 s", "2.58 s", "0.23 s"],
+        });
+      if (path.endsWith("/reviews/gridcraft/"))
+        filterPages.push({ html, times: ["0.80 s", "2.58 s"] });
       const ids = new Set(
         Array.from(html.matchAll(/ id="([^"]+)"/g), (m) => m[1]),
       );
@@ -136,6 +220,15 @@ it.each(DOCS_LOCALES)(
       figcraft: 4,
     });
     expect(openingErrors).toEqual([]);
+    expect(englishNotes).toEqual([]);
+    // Filtering isn’t graded, so its times must still be listed on the page.
+    expect(filterPages).toHaveLength(2);
+    const filterShown = locale === "en-US" ? filterPages : [];
+    expect(
+      filterShown.flatMap(({ html, times }) =>
+        ["(not graded)", ...times].filter((shown) => !html.includes(shown)),
+      ),
+    ).toEqual([]);
     const row = (id: string) =>
       sheetsHtml.split('<tr id="score-' + id + '"')[1]?.split("</tr>")[0];
     expect(notionHtml).toContain("Two-way relation");
@@ -150,20 +243,22 @@ it.each(DOCS_LOCALES)(
       locale === "en-US" || !sheetsHtml.includes(">Customize with mods"),
     ).toBe(true);
     // oracle-change: GridCraft was retimed with the other spreadsheet apps on December 30.
-    expect(row("gridcraft")).toContain(" · D · 41.6/100");
+    expect(row("gridcraft")).toContain(" · D · 41/100");
     expect(row("gridcraft")).toContain(
       'href="' + prefix + '/apps/alternatives/excel/#performance"',
     );
-    expect(row("univer")).toContain('href="#performance-2"');
-    expect(row("libreoffice")).toContain('href="#performance-3"');
+    // oracle-change: One Mac test on December 30 and 31 times all four apps, so the page has one speed section.
+    expect(row("univer")).toContain('href="#performance"');
+    expect(row("libreoffice")).toContain('href="#performance"');
     for (const phrase of [
       "its own tests.",
       // oracle-change: The Development rule was replaced.
       "Open source apps: We look at the code merged",
       "For open source apps, a change to 100 or more lines",
       "in the app’s menus.",
-      "More tasks",
-      "Performance comparison",
+      // oracle-change: One four-app table replaces the two extra spreadsheet tables, so no More tasks heading is left.
+      // oracle-change: The one speed table is headed by the test's own title, not the generic heading of the two removed tables.
+      "Recalculating, pasting and sorting a 120,000-row workbook",
       "Methodology",
       "Recalculate after changing one rate",
       "Paste 60,000 rows",
@@ -173,7 +268,7 @@ it.each(DOCS_LOCALES)(
     }
     // The desktop timings stay visible without a second, unscaled grade list.
     expect(docsHtml).toContain("google-docs-desktop/README.md");
-    // oracle-change: LibreOffice Writer is now soonest at every job in the five-app Google Docs test.
+    // oracle-change: LibreOffice Writer has the top speed score in the five-app Google Docs test.
     expect(docsHtml).toContain(">100<");
     expect(docsHtml).not.toContain(">99.7<");
     const download = designerHtml.match(
@@ -200,3 +295,57 @@ it.each(DOCS_LOCALES)(
   },
   60000,
 );
+
+// Labels are keyed by their English words, so a new one needs a line in every
+// language of store-evidence-labels.json.
+it("translates every row label, picture label and caption", () => {
+  const sources = [
+    ...reviews,
+    ...reviews.map(reviewOriginal),
+    ...alternatives,
+    ...alternatives.map(({ slug }) => alternativesGuide(slug)),
+  ];
+  const names = new Set<string>();
+  const labels = new Set<string>();
+  function walk(value: unknown, parent: string) {
+    if (!value || typeof value !== "object") return;
+    if (Array.isArray(value)) {
+      for (const item of value) walk(item, parent);
+      return;
+    }
+    for (const [key, item] of Object.entries(value)) {
+      if (typeof item === "string") {
+        if (key === "name") names.add(item);
+        if (
+          (key === "app" && parent === "rows") ||
+          (parent === "images" && (key === "label" || key === "caption"))
+        )
+          labels.add(item);
+      } else walk(item, Array.isArray(item) ? key : parent);
+    }
+  }
+  walk(sources, "");
+  const missing = Object.entries(evidence).flatMap(([locale, catalog]) =>
+    [...labels]
+      .filter((label) => !names.has(label) && !(label in catalog))
+      .map((label) => locale + ": " + label),
+  );
+  expect(missing).toEqual([]);
+});
+
+it("translates every switching table and worded picture credit", () => {
+  const english = [
+    ...[
+      ...reviews.map(({ original }) => original),
+      ...alternatives.map(({ slug }) => slug),
+    ].flatMap(switchingCopy),
+    ...creditTexts().filter((text) => / (by|of|on|and) /.test(text)),
+  ];
+  const missing = Object.entries(evidence).flatMap(([locale, catalog]) =>
+    english
+      .filter((text) => !(text in catalog))
+      .map((text) => locale + ": " + text),
+  );
+  expect(missing).toEqual([]);
+  // oracle-change: review pictures' captions are now checked with the other notes above, and on the rendered pages.
+});

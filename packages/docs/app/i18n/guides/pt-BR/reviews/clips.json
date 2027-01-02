@@ -13,8 +13,8 @@
       "t": "Uma alternativa gratuita e de código aberto ao Loom, com links compartilháveis"
     },
     "rev:clips:reason": {
-      "h": "c2bc98a72769",
-      "t": "O Agent-Native Clips é uma boa opção para quem atingiu o limite de 25 vídeos do Loom ou só paga pelo Loom para cortar gravações. **Você precisa conectar o armazenamento dos seus vídeos.**"
+      "h": "f07a229ed500",
+      "t": "Vale a pena testar o Agent-Native Clips se você atingiu o limite de 25 vídeos do Loom ou só paga pelo Loom para cortar. **Você mesmo conecta o armazenamento dos seus vídeos.**"
     },
     "rev:clips:headline": {
       "h": "65868d0ad998",
@@ -53,8 +53,8 @@
       "t": "O Agent-Native Clips permite cortar gravações de tela de graça. Veja quando vale a pena configurar seu próprio armazenamento e quando é melhor continuar com o Loom."
     },
     "rev:clips:v.intro": {
-      "h": "cffebf1bc35f",
-      "t": "O **Agent-Native Clips** permite gravar e cortar vídeos da tela de graça. Verifique o compartilhamento antes de enviar um link. Por padrão, qualquer pessoa com o link pode assistir."
+      "h": "cc8a795c9056",
+      "t": "**O Agent-Native Clips** permite gravar sua tela e cortar o vídeo de graça. Antes de enviar um link, confira quem pode abri-lo. Por padrão, **qualquer pessoa com o link** pode assistir."
     },
     "rev:clips:v.good[0]": {
       "h": "010ff3e107ae",
@@ -129,8 +129,8 @@
       "t": "**Um link importado do Loom pode incorporar apenas um player, sem copiar o MP4 para o seu armazenamento.**"
     },
     "rev:clips:compat.table.caption": {
-      "h": "78a3cd0193e2",
-      "t": "O Clips abriu as gravações de tela comuns em MP4 que testamos, mas nenhuma veio do Loom. Não testamos as opções do Loom mencionadas acima."
+      "h": "fdbdb8d363cd",
+      "t": "Não testamos nenhuma destas importações do Loom. O Clips, porém, abriu as gravações MP4 comuns que demos a ele."
     },
     "rev:clips:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -409,12 +409,16 @@
       "t": "**Reprodução a partir do seu próprio armazenamento.** Uma issue fechada no GitHub descreve uma falha de reprodução. Ela não é contabilizada como avaliação."
     },
     "rev:clips:perf": {
-      "h": "62b0e3965c88",
-      "t": "O Clips importou um vídeo de dois minutos muito antes: em 1,25 s, contra 9,12 s do Cap. Já tínhamos permitido que o Clips lesse a área de transferência. Para um usuário novo, o navegador pergunta cerca de 1,1 s depois do início da importação, e a importação espera a resposta. O Cap exportou um vídeo muito antes, em 1,52 s contra 12,33 s do Clips, e cortou e exportou um muito antes, em 1,24 s contra 9,63 s. O Cap converte o vídeo inteiro em uma cópia própria antes de abrir o editor, enquanto o Clips mantém seu arquivo como está e só cria um novo MP4 quando você exporta. O Clips gerou um arquivo menor."
+      "h": "81d9c7677d8e",
+      "t": "**O Cap devolve um vídeo editado para você muito antes do Clips, nosso próprio aplicativo.** Ele foi quase quatro vezes mais rápido ao exportar um vídeo cortado e cerca de três vezes mais rápido ao importar um.\n\nO Clips também envia e transcreve o vídeo enquanto você o importa, e isso pode passar de um minuto e meio. Se você não editou nada, o Clips entrega o arquivo antes, porque devolve o original."
     },
     "rev:clips:story:comments.clip.alt": {
       "h": "8832efe9f6f5",
       "t": "Agent-Native Clips mostrando uma demonstração inventada da Juniper Supply pausada no início. Clicar no timestamp do comentário em 0:08 leva o player diretamente para Delivery and settings com o comentário destacado na linha do tempo, e depois voltar retorna ao início."
+    },
+    "orig:loom:perf.scope": {
+      "h": "97182292ea23",
+      "t": "Mediana de cinco execuções por tarefa · Mac · 31 de dezembro de 2026"
     }
   }
 }

@@ -23,7 +23,7 @@
       "recipe": [
         {
           "file": "001-local.patch",
-          "digest": "6a5bbc8956071f9815d049c6a07237bad17e602c16caed5c0cd06431b5bfa27e"
+          "digest": "51215dbff1074940e0860b047a9d3f86d2de6f1532702b9fcaf63a0f83f32167"
         }
       ]
     },
@@ -295,6 +295,10 @@
         {
           "file": "012-export-dialog-height.patch",
           "digest": "a8613cb5b6fbf199d4c9faacdd4c1ecb52bb6fe9aa364109af5cb4fdd52dd9c9"
+        },
+        {
+          "file": "013-leave-warning.patch",
+          "digest": "503440611305974c817849d8c6976a6c627f3ba25b365b352759623557335a4a"
         }
       ]
     },
@@ -319,6 +323,10 @@
         {
           "file": "004-hue-ranges.patch",
           "digest": "ad57e884a6bb4cb1fd64e1b982d4cdfa2a433356e82341a1e6cb98fb5a755d9f"
+        },
+        {
+          "file": "005-save-as-name.patch",
+          "digest": "a31893f0f15087f84089203589a91ba5a105a89d9327105ed3b73922c5e30efd"
         }
       ]
     },
@@ -358,6 +366,10 @@
         {
           "file": "006-mask-tracking.patch",
           "digest": "bca11a6c35ec954b3cfb5490b8a2809e6fee0ad27d13f4c077e1532f41168c68"
+        },
+        {
+          "file": "007-header-overflow.patch",
+          "digest": "afc5aaf40dfc8191e1ce8841eff82260a0bbe74b319452e7a8697f17d3b5c674"
         }
       ]
     },
@@ -414,6 +426,10 @@
         {
           "file": "002-await-save-before-open.patch",
           "digest": "8d53cfdbfecbafa8697ef49bf22b0444da9444abdccdbba61e5de4e15f4c80ad"
+        },
+        {
+          "file": "003-destroy-gpu-buffers-and-textures.patch",
+          "digest": "bd518a8b78d6440a48d2124c75e7e85974782efb2d98d22f54ff8583786b44b8"
         }
       ]
     },
@@ -426,6 +442,14 @@
         {
           "file": "001-file-window.patch",
           "digest": "ae5dbbaa155fcc6dcdf99793357148436aac3aff5c017cf7037ac6a77836090f"
+        },
+        {
+          "file": "002-leave-warning.patch",
+          "digest": "7cd5bc31177596cc02957f14469c121d5b60679bf62725299fab9a87a74c5201"
+        },
+        {
+          "file": "003-keep-unsaved.patch",
+          "digest": "3b1d1f093365a05d74f874d827be3386829522ab411873d13a7dacbf55f176f5"
         }
       ]
     },
@@ -485,6 +509,26 @@
         {
           "file": "004-web-paste-guidance.patch",
           "digest": "7687132341a243a6580da1966073c8d60fab6c3b35bf761d60813a8864512cc1"
+        },
+        {
+          "file": "005-one-screen-slide-show.patch",
+          "digest": "54f0502e774a31676975c6097994df9129302a0e2beef0d8d873028129597ead"
+        },
+        {
+          "file": "006-leave-warning.patch",
+          "digest": "7cd3e759cabc16bfb4e36c8b7cb0f9715bf536497e50c641d767a67b6c02fb20"
+        },
+        {
+          "file": "007-keep-unsaved.patch",
+          "digest": "8bee51ae2f64d26e39fdc9a0b2ee3d04b41572b1cf4a248fdcf89b794e605140"
+        },
+        {
+          "file": "008-scroll-while-dragging-slides.patch",
+          "digest": "eb92cfa242b58e40b2b11db454fe2fa4bf0ccee796a310d77a5f3f1fa1134225"
+        },
+        {
+          "file": "009-paste-all-keeps-style.patch",
+          "digest": "321d318a3983187860a49bc17035b01fe0d6d608a7d0ad80585575b87960e4bf"
         }
       ]
     },
@@ -497,6 +541,14 @@
         {
           "file": "001-file-window.patch",
           "digest": "083e0077e0ae659b4bea89bbc09ae67e42dc537f22d8444eb71e60670c84c9e2"
+        },
+        {
+          "file": "002-leave-warning.patch",
+          "digest": "45846d8c3272372899f797db715388ae0ea58c82792e9fa106457b58fe155cc9"
+        },
+        {
+          "file": "003-keep-unsaved.patch",
+          "digest": "02c3873620e741ec2f05e0d987cdea0bddc93259170e72ebb4f62e1c90157976"
         }
       ]
     },
@@ -537,6 +589,22 @@
         {
           "file": "008-paste-widen-columns.patch",
           "digest": "fb499ff9b76c9e999f33baf35636e42e801ce608c883e757f9a736f81678c66d"
+        },
+        {
+          "file": "009-status-bar-large-dates.patch",
+          "digest": "6c82af9b318af8b94901524f02802e7841ae08ed9e958e413fde489ff929c944"
+        },
+        {
+          "file": "010-leave-warning.patch",
+          "digest": "7d90642386684d51ef0251bb963b281553fd5465063eb2a4f99c66deff9d33cb"
+        },
+        {
+          "file": "011-keep-unsaved.patch",
+          "digest": "5cc90282678b996abbae2c280cc626746abdd11f38292dd017316f37e22129ea"
+        },
+        {
+          "file": "012-keep-every-key.patch",
+          "digest": "64f3e699ae710facf75d42c7c24dc934678ca388c5cbc07831c0bce751a0bb58"
         }
       ]
     },
@@ -598,6 +666,10 @@
         {
           "file": "001-save-mailbox-web.patch",
           "digest": "18357efbd34b020e90733bab6a632228cad5f7b2e1c959a491ccc9fbaa2a7b08"
+        },
+        {
+          "file": "002-account-identity.patch",
+          "digest": "89864bf19617c3ae3c09de9f1452cca19b1075bc84affb06dec3129a4e5f5dfb"
         }
       ]
     },
@@ -865,6 +937,118 @@
       "summary": "Review label and connection changes between two saved diagrams from the menu bar.",
       "url": "https://www.agent-native.com/apps/mods/drawio-compare-revisions/",
       "status": "desktop"
+    },
+    {
+      "id": "j3-code",
+      "app": "t3",
+      "title": "J3 Code",
+      "summary": "Fit more chats in the sidebar, group workspace details and jump between images.",
+      "url": "https://www.agent-native.com/apps/mods/j3-code/",
+      "status": "source",
+      "source": {
+        "id": "j3-code",
+        "version": 1,
+        "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+        "manifest": "8e17e1f41fd18bb3e796c73f089896a57b3015ee02d0cee1bda5e123584484a2",
+        "patch": "a209720b20513b8a016bf66ee88d754578ad906b47f6a8a8bc7e83b60bf3c8cd",
+        "identity": "ed0671ceb273fec395a798911fa3e9803dac9b9353dd7d86970b61486329609b"
+      }
+    },
+    {
+      "id": "foyer",
+      "app": "t3",
+      "title": "Foyer",
+      "summary": "See what needs your attention when you start a new chat.",
+      "url": "https://www.agent-native.com/apps/mods/foyer/",
+      "status": "source",
+      "source": {
+        "id": "foyer",
+        "version": 1,
+        "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+        "manifest": "208012fd1fae5631625a2abbf185c3a0c93458bbee5f699b4802c0010d96ae85",
+        "patch": "26f514a899c8221ed46cd38e3dbe8bb1bf58116e84040db60ecaa5128a0815ad",
+        "identity": "1179f13a7bb3357c17af6e47318bbc866d2766b5ebde328b059b21cb6a11e588"
+      }
+    },
+    {
+      "id": "foyer-fleet",
+      "app": "t3",
+      "title": "Foyer Fleet",
+      "summary": "Arrange chats on a canvas and open the one that needs you.",
+      "url": "https://www.agent-native.com/apps/mods/foyer-fleet/",
+      "status": "source",
+      "source": {
+        "id": "foyer-fleet",
+        "version": 1,
+        "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+        "manifest": "d8958d4a8346c3f0ffee0326f8c7a4ba0a4c1955b93d1d224909180800de8cc5",
+        "patch": "b3e597e2cc45853b937cbe4ffeb47f555bc99bc46a24479437c157590aac5882",
+        "identity": "16f55788197de51b5f4e398e9b6cab25c61cb023a4d0f57c5dfe31e9d8eaf444"
+      }
+    },
+    {
+      "id": "foyer-activity",
+      "app": "t3",
+      "title": "Live Activity",
+      "summary": "Follow the files your agent reads and changes.",
+      "url": "https://www.agent-native.com/apps/mods/foyer-activity/",
+      "status": "source",
+      "source": {
+        "id": "foyer-activity",
+        "version": 1,
+        "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+        "manifest": "7d0b0d557780b28c08a1dbe5e4400f706a11d768d0c474976f8d3f1644f06ff2",
+        "patch": "caab0985bec42818bb3c632f49193e865fb8a3bce22acb1ad67287df423e09a0",
+        "identity": "a44c75b26836970791302494ca1e162ea837271c27f444b925a1089180b75904"
+      }
+    },
+    {
+      "id": "workspace-panel",
+      "app": "t3",
+      "title": "Workspace Panel",
+      "summary": "Check your branch, context and usage in a collapsible right sidebar.",
+      "url": "https://www.agent-native.com/apps/mods/workspace-panel/",
+      "status": "source",
+      "source": {
+        "id": "workspace-panel",
+        "version": 1,
+        "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+        "manifest": "dcade07dab84b94c8678ffb9ce95809e8de2b5d62e2864b697c911314f96eb77",
+        "patch": "6f4428b12b0f9a51ab768366470a673f7abfcfb9497cee0875a5a0dd3878a03b",
+        "identity": "c4792e8cc512adeccaf1f5cc8778a9783f5a952f9306addb451927a1e0124d8e"
+      }
+    },
+    {
+      "id": "image-switcher",
+      "app": "t3",
+      "title": "Image Switcher",
+      "summary": "Jump to an image by filename or use the arrow keys.",
+      "url": "https://www.agent-native.com/apps/mods/image-switcher/",
+      "status": "source",
+      "source": {
+        "id": "image-switcher",
+        "version": 1,
+        "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+        "manifest": "7e854121d537cabd444bf99fc7414440b15a5d9e849c6e42a22327c7f93cc12b",
+        "patch": "19834ea343ead76caa58ac1e61ea9f3ae9573a5c5f314cbde54e584a5df82397",
+        "identity": "4e1abb5f49f2fb8c15b82b33eb5bd4aff6d4dc6a8ca4f10578db23b8eda83c64"
+      }
+    },
+    {
+      "id": "captains",
+      "app": "t3",
+      "title": "Captains",
+      "summary": "Keep agents and their threads at the top of the sidebar. By @be_arsh.",
+      "url": "https://www.agent-native.com/apps/mods/captains/",
+      "status": "source",
+      "source": {
+        "id": "captains",
+        "version": 1,
+        "base": "38bf07b48706076ac2138b0cb508312acc2feb15",
+        "manifest": "674942b8ecc4c76b5478d2ca44f32f84cd8767310e6dceec53c1f3257e93b5ac",
+        "patch": "f711de9391d8e510a928bcbdb84782e4cac802f97a44b3d00d2271622ffd66f4",
+        "identity": "8365162d00b4a6115b29358723b5a8dfba0eadf89dcf29aa4f77ae4aa2edcc65"
+      }
     },
     {
       "id": "thread-compaction",
@@ -1989,6 +2173,22 @@
         "manifest": "4aa24fb4b2c08cfc6ab281f22ba8e25ce7ccafc7d9072139ab8a54ff4b631f25",
         "patch": "c425043513ea890093539fddb28cc6c7f9efe514aa1574359f3a8d472cb35e11",
         "identity": "c425043513ea890093539fddb28cc6c7f9efe514aa1574359f3a8d472cb35e11"
+      }
+    },
+    {
+      "id": "photocraft-turbo",
+      "app": "photocraft",
+      "title": "PhotoCraft Turbo",
+      "summary": "Speed up layered PSD import, layer compositing, PNG export and bicubic resizing.",
+      "url": "https://www.agent-native.com/apps/mods/photocraft-turbo/",
+      "status": "source",
+      "source": {
+        "id": "photocraft-turbo",
+        "version": 2,
+        "base": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
+        "manifest": "db9052a69eed2191153d9aa1278f1eff6654fc25a994ac4e91fd9a1669a18e49",
+        "patch": "07a17cb1526da0f2bf626b616c36c48dc9e3c49b77c292b4fda5932c374b2e34",
+        "identity": "07a17cb1526da0f2bf626b616c36c48dc9e3c49b77c292b4fda5932c374b2e34"
       }
     },
     {

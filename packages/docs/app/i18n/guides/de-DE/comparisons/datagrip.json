@@ -193,8 +193,8 @@
       "t": "**Kostenlose Vergleiche enden bei der Struktur.** Community kann Unterschiede zwischen Schemas auflisten. Für den Vergleich der Zeilen in zwei ganzen Tabellen brauchen Sie Enterprise oder Ultimate."
     },
     "alt:datagrip:app:dbeaver.rev.bad[2]": {
-      "h": "dc95d02470b8",
-      "t": "**Beim Umbenennen bleibt gespeichertes SQL zurück.** DataGrip listet vor dem Umbenennen die Abfragen auf, die die Spalte verwenden. DBeaver 26.3.1 zeigte in unserem SQLite-Test keine solche Liste."
+      "h": "500a77f0928f",
+      "t": "**Beim Umbenennen bleibt gespeichertes SQL zurück.** DataGrip listet vor dem Umbenennen die Abfragen auf, die eine Spalte verwenden. DBeaver zeigte unter SQLite keine solche Liste, durchsuchen Sie also Ihre gespeicherten Abfragen, bevor Sie eine Spalte umbenennen."
     },
     "alt:datagrip:app:dbeaver.rev.q[0].text": {
       "h": "2175fe278c1e",
@@ -429,8 +429,8 @@
       "t": "**Importiere den DataGrip-Projektordner**, gib die Passwörter erneut ein und richte die SSH-Tunnel neu ein. Ein Skript zu erstellen, das Schemata abgleicht, oder ganze Tabellen zu vergleichen, erfordert Enterprise oder Ultimate."
     },
     "alt:datagrip:compat.table.row[2].c[0]": {
-      "h": "f02a9ee342da",
-      "t": "SQL-Dateien öffnen; kein Verbindungsimport"
+      "h": "d3db9c540089",
+      "t": "SQL-Dateien öffnen, kein Verbindungsimport"
     },
     "alt:datagrip:compat.table.row[2].c[1]": {
       "h": "8f19e9cb65d3",
@@ -506,7 +506,7 @@
     },
     "orig:datagrip:perf.short[a3a0b2397fe2]": {
       "h": "a3a0b2397fe2",
-      "t": "50,000 Zeilen laden"
+      "t": "50.000 Zeilen laden"
     },
     "orig:datagrip:perf.short[73194761249a]": {
       "h": "73194761249a",
@@ -514,7 +514,7 @@
     },
     "orig:datagrip:perf.short[5731ce858107]": {
       "h": "5731ce858107",
-      "t": "5,000 Tabellen auflisten"
+      "t": "5.000 Tabellen auflisten"
     },
     "orig:datagrip:st:everyday-query.heading": {
       "h": "fc574aa632e5",
@@ -697,8 +697,8 @@
       "t": "Wechseln Sie zu DBeaver, wenn Sie beruflich mit vielen Datenbanktypen arbeiten und eine kostenlose App dafür nutzen möchten.\n\nDbGate Community ist ebenfalls kostenlos für die berufliche Nutzung und unterstützt MongoDB.\n\nBleiben Sie bei DataGrip, wenn Sie den Großteil des Tages komplexes SQL schreiben. **Bei Autovervollständigung, sicherem Umbenennen und Vergleichen kommen die kostenlosen Apps zusammen nicht an den Funktionsumfang heran.**\n\nDataGrip zeigt, welche Abfragen von einer Umbenennung betroffen sind, und erstellt ein Skript, um zwei Schemas anzugleichen. Für bezahlte Arbeit benötigen Sie ein Abonnement, persönliche Projekte sind jedoch kostenlos."
     },
     "cmp:datagrip:method": {
-      "h": "a58df6eb1851",
-      "t": "Funktionen, die eine separate kostenpflichtige Edition erfordern, erhalten keine Punkte. DBeaver Community bekommt einen halben Punkt für den Datenvergleich, weil die Mod Compare results nur die in zwei offenen Ergebnissen geladenen Zeilen prüft."
+      "h": "75297c3afee4",
+      "t": "Funktionen, die eine separate kostenpflichtige Edition erfordern, erhalten keine Punkte. DBeaver Community bekommt einen halben Punkt für den Datenvergleich, weil die Mod Compare results nur die in zwei offenen Ergebnissen geladenen Zeilen prüft. Wir führen DBeaver in Apps & Mods und entwickeln eigene Mods dafür."
     },
     "cmp:datagrip:row:browse-tables.note": {
       "h": "1d9351da7011",
@@ -733,8 +733,8 @@
       "t": "DataGrip und DBeaver exportieren beide eine Tabelle oder ein Abfrageergebnis. DbGate exportiert ebenfalls CSV und JSON."
     },
     "cmp:datagrip:row:safe-rename.note": {
-      "h": "e869ec24fbee",
-      "t": "DataGrip aktualisiert die Stellen, die den alten Namen verwenden, und zeigt Ihnen zuerst die Liste. DBeaver hat keine Lösung für das Umbenennen eines Alias in einem gespeicherten Skript; das ist noch eine offene Anfrage. DbGate kann eine Spalte umbenennen, aber wir fanden keinen Weg, gespeicherte Abfragen zu aktualisieren, die den alten Namen verwenden."
+      "h": "176f0b3c1671",
+      "t": "DataGrip aktualisiert die Stellen, die den alten Namen verwenden, und zeigt Ihnen zuerst die Liste. DBeaver hat keine Lösung für das Umbenennen eines Alias in einem gespeicherten Skript, und es ist noch eine offene Anfrage. DbGate kann eine Spalte umbenennen, aber wir fanden keinen Weg, gespeicherte Abfragen zu aktualisieren, die den alten Namen verwenden."
     },
     "cmp:datagrip:row:join-completion.note": {
       "h": "0f36ab16e589",

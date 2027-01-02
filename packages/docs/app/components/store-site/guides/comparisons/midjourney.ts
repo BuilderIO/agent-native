@@ -6,7 +6,7 @@ export const midjourney: GuideData = {
   slug: "midjourney",
   trial: midjourneyTrial,
   gridIntro:
-    "**Midjourney needs no local setup.** All three apps make pictures from words and edit parts of them.\n\nInvokeAI offers a gentler start on your own computer, while ComfyUI lets you reuse the same steps for another picture.",
+    "**Midjourney needs no local setup.** All three apps make pictures from words and edit parts of them.\n\nInvokeAI offers a gentler start on your own computer, while ComfyUI lets you reuse the same steps for another picture.\n\n**Try a prompt you know well before switching.** The same words can give you a different picture. In one blind check with a studio photo prompt, an AI judge found the studio look more often in Midjourney’s pictures, and the soft window light more often in InvokeAI’s with SDXL Base.",
   grid: {
     apps: ["Midjourney", "ComfyUI", "InvokeAI"],
     rows: [
@@ -257,7 +257,7 @@ export const midjourney: GuideData = {
     ],
     [
       "How closely did Midjourney and InvokeAI follow the same prompt?",
-      "**Midjourney gave us a studio photo more consistently. InvokeAI with SDXL Base captured the soft window light more often.** We asked for a red ceramic teapot on blue linen in soft window light. One AI judge scored the pictures blind. All 12 Midjourney pictures looked like square studio photos, compared with 6 from InvokeAI. Average quality scores were 4.25 and 3.17 out of 5. InvokeAI got the soft window light more often, 9 times against 1.\n\nWhen we asked for green instead, Midjourney’s Remix Strong produced 12 green pots, including one the judge called blue green. InvokeAI’s image-to-image tool at strength 0.75 without a mask produced none. Blue linen appeared in 12 and 10 pictures respectively. Quality averaged 4.17 and 3.25.\n\nThe tools work differently. We couldn’t verify which picture each Midjourney edit started from, so we can’t compare how much of the original each kept. This covers one prompt and one model per app. We didn’t try InvokeAI’s canvas for masked edits.",
+      "**Midjourney gave us a studio photo more consistently. InvokeAI with SDXL Base captured the soft window light more often.** We asked both for a red ceramic teapot on blue linen in soft window light. An AI judge scored the pictures without knowing which app made them. Every Midjourney picture looked like a studio photo, and only half of InvokeAI’s did. Midjourney also scored higher for quality. But InvokeAI got the window light right in most of its pictures, and Midjourney managed it once.\n\n**Changing the pot to green went Midjourney’s way.** Every pot came back green, though one leaned toward blue. InvokeAI’s image-to-image tool didn’t turn any green. We haven’t tried its canvas, where you can change just one part of a picture.\n\nThis was one prompt and one model per app, so try your own before you choose. We also can’t say how much of the original picture each one kept.",
       "Blind picture comparison",
       "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/teapot.md",
     ],

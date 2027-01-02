@@ -211,7 +211,7 @@ export const openCodeVsPi: VersusGuide = {
         id: "desktop",
         name: "Desktop app with a diff viewer",
         values: ["verified", "partial"],
-        note: `OpenCode ships a cross-platform desktop app with a built-in Review panel. Pi CLI stays in the terminal, and Earendil’s first-party [pi-review-loop extension](${piReviewLoop}) opens a native diff review window via /diff-review; [Pi Roam](${piRoam}) is also an alpha macOS desktop and browser app with a diff pane.`,
+        note: `OpenCode ships a cross-platform desktop app with a built-in Review panel. Pi CLI stays in the terminal, and Earendil’s first-party [pi-review-loop extension](${piReviewLoop}) opens a native diff review window via /diff-review. [Pi Roam](${piRoam}) is also an alpha macOS desktop and browser app with a diff pane.`,
         sources: ["https://opencode.ai/product", piReviewLoop],
       },
       {

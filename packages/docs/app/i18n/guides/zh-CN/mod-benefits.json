@@ -3739,6 +3739,30 @@
     "mod:drawio-compare-revisions:howTo": {
       "h": "7c00340884fd",
       "t": "启用该模组，在菜单栏选择 Compare revisions，然后依次选取较早和较新的文件。"
+    },
+    "mod:photocraft-turbo:intro": {
+      "h": "29e7762f943d",
+      "t": "处理**大型多图层图像**时，等待时间更短。照常使用 PhotoCraft，Turbo 会自动生效。"
+    },
+    "mod:photocraft-turbo:points.0": {
+      "h": "6915a0959383",
+      "t": "**打开分层 PSD。** 选择“文件 → 打开”，即可更快地载入 8 位 RGB 图层，并继续单独编辑各图层。"
+    },
+    "mod:photocraft-turbo:points.1": {
+      "h": "8e2d61d8d913",
+      "t": "**加快图层合成。** Turbo 可以跳过被不透明图层遮挡的像素。蒙版和效果仍按原方式渲染。"
+    },
+    "mod:photocraft-turbo:points.2": {
+      "h": "2be3776406da",
+      "t": "**更快导出 PNG。** 对于图表中的重复图案，“快速导出为 PNG”的耗时从 2.04 秒降至 0.53 秒。文件增大了 4.8%，像素完全相同。"
+    },
+    "mod:photocraft-turbo:points.3": {
+      "h": "e22e88dd6541",
+      "t": "**调整照片大小。** 在“图像 → 图像大小”的“重新采样”中选择“双三次”。视频中这张 4400 万像素的照片原本需要 2.29 秒，使用 Turbo 只需 1.06 秒。"
+    },
+    "mod:photocraft-turbo:howTo": {
+      "h": "0b217edf9d1b",
+      "t": "图表测量的是另一张图片。Turbo 会重复利用相同的像素行，因此重复图案通常比照片提速更多。"
     }
   }
 }

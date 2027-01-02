@@ -117,8 +117,8 @@
       "t": "Wir nahmen 20 auf GOV.UK, der Website der britischen Regierung, veröffentlichte Word-Dokumente. Ein KI-Agent wählte die Webseiten für 18 davon selbst aus, für die anderen beiden galt eine feste Regel. Von den 12 gewerteten Dokumenten wählte der Agent 11 aus. Beide Seitenlisten standen fest, bevor eine App eine Kopie speicherte. Später ersetzten wir drei Dokumente mit E-Mail-Adressen durch andere aus denselben Seitenlisten, die unsere Prüfungen bestanden. Einige Apps hatten zu diesem Zeitpunkt bereits Kopien dieser drei Dokumente gespeichert, wir hatten sie aber noch nicht in Word geöffnet. Ein Skript nahm in jedem Dokument eine kleine Änderung vor und speicherte es. Wir verwendeten die Webversion von WordCraft 0.21.0, die Agent-Native installiert. Die gespeicherten Kopien öffneten wir in Microsoft Word und verglichen ihre Seiten mit den Originalen. Gewertet werden nur 12 Dokumente, weil bei den anderen acht Schriftarten verwendet wurden, die nicht auf beiden unserer Test-Macs installiert waren."
     },
     "rev:wordcraft:method[5][0]": {
-      "h": "23e7fcddb710",
-      "t": "Bei allen vier Apps musste das Original im Editor richtig aussehen und die bearbeitete Kopie anschließend in Word ebenfalls richtig aussehen. KI-Modelle verglichen die zurückgegebenen Seiten, ohne zu wissen, welche App sie gespeichert hatte. Nach unserer ersten Zählung haben wir eine zusätzliche Prüfung hinzugefügt. In acht dieser 12 Dokumente konnte die Bearbeitung selbst etwas verschoben haben, deshalb haben wir dieselbe Bearbeitung in Word vorgenommen und erneut verglichen. Eine Änderung, die Word ebenfalls vornimmt, geht nicht zu Lasten einer App. Wir haben diese Regel festgelegt, bevor wir die neuen Ergebnisse gesehen haben. Ein KI-Modell, Claude Opus 5.6, führte diesen zweiten Vergleich durch. In WordCraft bestand ein weiteres Dokument und ein anderes fiel durch, sodass die Zählung bei neun blieb."
+      "h": "9feb8e06b2e1",
+      "t": "Bei allen vier Apps musste das Original im Editor richtig aussehen und die bearbeitete Kopie anschließend in Word ebenfalls richtig aussehen. KI-Modelle verglichen die zurückgegebenen Seiten, ohne zu wissen, welche App sie gespeichert hatte. Nach unserer ersten Zählung haben wir eine zusätzliche Prüfung hinzugefügt. In acht dieser 12 Dokumente konnte die Bearbeitung selbst etwas verschoben haben, deshalb haben wir dieselbe Bearbeitung in Word vorgenommen und erneut verglichen. Eine Änderung, die Word ebenfalls vornimmt, geht nicht zu Lasten einer App. Wir haben diese Regel festgelegt, bevor wir die neuen Ergebnisse gesehen haben. Ein KI-Modell, Claude Opus 5.6, führte diesen zweiten Vergleich durch. In WordCraft bestand ein weiteres Dokument und ein anderes fiel durch, sodass 9 von 12 in Word richtig zurückkamen."
     },
     "rev:wordcraft:method[6][0]": {
       "h": "9ceeeb20181a",
@@ -169,12 +169,12 @@
       "t": "Was Sie erwarten können"
     },
     "rev:wordcraft:compat.table.row[0].c[0]": {
-      "h": "304c41e81cb2",
-      "t": "9 von 12 kamen korrekt zurück"
+      "h": "0d43f4842215",
+      "t": "Die meisten behielten unsere Bearbeitungen in Word"
     },
     "rev:wordcraft:compat.table.row[0].c[1]": {
-      "h": "6d679344670b",
-      "t": "**Nur 4 von 12 sahen in beiden Apps richtig aus.** Eine Tabelle kam mit schwarzen Überschriften auf Weiß statt Weiß auf Schwarz zu Word zurück."
+      "h": "05c336642ec5",
+      "t": "**Nur ein Drittel sah in beiden Apps richtig aus**, obwohl die meisten sauber in Word zurückkamen. Eine Tabelle kam mit schwarzen Überschriften auf Weiß statt Weiß auf Schwarz zurück."
     },
     "rev:wordcraft:compat.table.row[1].c[0]": {
       "h": "09b6c1ce0ae1",
@@ -185,12 +185,12 @@
       "t": "Laden Sie zuerst eine Word-Kopie herunter. **Freigabelinks und der Versionsverlauf bleiben im Original** in Google Docs."
     },
     "rev:wordcraft:compat.table.row[2].c[0]": {
-      "h": "d2237c849cdb",
-      "t": "Aus 44 Seiten wurden 53"
+      "h": "8c9761937016",
+      "t": "Lange Tabellen fügen Seiten hinzu"
     },
     "rev:wordcraft:compat.table.row[2].c[1]": {
-      "h": "f15b18d669ce",
-      "t": "**Lange Tabellen können Text auf spätere Seiten schieben.** Ein Budget mit 44 Seiten wuchs in WordCrafts PDF auf 53 Seiten an."
+      "h": "bef0b01198dd",
+      "t": "**Lange Tabellen können Text auf spätere Seiten schieben.** Ein langes Budget wuchs in WordCrafts PDF um neun Seiten an."
     },
     "rev:wordcraft:story:reviewing.heading": {
       "h": "9dc1893ce81a",
@@ -301,12 +301,12 @@
       "t": "Ist WordCraft sicher für wichtige Dokumente?"
     },
     "rev:wordcraft:qa[1][1]": {
-      "h": "b209b556622e",
-      "t": "WordCraft sagt, seine Desktop-App **speichert Wiederherstellungskopien außer für passwortgeschützte Dateien**. Unsere Überprüfung umfasste ein gewöhnliches Neuladen in der Web-App. Wir haben die Wiederherstellung nach Abstürzen nicht getestet und AutoSave nicht eingeschaltet."
+      "h": "510a9916db72",
+      "t": "**WordCraft aus dem Store stellt nach einem Absturz keine ungespeicherte Arbeit wieder her, also speichere oft.** WordCraft gibt an, dass die eigene Desktop-App der Entwickler Wiederherstellungskopien speichert, außer bei passwortgeschützten Dateien. Diese App haben wir nicht getestet."
     },
     "rev:wordcraft:qa[1][2]": {
-      "h": "c4666edef3b8",
-      "t": "So stellt WordCraft Ihre Arbeit wieder her"
+      "h": "372bd192f9f1",
+      "t": "Was WordCraft über Wiederherstellungskopien sagt"
     },
     "rev:wordcraft:qa[2][0]": {
       "h": "ef13f01014d9",
@@ -337,8 +337,8 @@
       "t": "Prüft WordCraft die Rechtschreibung in meiner Sprache?"
     },
     "rev:wordcraft:qa[4][1]": {
-      "h": "b5c4db4be772",
-      "t": "**Die englische Rechtschreibung ist eingebaut.** WordCraft führt Wörterbücher und Sprachpakete für andere Sprachen auf.\n\nUnsere arabischen und chinesischen Dokumente gewannen je eine Seite, als wir die ursprünglichen Schriften nicht übereinstimmen konnten."
+      "h": "a7967614f32a",
+      "t": "**Die englische Rechtschreibung ist eingebaut.** WordCraft führt Wörterbücher und Sprachpakete für andere Sprachen auf.\n\nUnsere arabischen und chinesischen Dokumente bekamen jeweils eine Seite hinzu, als wir die ursprünglichen Schriften nicht hatten."
     },
     "rev:wordcraft:qa[4][2]": {
       "h": "64c4134575a4",
@@ -717,12 +717,12 @@
       "t": "**Das Programm ist für eine Person gedacht, die jeweils allein schreibt.** Behalten Sie Word, wenn Sie gemeinsam an Dokumenten arbeiten oder Word-Makros ausführen müssen."
     },
     "rev:wordcraft:v.bad[1]": {
-      "h": "04a4678c3b89",
-      "t": "**Speichern Sie eine Kopie, bevor Sie neu laden.** In WordCraft im Web war AutoSave ausgeschaltet. Wir akzeptierten die Browser-Warnung und verloren unsere nicht gespeicherte Bearbeitung. Es gibt keinen Versionsverlauf, auf den Sie zurückgreifen können."
+      "h": "108f89236bd6",
+      "t": "**Speichern Sie eine Kopie, bevor Sie neu laden.** In WordCraft im Web ist AutoSave ausgeschaltet. Beim Neuladen gehen nicht gespeicherte Änderungen verloren, und es gibt keinen Versionsverlauf zum Zurückgreifen."
     },
     "rev:wordcraft:v.bad[0]": {
-      "h": "92367355e9c2",
-      "t": "**Der PDF-Export lieferte in der Version, die Sie hier installieren, keine Datei.** Bei einem kurzen Dokument in WordCrafts Mac-App funktionierte er. Auch für den Vergleich zweier Entwürfe ist die Desktop-App erforderlich."
+      "h": "d6299030c378",
+      "t": "**Der PDF-Export erzeugte in der Version, die Sie hier installieren, keine Datei.** Nutzen Sie WordCrafts Mac-App für den PDF-Export oder den Vergleich zweier Entwürfe."
     },
     "rev:wordcraft:slides[3].alt": {
       "h": "b026a4edce8d",
@@ -735,18 +735,6 @@
     "rev:wordcraft:story:pictures-and-tables.credit[5]": {
       "h": "cdb4ee2aea69",
       "t": "."
-    },
-    "orig:word:perf.short[262d4e22496b]": {
-      "h": "262d4e22496b",
-      "t": "Ein bebildertes Dokument öffnen\n836.000 Wörter · 49 Bilder"
-    },
-    "orig:word:perf.short[1d8d23b1d853]": {
-      "h": "1d8d23b1d853",
-      "t": "Alle 2.584 Treffer ersetzen\n836.000 Wörter"
-    },
-    "orig:word:perf.short[93693155df6a]": {
-      "h": "93693155df6a",
-      "t": "Neue .docx-Datei speichern\n836.000 Wörter · 49 Bilder"
     }
   }
 }

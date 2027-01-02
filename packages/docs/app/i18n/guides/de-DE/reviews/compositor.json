@@ -89,16 +89,16 @@
       "t": "Ein Foto eines Bergsees in Compositor, mit sichtbarer Werkzeugleiste und Ebenenbedienfeld"
     },
     "rev:compositor:perf": {
-      "h": "8239a45acc2a",
-      "t": "Auf demselben Mac **öffnete und speicherte Compositor eine große Photoshop-Datei früher als PhotoCraft.** PhotoCraft exportierte das PNG früher. Pixelmator Pro öffnete die Datei früher als beide."
+      "h": "e26f07de66b7",
+      "t": "Auf demselben Mac **öffnete Compositor eine große Photoshop-Datei und exportierte ein PNG früher als PhotoCraft.** Beim Speichern der PSD mit Ebenen lagen beide nah beieinander."
     },
     "rev:compositor:method[0][0]": {
       "h": "3cbe3aa032c0",
       "t": "Photoshop ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:compositor:method[1][0]": {
-      "h": "642d5e7ac61a",
-      "t": "PhotoCraft behielt Smart Objects in beiden kleinen Beispielen, die wir versuchten."
+      "h": "31a4017ed98d",
+      "t": "PhotoCraft behielt Smart Objects in beiden kleinen Beispielen, die wir versuchten. In Compositor 2.2.1 für Mac blieb eine Filterebene mit Gaußschem Weichzeichner bearbeitbar, nachdem wir gespeichert, beendet und die Datei erneut geöffnet hatten."
     },
     "rev:compositor:method[2][0]": {
       "h": "9752c70f88af",
@@ -113,8 +113,8 @@
       "t": "Wir verwendeten kostenlose Photoshop-Vorlagen von zwei Design-Websites mit der Webversion von PhotoCraft, Version 0.24.6, und Compositor 1.9.5. Wir verglichen, wie jede Vorlage in der App und in Photoshop aussah. Dann bearbeiteten wir die Vorlage in der App, speicherten eine PSD und verglichen sie in Photoshop mit derselben dort vorgenommenen Änderung. Ein Skript prüfte, ob die jeweilige Änderung enthalten war. Zwei KI-Prüfer verglichen die Bilder, ohne zu wissen, mit welcher App sie erstellt wurden. Bei unterschiedlicher Einschätzung entschied ein dritter Prüfer. Wir wollten 20 Vorlagen verwenden, aber nur 19 eigneten sich für den Test. Eine Datei war größer als unser übliches Limit von 100 MB. Nachdem andere Dateien ausgeschieden waren, erhöhten wir das Limit auf 250 MB, um sie einzubeziehen. Häufigste Probleme bei Vorlagen, die in Compositor nicht richtig dargestellt wurden: fehlende oder flachere Texturen, Lichteffekte oder Schattierungen (7) und deutlich veränderte Farben (2)."
     },
     "rev:compositor:method[5][0]": {
-      "h": "13bf3a279762",
-      "t": "Die kleinen Beispieldateien fließen nicht in die Bewertung ein. Compositor öffnete 23 von 26 Beispiel-PSDs. Die drei abgelehnten 32-Bit-Dateien und eine Zeichenfläche schlossen wir aus. Von den 22 verglichenen Dateien sahen zehn in Compositor richtig aus. Wir fügten diesen zehn eine leere Ebene hinzu und exportierten sie als PSD. Ein Skript öffnete sie erneut in Photoshop. Neun sahen mit der Änderung weiterhin richtig aus, fünf davon ließen sich allerdings schlechter bearbeiten. Wir ließen eine Abweichung von bis zu acht Stufen pro Farbkanal auf einer Skala von 0 bis 255 zu."
+      "h": "a06686ed912c",
+      "t": "Im Vorlage-Test bestanden 10 von 19.\n\nDie kleinen Beispieldateien fließen nicht in die Bewertung ein. Compositor öffnete 23 von 26 Beispiel-PSDs. Die drei 32-Bit-Dateien, die es ablehnte, und eine Zeichenfläche schlossen wir aus. Von den 22 verglichenen sahen zehn in Compositor richtig aus. Wir fügten diesen zehn eine leere Ebene hinzu und exportierten PSDs. Ein Skript öffnete sie erneut in Photoshop. Neun sahen mit der Bearbeitung weiterhin richtig aus, auch wenn fünf weniger gut bearbeitbar zurückkamen. Wir ließen eine Abweichung von bis zu acht Stufen pro Farbkanal auf einer Skala von 0 bis 255 zu."
     },
     "rev:compositor:compat.heading": {
       "h": "b3f2789b3fa8",
@@ -137,8 +137,8 @@
       "t": "**Eine PSD kann richtig aussehen und trotzdem bearbeitbare Ebenen verlieren.** Compostors eigenes Projektformat hält Text bearbeitbar."
     },
     "rev:compositor:compat.table.caption": {
-      "h": "0a0bf2aa3b9c",
-      "t": "Jede der 22 kleinen PSD-Dateien zeigt eine einzelne Photoshop-Funktion. Drei 32-Bit-Dateien und eine Zeichenfläche aus den ursprünglich 26 Dateien haben wir ausgeschlossen."
+      "h": "20e7f6e310cc",
+      "t": "Jede kleine Beispiel-PSD testet eine einzelne Photoshop-Funktion."
     },
     "rev:compositor:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -149,28 +149,28 @@
       "t": "Was Sie erwartet"
     },
     "rev:compositor:compat.table.row[0].c[0]": {
-      "h": "7037899c0741",
-      "t": "10 von 19 bestanden"
+      "h": "69420197e01e",
+      "t": "Etwa die Hälfte sah richtig aus"
     },
     "rev:compositor:compat.table.row[0].c[1]": {
-      "h": "5cc0634f7def",
-      "t": "**Sieben Vorlagen verloren Textur oder Schattierung** und zwei änderten ihre Farbe. Zehn von 19 behielten ihr Aussehen und unsere Bearbeitung in beiden Apps."
+      "h": "39a409d3aec7",
+      "t": "Die meisten anderen **verloren Textur oder Schattierung**, und ein paar änderten ihre Farbe. Diejenigen, die richtig aussahen, behielten auch unsere Bearbeitung zurück in Photoshop."
     },
     "rev:compositor:compat.table.row[1].c[0]": {
-      "h": "997503d55a90",
-      "t": "10 von 22 sahen richtig aus"
+      "h": "1498007426e2",
+      "t": "Weniger als die Hälfte sah richtig aus"
     },
     "rev:compositor:compat.table.row[1].c[1]": {
       "h": "d2be943d7419",
       "t": "**Manche Anpassungen hatten keine Wirkung.** Compositor übersprang Ebenen für Helligkeit/Kontrast, Belichtung, Invertieren und Schwellenwert, und Kurven machten keinen sichtbaren Unterschied."
     },
     "rev:compositor:compat.table.row[2].c[0]": {
-      "h": "d3405af2f065",
-      "t": "9 von 10 sahen richtig aus"
+      "h": "46fe953ce3f6",
+      "t": "Fast alle sahen richtig aus"
     },
     "rev:compositor:compat.table.row[2].c[1]": {
-      "h": "ddaeb00b6d86",
-      "t": "Fünf der neun Kopien, die in Photoshop richtig aussahen, waren schwerer zu bearbeiten, obwohl wir nur eine leere Ebene hinzugefügt hatten. Auf einem separaten Poster **verwandelte Compositor Text in Pixel**."
+      "h": "b7551e8b139f",
+      "t": "Richtig aussehen ist nicht dasselbe wie bearbeitbar bleiben. Etwa die Hälfte dieser Kopien war in Photoshop schwerer zu bearbeiten, obwohl wir nur eine leere Ebene hinzugefügt hatten. Auf einem separaten Poster **verwandelte Compositor Text in Pixel**."
     },
     "rev:compositor:compat.table.row[3].c[0]": {
       "h": "8cd8a2e671f9",
@@ -181,8 +181,8 @@
       "t": "Nach dem erneuten Öffnen des Projekts konnten wir Überschriften und Ebenen weiterhin bearbeiten."
     },
     "rev:compositor:compat.table.row[4].c[0]": {
-      "h": "2f749ee83f42",
-      "t": "Alle 10 getesteten Dateien abgelehnt"
+      "h": "78b561e27de8",
+      "t": "Lässt sich nicht öffnen"
     },
     "rev:compositor:compat.table.row[4].c[1]": {
       "h": "a9997fbb5ce1",
@@ -385,8 +385,8 @@
       "t": "Hacker News, 8. Juli 2024"
     },
     "rev:compositor:note:open-psd": {
-      "h": "ab7a780f43a3",
-      "t": "Compositor öffnete 23 unserer 26 PSD-Beispieldateien und lehnte die drei 32-Bit-Dateien ab. Einige Farbanpassungen ließ es aus, andere stellte es anders als Photoshop dar."
+      "h": "b66690f42def",
+      "t": "Compositor öffnet die meisten PSDs, aber keine 32-Bit-Dateien. In unseren Dateien ließ es einige Farbanpassungen aus und zeigte andere anders als Photoshop."
     },
     "rev:compositor:note:masks": {
       "h": "a0236c4642f3",
@@ -397,8 +397,8 @@
       "t": "Compositors Code liest Gradationskurven-Einstellungen aus. In unserer Beispieldatei war jedoch kein sichtbarer Unterschied festzustellen. Beim PSD-Export lässt Compositor Einstellungsebenen außerdem weg."
     },
     "rev:compositor:note:smart-filters": {
-      "h": "cbbdae994797",
-      "t": "Eine Filterebene mit Gaußschem Weichzeichner blieb bearbeitbar, nachdem wir die Datei in Compositor 2.2.1 für Mac gespeichert, die App beendet und die Datei erneut geöffnet hatten. Wir haben nur diesen Filter ausprobiert. Importierte Smart Objects aus Photoshop werden zu Pixelebenen."
+      "h": "e976ddc44f2a",
+      "t": "Ein Gaußscher Weichzeichner lässt sich später wieder aufrufen und ändern. Die anderen Filter haben wir nicht ausprobiert. Aus Photoshop importierte Smart Objects werden zu Pixelebenen."
     },
     "rev:compositor:note:history": {
       "h": "ef4a7290d06a",

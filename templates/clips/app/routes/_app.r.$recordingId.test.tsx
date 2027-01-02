@@ -14,6 +14,7 @@ import {
   recordingAccessView,
   RecordingShareRedirect,
   removePendingReaction,
+  shouldShowRecordingErrorScreen,
 } from "./_app.r.$recordingId";
 
 describe("paramsWithoutEditor", () => {
@@ -257,6 +258,80 @@ describe("recordingAccessView", () => {
         signedIn: false,
       }),
     ).toBe("pending");
+  });
+
+  it("keeps an already-loaded recording mounted on a transient 401 refetch", () => {
+    expect(
+      recordingAccessView({
+        isPending: false,
+        accessStatus: 401,
+        signedIn: true,
+        hasRecording: true,
+      }),
+    ).toBe("page");
+    expect(
+      recordingAccessView({
+        isPending: false,
+        accessStatus: 403,
+        signedIn: true,
+        hasRecording: true,
+      }),
+    ).toBe("share");
+  });
+});
+
+describe("shouldShowRecordingErrorScreen", () => {
+  it("keeps a loaded recording mounted on transient background refetch errors", () => {
+    for (const accessStatus of [500, 502, 503, 504, 429, 408, 401, undefined]) {
+      expect(
+        shouldShowRecordingErrorScreen({
+          isError: true,
+          accessStatus,
+          hasRecording: true,
+        }),
+      ).toBe("none");
+    }
+  });
+
+  it("unmounts a loaded recording only when the server reports 404 or 410", () => {
+    expect(
+      shouldShowRecordingErrorScreen({
+        isError: true,
+        accessStatus: 404,
+        hasRecording: true,
+      }),
+    ).toBe("not_found");
+    expect(
+      shouldShowRecordingErrorScreen({
+        isError: true,
+        accessStatus: 410,
+        hasRecording: true,
+      }),
+    ).toBe("not_found");
+  });
+
+  it("shows retry instead of Recording not found on transient initial-load errors", () => {
+    expect(
+      shouldShowRecordingErrorScreen({
+        isError: true,
+        accessStatus: 504,
+        hasRecording: false,
+      }),
+    ).toBe("retry");
+    expect(
+      shouldShowRecordingErrorScreen({
+        isError: true,
+        accessStatus: undefined,
+        hasRecording: false,
+      }),
+    ).toBe("retry");
+    expect(
+      shouldShowRecordingErrorScreen({
+        isError: true,
+        accessStatus: 404,
+        hasRecording: false,
+      }),
+    ).toBe("not_found");
   });
 });
 

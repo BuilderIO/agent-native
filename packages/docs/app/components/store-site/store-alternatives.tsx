@@ -135,7 +135,7 @@ import { useStorePath } from "./store-site-flag";
 import { FeatureCard, Shelf, StoreScreenshot } from "./store-tiles";
 import { comparisonTrial } from "./store-trial-data";
 import { StoreTrial } from "./store-trials";
-import { visioLink } from "./task-pages";
+import { visioGuide } from "./task-pages";
 export type ComparisonMedia = Pick<
   AppGuide,
   "id" | "original" | "opensWithClip" | "window" | "slides" | "pairs"
@@ -246,12 +246,12 @@ function Hub({ page }: { page: Page }) {
       <div className="flex flex-col gap-4">
         <h1 className={title}>{page.title}</h1>
         <p className={intro}>{page.description}</p>
-        {page.locale === "en-US" && (
-          <div className={researchLinks}>
+        <div className={researchLinks}>
+          {page.locale === "en-US" && (
             <Link to={path(benchmarkIndex.path)}>{benchmarkIndex.title}</Link>
-            <Link to={path("/apps/alternatives/visio/")}>{visioLink}</Link>
-          </div>
-        )}
+          )}
+          <Link to={path(visioGuide.path)}>{t("store.howto.visio.link")}</Link>
+        </div>
       </div>
       <GuideCards list={featured} orders={page.orders} eager />
       {appGroups.map((group) => {
@@ -1436,6 +1436,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
     desktopEditors || hasPrimary || hasGuideTimings(extra);
   const english = isRich(page);
   // Only the workflow layout renders extra trials as separate fragment targets.
+  const ungradedMethod = guideData(guide.slug)?.method;
   const scores = (page.scores ?? []).map((row) => {
     if (
       row.performanceHref ||
@@ -1601,7 +1602,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                       extra: page.separateTests.extra,
                     },
                   )
-              : undefined
+              : page.fieldwork?.trial?.tableNote
           }
           notes={[
             page.locale === "en-US"
@@ -1877,7 +1878,11 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       />
       {english && original && original.choices.length > 0 && (
         <Shelf title={t("store.otherAlternatives", { product: guide.name })}>
-          <p className={body}>{reviewCopy.outside}</p>
+          <p className={body}>
+            {page.locale === "en-US"
+              ? reviewCopy.outside
+              : t("grades.noScores")}
+          </p>
           <ul className="m-0 list-none space-y-2 p-0">
             {original.choices.map((choice) => {
               const details = choiceDetails(choice);
@@ -2003,7 +2008,10 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             (
               page.stage2?.method ??
               guideData(guide.slug)?.method ??
-              originalValues(page.originalScores).cells[1]?.native
+              (originalValues(page.originalScores).cells[1]?.native &&
+                (page.locale === "en-US"
+                  ? originalValues(page.originalScores).cells[1]?.native
+                  : t("grades.nativeNote", { app: guide.name })))
             )
               ?.split("\n\n")
               .map((paragraph) => (
@@ -2012,6 +2020,31 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                 </p>
               ))}
         </HowWeGrade>
+      )}
+      {/* A page without grades still says how its results were measured. */}
+      {scores.length === 0 && page.locale === "en-US" && ungradedMethod && (
+        <section
+          id="how-we-tested"
+          className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-10 md:pt-12"
+        >
+          <details className="group">
+            <summary className="flex cursor-pointer list-none items-center gap-2 text-lg leading-snug [&::-webkit-details-marker]:hidden">
+              {article.tested}
+              <IconChevronDown
+                size={18}
+                aria-hidden
+                className="shrink-0 group-open:rotate-180"
+              />
+            </summary>
+            <div className="mt-5 grid gap-4 text-[var(--b-text-secondary)]">
+              {ungradedMethod.split("\n\n").map((paragraph) => (
+                <p key={paragraph} className="m-0 max-w-[68ch] leading-relaxed">
+                  <Highlights text={paragraph} />
+                </p>
+              ))}
+            </div>
+          </details>
+        </section>
       )}
       <Credits items={words?.credits} />
       <Link
@@ -2076,5 +2109,6 @@ const article = {
   workspace: " interface",
   sourceCode: "Source code", // i18n-ignore: English editorial edition.
   related: "Related links",
+  tested: "How we tested", // i18n-ignore: The method is published in English only.
   verdict: "Should you switch?",
 };

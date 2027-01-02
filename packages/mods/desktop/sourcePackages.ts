@@ -85,6 +85,7 @@ import photocraftKeepTheWarp from "../../../mods/photocraft/photocraft-keep-the-
 import photocraftLayerNames from "../../../mods/photocraft/photocraft-layer-names/mod.json" with { type: "json" };
 import photocraftSeparateTexture from "../../../mods/photocraft/photocraft-separate-texture/mod.json" with { type: "json" };
 import photocraftSmoothBrush from "../../../mods/photocraft/photocraft-smooth-brush/mod.json" with { type: "json" };
+import photocraftTurbo from "../../../mods/photocraft/photocraft-turbo/mod.json" with { type: "json" };
 import pireelCorrect from "../../../mods/pireel/pireel-correct-all/mod.json" with { type: "json" };
 import pireelImport from "../../../mods/pireel/pireel-import-captions/mod.json" with { type: "json" };
 import posthogPinBaseline from "../../../mods/posthog/posthog-pin-baseline/mod.json" with { type: "json" };
@@ -105,10 +106,17 @@ import superProductivityFreshstart from "../../../mods/super-productivity/super-
 import superProductivityQuickCapture from "../../../mods/super-productivity/super-productivity-quick-capture/mod.json" with { type: "json" };
 import agentInbox from "../../../mods/t3/agent-inbox/mod.json" with { type: "json" };
 import browserElementPicker from "../../../mods/t3/browser-element-picker/mod.json" with { type: "json" };
+import captains from "../../../mods/t3/captains/mod.json" with { type: "json" };
+import foyerActivity from "../../../mods/t3/foyer-activity/mod.json" with { type: "json" };
+import foyerFleet from "../../../mods/t3/foyer-fleet/mod.json" with { type: "json" };
+import foyer from "../../../mods/t3/foyer/mod.json" with { type: "json" };
+import imageSwitcher from "../../../mods/t3/image-switcher/mod.json" with { type: "json" };
+import j3Code from "../../../mods/t3/j3-code/mod.json" with { type: "json" };
 import lastProject from "../../../mods/t3/last-project/mod.json" with { type: "json" };
 import simpleSidebar from "../../../mods/t3/simple-sidebar/mod.json" with { type: "json" };
 import threadCompaction from "../../../mods/t3/thread-compaction/mod.json" with { type: "json" };
 import threadNotifications from "../../../mods/t3/thread-notifications/mod.json" with { type: "json" };
+import workspacePanel from "../../../mods/t3/workspace-panel/mod.json" with { type: "json" };
 import texturecraftBudgetMaps from "../../../mods/texturecraft/texturecraft-budget-maps/mod.json" with { type: "json" };
 import texturecraftCheckSeams from "../../../mods/texturecraft/texturecraft-check-seams/mod.json" with { type: "json" };
 import univerAgentMentions from "../../../mods/univer/univer-agent-mentions/mod.json" with { type: "json" };
@@ -439,6 +447,13 @@ export const sourcePackages = {
     patchId: "3eb6e0afc5911d1e5375363a52b14b6cdc5d37a4e5cab338c927cab5619b7e64",
     previousPatchIds: [
       "9584cbf4117aaf321e0ed909bb0b872288bd0476948e2e74662193246cf84761",
+    ],
+  },
+  "photocraft-turbo": {
+    manifest: photocraftTurbo,
+    patchId: "07a17cb1526da0f2bf626b616c36c48dc9e3c49b77c292b4fda5932c374b2e34",
+    previousPatchIds: [
+      "68a95d33f14631a4414f22627efc3a77983550fab3b0a4f9b94986ef572411cb",
     ],
   },
   "photocraft-history": {
@@ -821,6 +836,34 @@ export const sourcePackages = {
   "jspaint-tile-preview": {
     manifest: jspaintTilePreview,
     patchId: "5c117be2ea20f9b1a69d83bf1aefb9b0481fd101d7285be945ffc7030e75a681",
+  },
+  "j3-code": {
+    manifest: j3Code,
+    patchId: "ed0671ceb273fec395a798911fa3e9803dac9b9353dd7d86970b61486329609b",
+  },
+  foyer: {
+    manifest: foyer,
+    patchId: "1179f13a7bb3357c17af6e47318bbc866d2766b5ebde328b059b21cb6a11e588",
+  },
+  "foyer-fleet": {
+    manifest: foyerFleet,
+    patchId: "16f55788197de51b5f4e398e9b6cab25c61cb023a4d0f57c5dfe31e9d8eaf444",
+  },
+  "foyer-activity": {
+    manifest: foyerActivity,
+    patchId: "a44c75b26836970791302494ca1e162ea837271c27f444b925a1089180b75904",
+  },
+  "workspace-panel": {
+    manifest: workspacePanel,
+    patchId: "c4792e8cc512adeccaf1f5cc8778a9783f5a952f9306addb451927a1e0124d8e",
+  },
+  "image-switcher": {
+    manifest: imageSwitcher,
+    patchId: "4e1abb5f49f2fb8c15b82b33eb5bd4aff6d4dc6a8ca4f10578db23b8eda83c64",
+  },
+  captains: {
+    manifest: captains,
+    patchId: "8365162d00b4a6115b29358723b5a8dfba0eadf89dcf29aa4f77ae4aa2edcc65",
   },
   "thread-compaction": {
     manifest: threadCompaction,

@@ -20,14 +20,14 @@ export const tldrawAlternatives: AlternativesGuide = {
           app: "Excalidraw",
           cells: [
             { status: "missing", text: "Shapes lost" },
-            "Pasting a tldraw board **brings across plain text only** (none of our 20 pasted boards kept shapes). You’ll need to redraw the boxes and arrows in Excalidraw.",
+            "Pasting a tldraw board **brings across plain text only.** None of the pasted boards we tried kept their shapes, so you’ll need to redraw the boxes and arrows in Excalidraw.",
           ],
         },
         {
           app: "AFFiNE",
           cells: [
             { status: "missing", text: "Can’t open tldraw files" },
-            "AFFiNE’s Import menu **doesn’t list tldraw**, and feeding a .tldr file to its Markdown importer created no document.",
+            "AFFiNE’s Import menu **doesn’t list tldraw**, and its Markdown importer won’t open .tldr files.",
           ],
         },
       ],
@@ -137,7 +137,8 @@ export const tldrawAlternatives: AlternativesGuide = {
         "Excalidraw is a free whiteboard for **sketching together without accounts**. Keep existing boards in tldraw because Excalidraw can’t open its files.",
       slides: [clipSlide(excalidrawPlan), clipSlide(excalidrawStroke)],
       review: {
-        intro: "",
+        intro:
+          "Excalidraw opens straight to a canvas and lets guests draw over a link, **no account needed**.",
         good: [
           "**You can rearrange a flowchart without reconnecting the arrows.** Drag a box to a new spot and its attached arrows follow.",
           "**Excalidraw says it can’t read a live session.** Live drawings are encrypted end to end.",
@@ -206,7 +207,7 @@ export const tldrawAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I keep editing a PNG I send from Excalidraw?",
-            a: "**Yes, if you embed the drawing when you export it.** In the self-hosted web app on Linux, we turned on Embed scene and dropped the exported PNG onto a blank Excalidraw canvas. We could edit the text and move the rectangle separately. With Embed scene off, the drawing moved as one image.",
+            a: "**Yes, turn on Embed scene when you export.** Dropping that PNG onto a blank Excalidraw canvas keeps the shapes and text editable instead of flattening them into one image.",
             sources: [
               [
                 "How an Excalidraw user keeps a PNG editable",

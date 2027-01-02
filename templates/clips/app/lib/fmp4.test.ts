@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
   findMoofOffset,
@@ -10,6 +10,7 @@ import {
   parseTracks,
   readFragmentDecodeTime,
   readTopLevelBoxes,
+  sniffFragmentedMp4,
 } from "./fmp4";
 
 const enc = new TextEncoder();
@@ -304,5 +305,47 @@ describe("fragmentPtsSeconds", () => {
       ...moof([{ trackId: 2, base: 96_000 }]),
     ]);
     expect(fragmentPtsSeconds(bytes, prefix.length, tracks)).toBe(2);
+  });
+});
+
+describe("sniffFragmentedMp4", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("cancels reading after 4096 bytes when a 200 response ignores Range", async () => {
+    let chunksPulled = 0;
+    let cancelled = false;
+    const head = new Uint8Array(4096);
+    const ftyp = box("ftyp", [
+      ...Array.from(enc.encode("isom")),
+      ...u32(0),
+      ...Array.from(enc.encode("mp41")),
+    ]);
+    head.set(ftyp, 0);
+
+    const stream = new ReadableStream<Uint8Array>(
+      {
+        pull(controller) {
+          chunksPulled += 1;
+          controller.enqueue(chunksPulled === 1 ? head : new Uint8Array(65536));
+        },
+        cancel() {
+          cancelled = true;
+        },
+      },
+      { highWaterMark: 0 },
+    );
+
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(stream, { status: 200 }),
+    );
+
+    const isFrag = await sniffFragmentedMp4(
+      "https://cdn.example.test/silent-120s.mp4",
+    );
+    expect(isFrag).toBe(false);
+    expect(cancelled).toBe(true);
+    expect(chunksPulled).toBe(1);
   });
 });

@@ -113,6 +113,8 @@ it("uses site chevrons without native markers in shared disclosures", () => {
   const switching = show(
     <SwitchingAnswer
       switching={{
+        from: "Sample",
+        names: ["Opens"],
         heading: "Will files survive?",
         table: {
           rowLabel: "App",

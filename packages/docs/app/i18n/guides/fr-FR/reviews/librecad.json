@@ -29,32 +29,32 @@
       "t": "Saisissez “tm” pour ajuster une ligne. Le raccourci familier “tr” lance plutôt un cercle.\n\nDans l’arborescence des calques, masquez le mobilier pour voir le plan ou verrouillez une section afin de sélectionner les éléments situés dessous."
     },
     "rev:librecad:snag": {
-      "h": "0a31ae605739",
-      "t": "Accrochez-vous aux deux extrémités avant d'ajouter une cote. La placer à l'œil a fait paraître notre pièce plus longue qu'elle ne l'était."
+      "h": "828cc2927b6b",
+      "t": "Accrochez la cote aux deux extrémités. Un clic au-delà du trait peut faire paraître la pièce plus longue."
     },
     "rev:librecad:comparison": {
       "h": "5697d03daef4",
       "t": "Fonctionnalités"
     },
     "rev:librecad:tradeoff": {
-      "h": "34bb1ef1a2e7",
-      "t": "**LibreCAD a mieux fonctionné lorsque nous pouvions terminer le travail sur une seule feuille.** Nous avons modifié des blocs, accroché des cotes aux extrémités et rempli des anneaux sans couvrir leurs trous.\n\nNos copies enregistrées ont perdu les mises en page papier, et LibreCAD n'a aucun outil pour placer plusieurs vues mises à l'échelle sur une feuille. Bon nombre des lignes manquantes sont les outils d'AutoCAD pour le travail 3D, les fichiers liés et les projets avec de nombreuses feuilles."
+      "h": "8d503d41f0e7",
+      "t": "**Besoin d’un plan et d’un détail agrandi sur la même feuille ?** LibreCAD ne permet pas d’y disposer des vues à différentes échelles."
     },
     "rev:librecad:takeaway": {
       "h": "c1e5a02a2e58",
       "t": "**Nous utiliserions LibreCAD pour annoter un plan d'étage DXF ou dessiner une pièce pour une seule feuille.** Vous pouvez travailler par coordonnées, garder des symboles cohérents et exporter un PDF à l'échelle.\n\nSa note Fonctionnalités est basse car nous le comparons aux outils professionnels d'AutoCAD, y compris la modélisation 3D et les jeux de feuilles. Si vous n'avez besoin que de dessins 2D simples, vous pouvez vous passer de beaucoup d'entre eux.\n\n**Nous garderions AutoCAD si le contrat exige un DWG ou un jeu de mises en page modifiables.** Des feuilles entières peuvent revenir vides."
     },
     "rev:librecad:feedback": {
-      "h": "2df6a12d2e1d",
-      "t": "Nous avons testé LibreCAD 2.2.1.6 sous Linux (Debian 13.7)."
+      "h": "469564db1e33",
+      "t": "LibreCAD 2.2.1.6 · Linux (Debian 13.7)"
     },
     "rev:librecad:desc": {
       "h": "f69efa9c2117",
       "t": "LibreCAD permet de dessiner des plans et des pièces en 2D, à échanger au format DXF et à imprimer en PDF à l’échelle. Découvrez comment les feuilles, les unités et le texte résistent à un aller-retour."
     },
     "rev:librecad:v.intro": {
-      "h": "8abd6930bf6e",
-      "t": "Un plan issu de **LibreCAD** peut s’imprimer correctement tout en paraissant différent dans AutoCAD. Vérifiez les étiquettes avant de l’envoyer."
+      "h": "07afcf125f5b",
+      "t": "Un DXF enregistré dans **LibreCAD** peut sembler correct dans AutoCAD malgré un changement d’unités."
     },
     "rev:librecad:v.good[0]": {
       "h": "1d68cf3d45b4",
@@ -65,16 +65,16 @@
       "t": "**Gardez des symboles cohérents.** Les copies d’un même bloc se mettent à jour ensemble, même après avoir fermé puis rouvert le dessin."
     },
     "rev:librecad:v.good[2]": {
-      "h": "61344bbf28bf",
-      "t": "**Exportez un plan à l'échelle.** Notre PDF au 1:50 a conservé l'envergure mesurée au millimètre près."
+      "h": "68ee21ce4967",
+      "t": "**Exportez un plan à l'échelle.** Dans notre PDF au 1:50, la longueur du segment de 13,5 m était exacte au millimètre près."
     },
     "rev:librecad:v.bad[0]": {
       "h": "a18a62a64947",
       "t": "**Aucun de nos DWG ne s'est ouvert.** La FAQ de LibreCAD renvoie vers l'outil gratuit ODA File Converter pour les convertir en DXF. Vérifiez le résultat, car nos DXF ont changé."
     },
     "rev:librecad:v.bad[1]": {
-      "h": "8a0643c4b74c",
-      "t": "**Les deux feuilles nommées ont disparu.** LibreCAD a conservé le plan d'étage mais a remplacé les feuilles par une seule mise en page vide."
+      "h": "f6f519da57ea",
+      "t": "**Le plan peut rester alors que les feuilles disparaissent.** Deux feuilles nommées ont été remplacées par une présentation vide."
     },
     "rev:librecad:v.bad[2]": {
       "h": "983603229ee1",
@@ -97,8 +97,8 @@
       "t": "**LibreCAD a déplacé un grand dessin le plus vite, tandis que CADCraft l'a ouvert et a créé le PDF plus tôt.** QCAD Community a été le plus long à l'ouvrir et à créer le PDF."
     },
     "rev:librecad:method[0][0]": {
-      "h": "c0df9bff1966",
-      "t": "Une section mesurait 111 à l’œil et 110 avec l’accrochage aux extrémités. Sur la pièce à épaulement, la cote est passée de 37 à 47. Dans une vérification séparée sur LibreCAD 2.2.1.6 sous Ubuntu 24.04.5, nous avons placé les points de référence de la cote à 5 mm au-dessus des coins supérieurs du rectangle. Nous avons sélectionné les deux coins droits à chaque fois et les avons déplacés de 20 mm vers la droite. La hauteur est restée à 50 mm. Cette vérification n’a pas modifié les notes."
+      "h": "347e61e5f1a7",
+      "t": "Une section mesurait 111 à l’œil et 110 avec l’accrochage aux extrémités. Sur la pièce à épaulement, la cote est passée de 37 à 47. Dans une vérification séparée sur LibreCAD 2.2.1.6 sous Ubuntu 24.04.5, nous avons placé les points de référence de la cote à 5 mm au-dessus des coins supérieurs du rectangle. Nous avons sélectionné les deux coins droits à chaque fois et les avons déplacés de 20 mm vers la droite. La hauteur est restée à 50 mm. Cette vérification n’a pas modifié les notes. À la réouverture des rectangles de 120 mm, la cote indiquait 100 mm si le point de référence droit avait été omis et 120 mm s’il avait été inclus."
     },
     "rev:librecad:method[1][0]": {
       "h": "6d68b98e6ea1",
@@ -165,8 +165,8 @@
       "t": "Ouverture et retour de dessins AutoCAD"
     },
     "rev:librecad:compat.body": {
-      "h": "828c9d87f6c9",
-      "t": "**LibreCAD nous a avertis que la prise en charge DWG est incomplète.** Nos copies DXF pouvaient aussi perdre des onglets de feuille ou changer d'unités."
+      "h": "f23bab1e8761",
+      "t": "**Pourquoi aucun dessin n’a réussi le test ?** Même un type de ligne inutilisé compte comme modification. LibreCAD en a ajouté à chaque DXF enregistré."
     },
     "rev:librecad:compat.evidence": {
       "h": "51d83cbdef06",
@@ -177,8 +177,8 @@
       "t": "Test"
     },
     "rev:librecad:compat.table.takeaway": {
-      "h": "376aaf14cb8e",
-      "t": "**Un DXF peut revenir avec des unités différentes** même lorsque le dessin semble correct dans AutoCAD."
+      "h": "0c2012185ab0",
+      "t": "**Gardez l’original** jusqu’à ce que votre client vérifie les unités, les libellés et les onglets de présentation dans AutoCAD."
     },
     "rev:librecad:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -193,24 +193,24 @@
       "t": "0 sur 5 ouverts"
     },
     "rev:librecad:compat.table.row[0].c[1]": {
-      "h": "3c5779aa4e98",
-      "t": "**Aucun de nos cinq DWG ne s'est ouvert** dans l'importateur de base de LibreCAD, y compris les deux dessins R14 plus anciens."
+      "h": "01fb4fa9540c",
+      "t": "**Même les anciens DWG peuvent refuser de s’ouvrir.** Demandez une copie DXF."
     },
     "rev:librecad:compat.table.row[1].c[0]": {
       "h": "734233f14d7d",
       "t": "0 copie exacte sur 20"
     },
     "rev:librecad:compat.table.row[1].c[1]": {
-      "h": "e7aa02d1fc73",
-      "t": "**Trois dessins qui semblaient corrects ont changé d'unités**, et quatre copies ont perdu des onglets de page. Les 18 copies ont toutes gagné des types de ligne inutilisés, et AutoCAD n'a pas pu en ouvrir une."
+      "h": "1dcde4f2ca6e",
+      "t": "**Les unités peuvent changer et des onglets de présentation disparaître.** AutoCAD n’a pas pu ouvrir une copie."
     },
     "rev:librecad:compat.table.row[2].c[0]": {
       "h": "1a838798cc2c",
       "t": "Les feuilles peuvent être perdues"
     },
     "rev:librecad:compat.table.row[2].c[1]": {
-      "h": "8a0643c4b74c",
-      "t": "**Les deux feuilles nommées ont disparu.** LibreCAD a conservé le plan d'étage mais a remplacé les feuilles par une seule mise en page vide."
+      "h": "f6f519da57ea",
+      "t": "**Le plan peut rester alors que les feuilles disparaissent.** Deux feuilles nommées ont été remplacées par une présentation vide."
     },
     "rev:librecad:story:repeated-symbols.heading": {
       "h": "0c0c68b21a88",
@@ -233,8 +233,8 @@
       "t": "Une pièce conserve-t-elle sa forme si je l’étire ?"
     },
     "rev:librecad:story:stretch-dimensions.body": {
-      "h": "4aee7aba5d13",
-      "t": "**L'étirement a déformé notre pièce même si la cote s'est mise à jour.** Avec les points de cote inclus, la mesure est passée de 37 à 47, mais des épaulements droits sont devenus des pentes.\n\nIncluez le point de référence de la cote lorsque vous étirez un dessin. Nous avons étiré deux rectangles identiques de 100 mm à 120 mm. L’étiquette est restée à 100 mm sur la copie où nous avons laissé le point de référence droit hors de la sélection. Sur l’autre copie, nous l’avons inclus et l’étiquette est passée à 120 mm. Les deux étiquettes sont restées telles quelles après réouverture des fichiers."
+      "h": "83158eda1eea",
+      "t": "**Vérifiez séparément la forme et la cote.** Ici, la cote passe bien de 37 à 47, mais les épaulements droits deviennent obliques.\n\nUn rectangle de 120 mm de large peut aussi rester coté à 100 mm. Sélectionnez les coins à déplacer avec le point de référence de la cote de ce côté."
     },
     "rev:librecad:story:stretch-dimensions.img[0].alt": {
       "h": "ff59c1498ae5",
@@ -249,8 +249,8 @@
       "t": "Puis-je exporter un plan d’étage à l’échelle ?"
     },
     "rev:librecad:story:print-a-plan.body": {
-      "h": "370e67b88d57",
-      "t": "Pour une seule feuille, oui. Avec les bonnes unités de dessin, **notre PDF 1:50 correspondait à la longueur attendue au millimètre près.**\n\nUne confusion entre mètres et millimètres peut paraître convaincante dans l’aperçu. Nous avons mesuré uniquement le PDF, pas une impression papier."
+      "h": "b26b1be55d78",
+      "t": "**Vérifiez les unités avant de régler l’échelle.** Une confusion entre mètres et millimètres peut passer inaperçue à l’écran. Mesurez une longueur connue dans le PDF puis sur le tirage si vous l’imprimez."
     },
     "rev:librecad:story:print-a-plan.img[0].alt": {
       "h": "b990baea857f",
@@ -265,8 +265,8 @@
       "t": "Les étiquettes d’un plan de découpe resteront-elles lisibles ?"
     },
     "rev:librecad:story:part-labels.body": {
-      "h": "3b57690084eb",
-      "t": "**Une étiquette peut sembler fausse même si le texte est intact.** Nous avons vu des instructions de police dans les étiquettes d'un plan de découpe et des losanges à la place de certaines lettres cyrilliques."
+      "h": "b86fa0762ba5",
+      "t": "**Une étiquette peut sembler fausse même si le texte est intact.** Ici, « Arial » désigne la police et ne fait pas partie du code de la pièce."
     },
     "rev:librecad:story:part-labels.img[0].alt": {
       "h": "d47b4c71d6a2",
@@ -530,7 +530,7 @@
     },
     "orig:autocad:perf.short[e282ff9a505c]": {
       "h": "ed12b0a84a6e",
-      "t": "Ouvrir un dessin de 300,000 objets"
+      "t": "Ouvrir un dessin de 300 000 objets"
     },
     "orig:autocad:st:librecad-stretch-dimensions.heading": {
       "h": "40b12433c04e",
@@ -573,8 +573,8 @@
       "t": "Comment vérifier une cote sur un plan chargé ?"
     },
     "rev:librecad:story:zoom-to-detail.b[0].t[0]": {
-      "h": "906205f9e377",
-      "t": "**Zoom fenêtre vous emmène directement au détail que vous encadrez.** Ici, il rend la largeur de 2,410 mm de l'îlot de cuisine facile à lire. Zoom automatique ramène tout le studio en vue."
+      "h": "f19fedc14e27",
+      "t": "**Zoom fenêtre vous emmène directement au détail que vous encadrez.** Zoom automatique ramène tout le studio en vue."
     },
     "rev:librecad:story:zoom-to-detail.clip.alt": {
       "h": "308c89b95d4c",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:midjourney:lead": {
-      "h": "bf276a71269c",
-      "t": "ComfyUI 的 PNG 能**带回造出它的步骤**。 去掉工作流数据，就只剩图片。"
+      "h": "2274b6c2488d",
+      "t": "你可以把最喜欢的 Midjourney 提示词拿到免费图片生成器里试试。**同样的文字**会给出同样的画面吗？"
     },
     "alt:midjourney:quickTake": {
       "h": "f8a07cc8f51a",
@@ -393,8 +393,8 @@
       "t": "从照片做短片"
     },
     "alt:midjourney:app:comfyui.rev.qa[2].sources[1]": {
-      "h": "178dece9b7c1",
-      "t": "在 MacBook Pro 上做视频"
+      "h": "afa93a204744",
+      "t": "一位 MacBook Pro 用户制作的九秒视频"
     },
     "alt:midjourney:out:invokeai.action": {
       "h": "8067db715175",
@@ -453,8 +453,8 @@
       "t": "PNG 可附带流程配方"
     },
     "alt:midjourney:compat.table.row[1].c[2]": {
-      "h": "82aee576c241",
-      "t": "将在 ComfyUI 中生成的 PNG 拖回画布即可重新打开其步骤。**运行这些步骤仍需要相应的模型和插件。**"
+      "h": "a1ffbf985cf8",
+      "t": "将在 ComfyUI 中生成的 PNG 拖回画布即可重新打开其步骤。如果工作流数据已被去掉，你只能得到图片。**运行这些步骤仍需要相应的模型和插件。**"
     },
     "alt:midjourney:cred[0].text": {
       "h": "7a88fc80f62f",
@@ -533,8 +533,8 @@
       "t": "计时方法和每次运行记录"
     },
     "cmp:midjourney:gridIntro": {
-      "h": "04535f86e43a",
-      "t": "**Midjourney 无需在本地设置。**这三款应用都能根据文字生成图片，也能编辑图片的局部。\n\nInvokeAI 让您更容易在自己的电脑上开始使用，ComfyUI 则可以让您将同一套步骤用于另一张图片。"
+      "h": "143f6c25dc54",
+      "t": "**Midjourney 无需在本地设置。**这三款应用都能根据文字生成图片，也能编辑图片的局部。\n\nInvokeAI 让您更容易在自己的电脑上开始使用，ComfyUI 则可以让您将同一套步骤用于另一张图片。\n\n**更换之前，先试一个你熟悉的提示词。** 同样的文字可能会生成不同的图片。在一次使用影棚照片提示词的盲评中，AI 评审更常在 Midjourney 的图片里看到影棚效果，更常在使用 SDXL Base 的 InvokeAI 图片里看到柔和的窗光。"
     },
     "cmp:midjourney:takeaway": {
       "h": "2455f13f59b9",
@@ -773,8 +773,8 @@
       "t": "Midjourney 和 InvokeAI 对同一提示的遵循程度如何？"
     },
     "cmp:midjourney:qa[6][1]": {
-      "h": "1fbfd76deca3",
-      "t": "**Midjourney 更稳定地给出了棚拍照片。搭配 SDXL Base 的 InvokeAI 更常拍出柔和的窗光。** 我们要求生成柔和窗光下放在蓝色亚麻布上的红色陶瓷茶壶。一位 AI 评审对图片进行了盲评。Midjourney 的全部 12 张图片看起来都像方形棚拍照片，而 InvokeAI 只有 6 张。平均质量评分分别为 4.25 分和 3.17 分（满分 5 分）。InvokeAI 更常呈现柔和窗光，为 9 次对 1 次。\n\n当我们改为要求绿色时，Midjourney 的 Remix Strong 生成了 12 个绿色茶壶，其中包括一个被评审称为蓝绿色的茶壶。InvokeAI 的图生图工具在强度 0.75 且无蒙版的情况下未生成任何绿色茶壶。蓝色亚麻布分别出现在 12 张和 10 张图片中。平均质量分别为 4.17 分和 3.25 分。\n\n这两款工具的工作方式不同。我们无法核实每次 Midjourney 编辑是从哪张图片开始的，因此无法比较各自保留了多少原图内容。本次测试每款应用仅涵盖一个提示和一个模型。我们没有尝试 InvokeAI 画布的蒙版编辑功能。"
+      "h": "43af928cc289",
+      "t": "**Midjourney 更稳定地给出了棚拍照片。搭配 SDXL Base 的 InvokeAI 更常拍出柔和的窗光。** 我们向两款应用都要求生成柔和窗光下放在蓝色亚麻布上的红色陶瓷茶壶。一位 AI 评审对图片进行了打分，但不知道是哪款应用生成的。Midjourney 的每张图片看起来都像棚拍照片，而 InvokeAI 只有一半是这样。Midjourney 的质量得分也更高。但 InvokeAI 在大多数图片中都正确呈现了窗光，而 Midjourney 只做到过一次。\n\n**把茶壶改成绿色这一局，Midjourney 赢了。** 每个茶壶都变成了绿色，不过有一个偏蓝。InvokeAI 的图生图工具没有把任何一个变成绿色。我们还没有试用它的画布，在那里您可以只更改图片的一部分。\n\n这只测试了每款应用的一个提示词和一个模型，所以请在选择前先用您自己的想法试一试。我们也无法判断每个应用保留了原图的多少内容。"
     },
     "cmp:midjourney:qa[6][2]": {
       "h": "b361e7b16c39",

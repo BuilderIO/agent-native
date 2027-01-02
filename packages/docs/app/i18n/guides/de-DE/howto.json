@@ -1,4 +1,11 @@
 {
+  "groups": {
+    "agents": "KI-Coding",
+    "editors": "Terminals und Code-Editoren",
+    "files": "PDFs, Fotos und Designdateien",
+    "diagrams": "Diagramme und Notizen",
+    "media": "Audio und Video"
+  },
   "editPsd": {
     "title": "So öffnest du eine PSD-Datei ohne Photoshop",
     "description": "Sieh dir eine PSD-Datei auf dem Mac oder im Browser an. Um Text zu ändern, suche die Textebene in PhotoCraft, ersetze den Text und speichere eine Kopie mit Ebenen.",
@@ -39,7 +46,7 @@
     "fallback": "@notice Dein Mac sucht nach einer PDF-Vorschau. Die Illustrator-Grafik kann trotzdem in der Datei stecken. @editor öffnete das folgende Plakat, obwohl Quick Look und Preview nur die Warnung zeigten.",
     "check": "1. Prüfe, was dein Mac anzeigen kann",
     "zoom": "Zum Vergrößern klicke im Finder mit der rechten Maustaste auf die Datei und wähle @preview. Erscheint derselbe Hinweis, hilft es nicht, die Dateiendung zu ändern. Für eine schnelle Ansicht bitte den Designer um ein PDF. Um das Original selbst zu öffnen, probiere den folgenden Editor aus.",
-    "compare": "Beide Dateien enthalten denselben Entwurf. Wir haben eine mit und die andere ohne PDF-Kompatibilität gespeichert.",
+    "compare": "Beide Dateien enthalten dasselbe Kunstwerk. Nur die Datei, die mit aktivierter PDF-Kompatibilität gespeichert wurde, zeigt das Poster in Quick Look.",
     "withPreview": "Mit PDF-Vorschau",
     "posterAlt": "Kaffeeplakat von Harbor Light",
     "downloadWith": "Plakat mit PDF-Vorschau herunterladen",
@@ -94,7 +101,7 @@
     "exportAlt": "Erneut geöffnete SVG-Datei mit roter Sonne, beiden Berghängen und weißem Rand",
     "exportCaption": "Der weiße Hintergrund ist in dieser SVG-Datei eine eigene Form.",
     "edges": "Wähle @exportsvg. Klicke in SVG Options auf @ok und speichere die Datei unter einem neuen Namen. Öffne sie im Browser. Fehlt ein Rand, passe das gesamte Motiv in die Zeichenfläche ein und exportiere es erneut. Zoome an gerade Kanten heran. Beim Nachzeichnen können kleine Unebenheiten entstehen. Leere Bereiche der Zeichenfläche bleiben in der SVG-Datei erhalten.",
-    "verify": "Öffne die SVG-Datei in einem Texteditor und prüfe, ob die Formen bearbeitbar sind. Die @finished enthält drei Pfade und kein eingebettetes Bild. Probiere dieselbe Änderung mit der @original aus.",
+    "verify": "Öffne die SVG in einem Texteditor und suche nach <path, um die bearbeitbaren Umrisse zu finden. Suche nach <image, um zu sehen, ob die Datei auch ein Bild enthält. Die @finished hat drei Pfade und kein eingebettetes Bild. Du kannst dieselbe Änderung mit der @original ausprobieren.",
     "detailed": "Wie VectorCraft detailreiche Bilder verarbeitet",
     "alternatives": "Alternativen zu Illustrator vergleichen",
     "finished": "fertige SVG-Datei",
@@ -102,7 +109,7 @@
   },
   "vsSnippets": {
     "title": "So erstellst und verwendest du Snippets in VS Code",
-    "description": "Speichere häufig verwendeten Code als Snippet. Tippe rcmp, um eine React-Komponente einzufügen. Mit Tab springst du zu den Stellen, die du ändern kannst. Beim Tippen wird der Name überall aktualisiert.",
+    "description": "Speichere wiederkehrenden Code als Snippet. Tippe rcmp, drücke Enter, und du erhältst eine ganze React-Komponente. Nenne sie einmal, und der Name wird überall aktualisiert.",
     "create": "1. Ein Snippet für das Projekt erstellen",
     "fileCaption": "Lege eine Snippet-Datei für das geöffnete Projekt an.",
     "project": "Öffne in Visual Studio Code ein bestehendes Projekt mit React und TypeScript. React, die Typdefinitionen und die JSX-Einstellungen kommen aus dem Projekt.",
@@ -118,7 +125,7 @@
     "expand": "Erstelle im Quellordner eine TSX-Datei, etwa `PriceCard.tsx`. Tippe `rcmp`, wähle **React TypeScript Component** und drücke `Enter`. Wenn keine Vorschläge erscheinen, drücke `Ctrl+Space`.",
     "example": "Gib zum Beispiel `PriceCard` ein, drücke `Tab`, gib `heading` ein, drücke erneut `Tab` und gib `article` ein. Prüfe, ob sich auch das schließende Tag geändert hat.",
     "finish": "Schließe einen Tag-Vorschlag mit `Escape`, damit du mit `Tab` unter die Überschrift gelangst. Gib dort `<p>Starter plan</p>` ein und speichere die Datei.",
-    "troubleshooting": "Falls `rcmp` fehlt, prüfe, ob der Sprachmodus `TypeScript React` aktiv ist und du das Projekt mit dem Snippet geöffnet hast.",
+    "troubleshooting": "Falls `rcmp` fehlt, prüfe, ob der Sprachmodus `TypeScript React` ist und du das Projekt mit dem Snippet geöffnet hast. Wenn Vorschläge es weiterhin auslassen, lösche das Präfix und führe **Insert Snippet** aus der Befehlspalette aus. Wähle **React TypeScript Component**.",
     "adapt": "Wähle für dein eigenes Snippet ein kurzes `prefix` und trage die häufig verwendeten Zeilen in `body` ein. Gib wiederkehrenden Werten dieselbe Nummer, damit du sie nur einmal eingeben musst.",
     "syntax": "Snippet-Syntax in VS Code",
     "compare": "Alternativen zu VS Code vergleichen",
@@ -141,14 +148,14 @@
   "combine": "PDFs zusammenführen und Seiten neu anordnen",
   "deletePage": {
     "title": "Eine Seite aus einer PDF-Datei löschen",
-    "description": "Entferne in PdfCraft eine Seite und speichere eine kürzere Kopie. Das Original bleibt unverändert.",
+    "description": "Lösche auf einem Mac eine Seite in der Vorschau oder kostenlos in PdfCraft und behalte das Original-PDF.",
     "download": "Übungs-PDF mit fünf Seiten",
     "step1": {
       "heading": "1. Nur die gewünschte Seite auswählen",
       "caption": "Budget ist Seite 4. Nur diese Miniatur sollte markiert sein.",
       "text1": "Klicke in PdfCraft auf **+ Open…** und wähle deine PDF-Datei aus.",
       "text2": "Klicke links auf **Organize pages**. Wähle die zu löschende Seite aus. Klicke auf weitere markierte Miniaturen, um deren Auswahl aufzuheben.",
-      "text3": "In der Übungsdatei sollte nur **Budget** ein Häkchen und einen blauen Rahmen haben. Unter **Pages selected** sollte 4 stehen."
+      "text3": "In der Übungsdatei sollte nur **Budget** ein Häkchen und einen blauen Rahmen haben. Die 4 unter **Pages selected** ist die Seitenzahl. Du löschst nur eine Seite."
     },
     "step2": {
       "heading": "2. Ausgewählte Seite löschen",
@@ -166,11 +173,13 @@
       "heading": "4. Beide Dateien erneut öffnen",
       "caption": "Die Kopie hat vier Seiten, das Original weiterhin fünf.",
       "text1": "Öffne die Kopie erneut und prüfe die Seiten vor und nach der gelöschten Seite. Im Beispiel folgt **Notes** auf **Route Map**. Öffne das Original und prüfe, ob die entfernte Seite dort noch vorhanden ist."
-    }
+    },
+    "preview": "Auf einem Mac kannst du eine Seite in der Vorschau löschen. Wähle **Ablage → Duplizieren**, damit du das Original behältst, dann **Darstellung → Miniaturen**. Wähle die Seite, drücke **Entf** und speichere die Kopie. Alle Notizen auf dieser Seite gehen mit ihr verloren.",
+    "previewLink": "PDF-Seiten in der Vorschau auf dem Mac hinzufügen, löschen oder verschieben"
   },
   "fillForm": {
     "title": "Ein PDF-Formular ausfüllen und die Antworten speichern",
-    "description": "Fülle ein interaktives PDF in PdfCraft aus und prüfe die gespeicherte Kopie in der Vorschau auf deinem Mac.",
+    "description": "Fülle auf einem Mac ein PDF-Formular in der Vorschau aus oder kostenlos in PdfCraft und prüfe dann, ob deine Antworten gespeichert wurden.",
     "download": "Leerer Antrag für eine Wandergenehmigung",
     "step1": {
       "heading": "1. Formular öffnen",
@@ -196,13 +205,15 @@
     "step5": {
       "heading": "5. Gespeicherte Antworten prüfen",
       "caption": "Prüfe in der Vorschau alle vier Antworten und drei Kästchen.",
-      "text1": "Öffne die Vorschau auf deinem Mac, drücke **Command+O** und wähle die Kopie aus. Klicke auf **Open**.",
+      "text1": "Öffne die gespeicherte Kopie erneut in deinem PDF-Reader. Öffne auf einem Mac die Vorschau, drücke **Command+O**, wähle die gespeicherte Kopie aus und klicke auf **Open**.",
       "text2": "Lies alle Antworten bis zum Ende und prüfe Datum und Häkchen. Ergänze fehlende Angaben vor dem Versenden in PdfCraft."
-    }
+    },
+    "preview": "Auf einem Mac kannst du ein Formular in der Vorschau ausfüllen. Wähle **Ablage → Duplizieren**, damit du eine leere Kopie behältst, dann klicke in ein Feld und tippe. Wenn du nicht tippen kannst, klicke auf **Werkzeugleiste zum Ausfüllen von Formularen einblenden** und füge ein Textfeld hinzu. Speichere die Kopie, wenn du fertig bist.",
+    "previewLink": "PDF-Formulare in der Vorschau auf dem Mac ausfüllen und unterschreiben"
   },
   "combinePdfs": {
     "title": "PDFs zusammenführen und die Seitenfolge ändern",
-    "description": "PdfCraft ist ein kostenloser, quelloffener PDF-Editor. Damit kannst du Dateien auf deinem Computer zusammenführen und gescannte Seiten neu anordnen, ohne sie hochzuladen.",
+    "description": "Führe auf einem Mac PDFs in der Vorschau zusammen oder kostenlos in PdfCraft auf jedem Computer. Korrigiere dann die Seitenreihenfolge, auch bei einem beidseitigen Scan.",
     "step1": {
       "heading": "1. Dateien zusammenführen",
       "caption": "Aus einem Deckblatt, einer Karte und Café-Tipps wird ein Stadtführer für unterwegs.",
@@ -233,10 +244,11 @@
     },
     "method": "So haben wir getestet",
     "testing": "In PdfCraft 0.23.2 auf dem Mac haben wir drei zweiseitige PDFs zusammengeführt, Seite 6 an die zweite Stelle verschoben und die Reihenfolge nach dem Öffnen geprüft. Beim beidseitigen Scan blieben mit **Save pages** und **Save as** alle drei Seitenpaare in der richtigen Reihenfolge.",
-    "preview": "Öffne auf dem Mac die erste PDF-Datei in der Vorschau. Wähle **File → Duplicate**, um das Original zu schützen, dann **View → Thumbnails**. Ziehe die übrigen PDFs aus dem Finder in die Seitenleiste, ordne die Seiten und speichere die Kopie. Öffne sie zur Kontrolle erneut.",
+    "preview": "Auf einem Mac kannst du PDFs in der Vorschau zusammenführen. Öffne die erste und wähle **Ablage → Duplizieren**, damit du das Original behältst, weil die Vorschau Änderungen automatisch speichert. Dann wähle **Darstellung → Miniaturen**, ziehe die übrigen PDFs aus dem Finder in die Seitenleiste und bringe die Seiten in die richtige Reihenfolge. Speichere die Kopie und öffne sie zur Kontrolle erneut.",
     "previewLink": "PDFs in der Vorschau auf dem Mac zusammenführen",
     "optional": "4. PdfCraft anpassen",
-    "prompt": "Wenn die Scans der Vorder- und Rückseiten unterschiedlich viele Seiten haben, möchte ich per Klick auf die Warnung jede Seite ohne Gegenstück in Originalgröße öffnen können."
+    "prompt": "Wenn die Scans der Vorder- und Rückseiten unterschiedlich viele Seiten haben, möchte ich per Klick auf die Warnung jede Seite ohne Gegenstück in Originalgröße öffnen können.",
+    "pdfcraft": "Unter Windows oder Linux oder mit einem beidseitigen Scan folge unten den Schritten in PdfCraft. Es ist ein kostenloser, quelloffener PDF-Editor, und deine Dateien bleiben auf deinem Computer."
   },
   "mermaidDrawing": {
     "title": "So bearbeitest du ein Mermaid-Flussdiagramm in Excalidraw",
@@ -269,7 +281,7 @@
   "webuiDocker": {
     "title": "Open WebUI in Docker ausführen",
     "description": "Starte Open WebUI auf deinem Mac mit docker run, verbinde ein Modell und speichere deine Chats in einem Docker-Volume.",
-    "lead": "Docker muss auf deinem Mac laufen. Der folgende Befehl lädt Open WebUI für dich herunter. Du kannst ihn im Terminal aus jedem Ordner ausführen. Du musst Open WebUI vorher weder installieren noch das Repository klonen.",
+    "lead": "Docker muss auf deinem Mac laufen. Der folgende Befehl lädt Open WebUI für dich herunter. Du kannst ihn im Terminal aus jedem Ordner ausführen, sobald Docker läuft. Du musst Open WebUI vorher weder installieren noch das Repository klonen.",
     "start": "1. Open WebUI starten",
     "startCaption": "Im Video verwenden wir Port 3001, weil Port 3000 belegt war.",
     "install": "Du nutzt Docker zum ersten Mal? @download, öffne das Image und ziehe Docker in den Ordner „Programme“. Öffne Docker und warte, bis die Engine läuft.",
@@ -333,7 +345,7 @@
     "testWhy": "Dateibezogene Befehle prüfen Änderungen schnell, ohne im Watch-Modus hängen zu bleiben.",
     "rootTarget": "CLAUDE.md im Stammverzeichnis",
     "rootRole": "Repo-weite Befehle, Einstiegspunkte und Fallstricke für jede Sitzung.",
-    "localRole": "Persönliche Sandbox-URLs, Testdaten oder Rechnereigenheiten, die Git ignoriert.",
+    "localRole": "Füge CLAUDE.local.md zu .gitignore hinzu, bevor du dort persönliche Sandbox-URLs, Testdaten oder Rechnereigenheiten speicherst.",
     "rulesRole": "Regeln für Ordner oder Glob-Muster mit paths: im Frontmatter (oder CLAUDE.md im Unterordner). Laden bei Bedarf.",
     "skillsRole": "Mehrstufige Abläufe und Anleitungen zum Nachschlagen. Laden bei Bedarf oder per /<name>.",
     "hooksTarget": "Hooks (.claude/settings.json) oder CI",
@@ -341,7 +353,7 @@
     "license": "@license-Lizenz",
     "lead": "Halte in einer kurzen @file Befehle, ungewöhnliche Konventionen und Fallstricke fest, die Claude aus dem Code nicht ableiten kann. Lass Ordnerübersichten, Linter-Regeln und Warnungen in Großbuchstaben für ältere Modelle weg.",
     "start": "Beginne mit projektspezifischen Anweisungen",
-    "template": "Kopiere die @file-Vorlage in dein Repo-Root und ersetze die Befehle und Pfade durch deine eigenen.",
+    "template": "Lieber von Hand beginnen? Kopiere die @file-Vorlage in dein Repo-Root und ersetze sie durch deine eigenen Befehle und Pfade. Wenn du bereits einen Entwurf hast, kopiere nur die Zeilen, die du brauchst.",
     "tests": "**Genaue Befehle:** schneller Test einer einzelnen Datei samt Warnung vor dem Watch-Modus.",
     "exemplar": "**Vorbild und Altbestand:** eine Datei als Muster und ein eingefrorener Ordner zum Überspringen, jeweils mit *Begründung*.",
     "hidden": "**Versteckte Fallen:** Regeln für Migrationen ohne Ausfallzeit und Voraussetzungen für lokale Mocks.",
@@ -361,7 +373,7 @@
     "share": "Eine AGENTS.md für mehrere Tools",
     "automatic": "Ab Claude Code v2.1.277 liest Claude @agents und @nested direkt, wenn weder im Arbeitsverzeichnis noch in übergeordneten Ordnern @file, @project oder @personal vorhanden ist.",
     "openCodeMods": "@opencode liest dieselbe @agents-Datei. Mit Agent-Native kannst du OpenCode mit deinem eigenen Agenten anpassen oder Community-Mods wie @reviewmod und @bookmarks ausprobieren.",
-    "warning": "Mit der Standardeinstellung @either verhindert @personal das Laden von @agents. Öffne @config und setze @setting auf @both, um beide zu laden, oder importiere @include in @file.",
+    "warning": "Das Hinzufügen von @personal unterdrückt mit der Standardeinstellung @either das Laden von @agents. Öffne @config und setze @setting auf @both, um beide zu laden. Du kannst @include auch aus @file importieren. Verwende diesen Import, wenn die Einstellung fehlt.",
     "verify": "**Laden prüfen:** Starte @claude im Projektstamm, gib @context ein und prüfe @files.",
     "missing": "**Datei fehlt:** Prüfe @pwd und die Schreibweise von @file oder @project. Mit @memorycommand siehst du die vollständigen Pfade.",
     "scoped": "**Begrenzter Geltungsbereich:** Dateien in Unterordnern und Regeln mit @paths erscheinen erst, wenn Claude eine passende Datei öffnet.",
@@ -381,7 +393,9 @@
   },
   "rawExport": {
     "title": "RAW-Fotos in JPEGs in Originalgröße umwandeln",
-    "description": "LightCraft ist ein kostenloses, quelloffenes Bildbearbeitungsprogramm. Du kannst mehrere RAW-Fotos auf einmal als JPEGs in Originalgröße exportieren.",
+    "photos": "Liegen deine RAW-Fotos schon in der Fotos-App auf deinem Mac? Mehr brauchst du nicht. Markiere sie und wähle **Ablage → Exportieren → 3 Fotos exportieren …**. Statt 3 steht dort deine Anzahl. Setze **Fotoart** auf **JPEG**. Siehst du **Größe** nicht, klicke auf den Pfeil neben „Fotoart“. Wähle dann **Originalgröße**. Nimm nicht **Unbearbeitetes Original exportieren**, sonst bekommst du wieder die RAW-Datei.",
+    "description": "Wandle RAW-Fotos auf einem Mac in der Fotos-App in JPEGs in voller Größe um, oder kostenlos in LightCraft auf jedem Computer. Prüfe dann, ob nichts verkleinert wurde.",
+    "lightcraft": "Wenn deine Fotos nicht in der Fotos-App liegen oder du Windows oder Linux verwendest, folge unten den Schritten in LightCraft. Es ist ein kostenloses, quelloffenes Bildbearbeitungsprogramm.",
     "step1": {
       "heading": "1. RAW-Dateien importieren",
       "caption": "Die drei RAW-Dateien erscheinen unter All Photos.",
@@ -391,22 +405,23 @@
     "step2": {
       "heading": "2. Fotos für den Export auswählen",
       "caption": "Bei drei ausgewählten Fotos steht auf der Schaltfläche Export 3 Photos.",
-      "text1": "Klicke unter **All Photos** auf das erste Vorschaubild. Halte am Mac **Command** gedrückt und klicke auf jedes weitere Foto. Klicke bei gedrückter **Command**-Taste erneut auf ein Foto, um es abzuwählen.",
+      "text1": "Klicke unter **All Photos** auf das erste Vorschaubild. Halte am Mac **Command** oder unter Windows oder Linux **Ctrl** (Strg) gedrückt und klicke auf jedes weitere Foto. Um ein Foto abzuwählen, klicke bei gedrückter Taste erneut darauf.",
       "text2": "Klicke oben rechts auf den Pfeil **Export**. Prüfe die Anzahl im Dialog. Stimmt sie nicht, brich ab und korrigiere die Auswahl."
     },
     "step3": {
       "heading": "3. Originalgröße beibehalten",
-      "caption": "Full size hebt die Grenze von 2048 Pixeln auf. Das Video zeigt die Einstellung an JPEG-Kopien der drei Fotos.",
+      "caption": "Full size hebt die Grenze von 2048 Pixeln auf.",
       "text1": "Wähle **JPEG** und aktiviere **Full size**. Die Einstellungen **Long Edge** und **2048px** verschwinden. Bleibt die Begrenzung aktiv, wird die lange Seite eines Fotos zum Beispiel von 6000 auf 2048 Pixel verkürzt."
     },
     "step4": {
       "heading": "4. ZIP-Datei speichern",
-      "caption": "Speichere LightCraft Export.zip. Die Wartezeit im Video ist gekürzt.",
-      "text1": "Klicke bei drei Fotos auf **Export 3 Photos**. Speichere **LightCraft Export.zip** unter einem noch freien Namen. Doppelklicke im Finder auf die Datei und zähle die JPEGs.",
-      "text2": "Wähle ein JPEG im Finder. Wähle **File → Get Info**, öffne **More Info** und vergleiche **Dimensions** mit dem Original. Bei einem unbeschnittenen Foto sollten die Pixelmaße übereinstimmen.",
+      "caption": "Speichere LightCraft Export.zip.",
+      "text1": "Klicke bei drei Fotos auf **Export 3 Photos**. Speichere **LightCraft Export.zip** unter einem noch freien Namen. Entpacke die Datei und zähle die JPEGs.",
+      "text2": "Wähle am Mac ein JPEG im Finder, wähle **File → Get Info** und öffne **More Info**. Klicke unter Windows mit der rechten Maustaste darauf, wähle **Properties** und öffne **Details**. Vergleiche **Dimensions** mit dem Original. Bei einem unbeschnittenen Foto sollten die Pixelmaße übereinstimmen.",
       "text3": "Hat die lange Seite nur 2048 Pixel, aktiviere **Full size** und exportiere erneut."
     },
-    "credit": "Wir haben LightCraft 0.23.0 auf dem Mac und CC0-Fotos von raw.pixls.us verwendet.",
+    "credit": "Wir haben LightCraft 0.23.0 auf dem Mac und CC0-Fotos von raw.pixls.us verwendet. Das Video zu Full size zeigt JPEG-Kopien der drei Fotos. Im Video zum Speichern ist ein Teil der Wartezeit herausgeschnitten.",
+    "method": "So haben wir getestet",
     "support": "Unterstützte Kameras in LightCraft",
     "compare": "Alternativen zu Lightroom vergleichen",
     "optional": "5. LightCraft anpassen",
@@ -444,8 +459,8 @@
   },
   "ghosttyThemes": {
     "title": "Welche Ghostty-Themes sind am beliebtesten?",
-    "description": "Sieh dir an, welche integrierten Ghostty-Themes am häufigsten genutzt werden, vergleiche helle und dunkle Varianten und kopiere die Konfigurationszeile für ein einzelnes Theme oder ein Paar, das automatisch mit dem Betriebssystem wechselt.",
-    "lead": "Catppuccin Mocha ist das am häufigsten genutzte integrierte Ghostty-Theme in öffentlichen Konfigurationen, vor Catppuccin Latte und Macchiato. Wähle per Klick oder mit den Pfeiltasten ein dunkles oder helles Theme, um die Farbpalette anzusehen und die Konfigurationszeile zu kopieren.",
+    "description": "Sieh dir an, welche integrierten Ghostty-Themes in den öffentlichen Konfigurationen, die wir ausgewertet haben, am häufigsten auftauchen, vergleichen dunkle und helle Varianten in der Vorschau und kopiere die Konfigurationszeile für ein Theme oder ein automatisches Paar aus dunklem und hellem Theme.",
+    "lead": "Catppuccin Mocha war der häufigste Name eines integrierten Themes in den öffentlichen Ghostty-Konfigurationen, die wir ausgewertet haben, gefolgt von Catppuccin Latte und Macchiato. Klicke auf ein dunkles oder helles Theme oder nutze die Pfeiltasten, um seine Palette in der Vorschau zu sehen und die Konfigurationszeile zu kopieren.",
     "apply": "So wendest du ein Ghostty-Theme an",
     "pair": "Ein einzelnes Theme oder ein dunkles und ein helles Theme festlegen",
     "set": "Füge eine @theme-Zeile hinzu oder ersetze die vorhandene Zeile. Damit Ghostty automatisch mit dem Betriebssystem zwischen dunklem und hellem Modus wechselt, trägst du die Namen für @dark und @light durch ein Komma getrennt in dieselbe Zeile ein. Ghostty übernimmt das Erscheinungsbild von macOS oder deinem Linux-Desktop, ohne dass du selbst umschalten musst.",
@@ -501,8 +516,8 @@
     "defineCaption": "Ein Arbeitsbereich kann mehrere Webhook-Endpunkte registrieren.",
     "connect": "2. Tabellen verknüpfen",
     "relationship": "Schreibe für jedes Paar zusammengehöriger Tabellen eine Beziehungszeile. Lege für jeden Zustellversuch eine eigene Tabellenzeile an und verknüpfe sie mit dem Endpunkt.",
-    "append": "Füge den Block unter der letzten Klammer in @code ein. Jeder Versuch erhält eine neue @id bei gleicher @eid. Ergänze @retry im letzten Klammerpaar und prüfe die neue Zeile.",
-    "download": "Vollständigen Mermaid-Quelltext herunterladen",
+    "append": "Füge den nächsten Block unter der letzten Klammer in @code ein. Wiederholungen für denselben Endpunkt teilen sich einen @eid, aber jeder Versuch bekommt seine eigene @id. Füge @retry in einer neuen Zeile innerhalb der letzten Klammern ein und suche in der Vorschau nach der neuen Zeile.",
+    "download": "Lade das Beispiel mit den drei Tabellen herunter, bevor du retry_number hinzufügst",
     "connectCaption": "Die dritte Tabelle erscheint automatisch unter dem Endpunkt.",
     "preview": "3. Diagramm in Markdown anzeigen",
     "fences": "In einem Markdown-Editor mit Mermaid-Unterstützung schreibst du @begin und @end jeweils in eine eigene Zeile vor und nach dem Diagramm. So erkennt die Vorschau den Diagrammcode.",
@@ -524,7 +539,7 @@
     "lead": "Mach dort weiter, wo du gestern aufgehört hast. Lege eine Vorlage für Entscheidungen, offene Fragen und den nächsten Versuch an. Ein Befehl öffnet die heutige Notiz.",
     "choose": "1. Notiz als Vorlage wählen",
     "question": "Behalte die Abschnitte deiner Tagesvorlage bei und ergänze unter @questions eine Frage wie „Was blockiert die Veröffentlichung?“",
-    "create": "Noch keine Vorlage? Erstelle eine Notiz für Entscheidungen, Fragen und Versuche oder speichere @md unter einem freien Namen im Vorlagenordner. Ist die Vorlage schon verknüpft, gehe zu Schritt 4.",
+    "create": "Noch keine Vorlage? Wenn du keinen Vorlagenordner hast, erstelle einen in deinem Vault. Erstelle in diesem Ordner eine Notiz für Entscheidungen, Fragen und Experimente oder speichere @md unter einem freien Namen. Ist deine Tagesvorlage schon verknüpft, gehe zu Schritt 4.",
     "yaml": "Setze den Datumsplatzhalter im Eigenschaftenblock des Quelltexts in doppelte Anführungszeichen. So bleibt das YAML vor dem Einsetzen des Datums gültig.",
     "folder": "2. Vorlagenordner wählen",
     "plugins": "Aktiviere unter @plugins die integrierten Erweiterungen @templates und @daily. Wähle unter @folder deinen bisherigen Ordner.",
@@ -560,7 +575,7 @@
     "source": "Öffne @editor. Ersetze den Beispieltext links unter @code durch deinen Code oder das Kaufbeispiel unten. Lass die Markdown-Backticks weg. Rechts siehst du die Vorschau.",
     "arrows": "Bei @arrow sendet Customer eine Nachricht an Store. Der Text nach dem Doppelpunkt beschriftet den Pfeil. Lies die vier Pfeile von oben nach unten. Gestrichelte Pfeile zeigen hier die Antworten.",
     "previewCaption": "Customer, Store und Payment haben je eine senkrechte Linie.",
-    "edit": "2. Diagramm bearbeiten und Vorschau beobachten",
+    "edit": "2. Bearbeite eine Nachricht oder zeige zwei Ergebnisse",
     "rename": "Ändere eine Nachricht und beobachte die Vorschau. Ersetze zum Beispiel @submit durch @place. Wenn du fertig bist, gehe zu Schritt 3.",
     "branch": "Ersetze für zwei mögliche Ausgänge die letzten beiden Antworten durch diesen Block. @alt leitet den ersten Fall ein, @else den zweiten. Ein Rahmen umfasst beide. Verschwindet die Grafik, prüfe das abschließende @endword.",
     "editCaption": "Bei erfolgreicher Zahlung schickt der Shop einen Beleg, sonst bittet er um eine andere Karte.",
@@ -568,7 +583,7 @@
     "save": "Öffne unten links @actions, klicke auf @svg, wähle einen Ordner und klicke auf @save. Bewahre den Text für spätere Änderungen separat auf.",
     "exportCaption": "Wähle unter Actions die Option SVG und speichere das Diagramm.",
     "verify": "Gespeichertes Diagramm prüfen",
-    "check": "Öffne die SVG im Browser. Fehlen Teile der Beschriftung, vergrößere das Fenster oder zoome heraus. Prüfe im Beispiel alle drei Beteiligten. Die Nachrichten 3–4 zeigen die Genehmigung, 5–6 die Ablehnung. Pro Kauf tritt nur ein Fall ein.",
+    "check": "Öffne die SVG im Browser. Werden Beschriftungen abgeschnitten, vergrößere das Fenster oder zoome heraus. Prüfe, ob alle drei Beteiligten sichtbar sind. Der ursprüngliche Ablauf hat vier Pfeile. Hast du beide Ergebnisse hinzugefügt, suche nach sechs. Nachrichten 3–4 zeigen die Genehmigung, 5–6 eine Ablehnung. Pro Kauf tritt nur ein Paar auf.",
     "verifyCaption": "Das gespeicherte Diagramm zeigt sechs Pfeile und beide möglichen Ergebnisse der Zahlung.",
     "download": "Vollständiges Beispiel herunterladen",
     "syntax": "Syntax für Mermaid-Sequenzdiagramme"
@@ -584,7 +599,7 @@
     "upload": "Wähle im leeren drawDB-Diagramm @importsql und dann @upload. Klicke in den Uploadbereich, wähle die Schemadatei (hier @example) und klicke auf @import. Zoome heraus und ziehe die Tabellen an den Kopfzeilen auseinander, bis die Linien sichtbar sind.",
     "loadCaption": "Das Beispiel zeigt drei Tabellen und zwei Beziehungen.",
     "trace": "2. Fremdschlüssel nachverfolgen",
-    "follow": "Klicke auf die Linie von @customerid zu @customer, um den Besteller zu finden. Folge dann @orderid zu @order. @single steht für eine Bestellung, @multiple für mehrere mögliche Positionen.",
+    "follow": "Klicke auf die Linie von @customerid zu @customer, um zu sehen, welche Spalten jede Bestellung mit einem Kunden verknüpfen. Folge dann @orderid zu @order. @single bedeutet eine Bestellung, und @multiple bedeutet, dass es viele Positionen haben kann.",
     "missing": "Fehlt eine Linie? Prüfe die @foreign-Klauseln in @orders und @items. Ein Spaltenname allein definiert keine Beziehung.",
     "traceCaption": "Die gewählte Linie wird blau.",
     "share": "3. Diagramm speichern und teilen",
@@ -644,5 +659,52 @@
     "plugin": "Dokumentation zu OpenCode-Plugins",
     "extension": "Dokumentation zu Pi-Erweiterungen",
     "mods": "Mit Mods anpassen"
-  }
+  },
+  "visio": {
+    "title": "Visio-Dateien ohne Visio öffnen",
+    "description": "Vergleichen Sie draw.io, LibreOffice Draw und Lucidchart. Welche Verbindungen bleiben beim Import erhalten und was sollten Sie vor dem Speichern prüfen?",
+    "link": "Visio-Import im Vergleich",
+    "lead": "Mit @editor öffnen Sie .vsdx- und .vsd-Dateien kostenlos.",
+    "view": "Wählen Sie im Menü unten @standard, um die Zeichnung ohne Installation anzusehen. Vergleichen Sie komplexe Pläne vor dem Bearbeiten mit dem Original. Beim Import können Linien verschwinden.",
+    "older": "Für ältere .vdx-Dateien eignet sich @office. Müssen Sie wieder eine Visio-Datei liefern, nutzen Sie Visio oder einen kostenpflichtigen Lucidchart-Tarif.",
+    "open": "Visio-Dateien in draw.io öffnen",
+    "drop": "Erstellen Sie ein leeres Diagramm und ziehen Sie die .vsdx- oder .vsd-Datei auf die Zeichenfläche.",
+    "compare": "Vergleichen Sie das Ergebnis mit dem Original. Ohne Visio hilft eine PDF-Kopie, fehlende Linien und überlappende Beschriftungen zu erkennen.",
+    "move": "Ziehen Sie ein Kästchen knapp innerhalb seines Randes. Prüfen Sie, dass die Linien folgen, das Kästchen in der richtigen Spur landet und benachbarte Symbole dort bleiben, wo sie hingehören. Wählen Sie „Rückgängig“, um das Kästchen zurückzusetzen.",
+    "save": "Speichern Sie zum Weiterbearbeiten eine .drawio-Kopie oder zum Teilen eine PDF-Datei.",
+    "clip": "Lassen Sie die Beispiel-.vsdx-Datei auf eine leere draw.io-Zeichenfläche fallen, um zu sehen, wie die Kästchen verbunden sind.",
+    "moveTitle": "Ein verbundenes Kästchen in draw.io verschieben",
+    "moveCaption": "Ziehen Sie das Kästchen „Review request“ in draw.io, um zu sehen, welche Linien mit ihm wandern.",
+    "download": ".vsdx-Beispiel herunterladen",
+    "same": "Werden die Linien weiterhin verbunden bleiben, wenn Sie ein Kästchen verschieben?",
+    "loss": "Eine Linie kann verbunden aussehen, bis Sie das Kästchen verschieben. Vergleichen Sie die roten Linien zwischen den beiden Gerätereihen in dieser elektrischen Zeichnung. In LibreOffice Draw blieben die Linien zurück, wenn sich das Kästchen bewegte. In draw.io verschwanden viele dieser Linien beim Import.",
+    "missing": "Unter der oberen Gerätereihe fehlen mehrere rote Verbindungen.",
+    "kept": "Im selben Ausschnitt führen rote Linien bis zu den unteren Geräten.",
+    "credit": "Derselbe Ausschnitt aus zwei Exporten einer Zeichnung von @author, @license.",
+    "apps": "Welche Apps können die Datei bearbeiten?",
+    "attached": "Verbindungen bleiben erhalten",
+    "export": "Speichert im Visio-Format",
+    "yes": "Ja",
+    "no": "Nein",
+    "most": "Die meisten in unseren .vsdx-Dateien",
+    "untested": "Nicht getestet",
+    "paid": "Kostenpflichtige Tarife",
+    "formats": "Lucidchart führt diese Formate auf",
+    "plans": "kostenpflichtigen Tarifen",
+    "note": "@formats, aber erfordert @plans zum Bearbeiten importierter Diagramme.",
+    "newDiagram": "Ein neues Diagramm erstellen?",
+    "sketchAlt": "Handgezeichneter Ablauf von der Skizze über den Prototyp bis zur Auslieferung",
+    "sketch": "Skizzieren Sie Abläufe gemeinsam im Team.",
+    "textAlt": "Text und daraus erzeugtes Flussdiagramm im Mermaid Live Editor",
+    "text": "Schreiben Sie jeden Schritt auf. Mermaid übernimmt die Anordnung.",
+    "review": "Unser Test von {{app}}",
+    "method": "So haben wir getestet",
+    "setup": "Am 28. Dezember 2026 zogen wir in Visio erstellte Dateien unter Linux in draw.io 33.0.9 und LibreOffice Draw 26.8.4 sowie im Browser in draw.io. Windows und das Öffnen per Doppelklick haben wir nicht getestet. Wir haben außerdem .vsdx- und .vsd-Importe in Excalidraw getestet. .vdx haben wir in Excalidraw nicht getestet. In den Beispielclips hat das Diagramm sechs Kästchen und drei Linien, die an „Review request“ angeschlossen sind.",
+    "counts": "In drei .vsdx-Dateien blieben in draw.io 140 von 153, 21 von 21 und 32 von 32 Linien an beiden Enden verbunden. In LibreOffice Draw blieb in keiner Datei eine Linie verbunden.",
+    "fourth": "In der vierten .vsdx-Datei, dem Plan eines Umspannwerks, verlor draw.io viele gerade Linien, sowohl beim Linux-Export als auch nach dem Import im Mac-Browser. Beide Bilder stammen aus den Linux-Exporten.",
+    "mac": "Separat testeten wir auf einem Mac draw.io 32.8.8, installiert über Agent-Native 0.2.2490.",
+    "result": "Wir verschoben in einer .vsdx-Datei ein Kästchen mit fünf Linien, speicherten eine .drawio-Kopie und öffneten sie erneut. Alle fünf Linien blieben beidseitig verbunden, doch das Kästchen lag in der nächsten Bahn und ein kleines Symbol darunter blieb zurück.",
+    "import": "Diagramm in draw.io importieren"
+  },
+  "pdfcraft": "Unter Windows oder Linux oder wenn du lieber eine quelloffene App verwenden möchtest, folge unten den Schritten in PdfCraft. Es ist kostenlos."
 }

@@ -41,7 +41,7 @@ export const vectorcraft: AppGuide = {
     intro:
       "**VectorCraft** opens Illustrator artwork, but saving it back can lose layers your client needs to edit.",
     good: [
-      "**No need to convert the artwork to SVG first.** In our .ai file, we could reposition a group of shapes without moving the rest of the drawing.",
+      "**No need to convert the artwork to SVG first.** VectorCraft opened our .ai file, and we could move one part without disturbing the rest.",
       "**You can trace a photo into editable shapes.** You can also keep two designs in one file and export each separately.",
       "**You can clear a busy drawing out of your way.** Switch off a layer to hide a whole scene, or a group to hide a single object.",
     ],
@@ -76,7 +76,7 @@ export const vectorcraft: AppGuide = {
     "pdf-x-files-for-printers":
       "VectorCraft supports PDF/X. Ask your printer which version to use.",
     "gradient-mesh":
-      "Both support gradient meshes. Keep the VectorCraft file if you want to keep the mesh. It retained the point colors and positions when we reopened it. The SVG used 113 colored polygons instead.",
+      "Both support gradient meshes. Keep the VectorCraft file if you want to keep the mesh. It retained the point colors and positions when we reopened it. The SVG turned it into lots of separate colored shapes.",
     "3d-shapes":
       "VectorCraft can shade 3D shapes, but its lighting and surface textures are limited.",
     "draw-from-a-written-description":

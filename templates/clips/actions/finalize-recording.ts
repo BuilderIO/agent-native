@@ -100,7 +100,10 @@ import {
   isMotionCaptureMetadataJson,
 } from "../shared/recording-capture.js";
 import { transcriptFailureMessage } from "../shared/transcript-failure.js";
-import { resolveTranscriptPresentation } from "../shared/transcript-status.js";
+import {
+  resolveTranscriptPresentation,
+  STALE_PENDING_TRANSCRIPT_REASON,
+} from "../shared/transcript-status.js";
 import { recordingCaptureMetadataSchema } from "./lib/capture-metadata-schema.js";
 import { resolveCloudTranscriptionAccess } from "./lib/cloud-transcription-access.js";
 import {
@@ -892,6 +895,7 @@ async function completeReadyRecordingBookkeeping(params: {
   videoSizeBytes: number;
   sourceSizeBytes?: number;
   durationMs: number;
+  hasAudio?: boolean;
   uploadAttemptId: string | null;
   uploadGenerationId: string | null;
   browserSessionId?: string;
@@ -950,9 +954,26 @@ async function completeReadyRecordingBookkeeping(params: {
   // dispatch that may not land. When the credential store can't be read the
   // job decides and retries. Existing rows keep their state so reconnecting
   // can retry them; a browser transcript still replaces a failed one.
-  const cloudAccess = await resolveCloudTranscriptionAccess();
+  const cloudAccess =
+    params.hasAudio === false
+      ? "unavailable"
+      : await resolveCloudTranscriptionAccess();
   if (!existingTranscript) {
-    if (cloudAccess === "unavailable") {
+    if (params.hasAudio === false) {
+      await db
+        .insert(schema.recordingTranscripts)
+        .values({
+          recordingId: params.id,
+          ownerEmail: params.ownerEmail,
+          status: "failed",
+          failureReason: transcriptFailureMessage("NO_AUDIO_SAVED"),
+          createdAt: now,
+          updatedAt: now,
+        })
+        .onConflictDoNothing({
+          target: schema.recordingTranscripts.recordingId,
+        });
+    } else if (cloudAccess === "unavailable") {
       await db
         .insert(schema.recordingTranscripts)
         .values({
@@ -984,6 +1005,7 @@ async function completeReadyRecordingBookkeeping(params: {
       shouldDispatchTranscript = Boolean(insertedTranscript);
     }
   } else if (
+    params.hasAudio !== false &&
     cloudAccess !== "unavailable" &&
     existingTranscript.source !== "imported" &&
     (existingTranscript.status === "failed" ||
@@ -1052,14 +1074,37 @@ async function completeReadyRecordingBookkeeping(params: {
   }
 
   if (shouldDispatchTranscript) {
+    // Await durable worker acceptance so serverless teardown cannot drop the
+    // transcript job while the row stays stuck in "pending" for 5 minutes.
     await dispatchPostFinalizeJob({
       recordingId: params.id,
       kind: "transcript",
-    }).catch((err: unknown) => {
+      requireAccepted: true,
+    }).catch(async (err: unknown) => {
       console.error("[finalize] transcript dispatch failed", {
         id: params.id,
         error: err instanceof Error ? err.message : String(err),
       });
+      try {
+        await db
+          .update(schema.recordingTranscripts)
+          .set({
+            status: "failed",
+            failureReason: STALE_PENDING_TRANSCRIPT_REASON,
+          })
+          .where(
+            and(
+              eq(schema.recordingTranscripts.recordingId, params.id),
+              eq(schema.recordingTranscripts.status, "pending"),
+              eq(schema.recordingTranscripts.updatedAt, now),
+            ),
+          );
+      } catch (markErr) {
+        console.warn("[finalize] failed to mark pending transcript failed", {
+          id: params.id,
+          error: markErr instanceof Error ? markErr.message : String(markErr),
+        });
+      }
     });
   }
 
@@ -1228,6 +1273,7 @@ async function markRecordingReady(params: {
         videoSizeBytes,
         sourceSizeBytes,
         durationMs: finalDurationMs,
+        hasAudio: finalHasAudio,
         seekableApplied,
       });
       await queueReadyRecordingThumbnail(id);
@@ -1283,6 +1329,7 @@ async function markRecordingReady(params: {
     videoSizeBytes,
     sourceSizeBytes,
     durationMs: finalDurationMs,
+    hasAudio: finalHasAudio,
     seekableApplied,
   });
 
@@ -1828,6 +1875,7 @@ export default defineAction({
           videoUrl: existing.videoUrl,
           videoSizeBytes: existing.videoSizeBytes ?? 0,
           durationMs: existing.durationMs ?? 0,
+          hasAudio: existing.hasAudio,
         });
         await reconcileMeetingOnRecordingReady({
           recordingId: id,

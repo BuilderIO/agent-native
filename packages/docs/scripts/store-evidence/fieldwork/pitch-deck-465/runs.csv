@@ -1,0 +1,91 @@
+app,task,round,ms
+Pitch,Open a 465-slide presentation,1,695.2822265625
+Pitch,Open a 465-slide presentation,2,680.013427734375
+Pitch,Open a 465-slide presentation,3,678.9755859375
+Pitch,Open a 465-slide presentation,4,695.797119140625
+Pitch,Open a 465-slide presentation,5,709.27685546875
+Pitch,Go to slide 387 of 465,1,208.660400390625
+Pitch,Go to slide 387 of 465,2,204.9951171875
+Pitch,Go to slide 387 of 465,3,208.80810546875
+Pitch,Go to slide 387 of 465,4,176.739990234375
+Pitch,Go to slide 387 of 465,5,182.66455078125
+Pitch,Change a slide title,1,139.300048828125
+Pitch,Change a slide title,2,125.099853515625
+Pitch,Change a slide title,3,133.400146484375
+Pitch,Change a slide title,4,136.400146484375
+Pitch,Change a slide title,5,134.099853515625
+Pitch,Replace 8 pictures in a 465-slide deck,1,29449.987060546875
+Pitch,Replace 8 pictures in a 465-slide deck,2,32984.6328125
+Pitch,Replace 8 pictures in a 465-slide deck,3,30310.9638671875
+Pitch,Replace 8 pictures in a 465-slide deck,4,27682.796875
+Pitch,Replace 8 pictures in a 465-slide deck,5,29562.9755859375
+Pitch,Start the slideshow from slide one,1,589.531982421875
+Pitch,Start the slideshow from slide one,2,386.73583984375
+Pitch,Start the slideshow from slide one,3,502.359619140625
+Pitch,Start the slideshow from slide one,4,420.619140625
+Pitch,Start the slideshow from slide one,5,610.912353515625
+Pitch,Export 465 slides as a PDF,1,203218.37866210938
+Pitch,Export 465 slides as a PDF,2,213144.05517578125
+Pitch,Export 465 slides as a PDF,3,202459.37158203125
+Pitch,Export 465 slides as a PDF,4,239818.24291992188
+Pitch,Export 465 slides as a PDF,5,210869.96875
+Open Slide,Open a 465-slide presentation,1,4056.342529296875
+Open Slide,Open a 465-slide presentation,2,4053.709716796875
+Open Slide,Open a 465-slide presentation,3,4044.239990234375
+Open Slide,Open a 465-slide presentation,4,4057.322509765625
+Open Slide,Open a 465-slide presentation,5,4057.59423828125
+Open Slide,Go to slide 387 of 465,1,1623.800048828125
+Open Slide,Go to slide 387 of 465,2,1621.300048828125
+Open Slide,Go to slide 387 of 465,3,1634.89990234375
+Open Slide,Go to slide 387 of 465,4,1634.5
+Open Slide,Go to slide 387 of 465,5,1637.2001953125
+Open Slide,Change a slide title,1,1253.71142578125
+Open Slide,Change a slide title,2,1252.115966796875
+Open Slide,Change a slide title,3,1253.64306640625
+Open Slide,Change a slide title,4,1277.86767578125
+Open Slide,Change a slide title,5,1206.928955078125
+Open Slide,Replace 8 pictures in a 465-slide deck,1,3307.37451171875
+Open Slide,Replace 8 pictures in a 465-slide deck,2,3203.33203125
+Open Slide,Replace 8 pictures in a 465-slide deck,3,3581.078125
+Open Slide,Replace 8 pictures in a 465-slide deck,4,3386.62109375
+Open Slide,Replace 8 pictures in a 465-slide deck,5,3288.599609375
+Open Slide,Start the slideshow from slide one,1,5566.08544921875
+Open Slide,Start the slideshow from slide one,2,5530.6982421875
+Open Slide,Start the slideshow from slide one,3,5545.965087890625
+Open Slide,Start the slideshow from slide one,4,5527.737060546875
+Open Slide,Start the slideshow from slide one,5,5477.814697265625
+Open Slide,Export 465 slides as a PDF,1,12492.4462890625
+Open Slide,Export 465 slides as a PDF,2,12453.282470703125
+Open Slide,Export 465 slides as a PDF,3,12548.402587890625
+Open Slide,Export 465 slides as a PDF,4,12602.9482421875
+Open Slide,Export 465 slides as a PDF,5,12510.65673828125
+DeckCraft,Open a 465-slide presentation,1,2090.400146484375
+DeckCraft,Open a 465-slide presentation,2,2084.0
+DeckCraft,Open a 465-slide presentation,3,2082.599853515625
+DeckCraft,Open a 465-slide presentation,4,2089.5
+DeckCraft,Open a 465-slide presentation,5,2083.0
+DeckCraft,Go to slide 387 of 465,1,97.5380859375
+DeckCraft,Go to slide 387 of 465,2,95.12841796875
+DeckCraft,Go to slide 387 of 465,3,96.159912109375
+DeckCraft,Go to slide 387 of 465,4,114.84521484375
+DeckCraft,Go to slide 387 of 465,5,97.12841796875
+DeckCraft,Change a slide title,1,151.599853515625
+DeckCraft,Change a slide title,2,136.300048828125
+DeckCraft,Change a slide title,3,150.699951171875
+DeckCraft,Change a slide title,4,141.099853515625
+DeckCraft,Change a slide title,5,149.199951171875
+DeckCraft,Replace 8 pictures in a 465-slide deck,1,3653.651123046875
+DeckCraft,Replace 8 pictures in a 465-slide deck,2,3711.790283203125
+DeckCraft,Replace 8 pictures in a 465-slide deck,3,3632.98388671875
+DeckCraft,Replace 8 pictures in a 465-slide deck,4,3838.934814453125
+DeckCraft,Replace 8 pictures in a 465-slide deck,5,3706.809814453125
+DeckCraft,Start the slideshow from slide one,1,2589.7158203125
+DeckCraft,Start the slideshow from slide one,2,2589.3193359375
+DeckCraft,Start the slideshow from slide one,3,2600.63525390625
+DeckCraft,Start the slideshow from slide one,4,2607.62109375
+DeckCraft,Start the slideshow from slide one,5,2589.521240234375
+DeckCraft,Export 465 slides as a PDF,1,99829.8125
+DeckCraft,Export 465 slides as a PDF,2,100071.98315429688
+DeckCraft,Export 465 slides as a PDF,3,100296.3857421875
+DeckCraft,Export 465 slides as a PDF,4,102287.62231445312
+DeckCraft,Export 465 slides as a PDF,5,101055.5859375

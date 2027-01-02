@@ -62,12 +62,12 @@ export const tldrawVsExcalidraw: VersusGuide = {
       },
       opening: clip(
         "tldraw-draw-branch",
-        "Drawing an Import data branch at factory default settings on tldraw.com and dragging Workspace upward while all three connected arrows stay bound.",
+        "Drawing an Import data branch on tldraw.com and dragging Workspace upward while all three connected arrows stay bound.",
         "Move a box and its arrows follow.",
       ),
       interfaceClip: clip(
         "tldraw-multiplayer",
-        "Two isolated browser sessions editing the same onboarding flow live in tldraw while a teammate moves Import data and adds a Skip if solo sticky note.",
+        "Two browser windows editing the same onboarding flow live in tldraw while a teammate moves Import data and adds a Skip if solo sticky note.",
         "Live editing in tldraw’s official sync demo (tldraw.com asks the host to sign in first).",
       ),
       text: {
@@ -124,12 +124,12 @@ export const tldrawVsExcalidraw: VersusGuide = {
       name: "Excalidraw",
       opening: clip(
         "excalidraw-draw-branch",
-        "Drawing an Import data branch at factory default settings on excalidraw.com and dragging Workspace upward while all three connected arrows stay bound.",
+        "Drawing an Import data branch on excalidraw.com and dragging Workspace upward while all three connected arrows stay bound.",
         "Same here: the arrows stay attached.",
       ),
       interfaceClip: clip(
         "excalidraw-multiplayer",
-        "Two isolated browser sessions editing the same onboarding flow live on excalidraw.com with no account while a teammate moves Import data and adds a Skip if solo sticky note.",
+        "Two browser windows editing the same onboarding flow live on excalidraw.com with no account while a teammate moves Import data and adds a Skip if solo sticky note.",
         "Two browser sessions editing live on excalidraw.com with no sign-in.",
       ),
       text: {
@@ -202,7 +202,7 @@ export const tldrawVsExcalidraw: VersusGuide = {
         id: "no-account-room",
         name: "Start a live web room without an account",
         values: ["partial", "verified"],
-        note: "Excalidraw starts a shareable live session with no login. tldraw.com asks the host to sign in first; tldraw’s desktop app supports account-free local network sharing.",
+        note: "Excalidraw starts a shareable live session with no login. tldraw.com asks the host to sign in first, while tldraw’s desktop app supports account-free local network sharing.",
         sources: [
           "https://github.com/tldraw/tldraw-office/releases/tag/v1.13.0",
           excalidrawRepo + "/blob/master/excalidraw-app/collab/Collab.tsx",
@@ -222,7 +222,7 @@ export const tldrawVsExcalidraw: VersusGuide = {
         id: "pages",
         name: "Multiple pages in one board",
         values: ["verified", "missing"],
-        note: "tldraw supports multiple pages inside one file. Free Excalidraw uses frames on one canvas (the Present frames mod steps through them); Excalidraw Plus adds unlimited scenes and cloud folders.",
+        note: "tldraw supports multiple pages inside one file. Free Excalidraw uses frames on one canvas (the Present frames mod steps through them). Excalidraw Plus adds unlimited scenes and cloud folders.",
         sources: [
           tldrawDocs + "sdk-features/pages",
           "https://github.com/excalidraw/excalidraw/issues/6460",
@@ -242,7 +242,7 @@ export const tldrawVsExcalidraw: VersusGuide = {
         id: "comments-boards",
         name: "Free saved boards, comments and read-only links",
         values: ["verified", "partial"],
-        note: "Included with a free tldraw account. Free Excalidraw keeps one scene in browser storage; Excalidraw Plus ($6/user/mo billed annually) adds unlimited cloud scenes, comments and read-only links.",
+        note: "Included with a free tldraw account. Free Excalidraw keeps one scene in browser storage, while Excalidraw Plus ($6/user/mo billed annually) adds unlimited cloud scenes, comments and read-only links.",
         sources: [tldrawDocs + "blog/whats-new-2025", excalidrawPricing],
       },
       {
@@ -275,7 +275,7 @@ export const tldrawVsExcalidraw: VersusGuide = {
     ],
   },
   prices:
-    "Both web apps are free. tldraw stays free with an account, while embedding its SDK in a product needs a commercial license. Excalidraw is MIT licensed for self-hosting or embedding; Excalidraw Plus ($6/user/mo billed annually, 14-day trial) adds cloud scenes, comments, read-only links and PDF/PPTX export.",
+    "Both web apps are free. tldraw stays free with an account, while embedding its SDK in a product needs a commercial license. Excalidraw is MIT licensed for self-hosting or embedding. Excalidraw Plus ($6/user/mo billed annually, 14-day trial) adds cloud scenes, comments, read-only links and PDF/PPTX export.",
   method: [
     [
       "Live web checks. On December 29, 2026 we verified factory defaults, connected-branch dragging, styling and two-session collaboration across tldraw and Excalidraw in clean Chromium 156 contexts at 1280×800 on the same four-step SaaS onboarding flow.",

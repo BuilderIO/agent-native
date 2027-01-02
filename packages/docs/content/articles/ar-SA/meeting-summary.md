@@ -100,12 +100,12 @@ faqs:
 
 يُنجز بند العمل عندما يتولاه شخص واحد باسمه ويعرف موعده. **اكتب كل بند في صورة مهمة واسم وتاريخ**: «تأكيد موعد 20 مايو مع مورّد المدفوعات (Marcus، الجمعة)». ولا تجعل المسؤول أبدًا «نحن» أو «الفريق».
 
-إذا لم تذكر الملاحظات من تولى مهمة، فاسأل قبل أن ترسل. وإذا لم يُذكر تاريخ، فاكتب «قبل الاجتماع القادم» بدلًا من تركه فارغًا. واجعل لكل سؤال مفتوح مسؤولًا أيضًا: الحاضر الذي سيأتي بالإجابة. وأصبحت قائمة Fernhill هكذا:
+إذا لم تذكر الملاحظات من تولى مهمة، فاسأل قبل أن ترسل. وإذا لم يتفق أحد على موعد، فاكتب «الموعد بانتظار التأكيد» واسأل المسؤول عن المهمة. واجعل لكل سؤال مفتوح مسؤولًا أيضًا: الحاضر الذي سيأتي بالإجابة. وأصبحت قائمة Fernhill هكذا:
 
 - تأكيد موعد 20 مايو مع مورّد المدفوعات (Marcus، الجمعة)
 - إرسال ملفات صور الصفحة الرئيسية النهائية إلى Marcus (Dana، الأربعاء)
 - من يكتب رسالة الإطلاق؟ (Theo يسأل Lena، التي فاتها الاجتماع، بحلول الجمعة)
-- هل تُحوَّل روابط المدونة القديمة إلى الموقع الجديد؟ (Marcus يتحقق قبل الاجتماع القادم)
+- هل تُحوَّل روابط المدونة القديمة إلى الموقع الجديد؟ (Marcus، الموعد بانتظار التأكيد)
 
 ### 4. اكتب نظرة عامة من جملتين
 
@@ -163,8 +163,8 @@ Action items
 
 Open questions
 - Who writes the launch email? Theo asks Lena by Friday.
-- Do old blog links redirect to the new site? Marcus checks
-  by next sync.
+- Do old blog links redirect to the new site? Marcus, date to
+  confirm.
 
 Next sync: Tuesday, May 9
 ```
@@ -178,7 +178,7 @@ testing the new checkout.
 - @Marcus: confirm May 20 with the payments vendor, Fri
 - @Dana: send final photo files to Marcus, Wed
 - Open: launch email owner (@Theo asks Lena, Fri), old blog
-  links (@Marcus, next sync)
+  links (@Marcus, date to confirm)
 ```
 
 ## كيف تكتب ملخص اجتماع باستخدام Agent-Native Clips

@@ -126,7 +126,7 @@ describe("store-grade-preview i18n", () => {
         "GenOffice Sheets",
       );
       // oracle-change: GenOffice Sheets and Excel were retimed on December 30.
-      for (const time of ["1.35 s", "3.80 s", "2.65 s", "2.69 s"]) {
+      for (const time of ["1.28 s", "3.49 s", "2.14 s", "2.62 s"]) {
         // oracle-change: Times follow the reader’s number format.
         expect(html).toContain(
           locale === "de-DE" ? time.replace(".", ",") : time,
@@ -206,12 +206,12 @@ describe("store-grade-preview i18n", () => {
   // oracle-change: Development panels say what the chart shows, without its dates and totals.
   it("says what each Development grade counted, in the reader’s language", async () => {
     const english = await renderGuidePreviews("ableton-live", "en-US");
-    expect(english.html).toContain("Changes landed in ");
+    expect(english.html).toMatch(/The code (changes|has changed)/);
     expect(english.html).toContain("Counted changes per week<");
     for (const locale of NON_ENGLISH_LOCALES) {
       const { html } = await renderGuidePreviews("ableton-live", locale);
       const english =
-        /Changes landed|Counted changes|Tallest bar|Improvements (came|announced)/;
+        /The code|Counted changes|Tallest bar|Improvements (came|announced)/;
       expect({
         locale,
         named: html.includes("openDAW"),

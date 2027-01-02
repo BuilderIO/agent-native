@@ -21,8 +21,12 @@ import type { VersusGuide } from "./guides/versus/types";
 
 // A finding can start with "we found" or "in our tests". Look for the
 // procedure and lab details, not the author's point of view.
-// Replaying three actions or undoing the last one doesn't say what survived.
+// A useful ending can still follow a redundant replay of the test.
 const actionLog = [
+  /\bwe opened [^,]{1,55}, (?:then )?(?:moved|edited|changed|added)\b.{0,65}\band (?:found|saved|exported)\b/i,
+  /\bwe (?:changed|replaced) (?:one|a|the) (?:word|letter|character) (?:on|in) (?:a|the|our)\b/i,
+  /\b(?:sat|shifted|moved|drifted) (?:by )?\d+(?:\.\d+)?\s*(?:px|pixels?) (?:farther |further )?(?:left|right|up|down)\b/i,
+  /\bof (?:those|these), \d+ (?:looked right|worked|passed)\b/i,
   /\bwe (?:opened|created|added|copied|moved|edited|selected|changed|saved|imported)\b.{0,90}, (?:then )?(?:moved|added|edited|changed|copied|renamed|selected|saved|closed|deleted)\b.{0,60}\band (?:then )?(?:undid|deleted|moved|closed|reopened|saved|exported|renamed|removed) (?:it|them|(?:the|our|that) [\w-]+)(?: again)?[.!]?$/i,
   /\bwe (?:could )?(?:move|moved|change|changed|edit|edited)\b.{0,70}\band (?:then )?(?:undid|reversed) (?:the|that|our) (?:move|change|edit)[.!]?$/i,
   /\bwe could move (?:a|one|the) [\w-]+ in (?:an?|one|the) [\w -]+ opened in [\w -]+[.!]?$/i,
@@ -82,6 +86,11 @@ function findings(markdown: string) {
 
 it("keeps findings in the guide and lab detail in the method", () => {
   for (const text of [
+    "We opened the file, moved the logo and found the text was still editable.",
+    "We opened the file, moved the logo and saved it without losing the layers.",
+    "We changed one word on a poster in PhotoCraft for Mac.",
+    "The name sat 3.5 pixels farther left.",
+    "Of those, 16 looked right.",
     "We clicked Undo twice.",
     "We opened one directly, moved a hut and undid the move.",
     "We opened the original .ai file, moved one hut and undid the move.",
@@ -107,9 +116,9 @@ it("keeps findings in the guide and lab detail in the method", () => {
     "- Open file · Preview · 12.4 ms",
     "We ran into trouble with tables.",
     "We could move a group of shapes without moving the rest of the drawing.",
-    "We opened the file, moved the logo and found the text was still editable.",
+    "Your designer can still edit the headline after you send the file.",
     "We opened the file and all the layers were missing.",
-    "We opened the file, moved the logo and saved it without losing the layers.",
+    "Move the logo 4 pixels left to align it with the text.",
     "Undo restored the text but left the formatting broken.",
     "She said “We clicked twice. We timed it.”",
     "## Development\nUpdates in 7 of 12 months.",

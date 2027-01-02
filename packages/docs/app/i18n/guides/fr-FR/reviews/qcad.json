@@ -29,8 +29,8 @@
       "t": "TR lance une sélection rectangulaire au lieu de raccourcir une ligne. Utilisez l’outil Trim pour couper, C2 pour tracer un cercle et LP pour tracer une ligne parallèle."
     },
     "rev:qcad:snag": {
-      "h": "7c309b879015",
-      "t": "Avec le curseur dans la zone de commande, Ctrl+Z n'a pas annulé notre dernière modification de dessin."
+      "h": "fd7ee44e4def",
+      "t": "Cliquez dans le dessin avant d’appuyer sur Ctrl+Z. Dans la zone de commande, le raccourci risque de ne pas annuler la modification."
     },
     "rev:qcad:comparison": {
       "h": "5697d03daef4",
@@ -73,12 +73,12 @@
       "t": "**L'importation DWG disparaît lorsque l'essai Professional se termine.** Elle n'est pas incluse dans Community."
     },
     "rev:qcad:v.bad[1]": {
-      "h": "fe69bfa7dc07",
-      "t": "**Les valeurs des symboles peuvent perdre leur connexion au bloc.** Les cinq valeurs ont survécu dans notre DXF, mais aucune n'est restée liée."
+      "h": "8368a1b62418",
+      "t": "**Les valeurs des symboles peuvent perdre leur connexion au bloc.**"
     },
     "rev:qcad:v.bad[2]": {
-      "h": "8c0c57ef8f7d",
-      "t": "**Les deux feuilles ont perdu leurs images de plan** lorsque nous avons enregistré et rouvert notre DXF."
+      "h": "0468a3dea9fa",
+      "t": "**Les images des feuilles peuvent disparaître** à l’enregistrement du DXF."
     },
     "rev:qcad:win.alt": {
       "h": "f0f7287d8f08",
@@ -157,8 +157,8 @@
       "t": "Puis-je renvoyer un dessin modifié dans AutoCAD ?"
     },
     "rev:qcad:compat.body": {
-      "h": "332c0a55066b",
-      "t": "**Le dessin peut survivre tandis que les mises en page des feuilles changent.** Les deux feuilles de notre DXF enregistré ont perdu leurs images de plan."
+      "h": "e8f0c7f2c6a0",
+      "t": "**Le dessin peut survivre tandis que les mises en page des feuilles changent.** Les images du plan ont disparu de deux feuilles."
     },
     "rev:qcad:compat.evidence": {
       "h": "b45e4afd314f",
@@ -201,8 +201,8 @@
       "t": "0 copie identique sur 20"
     },
     "rev:qcad:compat.table.row[2].c[1]": {
-      "h": "e1cee30c9d05",
-      "t": "**AutoCAD n'a pas pu ouvrir une copie.** Les 12 dessins qui semblaient corrects dans les deux applications ont gagné un onglet de page vide et des types de ligne inutilisés."
+      "h": "d3c7035dfdd5",
+      "t": "**AutoCAD n'a pas pu ouvrir une copie.** Même les dessins d’apparence correcte ont gagné un onglet vide et des types de ligne inutilisés."
     },
     "rev:qcad:story:keyboard-drafting.heading": {
       "h": "ed2a327819aa",
@@ -261,8 +261,8 @@
       "t": "Peut-on se fier à un PDF pour un dessin à l’échelle ?"
     },
     "rev:qcad:story:scaled-sheets.body": {
-      "h": "acb766c25e15",
-      "t": "**Notre PDF A3 d’une seule feuille était à moins de 0,1 mm de la taille attendue.** À 1:50, une portée de 13,6 m mesurait 272,1 mm dans le fichier au lieu de 272 mm. Nous ne l’avons pas imprimé sur papier. À échelle fixe, un plan plus grand peut dépasser les marges imprimables."
+      "h": "0243069ec83e",
+      "t": "**Vérifiez les marges à l’échelle choisie.** Un grand plan peut déborder de la page. L’échelle était juste dans notre PDF. Mesurez de nouveau sur papier."
     },
     "rev:qcad:story:scaled-sheets.img[0].alt": {
       "h": "7650d8ca33c2",
@@ -313,8 +313,8 @@
       "t": "Les cotes suivront-elles une pièce étirée ?"
     },
     "rev:qcad:qa[2][1]": {
-      "h": "ad86c83d7dcc",
-      "t": "**Incluez le point de référence de la cote lorsque vous étirez la pièce.** Les deux rectangles sont passés de 100 à 120 mm de large. Dans le DXF enregistré, la cote couvrait encore 100 mm là où nous avions omis son point de référence droit. Là où nous l’avons inclus, la cote couvrait 120 mm."
+      "h": "a2d28adb5570",
+      "t": "**Incluez le point de référence de la cote lorsque vous étirez la pièce.** Sinon la cote enregistrée peut encore couvrir 100 mm alors que la pièce en fait 120."
     },
     "rev:qcad:qa[2][2]": {
       "h": "2deb46f0973a",
@@ -514,7 +514,7 @@
     },
     "orig:autocad:perf.short[e282ff9a505c]": {
       "h": "ed12b0a84a6e",
-      "t": "Ouvrir un dessin de 300,000 objets"
+      "t": "Ouvrir un dessin de 300 000 objets"
     },
     "orig:autocad:st:librecad-stretch-dimensions.heading": {
       "h": "40b12433c04e",

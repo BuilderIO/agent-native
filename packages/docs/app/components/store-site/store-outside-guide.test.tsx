@@ -398,14 +398,19 @@ it("shows no releases or grades for an app we don’t grade, even when we have i
   expect(compatibility("Lapce defines this format.")).toBe("Not graded");
 });
 
-// oracle-change: The signed-in Wispr Flow session adds a fourth measured result.
-it("shows Wispr Flow alongside the three earlier dictation results", async () => {
+// oracle-change: Only the three local apps ran in the same session.
+// oracle-change: The grades are no longer marked as under review.
+it("keeps the local dictation grades and excludes the later Wispr Flow result", async () => {
   const { html } = await comparisonPage("wispr-flow", "en-us");
   expect(html).toContain("Time from stopping dictation to seeing the text");
   expect(html).toContain("overlooking theoking the water");
   expect(html).toContain("46.6");
   expect(html).toContain("24.6");
-  expect(html).toContain("57.3");
+  expect(html).not.toContain("57.3");
+  expect(html).toContain("Wispr Flow’s times come from a separate session");
+  // oracle-change: The second check could not be made, so the dictation grades carry no note.
+  expect(html).not.toContain("second check of the Handy");
+  expect(html).not.toContain("We’re retiming this test");
   expect(html).not.toContain("couldn’t sign in to Wispr Flow");
   expect(html).toContain("openwhispr.com/use-cases/iphone");
   // oracle-change: Exclude the competitor’s single-speaker benchmark from our timing evidence.
@@ -418,10 +423,11 @@ it("shows Wispr Flow alongside the three earlier dictation results", async () =>
 
 it("reports bakery task completions separately from the Linux spreadsheet test", async () => {
   const { html } = await comparisonPage("openai-skydive");
+  // oracle-change: The counts moved from the verdict into How we tested.
   expect(html).toContain(
-    "Freefall finished 8 of 9, Opensky 6, LocalDive 3 and DeskDive 0",
+    "Skydive finished 9 of 9, Freefall 8, Opensky 6, LocalDive 3 and DeskDive 0",
   );
-  expect(html).toContain("Skydive finished all nine attempts");
+  expect(html).toContain("None of the four got the edit right");
   expect(html).toContain("skydive-bakery/README.md");
   expect(html).not.toContain("We haven’t run Skydive");
 });

@@ -41,8 +41,8 @@
       "t": "**Quédese con AutoCAD si gestiona planos entre varios dibujos.** CADCraft admite vistas a escala en planos individuales, pero carece de Sheet Set Manager y eTransmit de AutoCAD para recopilar archivos vinculados.\n\nLa versión que instalas aquí no puede abrir archivos DWG ni adjuntar dibujos vinculados. La aplicación de escritorio propia de CADCraft admite ambas cosas, pero guardar un DWG puede perder objetos."
     },
     "rev:cadcraft:takeaway": {
-      "h": "4ffe39f6dc97",
-      "t": "**Considera CADCraft para planos 2D personales que no necesitan volver a AutoCAD.** Puedes editar un DXF y enviar un PDF para imprimir.\n\nLa versión temprana que instala Agent-Native no puede abrir DWG ni adjuntar dibujos vinculados. No hay autoguardado, así que cerrar una pestaña puede perder ediciones sin guardar.\n\n**Conserva AutoCAD para DWG de clientes, modelado 3D o conjuntos de láminas con varios dibujos.** CADCraft tiene carencias en la compatibilidad con Visual LISP y no puede importar los estilos de ploteo binarios de AutoCAD."
+      "h": "7b40f5eb02ee",
+      "t": "**Considera CADCraft para planos 2D personales que no necesitan volver a AutoCAD.** Puedes editar un DXF y enviar un PDF para imprimir.\n\nLa versión temprana que instala Agent-Native no puede abrir DWG ni adjuntar dibujos vinculados. Recupera las ediciones sin guardar tras cerrar una pestaña o un cierre inesperado, pero no guarda tu DXF por ti.\n\n**Conserva AutoCAD para DWG de clientes, modelado 3D o conjuntos de láminas con varios dibujos.** CADCraft tiene carencias en la compatibilidad con Visual LISP y no puede importar los estilos de ploteo binarios de AutoCAD."
     },
     "rev:cadcraft:feedback": {
       "h": "67f1acdfe41d",
@@ -57,8 +57,8 @@
       "t": "Un plano puede verse bien en **CADCraft** y aun así cambiar cuando tu cliente lo abre en AutoCAD."
     },
     "rev:cadcraft:v.good[0]": {
-      "h": "bb5f7f012c3a",
-      "t": "**Mantén libres los recortes al aplicar un sombreado a un panel.** El patrón de nuestro panel se imprimió en negro y siguió siendo editable en el DXF guardado."
+      "h": "66dc919017cb",
+      "t": "**Mantén libres los recortes al aplicar un sombreado a un panel.** El sombreado puede imprimirse en negro y seguir siendo editable en el DXF."
     },
     "rev:cadcraft:v.good[1]": {
       "h": "6ba203f1a828",
@@ -169,12 +169,12 @@
       "t": "Lo que aportas"
     },
     "rev:cadcraft:compat.table.takeaway": {
-      "h": "f75de0432d4c",
-      "t": "**Incluso un DXF puede volver cambiado.** Dos líneas bajo las notas de taladrado volvieron cortas en un dibujo."
+      "h": "f52a201f6fc1",
+      "t": "**Revisa las líneas en AutoCAD.** En un dibujo, dos líneas bajo las notas de taladrado quedaron más cortas."
     },
     "rev:cadcraft:compat.table.caption": {
-      "h": "d4dfcd7e0820",
-      "t": "Comprobamos 18 archivos DXF y dos DWG en la aplicación disponible aquí. Para la descarga independiente, usamos la documentación de escritorio."
+      "h": "2f73c3c0cb79",
+      "t": "Los resultados corresponden a la versión web que instalas aquí. Las funciones de escritorio se basan en la documentación de CADCraft."
     },
     "rev:cadcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -197,8 +197,8 @@
       "t": "0 de 20 superaron la prueba"
     },
     "rev:cadcraft:compat.table.row[1].c[1]": {
-      "h": "40cf319e53b2",
-      "t": "**AutoCAD no pudo abrir una copia guardada.** CADCraft recortó dos líneas bajo las notas de taladrado en un dibujo y añadió una capa vacía a 17 de 18 copias."
+      "h": "6449f94722c2",
+      "t": "**AutoCAD no pudo abrir una copia guardada.** En la mayoría de las copias apareció una capa vacía."
     },
     "rev:cadcraft:compat.table.row[2].c[0]": {
       "h": "ecaf4b6fcb42",
@@ -261,8 +261,8 @@
       "t": "¿CADCraft guarda mi trabajo automáticamente?"
     },
     "rev:cadcraft:qa[0][1]": {
-      "h": "e114ced4c406",
-      "t": "**Guarde un DXF antes de cerrar la pestaña.** Solo la aplicación de escritorio independiente ofrece guardado automático de archivos DXF."
+      "h": "9dac4bf41878",
+      "t": "**Guarde su DXF usted mismo.** Las ediciones sin guardar vuelven cuando abre CADCraft de nuevo, pero solo la aplicación de escritorio independiente guarda archivos DXF automáticamente."
     },
     "rev:cadcraft:qa[0][2]": {
       "h": "656818c11195",
@@ -393,8 +393,8 @@
       "t": "No puedes previsualizar la posición final de las tabulaciones, sangrías ni columnas mientras escribes."
     },
     "rev:cadcraft:note:linked-tables": {
-      "h": "2fc91d6b4f6e",
-      "t": "En CADCraft, selecciona el borde de la tabla y elige Insert → Data Link. Al elegir un CSV, nuestra tabla se rellenó con nombres y ciudades. No comprobamos si los cambios posteriores en el archivo se trasladaban. No puedes vincular un rango de celdas de Excel ni guardar los cambios en el archivo."
+      "h": "a4b2dc50c19d",
+      "t": "En CADCraft, selecciona el borde de la tabla y elige Insert → Data Link. Elige un CSV para llenar la tabla. No comprobamos si los cambios posteriores en el archivo se trasladaban. No puedes vincular un rango de celdas de Excel ni guardar los cambios en el archivo."
     },
     "rev:cadcraft:note:plot-styles": {
       "h": "df859cc949b7",
@@ -405,24 +405,24 @@
       "t": "Las copias a lo largo de una trayectoria no la siguen si la cambias más tarde."
     },
     "rev:cadcraft:note:reusable-blocks": {
-      "h": "78a13de0d166",
+      "h": "52e1d37bd37a",
       "t": "Al editar un bloque se actualizan todas las copias. Puedes modificar un bloque dinámico existente, pero solo AutoCAD permite crear uno."
     },
     "rev:cadcraft:note:object-snaps": {
-      "h": "660e2f71a2c7",
-      "t": "Ambos incluyen referencias a extremos, puntos medios, centros e intersecciones; solo AutoCAD añade referencias 3D."
+      "h": "373a498cf572",
+      "t": "Ambos incluyen referencias a extremos, puntos medios, centros e intersecciones. Solo AutoCAD añade referencias 3D."
     },
     "rev:cadcraft:note:sheet-set-manager": {
       "h": "8ca080804364",
       "t": "Admite hojas individuales, pero no incluye el Administrador de conjuntos de planos de AutoCAD para conjuntos de varios dibujos."
     },
     "rev:cadcraft:note:trace-overlays": {
-      "h": "b1b666fb3cbf",
-      "t": "No tiene una función equivalente a Trace de AutoCAD; las anotaciones en una capa aparte siguen modificando el dibujo."
+      "h": "eb8b66a6f7c3",
+      "t": "No tiene una función equivalente a Trace de AutoCAD. Las anotaciones en una capa aparte siguen modificando el dibujo."
     },
     "rev:cadcraft:note:drawing-packages": {
-      "h": "f7cad574afe7",
-      "t": "No tiene una función equivalente a eTransmit; tendrás que recopilar los archivos vinculados antes de enviar un dibujo."
+      "h": "f9077c5bc0b6",
+      "t": "No tiene una función equivalente a eTransmit. Tendrás que recopilar los archivos vinculados antes de enviar un dibujo."
     },
     "rev:cadcraft:note:3d-modeling": {
       "h": "b22a963f0bf2",
@@ -494,7 +494,7 @@
     },
     "orig:autocad:perf.short[e282ff9a505c]": {
       "h": "ed12b0a84a6e",
-      "t": "Abrir un dibujo con 300,000 objetos"
+      "t": "Abrir un dibujo con 300.000 objetos"
     },
     "orig:autocad:st:librecad-stretch-dimensions.heading": {
       "h": "40b12433c04e",

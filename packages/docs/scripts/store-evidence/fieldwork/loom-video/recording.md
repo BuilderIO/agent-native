@@ -1,5 +1,27 @@
 # Browser recording on December 27, 2026
 
+## Both services online, December 31, 2026
+
+These results replace the December 30 run below. Clips is our own app. This is a retest after fixing problems our tests found in it. Both online services ran in signed-in Chrome 159 on one M4 Mac with 16 GB of memory and macOS 27.3, in a 1500 × 960 window. Upload measured 749 to 826 Mbps and download 706 to 784 Mbps across rounds. Loom was on a free trial, and we used only free-plan features. Clips ran on clips.agent-native.com, build 7acab0a08f2 (client manifest-6c4234d9.js), the same at the start and end of every round.
+
+The rule was written and frozen before the counted rounds. We ran five rounds, Loom first in rounds 1, 3 and 5. We recorded the same animated report for about 11 seconds without audio or camera. Loom’s recording was restricted before each take. Clips’ kept its public default for Stop. Both were restricted for reopening.
+
+Start ran from the release of Share to active recording, countdown included. Stop and Reopen ended when the saved recording was playing and everything on screen had finished, including Loom’s automatic AI edit passes and Clips’ transcription. Two readers on different AI models, shown frames with no times or file names, agreed on all 30 ends. The apps are recognisable on screen. No Play press was missed or repeated, and no timed job was repeated.
+
+| Job              | Loom, rounds 1–5 (ms)         | Hosted Clips, rounds 1–5 (ms) |
+| ---------------- | ----------------------------- | ----------------------------- |
+| Start            | 4882,4860,4894,4809,4864      | 4731,4357,4565,4568,4565      |
+| Stop to playback | 11017,13083,11893,11364,10535 | 8735,3948,8855,>34383,4953    |
+| Reopen           | 2519,2807,2648,3124,2590      | 1990,1886,1819,1832,2007      |
+
+Clips scored 100 (A) and Loom 82.4 (B). Loom’s letter depends on one round: leaving out rounds 1 to 5 in turn, it scores 74.6 (C), 83.6, 76.6, 76.7 and 80.7. Clips scores 100 each time.
+
+In round 4 Clips still showed “Transcribing...” when the screen recording ended, about 34 seconds after Stop.
+
+The December 30 run ended Stop and Reopen at the first moving picture. Read that way, this run’s middle times are 5410 ms (Loom) and 4638 ms (Clips) from Stop, and 1857 ms and 1132 ms to reopen. Loom then scores 82.3 (B) and stays a B with any one round left out.
+
+In round 3 Clips’ Share panel showed “Couldn’t load sharing settings” during setup. A retry worked, outside any timed job. The rule also planned a second, unscored take in each round. The images of Loom’s second start take in round 1 were lost when we cleared files; its timing log is kept. All scored evidence is kept.
+
 ## Both services online, December 30, 2026
 
 These results replace the December 27 run of this comparison. Clips is ours. Its editing grade still comes from the Cap comparison. Both online services ran in signed-in Chrome 159.0.8154.113 on one M4 Mac with 16 GB of memory and macOS 27.3, in a 1500 × 960 window. Upload measured 797 Mbps and download 724 Mbps. Loom was on the free plan during its trial, and we used only free-plan features. Clips ran on clips.agent-native.com (client build manifest-dfb34cf3.js). The automatic redirect to the beta site, which applies only to @builder.io accounts, was turned off.

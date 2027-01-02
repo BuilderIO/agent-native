@@ -1,5 +1,23 @@
 # Pixelmator Pro and Compositor speed test
 
+## December 31, 2026: Compositor and PhotoCraft on one Mac
+
+We ran Compositor 2.2.1 and PhotoCraft 0.24.6 with our changes for large files, the version our Store installs, on December 31, 2026, on one Mac mini with an M4 chip, 16 GB of memory and macOS 26.6.2. PhotoCraft ran inside Agent-Native Desktop 0.2.2733. Both used the 10,240 × 7,680 PSD with two layers from the Pixelmator Pro test. The apps took turns going first for five rounds, and the middle time counts. Opening and shrinking include a click on the other layer. The pause of about 16 seconds before that click isn’t counted. Work an app does between our clicks, such as while a save window is open, is counted. Each app gets a tenth of a second per job without a deduction. PhotoCraft showed a “Memory is nearly full” notice in all five rounds, from the PNG export through shrinking. Compositor never showed one.
+
+PhotoCraft scored 54.8, a C, and Compositor 100. The C isn’t firm: leaving out the shrinking job would give PhotoCraft a D, about 49. Without the work between clicks, PhotoCraft would score about 60. Leaving out the 40 milliseconds our clicks hold the button down would give it 54.2. Its shrinking times varied by more than 15%, from about 1.7 to 2.3 s, because of that work between clicks. PhotoCraft’s Export menu opened while the pointer rested on it, before the clock started, which helps PhotoCraft. Compositor’s “Working...” sign didn’t count while it waited for us in its own window. Two AI readers, who saw no times or scores, set where each step ended, and a third settled splits. When unsure, they read the way that was worse for PhotoCraft. Pixelmator Pro wasn’t in this test, so don’t compare these times with its older ones.
+
+A second reading that never counts Compositor’s “Working...” sign in its window corner gives the same times and letters. Also ignoring its greyed-out controls would give PhotoCraft 54.3, still a C.
+
+The rule for this test was written after the December 30 Compositor and PhotoCraft times were known. The web edition of PhotoCraft isn’t graded.
+
+**PhotoCraft’s web edition.** PhotoCraft’s own web edition, release 0.25.0, also opened the file, in Chrome on the same Mac. It isn’t graded. Counting the 40 milliseconds our clicks hold the button down, as for the two apps above, its middle times were 5.23 s to open, 3.86 s to export the PNG and 2.26 s to shrink, which works out to a score of 50.1. Our rule for this test, set before timing, leaves that press out: 5.15 s, 3.78 s and 2.10 s, a score of 49.5. The two scores fall on either side of the line between C and D, so the web edition gets no letter. Without the work between clicks, it would score about 64. The “Memory is nearly full” notice appeared in all five of its rounds too.
+
+**The page’s PhotoCraft letter.** Linking this test to the Pixelmator Pro one through Compositor is refused: its opening and PNG times moved by more than 15% (about 23% and 36%); shrinking moved about 12%. So this test can’t raise the D the page showed before it, which came from the December 30 test with a 604 MB file.
+
+[All 30 counted times in milliseconds](runs-2026-12-31.csv)
+
+## Earlier test
+
 We timed opening and resizing on December 25, 2026, with each app on its own Mac mini of the same model (M4, 10 cores, 16 GB of memory, macOS 26.6.2). We timed the PNG export again on December 28, with both apps on one M5 Mac with 48 GB of memory and macOS 27.2. Our first PNG times missed work Pixelmator Pro did while its save window was open and didn’t wait for Compositor’s “Working...” sign. We used Pixelmator Pro 5.0 from the App Store and Compositor 1.9.5, build 91, in a separate test copy. We haven’t timed Compositor 2.1.1, the version used for most checks in the comparison.
 
 The picture is one we made ourselves: a PSD of 10,240 by 7,680 pixels with two layers. These results cover only this one picture.

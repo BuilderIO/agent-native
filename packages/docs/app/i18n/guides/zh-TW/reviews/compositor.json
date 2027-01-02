@@ -89,16 +89,16 @@
       "t": "Compositor 中開啟的高山湖泊照片，畫面可見工具列和「圖層」面板"
     },
     "rev:compositor:perf": {
-      "h": "8239a45acc2a",
-      "t": "在同一台 Mac 上，**Compositor 比 PhotoCraft 更早開啟並儲存大型 Photoshop 檔案。** PhotoCraft 更早匯出 PNG。Pixelmator Pro 開啟該檔案比兩者都早。"
+      "h": "e26f07de66b7",
+      "t": "在同一台 Mac 上，**Compositor 比 PhotoCraft 更早開啟大型 Photoshop 檔案並匯出 PNG。** 兩者的圖層 PSD 儲存耗時相當接近。"
     },
     "rev:compositor:method[0][0]": {
       "h": "3cbe3aa032c0",
       "t": "Photoshop 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:compositor:method[1][0]": {
-      "h": "642d5e7ac61a",
-      "t": "PhotoCraft 在我們嘗試的兩個小範例中都保留了智慧型物件。"
+      "h": "31a4017ed98d",
+      "t": "PhotoCraft 在我們嘗試的兩個小範例中都保留了智慧型物件。在 Mac 版 Compositor 2.2.1 中，要是把檔案儲存、結束後重新開啟，高斯模糊濾鏡圖層仍可編輯。"
     },
     "rev:compositor:method[2][0]": {
       "h": "9752c70f88af",
@@ -113,8 +113,8 @@
       "t": "我們使用兩個設計網站的免費 Photoshop 範本，在 PhotoCraft 網頁版 0.24.6 和 Compositor 1.9.5 中測試。我們比較每個範本在應用程式和 Photoshop 中的呈現，再於應用程式中修改一次、儲存 PSD，並在 Photoshop 中與直接於 Photoshop 做出相同修改的版本比較。我們用程式確認每項修改都已套用。兩位 AI 評審在不知道圖片由哪個應用程式製作的情況下進行比較。如果意見不同，就由第三位評審決定。我們原本打算使用 20 個範本，但只有 19 個符合測試條件。有一個下載檔案超過我們平常的 100 MB 限制。其他範本排除後，我們把上限提高到 250 MB，將它納入測試。Compositor 無法正確處理的範本主要問題：缺少或變平的紋理、光線或陰影（7 個），以及顏色明顯不同（2 個）。"
     },
     "rev:compositor:method[5][0]": {
-      "h": "13bf3a279762",
-      "t": "小型範例檔案不列入評分。Compositor 成功開啟 26 個範例 PSD 中的 23 個。我們排除它無法開啟的三個 32 位元檔案，以及一個畫板。在比較的 22 個檔案中，有十個在 Compositor 中看起來正確。我們在這十個檔案中加入空白圖層並匯出 PSD，再用程式於 Photoshop 中重新開啟。九個檔案在保留修改的情況下看起來仍然正確，但其中五個的編輯難度增加。我們允許每個色彩通道相差最多八個色階，範圍為 0 到 255。"
+      "h": "a06686ed912c",
+      "t": "在範本測試中，19 個中有 10 個通過。\n\n小型範例檔案不列入評分。Compositor 開啟了 26 個範例 PSD 中的 23 個。我們排除它無法開啟的 3 個 32 位元檔案和 1 個畫板。在比較的 22 個檔案中，有 10 個在 Compositor 中看起來正確。我們在這 10 個檔案中加入空白圖層並匯出 PSD，再用程式在 Photoshop 中重新開啟。9 個檔案在保留修改的情況下仍看起來正確，但其中 5 個變得更難編輯。我們允許每個色彩通道在 0 到 255 的範圍內最多相差 8 個色階。"
     },
     "rev:compositor:compat.heading": {
       "h": "b3f2789b3fa8",
@@ -137,8 +137,8 @@
       "t": "**PSD 看起來可能正確，卻仍會遺失可編輯圖層。** Compositor 自家的專案格式能保留文字的可編輯性。"
     },
     "rev:compositor:compat.table.caption": {
-      "h": "0a0bf2aa3b9c",
-      "t": "22 個小型 PSD 檔各自展示一項 Photoshop 功能。我們排除了原本 26 個檔案中的 3 個 32-bit 檔案和 1 個畫板。"
+      "h": "20e7f6e310cc",
+      "t": "每個小型範例 PSD 只測試一項 Photoshop 功能。"
     },
     "rev:compositor:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -149,28 +149,28 @@
       "t": "預期情況"
     },
     "rev:compositor:compat.table.row[0].c[0]": {
-      "h": "7037899c0741",
-      "t": "19 個中有 10 個通過"
+      "h": "69420197e01e",
+      "t": "約半數看起來正確"
     },
     "rev:compositor:compat.table.row[0].c[1]": {
-      "h": "5cc0634f7def",
-      "t": "**七個範本遺失了紋理或陰影**，而且兩個範本改變了顏色。在 19 個範本中，有 10 個在兩個應用程式中的外觀和我們的編輯都保留了下來。"
+      "h": "39a409d3aec7",
+      "t": "其餘大多數**遺失了紋理或陰影**，有幾個改變了顏色。看起來正確的檔案回到 Photoshop 後仍保留了我們的編輯。"
     },
     "rev:compositor:compat.table.row[1].c[0]": {
-      "h": "997503d55a90",
-      "t": "22 個中有 10 個看起來正確"
+      "h": "1498007426e2",
+      "t": "不到半數看起來正確"
     },
     "rev:compositor:compat.table.row[1].c[1]": {
       "h": "d2be943d7419",
       "t": "**有些調整沒有生效。** Compositor 略過了 Brightness/Contrast、Exposure、Invert 和 Threshold 圖層，而且 Curves 幾乎沒有帶來任何可見差異。"
     },
     "rev:compositor:compat.table.row[2].c[0]": {
-      "h": "d3405af2f065",
-      "t": "10 個中有 9 個看起來正確"
+      "h": "46fe953ce3f6",
+      "t": "幾乎全部看起來正確"
     },
     "rev:compositor:compat.table.row[2].c[1]": {
-      "h": "ddaeb00b6d86",
-      "t": "看起來正確傳回 Photoshop 的九份副本中有五份更難編輯，儘管我們只新增了一個空白圖層。在另一張海報上，Compositor **將文字轉成了像素**。"
+      "h": "b7551e8b139f",
+      "t": "看起來正確不等於仍可編輯。那些副本約半數在 Photoshop 中更難編輯，儘管我們只新增了一個空白圖層。在另一張海報上，Compositor **將文字轉成了像素**。"
     },
     "rev:compositor:compat.table.row[3].c[0]": {
       "h": "8cd8a2e671f9",
@@ -181,8 +181,8 @@
       "t": "重新開啟專案後，我們仍可編輯標題和圖層。"
     },
     "rev:compositor:compat.table.row[4].c[0]": {
-      "h": "2f749ee83f42",
-      "t": "嘗試的 10 個檔案全都無法開啟"
+      "h": "78b561e27de8",
+      "t": "無法開啟"
     },
     "rev:compositor:compat.table.row[4].c[1]": {
       "h": "a9997fbb5ce1",
@@ -385,8 +385,8 @@
       "t": "Hacker News，2024 年 7 月 8 日"
     },
     "rev:compositor:note:open-psd": {
-      "h": "ab7a780f43a3",
-      "t": "Compositor 能開啟我們 26 個範例 PSD 中的 23 個，無法開啟另外 3 個 32 位元檔案。有些色彩調整效果會被略過，另一些則與 Photoshop 顯示的效果不同。"
+      "h": "b66690f42def",
+      "t": "Compositor 能開啟大多數 PSD，但無法開啟 32 位元的。在我們的檔案中，有些色彩調整會被略過，另一些則與 Photoshop 顯示的效果不同。"
     },
     "rev:compositor:note:masks": {
       "h": "a0236c4642f3",
@@ -397,8 +397,8 @@
       "t": "Compositor 的程式碼可以讀取曲線調整，但在我們的範例檔案中，沒有看出任何差異。匯出 PSD 時，它也不會包含調整圖層。"
     },
     "rev:compositor:note:smart-filters": {
-      "h": "cbbdae994797",
-      "t": "在 Mac 版 Compositor 2.2.1 中儲存、結束並重新開啟檔案後，高斯模糊濾鏡圖層仍保持可編輯。我們只測試了該濾鏡。匯入的 Photoshop 智慧型物件會轉成像素圖層。"
+      "h": "e976ddc44f2a",
+      "t": "之後還能回來修改高斯模糊。我們沒有試過其他濾鏡。從 Photoshop 匯入的智慧型物件會變成像素圖層。"
     },
     "rev:compositor:note:history": {
       "h": "ef4a7290d06a",

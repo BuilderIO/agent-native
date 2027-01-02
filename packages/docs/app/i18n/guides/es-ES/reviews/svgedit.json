@@ -9,16 +9,16 @@
       "t": "Revisado en diciembre de 2026"
     },
     "rev:svgedit:intro": {
-      "h": "aca4f6e826ce",
-      "t": "Cuando corrige un color o una etiqueta en un dibujo, ¿se **conservarán todas las curvas, fuentes y sombras** al volver a Illustrator o enviarlo a un desarrollador?"
+      "h": "4c44e36d88fe",
+      "t": "Solo necesitas cambiar un color en un logotipo. ¿Seguirá bien **el resto de la obra** en Illustrator o en la pantalla de un desarrollador?"
     },
     "rev:svgedit:choice": {
       "h": "200eb27d1fd8",
       "t": "Un editor SVG gratuito para hacer cambios rápidos en iconos y logotipos"
     },
     "rev:svgedit:reason": {
-      "h": "ea71dd3c9855",
-      "t": "Abra un icono en el navegador y corrija un color equivocado. No tiene que instalar nada ni crear una cuenta."
+      "h": "97e87c3d5a20",
+      "t": "Abra un SVG en su navegador y vuelva a colorear un icono sin instalar nada ni crear una cuenta."
     },
     "rev:svgedit:headline": {
       "h": "8ff587759236",
@@ -29,8 +29,8 @@
       "t": "**Los usuarios de Illustrator reconocerán las herramientas de selección y la tira de colores.** Los controles cambian según la forma seleccionada, aunque cuesta un poco acostumbrarse a algunos iconos."
     },
     "rev:svgedit:result": {
-      "h": "8e958769a046",
-      "t": "Seleccione una forma y elija otro color. El resto del icono se queda tal como estaba."
+      "h": "fa15a5977544",
+      "t": "Abra el SVG directamente, seleccione una forma y elija un nuevo color de la franja bajo el dibujo."
     },
     "rev:svgedit:snag": {
       "h": "1c38ad26bc5f",
@@ -61,8 +61,8 @@
       "t": "Recolorear un logotipo en **SVG-Edit** es fácil. Mantener intacto el sombreado al volver a Illustrator puede ser más difícil."
     },
     "rev:svgedit:v.good[0]": {
-      "h": "bacccf70c78d",
-      "t": "**Cambia el color de una sola forma.** Abre el SVG directamente para modificar una parte sin tocar el resto."
+      "h": "9edc2858454f",
+      "t": "**Cambia el color de una sola forma cada vez.** Abre el SVG directamente para poder seleccionar partes individuales del icono."
     },
     "rev:svgedit:v.good[1]": {
       "h": "5fc3af7a96ef",
@@ -97,16 +97,16 @@
       "t": "Un dibujo inventado de un campamento en SVG-Edit 7.5.0. La tienda de campaña verde grande está seleccionada y se mueve a la derecha, hacia el lago, y luego vuelve a su sitio."
     },
     "rev:svgedit:perf": {
-      "h": "ac0421b46302",
-      "t": "**VectorCraft fue el más rápido en guardar un mapa detallado.** Inkscape fue el que más tardó en cambiar el color. Con un logotipo sencillo puede que notes menos diferencia.\n\nVectorCraft no pudo guardar datos de recuperación ante fallos para un dibujo tan grande, así que guarda a menudo. La barra de estado lo avisa unos segundos después de un cambio. Aun así puedes seleccionar y hacer zoom justo después de abrir o cambiar el color."
+      "h": "54606dacdd84",
+      "t": "**VectorCraft fue la más rápida en guardar un mapa detallado.** Inkscape fue la que más tardó en cambiar el color. Illustrator abrió el mapa y cambió el color más rápido que Inkscape, mientras que Inkscape guardó más rápido. Illustrator y VectorCraft quedaron cerca al abrir, y SVG-Edit y VectorCraft quedaron cerca al cambiar el color. Con un logotipo sencillo puede que notes menos diferencia.\n\nVectorCraft no pudo guardar una copia de recuperación de un dibujo tan grande. La barra de estado lo avisa unos segundos después de un cambio. Los dibujos más pequeños tampoco vuelven justo después de recargar, así que guarda a menudo."
     },
     "rev:svgedit:method[0][0]": {
       "h": "7f3993414f0b",
       "t": "Illustrator es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
     },
     "rev:svgedit:method[1][0]": {
-      "h": "d21bfd45644f",
-      "t": "Usamos SVG-Edit 7.5.0. Illustrator exportó como SVG 21 dibujos publicados. Abrimos cada SVG en SVG-Edit, comprobamos que se viera bien, cambiamos una parte, lo guardamos y comprobamos si volvía a abrirse en Illustrator sin mostrar un aviso de reparación, con el cambio aplicado y viéndose bien. Un dibujo ya había dado error, así que no lo abrimos en Illustrator. No contamos las diferencias que también aparecen en la propia versión del SVG de Illustrator. Eso determinó el resultado de dos dibujos. Dos modelos de IA distintos compararon las imágenes. Cuando no estaban de acuerdo, otra persona decidió usando el mismo modelo que uno de los dos primeros. Dejamos fuera un dibujo porque también forma parte de otro del conjunto, así que quedaron 20."
+      "h": "2d9528c1fb32",
+      "t": "Usamos SVG-Edit 7.5.0. Illustrator exportó como SVG 21 dibujos publicados. Abrimos cada SVG en SVG-Edit, comprobamos que se viera bien, cambiamos una parte, lo guardamos y comprobamos si volvía a abrirse en Illustrator sin un aviso de reparación, con el cambio aplicado y viéndose bien. Un dibujo ya había fallado, así que no lo abrimos en Illustrator. No contamos las diferencias que también muestra la propia versión del SVG de Illustrator. Eso decidió dos dibujos. Dos modelos de IA distintos compararon las imágenes. Cuando no estuvieron de acuerdo, otro lector decidió usando el mismo modelo que uno de los dos primeros. Calificamos 20 dibujos tras excluir uno que también aparece dentro de otro dibujo del conjunto. En 2 de los 13 que pasaron, Illustrator recuperó el texto en más piezas."
     },
     "rev:svgedit:compat.heading": {
       "h": "7874849bdb71",
@@ -165,16 +165,16 @@
       "t": "13 de 20 superaron la prueba"
     },
     "rev:svgedit:compat.table.row[3].c[1]": {
-      "h": "66d21ccaca1e",
-      "t": "La mayoría de los fallos afectaron a los colores o las sombras. Uno de los dibujos ya se veía mal antes de editarlo."
+      "h": "2c4f552a00d8",
+      "t": "**Comprueba los colores y el sombreado** antes de devolver el SVG. La mayoría de los fallos implicaron lo uno o lo otro. Un dibujo ya se veía mal al abrirlo en SVG-Edit."
     },
     "rev:svgedit:story:recolor-icon.heading": {
       "h": "e9098bdda753",
       "t": "¿Puedo recolorear solo una parte de un icono?"
     },
     "rev:svgedit:story:recolor-icon.body": {
-      "h": "b9d0d8559854",
-      "t": "**Abre el SVG directamente para mantener sus piezas seleccionables.** Aquí puedes seleccionar solo la tienda delantera y elegir un color de la franja inferior. Importar el dibujo puede hacer que no puedas seleccionar la tienda por sí sola.\n\nSi necesitas actualizar el mismo color sólido en todo un icono en Agent-Native, el mod opcional Select matching paint selecciona todas las formas desbloqueadas con ese relleno o trazo exacto."
+      "h": "688dfbe75ee2",
+      "t": "**Abre el SVG directamente para mantener sus piezas seleccionables.** Aquí puedes seleccionar solo la tienda delantera y elegir un color de la franja inferior. Importar el dibujo puede hacer que no puedas seleccionar la tienda por sí sola.\n\nSi necesitas actualizar el mismo color sólido en todo un icono en Agent-Native, el mod opcional Select matching paint selecciona cada forma visible y desbloqueada que use ese relleno o trazo exacto."
     },
     "rev:svgedit:story:recolor-icon.img[0].alt": {
       "h": "1d9b62f3b503",
@@ -305,20 +305,20 @@
       "t": "Compara todas las alternativas gratuitas a Illustrator"
     },
     "orig:illustrator:perf.summary": {
-      "h": "ac0421b46302",
-      "t": "**VectorCraft fue el más rápido en guardar un mapa detallado.** Inkscape fue el que más tardó en cambiar el color. Con un logotipo sencillo puede que notes menos diferencia.\n\nVectorCraft no pudo guardar datos de recuperación ante fallos para un dibujo tan grande, así que guarda a menudo. La barra de estado lo avisa unos segundos después de un cambio. Aun así puedes seleccionar y hacer zoom justo después de abrir o cambiar el color."
+      "h": "54606dacdd84",
+      "t": "**VectorCraft fue la más rápida en guardar un mapa detallado.** Inkscape fue la que más tardó en cambiar el color. Illustrator abrió el mapa y cambió el color más rápido que Inkscape, mientras que Inkscape guardó más rápido. Illustrator y VectorCraft quedaron cerca al abrir, y SVG-Edit y VectorCraft quedaron cerca al cambiar el color. Con un logotipo sencillo puede que notes menos diferencia.\n\nVectorCraft no pudo guardar una copia de recuperación de un dibujo tan grande. La barra de estado lo avisa unos segundos después de un cambio. Los dibujos más pequeños tampoco vuelven justo después de recargar, así que guarda a menudo."
     },
     "orig:illustrator:perf.scope": {
-      "h": "16ff5db36f5e",
-      "t": "Tiempos medianos de tres tareas en un mapa, hasta cinco rondas cada una · 28 de diciembre de 2026"
+      "h": "a44bfe8a4048",
+      "t": "Tiempos medianos de tres tareas en un mapa, cinco rondas cada una · 30 de diciembre de 2026"
     },
     "orig:illustrator:perf.method": {
-      "h": "74b39a57f670",
-      "t": "28 de diciembre de 2026 · Usamos el tiempo central de cinco rondas en cada tarea. Inkscape tiene cuatro rondas al abrir y guardar y tres al cambiar el color, porque nuestro propio script falló en las demás. Las cuatro apps usaron el mismo mapa de islas de 35 MB, de 8100 × 5400 con 19 533 formas, e hicieron tres tareas: abrirlo, poner una isla en negro y guardarlo como SVG. Hicimos clic en comandos visibles y sumamos las esperas tras cada clic o arrastre. No se miden las esperas entre pasos, la escritura de nombres ni el arranque de las apps. Guardar termina cuando el archivo completo está en el disco. Antes abrimos un segundo mapa como calentamiento. Illustrator 31.0.1 se cerró en 2 de 7 intentos cronometrados de abrir el archivo en nuestro Mac mini. Repetimos esa tarea con todas las apps, así que los intentos fallidos no están en estos tiempos. No probamos si ocurre en otros Mac. Todo se ejecutó en un Mac mini con chip M4, 16 GB de memoria y macOS 26.6.2: Adobe Illustrator 31.0.1, Inkscape 1.4.3 y las versiones web de VectorCraft 0.25.3 y SVG-Edit 7.5.0 en Chrome 159. Damos la puntuación máxima a cualquier app que quede a menos de una décima de segundo de la más rápida."
+      "h": "76d2b902935c",
+      "t": "30 de diciembre de 2026 · Usamos el tiempo central de cinco rondas para cada tarea. Las cuatro apps usaron el mismo mapa de islas de 35 MB, de 8100 × 5400 y con 19.533 formas, e hicieron tres tareas: abrirlo, poner una isla en negro y guardarlo como SVG. Hicimos clic en comandos visibles y sumamos las esperas tras cada clic o arrastre. No se miden las pausas entre pasos ni el tiempo de escribir nombres, tampoco el arranque de las apps. El guardado termina cuando el archivo completo está en el disco. Antes abrimos un segundo mapa como calentamiento. Todo se ejecutó en una sola sesión en un Mac mini con chip M4, 16 GB de memoria y macOS 26.6.2, un Mac distinto al de la prueba del 28 de diciembre: Adobe Illustrator 31.0.1, Inkscape 1.4.3 y las ediciones web de VectorCraft 0.25.3 y SVG-Edit 7.5.0 en Chrome 159. Damos la puntuación completa a toda app que quede a menos de una décima de segundo de la más rápida."
     },
     "orig:illustrator:perf.limits": {
-      "h": "f5fc29dab9fd",
-      "t": "Detuvimos cada tarea en el último cambio del mapa, el menú o el cuadro de diálogo. La barra de estado y los paneles laterales a veces cambiaban después. En VectorCraft, la barra de estado cambió varios segundos después de cambiar el color para decir que no podía guardar los datos de recuperación. Los guarda en el almacenamiento del navegador para el sitio, que es demasiado pequeño para este mapa. Para comprobar si esos cambios tardíos te frenan, seleccionamos una forma e hicimos zoom justo después de abrir y de cambiar el color. Todas las apps respondieron con menos de un segundo de diferencia respecto a su tiempo habitual. No lo probamos mientras VectorCraft guardaba los datos de recuperación. Estamos volviendo a comprobar el tiempo de apertura de Illustrator."
+      "h": "eb057a03b32c",
+      "t": "La B de velocidad de SVG-Edit es por poco margen. Como antes, medimos cada clic desde el momento en que se pulsa el botón del ratón. Si restáramos la fracción de segundo que nuestro script mantiene pulsado el botón, SVG-Edit sacaría una C en velocidad.\n\nLectores de IA independientes, que no habían visto los tiempos ni las puntuaciones, fijaron a partir de las grabaciones dónde termina cada paso, salvo el guardado final. En los pasos de cargar, seleccionar y deseleccionar en el mapa, solo miraron una parte fija de la pantalla, la misma para las cuatro apps, y no contaron los paneles laterales. La barra de estado y los paneles laterales a veces cambiaban más tarde."
     },
     "orig:illustrator:perf.evidence": {
       "h": "807d499e54d6",
@@ -341,20 +341,20 @@
       "t": "VectorCraft 0.25.3 muestra la mariposa vectorizada con una forma marrón en la parte superior del ala"
     },
     "rev:svgedit:v.good[2]": {
-      "h": "41fa67891580",
-      "t": "**No hay que instalar nada y se guarda rápido.** Incluso con un mapa detallado de 19,533 formas, SVG-Edit cambió el color de las formas y guardó el SVG en un par de segundos."
+      "h": "02220157d6a2",
+      "t": "**Ediciones rápidas en su navegador.** Incluso en un mapa detallado, pudimos dar color a una isla y guardar el SVG en unos segundos."
     },
     "rev:svgedit:story:ungroup-and-curves.heading": {
       "h": "6d98bfa956a4",
       "t": "¿Puedo editar una parte de un dibujo importado?"
     },
     "rev:svgedit:story:ungroup-and-curves.b[0].t[0]": {
-      "h": "1cb399b12177",
-      "t": "**Haz clic con el botón derecho en un grupo y desagrupalo para editar una sola etiqueta o curva.** SVG-Edit llama a su pluma herramienta de ruta."
+      "h": "2571923d47ba",
+      "t": "**Haz clic con el botón derecho en un grupo** y elige Ungroup Elements para editar una sola etiqueta o curva. SVG-Edit llama a su pluma herramienta de ruta."
     },
     "rev:svgedit:story:ungroup-and-curves.b[1].t[0]": {
-      "h": "95ed1964c95e",
-      "t": "Las obras complejas pueden cambiar al volver a Illustrator. Dos dibujos dividieron el texto en piezas extra y la mayoría de los problemas implicaron colores o sombreado."
+      "h": "e7913b314d13",
+      "t": "**Comprueba que el texto siga siendo fácil de editar** en Illustrator, aunque el dibujo se vea bien. En algunos dibujos que pasaron, Illustrator dividió el texto en más piezas."
     },
     "rev:svgedit:story:ungroup-and-curves.b[2].t[0]": {
       "h": "312a19c02019",
@@ -365,12 +365,12 @@
       "t": "¿Puedo enviar un logotipo a imprenta como PDF vectorial?"
     },
     "rev:svgedit:story:limits-and-print.b[0].t[0]": {
-      "h": "36a960848770",
-      "t": "**SVG-Edit aplana el diseño en píxeles al exportar un PDF.** Una imprenta no puede editar esas formas como vectores."
+      "h": "ca6161e7aefe",
+      "t": "**SVG-Edit exporta un PDF plano.** Convierte tu obra en píxeles, así que una imprenta no puede editar las formas como vectores."
     },
     "rev:svgedit:story:limits-and-print.b[1].t[0]": {
-      "h": "74a71e2ad69a",
-      "t": "No hay exportación a PDF/X ni vista previa de separación de tinta. El diseño de logotipos también tiene límites. No puedes combinar formas entre sí ni recortar unas de otras, trazar fotos para convertirlas en vectores, reutilizar estilos de texto ni conservar varias mesas de trabajo en un solo archivo. En Linux, nuestro navegador de prueba también bloqueó la ventana Guardar como de SVG-Edit."
+      "h": "72fcd28e06d8",
+      "t": "No hay exportación a PDF/X ni vista previa de separación de tinta. El diseño de logotipos también tiene límites. No puedes combinar formas entre sí ni recortar unas de otras, trazar fotos para convertirlas en vectores, reutilizar estilos de texto ni conservar varias mesas de trabajo en un solo archivo. En Linux, nuestro navegador también bloqueó la ventana Guardar como de SVG-Edit."
     },
     "rev:svgedit:qa[4][0]": {
       "h": "5b0066994991",

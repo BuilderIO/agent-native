@@ -197,15 +197,21 @@ function chartOf(id: string) {
   return chart;
 }
 
+// oracle-change: The exact counts moved into the method, which the page still shows.
 function fileResults(id: string) {
-  return reviewFor(id)
-    ?.compatibility.table?.rows.flatMap(
+  const review = reviewFor(id);
+  const tableText =
+    review?.compatibility.table?.rows.flatMap(
       (row) =>
         row.cells?.map((cell) =>
           typeof cell === "object" ? cell.text : cell,
         ) ?? [],
-    )
-    .join(" ");
+    ) ?? [];
+  const methodText =
+    review?.method?.flatMap((parts) =>
+      parts.map((part) => (typeof part === "string" ? part : part.text)),
+    ) ?? [];
+  return [...tableText, ...methodText].join(" ");
 }
 
 const charts = samples.filter((id) => sampleOf(id).chart);
@@ -258,9 +264,9 @@ it.each(simple)("matches the reported fraction for %s", (id) => {
 });
 
 it("shows all four rejected calendar imports", () => {
-  // oracle-change: The review and the chart both give the count.
+  // oracle-change: The review says every file was rejected, and the chart gives the count.
   expect(reviewFor("calendar")?.snag).toContain(
-    "rejected all four repeating-event files we tried",
+    "rejected every file with repeating events we tried",
   );
   expect(chartOf("calendar").bars.map((bar) => bar.value)).toEqual([0, 4]);
 });

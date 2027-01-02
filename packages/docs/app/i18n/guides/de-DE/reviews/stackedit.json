@@ -85,12 +85,12 @@
       "t": "**Google hat einigen Nutzern den Zugriff auf Drive blockiert.** Das Synchronisieren Ihrer Notizen hängt davon ab, dass dieser Zugriff offen bleibt."
     },
     "rev:stackedit:method[0][0]": {
-      "h": "f81823856a7f",
-      "t": "Ein Skript schickte Markdown-Dateien durch die bei stackedit.io gehostete Version im Dezember 2026, in einem automatisierten Browser ohne sichtbares Fenster, auf einem Mac. Wir wissen nicht, welche Versionsnummer die Website ausführte. Drei Exporte, die in einem sichtbaren Browserfenster wiederholt wurden, stimmten Byte für Byte mit den skriptgesteuerten Kopien überein. Die Note von StackEdit umfasst 20 öffentliche Dateien aus Open-Source-Projekten. Das ist nicht dieselbe Menge, die wir für MarkText, Zettlr und Typora verwendet haben. Ihre Zählungen stammen aus 18 dieser Dateien, ohne die zwei, die wir später hinzufügten. Die zwei ersetzten chinesische und arabische Übersetzungen einer anderen Datei, eine Einführung in Vue, und wurden ausgewählt, ohne Ergebnisse zu kennen. Eine der 20 ist nur ein kurzes Fußnotenbeispiel. Eine Datei bestand, wenn die Leseansicht von StackEdit sie korrekt zeigte, die gespeicherte Kopie unsere Bearbeitung und keine andere Änderung an dem hatte, was die Seite sagt oder zeigt, und diese Kopie in Typora 1.14.18 so gut aussah wie das Original dort. In StackEdit zählten wir sichtbare Fehler wie fehlenden oder falschen Text, Tabellen, Links und Code, selbst wenn Typora dieselben zeigt. Wir zählten Dinge wie Unterschiede bei Schriften, Farben oder Abständen nicht, ebensowenig Bilder, die nicht mit der Datei geliefert wurden oder online nicht laden konnten, Bildeinstellungen wie {width=200px} oder website-spezifische Zeichen wie ::: boxen, die GitHub ebenfalls als bloßen Text zeigt. Zwei verschiedene KI-Modelle bewerteten Bilder jeder Datei. Wo sie sich uneinig waren, entschied ein drittes Modell oder unsere schriftlichen Regeln. Bei den meisten Dateien verglichen die Modelle außerdem den gespeicherten Text mit dem Original. Für zwei sehr lange Dateien enthalten unsere Aufzeichnungen keine KI-Lektüre der eigenen Ansicht von StackEdit oder eine vollständige Textprüfung. Für die gespeicherten Kopien in Typora sahen zwei Modelle Bilder von fünf Stellen und keine Textdateien, und beide scheiterten, weil StackEdit sie nach 250,000 Zeichen abschnitt. Die zwei hinzugefügten Dateien behandelten wir anders. Wir änderten je ein Wort, während die anderen 18 zusätzliche Wörter in einer Überschrift erhielten. Für diese zwei blockierten wir das Netzwerk, sobald StackEdit geladen hatte, sodass Bilder aus dem Web dort nicht erscheinen konnten. In Typora wurde das Netzwerk nicht blockiert, also öffneten wir Ansichtskopien sowohl der ursprünglichen als auch der gespeicherten Datei mit gleichermaßen ersetzten Bildadressen. Für diese zwei Dateien stammten die zwei Modelle, die die gespeicherten Kopien mit den Originalen in Typora verglichen, von derselben Firma. Sie hatten alle Bilder und den Text beider Versionen. Wir legten einige Details unserer Bewertungsregeln fest, nachdem wir frühe Ergebnisse gesehen hatten. Probleme, die Typora teilt, wurden beim ersten Durchgang verfehlt, also prüften wir die Dateien erneut. Für die Zählung von Typora verwendeten wir nur die 18 älteren Dateien, mit einer Überschriftenänderung, die in der kostenlosen Testversion von Typora 1.14.18 gespeichert und erneut geöffnet wurde."
+      "h": "4d0435c82912",
+      "t": "Ein Skript schickte Markdown-Dateien durch die bei stackedit.io gehostete Version im Dezember 2026, in einem automatisierten Browser ohne sichtbares Fenster, auf einem Mac. Wir wissen nicht, welche Versionsnummer die Website ausführte. Drei Exporte, die in einem sichtbaren Browserfenster wiederholt wurden, stimmten Byte für Byte mit den skriptgesteuerten Kopien überein. Die Note von StackEdit umfasst 20 öffentliche Dateien aus Open-Source-Projekten (11 von 20 bestanden). Das ist nicht dieselbe Menge, die wir für MarkText, Zettlr und Typora verwendet haben. Ihre Zählungen stammen aus 18 dieser Dateien, ohne die zwei, die wir später hinzufügten. Die zwei ersetzten chinesische und arabische Übersetzungen einer anderen Datei, einer Einführung in Vue, und wurden ausgewählt, ohne Ergebnisse zu kennen. Eine der 20 ist nur ein kurzes Fußnotenbeispiel. Eine Datei bestand, wenn die Leseansicht von StackEdit sie korrekt zeigte, die gespeicherte Kopie unsere Bearbeitung und keine andere Änderung an dem hatte, was die Seite sagt oder zeigt, und diese Kopie in Typora 1.14.18 so gut aussah wie das Original dort. In StackEdit zählten wir sichtbare Fehler wie fehlenden oder falschen Text, Tabellen, Links und Code, selbst wenn Typora dieselben zeigt. Wir zählten Dinge wie Unterschiede bei Schriften, Farben oder Abständen nicht, ebensowenig Bilder, die nicht mit der Datei geliefert wurden oder online nicht laden konnten, Bildeinstellungen wie {width=200px} oder website-spezifische Zeichen wie ::: Boxen, die GitHub ebenfalls als bloßen Text zeigt. Zwei verschiedene KI-Modelle bewerteten Bilder jeder Datei. Wo sie sich uneinig waren, entschied ein drittes Modell oder unsere schriftlichen Regeln. Bei den meisten Dateien verglichen die Modelle außerdem den gespeicherten Text mit dem Original. Für zwei sehr lange Dateien enthalten unsere Aufzeichnungen keine KI-Lektüre der eigenen Ansicht von StackEdit oder eine vollständige Textprüfung. Für die gespeicherten Kopien in Typora sahen zwei Modelle Bilder von fünf Stellen und keine Textdateien, und beide scheiterten, weil StackEdit sie nach 250.000 Zeichen abschnitt. Die zwei hinzugefügten Dateien behandelten wir anders. Wir änderten je ein Wort, während die anderen 18 zusätzliche Wörter in einer Überschrift erhielten. Für diese zwei blockierten wir das Netzwerk, sobald StackEdit geladen hatte, sodass Bilder aus dem Web dort nicht erscheinen konnten. In Typora wurde das Netzwerk nicht blockiert, also öffneten wir Ansichtskopien sowohl der ursprünglichen als auch der gespeicherten Datei mit gleichermaßen ersetzten Bildadressen. Für diese zwei Dateien stammten die zwei Modelle, die die gespeicherten Kopien mit den Originalen in Typora verglichen, von derselben Firma. Sie hatten alle Bilder und den Text beider Versionen. Wir legten einige Details unserer Bewertungsregeln fest, nachdem wir frühe Ergebnisse gesehen hatten. Probleme, die Typora teilt, wurden beim ersten Durchgang verfehlt, also prüften wir die Dateien erneut. Für die Zählung von Typora verwendeten wir nur die 18 älteren Dateien, mit einer Überschriftenänderung, die in der kostenlosen Testversion von Typora 1.14.18 gespeichert und erneut geöffnet wurde."
     },
     "rev:stackedit:method[1][0]": {
-      "h": "df7484b42ae0",
-      "t": "Am 23. Dezember prüften wir zwei der 18 älteren Dateien erneut in StackEdits Leseansicht, in einem Chrome-Fenster auf einem Mac ohne Anmeldung. Für die Funktionstabelle verwendeten wir den öffentlichen Code, die Website und den Issue-Tracker von StackEdit. Wir haben nicht überprüft, ob die Website genau diesen Code ausführt."
+      "h": "d4cea8e88342",
+      "t": "Am 23. Dezember prüften wir zwei der 18 älteren Dateien erneut in StackEdits Leseansicht, in einem Chrome-Fenster auf einem Mac ohne Anmeldung. Ein direkt in StackEdit geschriebenes Mermaid-Diagramm wurde in der Vorschau dargestellt, während alle vier Mermaid-Diagramme in einer importierten Datei als Rohcode erschienen. Für die Funktionstabelle verwendeten wir den öffentlichen Code, die Website und den Issue-Tracker von StackEdit. Wir haben nicht überprüft, ob die Website genau diesen Code ausführt."
     },
     "rev:stackedit:compat.heading": {
       "h": "0ced9c5dd9da",
@@ -117,8 +117,8 @@
       "t": "Was Sie erwartet"
     },
     "rev:stackedit:compat.table.row[0].c[0]": {
-      "h": "ce9f1a9cf898",
-      "t": "11 von 20 bestanden"
+      "h": "cec8f631b1d9",
+      "t": "Etwa die Hälfte kam sauber an"
     },
     "rev:stackedit:compat.table.row[0].c[1]": {
       "h": "dc4c77a184ed",
@@ -141,8 +141,8 @@
       "t": "StackEdit importiert eine Markdown-Datei nach der anderen, sodass Bilder, die daneben gespeichert sind, zurückbleiben und nichts zeigen."
     },
     "rev:stackedit:compat.table.row[3].c[0]": {
-      "h": "99b932b3068a",
-      "t": "Mehrere Fehler in den Testdateien"
+      "h": "48b2e4f3c7f3",
+      "t": "Manche Elemente können brechen"
     },
     "rev:stackedit:compat.table.row[3].c[1]": {
       "h": "9fe1547c15f0",
@@ -441,8 +441,8 @@
       "t": "GitHub, 2025 (nicht mitgezählt)"
     },
     "rev:stackedit:story:preview-in-stackedit.b[3].t[0]": {
-      "h": "2a24303e42b9",
-      "t": "Der Import einer vorhandenen Datei ergab ein anderes Ergebnis. Alle vier Mermaid-Diagramme darin erschienen als Code."
+      "h": "7e3c8d1a862a",
+      "t": "Diagramme in einer importierten Datei erscheinen möglicherweise als Code. Fügen Sie den Code stattdessen in StackEdit ein."
     },
     "rev:stackedit:story:preview-while-you-write.b[1].img[0].alt": {
       "h": "b5ec70e6da8d",
@@ -457,8 +457,8 @@
       "t": "StackEdit zeigt unsere fiktiven Notizen zur Sämlingspflege, mit einem einfachen Mermaid-Diagramm, das in der Vorschau neben seiner Markdown-Quelle als Verzweigungsdiagramm dargestellt wird"
     },
     "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
-      "h": "0e8184dbaadc",
-      "t": "Dieses Mermaid-Diagramm erschien in der Vorschau, als wir seinen Code direkt in StackEdit schrieben."
+      "h": "1517155031ed",
+      "t": "Ein direkt in StackEdit geschriebenes Mermaid-Diagramm wird in der Vorschau dargestellt."
     },
     "rev:stackedit:story:preview-in-stackedit.credit[0]": {
       "h": "37c41163c42a",
@@ -485,8 +485,8 @@
       "t": "Manche Nutzer berichteten, Google habe den Zugriff von StackEdit auf ihre Drive blockiert."
     },
     "rev:stackedit:story:preview-while-you-write.clip.alt": {
-      "h": "cdc0c70fc7c2",
-      "t": "Ein fiktives Trail-Workshop-Briefing in StackEdit. Das Tippen einer Checklist-Überschrift und einer fettgedruckten abgehakten Aufgabe in Markdown links rendert die formatierte Überschrift und das abgehakte Kästchen live rechts und stellt dann den Ausgangszustand wieder her."
+      "h": "e3e9561f5418",
+      "t": "Ein fiktives Trail-Workshop-Briefing in StackEdit. Das Tippen einer Checklist-Überschrift und einer fettgedruckten abgehakten Aufgabe in Markdown links rendert die formatierte Überschrift und das abgehakte Kästchen live rechts."
     },
     "rev:stackedit:story:math-in-stackedit.clip.alt": {
       "h": "bd0e52efa895",

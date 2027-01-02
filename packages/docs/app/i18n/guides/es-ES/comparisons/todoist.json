@@ -105,8 +105,8 @@
       "t": "Super Productivity es una lista de tareas gratuita con **un temporizador para cada tarea y un plan para cada día**."
     },
     "alt:todoist:app:super-productivity.slides[0].alt": {
-      "h": "f01b11d7fc7a",
-      "t": "Aplicación web de Super Productivity, recorte ajustado: la etiqueta en curso Sketch the garden layout con el botón de pausa, Without break 1m, estimaciones de 10m y 15m, y la fila de tarea resaltada que muestra 1m empleado frente a su estimación de 30m"
+      "h": "29fcebfeb1a2",
+      "t": "Aplicación web de Super Productivity que muestra la etiqueta del temporizador en curso Sketch the garden layout con el botón de pausa, Without break 1m, estimaciones de 10m y 15m, y la fila de tarea resaltada que muestra 1m empleado frente a su estimación de 30m"
     },
     "alt:todoist:app:super-productivity.slides[1].alt": {
       "h": "2e33db863653",
@@ -141,8 +141,8 @@
       "t": "**Use la aplicación oficial para Mac para las importaciones de Todoist.** Su guía indica que el importador trae las tareas pendientes, subtareas, etiquetas y fechas de vencimiento sin cambiar la lista. Necesita una clave de la configuración de Todoist y no puede leer archivos CSV."
     },
     "alt:todoist:app:super-productivity.rev.bad[0]": {
-      "h": "e96bd9d19344",
-      "t": "**La versión que instala Get no sincroniza.** Para tener la misma lista en el móvil y el ordenador, descarga las apps desde la web de sus creadores y conecta cada dispositivo a un servicio de sincronización."
+      "h": "702a39c9d6f2",
+      "t": "**La versión que instalas aquí no se sincroniza.** Para tener la misma lista en el móvil y el ordenador, descarga las apps desde la web de su creador y conecta cada dispositivo a un servicio de sincronización."
     },
     "alt:todoist:app:super-productivity.rev.bad[1]": {
       "h": "9789869f2c2f",
@@ -185,8 +185,8 @@
       "t": "¿Puedo usar Super Productivity en el móvil y en el ordenador a la vez?"
     },
     "alt:todoist:app:super-productivity.rev.qa[1].a": {
-      "h": "6b55be53fce1",
-      "t": "Sí, una vez que hayas configurado la sincronización en ambos dispositivos. Sus creadores describen la opción de Dropbox como estable, y su propio servicio, que aún está en pruebas, lo cifra todo con una contraseña que solo tú tienes. La versión que instala Get guarda las tareas en un solo ordenador, así que para esto tendrías que descargar las apps desde la web de sus creadores."
+      "h": "eea6f7437c8c",
+      "t": "Sí, una vez que hayas configurado la sincronización en ambos. Sus creadores describen la ruta de Dropbox como estable, y su propio servicio, aún en pruebas, cifra todo con una contraseña que solo tú tienes. Descarga las apps desde el sitio de sus creadores para esto, porque la versión que instalas aquí guarda las tareas en un solo ordenador."
     },
     "alt:todoist:app:super-productivity.rev.qa[1].sources[0]": {
       "h": "fa51c1d50053",
@@ -241,8 +241,8 @@
       "t": "**Aun así puedes escribir las tareas como hablas.** Escribe «every 2 weeks» o «next monday at 10:00» y Vikunja pone la repetición, la fecha y la hora, y recoge etiquetas y una prioridad."
     },
     "alt:todoist:app:vikunja.rev.good[2]": {
-      "h": "300db012de49",
-      "t": "**Puedes ejecutarlo gratis en tu propio servidor.** Allí no hay límite de proyectos, tareas ni personas. Algunos extras, como el temporizador integrado, requieren un complemento de pago que aún está en pruebas privadas."
+      "h": "d036874c2f8f",
+      "t": "**Puedes ejecutarlo gratis en tu propio servidor.** Allí los proyectos, las tareas y las personas son ilimitados. Algunos extras, como un temporizador integrado, requieren un complemento de pago que aún está en pruebas privadas."
     },
     "alt:todoist:app:vikunja.rev.bad[0]": {
       "h": "ff3abbff4c0a",
@@ -325,8 +325,8 @@
       "t": "¿Puedo traer mis proyectos y tareas de Todoist?"
     },
     "alt:todoist:compat.body": {
-      "h": "670b165e2c2c",
-      "t": "**Comprueba tus fechas de vencimiento después de importar un CSV en Vikunja.** Las fechas pueden desaparecer o adelantarse un día, y las prioridades pueden invertirse. No probamos el importador directo de Todoist."
+      "h": "6f9f2c6d3e6a",
+      "t": "**Comprueba tus fechas de vencimiento después de importar un CSV en Vikunja.** Todas las fechas que importamos salieron mal. La mayoría desapareció, y el resto quedó un día antes. Las prioridades llegaron invertidas. No probamos el importador directo de Todoist."
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
@@ -729,12 +729,12 @@
       "t": "Esta nota cubre abrir, recargar y buscar en un proyecto con 3.000 tareas. El servidor de Vikunja se ejecutó localmente."
     },
     "orig:todoist:ch[0].fit": {
-      "h": "00a6325c05d9",
-      "t": "para listas y recordatorios sencillos y gratuitos; no es de código abierto"
+      "h": "90a6e8b0bf9b",
+      "t": "para listas y recordatorios sencillos y gratuitos (no es de código abierto)"
     },
     "orig:todoist:ch[1].fit": {
-      "h": "fc0de212854a",
-      "t": "para tareas y vistas de calendario, gratis hasta 9 listas con 99 tareas cada una; no es de código abierto"
+      "h": "6a91c525e689",
+      "t": "para tareas y vistas de calendario, gratis hasta 9 listas con 99 tareas cada una (no es de código abierto)"
     }
   }
 }

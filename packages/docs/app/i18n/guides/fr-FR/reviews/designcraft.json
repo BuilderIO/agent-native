@@ -9,8 +9,8 @@
       "t": "Évalué en décembre 2026 · Pré-alpha"
     },
     "rev:designcraft:intro": {
-      "h": "13ca3a14deed",
-      "t": "DesignCraft vous permet de mettre en page des bulletins d’information, des magazines et des livres sans abonnement Adobe. Partager une mise en page modifiable demande plus d’attention que d’envoyer un PDF."
+      "h": "5cfcf5215088",
+      "t": "Vous pouvez mettre en page une lettre d’information dans DesignCraft gratuitement. Que se passe-t-il lorsqu’un client demande **le fichier InDesign modifiable** en plus du PDF ?"
     },
     "rev:designcraft:choice": {
       "h": "478375e0146a",
@@ -57,8 +57,8 @@
       "t": "DesignCraft est une alternative gratuite à InDesign pour les newsletters, les magazines et les livres. L’application est idéale pour publier un PDF, mais le partage de mises en page modifiables est plus difficile."
     },
     "rev:designcraft:v.intro": {
-      "h": "ef7e2cc3050e",
-      "t": "Utilisez **DesignCraft** si vous fournissez un PDF final. Si un autre graphiste doit modifier le fichier, vérifiez la mise en page dans InDesign avant de le transmettre."
+      "h": "f33d20f638a7",
+      "t": "Nous utiliserions **DesignCraft** pour une lettre d’information livrée en PDF. Gardez **InDesign** si un client a besoin d’un fichier .indd modifiable. S’il accepte IDML, vérifiez la mise en page dans InDesign avant de la lui remettre."
     },
     "rev:designcraft:v.good[0]": {
       "h": "7db000aded2b",
@@ -73,16 +73,16 @@
       "t": "**Exportation rapide en PDF.** Après une correction, nous avons pu relire tout un livre en quelques secondes."
     },
     "rev:designcraft:v.bad[0]": {
-      "h": "b8f621041be6",
-      "t": "**Enregistrez avant de recharger l’application web.** Vous risquez de perdre les modifications non enregistrées."
+      "h": "aadc90cc21d9",
+      "t": "**Enregistrez votre mise en page vous-même.** La version qu’Agent-Native installe récupère les modifications non enregistrées après un rechargement ou un plantage, mais n’enregistre pas le fichier à votre place."
     },
     "rev:designcraft:v.bad[1]": {
       "h": "cff3d08c10e3",
       "t": "**Le texte importé peut disparaître.** Des titres ont disparu lorsque des polices manquaient, et DesignCraft ignore les notes de fin sans avertissement."
     },
     "rev:designcraft:v.bad[2]": {
-      "h": "84dac5a861e2",
-      "t": "**Transfert vers InDesign peu fiable.** Seulement 5 mises en page sur 16 ont été récupérées intactes dans InDesign."
+      "h": "c301ee34e92f",
+      "t": "**Pages manquantes.** La plupart des mises en page renvoyées à InDesign en IDML ont changé. Certaines ont perdu la première page."
     },
     "rev:designcraft:v.bad[3]": {
       "h": "e1a97b05c534",
@@ -113,16 +113,16 @@
       "t": "InDesign sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:designcraft:method[2][0]": {
-      "h": "c77a78296f3b",
-      "t": "Nous avons pu comparer 16 des 20 mises en page IDML. Trois ne permettaient pas une comparaison équitable et nous en avons exclu une avant le test.\n\nNous avons modifié le texte une fois dans DesignCraft, enregistré la mise en page au format IDML, puis l’avons rouverte dans InDesign avec un script. Nous avons comparé chaque page exportée à la copie rouverte par InDesign, en autorisant uniquement la modification prévue.\n\nNous avons utilisé une comparaison automatisée et deux modèles d’IA. Une troisième lecture a permis de trancher les désaccords, avec deux recours à un modèle du premier duo.\n\nCinq mises en page ont réussi, dont quatre issues du même projet. Aucune des neuf mises en page avec des images liées n’a réussi, même si les images n’étaient pas toujours en cause.\n\nTrois mises en page ont changé de couleur et perdu leurs profils colorimétriques, mais nous n’avons pas pu en déterminer la cause. Deux ont perdu leur page de garde et deux ont modifié les sauts de ligne.\n\nD’autres mises en page ont perdu les italiques ou l’espacement des paragraphes, ou ont décalé un cadre ou une image. InDesign a planté deux fois avec une même mise en page."
+      "h": "6383c06d23c4",
+      "t": "Nous avons pu comparer 16 des 20 mises en page IDML. Trois ne permettaient pas une comparaison équitable et nous en avons exclu une avant le test.\n\nNous avons modifié le texte une fois dans DesignCraft, enregistré la mise en page au format IDML, puis l’avons rouverte dans InDesign avec un script. Nous avons comparé chaque page exportée à la copie rouverte par InDesign, en autorisant uniquement la modification prévue.\n\nNous avons utilisé une comparaison automatisée et deux modèles d’IA. Une troisième lecture a permis de trancher les désaccords, avec deux recours à un modèle du premier duo.\n\n5 mises en page sur 16 ont réussi, dont quatre issues du même projet. Aucune des neuf mises en page avec des images liées n’a réussi, même si les images n’étaient pas toujours en cause.\n\nTrois mises en page ont changé de couleur et perdu leurs profils colorimétriques, mais nous n’avons pas pu en déterminer la cause. Deux ont perdu leur page de garde et deux ont modifié les sauts de ligne.\n\nD’autres mises en page ont perdu les italiques ou l’espacement des paragraphes, ou ont décalé un cadre ou une image. InDesign a planté deux fois avec une même mise en page."
     },
     "rev:designcraft:compat.heading": {
       "h": "784d5bc876a8",
       "t": "Peut-on renvoyer un projet DesignCraft dans InDesign ?"
     },
     "rev:designcraft:compat.body": {
-      "h": "298c21f2cac9",
-      "t": "**Vous pouvez envoyer une copie modifiable, mais vous ne pouvez pas enregistrer un fichier InDesign .indd.** DesignCraft exporte de l'IDML, qu'InDesign peut ouvrir.\n\nSi la mise en page doit correspondre exactement, continuez à modifier dans InDesign. Les couleurs peuvent décaler au retour même si les valeurs de couleur restent les mêmes."
+      "h": "507d5c129d6f",
+      "t": "DesignCraft peut exporter une copie IDML modifiable, mais il **ne peut pas enregistrer .indd**. Si la mise en page doit correspondre exactement, continuez à travailler dans InDesign. Les couleurs peuvent changer au retour même si les valeurs colorimétriques restent les mêmes."
     },
     "rev:designcraft:compat.evidence": {
       "h": "c42683ae1a25",
@@ -133,8 +133,8 @@
       "t": "Ce que vous fournissez"
     },
     "rev:designcraft:compat.table.takeaway": {
-      "h": "e4614c12c0bf",
-      "t": "**Seules 5 mises en page IDML retournées sur 16 correspondaient dans InDesign**, et aucune des neuf comportant des images liées n’a réussi."
+      "h": "ebc5f02a1d2a",
+      "t": "**Ne comptez pas sur DesignCraft pour renvoyer une mise en page vers InDesign.** La plupart sont revenues modifiées, et aucune de celles avec des images liées n’est revenue intacte."
     },
     "rev:designcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -145,16 +145,16 @@
       "t": "À quoi s’attendre"
     },
     "rev:designcraft:compat.table.row[0].c[0]": {
-      "h": "531194bf8355",
-      "t": "5 mises en page sur 16 validées"
+      "h": "f13fb51e49b3",
+      "t": "La plupart ont changé"
     },
     "rev:designcraft:compat.table.row[0].c[1]": {
-      "h": "85d422b015cb",
-      "t": "Les couleurs ont décalé, les sauts de ligne ont bougé, **deux mises en page ont perdu leur première page**, et un fichier exporté a fait planter InDesign à l'ouverture."
+      "h": "bea24fd96bf0",
+      "t": "Les couleurs ont changé, les retours à la ligne ont bougé, certaines mises en page **ont perdu la première page** et un fichier a fait planter InDesign les deux fois où nous l’avons ouvert."
     },
     "rev:designcraft:compat.table.row[1].c[0]": {
-      "h": "0855ed41239f",
-      "t": "0 mise en page sur 9 validée"
+      "h": "3ba1341a5c48",
+      "t": "Aucune ne correspondait"
     },
     "rev:designcraft:compat.table.row[1].c[1]": {
       "h": "38700158ac15",
@@ -169,12 +169,12 @@
       "t": "**Les colonnes se réorganisent au fur et à mesure que vous déplacez la peinture.** Les lignes raccourcissent du côté vers lequel elle se déplace et remplissent l’espace qu’elle laisse derrière elle."
     },
     "rev:designcraft:story:missing-text.b[1].t[0]": {
-      "h": "84f6295b13d9",
-      "t": "Les blocs liés vous évitent de couper et coller des paragraphes entre les pages. Quand nous avons ajouté une ligne en haut, le texte supplémentaire a continué directement dans le bloc suivant."
+      "h": "9838f8a640e8",
+      "t": "Les cadres liés vous évitent de couper et coller des paragraphes d’une page à l’autre."
     },
     "rev:designcraft:story:missing-text.b[2].t[0]": {
-      "h": "dbd69370202f",
-      "t": "Un article peut toujours manquer de place à la fin du dernier bloc lorsque le nombre de pages est fixe, ce qui coupe la fin."
+      "h": "b8cda8f6f730",
+      "t": "Si le nombre de pages est fixe, **vérifiez le dernier paragraphe** après avoir déplacé une image. Les colonnes peuvent bien se répartir pendant que la fin de l’article est coupée."
     },
     "rev:designcraft:story:missing-text.clip.alt": {
       "h": "045617fba3c2",
@@ -185,12 +185,12 @@
       "t": "Puis-je réutiliser une ancienne mise en page InDesign ?"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "00a1d88574f3",
-      "t": "**Sur Linux, nous avons ouvert un prospectus .indd et modifié un titre.** La modification a survécu à la réouverture de la copie DesignCraft, mais quatre polices manquaient et le texte débordait de ses cadres. L’outil en ligne de commande a perdu du texte dans les quatre fichiers .indd essayés séparément."
+      "h": "20ae5801bbc2",
+      "t": "**Vérifiez où se termine le texte.** Sous Linux, notre modification du titre a survécu dans la copie DesignCraft d’un prospectus .indd, mais avec des polices de substitution l’application a signalé un débordement dans chaque bloc de texte."
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
-      "h": "3674253b0053",
-      "t": "Des polices manquantes peuvent provoquer un débordement de texte généralisé, et les cadres peuvent toujours rogner le texte même lorsque les polices et les images d’origine sont installées. Ci-dessous, l’ouverture d’un livret IDML sans ses polices substitue chaque ligne de la table des matières en rose et signale 78 erreurs."
+      "h": "47657006c62d",
+      "t": "L’outil en ligne de commande séparé de DesignCraft a perdu du texte dans chaque fichier .indd essayé. Même avec les polices et images d’origine, notre livret avait des cadres qui coupaient le texte. Dans l’exemple IDML ci-dessous, le rose marque les polices manquantes dans toute la page de sommaire."
     },
     "rev:designcraft:story:open-indd.b[3].t[0]": {
       "h": "9d65bd36ba64",
@@ -225,8 +225,8 @@
       "t": "Puis-je utiliser DesignCraft pour un publipostage ?"
     },
     "rev:designcraft:story:data-merge.b[0].t[0]": {
-      "h": "6fdd31700910",
-      "t": "**Pour les lettres ou les invitations personnalisées, continuez à utiliser InDesign.** Nous n’avons pas pu sélectionner notre liste d’adresses dans la fusion de données de DesignCraft, et donc pas produire les exemplaires individuels."
+      "h": "2911f43baa3c",
+      "t": "Pour des lettres ou des invitations personnalisées, **continuez à utiliser InDesign**. Dans l’édition web de DesignCraft installée via Agent-Native, nous n’avons pas pu sélectionner notre liste d’adresses dans Data Merge pour produire des copies individuelles."
     },
     "rev:designcraft:story:data-merge.b[1].t[0]": {
       "h": "699983f561d9",
@@ -237,12 +237,12 @@
       "t": "DesignCraft peut-il créer un PDF pour une imprimerie ?"
     },
     "rev:designcraft:story:print-pdf.b[0].t[0]": {
-      "h": "33eab6c21876",
-      "t": "**Oui, même si vous devez sélectionner vous-même PDF/X-1a ou PDF/X-4.** Le préréglage Commercial Printing ne choisit pas automatiquement une norme PDF/X."
+      "h": "527c5b10dad4",
+      "t": "**Oui, mais choisissez vous-même PDF/X-1a ou PDF/X-4.** Demandez à votre imprimeur lequel il veut. Le préréglage Commercial Printing n’en choisit aucun pour vous."
     },
     "rev:designcraft:story:print-pdf.b[1].t[0]": {
-      "h": "46d16c132f37",
-      "t": "Un PDF placé ou des couleurs RGB dans la mise en page peuvent échouer au contrôle PDF/X-4. PDF/X-1a convertit automatiquement le RGB, même si un utilisateur a signalé des bandes grises ou brunes dans des dégradés bleus."
+      "h": "3e1a53297f0f",
+      "t": "Nos vérifications PDF/X ne concernaient que l’outil en ligne de commande. Un PDF placé ou des couleurs RVB dans la mise en page peuvent faire échouer son contrôle PDF/X-4. PDF/X-1a convertit automatiquement le RVB, même si un utilisateur a signalé des bandes grises ou brunes dans des dégradés bleus."
     },
     "rev:designcraft:qa[0][0]": {
       "h": "64a65ac7793f",
@@ -273,8 +273,8 @@
       "t": "DesignCraft est-il prêt pour des travaux d’impression payants ?"
     },
     "rev:designcraft:qa[2][1]": {
-      "h": "50d02b6d8402",
-      "t": "**DesignCraft est toujours en pré-alpha.** Seuls 5 échanges IDML sur 16 sont revenus intacts, les couleurs RGB peuvent échouer aux contrôles PDF/X-4, et PDF/X-1a présente un bug signalé de bandes dans les dégradés."
+      "h": "f4e7432efb23",
+      "t": "**DesignCraft est encore en pré-alpha.** La plupart des mises en page IDML ont changé au retour dans InDesign. Dans nos vérifications en ligne de commande, des couleurs RVB pouvaient faire échouer la validation PDF/X-4. Un utilisateur a signalé des bandes dans des dégradés bleus avec PDF/X-1a."
     },
     "rev:designcraft:qa[2][2]": {
       "h": "f7b8528380d0",
@@ -285,8 +285,8 @@
       "t": "Puis-je ouvrir mes anciennes mises en page dans DesignCraft après avoir résilié InDesign ?"
     },
     "rev:designcraft:qa[3][1]": {
-      "h": "34d0665c483e",
-      "t": "**Testez une copie avant de résilier.** Sur Mac, DesignCraft a conservé nos modifications apportées à un modèle de texte et à une brochure de huit pages. Il a remplacé les polices manquantes dans les deux. Les quatre fichiers .indd que nous avons essayés séparément avec l’outil en ligne de commande ont perdu du texte, et DesignCraft supprime les notes de fin sans avertissement."
+      "h": "1c658f05c49b",
+      "t": "**Essayez une copie avant de résilier.** L’édition web a conservé nos modifications d’un modèle de texte et d’une brochure dans des copies DesignCraft, mais a remplacé les polices manquantes dans les deux. Chaque fichier .indd essayé avec l’outil en ligne de commande séparé a perdu du texte. DesignCraft supprime les notes de fin sans avertissement."
     },
     "rev:designcraft:qa[3][2]": {
       "h": "6e8cc8039d9e",
@@ -309,8 +309,8 @@
       "t": "DesignCraft enregistre-t-il mon travail de façon fiable ?"
     },
     "rev:designcraft:qa[5][1]": {
-      "h": "02940ffc857e",
-      "t": "**Les modifications non enregistrées sont perdues dans l’application disponible ici**, et un utilisateur a signalé un long document qui s’ouvrait mais ne voulait pas s’enregistrer."
+      "h": "6c4cf7fcd78b",
+      "t": "**La version qu’Agent-Native installe récupère les modifications non enregistrées après un rechargement ou un plantage**, mais n’enregistre pas le fichier à votre place. Un utilisateur a signalé un long document qui s’ouvrait mais ne voulait pas s’enregistrer."
     },
     "rev:designcraft:qa[5][2]": {
       "h": "039cf9db6f6d",
@@ -433,8 +433,8 @@
       "t": "Non noté"
     },
     "rev:designcraft:note:open-indd-files": {
-      "h": "9aac1fc85d08",
-      "t": "DesignCraft convertit les fichiers InDesign à l’ouverture et supprime silencieusement les notes de fin. Les quatre fichiers ouverts avec l’outil en ligne de commande ont perdu du texte et trois manquaient de polices. Sur Linux, nous avons pu modifier un titre dans un prospectus importé et rouvrir la copie DesignCraft."
+      "h": "2e9ea7c697a1",
+      "t": "Enregistrez une copie DesignCraft et vérifiez qu’il ne manque pas de texte. Notre modification du titre a survécu dans l’application Linux, mais le prospectus avait du texte qui débordait. Chaque fichier .indd essayé avec l’outil en ligne de commande séparé a perdu du texte, même un fichier avec ses polices d’origine. DesignCraft supprime aussi les notes de fin sans avertissement."
     },
     "rev:designcraft:note:paragraph-and-character-styles": {
       "h": "177a87bb8e9f",
@@ -469,12 +469,12 @@
       "t": "Les deux applications permettent de prévisualiser une couleur d’impression à la fois, y compris les tons directs."
     },
     "rev:designcraft:note:epub-books": {
-      "h": "72d152ae2519",
-      "t": "Dans DesignCraft, utilisez File → Export EPUB → Choose pour choisir une couverture. Notre ebook a conservé l’image d’origine. Dans DesignCraft, les deux chapitres sont apparus dans la table des matières une fois que nous avons marqué les titres comme h1, activé Split Document et divisé selon les balises d’exportation. Dans DesignCraft, les pages fixes s’exportent sous forme d’images plutôt que de texte actif."
+      "h": "6fd0fab89f37",
+      "t": "Dans DesignCraft, utilisez File → Export EPUB → Choose pour choisir une couverture. Notre ebook a conservé l’image d’origine. Dans l’édition web, nous avons fait apparaître les titres de chapitre dans le sommaire en réglant le style de titre pour l’exporter en h1, en activant Split Document dans ce style et en divisant par balises d’exportation. Les pages fixes s’exportent en images plutôt qu’en texte actif."
     },
     "rev:designcraft:note:contents-indexes-and-multi-file-books": {
-      "h": "6b2e04ea96a2",
-      "t": "Dans DesignCraft, choisissez New Book, ajoutez chaque chapitre et utilisez Update Numbering. Nos deux chapitres ont rempli les pages 1–4 et 5–8 d’un même PDF. Nous n’avons pas testé d’index partagé."
+      "h": "67c169129f1f",
+      "t": "Dans DesignCraft, choisissez New Book, ajoutez chaque chapitre et utilisez Update Numbering. Les numéros de page ont continué d’un chapitre à l’autre dans notre PDF. Nous n’avons pas testé d’index partagé."
     },
     "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
       "h": "45e21744db44",
@@ -505,8 +505,8 @@
       "t": "Import IDML"
     },
     "rev:designcraft:story:open-indd.b[4].t[0]": {
-      "h": "d1f92005b7aa",
-      "t": "Demandez aussi une copie IDML. DesignCraft a remplacé les polices manquantes dans les deux fichiers .indd que nous avons ouverts sur Mac. Vérifiez les sauts de ligne avant d’imprimer."
+      "h": "4a7836a1b9c5",
+      "t": "Demandez aussi une copie IDML. Vérifiez les polices et les retours à la ligne avant d’imprimer. L’édition web a remplacé des polices dans les deux mises en page .indd essayées."
     },
     "rev:designcraft:story:print-pdf.clip.alt": {
       "h": "9306a3a3c589",

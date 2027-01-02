@@ -35,7 +35,7 @@ const esES = {
       "wispr-flow":
         "Hex pegó en el cursor y eliminó las muletillas en nuestra prueba en Linux, y siguió funcionando sin conexión. Handy es dictado offline sencillo y OpenWhispr añade limpieza y traducción. Elijas la que elijas, di el mismo nombre y la misma frase en cada app y comprueba los nombres que escribe, incluso los que añadiste a su vocabulario.",
       "openai-skydive":
-        "Freefall, Opensky, DeskDive y LocalDive funcionan localmente con los modelos que elijas. En nuestras pruebas en Linux, ninguno cambió nuestra celda de prueba, así que ejecuta primero una tarea pequeña por tu cuenta antes de confiar en ellos.",
+        "En un Mac, Freefall es lo que más se acerca a Skydive gratis. Opensky, DeskDive y LocalDive necesitan más comprobación. Escojas la que escojas, empieza con algo pequeño y abre el archivo para asegurarte de que está bien.",
       tldraw:
         "Usa Excalidraw para esbozar una idea en equipo en tiempo real con cifrado de extremo a extremo. Si prefieres organizar varios diagramas en páginas separadas dentro de un mismo archivo, elige tldraw.",
       "google-docs":
@@ -248,6 +248,55 @@ const esES = {
           "Haz clic derecho en un hilo y elige Compaction → Loop. Cada turno empieza con la nota del hilo. Pulsa el icono de bucle para editarla. El historial completo sigue visible.",
         alt: "El menú Compaction muestra Standard, Eager, Stateless y Loop, con Loop seleccionado.",
       },
+      captains: {
+        task: "Asigna una función a cada agente",
+        workflow:
+          "Crea un capitán en la barra lateral y describe su tarea. Ábrelo para retomar la conversación o buscar los hilos que inició.",
+        alt: "Retratos pixelados de los capitanes sobre sus hilos en T3 Code.",
+        link: "Captains · @be_arsh",
+      },
+      foyer: {
+        link: "Foyer · @_spacepi",
+        task: "Consulta lo que necesita tu atención",
+        workflow:
+          "En Inicio puedes responder preguntas, revisar fallos y retomar chats. Elige tarjetas y fondo en Customize Foyer. Incluye Fleet y Actividad en vivo.",
+        alt: "Inicio con bandeja de entrada y chats recientes",
+      },
+      "foyer-fleet": {
+        link: "Foyer · @_spacepi",
+        task: "Organiza tus chats en un lienzo",
+        workflow:
+          "Abre Fleet junto al buscador. Arrastra las tarjetas para agruparlas, filtra con Live o pulsa un título para abrir el chat.",
+        alt: "Seis tarjetas de chat conectadas a un equipo",
+      },
+      "foyer-activity": {
+        link: "Foyer · @_spacepi",
+        task: "Sigue los archivos que lee y modifica el agente",
+        workflow:
+          "Pulsa el icono de pulso en el chat. En Touched, elige un archivo para ver su historial. Activa Follow en Files para seguir al agente por las carpetas.",
+        alt: "Tres archivos editados junto al chat",
+      },
+      "j3-code": {
+        link: "J3 Code · @worlz_",
+        task: "Dale a T3 Code un espacio compacto con estilo de vidrio",
+        workflow:
+          "Muestra los chats en una sola línea de forma predeterminada, pon las habilidades primero en el menú / y archiva los chats cerrados tras confirmar. Incluye Panel de espacio de trabajo y Selector de imágenes.",
+        alt: "Chat de lista de lanzamiento e hilos compactos con detalles del espacio de trabajo.",
+      },
+      "workspace-panel": {
+        link: "J3 Code · @worlz_",
+        task: "Reúne detalles del espacio de trabajo y uso en un panel lateral",
+        workflow:
+          "Abre el panel lateral derecho compacto inspirado en J3 desde el control nativo de detalles del hilo para ver el espacio de trabajo y el uso juntos. Contrae las secciones que no necesites.",
+        alt: "Espacio de trabajo y uso en el panel lateral.",
+      },
+      "image-switcher": {
+        link: "J3 Code · @worlz_",
+        task: "Salta directamente entre las imágenes de un grupo",
+        workflow:
+          "Abre un grupo de imágenes en T3 Code en escritorio y usa los botones con nombre debajo de la vista previa para cambiar al instante. Las teclas de flecha siguen funcionando.",
+        alt: "Glacier.png seleccionada entre Dusk.png y Sunrise.png.",
+      },
       "actual-budget-check-balances": {
         task: "Revisa una exportación de YNAB antes de importarla",
         workflow:
@@ -319,6 +368,16 @@ const esES = {
         alt: "En PhotoCraft, un floreo cursivo negro dibujado rápidamente con un pincel pequeño sobre el cielo de la foto del faro de Montara. Con Smooth brush la curva queda más redondeada.",
         beforeAlt:
           "En PhotoCraft sin Smooth brush, el mismo floreo negro muestra esquinas donde se unen las posiciones del ratón.",
+      },
+      "photocraft-turbo": {
+        task: "Abre PSD, exporta PNG y cambia el tamaño más rápido",
+        workflow:
+          "Acelera la apertura de PSD con capas, la composición de capas, la exportación PNG y el cambio de tamaño bicúbico. El gráfico usa otra imagen. Turbo reutiliza filas de píxeles idénticas, así que los patrones repetidos se benefician más que la mayoría de las fotos.",
+        alt: "Cambio de tamaño de una foto de 44 MP en Chrome. PhotoCraft tardó 2,29 s y Turbo 1,06 s.",
+        detailAlt:
+          "Patrón repetido, PhotoCraft y Turbo en segundos. Abrir PSD 1,75 y 0,73, exportar PNG 2,04 y 0,53, cambiar tamaño 2,22 y 0,51.",
+        actionAlt:
+          "Opción Bicúbica en Tamaño de imagen con proporciones vinculadas a 3840 × 2880 píxeles.",
       },
       "photocraft-check-fringes": {
         task: "Encuentra halos alrededor de un recorte",
@@ -741,6 +800,15 @@ const esES = {
       },
     },
     listing: {
+      drawio: {
+        features: {
+          "0": "Bibliotecas de formas para diagramas de flujo y redes",
+          "1": "Conectores que siguen a las formas cuando las mueves",
+          "2": "Varias páginas en un mismo diagrama",
+          "3": "Importa desde Visio (.vsdx)",
+          "4": "Exporta a PNG, SVG y PDF",
+        },
+      },
       handy: {
         overview:
           "Pulsa un atajo, habla y Handy pega tus palabras donde estés escribiendo. El modelo de voz se ejecuta en tu ordenador.\n\nGet instala Handy en Macs con Apple silicon. Handy pide acceso al micrófono y a accesibilidad, y descarga el modelo de voz que elijas antes del primer dictado.\n\nLos fragmentos de voz y el formato hablado trabajan sobre una copia del texto que pegas desde el historial de Handy. Los fragmentos sustituyen una frase guardada. El formato convierte “new line” y “new paragraph” en saltos. Ninguno cambia lo que Handy escribe mientras dictas.",
@@ -824,6 +892,13 @@ const esES = {
       "figcraft-pdf-page-order": "Orden de páginas del PDF",
       "thread-notifications": "Notificaciones por hilo",
       "thread-compaction": "Modo de compactación de hilos",
+      captains: "Captains",
+      foyer: "Foyer",
+      "foyer-fleet": "Foyer Fleet",
+      "foyer-activity": "Actividad en vivo",
+      "j3-code": "J3 Code",
+      "workspace-panel": "Panel de espacio de trabajo",
+      "image-switcher": "Selector de imágenes",
       "excalidraw-run-diagram": "Reproducir diagrama",
       "drawdb-copy-join": "Copiar JOIN",
       "drawdb-find-unindexed-keys": "Buscar claves sin índice",
@@ -890,6 +965,7 @@ const esES = {
       "texturecraft-check-seams": "Revisar costuras",
       "texturecraft-budget-maps": "Presupuesto de mapas",
       "photocraft-keep-the-warp": "Mantener la curvatura",
+      "photocraft-turbo": "PhotoCraft Turbo",
       "photocraft-check-fringes": "Revisar halos",
       "photocraft-smooth-brush": "Pincel suave",
       "posthog-rotate-dashboards": "Alternar paneles",
@@ -1054,6 +1130,17 @@ const esES = {
         "Haz clic derecho en un hilo para activar avisos, sonido o silencio solo en ese chat.",
       "thread-compaction":
         "Elige cuánto historial conserva cada hilo de T3 Code. Inicia cada ciclo con una nota breve.",
+      captains:
+        "Ten tus agentes y sus hilos arriba en la barra lateral. Por @be_arsh.",
+      foyer: "Consulta lo que necesita tu atención",
+      "foyer-fleet": "Organiza tus chats en un lienzo",
+      "foyer-activity": "Sigue los archivos que lee y modifica el agente",
+      "j3-code":
+        "Chats compactos en una línea por defecto, espacio con estilo de vidrio, habilidades primero en el menú / y archivo de chats cerrados con confirmación. Incluye Panel de espacio de trabajo y Selector de imágenes.",
+      "workspace-panel":
+        "Panel lateral derecho compacto inspirado en J3 que agrupa detalles del espacio de trabajo y uso con secciones plegables, abierto desde el control nativo de detalles del hilo.",
+      "image-switcher":
+        "Abre un grupo de imágenes en T3 Code en escritorio y salta directamente entre ellas con botones con nombre bajo la vista previa, manteniendo las teclas de flecha.",
       "excalidraw-run-diagram":
         "Pulsa el botón de reproducción y sigue un pulso por las flechas del diagrama.",
       "mailspring-check-recipients":
@@ -1193,6 +1280,8 @@ const esES = {
         "Compara la memoria gráfica estimada que usan tus texturas a resolución completa y a la mitad.",
       "photocraft-keep-the-warp":
         "Mantén una deformación de 4 × 2, 2 × 4 o 4 × 4 al usar Replace Contents en un objeto inteligente.",
+      "photocraft-turbo":
+        "Acelera la apertura de PSD con capas, la composición de capas, la exportación PNG y el cambio de tamaño bicúbico.",
       "photocraft-check-fringes":
         "Encuentra halos claros u oscuros alrededor de un recorte y salta a cada uno en Select and Mask.",
       "photocraft-smooth-brush":
@@ -1686,8 +1775,7 @@ const esES = {
       presenton:
         "Prepara diapositivas a mano o con el modelo de IA que elijas.",
 
-      anarlog:
-        "Toma notas de reuniones y transcribe voz en un Mac con chip de Apple y macOS 26 o posterior.",
+      anarlog: "Graba reuniones y toma notas.",
       kdenlive:
         "Edita vídeo en una línea de tiempo multipista en un Mac con chip de Apple.",
       audacity: "Limpia y corta pódcast, entrevistas y locuciones.",
@@ -1820,7 +1908,7 @@ const esES = {
       "Elige el trabajo que haces una y otra vez, o explora los {{articles}} para encontrar plantillas y guías prácticas.",
     articles: "Artículos",
     articlesIntro:
-      "Guías y explicaciones para el trabajo recurrente con agentes de IA.",
+      "Experimentos con herramientas de codificación con IA y ayuda paso a paso con las reuniones, los informes y las presentaciones que haces cada semana.",
     articleCount_one: "{{count}} artículo",
     articleCount_many: "{{count}} de artículos",
     articleCount_other: "{{count}} artículos",
@@ -4880,12 +4968,16 @@ const esES = {
     sourceLink: "gratuito y de código abierto",
   },
   speed: {
+    timedApart:
+      "{{app}} y {{original}} se cronometraron en pruebas distintas, así que sus notas de velocidad no se pueden comparar directamente.",
+    stepsOnly:
+      "Estos tiempos solo incluyen los pasos que se muestran. Las diferencias pequeñas pueden deberse a la actividad en segundo plano.",
     linkedTests:
       "{{shared}} participó en dos pruebas y lo usamos para poner a {{extra}} en la misma escala que la prueba con {{other}}. Esto supone que la diferencia entre {{extra}} y {{shared}} sería la misma en esas tareas.",
     separateTests:
       "{{shared}} aparece en dos comparaciones. Su nota proviene de la prueba con {{other}}. La nota de {{extra}} proviene de una prueba separada contra {{shared}}.",
     timedVersion:
-      "Medimos la velocidad de {{app}} {{timed}}. No hemos medido la versión {{checked}}, usada en la mayoría de las comprobaciones de esta página.",
+      "Los tiempos de {{app}} corresponden a {{timed}}. No hemos cronometrado {{checked}}, la versión que cubre la mayor parte de esta página.",
     timedMacDocs:
       "Medimos la velocidad de {{app}} {{timed}} en un Mac. La mayoría de las demás comprobaciones de esta página proceden de su documentación de la versión {{checked}}.",
     lightroomClassicTimed:
@@ -4900,28 +4992,18 @@ const esES = {
       "Solo probamos tldraw y Excalidraw en nuestras propias páginas de prueba locales, con 3240 asientos por plano. AFFiNE no participó en esta prueba.",
     drawioTimed:
       "draw.io obtuvo una B, muy cerca de la A. Consiguió 89,9 puntos y la A empieza en 90. Al omitir una ronda cada vez, la puntuación varió entre 89,79 y 90,15. Está justo en el límite entre la B y la A. Evaluamos draw.io frente a Excalidraw con ocho planos de 3240 asientos cada uno. Ambos editores se ejecutaron en local y sin conexión. Lucidchart no participó en esta prueba. La A de Excalidraw procede de otra prueba con tldraw.",
-    retimingSpreadsheets:
-      "Estamos volviendo a medir cómo recalculan, pegan y ordenan estas hojas de cálculo, así que estas notas de velocidad pueden cambiar.",
-    retimingPhotos:
-      "Estamos volviendo a medir cómo suben fotos y crean álbumes estas dos apps de fotos, así que estas notas de velocidad pueden cambiar.",
-    retimingOpen:
-      "Estamos volviendo a medir cómo se abren estas apps, así que estas notas de velocidad pueden cambiar.",
-    retimingTest:
-      "Estamos volviendo a cronometrar esta prueba, así que estas notas de velocidad pueden cambiar.",
-    retimingCopies:
-      "Estamos volviendo a cronometrar esta prueba, así que estas notas de velocidad pueden cambiar. Los tiempos de copia se están repitiendo porque no podemos confirmar que todas fueran copias.",
-    retimingMonth:
-      "Estamos volviendo a cronometrar cómo cambian de mes estos dos calendarios. Las notas de velocidad no han cambiado.",
-    retimingPainting:
-      "Estamos volviendo a cronometrar ArmorPaint frente a TextureCraft, así que las notas de velocidad de esa prueba pueden cambiar.",
-    retimingSlides:
-      "Estamos volviendo a cronometrar cómo estas tres apps de diapositivas abren presentaciones, sustituyen imágenes y exportan a PDF, así que sus notas de velocidad pueden cambiar.",
-    retimingViewing:
-      "Estamos volviendo a cronometrar cómo muestran un diseño estas dos apps, así que sus notas de velocidad pueden cambiar.",
+    noteAudioCheck:
+      "La A de Audacity no es segura. Estas notas proceden de Mac distintos del mismo modelo. Una comprobación de las tres apps en un solo Mac, el 31 de diciembre, dio a Audacity una B (89,0 frente a 92,8 aquí). Durante sus cinco rondas se estuvo ejecutando un reconocimiento de texto ajeno a la prueba, que ocupó de media cerca de un núcleo del procesador, con un efecto desconocido. Las notas publicadas no cambian.",
+    noteHalfSizeRecordings:
+      "En Final Cut Pro, Kdenlive, FilmCraft y Shotcut, las grabaciones a media escala pueden haber pasado por alto pequeños cambios al final de la apertura y los saltos, así que sus notas de velocidad pueden cambiar.",
     mailAppsTimed:
       "Nuestras notas de velocidad para MailCraft y Thunderbird comparan solo esas dos aplicaciones, en Linux, con 100,000 mensajes inventados. Cronometramos la aplicación de escritorio de MailCraft en Linux. Outlook no estaba en esa prueba.",
   },
   grades: {
+    noScores: "Estas aplicaciones no tienen puntuación en esta comparación.",
+    seeResults: "Ver los resultados de edición",
+    notGradedWeighted:
+      "Sin calificar: {{columns}}. Esta puntuación es una media ponderada de sus demás calificaciones.",
     app: "App",
     tableLabel: "Notas de cada app",
     about: "Sobre estas notas",
@@ -5041,6 +5123,7 @@ const esES = {
       "Describe en Agent-Native qué **función quieres añadir a {{name}}**. Los siguientes mods aún no se pueden instalar.",
   },
   guideSections: {
+    switchHeading: "¿Qué puedo llevarme de {{from}} a {{apps}}?",
     chartScale:
       "Cada gráfico tiene su propia escala, así que compara los números y no la altura de las barras. «Normalmente» es el valor central de las semanas o los meses en los que hubo alguno.",
     downloadMeasurements: "Descargar {{count}} mediciones (CSV)",
@@ -5090,13 +5173,13 @@ const esES = {
   },
   gradePreview: {
     takeaway: {
-      weekAll:
-        "Hubo cambios en las {{total}} semanas, normalmente unos {{usual}} por semana.",
-      weekNew:
-        "Hubo cambios en las {{total}} semanas desde que empezó, normalmente unos {{usual}} por semana.",
-      weekSome:
-        "Hubo cambios en {{busy}} de {{total}} semanas, normalmente unos {{usual}} en cada una.",
-      weekFew: "Solo hubo cambios en {{busy}} de {{total}} semanas.",
+      weekAll: "El código cambia todas las semanas.",
+      weekNew: "El código ha cambiado todas las semanas desde que empezó.",
+      weekAlmost: "El código cambia casi todas las semanas.",
+      weekMost: "El código cambia la mayoría de las semanas.",
+      weekHalf: "El código cambia en torno a la mitad de las semanas.",
+      weekRare: "El código solo cambia de vez en cuando.",
+      weekFew: "El código solo cambió en {{busy}} de {{total}} semanas.",
       weekNone: "No hubo cambios contados en estas {{total}} semanas.",
       monthAll:
         "Hubo mejoras todos los meses, normalmente unas {{usual}} al mes.",
@@ -5291,11 +5374,11 @@ const esES = {
     omegaOriginal: "Original",
     omegaPhotoCraftMac: "PhotoCraft para Mac",
     templateMethod:
-      "Usamos plantillas gratuitas de Photoshop de dos sitios de diseño con la edición web de PhotoCraft, versión 0.24.6, y Compositor 1.9.5. Comparamos cómo se veía cada plantilla en la app y en Photoshop. Luego hicimos un cambio en la app, guardamos un PSD y lo comparamos en Photoshop con el mismo cambio hecho allí. Un script comprobó que cada cambio estuviera presente. Dos revisores de IA compararon las imágenes sin saber qué app las había creado. Cuando no coincidían, un tercero decidía. Habíamos previsto 20 plantillas, pero solo 19 superaron nuestras comprobaciones. Una descarga superaba nuestro límite habitual de 100 MB. Después de que otras quedaran descartadas, subimos el límite a 250 MB para incluirla. Principales problemas en las plantillas que fallaron en PhotoCraft: textura, brillo o sombreado ausentes o más planos al abrir el archivo (3). En las tres, la copia guardada se veía bien en Photoshop. Principales problemas en las plantillas que fallaron en Compositor: textura, luz o sombreado ausentes o más planos (7) y colores claramente distintos (2).",
+      "Las plantillas son archivos gratuitos de Photoshop de dos sitios de diseño. Las apps eran la edición web de PhotoCraft 0.24.6 y Compositor 1.9.5. Comparamos cómo se veía cada plantilla en la app y en Photoshop. Luego hicimos una edición en la app, guardamos un PSD y lo comparamos en Photoshop con la misma edición hecha allí. Un script comprobó que cada edición estuviera presente. Dos revisores de IA compararon las imágenes sin saber qué app las había creado. Cuando no coincidían, un tercero decidía. Habíamos previsto 20 plantillas, pero solo 19 superaron nuestras comprobaciones. Una descarga era mayor que nuestro límite habitual de 100 MB. Después de que otras quedaran descartadas, subimos el límite a 250 MB para incluirla. Principales problemas en las plantillas que fallaron en PhotoCraft: textura, brillo o sombreado ausente o más plano al abrir el archivo (3). En las tres, la copia guardada se veía bien en Photoshop. Principales problemas en las plantillas que fallaron en Compositor: textura, luz o sombreado ausente o más plano (7) y colores claramente distintos (2).",
     gradeLabel:
       "PhotoCraft superó 17 de los 22 archivos aptos para la comparación. Compositor superó nueve. Cinco de esos nueve volvieron menos editables: se perdió un ajuste de color, o los Smart Objects, formas o capas de relleno pasaron a ser píxeles simples. Estos {{total}} archivos de muestra pequeños no cuentan para la nota.",
     soloGrade:
-      "Estos {{total}} archivos de muestra pequeños no cuentan para la nota. En nuestra prueba original, un ajuste de Tono/Saturación volvió grises las zonas verdes. El verde volvió en Agent-Native Desktop 0.2.2541, aunque los colores de la izquierda seguían difiriendo.",
+      "Estos {{total}} archivos de muestra pequeños no cuentan para una nota. Los cambios de tono y saturación aún pueden verse distintos en Photoshop.",
     soloHandoff:
       "Los 26 archivos PSD de PhotoCraft se volvieron a abrir en Photoshop con sus capas. El único cambio fue una capa vacía, así que estos resultados no cubren cambios en máscaras, texto o filtros.",
     handoff: "Cómo se comparan las dos apps para Mac",
@@ -5345,7 +5428,7 @@ const esES = {
     switchOr: "{{a}} o {{b}}",
     switchBring: "Lo que traes",
     switchLead:
-      "**Algunos diseños PSD pierden textura, brillo o sombreado en otro editor.** Ni PhotoCraft ni Compositor reproducen todos los efectos de Photoshop.",
+      "**Comprueba primero las sombras, la textura y el brillo.** Ni PhotoCraft ni Compositor reproduce todos los efectos de Photoshop.",
     switchRowTemplates: "Plantillas de Photoshop",
     switchLookedRight: "{{passed}} de {{total}} se veían bien",
     switchRowLayer: "Mover u ocultar una capa en ellas",
@@ -5355,10 +5438,10 @@ const esES = {
     switchOpenedSmall: "Abrió nuestro archivo de prueba pequeño",
     switchDidntOpen: "No se abrió",
     switchNoteWebSamples:
-      "**En la edición web de PhotoCraft (0.24.6), 12 de 22 muestras pequeñas de PSD coincidieron exactamente con los colores de Photoshop.** Cinco más estuvieron dentro de ocho niveles por canal de color (17 de 22 dentro de ese margen), excluyendo tres archivos de 32-bit y uno con un recorte distinto; estas muestras son independientes de las plantillas. ",
+      "**La mayoría de los colores coinciden o se acercan.** Algunos de nuestros archivos de muestra pequeños se veían claramente distintos, así que comprueba cualquier color en el que no puedas permitirte fallar. ",
     switchNoteResultsLink: "Resultados",
     switchNoteBackInPs:
-      "**Un archivo puede verse distinto en PhotoCraft y aun así verse bien de vuelta en Photoshop.** Las 23 muestras de ocho bits coincidieron exactamente con los originales de vuelta en Photoshop. Solo añadimos una capa vacía en la edición web. Los 26 archivos se volvieron a abrir con esa capa y con las mismas dimensiones, profundidad de color y tipos de capa. ",
+      "**Un archivo puede verse distinto en PhotoCraft y aun así verse bien de vuelta en Photoshop.** Comprueba allí tus propios cambios antes de devolver un archivo. ",
     switchNoteBackInPsLink: "Archivos de vuelta en Photoshop",
     photoshopVerdict:
       "**Elige PhotoCraft si buscas capas y atajos familiares.** Puedes devolver un PSD con capas para revisiones, pero revísalo primero en Photoshop.\n\nElige Compositor para ediciones rápidas en Mac si prefieres un espacio de trabajo más sencillo y sueles entregar una imagen terminada. Elige GIMP para filtros y scripts.\n\nQuédate con Photoshop cuando un cliente necesite que cada parte de un PSD siga siendo editable o tu equipo dependa de complementos, acciones o maquetas reutilizables con Smart Objects.",

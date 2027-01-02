@@ -149,8 +149,8 @@
       "t": "我們在本機的一台 Mac 上，於 Chrome 159 中執行 Graphviz Online 的網頁編輯器（ecaf161a）。它的程式碼會把你輸入的文字送到 DOT 解析器。我們輸入了兩個公開 .graffle 檔案的完整文字。兩者都在第一行給出語法錯誤。每次嘗試之前和之後，一張 DOT 圖表都能運作。在同一個離線瀏覽器副本中，語法錯誤顯示時重新載入，未儲存的編輯會在沒有警告的情況下被清除；我們沒有測試其他瀏覽器或 Agent-Native Mac 版。"
     },
     "rev:graphviz:method[3][0]": {
-      "h": "338752ee6ef5",
-      "t": "我們使用相同的 18 個地點和 51 條路線比較了八種版面配置。Patchwork 顯示了全部 18 個地點，但沒有顯示任何路線。其他七種都顯示了所有路線。"
+      "h": "60e8a29d672b",
+      "t": "我們使用相同的 18 個地點和 51 條路線比較了八種版面配置。Patchwork 顯示了全部 18 個地點，但沒有顯示任何路線。其他七種都顯示了所有路線。另外，OmniGraffle 7.26.1 匯入了我們的 DOT 檔案及其標籤。"
     },
     "rev:graphviz:compat.heading": {
       "h": "75fa7d4c15cf",
@@ -193,8 +193,8 @@
       "t": "我們的 DOT 檔案匯入成功"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "9f6282664aa9",
-      "t": "OmniGraffle 表示僅支援 DOT 語言的一部分。OmniGraffle 7.26.1 匯入了我們的 DOT 檔案及其標籤。"
+      "h": "c9ee280578b5",
+      "t": "OmniGraffle 表示僅支援 DOT 語言的一部分，不過它匯入了我們的 DOT 檔案及其標籤。"
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -229,8 +229,8 @@
       "t": "你可以從 Engine 選單切換版面配置，不必編輯 DOT 清單。"
     },
     "rev:graphviz:story:arrange.b[3].t[0]": {
-      "h": "5882e73761d2",
-      "t": "**Patchwork 保留了全部 18 個城市，卻捨棄了全部 51 條路線。**我們試過的其他七種版面配置都顯示了所有連接。"
+      "h": "f79d0f62e31e",
+      "t": "**如果你需要檢視連線，請略過 Patchwork 版面配置。** 它擺放了形狀卻捨棄了所有箭頭，而其他七種版面配置都保留了箭頭。"
     },
     "rev:graphviz:story:arrange.credit[0]": {
       "h": "949b2bad4e06",

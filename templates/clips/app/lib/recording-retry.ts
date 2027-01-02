@@ -9,7 +9,7 @@ import {
   isCompleteRecordingBackup,
   verifyServerCopy,
 } from "./recording-backup";
-import { uploadChunkRequest } from "./upload-request";
+import { uploadChunkRequestWithRetry } from "./upload-request";
 
 export { hasRecordingBackup } from "./recording-backup";
 
@@ -167,10 +167,11 @@ async function replayLocalCopy(
     const body = await recordingBlob
       .slice(start, end, meta.mimeType)
       .arrayBuffer();
-    const res = await uploadChunkRequest({
+    const res = await uploadChunkRequestWithRetry({
       url,
       contentType: meta.mimeType || "application/octet-stream",
       body,
+      isFinal,
     });
     if (!res.ok) {
       // coercion-ok: the request already failed; this only fills in the

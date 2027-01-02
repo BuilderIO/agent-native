@@ -22,7 +22,7 @@ export const figcraft: AppGuide = {
   description:
     "FigCraft is a free, open-source design app that runs offline. It covers drawing, prototypes and developer handoff, but a Figma copy can lose notes and pattern fills.",
   intro:
-    "FigCraft lets you design screens and link them into a prototype offline. You’ll need Figma to edit together in real time.",
+    "You can build a prototype offline for free in FigCraft. What happens when a client asks for **an editable Figma file**?",
   verdict: {
     intro:
       "**FigCraft** works best for designs you start yourself. Try a copy of an existing Figma project first, since complex files can crash on import.",
@@ -89,21 +89,21 @@ export const figcraft: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "**Exporting to .fig drops notes, measurements and pattern fills**, and most returned layouts shifted visually (only 5 of 19 matched in Figma).",
+        "**Check the whole design** before you send it back. Most copies looked different in Figma, and .fig export drops notes, measurements and pattern fills.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Figma .fig file in",
           cells: [
             { status: "partial", text: "19 of 21 imported" },
-            "**Complex Figma files can crash FigCraft on import** (two of 21 did), and the imports we could compare all looked different on opening.",
+            "**Complex files can crash FigCraft.** Even when a file opened, every design we could compare looked different in FigCraft.",
           ],
         },
         {
           app: "Figma design edited in FigCraft and saved as .fig",
           cells: [
             { status: "partial", text: "5 of 19 matched apart from the edit" },
-            "Edited text stayed intact and editable in every copy, though most layouts shifted visually. The export **leaves out comments, developer notes, measurements and pattern fills**.",
+            "The heading we changed stayed editable in every copy, but icons could disappear elsewhere. The export drops comments, developer notes, measurements and pattern fills.",
           ],
         },
         {
@@ -133,7 +133,7 @@ export const figcraft: AppGuide = {
       "We changed a heading in each design FigCraft’s 0.20.0 web edition could import. Figma opened every returned copy without repair, with the heading in place.",
     ],
     [
-      "Of 21 designs, two crashed on import, 14 looked different back in Figma and two more looked different in FigCraft. We left three out because we couldn’t check how they first looked in FigCraft.",
+      "Of 21 designs, two crashed on import. In Figma, 5 of 19 copies matched apart from the heading edit and 14 looked different. All six first views we could check in FigCraft differed from the original, including two of the five that matched in Figma. We excluded the other three matches because we couldn’t check their first views.",
     ],
     [
       "We compared the originals and returned copies in Figma in Safari with Figma’s font helper running because desktop sign-in failed. For two designs, the editing and checking Macs had different versions of Avenir and Avenir Next.",
@@ -155,7 +155,7 @@ export const figcraft: AppGuide = {
       ". We didn’t run either server. FigCraft’s command-line app runs the local server alongside its desktop app or without a window, separately from the web app you install here.",
     ],
     [
-      "We checked wrapping, layer resizing, developer view (including spacing), a change to a main component and a linked prototype on our own designs. In a separate test in FigCraft 0.21.0 for Mac, we typed a new width in the inspector for one imported Figma frame. The inspector showed Fill for both dimensions after import. The Wrap button looked off, but the items wrapped. With Clip content on, the frame grew from 100 to only 104 pixels tall, too little for the third row. We compared a prototype in the Mac editor with its exported web page in versions 0.20.0 and 0.21.0. We checked navigation, Back, overlays, scrolling inside a screen and scrolling the whole screen. Our descriptions of comments, the desktop Agent tab, plugins and version history come from ",
+      "Figma opened one .fig file made from FigCraft’s own hiking app example. Its page, three screens, photos, linked components, auto layout, color variables and selectable text came through. A developer annotation was missing. FigCraft warned that it had left something out without saying what. When FigCraft reopened its own export, it showed 205 layers and kept all 14 component links. We didn’t check fonts or count layers in Figma. This test didn’t cover importing a Figma original. We checked wrapping, layer resizing, developer view (including spacing), a change to a main component and a linked prototype on our own designs. In a separate test in FigCraft 0.21.0 for Mac, we typed a new width in the inspector for one imported Figma frame. We narrowed a 200 × 100 pixel frame to 164 pixels wide. Eight items wrapped from two rows of four to rows of three, three and two. Restoring the frame to 200 × 100 pixels brought back both full rows. The inspector showed Fill for both dimensions after import. The Wrap button looked off, but the items wrapped. With Clip content on, the frame grew from 100 to only 104 pixels tall, too little for the third row. We compared a prototype in the Mac editor with its exported web page in versions 0.20.0 and 0.21.0. We checked navigation, Back, overlays, scrolling inside a screen and scrolling the whole screen. Our descriptions of comments, the desktop Agent tab, plugins and version history come from ",
       { text: "FigCraft’s documentation", href: fc + "README.md" },
       ". We haven’t tried them.",
     ],
@@ -194,7 +194,7 @@ export const figcraft: AppGuide = {
         },
         {
           text: [
-            "Figma opened one .fig file made from FigCraft’s own hiking app example. Its page, three screens, photos, linked components, auto layout, color variables and selectable text came through. A developer annotation was missing. FigCraft warned that it had left something out without saying what. When FigCraft reopened its own export, it showed 205 layers and kept all 14 component links. We didn’t check fonts or count layers in Figma. This test didn’t cover importing a Figma original.\n\nIf you’ve already done the work in FigCraft, send a picture of the original screen alongside the editable file so the recipient can spot what changed.",
+            "Even a design that starts in FigCraft can lose details. Figma kept the photos and linked components in FigCraft’s hiking example, but a developer note disappeared. FigCraft warned us about the omission without saying what was missing.\n\nSend a picture of the original screen alongside the editable file so the recipient can spot what changed. Send developer notes separately.",
           ],
         },
       ],
@@ -206,7 +206,7 @@ export const figcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**FigCraft can rearrange a grid as you resize the page.** With wrapping on, the first two trips move below the title as the layout goes from four columns to two.",
+            "**Cards can wrap** as you narrow a page. Check that the frame grows tall enough to show them all.",
           ],
         },
         {
@@ -223,7 +223,7 @@ export const figcraft: AppGuide = {
         },
         {
           text: [
-            "In one frame imported from Figma, eight items formed two rows of four. When we narrowed the frame from 200 to 164 pixels in FigCraft 0.21.0 for Mac, the items wrapped into rows of three, three and two. The frame cut off the bottom row. Restoring the frame to 200 × 100 pixels brought back the two full rows.",
+            "In one frame we imported from Figma, the items wrapped but the frame barely grew. It cut off the bottom row. Restoring the original dimensions brought everything back into view.",
           ],
         },
       ],
@@ -241,7 +241,7 @@ export const figcraft: AppGuide = {
         },
         {
           text: [
-            "FigCraft keeps those copies in sync only within one file. Figma’s team libraries let you publish the change to other files.",
+            "In the version you install here, linked copies stay in sync within one file. Figma’s team libraries let you publish the change to other files.",
           ],
         },
       ],

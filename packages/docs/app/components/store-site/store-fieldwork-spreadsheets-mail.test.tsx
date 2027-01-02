@@ -53,10 +53,10 @@ it("uses each Excel file result on the guide and the reviews", () => {
   // oracle-change: Linked tests are now scaled job by job and need the same jobs and close shared times.
   // oracle-change: Univer Sheets was rerun within 15% of GridCraft, so it’s on Google Sheets’ scale.
   // oracle-change: The December 30 rerun stops each clock when every visible result cell has updated.
-  expect(scores(["univer"])[0]?.values[2]).toBeCloseTo(3.712, 2);
+  expect(scores(["univer"])[0]?.values[2]).toBeCloseTo(4.986, 2);
   // oracle-change: GenOffice Sheets now shares one test with Excel, Calc and GridCraft.
-  // oracle-change: All four apps were retimed on December 30.
-  expect(scores(["genoffice"])[0]?.values[2]).toBeCloseTo(40.09, 3);
+  // oracle-change: A second December 30 run replaces the morning one.
+  expect(scores(["genoffice"])[0]?.values[2]).toBeCloseTo(41.666, 3);
   const sheets = rowsFor("google-sheets");
   const gridcraft = sheets.find((row) => row.id === "gridcraft");
   if (!gridcraft) throw new Error("Missing GridCraft");
@@ -91,12 +91,12 @@ it("uses each Excel file result on the guide and the reviews", () => {
   // oracle-change: Univer Sheets earned a speed grade on Linux against GridCraft, so its speed value is no longer missing.
   // oracle-change: Univer was retimed against GridCraft on a Mac.
   // oracle-change: Univer’s December 30 rerun times its sort until the last summary cell updates.
-  expect(guideScore(univer).values[2]).toBeCloseTo(3.712, 2);
+  expect(guideScore(univer).values[2]).toBeCloseTo(4.986, 2);
   const result = guideScore(calc);
   expect(result.complete).toBe(true);
   expect(result.score).not.toBeNull();
   // oracle-change: Calc’s speed on the Sheets page now comes from its December 28 run beside GridCraft.
-  expect(result.values[2]).toBeCloseTo(54.86, 2);
+  expect(result.values[2]).toBeCloseTo(100, 2);
   expect(result.values.filter((_, index) => index !== 2)).toEqual([
     81.25,
     reference.values[1],
@@ -189,6 +189,9 @@ it("identifies GridCraft’s timed edition in the grade and performance details"
     expect(page).toContain(note);
     expect(page?.split(note)).toHaveLength(3);
   }
-  // oracle-change: Google Sheets now shows GridCraft’s Excel speed grade and its edition note.
-  expect(await guideHtml("google-sheets")).toContain(note);
+  // oracle-change: Google Sheets has its own wording, since the GridCraft times below its grade are from another test.
+  expect(await guideHtml("google-sheets")).toContain(
+    // oracle-change: The note now says which app the grade compares with.
+    "GridCraft’s speed grade compares it with Excel, not Google Sheets. It covers opening, pasting and saving in GridCraft’s web edition, and leaves out recalculating, filtering, sorting and PivotTables. The GridCraft times below are from a different test and don’t change that grade.",
+  );
 });

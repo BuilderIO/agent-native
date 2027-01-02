@@ -193,8 +193,8 @@
       "t": "**Les comparaisons gratuites s'arrêtent à la structure.** La communauté peut répertorier les différences entre les schémas. La comparaison des lignes de deux tableaux entiers prend Enterprise ou Ultimate."
     },
     "alt:datagrip:app:dbeaver.rev.bad[2]": {
-      "h": "dc95d02470b8",
-      "t": "**Un renommage ne met pas à jour le SQL enregistré.** DataGrip liste les requêtes qui utilisent une colonne avant de la renommer. DBeaver 26.3.1 n’a affiché aucune liste de ce type lors de notre test avec SQLite."
+      "h": "500a77f0928f",
+      "t": "**Un renommage ne met pas à jour le SQL enregistré.** DataGrip liste les requêtes qui utilisent une colonne avant de la renommer. DBeaver n’a affiché aucune liste de ce type sur SQLite, cherchez donc dans vos requêtes enregistrées avant de renommer une colonne."
     },
     "alt:datagrip:app:dbeaver.rev.q[0].text": {
       "h": "2175fe278c1e",
@@ -429,8 +429,8 @@
       "t": "**Importez le dossier du projet DataGrip**, puis ressaisissez les mots de passe et reconfigurez les tunnels SSH. Générer un script pour faire correspondre les schémas ou comparer des tables entières requiert Enterprise ou Ultimate."
     },
     "alt:datagrip:compat.table.row[2].c[0]": {
-      "h": "f02a9ee342da",
-      "t": "Ouvre les fichiers SQL ; pas d’import de connexions"
+      "h": "d3db9c540089",
+      "t": "Ouvre les fichiers SQL, sans import de connexions"
     },
     "alt:datagrip:compat.table.row[2].c[1]": {
       "h": "8f19e9cb65d3",
@@ -506,7 +506,7 @@
     },
     "orig:datagrip:perf.short[a3a0b2397fe2]": {
       "h": "a3a0b2397fe2",
-      "t": "Charger 50,000 lignes"
+      "t": "Charger 50 000 lignes"
     },
     "orig:datagrip:perf.short[73194761249a]": {
       "h": "73194761249a",
@@ -514,7 +514,7 @@
     },
     "orig:datagrip:perf.short[5731ce858107]": {
       "h": "5731ce858107",
-      "t": "Lister 5,000 tables"
+      "t": "Lister 5 000 tables"
     },
     "orig:datagrip:st:everyday-query.heading": {
       "h": "fc574aa632e5",
@@ -697,8 +697,8 @@
       "t": "Passez à DBeaver si vous utilisez de nombreux types de bases de données au travail et souhaitez une seule application gratuite.\n\nDbGate Community est également gratuit pour un usage professionnel et inclut MongoDB.\n\nGardez DataGrip si vous écrivez du SQL complexe presque toute la journée. **Ses fonctions de saisie automatique, de renommage sécurisé et de comparaison sont celles que les applications gratuites ne réunissent pas.**\n\nDataGrip indique quelles requêtes sont affectées par un renommage et génère un script pour aligner deux schémas. Un abonnement est nécessaire pour le travail rémunéré, mais les projets personnels sont gratuits."
     },
     "cmp:datagrip:method": {
-      "h": "a58df6eb1851",
-      "t": "Les fonctionnalités qui exigent une édition payante distincte ne rapportent aucun point. DBeaver Community obtient un demi-point pour la comparaison de données parce que le mod Compare results ne vérifie que les lignes chargées dans deux résultats ouverts."
+      "h": "75297c3afee4",
+      "t": "Les fonctionnalités qui exigent une édition payante distincte ne rapportent aucun point. DBeaver Community obtient un demi-point pour la comparaison de données parce que le mod Compare results ne vérifie que les lignes chargées dans deux résultats ouverts. Nous proposons DBeaver dans Apps et mods et créons nos propres mods pour lui."
     },
     "cmp:datagrip:row:browse-tables.note": {
       "h": "1d9351da7011",
@@ -733,8 +733,8 @@
       "t": "DataGrip et DBeaver exportent tous deux une table ou un résultat de requête. DbGate exporte également CSV et JSON."
     },
     "cmp:datagrip:row:safe-rename.note": {
-      "h": "e869ec24fbee",
-      "t": "DataGrip met à jour les lieux qui utilisent l'ancien nom et vous montre d'abord la liste. DBeaver n'a pas de solution pour renommer un alias dans un script enregistré ; c'est toujours une demande ouverte. DbGate peut renommer une colonne, mais nous n'avons trouvé aucun moyen de mettre à jour les requêtes enregistrées qui utilisent l'ancien nom."
+      "h": "176f0b3c1671",
+      "t": "DataGrip met à jour les endroits qui utilisent l’ancien nom et vous montre d’abord la liste. DBeaver n’a pas de solution pour renommer un alias dans un script enregistré, et c’est toujours une demande ouverte. DbGate peut renommer une colonne, mais nous n’avons trouvé aucun moyen de mettre à jour les requêtes enregistrées qui utilisent l’ancien nom."
     },
     "cmp:datagrip:row:join-completion.note": {
       "h": "0f36ab16e589",

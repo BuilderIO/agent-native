@@ -9,8 +9,8 @@
       "t": "2026 年 12 月審閱 · Alpha"
     },
     "rev:lightcraft:intro": {
-      "h": "c7115694f7b2",
-      "t": "把一組照片從 Lightroom 搬出來，不只是要能開啟 RAW 檔案。您還需要**一致的色彩和原尺寸匯出檔**交給客戶。"
+      "h": "cd37129df6e6",
+      "t": "LightCraft 看起來很像 Lightroom，而且是免費的。在拍攝途中切換，還能給客戶一張完整尺寸 JPEG 的**同樣外觀**嗎？"
     },
     "rev:lightcraft:choice": {
       "h": "6ee90657584b",
@@ -29,12 +29,12 @@
       "t": "在兩個應用程式中，**膠卷列位於照片下方，滑桿則位於右側**。這款 Mac 應用程式仍處於 alpha 階段，而且沒有雲端備份。"
     },
     "rev:lightcraft:result": {
-      "h": "62ba512381bd",
-      "t": "重新啟動後，星級評分可能會保留在匯出的 JPEG 中（我們的保留了）。"
+      "h": "6b96094091d9",
+      "t": "用星級標示你要寄出的精選清單。將中繼資料設定為「全部」時，我們在 Mac 上匯出的檔案在重新啟動後仍保留了星級評分。"
     },
     "rev:lightcraft:snag": {
-      "h": "8d114d55e9bf",
-      "t": "「精選」標記可能不會帶入匯出的 JPEG（我們的沒有帶入），因此若要寄出精選清單，請使用星級。"
+      "h": "a0f14b1e0b8a",
+      "t": "別指望「挑選」旗標。我們在匯出的 JPEG 中找不到它。"
     },
     "rev:lightcraft:comparison": {
       "h": "5697d03daef4",
@@ -45,8 +45,8 @@
       "t": "**如果您需要用手機編輯、雲端同步或分享網路相簿，請選 Lightroom。** LightCraft 會將一組拍攝照片留在一台電腦上，因此您需要自行安排分享方式。"
     },
     "rev:lightcraft:takeaway": {
-      "h": "4a1bcf00eac1",
-      "t": "**如果你能接受 alpha 階段的限制和不同的 RAW 色彩，LightCraft適合單台電腦編輯。**\n\n如果你在手機上編輯、分享網頁相簿，或需要多年前的完成編輯看起來保持一致，就應該保留 Lightroom。"
+      "h": "198f3450db61",
+      "t": "如果你在一台電腦上編輯，並有自己的備份，可以試試 **LightCraft**。它仍處於 alpha 階段，所以先從一次新的拍攝開始，下決定前先檢查 RAW 色彩。\n\n如果你在手機上編輯、分享網頁相簿，或需要多年前的完成編輯保持同樣外觀，就保留 Lightroom。"
     },
     "rev:lightcraft:feedback": {
       "h": "463db13fb849",
@@ -57,8 +57,8 @@
       "t": "LightCraft 的版面和 Lightroom 很熟悉。即使 Lightroom 設定相同，顏色也可能不同。"
     },
     "rev:lightcraft:v.intro": {
-      "h": "3061773df65a",
-      "t": "**LightCraft** 提供你熟悉的 Lightroom 控制項來編輯 RAW 相片。即使 Lightroom 設定相同，顏色也可能不同。"
+      "h": "a9cc50329c5c",
+      "t": "先在一次新的拍攝上試試 **LightCraft**。如果客戶已經在 Lightroom 中核准了色彩，你可能需要重新編輯才能與之相符。"
     },
     "rev:lightcraft:v.good[0]": {
       "h": "ef3a42ccd28d",
@@ -73,16 +73,16 @@
       "t": "**您的原始檔會保留原處。** 桌面應用程式會在您的電腦上另外儲存編輯內容。"
     },
     "rev:lightcraft:v.bad[0]": {
-      "h": "c8a36c86d394",
-      "t": "**請用 Mac 版匯入 Lightroom Classic 目錄。**這裡安裝的版本無法匯入，而且即使是 Mac 版，也會把智慧收藏集變成普通相簿。"
+      "h": "2c31428ebf6d",
+      "t": "**匯入目錄需要獨立應用程式。**LightCraft 的指南指出，Mac 版應用程式會將智慧收藏集變成一般相簿。這裡安裝的版本無法匯入 Lightroom Classic 目錄。"
     },
     "rev:lightcraft:v.bad[1]": {
       "h": "f92bfc77cfd8",
       "t": "**RAW 色彩可能與 Lightroom 不符。** LightCraft 會根據內嵌 JPEG 為許多相機估算顏色，因此即使滑桿設定相同，你得到的圖片也可能不一樣。"
     },
     "rev:lightcraft:v.bad[2]": {
-      "h": "a4ea315b07ea",
-      "t": "**自動遮罩可能溢出到背景，或錯過主體。** Sky 和 Subject 遵循簡單規則，沒有使用 AI 模型（我們的測試把山景拉進了天空遮罩，並在中間選取了一塊柔和區塊作為 Subject）。"
+      "h": "fed009f7c371",
+      "t": "改變光線前先**檢查自動遮罩**。在網頁應用程式中，Sky 選取了山景的一部分，Subject 則錯過了主體。兩者都遵循簡單規則，未使用 AI 模型。"
     },
     "rev:lightcraft:v.bad[3]": {
       "h": "a2e26dd2b2e5",
@@ -117,8 +117,8 @@
       "t": "LightCraft 的照片格狀檢視中有金魚草、馬特洪峰和海岸燈塔。馬特洪峰放大顯示在一排小圖上方，接著畫面回到格狀檢視。"
     },
     "rev:lightcraft:perf": {
-      "h": "5262814b4442",
-      "t": "在我們的測試中，**Lightroom Classic 匯出 RAW 相片的速度接近 darktable 的兩倍。**RawTherapee 耗時較久，LightCraft 最慢。\n\n開啟新資料夾時，darktable 與 RawTherapee 幾乎瞬間完成，darktable 調亮整批照片最快。"
+      "h": "be9a936e3c7a",
+      "t": "時間緊迫時，我們會選 **Lightroom Classic**。它匯出 JPEG 只花了 darktable 約一半的時間。RawTherapee 耗時較久。LightCraft 的 Agent-Native 網頁版需要幾分鐘，而 Classic 幾秒就完成了相同工作。\n\nRawTherapee 最先顯示新相片。它只需開啟資料夾。Lightroom Classic 和 darktable 也會將相片加入圖庫。四款之中，darktable 調亮整批相片最快。"
     },
     "rev:lightcraft:method[0][0]": {
       "h": "c013dbbc61ce",
@@ -165,8 +165,8 @@
       "t": "您提供的檔案"
     },
     "rev:lightcraft:compat.table.takeaway": {
-      "h": "15dad8addf0e",
-      "t": "**LightCraft 在配備 16 GB 記憶體的 Mac 上，以完整解析度匯出了一張 61 MP 的 Sony RAW 照片。**"
+      "h": "4d292401c940",
+      "t": "**完整尺寸匯出仍可能看起來不同。**我們最大的 Sony RAW 相片以完整尺寸匯出，但色彩可能與 Lightroom 的結果不相符，所以兩邊都檢查一下。"
     },
     "rev:lightcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -181,24 +181,24 @@
       "t": "61 MP · 原始尺寸"
     },
     "rev:lightcraft:compat.table.row[0].c[1]": {
-      "h": "55efcceaa0ed",
-      "t": "重新開啟 JPEG 後，尺寸為 9504 × 6336 像素。"
+      "h": "c25e105cf797",
+      "t": "JPEG 保留了我們 Sony RAW 相片的完整解析度。"
     },
     "rev:lightcraft:compat.table.row[1].c[0]": {
       "h": "73dc739235b1",
       "t": "7/7 · 原始尺寸"
     },
     "rev:lightcraft:compat.table.row[1].c[1]": {
-      "h": "021f017f18d7",
-      "t": "混合批次中的七張相片都能從 ZIP 檔以原始尺寸開啟。"
+      "h": "a1cd3a32dc42",
+      "t": "混合批次中的每張相片都能從 ZIP 以完整尺寸開啟。"
     },
     "rev:lightcraft:compat.table.row[2].c[0]": {
       "h": "3e1bfa679d7c",
       "t": "在 Mac 上套用了兩種格式"
     },
     "rev:lightcraft:compat.table.row[2].c[1]": {
-      "h": "c129221cf3ad",
-      "t": "我們的 XMP 預設集提高了曝光與對比度，.lrtemplate 預設集則同時降低了兩者。網頁應用程式的預設集選擇器沒有開啟。LightCraft 無法讀取 Adobe 的獨立色彩描述檔，因此仰賴這類檔案的預設集可能看起來不同或沒有可見效果。"
+      "h": "979037036f96",
+      "t": "兩個預設集在 Mac 上都改變了曝光和對比度。網頁應用程式的預設集選取器無法開啟。LightCraft 無法讀取 Adobe 的獨立色彩描述檔，因此仰賴這類檔案的預設集可能看起來不同，或一點效果都沒有。"
     },
     "rev:lightcraft:story:compare-shots.heading": {
       "h": "70a720a71b30",
@@ -213,8 +213,8 @@
       "t": "LightCraft 能將相似照片分組，並找出模糊的照片，但無法偵測團體肖像中閉著的眼睛。"
     },
     "rev:lightcraft:story:compare-shots.b[2].t[0]": {
-      "h": "d60a14f3101f",
-      "t": "**星號比旗標標記更容易保留下來。** 將元資料設為「全部」時，匯出的 JPEG 保留了全部五顆星，卻遺失了挑選旗標。"
+      "h": "af3b810b09b2",
+      "t": "**精選清單請用星級。**將中繼資料設定為「全部」時，我們從 Mac 版應用程式匯出的 JPEG 保留了星級評分，但找不到挑選旗標。"
     },
     "rev:lightcraft:story:compare-shots.b[3].t[0]": {
       "h": "4e5b46eb5a68",
@@ -481,16 +481,16 @@
       "t": "適合整理大量相片收藏"
     },
     "orig:lightroom:perf.summary": {
-      "h": "5262814b4442",
-      "t": "在我們的測試中，**Lightroom Classic 匯出 RAW 相片的速度接近 darktable 的兩倍。**RawTherapee 耗時較久，LightCraft 最慢。\n\n開啟新資料夾時，darktable 與 RawTherapee 幾乎瞬間完成，darktable 調亮整批照片最快。"
+      "h": "2531692edb95",
+      "t": "在我們的測試中，**Lightroom Classic 匯出 RAW 相片的速度接近 darktable 的兩倍。**RawTherapee 耗時較久，LightCraft 最慢。\n\n開啟新資料夾時，RawTherapee 幾乎瞬間完成，darktable 不到一秒。darktable 也是調亮整批照片最快的。"
     },
     "orig:lightroom:perf.scope": {
-      "h": "fc6d92ee8954",
-      "t": "三項工作各以 20 張 raw 照片測試五輪的中位時間 · 2026 年 12 月 24 日至 26 日"
+      "h": "5ea8518600b9",
+      "t": "三項工作使用 20 張 RAW 照片的中位時間 · 每項測試五輪 · 2026 年 12 月 31 日"
     },
     "orig:lightroom:perf.method": {
-      "h": "510647f24cd1",
-      "t": "我們在 2026 年 12 月 25 日測試 darktable 5.8.0 和 Lightroom Classic 16.1，並於 2026 年 12 月 24 日測試 RawTherapee 5.13。測試使用三台相同型號的 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）。我們也計時測試了自家的 LightCraft 0.23.0 Agent-Native 網頁版，該版本發布於 Agent-Native Desktop 0.2.2233，並包含我們針對大型 RAW 匯出當機問題的修補程式；LightCraft 自家的版本沒有這項修正。我們於 2026 年 12 月 26 日在第四台相同型號的 Mac mini 上，以 Google Chrome 159.0.8154.113 執行測試。四台 Mac 的標準速度檢查結果顯示，處理器速度差異在 0.6% 以內（單核心 0.05%，多核心 0.59%），磁碟寫入速度差異在 8.0% 以內，符合我們設定的處理器 5% 和磁碟 25% 限制。RawTherapee 使用我們計時器的較早版本測試，規則相同。每個應用程式都使用來自 Canon、Sony、Nikon 和 Fujifilm 相機的相同 20 張 raw 照片。採用中間的測試時間。四個應用程式都各執行每項工作五次。JPEG 以 sRGB 色彩空間、品質 90 儲存。等到照片停止變化或最後一個檔案完成時，計時即停止。每個應用程式每項工作都有十分之一秒的寬限時間，不會扣分。另一位檢查者在不知道測試時間的情況下檢查照片。"
+      "h": "96391bf64714",
+      "t": "我們於 2026 年 12 月 31 日在一台搭載 M4 晶片、16 GB 記憶體與 1920 × 1080 螢幕的 Mac mini 上執行了 darktable 5.8.0、Lightroom Classic 16.1、RawTherapee 5.13 與 LightCraft 0.23.0。LightCraft 在 Google Chrome 159 中以我們自行建置的 Agent-Native 網頁版（發布於 Agent-Native Desktop 0.2.2731）執行，其中包含我們為修正大型 RAW 匯出當機問題所做的修補；LightCraft 官方版本不含這項修正。每個應用程式都使用相同的 20 張 RAW 照片，分別來自 Canon、Sony、Nikon 和 Fujifilm 相機；最小的一張是 11.7 百萬畫素。各應用程式以輪換順序交替測試五輪，採用中間值。JPEG 以 sRGB、品質 90 儲存。照片停止變化或最後一個檔案完成時，計時即停止。會自動關閉的提示不計入時間。每個應用程式每項工作都會獲得 0.1 秒，不扣分。"
     },
     "orig:lightroom:perf.limits": {
       "h": "f98effd1bce4",
@@ -601,8 +601,8 @@
       "t": "在 Mac 上，LightCraft 套用了我們製作的兩份預設集（一份 XMP、一份 .lrtemplate）中的曝光與對比度設定。需要獨立 Adobe 色彩描述檔的預設集可能看起來不同，或沒有可見效果。"
     },
     "rev:lightcraft:note:export-photo": {
-      "h": "ebdc61180caa",
-      "t": "兩個應用程式都能調整 JPEG 的大小和品質。在一台配備 16 GB 記憶體的 Mac 上，LightCraft 以原始尺寸匯出了一張 6100 萬像素的 Sony RAW 相片。混合批次中的七張相片都能從 ZIP 檔以原始尺寸開啟。"
+      "h": "f2c43dfe040c",
+      "t": "兩款應用程式都能調整 JPEG 大小和品質。這裡安裝的 LightCraft 以完整尺寸匯出了我們最大的 Sony RAW 相片和一個混合批次。LightCraft 自家的網頁應用程式在我們嘗試的最大的檔案上會當機。"
     },
     "rev:lightcraft:note:ratings-and-flags": {
       "h": "79a58c93c374",
@@ -621,8 +621,8 @@
       "t": "Adobe Lightroom 和 LightCraft 都能依照評分或相機等條件，自動挑選照片建立相簿。"
     },
     "rev:lightcraft:note:find-by-date-or-keyword": {
-      "h": "d73fbd52acda",
-      "t": "LightCraft 會依日期將照片分組。我們新增了一個關鍵字並以此篩選，從 27 張照片中找到了唯一符合的照片。Lightroom 也可以依相機型號篩選。"
+      "h": "c9c09c281877",
+      "t": "LightCraft 依日期為相片分組，你可以用已新增的任何關鍵字篩選。Lightroom 也能依相機型號篩選。"
     },
     "rev:lightcraft:note:clean-up-noise": {
       "h": "15533cb37ec6",
@@ -833,12 +833,12 @@
       "t": "Canon RAW，相同的滑桿"
     },
     "rev:lightcraft:story:develop-and-export.b[4].t[0]": {
-      "h": "7cd73cc0c1b1",
-      "t": "**在一台配備 16 GB 記憶體的 Mac 上，LightCraft 以原始尺寸匯出了一張 6100 萬像素的 Sony RAW 相片。**重新開啟 JPEG 後，尺寸為 9504 × 6336 像素。"
+      "h": "189bb25ec2a8",
+      "t": "**截止日期前先試你最大的 RAW 檔案。**LightCraft 自家的網頁應用程式在我們嘗試的每張 45 百萬像素以上的相片上都會當機。這裡安裝的版本已有修正。"
     },
     "rev:lightcraft:story:develop-and-export.b[5].t[0]": {
-      "h": "021f017f18d7",
-      "t": "混合批次中的七張相片都能從 ZIP 檔以原始尺寸開啟。"
+      "h": "bd33cc03771e",
+      "t": "在那裡，一張 61 MP 的 Sony 相片和一個混合批次都以完整尺寸匯出。"
     },
     "rev:lightcraft:story:develop-and-export.b[3].img[0].detail": {
       "h": "cedbb1899378",
@@ -857,8 +857,8 @@
       "t": "分享前，請開啟匯出的 JPEG，確認圖片尺寸和色彩。"
     },
     "rev:lightcraft:story:develop-and-export.b[7].t[0]": {
-      "h": "bd09e723f729",
-      "t": "「檔案 → 備份圖庫」已儲存一個 ZIP 檔案，其中包含原始照片及其曝光設定。請在瀏覽器之外保留一份備份，以防你清除瀏覽器儲存空間。"
+      "h": "cede6de7b1d6",
+      "t": "清除瀏覽器儲存空間前先**備份你的網頁圖庫**。選擇「檔案 → 備份圖庫」，將 ZIP 儲存在瀏覽器之外。我們的 ZIP 包含了原始相片及其曝光設定。"
     },
     "rev:lightcraft:story:develop-and-export.b[8].img[0].alt": {
       "h": "02b1c366b7a9",
@@ -873,8 +873,8 @@
       "t": "LightCraft 可以從 GPS 軌跡加入位置嗎？"
     },
     "rev:lightcraft:qa[6][1]": {
-      "h": "211fd3b82c06",
-      "t": "在 LightCraft 中，選擇 Photo → Metadata → Auto-Tag from Tracklog 並開啟一份 GPX 檔案。將時區設定為與您的相機相符，然後選擇 Add Locations。選取 UTC 後，LightCraft 回報已根據一條軌跡為我們的一張照片加上標籤。"
+      "h": "b3eb7ac994a5",
+      "t": "在 LightCraft 中，選擇 Photo → Metadata → Auto-Tag from Tracklog 並開啟一份 GPX 檔案。將時區設定為與你的相機相同，然後選擇 Add Locations。選取 UTC 後，LightCraft 表示已加入位置。我們尚未檢查匯出相片中的座標。"
     },
     "rev:lightcraft:qa[6][2]": {
       "h": "9cd6db540c83",

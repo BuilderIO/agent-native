@@ -109,8 +109,8 @@
       "t": "Pitch sobre importar"
     },
     "alt:pitch:app:deckcraft.intro": {
-      "h": "2f4008edc8e8",
-      "t": "DeckCraft es un editor gratuito para presentaciones de PowerPoint existentes. La versión que instala Get **no puede usar las fuentes de tu ordenador**, así que revisa bien las plantillas de empresa."
+      "h": "31b60f33d162",
+      "t": "DeckCraft es un editor gratuito para presentaciones de PowerPoint existentes. La versión que instalas aquí **no puede usar las fuentes de tu ordenador**, así que revisa bien las plantillas de empresa."
     },
     "alt:pitch:app:deckcraft.slides[0].alt": {
       "h": "781b4750a7c8",
@@ -369,16 +369,16 @@
       "t": "Qué esperar"
     },
     "alt:pitch:compat.table.row[0].c[0]": {
-      "h": "39256c69e213",
-      "t": "12 de 19 pasaron"
+      "h": "7a6dbcbc7cd8",
+      "t": "Más de la mitad aprobó"
     },
     "alt:pitch:compat.table.row[0].c[1]": {
       "h": "938e12a6eafa",
       "t": "Requiere un plan de pago de Pitch"
     },
     "alt:pitch:compat.table.row[0].c[2]": {
-      "h": "360a38d759d6",
-      "t": "De 19 archivos de PowerPoint, **12 se vieron bien en DeckCraft y de vuelta en PowerPoint**, con nuestro cambio intacto. Pitch exporta a PowerPoint solo en planes de pago (el gratuito exporta un PDF con la marca Pitch), y no hemos probado ninguno."
+      "h": "145d96313c61",
+      "t": "Más de la mitad de los archivos de PowerPoint que probamos **se vio bien en DeckCraft y de vuelta en PowerPoint**, con nuestro cambio intacto. Pitch exporta a PowerPoint solo en planes de pago (el gratuito exporta un PDF con la marca Pitch), y no hemos probado ninguno."
     },
     "alt:pitch:compat.table.row[1].c[0]": {
       "h": "38f12553b332",
@@ -469,8 +469,8 @@
       "t": "**Quédate con Pitch para editar en directo o ver qué diapositivas ha consultado un cliente.** El seguimiento detallado requiere Team o superior, mientras que DeckCraft no registra las visitas y no pudimos confirmar si Open Slide lo hace.\n\n**Elige DeckCraft para editar y enviar archivos de PowerPoint gratis**, o **elige Open Slide** para crear presentaciones nuevas con un agente de programación y publicarlas en tu propio sitio.\n\nSi lo que más te preocupa es el precio, prueba primero el plan gratuito de Pitch."
     },
     "cmp:pitch:method": {
-      "h": "13c206699d0a",
-      "t": "Las imágenes de DeckCraft muestran la app para Mac, mientras que Get instala el editor web. La imagen de Open Slide muestra nuestra versión de Agent-Native.\n\nNo encontramos forma de importar archivos de PowerPoint en Open Slide, así que le dimos cero en Compatibilidad.\n\nImportamos una presentación pública de PowerPoint de la NASA en Pitch para Mac 2.158.0 y revisamos la portada y una diapositiva con foto. No probamos ningún archivo creado en Pitch. Pitch puede exportar archivos de PowerPoint. No encontramos ningún importador de PowerPoint en el código fuente de Open Slide 2.6.0. El resto de funciones de Open Slide se basan en su documentación y en el código fuente de la versión 2.6.0. Las funciones, limitaciones y precios de Pitch proceden de su centro de ayuda y su página de precios. No hemos evaluado las diapositivas que escribe un agente de IA en ninguna de estas apps. Las funciones de DeckCraft se basan en su documentación y el código de la versión 0.20.0, además de un cambio inacabado que añadiría la edición en directo. Probamos su edición web con 19 archivos de PowerPoint publicados para nuestra guía de PowerPoint: 12 superaron la prueba, tras revisar diapositivas de muestra tanto en la edición web de DeckCraft como de vuelta en PowerPoint. No hemos probado una presentación exportada desde Pitch.\n\nCitamos comentarios de Hacker News, GitHub, Figma Forum y How-To Geek. Los informes de errores y las solicitudes de asistencia no cuentan para la nota.\n\nPara la prueba de velocidad, las diapositivas 1 a 31 proceden de la presentación pública de la NASA sobre el telescopio Roman. Las repetimos dos veces con fotos cambiadas, así que la presentación tiene 93 diapositivas. No hay ningún archivo de imagen añadido que aparezca dos veces. En 12 de las diapositivas añadidas, el menú de la izquierda muestra palabras reflejadas. Eso se debe a cómo cambiamos las fotos. Ocurre igual en las tres apps y no es un fallo de ninguna. Las fotos nuevas eran archivos distintos en cada ronda. Antes de cronometrar, cada app completó los tres trabajos sin tiempo límite y luego otra vez en una ronda de práctica. Una prueba anterior con solo 31 diapositivas no obtuvo nota, así que usamos una presentación más grande."
+      "h": "010dc0086332",
+      "t": "Las imágenes de DeckCraft muestran la app para Mac, mientras que Agent-Native instala el editor web. La imagen de Open Slide muestra nuestra versión de Agent-Native.\n\nNo encontramos forma de importar archivos de PowerPoint en Open Slide, así que le dimos cero en Compatibilidad.\n\nImportamos una presentación pública de PowerPoint de la NASA en Pitch para Mac 2.158.0 y revisamos la portada y una diapositiva con foto. No probamos ningún archivo creado en Pitch. Pitch puede exportar archivos de PowerPoint. No encontramos ningún importador de PowerPoint en el código fuente de Open Slide 2.6.0. El resto de funciones de Open Slide se basan en su documentación y en el código fuente de la versión 2.6.0. Las funciones, limitaciones y precios de Pitch proceden de su centro de ayuda y su página de precios. No hemos evaluado las diapositivas que escribe un agente de IA en ninguna de estas apps. Las funciones de DeckCraft se basan en su documentación y el código de la versión 0.20.0, además de un cambio inacabado que añadiría la edición en directo. Probamos su edición web con 19 archivos de PowerPoint publicados para nuestra guía de PowerPoint: 12 de 19 superaron la prueba, tras revisar diapositivas de muestra tanto en la edición web de DeckCraft como de vuelta en PowerPoint. No hemos probado una presentación exportada desde Pitch.\n\nCitamos comentarios de Hacker News, GitHub, Figma Forum y How-To Geek. Los informes de errores y las solicitudes de asistencia no cuentan para la nota."
     },
     "cmp:pitch:row:live-editing.note": {
       "h": "6b847f021a11",
@@ -633,16 +633,24 @@
       "t": "GitHub, 2026"
     },
     "cmp:pitch:trial.summary": {
-      "h": "76fe91cad1c3",
-      "t": "**Open Slide exportó la presentación grande a PDF mucho más rápido que nadie.** Los tres abrieron la presentación rápido. Pitch mostró cada imagen nueva casi al instante, aunque la diapositiva siguió cambiando durante segundos después. La nota de DeckCraft cubre solo su edición web."
+      "h": "1628a80a6c5e",
+      "t": "**Pitch abrió esta presentación de 465 diapositivas antes que nadie, y Open Slide creó el PDF mucho más rápido que las demás.** Tanto en DeckCraft como en Pitch, llegar a la diapositiva 387 y cambiar su título llevó, cada cosa, alrededor de una quinta parte de segundo o menos. No nombramos una aplicación más rápida para las imágenes. La nota de DeckCraft cubre solo su edición web."
+    },
+    "cmp:pitch:trial.scope": {
+      "h": "8e5b630617c7",
+      "t": "Cinco rondas de seis trabajos · Mac · 31 de diciembre de 2026. Esto sustituye a nuestra prueba del 26 de diciembre, y ambas no se pueden comparar: la presentación tiene 465 diapositivas en lugar de 93, hay seis trabajos en lugar de tres, y dos lectores de IA determinaron cada punto final a partir de imágenes de la pantalla, algo que antes hacía un script."
     },
     "cmp:pitch:trial.method": {
-      "h": "8b3634e955aa",
-      "t": "26 de diciembre de 2026 · Probamos en un Mac mini con chip M4, 10 núcleos y 16 GB, con macOS 26.6.2 y Chrome 159.0.8154.113. Usamos Pitch en la web con su plan gratuito, Open Slide que instalas desde una terminal, versión 2.6.0, y la edición web de DeckCraft, versión 0.20.0. Pitch funciona por internet, así que sus tiempos dependen de la conexión. Las otras dos se ejecutaron desde un pequeño servidor en el mismo Mac. Las aplicaciones se turnaron durante tres rondas. Los tiempos de apertura de Pitch variaron, así que obtuvo las rondas 4 y 5. Open Slide y DeckCraft ejecutaron las suyas después, cuando ya conocíamos los tiempos anteriores, y no por turnos con Pitch. Cuentan las cinco rondas. Solo las tres primeras darían las mismas notas. La presentación es la presentación pública de 31 diapositivas de la NASA sobre el telescopio espacial Roman, más dos conjuntos más de esas diapositivas con imágenes reflejadas o recortadas. La triplicamos para crear una prueba más pesada que una presentación diaria corta. Pitch y DeckCraft la recibieron como un archivo de PowerPoint de unos 51 MB, que habíamos importado antes a Pitch. Open Slide no puede abrir archivos de PowerPoint, así que reconstruimos la presentación en su propio formato con las mismas diapositivas, imágenes y texto. La apertura termina con el último cambio visible en la diapositiva 1 o en las previsualizaciones que se ven junto a ella. No esperamos a las 93 previsualizaciones. En Pitch y Open Slide empieza con el clic en la presentación en la lista de presentaciones recién cargada. En DeckCraft empieza cuando el archivo se elige en un editor que ya estaba ejecutándose, lo que puede ayudarle. Para las imágenes, reemplazamos una en cada una de las diapositivas 1, 3, 10, 11, 15, 19, 23 y 27. Las nuevas eran imágenes ampliadas de la NASA con grano añadido, de hasta 4.6 MB cada una. Sumamos ocho esperas, cada una desde elegir el archivo hasta que la diapositiva deja de cambiar. Pitch mostró cada imagen nueva nítida, luego más suave, luego nítida otra vez, y nuestro tiempo termina con ese último cambio. Si nos detuviéramos en la primera imagen completa, las ocho esperas de Pitch sumarían unos 1.4 segundos en lugar de 28. El tiempo de guardado de Open Slide está incluido, hasta que dice «Guardado». Pitch guarda solo y no muestra cuándo, así que su resultado no incluye tiempo de guardado. DeckCraft exporta la presentación editada sin guardar. Para el PDF usamos la presentación editada y cronometramos desde el último clic de exportación hasta que el archivo terminado estaba en la carpeta Descargas. Pitch crea el PDF en sus propios servidores, así que su tiempo incluye la descarga. Elegimos su PDF de alta calidad. En el plan gratuito añade una página suya después de las 93 diapositivas. Open Slide usa la impresión propia de Chrome, y nuestro navegador de prueba guardó el archivo sin mostrar la ventana de impresión, donde también harías clic en Guardar. Los PDF difieren mucho en tamaño: unos 73 MB de Open Slide, 307 MB de Pitch y 414 MB de DeckCraft. Antes de mirar los tiempos de una ronda, un script comparó la última imagen de cada presentación abierta e imagen reemplazada, y cada PDF, con nuestros propios dibujos de las diapositivas. Todos eran correctos. Moverse entre diapositivas y abrir menús no está en los tiempos. Los 3 segundos que esperamos para estar seguros de que una diapositiva ha dejado de cambiar tampoco están en los tiempos. Nuestro temporizador puede perderse el último paso tenue de un fundido, unos 17 ms por imagen. Nuestras propias comprobaciones usaron hasta el 12% de uno de los diez núcleos del procesador, un poco más con Pitch que con las demás. Un registro guardado unas cuatro veces por segundo no mostró ningún otro programa delante del navegador. Podría haberse perdido algo más corto. Una comprobación prevista de antemano habría dado a Open Slide una C; la dejamos fuera porque resta más tiempo del que duraron algunas esperas.\n\nLos tiempos de DeckCraft son de la versión web que publican sus creadores. Get instala la compilación propia de Agent-Native de la misma versión. Generó los PDF más rápido cuando la cronometramos después por separado, así que esos tiempos no cuentan aquí."
+      "h": "828eb5a5793e",
+      "t": "31 de diciembre de 2026 · Probamos en un Mac mini con chip M4 y 16 GB, con macOS 26.6.2 y Chrome 159.0.8154.113. Usamos Pitch en la web con su plan gratuito, el Open Slide que instalas desde una terminal, versión 2.6.0, y la edición web de DeckCraft, versión 0.20.0, en la compilación que instala Get. Publicamos esta página y distribuimos esa compilación, y esperamos para hacer la prueba hasta que incluyó nuestra propia corrección para su pase de diapositivas.\n\nLa presentación es la presentación pública de 93 diapositivas de la NASA sobre el telescopio espacial Roman, repetida cinco veces: 465 diapositivas, 51.5 MB como PowerPoint. Ya la habíamos usado el 27 de diciembre, así que sabíamos cómo había salido aquella prueba cuando la elegimos. Pitch ya la había importado en línea. DeckCraft abrió el archivo de PowerPoint desde el Mac. Open Slide no puede abrir archivos de PowerPoint, así que reconstruimos la presentación en su propio formato. Pitch funciona por internet, así que sus tiempos dependen de la conexión. Las otras dos se ejecutaron desde un pequeño servidor en el mismo Mac. Las aplicaciones se turnaron durante cinco rondas, y cuentan las cinco.\n\nEl turno de cada aplicación comenzó en un navegador nuevo con sus cachés borradas, sobre una copia de la presentación que nadie había editado. La apertura empieza con la pulsación que elige la presentación y termina cuando la diapositiva 1 y las previsualizaciones visibles están terminadas. Para la diapositiva 387, contamos desde el clic, o desde la tecla Intro en el menú de comandos de Open Slide, hasta que la diapositiva y su previsualización están terminadas. Desplazarse o escribir para llegar allí no se cuenta. Para el título, pegamos uno nuevo de seis palabras. La previsualización de Open Slide cambia solo después de pulsar Guardar, así que sumamos sus tiempos de pegado y guardado. Pegar por sí solo tardó 0.35 segundos. Para las imágenes, reemplazamos una en cada una de las diapositivas 1, 3, 10, 11, 15, 19, 23 y 27 y sumamos las ocho esperas, más el único guardado de Open Slide. La espera del pase de diapositivas termina cuando la diapositiva 1 está al frente sin nada encima. La espera del PDF termina cuando el archivo completo aparece en el Mac.\n\nDos lectores de IA en modelos distintos miraron imágenes de pantalla a tamaño completo sin ver ningún tiempo. Un tercero resolvió diferencias de más de una imagen. Una diferencia de una imagen contó en contra de DeckCraft.\n\nNo nombramos ninguna aplicación más rápida para las imágenes porque el orden cambia según la línea de meta. La tabla cuenta hasta el último cambio: Open Slide 3.31 segundos, DeckCraft 3.71 y Pitch 29.56. Contar solo hasta que cada nueva imagen se mostró completa por primera vez da a Pitch 2.95, a Open Slide 3.11 y a DeckCraft 3.71. La ventaja de Open Slide sobre DeckCraft también depende de qué imagen de la pantalla contemos como el final de su guardado. Un lector contó unos botones tenues de deshacer y rehacer que aparecen después, lo que elevaría el tiempo de Open Slide a 3.96 segundos.\n\nLa espera del pase de diapositivas de Open Slide incluye el aviso de Chrome sobre salir de pantalla completa, que cubre parte de la diapositiva, y la de DeckCraft incluye su propia fila de controles. Después de ver los resultados, también anotamos cuándo apareció por primera vez la diapositiva 1: Pitch 0.50 segundos, DeckCraft 0.36 y Open Slide 0.88. No lo habíamos planeado, así que las notas no lo usan. Le daría a DeckCraft una C (54.5) en lugar de una D.\n\nDeckCraft mostró un aviso sobre fuentes que faltaban hasta unos 10.4 segundos después de abrir. Igual que el aviso «Guardado» de Open Slide, no contó. Si contara, la puntuación de velocidad de DeckCraft sería 36.1 en lugar de 47.3.\n\nPitch crea el PDF en sus servidores, así que su tiempo incluye la descarga, y en el plan gratuito añade una página suya. Iniciamos sesión en el Mac durante un segundo mientras se probaba una de las imágenes de Pitch en la ronda 1. Dejar fuera esa ronda no cambia el orden."
     },
     "cmp:pitch:trial.gn[Open Slide]": {
-      "h": "448191751049",
-      "t": "Cerca de una C con un recuento más estricto."
+      "h": "9cf874416799",
+      "t": "Más lenta aquí al abrir la presentación, llegar a la diapositiva 387, cambiar un título e iniciar el pase de diapositivas."
+    },
+    "cmp:pitch:trial.gn[DeckCraft]": {
+      "h": "901e7da5b95e",
+      "t": "Sería una C si el pase de diapositivas contara desde que apareció por primera vez la diapositiva 1, algo que comprobamos solo después de ver los resultados."
     },
     "cmp:pitch:trial.gn[Pitch]": {
       "h": "37e49f72defc",
@@ -745,8 +753,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:pitch:add[0].scope": {
-      "h": "fc6aea1e1a41",
-      "t": "Tres rondas de cuatro trabajos · Mac · 27 de diciembre de 2026"
+      "h": "ee6271311666",
+      "t": "Una prueba anterior · Tres rondas de cuatro trabajos · Mac · 27 de diciembre de 2026"
     },
     "cmp:pitch:add[0].metric": {
       "h": "5587f9b17cbd",
@@ -765,8 +773,8 @@
       "t": "Pitch abrió la presentación más rápido, y ya estaba importada. Tardó más en los otros tres trabajos."
     },
     "cmp:pitch:add[0].gn[DeckCraft]": {
-      "h": "295116ec61b0",
-      "t": "La edición web de DeckCraft obtuvo aquí una B y una D en la presentación de 93 diapositivas. Esa prueba cronometró trabajos distintos, como sustituir imágenes y exportar un PDF. La tabla muestra la nota de aquella prueba."
+      "h": "1db84f8cd60f",
+      "t": "La edición web de DeckCraft obtuvo aquí una B y una D en nuestra prueba del 31 de diciembre. Esa prueba cronometró trabajos distintos, como sustituir imágenes y exportar un PDF. La tabla muestra la nota de aquella prueba."
     },
     "orig:pitch:ch[3].fit": {
       "h": "12ea36e4d1c7",

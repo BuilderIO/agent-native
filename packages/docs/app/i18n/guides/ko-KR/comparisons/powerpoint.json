@@ -137,8 +137,8 @@
       "t": "DeckCraft의 Northern Lights 프레젠테이션에서 Fade 전환을 미리 보는 모습."
     },
     "alt:powerpoint:app:deckcraft.rev.intro": {
-      "h": "a217481367ab",
-      "t": "DeckCraft는 PowerPoint 창과 가장 가까운 무료 매치지만, Get이 설치하는 웹 에디션은 컴퓨터 글꼴을 쓸 수 없고, 여기 사진은 Mac 앱을 보여 줘요."
+      "h": "5b5a89d24a82",
+      "t": "DeckCraft는 PowerPoint 창과 가장 가까운 무료 매치지만, 여기서 설치하는 버전은 컴퓨터 글꼴을 쓸 수 없고, 여기 사진은 Mac 앱을 보여 줘요."
     },
     "alt:powerpoint:app:deckcraft.rev.good[0]": {
       "h": "1cbe9dd3611c",
@@ -153,8 +153,8 @@
       "t": "**발표 자체가 약점이에요.** 시작되지 않는 영상, 슬라이드 넘기기를 멈추는 스페이스바, 공유 화면에 보이는 개인정보가 보고됐어요. 발표할 컴퓨터에서 리허설하세요."
     },
     "alt:powerpoint:app:deckcraft.rev.bad[1]": {
-      "h": "213488e6540e",
-      "t": "**텍스트와 기호는 웹 편집기에서 밀릴 수 있습니다.** 저희 테스트에서는 일부 텍스트가 여분 줄로 줄 바꿈됐고 일부 기호가 빈 상자로 나타났습니다."
+      "h": "e25f5c60e9ad",
+      "t": "**텍스트와 기호는 웹 편집기에서 밀릴 수 있습니다.** 저희가 열어 본 슬라이드에서는 일부 텍스트가 여분 줄로 줄 바꿈됐고 일부 기호가 빈 상자로 나타났습니다."
     },
     "alt:powerpoint:app:deckcraft.rev.q[0].text": {
       "h": "c7f7d2c68726",
@@ -261,8 +261,8 @@
       "t": "Carol M. Highsmith Archive, Library of Congress"
     },
     "alt:powerpoint:app:openslide.rev.intro": {
-      "h": "40a2e8bb4e55",
-      "t": "Open Slide는 Claude Code나 Codex를 이미 써서 작업할 때 가장 말이 되고, AI 면은 Get 설치 버전이 아니라 터미널 버전이 필요해요."
+      "h": "8d525c500837",
+      "t": "Open Slide는 Claude Code나 Codex를 이미 써서 작업할 때 가장 말이 되고, AI 면은 여기서 설치하는 버전이 아니라 터미널 버전이 필요해요."
     },
     "alt:powerpoint:app:openslide.rev.good[0]": {
       "h": "310e9975be2b",
@@ -421,8 +421,8 @@
       "t": "PowerPoint 덱이 열릴까요?"
     },
     "alt:powerpoint:compat.body": {
-      "h": "6c11ab0398ab",
-      "t": "**Google Slides와 DeckCraft는 같은 19개 프레젠테이션에서 각각 12개를 통과했습니다.** 8개는 두 앱 모두에서 통과했고, 4개는 Google Slides에서만, 4개는 DeckCraft에서만 통과했습니다. 3개는 둘 다 실패했습니다.\n\nGoogle Slides에서는 손으로 그린 다이어그램 하나가 사라졌고, 다른 덱에서는 지나치게 큰 화살촉이 텍스트를 가렸습니다. DeckCraft에서는 일부 기호가 빈 네모로 바뀌었습니다. Open Slide는 PowerPoint 덱을 가져올 수 없습니다."
+      "h": "20e71f6f9403",
+      "t": "**Google Slides와 DeckCraft는 저희가 시험한 덱에서 똑같이 좋은 결과를 보였습니다.** 각 앱에서 절반 넘게 제대로 보였지만, 문제가 생긴 슬라이드는 서로 달랐습니다.\n\nGoogle Slides에서는 손으로 그린 다이어그램 하나가 사라졌고, 다른 덱에서는 지나치게 큰 화살촉이 텍스트를 가렸습니다. DeckCraft에서는 일부 기호가 빈 네모로 바뀌었습니다. Open Slide는 PowerPoint 덱을 가져올 수 없습니다."
     },
     "alt:powerpoint:compat.evidence": {
       "h": "bbb33b2f76dc",
@@ -433,8 +433,8 @@
       "t": "**PowerPoint 원본을 보관하세요** DeckCraft 사본이 열려 확인될 때까지."
     },
     "alt:powerpoint:compat.table.caption": {
-      "h": "dc3254b44903",
-      "t": "DeckCraft의 웹 에디터는 시도한 설치 글꼴을 사용할 수 없었습니다. 명령줄 도구로 저장한 덱 26개의 별도 세트에서는 모두 발표자 메모를 유지했고 25개는 같은 텍스트를 유지했습니다."
+      "h": "11b8d8fae1a4",
+      "t": "DeckCraft의 웹 에디터는 시도한 설치 글꼴을 사용할 수 없었습니다. 명령줄 도구는 확인한 모든 덱에서 발표자 메모를 유지했고 거의 모든 덱에서 텍스트도 유지했습니다."
     },
     "alt:powerpoint:compat.table.col[0]": {
       "h": "7dbd312626e6",
@@ -449,16 +449,16 @@
       "t": "예상할 것"
     },
     "alt:powerpoint:compat.table.row[0].c[0]": {
-      "h": "39256c69e213",
-      "t": "19개 중 12개 통과"
+      "h": "7a6dbcbc7cd8",
+      "t": "절반 넘게 통과"
     },
     "alt:powerpoint:compat.table.row[0].c[1]": {
       "h": "47a13a5b9272",
       "t": "열리지만 잃는 것이 있음"
     },
     "alt:powerpoint:compat.table.row[0].c[2]": {
-      "h": "2ad2f1bf7879",
-      "t": "덱 7개는 DeckCraft 웹 에디터에서 다르게 보였습니다. PowerPoint로 돌아오면 19개 모두 우리 편집을 유지했고 18개가 올바르게 보였습니다. 이전 .ppt 파일은 DeckCraft에서 **애니메이션, 사운드, 비디오를 잃습니다**."
+      "h": "7210ea2b9110",
+      "t": "덱의 3분의 1 넘게 DeckCraft 웹 에디터에서 다르게 보였지만, 편집한 사본은 거의 모두 PowerPoint로 돌아왔을 때도 올바르게 보였습니다. 이전 .ppt 파일은 DeckCraft에서 **애니메이션, 사운드, 비디오를 잃습니다**."
     },
     "alt:powerpoint:compat.table.row[1].c[0]": {
       "h": "38f12553b332",
@@ -473,8 +473,8 @@
       "t": "그 발표를 다시 시작하거나 PowerPoint나 DeckCraft에 보관하세요."
     },
     "alt:powerpoint:compat.table.row[2].c[0]": {
-      "h": "39256c69e213",
-      "t": "19개 중 12개 통과"
+      "h": "7a6dbcbc7cd8",
+      "t": "절반 넘게 통과"
     },
     "alt:powerpoint:compat.table.row[2].c[1]": {
       "h": "cdc09e2489fe",
@@ -537,8 +537,8 @@
       "t": "**비디오나 복잡한 애니메이션에 의존한다면 PowerPoint에 머무르세요.** 가끔 하는 발표라면 무료 웹 버전을 먼저 시도하세요.\n\n**기존 프레젠테이션을 자체 컴퓨터에서 편집한다면 DeckCraft를 선택하세요.** 일부 슬라이드가 기호를 잃거나 레이아웃이 바뀌었으므로 먼저 리허설하세요.\n\n**공유 초안에는 Google Slides를 선택하세요.** 코드 에이전트를 이미 쓰고 이전 슬라이드를 가져올 필요가 없는 새 발표라면 **Open Slide을 선택하세요**."
     },
     "cmp:powerpoint:method": {
-      "h": "da65a5e331c8",
-      "t": "Open Slide 그림은 당사 Agent-Native 버전을 보여줍니다. Google Slides 기능 등급은 Google 도움말 페이지에서 가져왔습니다. 저희는 같은 19개 프레젠테이션으로 Google Slides와 DeckCraft를 테스트했습니다. 프레젠테이션마다 슬라이드 5장을 확인했습니다. 앱 안에서 제대로 보여야 했고, 단어 하나를 바꾼 뒤 사본을 저장했을 때 PowerPoint for Mac 16.118에서도 다시 제대로 보여야 했습니다. PowerPoint는 경고 없이 같은 슬라이드 수와 적용된 편집 내용 그대로 사본을 열어야 했습니다.\n\n글머리 기호만 바뀐 것은 두 앱 모두에서 결함으로 치지 않았습니다. 프레젠테이션 5개에서 Google Slides는 저장된 사본의 파란색이나 흰색 글머리 기호를 검은색으로 바꿨습니다. 어두운 배경 하나에서는 알아보기 어려웠습니다. DeckCraft도 자체 보기에서 파란색 화살표가 작은 검은 점으로 바뀌는 등 일부 글머리 기호를 바꿨습니다.\n\nGoogle 릴리스 노트는 업데이트가 모두에게 도달한 때를 항상 말하지 않으므로 Google Slides에 대한 온전한 1년 릴리스 날짜는 확인할 수 없었습니다.\n\nPowerPoint은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다.\n\n2026년 12월 23일에 Mac용 PowerPoint for Mac 16.118에서 매크로, 글꼴 변경, 핸드아웃 인쇄를 시도했습니다. 12월 24일에는 거기서 그림과 차트를 추가했습니다. PowerPoint와의 Google 비교는 사람들이 SharePoint나 OneDrive에서 덱을 함께 편집할 수 있음을 확인합니다. 직접 시도하지 않았습니다.\n\nOpen Slide로 PowerPoint 파일을 가져오는 방법을 찾지 못해 Compatibility는 0점을 줬습니다.\n\nHomebrew는 확인한 12개월마다 Mac용 PowerPoint 새 버전을 나열합니다.\n\nAgent-Native는 DeckCraft 웹판 버전 0.20.0을 설치합니다. 공개 PowerPoint 파일 19개로 Chrome에서 테스트했고 12개가 통과했습니다. 파일은 DeckCraft에서 제대로 보이고, PowerPoint가 편집 내용이 그대로인 DeckCraft 저장 사본을 열며, 그 사본이 PowerPoint에서 제대로 보여야 통과했습니다. 단계별로 DeckCraft에서 제대로 보인 것은 19개 중 12개, PowerPoint에서 편집 내용이 그대로 열린 것은 19개 모두, PowerPoint에서 제대로 보인 사본은 19개 중 18개였습니다. 실패한 덱은 모두 첫 단계에서 실패했습니다. 가장 흔한 결함은 텍스트가 추가 줄에로 감겨 다른 것을 겹치는 것과 기호가 빈 상자로 표시되는 것이었습니다. 다른 글꼴만으로는 결함으로 계산하지 않았습니다. 웹판은 Arial 같은 설치된 글꼴도 일부 교체했고, Rescan Installed Fonts 버튼은 테스트에서 아무것도 로드하지 않았습니다. 글꼴이 실패를 일으켰는지는 증명하지 않았습니다. AI 모델 두 개가 각 덱의 슬라이드 다섯 장씩 그림을 판단했고 모든 슬라이드는 아닙니다. 의견이 갈린 곳은 세 번째 모델이 결정했습니다. 실패한 덱 일곱 개 중 두 개는 2 대 1로 결정된 그림 하나로만 실패했습니다. 덱 20개를 계획했지만 그림 권리와 개인 정보 검사를 통과한 것이 너무 적었습니다. 두 세트를 합칠 때 이전 덱 여덟 개의 결과는 이미 알려져 있었고, 그중 네 개는 더 오래된 편집 목록을 사용했습니다. 덱 하나는 두 번째 Mac에서 실행됐습니다.\n\n이보다 앞선 별도 검사에서는 DeckCraft 0.20.0 명령줄 도구로 PowerPoint 덱 26개를 저장하고 전후 내용을 비교했습니다. 웹판을 테스트하지 않았으므로 등급에 반영되지 않습니다. 덱은 NASA와 공개 GitHub 프로젝트에서 왔으며, 강의, 컨퍼런스 발표, 중국어 슬라이드가 포함됩니다. 단어는 25개, 노트는 26개 모두 일치했고, 애니메이션 1,108개 모두 남아 있었지만 다섯 덱에서는 일부가 내부적으로 바뀌었습니다. DeckCraft 창에서 다시 저장한 덱 세 개는 도구 파일과 정확히 일치했습니다. 그런 다음 26개 모두를 Mac용 PowerPoint에서 열고 덱 하나에서 슬라이드 몇 장을 가까이 살펴봤습니다. 24개에서는 단어도 바꿔 저장하고 덱을 다시 열었습니다. 23개에서 작동했습니다. 중국어 덱에서는 PowerPoint가 읽을 수 없는 내용을 제거했습니다. 이 합계는 공유할 수 없어 함께 실행한 다른 덱 네 개를 제외합니다. Open Slide 2.6.0 소스 코드에서 PowerPoint 가져오기를 찾지 못했습니다. Chrome을 써서 Agent-Native 버전에서 파일 하나를 시도했습니다. AI 에이전트가 쓰는 슬라이드는 판단하지 않았습니다.\n\n각 앱의 사용자 피드백 출처는 보고와 함께 나열됩니다. GitHub 이슈도 문제를 보여주기 위해 인용하지만 등급에는 반영되지 않습니다. 가격은 각 제작자 사이트에서 확인했습니다."
+      "h": "87c4bd61ffb5",
+      "t": "Open Slide 그림은 당사 Agent-Native 버전을 보여줍니다. Google Slides 기능 등급은 Google 도움말 페이지에서 가져왔습니다. 저희는 같은 19개 프레젠테이션으로 Google Slides와 DeckCraft를 테스트했고, 각각 19개 중 12개가 통과했습니다(두 앱 모두에서 8개, Google Slides에서만 4개, DeckCraft에서만 4개 통과, 둘 다 실패 3개). 프레젠테이션마다 슬라이드 5장을 확인했습니다. 앱 안에서 제대로 보여야 했고, 단어 하나를 바꾼 뒤 사본을 저장했을 때 PowerPoint for Mac 16.118에서도 다시 제대로 보여야 했습니다. PowerPoint는 경고 없이 같은 슬라이드 수와 적용된 편집 내용 그대로 사본을 열어야 했습니다.\n\n글머리 기호만 바뀐 것은 두 앱 모두에서 결함으로 치지 않았습니다. 프레젠테이션 5개에서 Google Slides는 저장된 사본의 파란색이나 흰색 글머리 기호를 검은색으로 바꿨습니다. 어두운 배경 하나에서는 알아보기 어려웠습니다. DeckCraft도 자체 보기에서 파란색 화살표가 작은 검은 점으로 바뀌는 등 일부 글머리 기호를 바꿨습니다.\n\nGoogle 릴리스 노트는 업데이트가 모두에게 도달한 때를 항상 말하지 않으므로 Google Slides에 대한 온전한 1년 릴리스 날짜는 확인할 수 없었습니다.\n\nPowerPoint은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다.\n\n2026년 12월 23일에 Mac용 PowerPoint for Mac 16.118에서 매크로, Replace Fonts(발표자 노트, 차트, 그룹화된 도형이 없는 6장짜리 덱에서), 페이지당 3장 유인물 PDF 저장(종이에 인쇄하거나 다른 레이아웃은 시도하지 않음)을 시험했습니다. 12월 24일에는 거기서 그림과 차트를 추가했습니다. PowerPoint와의 Google 비교는 사람들이 SharePoint나 OneDrive에서 덱을 함께 편집할 수 있음을 확인합니다. 직접 시도하지 않았습니다.\n\nOpen Slide로 PowerPoint 파일을 가져오는 방법을 찾지 못해 Compatibility는 0점을 줬습니다. 별도의 Open Slide 2.6.0 확인에서는 단계를 넘길 때 사각형이 페이드인되었고, 내보낸 PPTX에는 애니메이션 타이밍 없이 사각형만 유지되었습니다(그 파일은 PowerPoint에서 재생하지 않았습니다). 6장짜리 Open Slide 내보내기는 PowerPoint for Mac에서 모든 발표자 노트를 유지했고, 표는 편집 가능한 상자로 나뉘었으며 차트는 그림이 되었습니다.\n\nHomebrew는 확인한 12개월마다 Mac용 PowerPoint 새 버전을 나열합니다.\n\nAgent-Native는 DeckCraft 웹판 버전 0.20.0을 설치합니다. 공개 PowerPoint 파일 19개로 Chrome에서 테스트했고 12개가 통과했습니다. 파일은 DeckCraft에서 제대로 보이고, PowerPoint가 편집 내용이 그대로인 DeckCraft 저장 사본을 열며, 그 사본이 PowerPoint에서 제대로 보여야 통과했습니다. 단계별로 DeckCraft에서 제대로 보인 것은 19개 중 12개, PowerPoint에서 편집 내용이 그대로 열린 것은 19개 모두, PowerPoint에서 제대로 보인 사본은 19개 중 18개였습니다. 실패한 덱은 모두 첫 단계에서 실패했습니다. 가장 흔한 결함은 텍스트가 추가 줄에로 감겨 다른 것을 겹치는 것과 기호가 빈 상자로 표시되는 것이었습니다. 다른 글꼴만으로는 결함으로 계산하지 않았습니다. 웹판은 Arial 같은 설치된 글꼴도 일부 교체했고, Rescan Installed Fonts 버튼은 테스트에서 아무것도 로드하지 않았습니다. 글꼴이 실패를 일으켰는지는 증명하지 않았습니다. AI 모델 두 개가 각 덱의 슬라이드 다섯 장씩 그림을 판단했고 모든 슬라이드는 아닙니다. 의견이 갈린 곳은 세 번째 모델이 결정했습니다. 실패한 덱 일곱 개 중 두 개는 2 대 1로 결정된 그림 하나로만 실패했습니다. 덱 20개를 계획했지만 그림 권리와 개인 정보 검사를 통과한 것이 너무 적었습니다. 두 세트를 합칠 때 이전 덱 여덟 개의 결과는 이미 알려져 있었고, 그중 네 개는 더 오래된 편집 목록을 사용했습니다. 덱 하나는 두 번째 Mac에서 실행됐습니다.\n\n이보다 앞선 별도 검사에서는 DeckCraft 0.20.0 명령줄 도구로 PowerPoint 덱 26개를 저장하고 전후 내용을 비교했습니다. 웹판을 테스트하지 않았으므로 등급에 반영되지 않습니다. 덱은 NASA와 공개 GitHub 프로젝트에서 왔으며, 강의, 컨퍼런스 발표, 중국어 슬라이드가 포함됩니다. 단어는 25개, 노트는 26개 모두 일치했고, 애니메이션 1,108개 모두 남아 있었지만 다섯 덱에서는 일부가 내부적으로 바뀌었습니다. DeckCraft 창에서 다시 저장한 덱 세 개는 도구 파일과 정확히 일치했습니다. 그런 다음 26개 모두를 Mac용 PowerPoint에서 열고 덱 하나에서 슬라이드 몇 장을 가까이 살펴봤습니다. 24개에서는 단어도 바꿔 저장하고 덱을 다시 열었습니다. 23개에서 작동했습니다. 중국어 덱에서는 PowerPoint가 읽을 수 없는 내용을 제거했습니다. 이 합계는 공유할 수 없어 함께 실행한 다른 덱 네 개를 제외합니다. Open Slide 2.6.0 소스 코드에서 PowerPoint 가져오기를 찾지 못했습니다. Chrome을 써서 Agent-Native 버전에서 파일 하나를 시도했습니다. AI 에이전트가 쓰는 슬라이드는 판단하지 않았습니다.\n\n각 앱의 사용자 피드백 출처는 보고와 함께 나열됩니다. GitHub 이슈도 문제를 보여주기 위해 인용하지만 등급에는 반영되지 않습니다. 가격은 각 제작자 사이트에서 확인했습니다."
     },
     "cmp:powerpoint:row:slide-layouts.note": {
       "h": "da2b700a8d64",
@@ -585,20 +585,20 @@
       "t": "일부 효과는 DeckCraft에서 다르게 보여요. 중요한 것을 리허설하세요."
     },
     "cmp:powerpoint:row:print-handouts.note": {
-      "h": "0d0bd9749dd3",
-      "t": "DeckCraft는 PDF를 통해 인쇄합니다. 유인물을 선택한 뒤 열리는 PDF 뷰어에서 한 장당 슬라이드 배치를 정하고 프린터를 고르세요. Open Slide는 이 기능을 자체적으로 지원하지 않습니다. Print handouts 모드를 쓰면 메모 공간이 있는 페이지를 추가할 수 있지만 Agent-Native 버전에서만 작동합니다. PowerPoint for Mac에서는 파일 > 인쇄에서 페이지당 2, 3, 4, 6, 9개의 슬라이드가 들어가는 유인물을 선택할 수 있습니다. 저희는 각 슬라이드 옆에 메모 줄이 있는 페이지당 3개 유인물을 PDF로 저장했습니다. 종이에 직접 인쇄하거나 다른 레이아웃은 시험하지 않았습니다."
+      "h": "8e9fd10c40f5",
+      "t": "DeckCraft는 PDF를 통해 인쇄합니다. 유인물을 선택한 뒤 열리는 PDF 뷰어에서 한 장당 슬라이드 배치를 정하고 프린터를 고르세요. Open Slide는 이 기능을 자체적으로 지원하지 않습니다. Print handouts 모드를 쓰면 메모 공간이 있는 페이지를 추가할 수 있지만 Agent-Native 버전에서만 작동합니다. PowerPoint for Mac에서는 파일 > 인쇄에서 각 슬라이드 옆 메모 줄이 있는 페이지당 3장 PDF 유인물을 포함해 페이지당 2, 3, 4, 6, 9개 슬라이드가 들어가는 유인물을 선택할 수 있습니다."
     },
     "cmp:powerpoint:row:live-editing.note": {
       "h": "2f58d9e33f9c",
       "t": "PowerPoint에서는 자료를 SharePoint 또는 OneDrive에 저장하면 함께 편집할 수 있습니다. Google Slides에서는 팀원들이 작업하는 동안 변경 내용을 확인할 수 있습니다. DeckCraft와 Open Slide에서는 파일을 번갈아 편집해야 합니다."
     },
     "cmp:powerpoint:row:font-replacement.note": {
-      "h": "600834089359",
-      "t": "DeckCraft에서는 지정한 글꼴만 바뀌므로 글꼴마다 반복해야 합니다. Open Slide에서는 Design 패널에서 바꿀 수 있습니다. PowerPoint for Mac의 Replace Fonts에서는 6장짜리 테스트 자료 전체의 한 글꼴을 한 번에 다른 글꼴로 바꿀 수 있었습니다. 이 자료에는 발표자 노트, 차트, 그룹화된 도형이 없었습니다. Google Slides에서는 테마를 바꾸면 글꼴도 바뀝니다. 한 글꼴을 전체에서 한 번에 바꾸는 방법은 확인하지 못했습니다."
+      "h": "118ec447572d",
+      "t": "DeckCraft에서는 지정한 글꼴만 바뀌므로 글꼴마다 반복해야 합니다. Open Slide에서는 Design 패널에서 바꿀 수 있습니다. PowerPoint for Mac의 Replace Fonts에서는 발표자 노트, 차트, 그룹화된 도형이 없긴 했지만 짧은 자료 전체의 한 글꼴을 한 번에 바꿀 수 있었습니다. Google Slides에서는 테마를 바꾸면 글꼴도 바뀝니다. 한 글꼴을 전체에서 한 번에 바꾸는 방법은 확인하지 못했습니다."
     },
     "cmp:powerpoint:row:macro-decks.note": {
-      "h": "ea7f4eb814b6",
-      "t": "DeckCraft와 Google Slides는 PPTM 파일을 지원하지 않습니다. 매크로가 없는 PPTX 복사본이 있다면 대신 사용하세요. PowerPoint for Mac에서는 직접 작성한 매크로가 일반적인 경고 후 실행됐고 저장한 뒤에도 남아 있었습니다. Windows에서 만든 매크로는 시도하지 않았습니다."
+      "h": "cc6cc374ab1a",
+      "t": "DeckCraft와 Google Slides는 PPTM 파일을 지원하지 않습니다. 매크로가 없는 PPTX 복사본이 있다면 대신 사용하세요. PowerPoint for Mac에서는 직접 작성한 간단한 매크로가 일반적인 경고 후 실행됐고 저장한 뒤에도 남아 있었습니다. Windows 매크로는 시도하지 않았습니다."
     },
     "cmp:powerpoint:fb[0].love": {
       "h": "330ca97871f9",
@@ -729,8 +729,8 @@
       "t": "Open Slide가 제 팀용 PowerPoint 파일을 만들 수 있나요?"
     },
     "cmp:powerpoint:qa[3][1]": {
-      "h": "da5a78c9e7b1",
-      "t": "**팀이 텍스트와 도형을 편집할 수 있습니다.** Mac용 PowerPoint에서는 슬라이드 6개짜리 내보내기가 발표자 메모를 모두 유지했지만 표는 편집 가능한 상자로 나뉘었고 차트는 그림이 됐습니다.\n\n**공유하기 전에 애니메이션을 확인하세요.** 다른 슬라이드에서 Open Slide 2.6.0의 단계를 넘기자 사각형이 페이드인되었습니다. 내보낸 PPTX에는 사각형이 유지되었지만 애니메이션 타이밍은 없었습니다. 그 파일은 PowerPoint에서 재생하지 않았습니다."
+      "h": "8c2044581676",
+      "t": "**팀이 텍스트와 도형을 편집할 수 있습니다.** Mac용 PowerPoint에서는 내보낸 덱이 발표자 메모를 유지했지만 표는 편집 가능한 상자로 나뉘었고 차트는 그림이 됐습니다.\n\n**공유하기 전에 애니메이션을 확인하세요.** Open Slide 안에서는 페이드인이 작동했지만, 내보낸 PowerPoint 파일에는 빠져 있었습니다."
     },
     "cmp:powerpoint:qa[3][2]": {
       "h": "3cdca098e62c",
@@ -760,41 +760,37 @@
       "h": "4a5a757134ee",
       "t": "DeckCraft 기능"
     },
-    "cmp:powerpoint:speed[Open Slide]": {
-      "h": "ee0be74a2a30",
-      "t": "이 속도 등급은 Open Slide를 Pitch와 DeckCraft와 시간을 재어 나옵니다(PowerPoint가 아닙니다). 더 엄격하게 세면 C에 가깝습니다."
-    },
     "cmp:powerpoint:add[2].scope": {
-      "h": "15bf56ebb1cc",
-      "t": "작업마다 5회 · Mac · 2026년 12월 27일"
+      "h": "bf9639f96283",
+      "t": "작업마다 3회 · Mac · 2026년 12월 30일"
     },
     "cmp:powerpoint:trial.scope": {
-      "h": "89bc25f3d5f9",
-      "t": "작업별 3회 또는 5회 측정 · Mac · 2026년 12월 27일과 28일"
+      "h": "f3c1bc7b6746",
+      "t": "작업별 5회 · Mac · 2026년 12월 30일"
     },
     "cmp:powerpoint:add[2].summary": {
-      "h": "5b6a263504ba",
-      "t": "**긴 프레젠테이션을 PDF로 저장하는 작업은 PowerPoint가 DeckCraft 웹 버전보다 훨씬 빠르고, 프레젠테이션을 여는 속도도 조금 더 빠릅니다.** DeckCraft는 모든 슬라이드를 훨씬 빨리 복제합니다. 이후 DeckCraft의 PDF 내보내기 속도는 빨라졌습니다."
+      "h": "39a35161410e",
+      "t": "**PowerPoint는 긴 프레젠테이션을 DeckCraft 웹 버전보다 훨씬 먼저 PDF로 저장합니다.** 모든 슬라이드 복제는 DeckCraft가 훨씬 빠릅니다. 프레젠테이션을 열고 마지막 슬라이드에 도달하는 데 걸린 시간은 두 앱이 비슷했습니다. DeckCraft의 PDF 내보내기는 이후 더 빨라졌습니다."
     },
     "cmp:powerpoint:trial.summary": {
-      "h": "0b40a68f8af0",
-      "t": "**아주 긴 덱의 PDF를 가장 빨리 만든 것은 PowerPoint였으며, Open Slide보다도 빨랐습니다.** DeckCraft 웹 버전은 크게 뒤처졌습니다. PowerPoint 파일 저장은 DeckCraft가 PowerPoint보다 약간 빨랐고, 덱을 먼저 연 것은 PowerPoint였습니다. 이후 DeckCraft의 PDF 내보내기 속도는 빨라졌습니다."
+      "h": "6090d84328b4",
+      "t": "**아주 긴 프레젠테이션을 가장 먼저 PDF로 만든 것은 PowerPoint**였고, Open Slide가 뒤를 이었으며 DeckCraft 웹 버전은 크게 뒤처졌습니다. 프레젠테이션을 열고 마지막 슬라이드까지 가는 시간은 DeckCraft와 PowerPoint가 비슷했습니다. DeckCraft가 조금 앞섰지만, PowerPoint의 Copilot 버튼을 기다리지 않으면 그 차이가 승자를 정하기에는 너무 작아집니다. DeckCraft의 PDF 내보내기는 이후 더 빨라졌습니다."
     },
     "cmp:powerpoint:add[0].metric": {
       "h": "db9cc2ae2182",
       "t": "슬라이드 465개짜리 프레젠테이션 열기와 내보내기"
     },
     "cmp:powerpoint:add[0].scope": {
-      "h": "f3a525350424",
-      "t": "열기는 세 번의 라운드, 내보내기는 각각 다섯 번의 라운드 · Mac · 2026년 12월 27일"
+      "h": "1cfc926049c9",
+      "t": "열고 이동하기는 세 번의 라운드, 내보내기는 각각 다섯 번의 라운드 · Mac · 2026년 12월 27일"
     },
     "cmp:powerpoint:add[0].summary": {
       "h": "c5dc81822f63",
       "t": "**긴 프레젠테이션을 PDF로 저장하는 작업은 Google Slides가 DeckCraft보다 훨씬 빨랐습니다.** PowerPoint 파일에서는 결과가 뒤집혀 DeckCraft가 훨씬 빨리 저장했습니다."
     },
     "cmp:powerpoint:add[0].method": {
-      "h": "238bcc50ac08",
-      "t": "한 Mac에서 Chrome 159로 같은 465장짜리 PowerPoint 프레젠테이션의 새 사본을 열었습니다. Google Slides는 온라인으로 실행했고 DeckCraft web 0.20.0은 로컬에서 실행했습니다. Google은 측정 전에 파일을 변환하면서 슬라이드 번호 310개를 잃었습니다. DeckCraft는 글꼴을 대체했습니다. 마지막 슬라이드와 그 로고가 나타나고 해당 썸네일이 선택되었을 때 측정을 멈췄습니다. 내보내기에서는 다운로드가 완료될 때까지 측정했습니다. 첫 번째 라운드에서 Google의 자리 표시자 PDF를 다시 시도했습니다. 완료된 내보내기 20개 모두 465페이지나 슬라이드를 포함했고 각 앱이 가져온 텍스트와 일치했습니다. Google부터 시작해 먼저 실행할 앱을 번갈아 정했습니다. 세 번의 라운드를 실행했고 시간이 15%를 초과해 변동했기 때문에 두 내보내기 모두에 두 번의 라운드를 추가했습니다. Google의 PowerPoint 다운로드는 네트워크 대기 시간을 포함해 5.1초에서 9.1초 사이였습니다. 범위를 중앙값으로 나눈 값은 해당 다운로드가 65.4%, Google PDF가 23.3%, DeckCraft PowerPoint 파일이 15.2%였습니다.\n\nDeckCraft는 제작사가 공개한 웹 버전으로 쟀습니다. Get은 같은 버전을 Agent-Native가 직접 빌드한 것을 설치합니다. 나중에 따로 쟀을 때 PDF를 더 빨리 만들었으므로 그 시간은 여기에 반영하지 않습니다."
+      "h": "79afc49d48df",
+      "t": "한 Mac에서 Chrome 159로 같은 465장짜리 PowerPoint 프레젠테이션의 새 사본을 열었습니다. Google Slides는 온라인으로 실행했고 DeckCraft web 0.20.0은 로컬에서 실행했습니다. Google은 측정 전에 파일을 변환하면서 슬라이드 번호 310개를 잃었습니다. DeckCraft는 글꼴을 대체했습니다. 열기는 매번 하나의 측정 단계였습니다. 프레젠테이션을 열고 약 2초 뒤 Google Slides가 아직 불러오는 중일 때 End를 눌렀으며, 465번 슬라이드와 그 로고가 나타나고 해당 썸네일이 선택되었을 때 측정을 멈췄습니다. Google Slides에서는 제목 옆의 버튼까지 나타나야 멈췄습니다. 따라서 이 시간은 열기만이 아니라 열기와 마지막 슬라이드로 이동하기를 합친 것입니다. 내보내기에서는 다운로드가 완료될 때까지 측정했습니다. 첫 번째 라운드에서 Google의 자리 표시자 PDF를 다시 시도했습니다. 완료된 내보내기 20개 모두 465페이지나 슬라이드를 포함했고 각 앱이 가져온 텍스트와 일치했습니다. Google부터 시작해 먼저 실행할 앱을 번갈아 정했습니다. 세 번의 라운드를 실행했고 시간이 15%를 초과해 변동했기 때문에 두 내보내기 모두에 두 번의 라운드를 추가했습니다. Google의 PowerPoint 다운로드는 네트워크 대기 시간을 포함해 5.1초에서 9.1초 사이였습니다. 범위를 중앙값으로 나눈 값은 해당 다운로드가 65.4%, Google PDF가 23.3%, DeckCraft PowerPoint 파일이 15.2%였습니다.\n\nDeckCraft는 제작사가 공개한 웹 버전으로 쟀습니다. Get은 같은 버전을 Agent-Native가 직접 빌드한 것을 설치합니다. 나중에 따로 쟀을 때 PDF를 더 빨리 만들었으므로 그 시간은 여기에 반영하지 않습니다."
     },
     "cmp:powerpoint:add[1].summary": {
       "h": "653b3845f2df",
@@ -813,32 +809,36 @@
       "t": "DeckCraft Mac 앱에서 슬라이드 31개짜리 프레젠테이션 열기, 복제, 저장"
     },
     "orig:powerpoint:perf.summary": {
-      "h": "0b40a68f8af0",
-      "t": "**아주 긴 덱의 PDF를 가장 빨리 만든 것은 PowerPoint였으며, Open Slide보다도 빨랐습니다.** DeckCraft 웹 버전은 크게 뒤처졌습니다. PowerPoint 파일 저장은 DeckCraft가 PowerPoint보다 약간 빨랐고, 덱을 먼저 연 것은 PowerPoint였습니다. 이후 DeckCraft의 PDF 내보내기 속도는 빨라졌습니다."
+      "h": "6090d84328b4",
+      "t": "**아주 긴 프레젠테이션을 가장 먼저 PDF로 만든 것은 PowerPoint**였고, Open Slide가 뒤를 이었으며 DeckCraft 웹 버전은 크게 뒤처졌습니다. 프레젠테이션을 열고 마지막 슬라이드까지 가는 시간은 DeckCraft와 PowerPoint가 비슷했습니다. DeckCraft가 조금 앞섰지만, PowerPoint의 Copilot 버튼을 기다리지 않으면 그 차이가 승자를 정하기에는 너무 작아집니다. DeckCraft의 PDF 내보내기는 이후 더 빨라졌습니다."
     },
     "orig:powerpoint:perf.scope": {
-      "h": "89bc25f3d5f9",
-      "t": "작업별 3회 또는 5회 측정 · Mac · 2026년 12월 27일과 28일"
+      "h": "f3c1bc7b6746",
+      "t": "작업별 5회 · Mac · 2026년 12월 30일"
     },
     "orig:powerpoint:perf.evidence": {
       "h": "807d499e54d6",
       "t": "측정 방법과 전체 실행 결과"
     },
     "orig:powerpoint:perf.method": {
-      "h": "e6d4d12ad81c",
-      "t": "M4 Max Mac에서 465장 프레젠테이션으로 PowerPoint for Mac 16.118, DeckCraft 웹 버전 0.20.0, Open Slide 2.6.0을 측정하고 작업별 중앙값을 사용했습니다. PowerPoint와 DeckCraft의 열고 마지막 슬라이드로 이동하기, PDF 저장은 12월 27일에 5회 측정했습니다. Open Slide의 이 두 작업과 세 앱 모두의 PowerPoint 파일 저장은 12월 28일에 측정했습니다.\n\n처음 계획의 세 번째 작업은 모든 슬라이드 복제였습니다. Open Slide는 이를 할 수 없어 .pptx 사본 저장으로 바꿨으며, 누구도 이 저장을 측정하기 전에 정했습니다. PowerPoint와 DeckCraft의 복제 시간 2,334와 495밀리초는 이미 알고 있었고, 이 작업에서는 PowerPoint가 졌습니다.\n\nOpen Slide는 .pptx 파일을 열 수 없어 같은 슬라이드로 다시 만든 사본을 로컬 개발 서버에서 사용했습니다. 열 때 클릭이 한 번 더 필요합니다. PowerPoint용 사본은 글꼴 포함을 꺼 두어 묻는 창 없이 저장했습니다.\n\n저장 시간의 편차는 PowerPoint 74%, DeckCraft 95%, Open Slide 21%였습니다. Mac의 다른 부하가 앱 사이에 너무 달라 저장 2회를 다시 측정했습니다. 기준은 미리 정했고 시간을 기록한 뒤 확인했습니다. 저장 5회 중 하나를 빼거나 다시 측정한 2회를 포함하면 PowerPoint는 B가 됩니다. Google Slides는 별도 테스트에서 DeckCraft와 비교했으므로 PowerPoint와 직접 비교하지 않았습니다. 이 테스트 이후 DeckCraft에 새 PDF 내보내기가 추가됐습니다. 12월 28일에 더 느린 다른 Mac에서 사용해 보니 같은 슬라이드 465장이 약 104초 걸렸습니다. 이 시간은 등급에 포함되지 않습니다."
+      "h": "e73e3ccd0b17",
+      "t": "2026년 12월 30일 · M4 Max Mac 한 대에서 465장짜리 프레젠테이션으로 Mac용 PowerPoint 16.118, DeckCraft 0.20.0 웹 버전, Open Slide 2.6.0을 측정했습니다. 세 앱 모두 한 번의 세션에서 진행했습니다. 작업마다 5회씩 실행하고 먼저 측정하는 앱을 바꿔 가며 중간값을 사용했습니다.\n\n새로 진행한 테스트입니다. 지난번에는 PowerPoint가 이미 실행 중이었고 웹 앱은 새로 띄운 브라우저에서 열렸습니다. 이번에는 세 앱 모두 매회 새로 시작했습니다. 각 앱은 복제나 실행 취소 없이 PDF를 저장했습니다.\n\n열기 시간은 두 단계를 더한 값입니다. 파일을 연 다음 End 키를 눌러 465번 슬라이드와 축소판이 선명하게 그려질 때까지 잽니다. PowerPoint의 Copilot 버튼은 그 뒤에 나타나며, 나타날 때까지 기다렸습니다. Open Slide는 클릭이 한 번 더 필요합니다. 키를 누르는 순간이나 클릭을 놓는 순간부터 시간을 잽니다. DeckCraft의 누락 글꼴 알림은 약 10초 동안 남아 있으며, 사라지는 시간은 포함하지 않았습니다. 두 저장 작업은 파일이 마지막으로 기록될 때 끝납니다. 모든 PDF는 465쪽, 모든 PowerPoint 사본은 465장이었습니다.\n\n지난 테스트에서는 Open Slide가 할 수 없는 전체 슬라이드 복제 대신 .pptx 사본 저장을 넣었습니다. PowerPoint와 DeckCraft의 복제 시간 2,334밀리초와 495밀리초는 당시 이미 알려져 있었고, PowerPoint는 그 작업에서 졌습니다.\n\nOpen Slide는 .pptx 파일을 열 수 없어, 같은 슬라이드로 다시 만든 사본을 로컬 개발 서버에서 사용했습니다. PowerPoint용 사본은 글꼴 포함을 꺼 두어 묻지 않고 저장했습니다.\n\nPowerPoint는 A에 조금 못 미쳤습니다. 지난 테스트에서는 A였습니다. 완성된 파일이 나타날 때까지를 저장 시간으로 재면 A가 됩니다. Google Slides는 별도 테스트에서 DeckCraft와 비교했으므로 PowerPoint와 직접 비교하지 않았습니다. 측정한 버전 이후 DeckCraft에 새 PDF 내보내기가 생겼습니다. 12월 28일 더 느린 다른 Mac에서 시험하니 같은 465장에 약 104초가 걸렸습니다. 이 시간은 등급에 포함하지 않습니다."
     },
     "orig:powerpoint:perf.limits": {
       "h": "09db5ae70134",
       "t": "이 자료는 길고 그림이 많은 프레젠테이션입니다. 31장 슬라이드에서는 PowerPoint와 DeckCraft Mac 앱이 비슷한 시간에 열렸습니다. 슬라이드쇼 재생은 비교하지 않았습니다."
     },
     "cmp:powerpoint:add[2].method": {
-      "h": "ceacdab1ac91",
-      "t": "2026년 12월 27일 · M4 Max를 탑재한 Mac 한 대에서 PowerPoint for Mac 16.118와 Chrome에서 로컬로 실행되는 DeckCraft 웹 에디션 0.20.0을 사용했습니다. 두 앱 모두 동일한 465장 슬라이드 프레젠테이션의 새 복사본을 열었고, 어떤 앱을 먼저 실행할지 번갈아 가며 측정했습니다. 각 작업에서는 중간 시간을 사용했습니다.\n\n열기는 파일을 여는 단계와 End 키를 눌러 465번 슬라이드가 그려질 때까지의 단계를 합친 시간입니다. 복제는 PowerPoint에서는 Command-D를 누르는 것으로 시작했고 DeckCraft에서는 Duplicate Selected Slides를 클릭하는 것으로 시작했으며, 화면 변화가 멈출 때 종료되었습니다. PDF 내보내기는 전체 파일이 저장될 때 종료되었습니다. 모든 PDF는 465페이지였습니다.\n\nPowerPoint는 두 가지 종류의 PDF를 제공합니다. Mac에서 생성되는 “Best for printing” 옵션을 측정했습니다. 이전 다섯 번의 라운드에서는 클릭이 그 옵션을 놓쳐 Microsoft 온라인 서비스가 20초에서 58초 사이에 파일을 만들었습니다. 해당 시간은 포함하지 않으며, 포함하더라도 두 앱의 등급은 동일합니다.\n\n이 Mac에서는 다른 작업도 실행 중이었으므로 프로세서가 절반 이상 유휴 상태일 때만 작업을 시작했습니다. 시간 편차가 15%를 넘었기 때문에 다섯 번의 라운드를 실행했습니다. 범위를 중앙값으로 나눈 값은 PowerPoint 복제 43.2%, DeckCraft 복제 20.6%, PowerPoint PDF 15.5%였습니다. 저장과 실행 취소는 두 앱 모두 1초 미만이 걸려 등급을 매기기에는 너무 빨랐습니다.\n\n이 테스트 이후 DeckCraft에 새 PDF 내보내기 기능이 적용되었습니다. 12월 28일에 더 느린 다른 Mac에서 시험해 보니 같은 465장 슬라이드에 약 104초가 걸렸습니다. 이 시간은 등급에 포함되지 않습니다."
+      "h": "fbf6f77175bd",
+      "t": "2026년 12월 30일 · M4 Max를 탑재한 Mac 한 대에서 Mac용 PowerPoint 16.118과 로컬로 실행한 Chrome의 DeckCraft 웹 버전 0.20.0을 같은 465장 프레젠테이션으로 사용했습니다. 작업마다 3회 실행하고 가운데 시간을 사용했습니다.\n\n열기는 측정한 두 단계를 더한 값입니다. 파일을 연 다음, 465번 슬라이드와 슬라이드 축소판이 그려질 때까지 End를 누릅니다. 열 때마다 두 앱을 새로 시작했습니다. 복제는 PowerPoint에서는 Command-D, DeckCraft에서는 Duplicate Selected Slides 클릭으로 시작해 축소판과 슬라이드 수가 바뀌면 끝났습니다. 3회 모두 PowerPoint의 축소판과 슬라이드 수는 맞았지만, 기본 화면은 계속 다른 슬라이드를 보여 주었습니다. PDF는 전체 파일이 저장되면 끝났습니다. 모든 PDF는 465쪽이었습니다.\n\n각 작업의 시간은 앱이 반응하는 이벤트에서 시작합니다. 키는 눌리는 순간부터, 클릭은 버튼을 놓는 순간부터 잽니다. PowerPoint에서 Mac에서 직접 만드는 “Best for printing” PDF를 반영했습니다.\n\n이 시험 뒤에 DeckCraft에 새 PDF 내보내기가 추가되었습니다. 12월 28일 더 느린 다른 Mac에서 시험했을 때 같은 465장에 약 104초가 걸렸습니다. 이 시간은 등급에 포함되지 않습니다."
     },
     "cmp:powerpoint:trial.method": {
-      "h": "e6d4d12ad81c",
-      "t": "M4 Max Mac에서 465장 프레젠테이션으로 PowerPoint for Mac 16.118, DeckCraft 웹 버전 0.20.0, Open Slide 2.6.0을 측정하고 작업별 중앙값을 사용했습니다. PowerPoint와 DeckCraft의 열고 마지막 슬라이드로 이동하기, PDF 저장은 12월 27일에 5회 측정했습니다. Open Slide의 이 두 작업과 세 앱 모두의 PowerPoint 파일 저장은 12월 28일에 측정했습니다.\n\n처음 계획의 세 번째 작업은 모든 슬라이드 복제였습니다. Open Slide는 이를 할 수 없어 .pptx 사본 저장으로 바꿨으며, 누구도 이 저장을 측정하기 전에 정했습니다. PowerPoint와 DeckCraft의 복제 시간 2,334와 495밀리초는 이미 알고 있었고, 이 작업에서는 PowerPoint가 졌습니다.\n\nOpen Slide는 .pptx 파일을 열 수 없어 같은 슬라이드로 다시 만든 사본을 로컬 개발 서버에서 사용했습니다. 열 때 클릭이 한 번 더 필요합니다. PowerPoint용 사본은 글꼴 포함을 꺼 두어 묻는 창 없이 저장했습니다.\n\n저장 시간의 편차는 PowerPoint 74%, DeckCraft 95%, Open Slide 21%였습니다. Mac의 다른 부하가 앱 사이에 너무 달라 저장 2회를 다시 측정했습니다. 기준은 미리 정했고 시간을 기록한 뒤 확인했습니다. 저장 5회 중 하나를 빼거나 다시 측정한 2회를 포함하면 PowerPoint는 B가 됩니다. Google Slides는 별도 테스트에서 DeckCraft와 비교했으므로 PowerPoint와 직접 비교하지 않았습니다. 이 테스트 이후 DeckCraft에 새 PDF 내보내기가 추가됐습니다. 12월 28일에 더 느린 다른 Mac에서 사용해 보니 같은 슬라이드 465장이 약 104초 걸렸습니다. 이 시간은 등급에 포함되지 않습니다."
+      "h": "e73e3ccd0b17",
+      "t": "2026년 12월 30일 · M4 Max Mac 한 대에서 465장짜리 프레젠테이션으로 Mac용 PowerPoint 16.118, DeckCraft 0.20.0 웹 버전, Open Slide 2.6.0을 측정했습니다. 세 앱 모두 한 번의 세션에서 진행했습니다. 작업마다 5회씩 실행하고 먼저 측정하는 앱을 바꿔 가며 중간값을 사용했습니다.\n\n새로 진행한 테스트입니다. 지난번에는 PowerPoint가 이미 실행 중이었고 웹 앱은 새로 띄운 브라우저에서 열렸습니다. 이번에는 세 앱 모두 매회 새로 시작했습니다. 각 앱은 복제나 실행 취소 없이 PDF를 저장했습니다.\n\n열기 시간은 두 단계를 더한 값입니다. 파일을 연 다음 End 키를 눌러 465번 슬라이드와 축소판이 선명하게 그려질 때까지 잽니다. PowerPoint의 Copilot 버튼은 그 뒤에 나타나며, 나타날 때까지 기다렸습니다. Open Slide는 클릭이 한 번 더 필요합니다. 키를 누르는 순간이나 클릭을 놓는 순간부터 시간을 잽니다. DeckCraft의 누락 글꼴 알림은 약 10초 동안 남아 있으며, 사라지는 시간은 포함하지 않았습니다. 두 저장 작업은 파일이 마지막으로 기록될 때 끝납니다. 모든 PDF는 465쪽, 모든 PowerPoint 사본은 465장이었습니다.\n\n지난 테스트에서는 Open Slide가 할 수 없는 전체 슬라이드 복제 대신 .pptx 사본 저장을 넣었습니다. PowerPoint와 DeckCraft의 복제 시간 2,334밀리초와 495밀리초는 당시 이미 알려져 있었고, PowerPoint는 그 작업에서 졌습니다.\n\nOpen Slide는 .pptx 파일을 열 수 없어, 같은 슬라이드로 다시 만든 사본을 로컬 개발 서버에서 사용했습니다. PowerPoint용 사본은 글꼴 포함을 꺼 두어 묻지 않고 저장했습니다.\n\nPowerPoint는 A에 조금 못 미쳤습니다. 지난 테스트에서는 A였습니다. 완성된 파일이 나타날 때까지를 저장 시간으로 재면 A가 됩니다. Google Slides는 별도 테스트에서 DeckCraft와 비교했으므로 PowerPoint와 직접 비교하지 않았습니다. 측정한 버전 이후 DeckCraft에 새 PDF 내보내기가 생겼습니다. 12월 28일 더 느린 다른 Mac에서 시험하니 같은 465장에 약 104초가 걸렸습니다. 이 시간은 등급에 포함하지 않습니다."
+    },
+    "cmp:powerpoint:trial.gn[Microsoft PowerPoint]": {
+      "h": "7e3a4e4def2f",
+      "t": "PowerPoint는 A에 조금 못 미쳤습니다. 지난 테스트에서는 A였습니다. 완성된 파일이 나타날 때까지를 저장 시간으로 재면 A가 됩니다."
     },
     "cmp:powerpoint:add[2].metric": {
       "h": "4c08ebdd687a",
@@ -859,6 +859,14 @@
     "cmp:powerpoint:add[3].method": {
       "h": "1389aa164502",
       "t": "2026년 12월 30일 · M4 칩, 메모리 16 GB, macOS 26.6.2를 갖춘 Mac mini 한 대에서 LibreOffice Impress 26.8.4.1, Get이 설치하는 DeckCraft 0.20.0 에디션, Open Slide 2.6.0을 사용했습니다. DeckCraft와 Open Slide는 동일한 Mac에서 Chrome 159.0.8154.113으로 실행했습니다. 앱들은 세 라운드 동안 번갈아 실행했고 각 작업의 중간 시간을 사용했습니다. 작업별 편차는 최대 3%였습니다.\n\nImpress와 DeckCraft는 매번 동일한 465장 슬라이드 PowerPoint 파일의 새 복사본을 열었습니다. Open Slide는 이 파일들을 열 수 없으므로 자체 형식으로 다시 만든 덱의 복사본을 사용했습니다. 덱을 여는 시간과 마지막 슬라이드로 이동하는 시간을 합산했습니다. Open Slide는 이동 시 클릭이 한 번 더 필요했습니다. 두 단계를 합쳐 DeckCraft는 2.7초, Impress는 3.9초, Open Slide는 4.6초가 걸렸습니다. 시간은 키나 마우스 버튼을 누른 순간부터 측정했으므로 클릭 시간에는 버튼을 누르고 있던 약 35밀리초가 포함됩니다. 열기와 이동은 슬라이드, 보이는 모든 썸네일, 앱 창의 나머지 부분이 더 이상 바뀌지 않을 때 끝난 것으로 했습니다. 두 내보내기 모두 완성된 파일의 용량이 더 이상 늘어나지 않을 때 종료되었습니다. 모든 PDF는 465페이지였고 모든 PowerPoint 복사본은 465장 슬라이드였습니다.\n\n이 Mac에는 라이선스가 없었기 때문에 PowerPoint는 제외했습니다. 이 페이지에 있는 PowerPoint 자체 시간은 더 빠른 Mac에서 측정한 것이므로 시간을 직접 비교할 수 없습니다. PDF 크기는 Impress 38 MB, Open Slide 55 MB, DeckCraft 285 MB였습니다. 어느 한 라운드를 제외하더라도 같은 등급이 됩니다."
+    },
+    "rev:deckcraft:slides[1].alt": {
+      "h": "e3e25828b5e5",
+      "t": "DeckCraft 슬라이드 정렬기에서 달의 위상에 관한 슬라이드 순서를 바꾸는 모습."
+    },
+    "rev:deckcraft:slides[1].clip.alt": {
+      "h": "e3e25828b5e5",
+      "t": "DeckCraft 슬라이드 정렬기에서 달의 위상에 관한 슬라이드 순서를 바꾸는 모습."
     }
   }
 }
