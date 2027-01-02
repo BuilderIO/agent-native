@@ -719,8 +719,15 @@ const inFlight = new Map<string, Promise<void>>();
 
 /** Embeds pending changes for every semantic registration, in turn, until `deadline`. */
 export async function drainAllSemanticIndexes(deadline: number): Promise<void> {
-  for (const registration of listSearchableResources()) {
-    if (!registration.semantic) continue;
+  const indexes = listSearchableResources().filter((entry) => entry.semantic);
+  if (!indexes.length) return;
+  const minute = Math.floor(Date.now() / 60_000);
+  const hour = Math.floor(minute / 60);
+  const first = (minute + hour) % indexes.length;
+  for (const registration of [
+    ...indexes.slice(first),
+    ...indexes.slice(0, first),
+  ]) {
     if (Date.now() >= deadline) return;
     await drainSemanticIndex(registration, deadline);
   }

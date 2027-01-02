@@ -685,6 +685,60 @@ describe("the meaning lane", () => {
   });
 });
 
+it.each([1, 60])(
+  "gives each resource type a turn when one batch fills a sweep (interval in minutes: %i)",
+  async (minutes) => {
+    const { enqueueSelectedResourceChanges } =
+      await import("../resource-changes/store.js");
+    const types = ["recording", "transcript", "meeting"];
+    const loaded: string[] = [];
+    let clock = Date.UTC(2026, 0, 1, 10, 5);
+    const now = vi.spyOn(Date, "now").mockImplementation(() => clock);
+    search.unregisterSearchableResource(registration.app, registration.type);
+    try {
+      for (const type of types) {
+        search.registerSearchableResource({
+          ...registration,
+          type,
+          load: async () => {
+            loaded.push(type);
+            clock += 15_000;
+            return [];
+          },
+        });
+      }
+      for (let turn = 0; turn < types.length; turn++) {
+        for (const resourceType of types) {
+          await enqueueSelectedResourceChanges(
+            exec(),
+            {
+              app: registration.app,
+              consumer: search.SEMANTIC_CHANGE_CONSUMER,
+              resourceType,
+            },
+            { sql: "SELECT CAST(? AS TEXT) AS resource_id", args: ["removed"] },
+            "delete",
+          );
+        }
+        await settle();
+        clock = Date.UTC(2026, 0, 1, 10, 5 + turn * minutes);
+        await search.drainAllSemanticIndexes(clock + 15_000);
+        expect(loaded).toHaveLength(turn + 1);
+      }
+      expect(loaded.sort()).toEqual(types.sort());
+    } finally {
+      now.mockRestore();
+      for (const type of types)
+        search.unregisterSearchableResource(registration.app, type);
+      search.registerSearchableResource(registration);
+      await run(
+        "DELETE FROM app_resource_changes WHERE app = ? AND resource_id = ?",
+        [registration.app, "removed"],
+      );
+    }
+  },
+);
+
 describe("an organization that turns semantic search off", () => {
   it("has its vectors deleted, sends nothing, and searches report the lane off", async () => {
     expect(store.keys()).toContain("wiki/page/refunds/0");
