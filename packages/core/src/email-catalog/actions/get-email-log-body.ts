@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { defineAction } from "../../action.js";
+import { defineAction, fail } from "../../action.js";
 import { getAppConfig } from "../../app-config/index.js";
 import { getRequestOrgId } from "../../server/request-context.js";
 import { authorizeTransactionalEmailRead } from "../authorize.js";
@@ -31,7 +31,10 @@ export default defineAction({
     // would hide an authorization/data-integrity failure as an ordinary
     // "nothing to show".
     if (!entry) {
-      throw new Error("Email log entry not found");
+      fail("Email log entry not found", {
+        errorCode: "not_found",
+        statusCode: 404,
+      });
     }
     return entry;
   },
