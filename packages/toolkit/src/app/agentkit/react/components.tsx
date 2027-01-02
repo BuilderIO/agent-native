@@ -1766,8 +1766,9 @@ export function AgentInteractionItem({
   const { slots, registry, labels, formatAgentInteractionDetail } =
     useAgentKit();
   const thread = useAgentThreadSlice(sameAgents, threadId);
-  const showAgent =
-    useContext(AgentSubagentStepContext) !== interaction.agentId;
+  const showAgent = !useContext(AgentSubagentStepContext)?.has(
+    interaction.agentId,
+  );
   const agent = thread.agents[interaction.agentId];
   const target = interaction.targetAgentId
     ? thread.agents[interaction.targetAgentId]
@@ -1896,7 +1897,9 @@ export function AgentActivityItem({
       previous.tools[activity.id] === next.tools[activity.id],
   );
   const [open, setOpen] = useState(false);
-  const showAgent = useContext(AgentSubagentStepContext) !== activity.agentId;
+  const subagentStepIds = useContext(AgentSubagentStepContext);
+  const showAgent =
+    !activity.agentId || !subagentStepIds?.has(activity.agentId);
   const agent = activity.agentId ? thread.agents[activity.agentId] : undefined;
   const agentName = resolveAgentName(
     thread,
@@ -4315,6 +4318,7 @@ type AgentCollaborationItem =
       type: "subagent";
       key: string;
       agentId: string;
+      agentIds: Set<string>;
       entries: AgentCollaborationEntry[];
     };
 
@@ -4335,6 +4339,25 @@ function collaborationSubjectId(
       : undefined;
   }
   return agentId;
+}
+
+function delegatedAgentIdentityKey(
+  thread: AgentThreadState,
+  agentId: string,
+  entries: readonly AgentCollaborationEntry[],
+): string | undefined {
+  const agent = agentId in thread.agents ? thread.agents[agentId] : undefined;
+  const isDelegated =
+    agent?.kind === "delegated-agent" ||
+    agent?.origin?.kind === "agent" ||
+    entries.some((entry) => entry.value.source?.kind === "agent");
+  if (!isDelegated) return undefined;
+  const originId =
+    agent?.origin?.id ??
+    entries.find((entry) => entry.value.source?.kind === "agent")?.value.source
+      ?.id;
+  const raw = (originId ?? agent?.name ?? "").trim().toLocaleLowerCase();
+  return raw || undefined;
 }
 
 /** Each delegated agent's entries fold into one item where it first appears. */
@@ -4425,7 +4448,10 @@ function agentCollaborationItems(
     }
   }
   const items: AgentCollaborationItem[] = [];
-  const subagents = new Map<string, AgentCollaborationEntry[]>();
+  const subagents = new Map<
+    string,
+    Extract<AgentCollaborationItem, { type: "subagent" }>
+  >();
   for (const key of order) {
     const sequence = firstSequence.get(key);
     const entry = entries.get(key);
@@ -4437,34 +4463,106 @@ function agentCollaborationItems(
       items.push({ type: "entry", key, entry });
       continue;
     }
-    const grouped = subagents.get(agentId);
+    const participant =
+      agentId in thread.agents ? thread.agents[agentId] : undefined;
+    const activeTaskId = participant?.activeTaskId?.trim();
+    const delegateKey = delegatedAgentIdentityKey(thread, agentId, [entry]);
+    // Repeated polls of the same remote A2A task carry distinct agentCallIds
+    // but share one activeTaskId; include agent identity so two different
+    // third-party A2A servers reusing a simple id like "1" stay separate.
+    const participantNameKey = participant?.name.trim().toLocaleLowerCase();
+    const taskOwnerKey =
+      delegateKey ?? (participantNameKey ? participantNameKey : agentId);
+    const groupKey = activeTaskId
+      ? `task:${taskOwnerKey}:${activeTaskId}`
+      : `agent:${agentId}`;
+    const grouped = subagents.get(groupKey);
     if (grouped) {
-      grouped.push(entry);
+      grouped.entries.push(entry);
+      grouped.agentId = agentId;
+      grouped.agentIds.add(agentId);
       continue;
     }
-    const created = [entry];
-    subagents.set(agentId, created);
-    items.push({
+    const created: Extract<AgentCollaborationItem, { type: "subagent" }> = {
       type: "subagent",
-      key: `subagent:${agentId}`,
+      key: `subagent:${groupKey}`,
       agentId,
-      entries: created,
-    });
+      agentIds: new Set([agentId]),
+      entries: [entry],
+    };
+    subagents.set(groupKey, created);
+    items.push(created);
   }
-  return items;
+  const itemActiveTaskId = (
+    item: Extract<AgentCollaborationItem, { type: "subagent" }>,
+  ): string | undefined => {
+    const primary = thread.agents[item.agentId]?.activeTaskId?.trim();
+    if (primary) return primary;
+    for (const id of item.agentIds) {
+      const candidate = thread.agents[id]?.activeTaskId?.trim();
+      if (candidate) return candidate;
+    }
+    return undefined;
+  };
+  // Never stack duplicate "paused" rows for the same delegated agent in a run
+  // when task ids are absent or match, while keeping distinct parallel tasks
+  // (different non-empty activeTaskIds) separate.
+  const deduped: AgentCollaborationItem[] = [];
+  const pausedByDelegate = new Map<
+    string,
+    Array<Extract<AgentCollaborationItem, { type: "subagent" }>>
+  >();
+  for (const item of items) {
+    if (item.type === "subagent") {
+      const delegateKey = delegatedAgentIdentityKey(
+        thread,
+        item.agentId,
+        item.entries,
+      );
+      const state = subagentState(thread.agents[item.agentId], item.entries);
+      if (delegateKey && state === "paused") {
+        const itemTaskId = itemActiveTaskId(item);
+        const existing = pausedByDelegate.get(delegateKey);
+        const prior = existing?.find((candidate) => {
+          const priorTaskId = itemActiveTaskId(candidate);
+          return !itemTaskId || !priorTaskId || itemTaskId === priorTaskId;
+        });
+        if (prior) {
+          const priorTaskId = itemActiveTaskId(prior);
+          prior.entries.push(...item.entries);
+          if (itemTaskId || !priorTaskId) prior.agentId = item.agentId;
+          for (const id of item.agentIds) prior.agentIds.add(id);
+          continue;
+        }
+        if (existing) existing.push(item);
+        else pausedByDelegate.set(delegateKey, [item]);
+      }
+    }
+    deduped.push(item);
+  }
+  return deduped;
 }
 
 /** The one task a Subagent step shows: the agent's active task, else its first. */
 function subagentStepTask(
   thread: AgentThreadState,
   agentId: string,
+  agentIds?: ReadonlySet<string>,
 ): AgentTask | undefined {
   const agent = agentId in thread.agents ? thread.agents[agentId] : undefined;
+  const ownsTask = (candidate: AgentTask) =>
+    candidate.assignedAgentId === agentId ||
+    (agentIds !== undefined &&
+      candidate.assignedAgentId !== undefined &&
+      agentIds.has(candidate.assignedAgentId));
   return Object.values(thread.tasks).find(
     (candidate) =>
-      candidate.assignedAgentId === agentId &&
-      (agent?.activeTaskId === undefined ||
-        candidate.id === agent.activeTaskId),
+      (agent?.activeTaskId !== undefined &&
+        candidate.id === agent.activeTaskId &&
+        (candidate.assignedAgentId === undefined || ownsTask(candidate))) ||
+      (ownsTask(candidate) &&
+        (agent?.activeTaskId === undefined ||
+          candidate.id === agent.activeTaskId)),
   );
 }
 
@@ -4486,14 +4584,16 @@ function subagentStepTaskIds(
     range,
   )) {
     if (item.type !== "subagent") continue;
-    const task = subagentStepTask(thread, item.agentId);
+    const task = subagentStepTask(thread, item.agentId, item.agentIds);
     if (task) ids.add(task.id);
   }
   return ids;
 }
 
 /** Set inside a Subagent step, so its rows do not repeat the agent's chip. */
-const AgentSubagentStepContext = createContext<string | undefined>(undefined);
+const AgentSubagentStepContext = createContext<ReadonlySet<string> | undefined>(
+  undefined,
+);
 
 const SUBAGENT_LIFECYCLE_KINDS = new Set([
   "started",
@@ -4593,11 +4693,13 @@ function subagentDurationMs(
 /** One row per delegated agent, with its own calls and its result inside. */
 export function AgentSubagentStep({
   agentId,
+  agentIds,
   entries,
   runId,
   threadId,
 }: {
   agentId: string;
+  agentIds?: ReadonlySet<string> | undefined;
   entries: readonly AgentCollaborationEntry[];
   runId: RunId | undefined;
   threadId: string;
@@ -4654,7 +4756,7 @@ export function AgentSubagentStep({
           minute: labels.durationMinuteShort,
           second: labels.durationSecondShort,
         }));
-  const task = subagentStepTask(thread, agentId);
+  const task = subagentStepTask(thread, agentId, agentIds);
   const taskTitle = task ? humanizeAgentLabel(task.title) : "";
   const shownTaskTitle =
     taskTitle && taskTitle.toLocaleLowerCase() !== name.toLocaleLowerCase()
@@ -4880,7 +4982,9 @@ export function AgentSubagentStep({
         {...(failed || !open ? SESSION_REPLAY_BLOCK_PROPS : {})}
         className="agentkit-subagent-content"
       >
-        <AgentSubagentStepContext.Provider value={agentId}>
+        <AgentSubagentStepContext.Provider
+          value={agentIds ?? new Set([agentId])}
+        >
           {content}
         </AgentSubagentStepContext.Provider>
       </TraceCollapsibleContent>
@@ -4916,6 +5020,7 @@ export function AgentCollaborationFeed({
             <AgentSubagentStep
               key={item.key}
               agentId={item.agentId}
+              agentIds={item.agentIds}
               entries={item.entries}
               runId={runId}
               threadId={threadId}

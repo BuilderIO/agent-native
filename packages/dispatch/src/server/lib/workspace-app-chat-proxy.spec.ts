@@ -6,6 +6,9 @@ const mocks = vi.hoisted(() => ({
   getSession: vi.fn(),
   getRequestIdentityAuthenticatedAtMs: vi.fn(),
   getOrgContext: vi.fn(),
+  getOrgDomain: vi.fn(),
+  getGlobalA2ASecret: vi.fn(),
+  signA2AToken: vi.fn(),
   getAppProductionUrl: vi.fn(),
   getForwardedRequestOrigin: vi.fn(),
   resolveAppRuntimeUrl: vi.fn(),
@@ -13,7 +16,19 @@ const mocks = vi.hoisted(() => ({
   createGrantedDispatchMcpEmbedSession: vi.fn(),
   createWorkspaceSsoEmbedSessionForWorkspaceAppChat: vi.fn(),
   createGrantedDispatchMcpEmbedSessionForWorkspaceAppChat: vi.fn(),
+  resolveGrantedDispatchMcpApp: vi.fn(),
+  appHomeBaseUrl: vi.fn(),
 }));
+
+vi.mock("@agent-native/core/a2a", async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import("@agent-native/core/a2a")>();
+  return {
+    ...actual,
+    getGlobalA2ASecret: mocks.getGlobalA2ASecret,
+    signA2AToken: mocks.signA2AToken,
+  };
+});
 
 vi.mock("@agent-native/core/server", async (importOriginal) => {
   const actual =
@@ -31,9 +46,11 @@ vi.mock("@agent-native/core/server", async (importOriginal) => {
 
 vi.mock("@agent-native/core/org", () => ({
   getOrgContext: mocks.getOrgContext,
+  getOrgDomain: mocks.getOrgDomain,
 }));
 
 vi.mock("./mcp-gateway.js", () => ({
+  appHomeBaseUrl: mocks.appHomeBaseUrl,
   createWorkspaceSsoEmbedSession: mocks.createWorkspaceSsoEmbedSession,
   createGrantedDispatchMcpEmbedSession:
     mocks.createGrantedDispatchMcpEmbedSession,
@@ -41,6 +58,7 @@ vi.mock("./mcp-gateway.js", () => ({
     mocks.createWorkspaceSsoEmbedSessionForWorkspaceAppChat,
   createGrantedDispatchMcpEmbedSessionForWorkspaceAppChat:
     mocks.createGrantedDispatchMcpEmbedSessionForWorkspaceAppChat,
+  resolveGrantedDispatchMcpApp: mocks.resolveGrantedDispatchMcpApp,
 }));
 
 import {
@@ -124,6 +142,14 @@ describe("workspace app chat proxy", () => {
     mocks.getRequestIdentityAuthenticatedAtMs.mockReturnValue(1700000000000);
     mocks.getSession.mockResolvedValue({ email: "owner@example.com" });
     mocks.getOrgContext.mockResolvedValue({ orgId: "org-1" });
+    mocks.getOrgDomain.mockResolvedValue("example.com");
+    mocks.getGlobalA2ASecret.mockReturnValue("deployment-a2a-secret");
+    mocks.signA2AToken.mockResolvedValue("signed-first-party-a2a-token");
+    mocks.resolveGrantedDispatchMcpApp.mockReset();
+    mocks.appHomeBaseUrl.mockImplementation(
+      (app: { homeUrl?: string; url: string }) =>
+        (app.homeUrl ?? app.url).replace(/\/+$/, ""),
+    );
     mocks.getAppProductionUrl.mockReturnValue(
       "https://dispatch.agent-native.com",
     );
@@ -1022,4 +1048,316 @@ describe("workspace app chat proxy", () => {
       expect(fetchImpl).not.toHaveBeenCalled();
     },
   );
+
+  describe("same-origin mounted workspace apps (ENG-14970)", () => {
+    const CLOUD_ORIGIN = "https://ben-swarm-space.builder.cloud";
+    const TEAM_PULSE_BASE = `${CLOUD_ORIGIN}/team-pulse`;
+    const TEAM_PULSE_MCP = `${TEAM_PULSE_BASE}/mcp`;
+
+    function cloudProxyEvent(path: string, init: RequestInit = {}) {
+      const url = new URL(`${CLOUD_ORIGIN}${path}`);
+      return {
+        url,
+        req: new Request(url, init),
+        context: { _mountedPathname: url.pathname },
+      } as WorkspaceAppChatProxyEvent;
+    }
+
+    beforeEach(() => {
+      mocks.getAppProductionUrl.mockReturnValue(`${CLOUD_ORIGIN}/dispatch`);
+      mocks.getForwardedRequestOrigin.mockReturnValue(CLOUD_ORIGIN);
+      mocks.resolveAppRuntimeUrl.mockReturnValue(`${CLOUD_ORIGIN}/dispatch`);
+      mocks.createWorkspaceSsoEmbedSessionForWorkspaceAppChat.mockRejectedValue(
+        new Error('Unknown app "team-pulse".'),
+      );
+      mocks.createGrantedDispatchMcpEmbedSessionForWorkspaceAppChat.mockRejectedValue(
+        new Error("App chat requires a first-party workspace target."),
+      );
+      mocks.resolveGrantedDispatchMcpApp.mockResolvedValue({
+        id: "team-pulse",
+        name: "Team Pulse",
+        url: TEAM_PULSE_BASE,
+        homeUrl: TEAM_PULSE_BASE,
+        workspaceMount: true,
+        granted: true,
+      });
+    });
+
+    it("mints a same-origin mounted workspace app chat session and proxies mode, threads, and runs/list", async () => {
+      const chatToken = embedToken();
+      mocks.getSession.mockResolvedValue({
+        email: "owner@example.com",
+        token: "stable-session-token",
+      });
+      const mcpCalls: Array<{
+        method: string | undefined;
+        headers: Headers;
+        body: {
+          method: string;
+          params: { name: string; arguments: Record<string, unknown> };
+        };
+      }> = [];
+      const chatAuthHeaders: Array<string | null> = [];
+      const fetchImpl = vi.fn(
+        async (input: string | URL, init: RequestInit = {}) => {
+          const url = String(input);
+          if (url === TEAM_PULSE_MCP) {
+            mcpCalls.push({
+              method: init.method,
+              headers: new Headers(init.headers),
+              body: JSON.parse(String(init.body)) as {
+                method: string;
+                params: { name: string; arguments: Record<string, unknown> };
+              },
+            });
+            return Response.json({
+              jsonrpc: "2.0",
+              id: 1,
+              result: {
+                structuredContent: {
+                  runtime: "workspace-app-chat",
+                  token: chatToken,
+                  targetPath: "/",
+                  expiresAt: Date.now() + 900_000,
+                },
+              },
+            });
+          }
+          chatAuthHeaders.push(new Headers(init.headers).get("authorization"));
+          return Response.json({ ok: true, url });
+        },
+      ) as unknown as typeof fetch;
+
+      const handler = createWorkspaceAppChatProxyHandler({
+        fetchImpl,
+        retryDelayMs: () => 0,
+      });
+
+      const endpoints = [
+        "/dispatch/_agent-native/workspace-app-chat/team-pulse/mode",
+        "/dispatch/_agent-native/workspace-app-chat/team-pulse/threads?scopeType=workspace-app&scopeId=team-pulse",
+        "/dispatch/_agent-native/workspace-app-chat/team-pulse/runs/list?goalId=agent-team",
+      ];
+      for (const endpoint of endpoints) {
+        const response = await handler(cloudProxyEvent(endpoint));
+        expect(response.status).toBe(200);
+        const body = (await response.json()) as { ok: boolean; url: string };
+        expect(body.ok).toBe(true);
+      }
+
+      expect(mcpCalls).toHaveLength(1);
+      expect(mcpCalls[0]?.method).toBe("POST");
+      expect(mcpCalls[0]?.headers.get("authorization")).toBe(
+        "Bearer signed-first-party-a2a-token",
+      );
+      expect(mcpCalls[0]?.headers.get("x-agent-native-mcp-inline-apps")).toBe(
+        "1",
+      );
+      expect(mcpCalls[0]?.body.method).toBe("tools/call");
+      expect(mcpCalls[0]?.body.params).toEqual({
+        name: "create_embed_session",
+        arguments: {
+          url: `${TEAM_PULSE_BASE}/`,
+          chrome: "minimal",
+          runtime: "workspace-app-chat",
+        },
+      });
+      expect(chatAuthHeaders).toEqual([
+        `Bearer ${chatToken}`,
+        `Bearer ${chatToken}`,
+        `Bearer ${chatToken}`,
+      ]);
+
+      // First-party MCP claims were signed once with the mounted app's audience and cached.
+      expect(mocks.signA2AToken).toHaveBeenCalledTimes(1);
+      expect(mocks.signA2AToken).toHaveBeenCalledWith(
+        "owner@example.com",
+        "example.com",
+        undefined,
+        expect.objectContaining({
+          audience: TEAM_PULSE_MCP,
+          preferGlobalSecret: true,
+          extraClaims: expect.objectContaining({
+            scope: "mcp-connect",
+            agent_native_first_party_mcp: true,
+            agent_native_workspace_app_chat: true,
+            agent_native_chat_grant_issued_at_ms: 1700000000000,
+          }),
+        }),
+      );
+      expect(fetchImpl).toHaveBeenCalledWith(
+        `${TEAM_PULSE_BASE}/_agent-native/agent-chat/mode`,
+        expect.anything(),
+      );
+      expect(fetchImpl).toHaveBeenCalledWith(
+        `${TEAM_PULSE_BASE}/_agent-native/agent-chat/threads?scopeType=workspace-app&scopeId=team-pulse`,
+        expect.anything(),
+      );
+      expect(fetchImpl).toHaveBeenCalledWith(
+        `${TEAM_PULSE_BASE}/_agent-native/agent-chat/runs/list?goalId=agent-team`,
+        expect.anything(),
+      );
+    });
+
+    it("retries transient 502/503 responses during same-origin mounted app MCP mint and parses SSE replies", async () => {
+      const chatToken = embedToken();
+      let mcpAttempts = 0;
+      const fetchImpl = vi.fn(async (input: string | URL) => {
+        const url = String(input);
+        if (url === TEAM_PULSE_MCP) {
+          mcpAttempts += 1;
+          if (mcpAttempts === 1) {
+            return new Response("cold start", { status: 503 });
+          }
+          const sse = `event: message\ndata: ${JSON.stringify({
+            jsonrpc: "2.0",
+            id: 1,
+            result: {
+              content: [
+                {
+                  type: "text",
+                  text: JSON.stringify({
+                    runtime: "workspace-app-chat",
+                    token: chatToken,
+                    targetPath: "/",
+                    expiresAt: Date.now() + 900_000,
+                  }),
+                },
+              ],
+            },
+          })}\n\n`;
+          return new Response(sse, {
+            status: 200,
+            headers: { "Content-Type": "text/event-stream" },
+          });
+        }
+        return Response.json({ mode: "production" });
+      }) as unknown as typeof fetch;
+
+      const handler = createWorkspaceAppChatProxyHandler({
+        fetchImpl,
+        retryDelayMs: () => 0,
+      });
+      const response = await handler(
+        cloudProxyEvent(
+          "/dispatch/_agent-native/workspace-app-chat/team-pulse/mode",
+        ),
+      );
+      expect(response.status).toBe(200);
+      expect(mcpAttempts).toBe(2);
+    });
+
+    it("refuses cross-origin or unmounted apps without signing a first-party A2A credential", async () => {
+      mocks.resolveGrantedDispatchMcpApp.mockResolvedValue({
+        id: "team-pulse",
+        name: "Team Pulse",
+        url: "https://external.example.com/team-pulse",
+        homeUrl: "https://external.example.com/team-pulse",
+        workspaceMount: true,
+        granted: true,
+      });
+      const fetchImpl = vi.fn();
+      const handler = createWorkspaceAppChatProxyHandler({ fetchImpl });
+
+      const response = await handler(
+        cloudProxyEvent(
+          "/dispatch/_agent-native/workspace-app-chat/team-pulse/mode",
+        ),
+      );
+      expect(response.status).toBe(502);
+      expect(mocks.signA2AToken).not.toHaveBeenCalled();
+      expect(fetchImpl).not.toHaveBeenCalled();
+    });
+
+    it("returns 409 when the workspace organization domain is unavailable for a same-origin mount", async () => {
+      mocks.getOrgDomain.mockResolvedValue(null);
+      const fetchImpl = vi.fn();
+      const handler = createWorkspaceAppChatProxyHandler({ fetchImpl });
+
+      const response = await handler(
+        cloudProxyEvent(
+          "/dispatch/_agent-native/workspace-app-chat/team-pulse/mode",
+        ),
+      );
+      expect(response.status).toBe(409);
+      expect(await response.json()).toMatchObject({
+        errorCode: "workspace_organization_domain_unavailable",
+      });
+      expect(mocks.signA2AToken).not.toHaveBeenCalled();
+      expect(fetchImpl).not.toHaveBeenCalled();
+    });
+
+    it("threads caller abort and remaining-budget timeout signals into the MCP mint fetch", async () => {
+      const caller = new AbortController();
+      let seenSignal: AbortSignal | null | undefined;
+      const fetchImpl = vi.fn(
+        async (_input: string | URL, init: RequestInit = {}) => {
+          seenSignal = init.signal;
+          return new Promise<Response>((_resolve, reject) => {
+            init.signal?.addEventListener(
+              "abort",
+              () => reject(init.signal?.reason ?? new Error("aborted")),
+              { once: true },
+            );
+          });
+        },
+      ) as unknown as typeof fetch;
+
+      const handler = createWorkspaceAppChatProxyHandler({
+        fetchImpl,
+        retryDelayMs: () => 0,
+      });
+
+      const pending = handler(
+        cloudProxyEvent(
+          "/dispatch/_agent-native/workspace-app-chat/team-pulse/mode",
+          { signal: caller.signal },
+        ),
+      );
+
+      await vi.waitFor(() => {
+        expect(fetchImpl).toHaveBeenCalledTimes(1);
+      });
+      expect(seenSignal).toBeInstanceOf(AbortSignal);
+      expect(seenSignal?.aborted).toBe(false);
+
+      caller.abort(new Error("client disconnected"));
+      const response = await pending;
+      expect(response.status).toBe(502);
+      expect(seenSignal?.aborted).toBe(true);
+      expect(fetchImpl).toHaveBeenCalledTimes(1);
+    });
+
+    it("cancels and rejects oversized MCP mint responses above the byte cap", async () => {
+      let cancelled = false;
+      const chunk = new Uint8Array(32 * 1024).fill(97);
+      const stream = new ReadableStream<Uint8Array>({
+        pull(controller) {
+          controller.enqueue(chunk);
+        },
+        cancel() {
+          cancelled = true;
+        },
+      });
+      const fetchImpl = vi.fn(async () => {
+        return new Response(stream, {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        });
+      }) as unknown as typeof fetch;
+
+      const handler = createWorkspaceAppChatProxyHandler({
+        fetchImpl,
+        retryDelayMs: () => 0,
+      });
+
+      const response = await handler(
+        cloudProxyEvent(
+          "/dispatch/_agent-native/workspace-app-chat/team-pulse/mode",
+        ),
+      );
+      expect(response.status).toBe(502);
+      expect(cancelled).toBe(true);
+    });
+  });
 });

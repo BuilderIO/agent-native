@@ -2772,6 +2772,103 @@ describe("ownership history adapter", () => {
     expect(section("shared").error).toBe("Couldn't load chats");
   });
 
+  it("automatically retries transient 502/503 responses on initial load with backoff until the cold app recovers (ENG-14976)", async () => {
+    vi.useFakeTimers();
+    try {
+      mine = [row("recovered-1")];
+      let mineAttempts = 0;
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async (url: string | URL) => {
+          if (String(url).includes("ownership=mine")) {
+            mineAttempts += 1;
+            if (mineAttempts === 1) {
+              return new Response("cold boot", { status: 503 });
+            }
+            if (mineAttempts === 2) {
+              return new Response("warming", { status: 502 });
+            }
+          }
+          return pageResponse(url);
+        }),
+      );
+
+      await render();
+      expect(section("mine").error).toBe("Couldn't load chats");
+      expect(mineAttempts).toBe(1);
+
+      // First automatic retry after 1s hits 502, schedules second backoff.
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(1_000);
+      });
+      expect(mineAttempts).toBe(2);
+      expect(section("mine").error).toBe("Couldn't load chats");
+
+      // Second automatic retry after 2s recovers seamlessly.
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(2_000);
+      });
+      expect(mineAttempts).toBe(3);
+      expect(section("mine").error).toBeUndefined();
+      expect(latest.mineRows.map((entry) => entry.id)).toEqual(["recovered-1"]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("bounds automatic retries on persistent 503 and leaves manual Retry available (ENG-14976)", async () => {
+    vi.useFakeTimers();
+    try {
+      let attempts = 0;
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async (url: string | URL) => {
+          if (String(url).includes("ownership=mine")) attempts += 1;
+          return new Response("down", { status: 503 });
+        }),
+      );
+
+      await render();
+      expect(attempts).toBe(1);
+
+      for (const delay of [1_000, 2_000, 4_000, 10_000]) {
+        await act(async () => {
+          await vi.advanceTimersByTimeAsync(delay);
+        });
+      }
+      // Initial attempt + 3 bounded backoff retries (1s, 2s, 4s), then stops.
+      expect(attempts).toBe(4);
+      expect(section("mine").error).toBe("Couldn't load chats");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("does not auto-retry non-transient 500 errors on initial load (ENG-14976)", async () => {
+    vi.useFakeTimers();
+    try {
+      let attempts = 0;
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async (url: string | URL) => {
+          if (String(url).includes("ownership=mine")) attempts += 1;
+          return new Response("internal error", { status: 500 });
+        }),
+      );
+
+      await render();
+      expect(attempts).toBe(1);
+
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(10_000);
+      });
+      expect(attempts).toBe(1);
+      expect(section("mine").error).toBe("Couldn't load chats");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("keeps rename and archive of Shared rows with the owner even if a decorator exposes them", async () => {
     shared = [row("shared", { accessBasis: "direct" })];
     const pin = vi.fn();

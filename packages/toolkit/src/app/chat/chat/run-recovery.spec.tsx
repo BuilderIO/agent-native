@@ -1243,6 +1243,46 @@ describe("run recovery surfaces", () => {
     expect(actionGroup?.querySelectorAll("button")).toHaveLength(5);
   });
 
+  it("keeps Details, fork, and copy together in a non-wrapping group so copy never orphans alone (ENG-14971)", async () => {
+    await act(async () => {
+      root.render(
+        <AgentNativeI18nProvider
+          initialLocale="en-US"
+          initialPreference="en-US"
+          persistPreference={false}
+        >
+          <RunErrorRecoveryCard
+            info={{
+              message:
+                "The run reached its time limit before completion was confirmed.",
+              errorCode: "run_timeout",
+              runId: "run-timeout-narrow",
+              recoverable: true,
+            }}
+            onContinue={vi.fn()}
+            onRetry={vi.fn()}
+            onFork={vi.fn()}
+            onDismiss={vi.fn()}
+          />
+        </AgentNativeI18nProvider>,
+      );
+    });
+
+    const auxiliaryGroup = container.querySelector<HTMLElement>(
+      '[data-recovery-auxiliary-actions="true"]',
+    );
+    expect(auxiliaryGroup).not.toBeNull();
+    expect(auxiliaryGroup?.classList.contains("inline-flex")).toBe(true);
+    expect(auxiliaryGroup?.classList.contains("shrink-0")).toBe(true);
+    const auxButtons = Array.from(
+      auxiliaryGroup?.querySelectorAll("button") ?? [],
+    );
+    expect(auxButtons).toHaveLength(3);
+    expect(auxButtons[0]?.textContent).toBe("Details");
+    expect(auxButtons[1]?.getAttribute("aria-label")).toBe("Fork this chat");
+    expect(auxButtons[2]?.getAttribute("aria-label")).toBe("Copy debug info");
+  });
+
   it("summarizes each timeout and keeps its own retry and masked details", async () => {
     const onRetry = vi.fn();
     const onDismiss = vi.fn();

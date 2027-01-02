@@ -182,6 +182,7 @@ import {
   runWithDurableTurnToolScope,
   type ProviderTurnGrant,
 } from "../provider-api/interactive-scope.js";
+import { isPendingA2ATaskWaitResult } from "../scripts/call-agent-wait-instruction.js";
 import {
   readOptionalKeyCache,
   writeOptionalKeyCache,
@@ -8525,6 +8526,8 @@ async function runAgentLoopInternal(opts: {
     Number.isFinite(opts.priorTurnInputTokens)
       ? Math.max(0, opts.priorTurnInputTokens)
       : 0;
+  const SLICE_CONTINUATION_AFTER_PENDING_A2A_HEADROOM_MS = 2_000;
+
   const runToolTimeoutCeilingMs = resolveRunToolTimeoutCeilingMs(
     opts.runSoftTimeoutMs ??
       resolveRunSoftTimeoutMs(undefined, {
@@ -13108,6 +13111,22 @@ async function runAgentLoopInternal(opts: {
       }
       break;
     }
+    if (
+      !settlementCandidate &&
+      Number.isFinite(runToolDeadlineAt) &&
+      Date.now() >=
+        runToolDeadlineAt - SLICE_CONTINUATION_AFTER_PENDING_A2A_HEADROOM_MS &&
+      toolResultParts.some(
+        (part) =>
+          part.type === "tool-result" &&
+          part.toolName === "call-agent" &&
+          !part.isError &&
+          isPendingA2ATaskWaitResult(part.content),
+      )
+    ) {
+      await send({ type: "auto_continue", reason: "run_timeout" });
+      return usage;
+    }
   }
 
   if (tripwire) {
@@ -13649,6 +13668,10 @@ export async function runAgentLoopWithMainChatInternalContinuations(
     }
 
     if (!continuationReason || opts.signal.aborted) {
+      return usage;
+    }
+    if (continuationReason === "run_timeout") {
+      await opts.send({ type: "auto_continue", reason: continuationReason });
       return usage;
     }
 

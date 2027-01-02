@@ -44,6 +44,17 @@ import {
   type DiscoveredAgent,
 } from "../server/agent-discovery.js";
 import {
+  formatExistingTaskWaitInstruction,
+  formatInputRequiredWaitInstruction,
+  isPendingA2ATaskWaitResult,
+} from "./call-agent-wait-instruction.js";
+
+export {
+  formatExistingTaskWaitInstruction,
+  formatInputRequiredWaitInstruction,
+  isPendingA2ATaskWaitResult,
+};
+import {
   getRequestUserEmail,
   getRequestOrgId,
   getRequestRunContext,
@@ -1793,40 +1804,6 @@ async function invokeReadOnlyAppAction(
       error instanceof Error ? error.message : stringifyValue(error)
     }`;
   }
-}
-
-function formatExistingTaskWaitInstruction(
-  agentName: string,
-  taskId: string,
-  agentIdOrName: string,
-): string {
-  return (
-    `The ${agentName} task is still running under taskId "${taskId}". ` +
-    `Do not send ${agentName} a new check-in or follow-up message; that would start duplicate work. ` +
-    `Call call-agent again with agent="${agentIdOrName}" and taskId="${taskId}" (omit message) to continue waiting for this same task.`
-  );
-}
-
-function formatInputRequiredWaitInstruction(
-  agentName: string,
-  terminal: {
-    taskId?: string;
-    responseText?: string;
-  },
-  agentIdOrName: string,
-): string {
-  const detail = terminal.responseText?.trim();
-  if (!terminal.taskId) {
-    return (
-      (detail ? `${detail}\n\n` : "") +
-      `Pending: The ${agentName} agent needs input before it can continue.`
-    );
-  }
-  return (
-    (detail ? `${detail}\n\n` : "") +
-    `The ${agentName} agent is waiting for input under taskId "${terminal.taskId}". ` +
-    `After providing or approving the requested input, call call-agent with agent="${agentIdOrName}" and taskId="${terminal.taskId}" (omit message) to continue this same task. Do not start a new message for this work.`
-  );
 }
 
 async function enqueueIntegrationContinuationIfPossible(

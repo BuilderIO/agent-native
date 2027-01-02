@@ -1360,63 +1360,68 @@ export function RunErrorRecoveryCard({
             {retryLabel}
           </Button>
         )}
-        {hasDetails && (
-          <CollapsibleTrigger
-            render={
-              <Button type="button" size="md" variant="ghost" color="gray" />
-            }
-          >
-            {t("agentChat.common.details")}
-            <IconChevronDown
-              className="collapsible-chevron"
-              aria-hidden="true"
-            />
-          </CollapsibleTrigger>
-        )}
-        {canRecover && isConnectionRecoveryError && (
-          <IconButton
-            type="button"
-            size="md"
-            variant="ghost"
-            color="gray"
-            onClick={startNewChat}
-            title={t("agentChat.tabs.newChat")}
-            aria-label={t("agentChat.tabs.newChat")}
-          >
-            <IconPlus aria-hidden="true" />
-          </IconButton>
-        )}
-        {canRecover && onFork && !isConnectionRecoveryError && (
-          <IconButton
-            type="button"
-            size="md"
-            variant="ghost"
-            color="gray"
-            onClick={() => void handleFork()}
-            loading={forking}
-            title={t("agentChat.recovery.forkDescription")}
-            aria-label={t("agentChat.recovery.forkDescription")}
-          >
-            <IconGitFork aria-hidden="true" />
-          </IconButton>
-        )}
-        <IconButton
-          type="button"
-          size="md"
-          variant="ghost"
-          color="gray"
-          onClick={copyDetails}
-          title={copyStatusLabel}
-          aria-label={copyStatusLabel}
+        <div
+          className="inline-flex shrink-0 items-center gap-1"
+          data-recovery-auxiliary-actions="true"
         >
-          {copyState === "copied" ? (
-            <IconCheck aria-hidden="true" />
-          ) : copyState === "failed" ? (
-            <IconX aria-hidden="true" />
-          ) : (
-            <IconCopy aria-hidden="true" />
+          {hasDetails && (
+            <CollapsibleTrigger
+              render={
+                <Button type="button" size="md" variant="ghost" color="gray" />
+              }
+            >
+              {t("agentChat.common.details")}
+              <IconChevronDown
+                className="collapsible-chevron"
+                aria-hidden="true"
+              />
+            </CollapsibleTrigger>
           )}
-        </IconButton>
+          {canRecover && isConnectionRecoveryError && (
+            <IconButton
+              type="button"
+              size="md"
+              variant="ghost"
+              color="gray"
+              onClick={startNewChat}
+              title={t("agentChat.tabs.newChat")}
+              aria-label={t("agentChat.tabs.newChat")}
+            >
+              <IconPlus aria-hidden="true" />
+            </IconButton>
+          )}
+          {canRecover && onFork && !isConnectionRecoveryError && (
+            <IconButton
+              type="button"
+              size="md"
+              variant="ghost"
+              color="gray"
+              onClick={() => void handleFork()}
+              loading={forking}
+              title={t("agentChat.recovery.forkDescription")}
+              aria-label={t("agentChat.recovery.forkDescription")}
+            >
+              <IconGitFork aria-hidden="true" />
+            </IconButton>
+          )}
+          <IconButton
+            type="button"
+            size="md"
+            variant="ghost"
+            color="gray"
+            onClick={copyDetails}
+            title={copyStatusLabel}
+            aria-label={copyStatusLabel}
+          >
+            {copyState === "copied" ? (
+              <IconCheck aria-hidden="true" />
+            ) : copyState === "failed" ? (
+              <IconX aria-hidden="true" />
+            ) : (
+              <IconCopy aria-hidden="true" />
+            )}
+          </IconButton>
+        </div>
         <span className="sr-only" role="status">
           {copyState !== "idle" ? copyStatusLabel : null}
         </span>

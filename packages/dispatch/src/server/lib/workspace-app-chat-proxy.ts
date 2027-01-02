@@ -1,10 +1,15 @@
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 
+import {
+  canonicalA2AAudience,
+  getGlobalA2ASecret,
+  signA2AToken,
+} from "@agent-native/core/a2a";
 import {
   ActionContractError,
   isActionContractError,
 } from "@agent-native/core/action";
-import { getOrgContext } from "@agent-native/core/org";
+import { getOrgContext, getOrgDomain } from "@agent-native/core/org";
 import {
   getAppProductionUrl,
   getForwardedRequestOrigin,
@@ -17,11 +22,14 @@ import {
   EMBED_START_PATH,
   EMBED_TOKEN_QUERY_PARAM,
 } from "@agent-native/core/shared";
+import { resolveWorkspaceLink } from "@agent-native/core/shared/workspace-links";
 
 import { parseWorkspaceAppChatProxyPath } from "../../shared/workspace-app-chat.js";
 import {
+  appHomeBaseUrl,
   createGrantedDispatchMcpEmbedSessionForWorkspaceAppChat,
   createWorkspaceSsoEmbedSessionForWorkspaceAppChat,
+  resolveGrantedDispatchMcpApp,
 } from "./mcp-gateway.js";
 
 const TARGET_CHAT_PATH = "/_agent-native/agent-chat";
@@ -208,11 +216,398 @@ export function embedSessionTokenExpiry(token: string): number {
   return exp * 1000;
 }
 
-async function mintChatSession(
-  appId: string,
-): Promise<WorkspaceAppChatSession> {
+const FIRST_PARTY_TARGET_REQUIRED_MESSAGE =
+  "App chat requires a first-party workspace target.";
+const CONTROL_CHARS = new RegExp("[\\u0000-\\u001f\\u007f]");
+
+function isSafeAppPath(raw: unknown): raw is string {
+  if (typeof raw !== "string" || !raw.trim()) return false;
+  const value = raw.trim();
+  if (CONTROL_CHARS.test(value)) return false;
+  if (!value.startsWith("/")) return false;
+  if (value.startsWith("//") || value.startsWith("/\\")) return false;
+  if (/^\/[a-z][a-z0-9+.-]*:/i.test(value)) return false;
+  if (/%(?:2f|5c)/i.test(value)) return false;
+  const rawPath = value.split(/[?#]/, 1)[0] ?? value;
   try {
-    return await createWorkspaceSsoEmbedSessionForWorkspaceAppChat(appId);
+    return new URL(value, "http://agent-native.invalid").pathname === rawPath;
+  } catch {
+    // coercion-ok: malformed app paths are rejected rather than trusted.
+    return false;
+  }
+}
+
+function isPrivateTargetEndpoint(endpoint: string): boolean {
+  try {
+    const url = new URL(endpoint);
+    if (url.protocol === "https:") return true;
+    const host = url.hostname.replace(/^\[|\]$/g, "").toLowerCase();
+    return (
+      url.protocol === "http:" &&
+      (host === "localhost" ||
+        host === "127.0.0.1" ||
+        host === "::1" ||
+        host.endsWith(".localhost"))
+    );
+  } catch {
+    // coercion-ok: malformed URLs cannot receive a bearer credential.
+    return false;
+  }
+}
+
+const MAX_MCP_MINT_RESPONSE_BYTES = 64 * 1024;
+
+async function readResponseTextWithLimit(
+  response: Response,
+  maxBytes: number,
+): Promise<string> {
+  if (!response.body) {
+    const text = await response.text();
+    if (Buffer.byteLength(text, "utf8") > maxBytes) {
+      throw new Error(
+        `Target app MCP response exceeded ${maxBytes} byte limit.`,
+      );
+    }
+    return text;
+  }
+  const reader = response.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let totalBytes = 0;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      totalBytes += value.byteLength;
+      if (totalBytes > maxBytes) {
+        await reader.cancel().catch(() => undefined);
+        throw new Error(
+          `Target app MCP response exceeded ${maxBytes} byte limit.`,
+        );
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  return Buffer.concat(chunks, totalBytes).toString("utf8");
+}
+
+async function parseMcpJsonRpcResponse(
+  response: Response,
+): Promise<Record<string, unknown>> {
+  const contentType = (
+    response.headers.get("content-type") ?? ""
+  ).toLowerCase();
+  const text = await readResponseTextWithLimit(
+    response,
+    MAX_MCP_MINT_RESPONSE_BYTES,
+  );
+  if (contentType.includes("text/event-stream")) {
+    let lastPayload: Record<string, unknown> | undefined;
+    for (const rawLine of text.split(/\r?\n/)) {
+      if (!rawLine.startsWith("data:")) continue;
+      const data = rawLine.slice(5).trim();
+      if (!data || data === "[DONE]") continue;
+      let parsed: unknown;
+      try {
+        parsed = JSON.parse(data);
+      } catch {
+        continue;
+      }
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+        const record = parsed as Record<string, unknown>;
+        if ("result" in record || "error" in record) {
+          lastPayload = record;
+        }
+      }
+    }
+    if (!lastPayload) {
+      throw new Error("Target app MCP stream returned no JSON-RPC response.");
+    }
+    return lastPayload;
+  }
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    throw new Error("Target app MCP response was not valid JSON.");
+  }
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    throw new Error("Target app MCP response was not a JSON-RPC object.");
+  }
+  return parsed as Record<string, unknown>;
+}
+
+function parseCreateEmbedSessionResult(result: unknown): {
+  runtime?: unknown;
+  token?: unknown;
+  targetPath?: unknown;
+  expiresAt?: unknown;
+  startUrl?: unknown;
+} {
+  if (!result || typeof result !== "object") {
+    throw new Error("Target app did not return a private chat credential.");
+  }
+  const record = result as {
+    isError?: unknown;
+    structuredContent?: unknown;
+    content?: unknown;
+  };
+  if (record.isError === true) {
+    const firstText = Array.isArray(record.content)
+      ? record.content.find(
+          (item): item is { type: string; text: string } =>
+            Boolean(item) &&
+            typeof item === "object" &&
+            (item as { type?: unknown }).type === "text" &&
+            typeof (item as { text?: unknown }).text === "string",
+        )?.text
+      : undefined;
+    throw new Error(
+      firstText?.trim() || "Target app rejected create_embed_session.",
+    );
+  }
+  if (
+    record.structuredContent &&
+    typeof record.structuredContent === "object"
+  ) {
+    return record.structuredContent as {
+      runtime?: unknown;
+      token?: unknown;
+      targetPath?: unknown;
+      expiresAt?: unknown;
+      startUrl?: unknown;
+    };
+  }
+  if (Array.isArray(record.content)) {
+    const textPart = record.content.find(
+      (item): item is { type: string; text: string } =>
+        Boolean(item) &&
+        typeof item === "object" &&
+        (item as { type?: unknown }).type === "text" &&
+        typeof (item as { text?: unknown }).text === "string",
+    );
+    if (textPart) {
+      let parsed: unknown;
+      try {
+        parsed = JSON.parse(textPart.text);
+      } catch {
+        throw new Error("Target app returned an unreadable chat credential.");
+      }
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+        return parsed as {
+          runtime?: unknown;
+          token?: unknown;
+          targetPath?: unknown;
+          expiresAt?: unknown;
+          startUrl?: unknown;
+        };
+      }
+    }
+  }
+  throw new Error("Target app did not return a private chat credential.");
+}
+
+/**
+ * Multi-app workspaces on custom or Builder Cloud origins (for example
+ * `https://<workspace>.builder.cloud/team-pulse`) mount sibling apps on the
+ * same verified origin as Dispatch and share the deployment `A2A_SECRET`
+ * without duplicating every app in `IDENTITY_SSO_APP_REGISTRY_JSON`. Mint a
+ * scoped `workspace-app-chat` session directly against the mounted app's MCP
+ * endpoint only when the target is a granted workspace mount on Dispatch's
+ * own trusted origin.
+ */
+async function mintSameOriginMountedAppChatSession(input: {
+  appId: string;
+  userEmail: string;
+  identityAuthenticatedAtMs: number;
+  orgId: string | undefined;
+  requestOrigin: string;
+  fetchImpl: typeof fetch;
+  retryDelayMs: (attempt: number) => number;
+  signal?: AbortSignal | undefined;
+}): Promise<WorkspaceAppChatSession | null> {
+  const app = await resolveGrantedDispatchMcpApp(input.appId);
+  if (!app.workspaceMount || !app.granted) return null;
+
+  const baseUrl = appHomeBaseUrl(app).replace(/\/+$/, "");
+  if (new URL(baseUrl).origin !== input.requestOrigin) return null;
+
+  const mcpLink = resolveWorkspaceLink(
+    { apps: [{ id: app.id, url: baseUrl }] },
+    { kind: "app-mcp", appId: app.id },
+  );
+  if (!mcpLink.ok) {
+    throw new Error(
+      `Cannot build the app-mcp link for app "${app.id}": ${mcpLink.reason}.`,
+    );
+  }
+  const targetMcpUrl = mcpLink.url;
+  if (!isPrivateTargetEndpoint(targetMcpUrl)) {
+    throw new Error(
+      "Cross-app embed sessions need an HTTPS target endpoint; this one is plain HTTP.",
+    );
+  }
+  if (!getGlobalA2ASecret()) {
+    throw new Error("App chat requires a deployment A2A credential.");
+  }
+
+  const orgDomain = input.orgId
+    ? (await getOrgDomain(input.orgId))?.trim().toLowerCase() || undefined
+    : undefined;
+  if (input.orgId && !orgDomain) {
+    throw new ActionContractError(
+      "Workspace organization domain is unavailable.",
+      {
+        statusCode: 409,
+        errorCode: "workspace_organization_domain_unavailable",
+      },
+    );
+  }
+
+  const a2aToken = await signA2AToken(input.userEmail, orgDomain, undefined, {
+    expiresIn: "5m",
+    audience: canonicalA2AAudience(targetMcpUrl),
+    preferGlobalSecret: true,
+    extraClaims: {
+      jti: randomUUID(),
+      scope: "mcp-connect",
+      agent_native_first_party_mcp: true,
+      agent_native_workspace_app_chat: true,
+      agent_native_chat_grant_issued_at_ms: input.identityAuthenticatedAtMs,
+      ...(!input.orgId ? { org_id: null } : {}),
+    },
+  });
+
+  const payload = JSON.stringify({
+    jsonrpc: "2.0",
+    id: 1,
+    method: "tools/call",
+    params: {
+      name: "create_embed_session",
+      arguments: {
+        url: `${baseUrl}/`,
+        chrome: "minimal",
+        runtime: "workspace-app-chat",
+      },
+    },
+  });
+
+  const retryDeadline = Date.now() + UPSTREAM_RETRY_BUDGET_MS;
+  let response: Response | undefined;
+  let failure: unknown;
+  for (let attempt = 1; ; attempt += 1) {
+    response = undefined;
+    failure = undefined;
+    if (input.signal?.aborted) {
+      failure = input.signal.reason ?? new Error("Request aborted.");
+      break;
+    }
+    const remainingMs = retryDeadline - Date.now();
+    if (remainingMs <= 0) {
+      failure = new Error("Mounted app MCP session mint timed out.");
+      break;
+    }
+    const timeoutSignal = AbortSignal.timeout(remainingMs);
+    const attemptSignal = input.signal
+      ? AbortSignal.any([input.signal, timeoutSignal])
+      : timeoutSignal;
+    try {
+      response = await input.fetchImpl(targetMcpUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json, text/event-stream",
+          Authorization: `Bearer ${a2aToken}`,
+          "x-agent-native-mcp-inline-apps": "1",
+        },
+        body: payload,
+        redirect: "manual",
+        signal: attemptSignal,
+      });
+      if (!UPSTREAM_RETRY_STATUSES.has(response.status)) break;
+    } catch (error) {
+      failure = error;
+    }
+    const delay = input.retryDelayMs(attempt);
+    const canRetry =
+      attempt < UPSTREAM_ATTEMPTS &&
+      !input.signal?.aborted &&
+      Date.now() + delay < retryDeadline;
+    if (!canRetry) break;
+    await response?.body?.cancel().catch(() => undefined);
+    await new Promise<void>((resolve) => {
+      if (input.signal?.aborted) {
+        resolve();
+        return;
+      }
+      const onAbort = () => {
+        clearTimeout(timer);
+        resolve();
+      };
+      const timer = setTimeout(() => {
+        input.signal?.removeEventListener("abort", onAbort);
+        resolve();
+      }, delay);
+      input.signal?.addEventListener("abort", onAbort, { once: true });
+    });
+  }
+
+  if (!response) {
+    throw new Error(
+      `Mounted app MCP endpoint did not respond: ${errorMessage(failure)}`,
+    );
+  }
+  if (!response.ok) {
+    await response.body?.cancel().catch(() => undefined);
+    throw new Error(
+      `Mounted app MCP session mint failed with HTTP ${response.status}.`,
+    );
+  }
+
+  const rpc = await parseMcpJsonRpcResponse(response);
+  if (rpc.error && typeof rpc.error === "object") {
+    const rpcMessage = (rpc.error as { message?: unknown }).message;
+    throw new Error(
+      typeof rpcMessage === "string" && rpcMessage.trim()
+        ? rpcMessage
+        : "Mounted app MCP returned a JSON-RPC error.",
+    );
+  }
+
+  const parsed = parseCreateEmbedSessionResult(rpc.result);
+  if (
+    parsed.runtime !== "workspace-app-chat" ||
+    typeof parsed.token !== "string" ||
+    !parsed.token ||
+    !isSafeAppPath(parsed.targetPath) ||
+    typeof parsed.expiresAt !== "number" ||
+    !Number.isFinite(parsed.expiresAt) ||
+    parsed.expiresAt <= Date.now() ||
+    parsed.startUrl
+  ) {
+    throw new Error("Target app did not return a private chat credential.");
+  }
+
+  return {
+    appBaseUrl: baseUrl,
+    token: parsed.token,
+    expiresAt: parsed.expiresAt,
+  };
+}
+
+async function mintChatSession(input: {
+  appId: string;
+  userEmail: string;
+  identityAuthenticatedAtMs: number;
+  orgId: string | undefined;
+  requestOrigin: string;
+  fetchImpl: typeof fetch;
+  retryDelayMs: (attempt: number) => number;
+  signal?: AbortSignal | undefined;
+}): Promise<WorkspaceAppChatSession> {
+  try {
+    return await createWorkspaceSsoEmbedSessionForWorkspaceAppChat(input.appId);
   } catch (ssoError) {
     if (isWorkspaceOrganizationDomainUnavailable(ssoError)) throw ssoError;
     if (
@@ -228,11 +623,31 @@ async function mintChatSession(
       throw ssoError;
     try {
       return await createGrantedDispatchMcpEmbedSessionForWorkspaceAppChat(
-        appId,
+        input.appId,
       );
     } catch (grantError) {
+      if (isWorkspaceOrganizationDomainUnavailable(grantError))
+        throw grantError;
+      if (
+        errorMessage(grantError).includes(FIRST_PARTY_TARGET_REQUIRED_MESSAGE)
+      ) {
+        try {
+          const mountedSession =
+            await mintSameOriginMountedAppChatSession(input);
+          if (mountedSession) return mountedSession;
+        } catch (mountedError) {
+          if (isWorkspaceOrganizationDomainUnavailable(mountedError)) {
+            throw mountedError;
+          }
+          throw new Error(
+            `Could not create an app session for "${input.appId}". ` +
+              `Workspace sign-in: ${errorMessage(ssoError)}. ` +
+              `Same-origin workspace mount: ${errorMessage(mountedError)}.`,
+          );
+        }
+      }
       throw new Error(
-        `Could not create an app session for "${appId}". ` +
+        `Could not create an app session for "${input.appId}". ` +
           `Workspace sign-in: ${errorMessage(ssoError)}. ` +
           `Dispatch app grant: ${errorMessage(grantError)}.`,
       );
@@ -304,6 +719,8 @@ async function resolveWorkspaceAppChatSession(input: {
   orgId: string | undefined;
   requestOrigin: string;
   fetchImpl: typeof fetch;
+  retryDelayMs: (attempt: number) => number;
+  signal?: AbortSignal | undefined;
 }): Promise<WorkspaceAppChatSession> {
   sweepChatSessionCache(Date.now());
   // Authentication timestamps can be request-scoped, so only a verified stable
@@ -338,7 +755,16 @@ async function resolveWorkspaceAppChatSession(input: {
         requestOrigin: input.requestOrigin,
       },
       async () => {
-        const session = await mintChatSession(input.appId);
+        const session = await mintChatSession({
+          appId: input.appId,
+          userEmail: input.userEmail,
+          identityAuthenticatedAtMs: input.identityAuthenticatedAtMs,
+          orgId: input.orgId,
+          requestOrigin: input.requestOrigin,
+          fetchImpl: input.fetchImpl,
+          retryDelayMs: input.retryDelayMs,
+          signal: key ? undefined : input.signal,
+        });
         const expiresAt = embedSessionTokenExpiry(session.token);
         if (expiresAt <= Date.now())
           throw new Error("App chat credential has expired.");
@@ -476,6 +902,8 @@ export function createWorkspaceAppChatProxyHandler(
         orgId,
         requestOrigin,
         fetchImpl,
+        retryDelayMs,
+        signal: event.req.signal,
       });
     } catch (error) {
       if (isWorkspaceOrganizationDomainUnavailable(error)) {
