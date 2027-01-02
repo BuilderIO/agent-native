@@ -90,6 +90,7 @@ describe("TwitterAPI.io client", () => {
   });
 
   afterEach(() => {
+    delete process.env.X_API_BASE_URL;
     vi.unstubAllGlobals();
   });
 
@@ -213,9 +214,18 @@ describe("TwitterAPI.io client", () => {
       reason: "user not found",
       billed: 1,
     });
-    expect(first(requests).url.origin).toBe("https://api.twitterapi.io");
+    expect(first(requests).url.origin).toBe("https://api.xanguard.tech");
     expect(first(requests).url.pathname).toBe("/twitter/user/info");
     expect(first(requests).apiKey).toBe("test-token");
+  });
+
+  it("honors X_API_BASE_URL when configured and strips trailing slashes", async () => {
+    process.env.X_API_BASE_URL = "https://custom-x-api.example.com///";
+    const requests = serve(() => ({ body: { recharge_credits: 42_000 } }));
+    expect(await testXApiKey("test-token")).toEqual({ credits: 42_000 });
+    expect(first(requests).url.toString()).toBe(
+      "https://custom-x-api.example.com/oapi/my/info",
+    );
   });
 
   it("names an account lookup problem unavailable only for account wording, and fails on any other reported problem", async () => {

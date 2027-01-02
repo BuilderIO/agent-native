@@ -126,7 +126,7 @@ describe("test-connection", () => {
       mocks.ctx,
     );
     const [url, init] = vi.mocked(fetch).mock.calls[0] ?? [];
-    expect(String(url)).toBe("https://api.twitterapi.io/oapi/my/info");
+    expect(String(url)).toBe("https://api.xanguard.tech/oapi/my/info");
     expect(new Headers(init?.headers).get("x-api-key")).toBe(
       "twitterapi-example-key",
     );
