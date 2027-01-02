@@ -1082,6 +1082,95 @@ describe("/api/public-recording route", () => {
     expect(JSON.stringify(result)).not.toContain("viewerEmail");
   });
 
+  it("omits commenter and reactor emails from an anonymous public share", async () => {
+    const event = { setCookies: [] as unknown[] };
+    mockGetQuery.mockReturnValue({ id: "rec-1" });
+    mockGetDb.mockReturnValue(
+      createDbWithSelectResults([
+        [
+          makeRecording({
+            password: null,
+            enableComments: true,
+            enableReactions: true,
+          }),
+        ],
+        [],
+        [
+          {
+            id: "reaction-1",
+            emoji: "👍",
+            videoTimestampMs: 1500,
+            viewerEmail: "reactor@example.com",
+            viewerName: "Reactor Name",
+            createdAt: "2026-01-01T00:00:01.000Z",
+          },
+        ],
+        [],
+        [],
+      ]),
+    );
+    mockListComments.mockResolvedValueOnce([
+      {
+        id: "comment-1",
+        recordingId: "rec-1",
+        threadId: "comment-1",
+        parentId: null,
+        authorEmail: "author@example.com",
+        authorName: "Author Name",
+        content: "A public comment",
+        attachments: [],
+        mentions: [
+          { email: "mention@example.com", name: "mention@example.com" },
+        ],
+        videoTimestampMs: 1000,
+        emojiReactionsJson: JSON.stringify({
+          "👍": ["comment-reactor@example.com"],
+        }),
+        resolved: false,
+        createdAt: "2026-01-01T00:00:00.000Z",
+        updatedAt: "2026-01-01T00:00:00.000Z",
+      },
+    ]);
+
+    const result = (await handler(
+      event as unknown as Parameters<typeof handler>[0],
+    )) as {
+      comments: Array<{
+        id: string;
+        authorEmail: string | null;
+        authorName: string | null;
+        emojiReactionsJson: string;
+        mentions: Array<{ name: string }>;
+      }>;
+      reactions: Array<{
+        viewerEmail?: string | null;
+        viewerName?: string | null;
+      }>;
+    };
+    const comment = result.comments.find(
+      (candidate) => candidate.id === "comment-1",
+    );
+    if (!comment) throw new Error("missing public comment");
+
+    const serialized = JSON.stringify(result);
+    expect(serialized).not.toContain("author@example.com");
+    expect(serialized).not.toContain("mention@example.com");
+    expect(serialized).not.toContain("comment-reactor@example.com");
+    expect(serialized).not.toContain("reactor@example.com");
+    expect(serialized).not.toContain("viewerEmail");
+    expect(comment).toMatchObject({
+      authorEmail: null,
+      authorName: "Author Name",
+      content: "A public comment",
+      mentions: [{ name: "Mentioned user" }],
+    });
+    expect(JSON.parse(comment.emojiReactionsJson)["👍"]).toHaveLength(1);
+    expect(result.reactions[0]).toMatchObject({
+      viewerName: "Reactor Name",
+    });
+    expect(result.reactions[0]).not.toHaveProperty("viewerEmail");
+  });
+
   it("lets the owner open the dashboard even for a password-protected clip", async () => {
     const event = { setCookies: [] as unknown[] };
     mockGetSession.mockResolvedValue({

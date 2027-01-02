@@ -1,5 +1,6 @@
 import { defineAction } from "@agent-native/core";
 import { readAppState } from "@agent-native/core/application-state";
+import { shouldRedactReviewIdentity } from "@agent-native/core/review";
 import { buildDeepLink, signShortLivedToken } from "@agent-native/core/server";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
 import { resolveAccess, ForbiddenError } from "@agent-native/core/sharing";
@@ -65,6 +66,10 @@ import {
 import { playbackTranscript } from "../server/lib/playback-transcript.js";
 import { resolvePlayerThumbnailUrl } from "../server/lib/player-thumbnail-url.js";
 import { resolvePlayerVideoUrl } from "../server/lib/player-video-url.js";
+import {
+  publicCommentDisplayName,
+  sameCommentEmail,
+} from "../server/lib/public-comment-identity.js";
 import { listRecordingComments } from "../server/lib/recording-comments.js";
 import {
   canOpenDirectRecordingPage,
@@ -649,14 +654,27 @@ export default defineAction({
         createdAt: c.createdAt,
         updatedAt: c.updatedAt,
       })),
-      reactions: reactions.map((r) => ({
-        id: r.id,
-        emoji: r.emoji,
-        videoTimestampMs: copy.time(r.videoTimestampMs),
-        viewerEmail: r.viewerEmail,
-        viewerName: r.viewerName,
-        createdAt: r.createdAt,
-      })),
+      reactions: (() => {
+        const viewerEmail = ctx?.userEmail ?? getRequestUserEmail() ?? null;
+        const redactReactions = shouldRedactReviewIdentity(
+          { userEmail: viewerEmail },
+          { role: access.role, visibility: rec.visibility },
+        );
+        return reactions.map((r) => {
+          const hideReactor =
+            redactReactions && !sameCommentEmail(r.viewerEmail, viewerEmail);
+          return {
+            id: r.id,
+            emoji: r.emoji,
+            videoTimestampMs: copy.time(r.videoTimestampMs),
+            viewerEmail: hideReactor ? null : r.viewerEmail,
+            viewerName: hideReactor
+              ? publicCommentDisplayName(r.viewerName, r.viewerEmail)
+              : r.viewerName,
+            createdAt: r.createdAt,
+          };
+        });
+      })(),
       chapters,
       tags,
       ctas: ctas.map((c) => ({

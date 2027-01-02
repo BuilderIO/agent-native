@@ -136,7 +136,7 @@ export interface Comment {
   id: string;
   threadId: string;
   parentId: string | null;
-  authorEmail: string;
+  authorEmail: string | null;
   authorName: string | null;
   content: string;
   attachments?: ReviewCommentImage[];
@@ -890,7 +890,7 @@ function RecordingComments(props: CommentsPanelProps) {
     isSignedIn &&
     !root.id.startsWith("temp_") &&
     (canReopenAnyThread ||
-      root.authorEmail.trim().toLowerCase() ===
+      (root.authorEmail ?? "").trim().toLowerCase() ===
         currentUserEmail.trim().toLowerCase());
 
   // Failed sends stay out of the query cache, so a refetch cannot drop them.
@@ -1638,7 +1638,7 @@ function CommentCard({
   const reactions = parseReactions(comment.emojiReactionsJson);
   const isOwner =
     !!currentUserEmail &&
-    comment.authorEmail.trim().toLowerCase() ===
+    (comment.authorEmail ?? "").trim().toLowerCase() ===
       currentUserEmail.trim().toLowerCase();
   const canParticipate =
     canComment || (!currentUserEmail && Boolean(onUnauthenticated));
@@ -1646,7 +1646,7 @@ function CommentCard({
   const avatarUrl = useAvatarUrl(comment.authorEmail);
   const commentAuthor =
     comment.authorName ||
-    comment.authorEmail.split("@")[0] ||
+    (comment.authorEmail ?? "").split("@")[0] ||
     t("recordingInsights.anonymous");
 
   return (

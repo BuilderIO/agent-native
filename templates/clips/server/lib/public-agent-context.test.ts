@@ -2254,6 +2254,7 @@ describe("buildPublicAgentContext", () => {
       access: {
         recording: makeRecording(YOUTUBE_RECORDING) as any,
         viewerIsOwner: false,
+        viewerEmail: null,
         agentLinkCreatorEmail: null,
         apiToken: "signed-token",
       },
@@ -2289,6 +2290,7 @@ describe("buildPublicAgentContext", () => {
           videoFormat: "mp4",
         }) as any,
         viewerIsOwner: false,
+        viewerEmail: null,
         agentLinkCreatorEmail: null,
         apiToken: "signed-token",
       },
@@ -2328,6 +2330,7 @@ describe("buildPublicAgentContext", () => {
           videoSizeBytes: 1024,
         }) as any,
         viewerIsOwner: false,
+        viewerEmail: null,
         agentLinkCreatorEmail: null,
         apiToken: "signed-token",
       },
@@ -2381,6 +2384,7 @@ describe("buildPublicAgentContext", () => {
       access: {
         recording: makeRecording() as any,
         viewerIsOwner: false,
+        viewerEmail: null,
         agentLinkCreatorEmail: null,
         apiToken: null,
       },
@@ -2419,6 +2423,7 @@ describe("buildPublicAgentContext", () => {
       access: {
         recording: makeRecording({ status: "processing" }) as any,
         viewerIsOwner: false,
+        viewerEmail: null,
         agentLinkCreatorEmail: null,
         apiToken: null,
       },
@@ -2458,6 +2463,7 @@ describe("buildPublicAgentContext", () => {
           imageUrl: "https://cdn.example.com/rec-1.png",
         }) as any,
         viewerIsOwner: false,
+        viewerEmail: null,
         agentLinkCreatorEmail: null,
         apiToken: null,
       },
@@ -2489,6 +2495,7 @@ describe("buildPublicAgentContext", () => {
       access: {
         recording: makeRecording() as any,
         viewerIsOwner: false,
+        viewerEmail: null,
         agentLinkCreatorEmail: null,
         apiToken: null,
       },
@@ -2532,6 +2539,7 @@ describe("buildPublicAgentContext", () => {
       access: {
         recording: makeRecording() as any,
         viewerIsOwner: false,
+        viewerEmail: null,
         agentLinkCreatorEmail: null,
         apiToken: null,
       },
@@ -2604,6 +2612,7 @@ describe("buildPublicAgentContext", () => {
       access: {
         recording: makeRecording() as any,
         viewerIsOwner: false,
+        viewerEmail: null,
         agentLinkCreatorEmail: null,
         apiToken: null,
       },
@@ -2785,6 +2794,7 @@ describe("buildPublicAgentContext", () => {
       access: {
         recording: makeRecording() as any,
         viewerIsOwner: false,
+        viewerEmail: null,
         agentLinkCreatorEmail: null,
         apiToken: null,
       },
@@ -2855,6 +2865,7 @@ describe("buildPublicAgentContext", () => {
       access: {
         recording: makeRecording() as any,
         viewerIsOwner: false,
+        viewerEmail: null,
         agentLinkCreatorEmail: null,
         apiToken: null,
       },
@@ -2919,6 +2930,7 @@ describe("buildPublicAgentContext", () => {
     const build = (
       access: {
         viewerIsOwner: boolean;
+        viewerEmail: string | null;
         agentLinkCreatorEmail: string | null;
         apiToken: string | null;
       },
@@ -2961,6 +2973,7 @@ describe("buildPublicAgentContext", () => {
     const scoped = build(
       {
         viewerIsOwner: false,
+        viewerEmail: null,
         agentLinkCreatorEmail: "editor@example.com",
         apiToken: "tok",
       },
@@ -2979,6 +2992,7 @@ describe("buildPublicAgentContext", () => {
 
     const openLink = build({
       viewerIsOwner: false,
+      viewerEmail: null,
       agentLinkCreatorEmail: null,
       apiToken: null,
     });
@@ -2987,6 +3001,7 @@ describe("buildPublicAgentContext", () => {
 
     const passwordHolder = build({
       viewerIsOwner: false,
+      viewerEmail: null,
       agentLinkCreatorEmail: null,
       apiToken: "password-token",
     });

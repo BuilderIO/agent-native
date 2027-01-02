@@ -106,6 +106,7 @@ export type PublicAgentReaction = {
 export interface PublicAgentAccess {
   recording: PublicAgentRecording;
   viewerIsOwner: boolean;
+  viewerEmail: string | null;
   // A Share with agents grant names the person who made it; tokens minted
   // for a share password or the owner's own page are signed without one.
   agentLinkCreatorEmail: string | null;
@@ -698,6 +699,7 @@ export async function resolvePublicAgentAccess(
     access: {
       recording,
       viewerIsOwner,
+      viewerEmail: options.viewerEmail ?? null,
       agentLinkCreatorEmail: tokenAccess?.ok
         ? (tokenAccess.viewerEmail ?? null)
         : null,

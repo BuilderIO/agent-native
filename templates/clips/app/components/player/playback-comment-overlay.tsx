@@ -266,7 +266,7 @@ function displayAuthor(comment: CommentPreviewData): string {
   const name = comment.authorName?.trim();
   if (name) return name;
   const emailName = comment.authorEmail?.split("@")[0]?.trim();
-  return emailName || comment.authorEmail?.trim() || "";
+  return emailName || comment.authorEmail?.trim() || "Anonymous";
 }
 
 function initials(name: string): string {

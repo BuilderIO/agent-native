@@ -346,6 +346,31 @@ describe("PlaybackCommentOverlay", () => {
     act(() => root.unmount());
     container.remove();
   });
+
+  it("shows an Anonymous fallback when a redacted public comment has no author name or email", () => {
+    const container = document.createElement("div");
+    document.body.appendChild(container);
+    const root = createRoot(container);
+
+    act(() => {
+      root.render(
+        <PlaybackCommentOverlay
+          comments={[
+            {
+              ...comment,
+              authorEmail: null,
+              authorName: null,
+            },
+          ]}
+          currentMs={12_000}
+        />,
+      );
+    });
+
+    expect(container.textContent).toContain("Anonymous");
+    act(() => root.unmount());
+    container.remove();
+  });
 });
 
 describe("embedded playback comments", () => {

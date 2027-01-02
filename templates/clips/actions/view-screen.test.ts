@@ -22,6 +22,7 @@ const context = vi.hoisted(() => ({
   email: "viewer@example.com",
   role: null as "owner" | "editor" | null,
   childReads: vi.fn(),
+  commentViewerArgs: [] as unknown[],
   accessFailure: null as Error | null,
   transcriptFailure: null as Error | null,
 }));
@@ -252,8 +253,9 @@ vi.mock("../server/db/index.js", () => ({
 }));
 
 vi.mock("../server/lib/recording-comments.js", () => ({
-  listRecordingComments: async () => {
+  listRecordingComments: async (_recordingId: string, viewer?: unknown) => {
     context.childReads("recordingComments");
+    context.commentViewerArgs.push(viewer);
     return [
       {
         id: "comment-test",
@@ -623,4 +625,26 @@ describe("view-screen recording access", () => {
       expect(screen.comments[0].content).toBe("Fake discussion");
     },
   );
+
+  it("passes resolved viewer context when listing comments on a public recording", async () => {
+    context.commentViewerArgs = [];
+    context.email = "viewer@example.com";
+    context.role = "viewer" as never;
+    Object.assign(recording, {
+      visibility: "public",
+      enableComments: true,
+      trashedAt: null,
+      expiresAt: null,
+    });
+
+    await action.run({});
+
+    expect(context.commentViewerArgs).toEqual([
+      {
+        role: "viewer",
+        visibility: "public",
+        userEmail: "viewer@example.com",
+      },
+    ]);
+  });
 });

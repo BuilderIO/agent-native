@@ -3,6 +3,12 @@
 All notable user-facing changes to Clips are documented here. Open it any time
 from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-31
+
+### Fixed
+
+- Publicly shared clips no longer expose commenter or reactor email addresses in player data or public agent context, while preserving safe display names from commenter profiles.
+
 ## 2026-12-30
 
 ### Fixed

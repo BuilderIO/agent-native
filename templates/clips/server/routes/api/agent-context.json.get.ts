@@ -1,3 +1,4 @@
+import { shouldRedactReviewIdentity } from "@agent-native/core/review";
 import { and, asc, count, eq, gte, lt, or, type SQL } from "drizzle-orm";
 import type { AnyPgColumn } from "drizzle-orm/pg-core";
 import {
@@ -28,6 +29,10 @@ import {
   queryString,
   CLIPS_AGENT_ACCESS_PARAM,
 } from "../../lib/public-agent-context.js";
+import {
+  publicCommentDisplayName,
+  sameCommentEmail,
+} from "../../lib/public-comment-identity.js";
 import { listRecordingComments } from "../../lib/recording-comments.js";
 import { hydrateCommentAuthorNames } from "../../lib/user-identities.js";
 import { playerCopy } from "../../lib/viewer-cuts.js";
@@ -67,6 +72,31 @@ export default defineEventHandler(async (event: H3Event) => {
     enableComments: recording.enableComments,
     viewerIsOwner: accessResult.access.viewerIsOwner,
   });
+  const appActivityEventsReadable = await canReadAppActivityEvents(
+    accessResult.access,
+  );
+  const viewerRole: "owner" | "editor" | "viewer" = accessResult.access
+    .viewerIsOwner
+    ? "owner"
+    : appActivityEventsReadable
+      ? "editor"
+      : "viewer";
+  const viewerEmail = accessResult.access.viewerIsOwner
+    ? (accessResult.access.viewerEmail ?? recording.ownerEmail)
+    : (accessResult.access.viewerEmail ??
+      accessResult.access.agentLinkCreatorEmail ??
+      null);
+  const viewerVisibility =
+    recording.visibility === "public" ? ("public" as const) : null;
+  const commentViewer = {
+    role: viewerRole,
+    visibility: viewerVisibility,
+    userEmail: viewerEmail,
+  };
+  const redactViewerIdentity = shouldRedactReviewIdentity(
+    { userEmail: viewerEmail },
+    commentViewer,
+  );
   const db = getDb();
   const historyQueryLimit = MAX_PUBLIC_AGENT_HISTORY_ITEMS + 1;
   // Owner-cut footage is excluded before the history cap, so removed rows
@@ -98,7 +128,7 @@ export default defineEventHandler(async (event: H3Event) => {
       recording.editsJson,
     ),
     commentsReadable
-      ? listRecordingComments(recording.id).then((rows) =>
+      ? listRecordingComments(recording.id, commentViewer).then((rows) =>
           rows.filter((row) =>
             excludedRanges.every(
               (range) =>
@@ -114,6 +144,7 @@ export default defineEventHandler(async (event: H3Event) => {
             id: schema.recordingReactions.id,
             emoji: schema.recordingReactions.emoji,
             videoTimestampMs: schema.recordingReactions.videoTimestampMs,
+            viewerEmail: schema.recordingReactions.viewerEmail,
             viewerName: schema.recordingReactions.viewerName,
             createdAt: schema.recordingReactions.createdAt,
           })
@@ -133,16 +164,42 @@ export default defineEventHandler(async (event: H3Event) => {
     loadAgentBugReport(recording.id),
   ]);
   const chapters = parseAgentChapters(recording);
-  const comments = await hydrateCommentAuthorNames(
+  const hydratedComments = await hydrateCommentAuthorNames(
     commentRows.slice(0, MAX_PUBLIC_AGENT_HISTORY_ITEMS),
   );
-  const reactions = reactionRows.slice(0, MAX_PUBLIC_AGENT_HISTORY_ITEMS);
+  const comments = hydratedComments.map((comment) => {
+    const hideAuthor =
+      redactViewerIdentity &&
+      !sameCommentEmail(comment.authorEmail, viewerEmail);
+    if (!hideAuthor) return comment;
+    return {
+      ...comment,
+      authorEmail: null,
+      authorName: publicCommentDisplayName(
+        comment.authorName,
+        comment.authorEmail,
+      ),
+    };
+  });
+  const reactions = reactionRows
+    .slice(0, MAX_PUBLIC_AGENT_HISTORY_ITEMS)
+    .map((reaction) => {
+      const { viewerEmail: reactionViewerEmail, ...visibleReaction } = reaction;
+      const hideViewer =
+        redactViewerIdentity &&
+        !sameCommentEmail(reactionViewerEmail, viewerEmail);
+      return hideViewer
+        ? {
+            ...visibleReaction,
+            viewerName: publicCommentDisplayName(
+              reaction.viewerName,
+              reactionViewerEmail,
+            ),
+          }
+        : visibleReaction;
+    });
   const commentCount = commentRows.length;
   const reactionCount = Number(reactionCountRows[0]?.count ?? reactions.length);
-
-  const appActivityEventsReadable = await canReadAppActivityEvents(
-    accessResult.access,
-  );
 
   return buildPublicAgentContext({
     event,
