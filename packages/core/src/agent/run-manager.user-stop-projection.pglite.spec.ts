@@ -65,6 +65,7 @@ const batchHarness = vi.hoisted(() => ({
     sizes: number[];
   },
   abortStateRead: null as null | { runId: string; read: () => void },
+  unreadableJournal: null as null | string,
 }));
 vi.mock("./run-store.js", async (importOriginal) => {
   const actual = await importOriginal<typeof import("./run-store.js")>();
@@ -80,6 +81,14 @@ vi.mock("./run-store.js", async (importOriginal) => {
         gate.sizes.push(args[1].length);
       }
       return actual.insertRunEvents(...args);
+    },
+    getRunEventsSince: async (
+      ...args: Parameters<typeof actual.getRunEventsSince>
+    ) => {
+      if (batchHarness.unreadableJournal === args[0]) {
+        throw new Error("journal unavailable");
+      }
+      return actual.getRunEventsSince(...args);
     },
     getRunAbortState: async (
       ...args: Parameters<typeof actual.getRunAbortState>
@@ -109,6 +118,7 @@ const {
   abortTurnByRefDurably,
   abortRunDurably,
   startRun,
+  subscribeToRun,
 } = await import("./run-manager.js");
 const {
   AgentRunEventNotPersistedError,
@@ -1009,6 +1019,530 @@ async function events(runId: string) {
     ...JSON.parse(String(row.event_data)),
   }));
 }
+async function publishedEvents(stream: ReadableStream<Uint8Array> | null) {
+  const body = await new Response(stream).text();
+  return [...body.matchAll(/^data: (.*)$/gm)].map(
+    (match) => JSON.parse(String(match[1])) as { seq: number; type: string },
+  );
+}
+async function publishedSeqs(stream: ReadableStream<Uint8Array> | null) {
+  return (await publishedEvents(stream)).map(({ seq }) => seq);
+}
+async function terminalState(runId: string) {
+  const { rows } = await pglite.query(
+    "SELECT status, terminal_reason, thread_projection_pending FROM agent_runs WHERE id = ?",
+    [runId],
+  );
+  return rows[0];
+}
+
+describe("a same-id replacement run", () => {
+  it.each([
+    { name: "an unleased", id: "unleased", executionLease: false },
+    { name: "a leased", id: "leased", executionLease: true },
+  ])(
+    "appends to the events $name run already persisted",
+    async ({ id, executionLease }) => {
+      const runId = `run-same-id-journal-${id}`;
+      const threadId = `thread-same-id-journal-${id}`;
+      const options = {
+        executionLease,
+        softTimeoutMs: 0,
+        noProgressTimeoutMs: 0,
+      };
+      const persisted = gate();
+      const replaced = startRun(
+        runId,
+        threadId,
+        async (send, signal) => {
+          await send({ type: "text", text: "old" });
+          persisted.resolve();
+          await new Promise<void>((resolve) =>
+            signal.addEventListener("abort", () => resolve(), { once: true }),
+          );
+        },
+        undefined,
+        options,
+      );
+      await persisted.promise;
+
+      let sendError: string | undefined;
+      const replacement = startRun(
+        runId,
+        threadId,
+        async (send) => {
+          await send({ type: "text", text: "new" }).catch((error: Error) => {
+            sendError = error.message;
+          });
+        },
+        undefined,
+        options,
+      );
+      const fromStart = publishedSeqs(subscribeToRun(runId, 0));
+      const resumed = publishedSeqs(subscribeToRun(runId, 1));
+      await Promise.allSettled([replaced.finalized, replacement.finalized]);
+
+      const rows = await events(runId);
+      expect({ sendError, rows }).toEqual({
+        sendError: undefined,
+        rows: [
+          { seq: 0, type: "text", text: "old" },
+          { seq: 1, type: "text", text: "new" },
+          { seq: 2, type: "done", durationMs: expect.any(Number) },
+        ],
+      });
+      expect(await fromStart).toEqual([0, 1, 2]);
+      expect(await resumed).toEqual([1, 2]);
+      const state = await pglite.query(
+        "SELECT status FROM agent_runs WHERE id = ?",
+        [runId],
+      );
+      expect(state.rows[0]).toEqual({ status: "completed" });
+    },
+  );
+
+  it.each([
+    { name: "an unleased", id: "unleased", executionLease: false },
+    { name: "a leased", id: "leased", executionLease: true },
+  ])(
+    "keeps a stream that was already following $name run",
+    async ({ id, executionLease }) => {
+      const runId = `run-same-id-follow-${id}`;
+      const options = {
+        executionLease,
+        softTimeoutMs: 0,
+        noProgressTimeoutMs: 0,
+      };
+      const persisted = gate();
+      let sendReplaced!: Parameters<Parameters<typeof startRun>[2]>[0];
+      const replaced = startRun(
+        runId,
+        runId,
+        async (send, signal) => {
+          sendReplaced = send;
+          await send({ type: "text", text: "old" });
+          persisted.resolve();
+          await new Promise<void>((resolve) =>
+            signal.addEventListener("abort", () => resolve(), { once: true }),
+          );
+        },
+        undefined,
+        options,
+      );
+      let replacement: ReturnType<typeof startRun> | undefined;
+      try {
+        await persisted.promise;
+        const published = publishedEvents(subscribeToRun(runId, 0));
+        // Still queued at replacement, so only the journal can deliver it.
+        void sendReplaced({ type: "text", text: "queued" });
+
+        replacement = startRun(
+          runId,
+          runId,
+          async (send) => {
+            await send({ type: "text", text: "new" });
+          },
+          undefined,
+          options,
+        );
+
+        expect(await published).toMatchObject([
+          { seq: 0, type: "text", text: "old" },
+          { seq: 1, type: "text", text: "queued" },
+          { seq: 2, type: "text", text: "new" },
+          { seq: 3, type: "done" },
+        ]);
+        await Promise.all([replaced.finalized, replacement.finalized]);
+        expect(replaced).toMatchObject({
+          status: "aborted",
+          abortReason: "superseded",
+        });
+      } finally {
+        replaced.abort.abort("test-cleanup");
+        replacement?.abort.abort("test-cleanup");
+        await Promise.allSettled([replaced.finalized, replacement?.finalized]);
+      }
+    },
+  );
+
+  it.each([
+    {
+      name: "callback is slow to exit",
+      id: "callback",
+      slow: "callback",
+      executionLease: true,
+      runRowAlreadyInserted: false,
+    },
+    {
+      name: "completion is slow",
+      id: "completion",
+      slow: "completion",
+      executionLease: true,
+      runRowAlreadyInserted: false,
+    },
+    {
+      name: "callback is slow and the row is declared inserted",
+      id: "inserted",
+      slow: "callback",
+      executionLease: true,
+      runRowAlreadyInserted: true,
+    },
+    {
+      name: "unleased callback is slow",
+      id: "unleased",
+      slow: "callback",
+      executionLease: false,
+      runRowAlreadyInserted: false,
+    },
+  ])(
+    "keeps one journal when the replaced run's $name",
+    async ({ id, slow, executionLease, runRowAlreadyInserted }) => {
+      const runId = `run-same-id-slow-${id}`;
+      const options = {
+        executionLease,
+        softTimeoutMs: 0,
+        noProgressTimeoutMs: 0,
+      };
+      const persisted = gate();
+      const settle = gate();
+      const replaced = startRun(
+        runId,
+        runId,
+        async (send, signal) => {
+          await send({ type: "text", text: "old" });
+          persisted.resolve();
+          await new Promise<void>((resolve) =>
+            signal.addEventListener("abort", () => resolve(), { once: true }),
+          );
+          if (slow === "callback") await settle.promise;
+          await send({ type: "text", text: "late" });
+        },
+        async () => {
+          if (slow === "completion") await settle.promise;
+        },
+        options,
+      );
+      await persisted.promise;
+
+      const replacement = startRun(
+        runId,
+        runId,
+        async (send) => {
+          await send({ type: "text", text: "new" });
+        },
+        undefined,
+        { ...options, runRowAlreadyInserted },
+      );
+      const drained = vi.spyOn(replaced, "waitForPersistence");
+      try {
+        await vi.waitFor(() => expect(drained).toHaveBeenCalled());
+        // A claim that does not wait for the replaced run is queued by now.
+        await new Promise((resolve) => setImmediate(resolve));
+      } finally {
+        settle.resolve();
+      }
+      await Promise.allSettled([replaced.finalized, replacement.finalized]);
+
+      expect({
+        abortReason: replacement.abortReason,
+        rows: await events(runId),
+      }).toEqual({
+        abortReason: undefined,
+        rows: [
+          { seq: 0, type: "text", text: "old" },
+          { seq: 1, type: "text", text: "new" },
+          { seq: 2, type: "done", durationMs: expect.any(Number) },
+        ],
+      });
+    },
+  );
+
+  it("leaves the lease with a replaced run that does not finish in time", async () => {
+    const runId = "run-same-id-stuck";
+    const options = {
+      executionLease: true,
+      softTimeoutMs: 0,
+      noProgressTimeoutMs: 0,
+    };
+    const persisted = gate();
+    const settle = gate();
+    const replaced = startRun(
+      runId,
+      runId,
+      async (send) => {
+        await send({ type: "text", text: "old" });
+        persisted.resolve();
+        await settle.promise;
+      },
+      undefined,
+      options,
+    );
+    try {
+      await persisted.promise;
+
+      let replacementRan = false;
+      let replacement!: ReturnType<typeof startRun>;
+      let published!: ReturnType<typeof publishedEvents>;
+      vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+      try {
+        replacement = startRun(
+          runId,
+          runId,
+          async () => {
+            replacementRan = true;
+          },
+          undefined,
+          options,
+        );
+        published = publishedEvents(subscribeToRun(runId, 0));
+        const drained = vi.spyOn(replaced, "waitForPersistence");
+        await vi.waitFor(() => expect(drained).toHaveBeenCalled());
+        await new Promise((resolve) => setImmediate(resolve));
+        await vi.advanceTimersByTimeAsync(5_000);
+        await replacement.finalized;
+      } finally {
+        vi.useRealTimers();
+      }
+
+      expect({
+        replacementRan,
+        abortReason: replacement.abortReason,
+        rows: await events(runId),
+      }).toEqual({
+        replacementRan: false,
+        abortReason: "execution-lease-busy",
+        rows: [{ seq: 0, type: "text", text: "old" }],
+      });
+      expect(await published).toMatchObject([
+        { seq: 0, type: "text" },
+        { seq: 1, type: "error", errorCode: "aborted_execution-lease-busy" },
+      ]);
+      const state = await pglite.query(
+        "SELECT status FROM agent_runs WHERE id = ?",
+        [runId],
+      );
+      expect(state.rows[0]).toEqual({ status: "running" });
+    } finally {
+      settle.resolve();
+      await replaced.finalized;
+    }
+  });
+
+  it.each([
+    {
+      name: "abortRunDurably",
+      id: "durable",
+      stop: async (runId: string) => {
+        await abortRunDurably(runId);
+      },
+    },
+    {
+      name: "abortRun",
+      id: "detached",
+      stop: async (runId: string) => {
+        abortRun(runId);
+      },
+    },
+    {
+      name: "another server",
+      id: "remote",
+      stop: async (runId: string) => {
+        await markRunAborted(runId, "user");
+      },
+      // This server learns of the Stop only when its claim is refused.
+      endsWaitFirst: true,
+    },
+  ])(
+    "sequences a Stop by $name during the wait after the replaced run's events",
+    async ({ id, stop, endsWaitFirst }) => {
+      const runId = `run-same-id-stop-${id}`;
+      const options = {
+        executionLease: true,
+        softTimeoutMs: 0,
+        noProgressTimeoutMs: 0,
+      };
+      const persisted = gate();
+      const settle = gate();
+      const replaced = startRun(
+        runId,
+        runId,
+        async (send) => {
+          await send({ type: "text", text: "old" });
+          persisted.resolve();
+          await settle.promise;
+        },
+        undefined,
+        options,
+      );
+      let replacement: ReturnType<typeof startRun> | undefined;
+      let replacementRan = false;
+      const completion = vi.fn();
+      try {
+        await persisted.promise;
+        replacement = startRun(
+          runId,
+          runId,
+          async () => {
+            replacementRan = true;
+          },
+          completion,
+          options,
+        );
+        const published = publishedEvents(subscribeToRun(runId, 0));
+        const drained = vi.spyOn(replaced, "waitForPersistence");
+        await vi.waitFor(() => expect(drained).toHaveBeenCalled());
+        await new Promise((resolve) => setImmediate(resolve));
+
+        await stop(runId);
+        if (endsWaitFirst) settle.resolve();
+
+        expect(await published).toMatchObject([
+          { seq: 0, type: "text" },
+          { seq: 1, type: "done" },
+        ]);
+        await replacement.abortPersistencePromise;
+        expect(await events(runId)).toEqual([
+          { seq: 0, type: "text", text: "old" },
+          { seq: 1, type: "done", reason: "user" },
+        ]);
+      } finally {
+        settle.resolve();
+        await Promise.allSettled([replaced.finalized, replacement?.finalized]);
+      }
+      expect(replacementRan).toBe(false);
+      // No lease was claimed, so the save goes to the projection retry.
+      expect(completion).not.toHaveBeenCalled();
+      expect({
+        abortReason: replacement.abortReason,
+        state: await terminalState(runId),
+        rows: await events(runId),
+      }).toEqual({
+        abortReason: "user",
+        state: {
+          status: "aborted",
+          terminal_reason: "aborted:user",
+          thread_projection_pending: true,
+        },
+        rows: [
+          { seq: 0, type: "text", text: "old" },
+          { seq: 1, type: "done", reason: "user" },
+        ],
+      });
+    },
+  );
+
+  it.each([
+    { name: "an unleased", id: "unleased", executionLease: false },
+    { name: "a leased", id: "leased", executionLease: true },
+  ])(
+    "streams no sequence when $name replacement cannot read the journal",
+    async ({ id, executionLease }) => {
+      const runId = `run-same-id-unreadable-${id}`;
+      const options = {
+        executionLease,
+        softTimeoutMs: 0,
+        noProgressTimeoutMs: 0,
+      };
+      const persisted = gate();
+      const replaced = startRun(
+        runId,
+        runId,
+        async (send, signal) => {
+          await send({ type: "text", text: "old" });
+          persisted.resolve();
+          await new Promise<void>((resolve) =>
+            signal.addEventListener("abort", () => resolve(), { once: true }),
+          );
+        },
+        undefined,
+        options,
+      );
+      const completion = vi.fn();
+      try {
+        await persisted.promise;
+        batchHarness.unreadableJournal = runId;
+        const replacement = startRun(
+          runId,
+          runId,
+          async () => {},
+          completion,
+          options,
+        );
+        const published = publishedEvents(subscribeToRun(runId, 0));
+
+        await expect(replacement.finalized).rejects.toThrow(
+          "journal unavailable",
+        );
+        expect(await published).toEqual([
+          {
+            type: "error",
+            error: "Agent run ended unexpectedly",
+            errorCode: "run_event_persistence_failed",
+          },
+        ]);
+      } finally {
+        batchHarness.unreadableJournal = null;
+        replaced.abort.abort("test-cleanup");
+        await replaced.finalized.catch(() => {});
+      }
+      expect(await events(runId)).toEqual([
+        { seq: 0, type: "text", text: "old" },
+      ]);
+      expect(completion).not.toHaveBeenCalled();
+      expect(await terminalState(runId)).toEqual({
+        status: "errored",
+        terminal_reason: "error:run_event_persistence_failed",
+        thread_projection_pending: true,
+      });
+    },
+  );
+
+  it("leaves a stopped replacement's unread journal to the projection retry", async () => {
+    const runId = "run-same-id-unreadable-stopped";
+    const options = { softTimeoutMs: 0, noProgressTimeoutMs: 0 };
+    const persisted = gate();
+    const replaced = startRun(
+      runId,
+      runId,
+      async (send, signal) => {
+        await send({ type: "text", text: "old" });
+        persisted.resolve();
+        await new Promise<void>((resolve) =>
+          signal.addEventListener("abort", () => resolve(), { once: true }),
+        );
+      },
+      undefined,
+      options,
+    );
+    const completion = vi.fn();
+    try {
+      await persisted.promise;
+      batchHarness.unreadableJournal = runId;
+      const replacement = startRun(
+        runId,
+        runId,
+        async () => {},
+        completion,
+        options,
+      );
+      const finalized = replacement.finalized;
+      await abortRunDurably(runId);
+      await expect(finalized).rejects.toThrow("journal unavailable");
+      expect(replacement.abortReason).toBe("user");
+    } finally {
+      batchHarness.unreadableJournal = null;
+      replaced.abort.abort("test-cleanup");
+      await replaced.finalized.catch(() => {});
+    }
+    expect(completion).not.toHaveBeenCalled();
+    expect(await terminalState(runId)).toEqual({
+      status: "aborted",
+      terminal_reason: "aborted:user",
+      thread_projection_pending: true,
+    });
+  });
+});
+
 describe("durable abort with queued batch events", () => {
   it("waits for the batch before aborting and releasing its lease", async () => {
     const runId = "batch-abort-current";
