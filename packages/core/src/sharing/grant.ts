@@ -1,4 +1,4 @@
-import { and, eq, inArray, ne, sql, type SQL } from "drizzle-orm";
+import { and, eq, sql, type SQL } from "drizzle-orm";
 import { drizzle as drizzleProxy } from "drizzle-orm/pg-proxy";
 
 import { fail } from "../action.js";
@@ -21,6 +21,13 @@ import {
   isShareableAgent,
   orgAgentName,
 } from "./agent-principals.js";
+import {
+  directShareRoles,
+  directSharesSince,
+  recordDirectShare,
+  restoreDirectShare,
+  shareRowPredates,
+} from "./direct-shares.js";
 import {
   requireShareableResource,
   type ShareableResourceRegistration,
@@ -75,7 +82,10 @@ export async function isOrgPrincipal(
   return isShareableAgent(orgId, email);
 }
 
-function nanoid(size = 12): string {
+export { sharesDb };
+
+/** A new share row id. */
+export function newShareId(size = 12): string {
   const chars =
     "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
   let id = "";
@@ -93,12 +103,6 @@ function sharesDb(reg: ShareableResourceRegistration): any {
     const result = await transaction.execute({ sql: query, args: params });
     return { rows: result.rows.map((row) => Object.values(row)) };
   });
-}
-
-const SHARE_ROLES: ShareRole[] = ["viewer", "commenter", "editor", "admin"];
-
-function weakerRoles(role: ShareRole): ShareRole[] {
-  return SHARE_ROLES.filter((other) => ROLE_RANK[other] < ROLE_RANK[role]);
 }
 
 export interface GrantResourceAccessInput {
@@ -129,6 +133,15 @@ export interface GrantResourceAccessResult {
   updated: boolean;
   /** The role the share row holds now. */
   role: ShareRole;
+  /** The role the principal held before, or null when it had no share. */
+  previousRole: ShareRole | null;
+  /**
+   * The role the share row gave directly before, when the type records
+   * direct shares (it has `shareFollowers`): null when it gave none.
+   */
+  previousDirectRole?: ShareRole | null;
+  /** The direct role this grant recorded, when the type records them. */
+  directRole?: ShareRole;
   principalId: string;
   /** The resource as the actor's admin access check loaded it. */
   resource: any;
@@ -137,10 +150,11 @@ export interface GrantResourceAccessResult {
 }
 
 /** What a grant's share write did, so a refused grant can undo exactly that. */
-type ShareWrite =
+type ShareWrite = (
   | { kind: "created"; id: string; role: ShareRole }
   | { kind: "updated"; id: string; role: ShareRole; previousRole: ShareRole }
-  | { kind: "unchanged"; id: string; role: ShareRole };
+  | { kind: "unchanged"; id: string; role: ShareRole }
+) & { createdAt?: unknown };
 
 /**
  * Gives a principal a role on a resource, as the signed-in actor. The actor
@@ -255,7 +269,11 @@ export async function grantResourceAccess(
   const db = sharesDb(reg);
   const findExisting = async () => {
     const [row] = await db
-      .select({ id: reg.sharesTable.id, role: reg.sharesTable.role })
+      .select({
+        id: reg.sharesTable.id,
+        role: reg.sharesTable.role,
+        createdAt: reg.sharesTable.createdAt,
+      })
       .from(reg.sharesTable)
       .where(
         and(
@@ -264,53 +282,69 @@ export async function grantResourceAccess(
           principalIdMatches(reg.sharesTable, input.principalType, principalId),
         ),
       );
-    return row as { id: string; role: ShareRole } | undefined;
+    return row as
+      | { id: string; role: ShareRole; createdAt: unknown }
+      | undefined;
   };
-  const setRole = async (existing: {
-    id: string;
-    role: ShareRole;
-  }): Promise<ShareWrite> => {
+  const setRole = async (
+    existing: { id: string; role: ShareRole; createdAt: unknown },
+    retried = false,
+  ): Promise<ShareWrite> => {
     const keep =
       input.keepStrongerRole === true &&
       ROLE_RANK[existing.role] >= ROLE_RANK[input.role];
     if (keep) {
-      return { kind: "unchanged", id: existing.id, role: existing.role };
+      return {
+        kind: "unchanged",
+        id: existing.id,
+        role: existing.role,
+        createdAt: existing.createdAt,
+      };
+    }
+    if (existing.role === input.role) {
+      return {
+        kind: "unchanged",
+        id: existing.id,
+        role: input.role,
+        createdAt: existing.createdAt,
+      };
     }
     // The role can change between the read above and this write, so keeping a
     // stronger role is checked by the write itself, not only by the read.
-    const replaceable = input.keepStrongerRole
-      ? inArray(reg.sharesTable.role, weakerRoles(input.role))
-      : ne(reg.sharesTable.role, input.role);
     const [updated] = await db
       .update(reg.sharesTable)
       .set({ role: input.role })
-      .where(and(eq(reg.sharesTable.id, existing.id), replaceable))
+      .where(
+        and(
+          eq(reg.sharesTable.id, existing.id),
+          eq(reg.sharesTable.role, existing.role),
+        ),
+      )
       .returning({ id: reg.sharesTable.id });
-    if (updated || !input.keepStrongerRole) {
-      return updated
-        ? {
-            kind: "updated",
-            id: existing.id,
-            role: input.role,
-            previousRole: existing.role,
-          }
-        : { kind: "unchanged", id: existing.id, role: input.role };
+    if (updated) {
+      return {
+        kind: "updated",
+        id: existing.id,
+        role: input.role,
+        previousRole: existing.role,
+        createdAt: existing.createdAt,
+      };
     }
     const current = await findExisting();
-    if (!current) {
+    if (!current || retried) {
       fail("Access changed while it was being granted. Try again.", {
         errorCode: "share_conflict",
         statusCode: 409,
       });
     }
-    return { kind: "unchanged", id: current.id, role: current.role };
+    return setRole(current, true);
   };
 
   const writeShare = async (): Promise<ShareWrite> => {
     const existing = await findExisting();
     if (existing) return setRole(existing);
 
-    const id = nanoid();
+    const id = newShareId();
     const [inserted] = await db
       .insert(reg.sharesTable)
       .values({
@@ -370,6 +404,9 @@ export async function grantResourceAccess(
 
   const write = await writeShare();
   if (write.kind !== "unchanged") await assertWrittenShare(write);
+  const direct = reg.shareFollowers
+    ? await recordGrantAsDirect(reg, input, write)
+    : undefined;
   return {
     principalId,
     resource: access.resource,
@@ -378,7 +415,160 @@ export async function grantResourceAccess(
     created: write.kind === "created",
     updated: write.kind === "updated",
     role: write.role,
+    previousRole:
+      write.kind === "created"
+        ? null
+        : write.kind === "updated"
+          ? write.previousRole
+          : write.role,
+    ...direct,
   };
+}
+
+async function recordGrantAsDirect(
+  reg: ShareableResourceRegistration,
+  input: {
+    resourceType: string;
+    resourceId: string;
+    role: ShareRole;
+    keepStrongerRole?: boolean;
+  },
+  write: ShareWrite,
+): Promise<{ previousDirectRole: ShareRole | null; directRole: ShareRole }> {
+  const undoWrite = async () => {
+    if (write.kind !== "unchanged") {
+      await undoShareWrite(reg, input.resourceType, input.resourceId, write);
+    }
+  };
+  const recorded = await (async () => {
+    const since = await directSharesSince();
+    const roles = await directShareRoles(input.resourceType, [write.id]);
+    const before =
+      write.kind === "created"
+        ? null
+        : write.kind === "updated"
+          ? write.previousRole
+          : write.role;
+    const previousDirectRole =
+      roles.get(write.id) ??
+      (before && shareRowPredates(write.createdAt, since) ? before : null);
+    const directRole =
+      input.keepStrongerRole &&
+      previousDirectRole &&
+      ROLE_RANK[previousDirectRole] > ROLE_RANK[input.role]
+        ? previousDirectRole
+        : input.role;
+    await recordDirectShare(input.resourceType, write.id, directRole);
+    return { previousDirectRole, directRole };
+  })().catch(async (error: unknown) => {
+    await undoWrite();
+    throw error;
+  });
+  const db = sharesDb(reg);
+  const current: Array<{ role: ShareRole }> = await db
+    .select({ role: reg.sharesTable.role })
+    .from(reg.sharesTable)
+    .where(eq(reg.sharesTable.id, write.id));
+  const row = current.at(0);
+  if (row && ROLE_RANK[row.role] >= ROLE_RANK[recorded.directRole]) {
+    return recorded;
+  }
+  if (row) {
+    const raised: Array<{ id: string }> = await db
+      .update(reg.sharesTable)
+      .set({ role: recorded.directRole })
+      .where(
+        and(
+          eq(reg.sharesTable.id, write.id),
+          eq(reg.sharesTable.role, row.role),
+        ),
+      )
+      .returning({ id: reg.sharesTable.id });
+    if (raised.length > 0) {
+      invalidateCollabAccessCache(input.resourceType, input.resourceId);
+      return recorded;
+    }
+  }
+  await restoreDirectShare(
+    input.resourceType,
+    write.id,
+    recorded.previousDirectRole,
+    recorded.directRole,
+  );
+  await undoWrite();
+  invalidateCollabAccessCache(input.resourceType, input.resourceId);
+  fail("Access changed while it was being granted. Try again.", {
+    errorCode: "share_conflict",
+    statusCode: 409,
+  });
+}
+
+async function undoShareWrite(
+  reg: ShareableResourceRegistration,
+  resourceType: string,
+  resourceId: string,
+  write: Exclude<ShareWrite, { kind: "unchanged" }>,
+): Promise<void> {
+  const db = sharesDb(reg);
+  const ours = and(
+    eq(reg.sharesTable.id, write.id),
+    eq(reg.sharesTable.role, write.role),
+  );
+  if (write.kind === "created") {
+    await db.delete(reg.sharesTable).where(ours);
+  } else {
+    await db
+      .update(reg.sharesTable)
+      .set({ role: write.previousRole })
+      .where(ours);
+  }
+  invalidateCollabAccessCache(resourceType, resourceId);
+}
+
+/**
+ * Puts back what a {@link grantResourceAccess} call wrote, while the share row
+ * still holds the role it wrote, so a newer change is kept.
+ */
+export async function undoResourceGrant(
+  resourceType: string,
+  resourceId: string,
+  grant: GrantResourceAccessResult,
+): Promise<void> {
+  try {
+    const { id, role, previousRole } = grant;
+    const write = grant.created
+      ? { kind: "created" as const, id, role }
+      : grant.updated && previousRole
+        ? { kind: "updated" as const, id, role, previousRole }
+        : null;
+    if (write) {
+      const reg = requireShareableResource(resourceType);
+      await undoShareWrite(reg, resourceType, resourceId, write);
+    }
+  } finally {
+    if (grant.previousDirectRole !== undefined && grant.directRole) {
+      await restoreDirectShare(
+        resourceType,
+        grant.id,
+        grant.previousDirectRole,
+        grant.directRole,
+      );
+    }
+  }
+}
+
+/** Whether the share row `id` still exists and holds `role`. */
+export async function shareRowHasRole(
+  resourceType: string,
+  id: string,
+  role: ShareRole,
+): Promise<boolean> {
+  const reg = requireShareableResource(resourceType);
+  const rows: Array<{ id: string }> = await sharesDb(reg)
+    .select({ id: reg.sharesTable.id })
+    .from(reg.sharesTable)
+    .where(and(eq(reg.sharesTable.id, id), eq(reg.sharesTable.role, role)));
+  return rows.length > 0;
 }
 
 /**

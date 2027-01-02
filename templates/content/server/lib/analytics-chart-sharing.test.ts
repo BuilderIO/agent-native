@@ -2,6 +2,12 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   members: new Set<string>(),
+  execute: vi.fn(),
+}));
+
+vi.mock("@agent-native/core/db", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@agent-native/core/db")>()),
+  getDbExec: () => ({ execute: mocks.execute }),
 }));
 
 vi.mock("@agent-native/core/org", () => ({
@@ -23,11 +29,14 @@ import {
 import {
   assertAnalyticsTablesFitAudience,
   assertAnalyticsTablesFitSharingChange,
+  assertAnalyticsTablesFitSharingChanges,
   sharesAudience,
 } from "./analytics-chart-sharing.js";
 
 beforeEach(() => {
   mocks.members = new Set(["org_1:colleague@example.test"]);
+  mocks.execute.mockReset();
+  mocks.execute.mockResolvedValue({ rows: [] });
 });
 
 function chart(
@@ -333,4 +342,88 @@ describe("assertAnalyticsTablesFitAudience", () => {
   });
   // oracle-change: the audience checks for collections with an Analytics source are reverted with that source; the chart sharing cases above stay.
   // oracle-change(templates/content/actions/_analytics-panel-source-adapter.test.ts): the Analytics panel source for collections is reverted, so its adapter and that adapter's tests are deleted.
+});
+
+describe("assertAnalyticsTablesFitSharingChanges", () => {
+  const grant = { kind: "grant" as const };
+  const pages = ["doc_1", "doc_2", "doc_3"].map((id) => ({
+    id,
+    orgId: "org_1",
+    visibility: "private",
+  }));
+
+  function answer(found: {
+    charted?: { id: string; content: string }[];
+    shares?: {
+      resource_id: string;
+      principal_type: string;
+      principal_id: string;
+    }[];
+  }) {
+    mocks.execute.mockImplementation(async ({ sql }: { sql: string }) => ({
+      rows: sql.includes("FROM documents")
+        ? (found.charted ?? [])
+        : sql.includes("FROM document_shares")
+          ? (found.shares ?? [])
+          : [],
+    }));
+  }
+
+  it("reads only which pages hold charts when none do", async () => {
+    answer({});
+
+    await expect(
+      assertAnalyticsTablesFitSharingChanges({
+        resources: pages,
+        change: grant,
+      }),
+    ).resolves.toBeUndefined();
+    expect(mocks.execute).toHaveBeenCalledTimes(1);
+  });
+
+  it("refuses when a table on one of them would reach past its dashboard", async () => {
+    answer({
+      charted: [
+        { id: "doc_2", content: body(chart("table", "org", "Customers")) },
+      ],
+      shares: [
+        {
+          resource_id: "doc_2",
+          principal_type: "user",
+          principal_id: "outsider@example.test",
+        },
+      ],
+    });
+
+    await expect(
+      assertAnalyticsTablesFitSharingChanges({
+        resources: pages,
+        change: grant,
+      }),
+    ).rejects.toMatchObject({
+      errorCode: "analytics_table_wider_than_dashboard",
+      message: expect.stringContaining("the Customers dashboard"),
+    });
+  });
+
+  it("lets pages shared with colleagues keep tables from org dashboards", async () => {
+    answer({
+      charted: pages.map((page) => ({
+        id: page.id,
+        content: body(chart("table", "org")),
+      })),
+      shares: pages.map((page) => ({
+        resource_id: page.id,
+        principal_type: "user",
+        principal_id: "colleague@example.test",
+      })),
+    });
+
+    await expect(
+      assertAnalyticsTablesFitSharingChanges({
+        resources: pages,
+        change: grant,
+      }),
+    ).resolves.toBeUndefined();
+  });
 });

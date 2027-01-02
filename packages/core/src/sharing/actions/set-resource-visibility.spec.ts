@@ -1514,11 +1514,18 @@ describe("set-resource-visibility public followers", () => {
   // Like Content's walk: only the followers on the side that needs to change.
   const followersMatching = async (
     resource: { id: string },
-    { isPublic }: { isPublic: boolean },
+    {
+      isPublic,
+      visibilities: wanted,
+    }: { isPublic: boolean; visibilities?: Visibility[] },
   ) => {
     const current = await visibilities();
-    return (followersOf[resource.id] ?? []).filter(
-      (id) => (current[id] === "public") === isPublic,
+    return (followersOf[resource.id] ?? []).filter((id) =>
+      wanted
+        ? wanted.includes(
+            (id in current ? current[id] : "private") as Visibility,
+          )
+        : (current[id] === "public") === isPublic,
     );
   };
 
@@ -1640,6 +1647,41 @@ describe("set-resource-visibility public followers", () => {
     ]);
   });
 
+  it("writes the followers its second walk finds deepest first when it leaves public", async () => {
+    await insertFamily({
+      [parent]: "public",
+      "doc-child": "public",
+      "doc-grandchild": "public",
+    });
+    const order: string[] = [];
+    let walks = 0;
+    register({
+      publicFollowers: async (resource, options) => {
+        const found = await followersMatching(resource, options);
+        if (++walks === 1) {
+          await insertDoc({ id: "doc-late", visibility: "public" });
+          await insertDoc({ id: "doc-late-under", visibility: "public" });
+          followersOf[parent]?.push("doc-late", "doc-late-under");
+        }
+        return found;
+      },
+      persistVisibilityChange: persistUnless((resourceId) => {
+        order.push(resourceId);
+        return undefined;
+      }),
+    });
+
+    await setOne(parent, "private");
+
+    expect(order).toEqual([
+      "doc-grandchild",
+      "doc-child",
+      parent,
+      "doc-late-under",
+      "doc-late",
+    ]);
+  });
+
   it("writes its followers first when it leaves public, last when it goes public", async () => {
     await insertFamily();
     const order: string[] = [];
@@ -1657,7 +1699,7 @@ describe("set-resource-visibility public followers", () => {
     // A request that dies part-way leaves the page public, so the same
     // change can finish it.
     await setOne(parent, "private");
-    expect(order).toEqual(["doc-child", "doc-grandchild", parent]);
+    expect(order).toEqual(["doc-grandchild", "doc-child", parent]);
   });
 
   it("undoes its followers when another change takes the page back meanwhile", async () => {
@@ -1734,18 +1776,98 @@ describe("set-resource-visibility public followers", () => {
     });
   });
 
-  it("leaves its followers alone when its visibility doesn't cross public", async () => {
+  it("leaves its followers alone when its visibility stays the same", async () => {
     await insertFamily({ [parent]: "public" });
 
     const samePublic = await setOne(parent, "public");
+
     expect(samePublic).not.toHaveProperty("followersChanged");
-    await setOne(parent, "private");
+    expect(await visibilities()).toEqual({
+      [parent]: "public",
+      "doc-child": "private",
+      "doc-grandchild": "private",
+    });
+  });
+
+  it("opens its private followers to the organization with it, and takes them back", async () => {
+    followersOf[parent] = ["doc-child", "doc-grandchild", "doc-public"];
+    await insertFamily();
+    await insertDoc({ id: "doc-public", visibility: "public" });
+
+    const opened = await setOne(parent, "org");
+
+    expect(await visibilities()).toEqual({
+      [parent]: "org",
+      "doc-child": "org",
+      "doc-grandchild": "org",
+      "doc-public": "public",
+    });
+    expect(opened.followersChanged).toBe(2);
+
+    const closed = await setOne(parent, "private");
+
+    expect(await visibilities()).toEqual({
+      [parent]: "private",
+      "doc-child": "private",
+      "doc-grandchild": "private",
+      "doc-public": "public",
+    });
+    expect(closed.followersChanged).toBe(2);
+  });
+
+  it("writes its followers last when it opens to the organization, first when it closes again", async () => {
+    await insertFamily();
+    const order: string[] = [];
+    register({
+      publicFollowers: followersMatching,
+      persistVisibilityChange: persistUnless((resourceId) => {
+        order.push(resourceId);
+        return undefined;
+      }),
+    });
+
     await setOne(parent, "org");
+    expect(order).toEqual([parent, "doc-child", "doc-grandchild"]);
+    order.length = 0;
+    await setOne(parent, "private");
+    expect(order).toEqual(["doc-grandchild", "doc-child", parent]);
+  });
+
+  it("opens only the followers in its own organization to it", async () => {
+    register({
+      publicFollowers: followersMatching,
+      ownerAccessIgnoresOrg: true,
+    });
+    await insertDoc({ id: parent });
+    await insertDoc({ id: "doc-child", orgId: "org-elsewhere" });
+    await insertDoc({ id: "doc-grandchild" });
+
+    const result = await setOne(parent, "org");
 
     expect(await visibilities()).toEqual({
       [parent]: "org",
       "doc-child": "private",
-      "doc-grandchild": "private",
+      "doc-grandchild": "org",
+    });
+    expect(result.followersChanged).toBe(1);
+  });
+
+  it("opens each follower with its own organization's page in a batch, whichever comes first", async () => {
+    register({
+      publicFollowers: followersMatching,
+      ownerAccessIgnoresOrg: true,
+    });
+    followersOf["doc-child"] = ["doc-grandchild"];
+    await insertDoc({ id: parent });
+    await insertDoc({ id: "doc-child", orgId: "org-elsewhere" });
+    await insertDoc({ id: "doc-grandchild", orgId: "org-elsewhere" });
+
+    await batch([parent, "doc-child"], "org");
+
+    expect(await visibilities()).toEqual({
+      [parent]: "org",
+      "doc-child": "org",
+      "doc-grandchild": "org",
     });
   });
 
@@ -1873,6 +1995,19 @@ describe("set-resource-visibility public followers", () => {
     }
     await setFromWidget("public");
     expect((await visibilities())[parent]).toBe("public");
+  });
+
+  it("won't let a widget grant open followers to the organization", async () => {
+    await insertFamily();
+
+    await expect(setFromWidget("org")).rejects.toThrow(
+      "open its sub-pages to it too",
+    );
+    expect(await visibilities()).toEqual({
+      [parent]: "private",
+      "doc-child": "private",
+      "doc-grandchild": "private",
+    });
   });
 
   it("lets a widget grant take its followers back from public", async () => {

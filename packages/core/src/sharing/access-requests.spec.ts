@@ -35,7 +35,9 @@ const rawClient: Exec = {
     const run = afterShareRead.run;
     if (
       run &&
-      /^select "id", "role" from "qa_request_doc_shares"/.test(input.sql)
+      /^select "id", "role"(, "created_at")? from "qa_request_doc_shares"/.test(
+        input.sql,
+      )
     ) {
       afterShareRead.run = null;
       await run();
@@ -143,6 +145,12 @@ const requestableType = "qa-request-doc";
 const closedType = "qa-request-closed";
 const orgOnlyType = "qa-request-org-only";
 const selectiveType = "qa-request-selective";
+const familyType = "qa-request-family";
+const followersOf = new Map<string, Array<{ id: string; parentId: string }>>();
+const refusedAfterWrite: { id: string | null; checks: number } = {
+  id: null,
+  checks: 0,
+};
 const takesNoRequests = new Set(["managed-elsewhere"]);
 const ownerEmail = "owner+request@example.com";
 const adminEmail = "admin+request@example.com";
@@ -294,6 +302,18 @@ beforeAll(async () => {
     type: selectiveType,
     accessRequests: (doc) => !takesNoRequests.has(String(doc.id)),
   });
+  registerShareableResource({
+    ...base,
+    type: familyType,
+    accessRequests: true,
+    shareFollowers: async (doc) => followersOf.get(String(doc.id)) ?? [],
+    assertSharingChange: ({ resource }) => {
+      if (resource.id !== refusedAfterWrite.id) return;
+      if (++refusedAfterWrite.checks === 2) {
+        throw new Error("The sub-page changed meanwhile.");
+      }
+    },
+  });
 });
 
 afterAll(async () => {
@@ -308,6 +328,9 @@ beforeEach(async () => {
     DELETE FROM resource_access_requests;
   `);
   orgMembers.clear();
+  followersOf.clear();
+  refusedAfterWrite.id = null;
+  refusedAfterWrite.checks = 0;
   notifyWithDelivery.mockClear();
   notifyWithDelivery.mockImplementation(async () => ({
     notification: { id: "notification" } as any,
@@ -953,6 +976,54 @@ describe("reviewing a request", () => {
       ),
     ).toEqual({ state: "approved", role: "editor", email: "sent" });
     expect(await shareRole("doc", outsiderEmail)).toBe("editor");
+  });
+
+  it("gives the sub-pages the role too, keeping a stronger one", async () => {
+    await insertDoc("doc");
+    await insertDoc("row-1");
+    await insertDoc("row-2");
+    await insertDoc("row-3");
+    followersOf.set(
+      "doc",
+      ["row-1", "row-2", "row-3"].map((row) => ({ id: row, parentId: "doc" })),
+    );
+    await shareWith("row-2", outsiderEmail, "viewer");
+    await shareWith("row-3", outsiderEmail, "admin");
+    const { id, generation } = await openRequest("doc", familyType);
+
+    expect(
+      await as(ownerEmail, () =>
+        approveAccessRequest({ requestId: id, generation, role: "editor" }),
+      ),
+    ).toMatchObject({ state: "approved", role: "editor" });
+    expect(await shareRole("doc", outsiderEmail)).toBe("editor");
+    expect(await shareRole("row-1", outsiderEmail)).toBe("editor");
+    expect(await shareRole("row-2", outsiderEmail)).toBe("editor");
+    expect(await shareRole("row-3", outsiderEmail)).toBe("admin");
+  });
+
+  it("approves nothing when a sub-page refuses the role once it's written", async () => {
+    await insertDoc("doc");
+    await insertDoc("row-1");
+    await insertDoc("row-2");
+    followersOf.set(
+      "doc",
+      ["row-1", "row-2"].map((row) => ({ id: row, parentId: "doc" })),
+    );
+    refusedAfterWrite.id = "row-2";
+    const { id, generation } = await openRequest("doc", familyType);
+
+    const error = await errorOf(
+      as(ownerEmail, () =>
+        approveAccessRequest({ requestId: id, generation, role: "viewer" }),
+      ),
+    );
+
+    expect(error.message).toContain("changed meanwhile");
+    expect(await shareRole("doc", outsiderEmail)).toBeNull();
+    expect(await shareRole("row-1", outsiderEmail)).toBeNull();
+    expect(await shareRole("row-2", outsiderEmail)).toBeNull();
+    expect(await requestRow("doc")).toMatchObject({ state: "pending" });
   });
 
   it("keeps a stronger role granted while the approval was being written", async () => {

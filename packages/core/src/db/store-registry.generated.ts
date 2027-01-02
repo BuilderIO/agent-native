@@ -406,6 +406,13 @@ export const FRAMEWORK_STORES: ReadonlyArray<
       ),
   ],
   [
+    "resource_direct_shares",
+    () =>
+      import("../sharing/direct-shares.js").then(
+        (m) => m.resourceDirectSharesStore,
+      ),
+  ],
+  [
     "resource_versions",
     () => import("../history/store.js").then((m) => m.resourceVersionsStore),
   ],

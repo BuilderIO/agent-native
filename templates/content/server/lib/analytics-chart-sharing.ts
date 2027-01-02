@@ -4,7 +4,10 @@ import { isOrgMember } from "@agent-native/core/org";
 import { getRequestOrgId } from "@agent-native/core/server/request-context";
 import type { EmbedVisibility } from "@agent-native/core/shared";
 
-import { analyticsChartsWiderThan } from "../../shared/analytics-chart-block.js";
+import {
+  ANALYTICS_CHART_TAG,
+  analyticsChartsWiderThan,
+} from "../../shared/analytics-chart-block.js";
 import { analyticsChartsInBody } from "../../shared/analytics-charts-in-body.js";
 
 /**
@@ -151,4 +154,79 @@ export async function assertAnalyticsTablesFitSharingChange({
       await savedSharesAudience(resource),
     ),
   );
+}
+
+function placeholders(count: number): string {
+  return Array.from({ length: count }, (_, index) => `$${index + 1}`).join(
+    ", ",
+  );
+}
+
+export async function assertAnalyticsTablesFitSharingChanges({
+  resources,
+}: {
+  resources: SharingChangeResource[];
+  change: { kind: "grant" };
+}): Promise<void> {
+  const pages = new Map<string, NonNullable<SharingChangeResource>>();
+  for (const resource of resources) {
+    if (typeof resource?.id === "string") pages.set(resource.id, resource);
+  }
+  if (pages.size === 0) return;
+  const ids = [...pages.keys()];
+  const exec = getDbExec();
+  // guard:allow-unscoped — reads which of the pages whose sharing is changing hold a chart, after that change's own admin checks.
+  // raw-sql-ok: the only interpolations are numbered placeholders counted from the ids, each of which is a bound argument.
+  const { rows: charted } = await exec.execute({
+    sql: `SELECT id, content FROM documents WHERE id IN (${placeholders(ids.length)}) AND position($${ids.length + 1} in content) > 0`,
+    args: [...ids, `<${ANALYTICS_CHART_TAG}`],
+  });
+  if (charted.length === 0) return;
+  const bodies = new Map(charted.map((row) => [String(row.id), row.content]));
+  const weighed = [...pages].filter(([id]) => bodies.has(id));
+  // guard:allow-unscoped — reads the shares of the pages being weighed, for the same check.
+  // raw-sql-ok: the only interpolations are numbered placeholders counted from the ids, each of which is a bound argument.
+  const { rows: shareRows } = await exec.execute({
+    sql: `SELECT resource_id, principal_type, principal_id FROM document_shares WHERE resource_id IN (${placeholders(weighed.length)})`,
+    args: weighed.map(([id]) => id),
+  });
+  const sharesOf = new Map<
+    string,
+    { principalType: string; principalId: string }[]
+  >();
+  for (const row of shareRows) {
+    const id = String(row.resource_id);
+    sharesOf.set(id, [
+      ...(sharesOf.get(id) ?? []),
+      {
+        principalType: String(row.principal_type),
+        principalId: String(row.principal_id),
+      },
+    ]);
+  }
+  const audiences = new Map<string, Promise<EmbedVisibility>>();
+  for (const [id, page] of weighed) {
+    const orgId = typeof page.orgId === "string" ? page.orgId : null;
+    const shares = sharesOf.get(id) ?? [];
+    const floor: EmbedVisibility =
+      page.visibility === "public" ? "public" : "org";
+    const key = JSON.stringify([
+      floor,
+      orgId,
+      shares
+        .map((share) => `${share.principalType}:${share.principalId}`)
+        .sort(),
+    ]);
+    const audience = () => {
+      let reached = audiences.get(key);
+      if (!reached) {
+        reached = sharesAudience(orgId, shares).then((byShares) =>
+          widerAudience(floor, byShares),
+        );
+        audiences.set(key, reached);
+      }
+      return reached;
+    };
+    await assertAnalyticsTablesFitAudience(bodies.get(id), audience);
+  }
 }
