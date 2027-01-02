@@ -804,6 +804,7 @@ class CollabDocConnection {
 
   private clearPresence(): Promise<Response> | null {
     cancelAwarenessPush(this.baseUrl, this.docId, this.ydoc.clientID);
+    if (this.tabLeftThisAccount()) return null;
     if (!this.presenceClear && this.awareness.getLocalState()) {
       this.presenceClear = postAwarenessState(
         this.baseUrl,
