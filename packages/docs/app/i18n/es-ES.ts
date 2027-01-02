@@ -766,16 +766,20 @@ const esES = {
         link: "La petición de Zed de compatibilidad con .code-workspace",
       },
       "rscode-pr-map": {
-        "task": "Revisar un pull request o rama como un mapa visual",
-        "workflow": "Abre un proyecto de confianza en RSCode. Pulsa ⌃⌘M (o ejecuta Pull Request Map: Open Comparison) y elige un rango de Git local, los cambios del árbol de trabajo o una URL pública de GitHub. Haz clic en cualquier mosaico para abrir el diff nativo en RSCode y marca archivos revisados con ⌥⌘R.",
-        "alt": "Mapa de Pull Request en RSCode con archivos TypeScript agrupados por carpeta, recuentos de líneas y notas locales.",
-        "detailAlt": "Mapa de Pull Request en modo claro dentro de RSCode con mosaicos por carpeta e inspector lateral."
+        task: "Revisar un pull request o rama como un mapa visual",
+        workflow:
+          "Abre un proyecto de confianza en RSCode. Pulsa ⌃⌘M (o ejecuta Pull Request Map: Open Comparison) y elige un rango de Git local, los cambios del árbol de trabajo o una URL pública de GitHub. Haz clic en cualquier mosaico para abrir el diff nativo en RSCode y marca archivos revisados con ⌥⌘R.",
+        alt: "Mapa de Pull Request en RSCode con archivos TypeScript agrupados por carpeta, recuentos de líneas y notas locales.",
+        detailAlt:
+          "Mapa de Pull Request en modo claro dentro de RSCode con mosaicos por carpeta e inspector lateral.",
       },
       "rscode-peel-stack": {
-        "task": "Inspeccionar una pila de commits o ramas capa por capa",
-        "workflow": "Abre un proyecto de confianza en RSCode. Pulsa ⌃⌘K (o ejecuta Peel the Stack: Open Stack) y elige un rango de commits o una cadena de ramas. Empieza en All para ver el diff combinado y usa las flechas arriba y abajo para aislar cualquier capa.",
-        "alt": "Desplegar la pila en RSCode con la capa 2 seleccionada y un aviso de edición posterior en la capa 3.",
-        "detailAlt": "Desplegar la pila en modo claro dentro de RSCode con capas numeradas a la izquierda y fragmentos de diff a la derecha."
+        task: "Inspeccionar una pila de commits o ramas capa por capa",
+        workflow:
+          "Abre un proyecto de confianza en RSCode. Pulsa ⌃⌘K (o ejecuta Peel the Stack: Open Stack) y elige un rango de commits o una cadena de ramas. Empieza en All para ver el diff combinado y usa las flechas arriba y abajo para aislar cualquier capa.",
+        alt: "Desplegar la pila en RSCode con la capa 2 seleccionada y un aviso de edición posterior en la capa 3.",
+        detailAlt:
+          "Desplegar la pila en modo claro dentro de RSCode con capas numeradas a la izquierda y fragmentos de diff a la derecha.",
       },
       "zen-snooze-tabs": {
         task: "Recupera una pestaña del navegador mañana",
@@ -1531,8 +1535,10 @@ const esES = {
         "Encuentra la única expresión que ha cambiado en un archivo lleno de cambios de formato.",
       "zed-open-workspace":
         "Abre un archivo de espacio de trabajo de VS Code y mira cómo todas las carpetas locales de proyectos aparecen juntas en Zed.",
-      "rscode-pr-map": "Muestra cada archivo cambiado como un mosaico agrupado por carpeta y abre su diff al instante.",
-      "rscode-peel-stack": "Lee una pila de commits o ramas como un solo diff y separa cada capa por sí sola.",
+      "rscode-pr-map":
+        "Muestra cada archivo cambiado como un mosaico agrupado por carpeta y abre su diff al instante.",
+      "rscode-peel-stack":
+        "Lee una pila de commits o ramas como un solo diff y separa cada capa por sí sola.",
       "code-server-vertical-tabs":
         "Busca archivos abiertos por grupo de editor en una barra lateral vertical.",
       "mail-priority-inbox": "Muestra primero las conversaciones importantes.",
@@ -1801,7 +1807,8 @@ const esES = {
       helio: "Escribe melodías y acordes en una misma cuadrícula de notas.",
       immich: "Organiza fotos y vídeos en local en Linux x64.",
       lapce: "Edita código en un editor rápido escrito en Rust.",
-      rscode: "Visual Studio Code reconstruido en Rust, con tus ajustes, atajos y extensiones de VS Code.",
+      rscode:
+        "Visual Studio Code reconstruido en Rust, con tus ajustes, atajos y extensiones de VS Code.",
       musescore: "Escribe partituras, escúchalas e imprime cada parte.",
       opendaw: "Crea ritmos y canciones con instrumentos integrados.",
       drawio: "Dibuja diagramas de flujo y de red sin conexión.",

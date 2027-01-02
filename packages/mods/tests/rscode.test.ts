@@ -5,6 +5,8 @@ import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 import * as NodeTest from "node:test";
 import * as NodeVM from "node:vm";
+
+import type { NativeExternalStoredState } from "../desktop/nativeTypes.ts";
 import {
   RSCODE_MOD_SPECS,
   RSCODE_NATIVE_MANIFEST,
@@ -17,7 +19,6 @@ import {
   syncRSCodeProfile,
   validateRSCodeEditableFile,
 } from "../desktop/RSCodeSupport.ts";
-import type { NativeExternalStoredState } from "../desktop/nativeTypes.ts";
 
 const emptyState: NativeExternalStoredState = {
   enabledMods: [],

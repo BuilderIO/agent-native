@@ -768,16 +768,20 @@ const frFR = {
         link: "La demande Zed pour la prise en charge de .code-workspace",
       },
       "rscode-pr-map": {
-        "task": "Relire une pull request ou une branche sous forme de carte",
-        "workflow": "Ouvrez un projet de confiance dans RSCode. Appuyez sur ⌃⌘M (ou lancez Pull Request Map: Open Comparison) et choisissez une plage Git locale, vos modifications en cours ou une URL de pull request GitHub publique. Cliquez sur une tuile pour ouvrir le diff natif de RSCode et marquez-la relue avec ⌥⌘R.",
-        "alt": "Carte de Pull Request dans RSCode affichant les fichiers TypeScript modifiés groupés par dossier avec compteurs de lignes et notes locales.",
-        "detailAlt": "Carte de Pull Request en thème clair dans RSCode avec tuiles par dossier et panneau d’inspection."
+        task: "Relire une pull request ou une branche sous forme de carte",
+        workflow:
+          "Ouvrez un projet de confiance dans RSCode. Appuyez sur ⌃⌘M (ou lancez Pull Request Map: Open Comparison) et choisissez une plage Git locale, vos modifications en cours ou une URL de pull request GitHub publique. Cliquez sur une tuile pour ouvrir le diff natif de RSCode et marquez-la relue avec ⌥⌘R.",
+        alt: "Carte de Pull Request dans RSCode affichant les fichiers TypeScript modifiés groupés par dossier avec compteurs de lignes et notes locales.",
+        detailAlt:
+          "Carte de Pull Request en thème clair dans RSCode avec tuiles par dossier et panneau d’inspection.",
       },
       "rscode-peel-stack": {
-        "task": "Examiner une pile de commits couche par couche",
-        "workflow": "Ouvrez un projet de confiance dans RSCode. Appuyez sur ⌃⌘K (ou lancez Peel the Stack: Open Stack) et choisissez une plage de commits ou une chaîne de branches. Commencez sur All pour le diff combiné, puis utilisez les flèches haut et bas pour isoler chaque couche.",
-        "alt": "Effeuiller la pile dans RSCode avec la couche 2 sélectionnée dans la bande numérotée et un badge indiquant une retouche en couche 3.",
-        "detailAlt": "Effeuiller la pile en thème clair dans RSCode avec couches numérotées à gauche et aperçus de diff à droite."
+        task: "Examiner une pile de commits couche par couche",
+        workflow:
+          "Ouvrez un projet de confiance dans RSCode. Appuyez sur ⌃⌘K (ou lancez Peel the Stack: Open Stack) et choisissez une plage de commits ou une chaîne de branches. Commencez sur All pour le diff combiné, puis utilisez les flèches haut et bas pour isoler chaque couche.",
+        alt: "Effeuiller la pile dans RSCode avec la couche 2 sélectionnée dans la bande numérotée et un badge indiquant une retouche en couche 3.",
+        detailAlt:
+          "Effeuiller la pile en thème clair dans RSCode avec couches numérotées à gauche et aperçus de diff à droite.",
       },
       "zen-snooze-tabs": {
         task: "Ramène un onglet du navigateur demain",
@@ -1534,8 +1538,10 @@ const frFR = {
         "Repérez l’unique expression modifiée au milieu d’un fichier rempli de modifications de mise en forme.",
       "zed-open-workspace":
         "Ouvrez un fichier d’espace de travail VS Code et regardez tous les dossiers de projets locaux apparaître ensemble dans Zed.",
-      "rscode-pr-map": "Affiche chaque fichier modifié en mosaïque par dossier et ouvre son diff en un clic.",
-      "rscode-peel-stack": "Lit une pile de commits ou de branches comme un seul diff, puis isole chaque couche.",
+      "rscode-pr-map":
+        "Affiche chaque fichier modifié en mosaïque par dossier et ouvre son diff en un clic.",
+      "rscode-peel-stack":
+        "Lit une pile de commits ou de branches comme un seul diff, puis isole chaque couche.",
       "code-server-vertical-tabs":
         "Recherchez les fichiers ouverts par groupe d’éditeur dans une barre latérale verticale.",
       "mail-priority-inbox": "Affichez d’abord les conversations importantes.",
@@ -1811,7 +1817,8 @@ const frFR = {
       helio: "Écrivez mélodies et accords sur une même grille de notes.",
       immich: "Classez vos photos et vidéos en local sous Linux x64.",
       lapce: "Modifiez du code dans un éditeur rapide écrit en Rust.",
-      rscode: "Visual Studio Code reconstruit en Rust, avec vos réglages, raccourcis et extensions VS Code.",
+      rscode:
+        "Visual Studio Code reconstruit en Rust, avec vos réglages, raccourcis et extensions VS Code.",
       musescore:
         "Écrivez des partitions, écoutez-les et imprimez chaque partie.",
       opendaw: "Créez des beats et des morceaux avec les instruments intégrés.",

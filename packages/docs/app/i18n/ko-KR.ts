@@ -752,16 +752,20 @@ const koKR = {
         link: ".code-workspace 지원을 요청한 Zed 요청",
       },
       "rscode-pr-map": {
-        "task": "풀 리퀘스트나 브랜치를 시각적 맵으로 리뷰하기",
-        "workflow": "RSCode에서 신뢰할 수 있는 프로젝트를 여세요. ⌃⌘M을 누르거나 Pull Request Map: Open Comparison을 실행해 로컬 Git 범위, 작업 트리 변경 사항 또는 공개 GitHub PR URL을 선택하세요. 타일을 클릭하면 RSCode 네이티브 diff가 열리고 ⌥⌘R로 리뷰 완료 표시를 할 수 있습니다.",
-        "alt": "RSCode의 Pull Request 맵. 변경된 TypeScript 파일들이 폴더별 트리맵 타일과 로컬 메모로 표시됨.",
-        "detailAlt": "RSCode 라이트 테마에서 폴더 타일과 오른쪽 파일 인스펙터를 보여주는 Pull Request 맵."
+        task: "풀 리퀘스트나 브랜치를 시각적 맵으로 리뷰하기",
+        workflow:
+          "RSCode에서 신뢰할 수 있는 프로젝트를 여세요. ⌃⌘M을 누르거나 Pull Request Map: Open Comparison을 실행해 로컬 Git 범위, 작업 트리 변경 사항 또는 공개 GitHub PR URL을 선택하세요. 타일을 클릭하면 RSCode 네이티브 diff가 열리고 ⌥⌘R로 리뷰 완료 표시를 할 수 있습니다.",
+        alt: "RSCode의 Pull Request 맵. 변경된 TypeScript 파일들이 폴더별 트리맵 타일과 로컬 메모로 표시됨.",
+        detailAlt:
+          "RSCode 라이트 테마에서 폴더 타일과 오른쪽 파일 인스펙터를 보여주는 Pull Request 맵.",
       },
       "rscode-peel-stack": {
-        "task": "커밋 또는 브랜치 스택을 레이어별로 확인하기",
-        "workflow": "RSCode에서 신뢰할 수 있는 프로젝트를 여세요. ⌃⌘K를 누르거나 Peel the Stack: Open Stack을 실행해 커밋 범위나 브랜치 목록을 선택하세요. All에서 전체 diff를 보고 위/아래 화살표로 개별 레이어를 바로 전환할 수 있습니다.",
-        "alt": "RSCode의 스택 레이어 보기. 왼쪽 번호 스트립에서 레이어 2가 선택되고 invoice.ts에 레이어 3 재편집 배지가 표시됨.",
-        "detailAlt": "RSCode 라이트 테마의 스택 레이어 보기. 왼쪽에 번호 레이어, 오른쪽에 인라인 diff 미리보기가 표시됨."
+        task: "커밋 또는 브랜치 스택을 레이어별로 확인하기",
+        workflow:
+          "RSCode에서 신뢰할 수 있는 프로젝트를 여세요. ⌃⌘K를 누르거나 Peel the Stack: Open Stack을 실행해 커밋 범위나 브랜치 목록을 선택하세요. All에서 전체 diff를 보고 위/아래 화살표로 개별 레이어를 바로 전환할 수 있습니다.",
+        alt: "RSCode의 스택 레이어 보기. 왼쪽 번호 스트립에서 레이어 2가 선택되고 invoice.ts에 레이어 3 재편집 배지가 표시됨.",
+        detailAlt:
+          "RSCode 라이트 테마의 스택 레이어 보기. 왼쪽에 번호 레이어, 오른쪽에 인라인 diff 미리보기가 표시됨.",
       },
       "zen-snooze-tabs": {
         task: "브라우저 탭을 내일로 되돌리기",
@@ -1506,8 +1510,10 @@ const koKR = {
         "서식 수정이 가득한 파일에서 바뀐 표현식 하나만 확인하세요.",
       "zed-open-workspace":
         "VS Code 워크스페이스 파일을 열고 모든 로컬 프로젝트 폴더가 Zed에 함께 나타나는 것을 확인하세요.",
-      "rscode-pr-map": "변경된 모든 파일을 폴더별 트리맵 타일로 보고 클릭 한 번으로 네이티브 diff를 엽니다.",
-      "rscode-peel-stack": "커밋이나 브랜치 스택을 하나의 diff로 읽고 원하는 레이어만 따로 펼쳐 확인합니다.",
+      "rscode-pr-map":
+        "변경된 모든 파일을 폴더별 트리맵 타일로 보고 클릭 한 번으로 네이티브 diff를 엽니다.",
+      "rscode-peel-stack":
+        "커밋이나 브랜치 스택을 하나의 diff로 읽고 원하는 레이어만 따로 펼쳐 확인합니다.",
       "code-server-vertical-tabs":
         "세로 사이드바에서 에디터 그룹별로 열린 파일을 검색하세요.",
       "mail-priority-inbox": "중요한 대화를 먼저 표시하세요.",
@@ -1769,7 +1775,8 @@ const koKR = {
       helio: "하나의 노트 그리드에서 멜로디와 코드를 작성하세요.",
       immich: "Linux x64에서 사진과 동영상을 로컬로 정리하세요.",
       lapce: "Rust로 작성된 빠른 에디터에서 코드를 편집하세요.",
-      rscode: "Rust로 다시 만든 Visual Studio Code. 기존 VS Code 설정, 단축키, 확장을 그대로 사용할 수 있습니다.",
+      rscode:
+        "Rust로 다시 만든 Visual Studio Code. 기존 VS Code 설정, 단축키, 확장을 그대로 사용할 수 있습니다.",
       musescore: "악보를 쓰고 들어 본 뒤 파트보를 모두 인쇄하세요.",
       opendaw: "내장 악기로 비트와 노래를 만드세요.",
       drawio: "오프라인에서 순서도와 네트워크 다이어그램을 그립니다.",
