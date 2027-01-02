@@ -2214,7 +2214,10 @@ export async function fetchProviderApiDocs(
     });
   }
   if (await isBlockedExtensionUrlWithDns(url.href)) {
-    throw new Error(`Blocked private/internal docs URL: ${url.href}`);
+    fail(`Blocked private/internal docs URL: ${url.href}`, {
+      errorCode: "provider_docs_url_blocked",
+      statusCode: 400,
+    });
   }
 
   const { response, finalUrl } = await fetchPublicDocsPage(
@@ -2286,26 +2289,37 @@ async function fetchPublicDocsPage(
     visited.add(urlWithoutHash(currentUrl));
     // Each hop is claimed by its own URL, attributed to the provider and app
     // that asked, so gates and budgets see docs fetches as that provider's.
-    const response = await fetchWithTimeout(currentUrl, {
-      method: "GET",
-      maxBytes,
-      discardRedirectBody: true,
-      census: providerCallCensusKey(providerId, runtime, "GET"),
-      gate:
-        prepareProviderCallGate({
-          providerId,
-          url: currentUrl,
-          method: "GET",
-          path: currentUrl,
-          body: undefined,
-          appId: runtimeOptionsAppId(runtime),
-          accountId: undefined,
-          connectionId: null,
-          runtime,
-          deadline: Date.now() + PROVIDER_CALL_ADMISSION_WAIT_MS,
-          signal: undefined,
-        }) ?? null,
-    });
+    let response: ProviderApiHttpResponse;
+    try {
+      response = await fetchWithTimeout(currentUrl, {
+        method: "GET",
+        maxBytes,
+        discardRedirectBody: true,
+        census: providerCallCensusKey(providerId, runtime, "GET"),
+        gate:
+          prepareProviderCallGate({
+            providerId,
+            url: currentUrl,
+            method: "GET",
+            path: currentUrl,
+            body: undefined,
+            appId: runtimeOptionsAppId(runtime),
+            accountId: undefined,
+            connectionId: null,
+            runtime,
+            deadline: Date.now() + PROVIDER_CALL_ADMISSION_WAIT_MS,
+            signal: undefined,
+          }) ?? null,
+      });
+    } catch (error) {
+      if (hasBlockedDnsCause(error)) {
+        fail(`Blocked private/internal docs URL: ${currentUrl}`, {
+          errorCode: "provider_docs_url_blocked",
+          statusCode: 400,
+        });
+      }
+      throw error;
+    }
     if (response.status < 300 || response.status >= 400) {
       return { response, finalUrl: currentUrl };
     }
@@ -7655,6 +7669,18 @@ async function fetchProviderResponse(
     text: parsed === undefined ? redactedText : undefined,
     json: parsed,
   };
+}
+
+function hasBlockedDnsCause(error: unknown): boolean {
+  const seen = new Set<object>();
+  let current = error;
+  while (current && typeof current === "object" && !seen.has(current)) {
+    seen.add(current);
+    const candidate = current as { code?: unknown; cause?: unknown };
+    if (candidate.code === "EAI_BLOCKED") return true;
+    current = candidate.cause;
+  }
+  return false;
 }
 
 function normalizeFetchError(
