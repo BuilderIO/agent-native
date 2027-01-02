@@ -1,3 +1,4 @@
+import { ssrfSafeFetch } from "../extensions/url-safety.js";
 import { parseBase64DataUrl } from "../shared/data-url.js";
 import {
   normalizeImageMediaType,
@@ -352,21 +353,38 @@ async function readOwnedUrlBytes<
     ? AbortSignal.any([fetchController.signal, args.signal])
     : fetchController.signal;
   try {
+    const trustedPrivateOrigins = provider.trustedPrivateOriginsForOwnedUrl;
+    const allowedPrivateOrigins = trustedPrivateOrigins
+      ? await raceWithDeadline(
+          Promise.resolve().then(() =>
+            trustedPrivateOrigins.call(provider, url.href, fetchSignal),
+          ),
+          fetchSignal,
+        )
+      : [];
     response = await raceWithDeadline(
-      fetch(url, {
-        method: "GET",
-        headers: { Accept: args.accept },
-        credentials: "omit",
-        redirect: "manual",
-        signal: fetchSignal,
-      }),
+      ssrfSafeFetch(
+        url.href,
+        {
+          method: "GET",
+          headers: { Accept: args.accept },
+          credentials: "omit",
+          redirect: "manual",
+          signal: fetchSignal,
+        },
+        {
+          followRedirects: false,
+          requireDispatcher: true,
+          allowedPrivateOrigins,
+        },
+      ),
       fetchSignal,
     );
   } catch (error) {
     return {
       kind: "failed",
       code:
-        error instanceof RequestDeadlineError
+        error instanceof RequestDeadlineError || fetchSignal.aborted
           ? "request-time-limit"
           : "fetch-failed",
     };

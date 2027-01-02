@@ -1,3 +1,4 @@
+import { isBlockedExtensionUrlWithDns } from "../extensions/url-safety.js";
 import {
   assertCredentialStoreReadable,
   prefetchSecrets,
@@ -13,6 +14,7 @@ import {
   readS3ErrorText,
   rfc3986,
   signedS3Request,
+  usesDeploymentS3Keys,
 } from "./s3-client.js";
 import type { FileUploadProvider } from "./types.js";
 
@@ -256,16 +258,35 @@ export const s3FileUploadProvider: FileUploadProvider = {
       const url = new URL(value);
       const publicUrl = new URL(config.publicBaseUrl);
       const basePath = publicUrl.pathname.replace(/\/+$/, "");
-      return (
+      const owned =
         url.origin === publicUrl.origin &&
         (basePath === "" ||
           url.pathname === basePath ||
-          url.pathname.startsWith(`${basePath}/`))
-      );
+          url.pathname.startsWith(`${basePath}/`));
+      if (!owned) return false;
+      // A workspace saves its own public base URL; it must not make the
+      // hydration fetch reach a private or internal address. The deployment's
+      // own storage may sit on a private network.
+      if (
+        !usesDeploymentS3Keys(config) &&
+        (await isBlockedExtensionUrlWithDns(value))
+      ) {
+        return false;
+      }
+      return true;
     } catch {
       // coercion-ok: malformed URLs are an explicit not-owned result.
       return false;
     }
+  },
+  trustedPrivateOriginsForOwnedUrl: async (value, signal) => {
+    const config = await readRequestConfig(signal);
+    if (!config || signal?.aborted || !usesDeploymentS3Keys(config)) {
+      return [];
+    }
+    if (!URL.canParse(value)) return [];
+    const publicUrl = new URL(config.publicBaseUrl);
+    return new URL(value).origin === publicUrl.origin ? [publicUrl.origin] : [];
   },
   upload: async ({ data, filename, mimeType }) => {
     const config = await readRequestConfig();

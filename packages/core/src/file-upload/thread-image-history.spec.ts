@@ -20,6 +20,12 @@ vi.mock("./registry.js", () => ({
   findFileUploadProviderOwningUrl: findProviderMock,
 }));
 
+vi.mock("../extensions/url-safety.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../extensions/url-safety.js")>()),
+  ssrfSafeFetch: (input: RequestInfo | URL, init?: RequestInit) =>
+    globalThis.fetch(input, init),
+}));
+
 function storedImage(name: string, url: string) {
   return {
     role: "user",

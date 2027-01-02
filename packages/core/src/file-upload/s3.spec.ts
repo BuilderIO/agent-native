@@ -490,6 +490,51 @@ describe("s3FileUploadProvider endpoint safety", () => {
       }),
     );
   });
+
+  it("refuses a saved storage public URL that resolves to a private address", async () => {
+    isBlockedUrlMock.mockResolvedValue(true);
+    useSecrets({
+      ...bucket,
+      S3_ENDPOINT: "https://s3.example.com",
+      S3_PUBLIC_BASE_URL: "https://internal.example.com",
+    });
+
+    await expect(
+      s3FileUploadProvider.isOwnedUrl?.(
+        "https://internal.example.com/uploads/secret.txt",
+      ),
+    ).resolves.toBe(false);
+  });
+
+  it("keeps claiming the deployment's own private public URL", async () => {
+    isBlockedUrlMock.mockResolvedValue(true);
+    Object.assign(process.env, {
+      ...bucket,
+      S3_ENDPOINT: "https://s3.example.com",
+      S3_PUBLIC_BASE_URL: "https://minio.internal:9000",
+    });
+
+    const url = "https://minio.internal:9000/uploads/known.txt";
+    await expect(s3FileUploadProvider.isOwnedUrl?.(url)).resolves.toBe(true);
+    await expect(
+      s3FileUploadProvider.trustedPrivateOriginsForOwnedUrl?.(url),
+    ).resolves.toEqual(["https://minio.internal:9000"]);
+  });
+
+  it("does not trust a private public URL saved in workspace settings", async () => {
+    isBlockedUrlMock.mockResolvedValue(true);
+    useSecrets({
+      ...bucket,
+      S3_ENDPOINT: "https://s3.example.com",
+      S3_PUBLIC_BASE_URL: "https://internal.example.com",
+    });
+
+    await expect(
+      s3FileUploadProvider.trustedPrivateOriginsForOwnedUrl?.(
+        "https://internal.example.com/uploads/secret.txt",
+      ),
+    ).resolves.toEqual([]);
+  });
 });
 
 describe("ensureS3FileUploadProvider", () => {
