@@ -1,3 +1,4 @@
+import { getAppConfig } from "../app-config/index.js";
 import {
   checkWorkspaceAppAccess,
   type WorkspaceAppAccessCheck,
@@ -18,7 +19,12 @@ function isWorkspaceAccessRecoveryPath(path: string, method: string): boolean {
     (method === "GET" &&
       path === "/_agent-native/actions/list-workspace-app-access") ||
     (method === "POST" &&
-      path === "/_agent-native/actions/set-workspace-app-access")
+      path === "/_agent-native/actions/set-workspace-app-access") ||
+    // Restricted accounts create their first organization here, before any
+    // organization can grant them the app. The route decides who may create.
+    (method === "POST" &&
+      path === "/_agent-native/org" &&
+      getAppConfig().access.orgCreation === "restricted")
   );
 }
 

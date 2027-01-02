@@ -18,13 +18,13 @@ export const accessConfig = z.object({
     env: "AUTH_SIGNUP",
     doc: "Whether new accounts can sign up openly, need an organization invitation, an allowed email domain, or bootstrap-admin status (invited), or need a signup policy the app registers to admit them (app).",
   }),
-  orgCreation: z.enum(["open", "closed"]).default("open").meta({
+  orgCreation: z.enum(["open", "closed", "restricted"]).default("open").meta({
     env: "ORG_CREATION",
-    doc: "Whether authenticated users can create organizations. Closed deployments allow only configured bootstrap admins to create the canonical org.",
+    doc: "Whether authenticated users can create organizations. Closed deployments allow only configured bootstrap admins to create the canonical org. Restricted deployments let the verified accounts allowed by the organization creation policy the app registers create any number of organizations, or verified bootstrap admins when no policy is registered.",
   }),
   autoCreateDefaultOrg: z.boolean().default(true).meta({
     env: "AUTO_CREATE_DEFAULT_ORG",
-    doc: "Whether a user without memberships gets a personal default org. Ignored when organization creation is closed.",
+    doc: "Whether a user without memberships gets a personal default org. Ignored unless organization creation is open.",
   }),
   memberInvitations: z
     .enum(["admins", "members", "org-setting"])

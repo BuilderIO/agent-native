@@ -363,3 +363,23 @@ describe("loopback dev org initialization before the app-access guard", () => {
     expect(getOrgContext).not.toHaveBeenCalled();
   });
 });
+
+describe("restricted organization creation in a workspace app", () => {
+  it("lets an account without an organization reach the create route", async () => {
+    await withDevApp({ orgCreation: "restricted" });
+    const guard = await mountGuard({
+      session: { email: "owner@example.com", emailVerified: true },
+      checkAppAccess: vi.fn(async () => false),
+      getOrgContext: vi.fn(async () => ({})),
+    });
+    await expect(
+      guard(createMockEvent({ method: "POST", path: "/_agent-native/org" })),
+    ).resolves.toBeUndefined();
+
+    const action = createMockEvent({ path: "/_agent-native/actions/list" });
+    await expect(guard(action)).resolves.toEqual({
+      error: "You do not have access to this workspace app.",
+    });
+    expect(action.res.status).toBe(403);
+  });
+});

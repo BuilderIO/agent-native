@@ -52,7 +52,9 @@ export function RequireActiveOrg({
       pendingInvitations={org?.pendingInvitations ?? []}
       domainMatches={org?.domainMatches ?? []}
       email={org?.email ?? ""}
-      allowCreateOrg={org?.access?.orgCreation !== "closed"}
+      allowCreateOrg={
+        org?.access?.canCreateOrg ?? org?.access?.orgCreation !== "closed"
+      }
       title={title ?? t("org.createTitle")}
       description={description ?? t("org.createDescription")}
       className={className}

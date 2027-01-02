@@ -37,6 +37,7 @@ import { setActiveOrgId } from "./active-org.js";
 import { autoJoinDomainMatchingOrgs } from "./auto-join-domain.js";
 import { isFreeEmailProvider } from "./free-email-providers.js";
 import { isMissingOrganizationTableError } from "./membership.js";
+import { assertRestrictedOrgCreationAllowed } from "./org-creation.js";
 import {
   ACTIVE_ORG_SETTING_KEY,
   cachedActiveOrgSetting,
@@ -635,8 +636,7 @@ async function resolveOrgContextUncached(event: H3Event): Promise<OrgContext> {
       }
     }
     if (
-      getAppConfig().access.orgCreation === "closed" &&
-      !autoCreateDefaultOrgEnabled() &&
+      getAppConfig().access.orgCreation !== "open" &&
       !hasOrgScopeResolutionUnavailable(event)
     )
       markForbiddenOrgScope(event);
@@ -919,7 +919,11 @@ export async function createOrganization(
     id?: string;
     identityAuthority?: string;
     identityId?: string;
-    /** The creating caller's request; see `setActiveOrgId`. */
+    /**
+     * The creating caller's request; see `setActiveOrgId`. Under restricted
+     * creation its session also says whether the email is confirmed, which
+     * apps with their own sign-in have no account row to tell.
+     */
     event?: H3Event;
     activate?: boolean;
   } = {},
@@ -937,6 +941,10 @@ export async function createOrganization(
     throw new Error(
       "Organization identity authority and identity id must be provided together.",
     );
+  }
+  // A federated organization mirrors one its identity authority already created.
+  if (!options.identityAuthority) {
+    await assertRestrictedOrgCreationAllowed(email, options.event);
   }
   const createdAt = Date.now();
   const { randomBytes } = await import("node:crypto");
@@ -1035,6 +1043,9 @@ export async function bootstrapAdminOrganization(
 ): Promise<boolean> {
   const email = rawEmail.trim().toLowerCase();
   if (!email || !isBootstrapAdmin(email)) return false;
+  // Restricted deployments hold many organizations; joining "the" one would
+  // make the operator an owner of whichever client organization exists.
+  if (getAppConfig().access.orgCreation === "restricted") return false;
 
   const exec = getDbExec();
   const orgs = await withDatabaseErrorProvenance(async () =>

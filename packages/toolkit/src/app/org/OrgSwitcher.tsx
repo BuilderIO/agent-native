@@ -676,7 +676,8 @@ export function OrgSwitcher({
       ? org.workspaceUrl
       : null;
   const canCreateOrg =
-    !hideCreateOrganization && org.access?.orgCreation !== "closed";
+    !hideCreateOrganization &&
+    (org.access?.canCreateOrg ?? org.access?.orgCreation !== "closed");
   const links = utilityLinks ?? [];
   const menuError = (switchOrg.error ||
     acceptInvitation.error ||
