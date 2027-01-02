@@ -42,6 +42,7 @@ import {
 import {
   collabStateDigest,
   ensureTable,
+  CollabStateMalformedError,
   loadYDocRecord,
   loadYDocRecordWithClient,
   lockYDocRowWithClient,
@@ -1114,13 +1115,21 @@ function holdsAnyWrite(doc: Y.Doc): boolean {
 /**
  * Writes `seedUpdate` into a document whose default fragment is empty, once.
  * With `onlyIfUnwritten`, it also refuses a document holding any write, even
- * one cleared since or one still waiting on an earlier write.
+ * one cleared since or one still waiting on an earlier write. A document that
+ * took in a body once and was emptied since is filled again only when
+ * `refillEmptied`, asked under the write lock, says so.
  */
 export async function seedXmlFragmentIfEmpty(
   docId: string,
   seedUpdate: Uint8Array,
   requestSource?: string,
-  options: { onlyIfUnwritten?: boolean } = {},
+  options: {
+    onlyIfUnwritten?: boolean;
+    refillEmptied?: () => Promise<boolean>;
+    resolveSeedMarker?: (
+      seededDoc: Y.Doc,
+    ) => Promise<{ revision: string; body: string } | null>;
+  } = {},
 ): Promise<{ seeded: boolean; state: Uint8Array }> {
   // Once a live copy exists, decode only after the lock's refusal check, so
   // a covered document never integrates a seed on this thread.
@@ -1137,10 +1146,13 @@ export async function seedXmlFragmentIfEmpty(
         try {
           if (stored?.state.length) Y.applyUpdate(committed, stored.state);
           const fragment = committed.getXmlFragment("default");
+          // A marker says what the doc held once, not what it shows now: an
+          // editor can have emptied it and died before its save.
           if (
-            adoptedRevisionOf(committed) !== null ||
             (options.onlyIfUnwritten === true && holdsAnyWrite(committed)) ||
-            !isEmptyXmlSeedTarget(fragment)
+            !isEmptyXmlSeedTarget(fragment) ||
+            (adoptedRevisionOf(committed) !== null &&
+              !(await options.refillEmptied?.()))
           ) {
             return { seeded: false, state: Y.encodeStateAsUpdate(committed) };
           }
@@ -1152,6 +1164,29 @@ export async function seedXmlFragmentIfEmpty(
             throw new Error(
               "Initial XmlFragment seed did not populate the default fragment",
             );
+          }
+          let marked = false;
+          if (options.resolveSeedMarker) {
+            const markerInfo = await options.resolveSeedMarker(committed);
+            if (markerInfo) {
+              committed.transact(() => {
+                const marker = committed.getMap(SNAPSHOT_ADOPTION_MAP);
+                markHeld(marker, markerInfo);
+                marker.delete(SNAPSHOT_ADOPTION_REFUSED_KEY);
+                marker.delete(SNAPSHOT_ADOPTION_REFUSED_REVISIONS_KEY);
+              });
+              marked = true;
+            }
+          }
+          if (!marked && adoptedRevisionOf(committed) !== null) {
+            committed.transact(() => {
+              const marker = committed.getMap(SNAPSHOT_ADOPTION_MAP);
+              marker.delete("revision");
+              marker.delete("body");
+              marker.delete(SNAPSHOT_HELD_REVISION_KEY);
+              marker.delete(SNAPSHOT_HELD_BODY_KEY);
+              marker.delete(SNAPSHOT_HELD_SINCE_KEY);
+            });
           }
           const state = Y.encodeStateAsUpdate(committed);
           const committedUpdate = Y.encodeStateAsUpdate(
@@ -1188,29 +1223,342 @@ export async function seedXmlFragmentIfEmpty(
   );
 }
 
-interface SnapshotAdoptionOptions {
-  isCurrent?: () => Promise<boolean> | boolean;
-  body?: string;
-  requestSource?: string;
-  /** Runs before replacing an existing doc, outside a database transaction.
-   * A competing writer can force a retry, so side effects must be idempotent. */
-  beforeCommit?: (currentState: Uint8Array) => Promise<void>;
-}
-
 export type SnapshotAdoptionStatus =
   | "adopted"
   | "already-adopted"
   | "rebase"
   | "stale";
 
+export type SnapshotAdoptionDecision =
+  | "allow"
+  | "already-adopted"
+  | "stale"
+  | "refuse-and-mark"
+  /** Commits `update`, built on `committed`, in place of the proposal. */
+  | { decision: "allow"; update: Uint8Array }
+  | {
+      decision: "refuse-and-mark";
+      stampBase?: { revision: string; body: string } | null;
+    };
+
+export interface SnapshotAdoptionBeforeCommitContext {
+  committed: Y.Doc;
+  proposal: Y.Doc;
+  /** Only with `mergeBehind`: the proposal lacks something `committed` holds. */
+  proposalBehind: boolean;
+  adoptedRevision: string | null;
+  adoptedBody: string | null;
+  isEmptyLiveDoc: boolean;
+  hasPriorWrites: boolean;
+}
+
+const SNAPSHOT_ADOPTION_REFUSED_KEY = "refusedRevision";
+const SNAPSHOT_ADOPTION_REFUSED_REVISIONS_KEY = "refusedRevisions";
+const SNAPSHOT_ADOPTION_EVER_REFUSED_KEY = "everRefusedRevisions";
+const SNAPSHOT_ADOPTION_AT_MS_KEY = "adoptedViaSnapshotAtMs";
+// A body the doc was found to hold without taking it in, kept beside the one it
+// took in last. A page loaded before these keys existed only knows that one.
+const SNAPSHOT_HELD_REVISION_KEY = "heldRevision";
+const SNAPSHOT_HELD_BODY_KEY = "heldBody";
+const SNAPSHOT_HELD_SINCE_KEY = "heldSince";
+const MAX_REFUSED_REVISIONS = 16;
+
+function safeCollabErrorName(error: unknown): string {
+  if (!(error instanceof Error)) return typeof error;
+  return /^[A-Za-z][A-Za-z0-9_]{0,39}$/.test(error.name) ? error.name : "Error";
+}
+
+function refusedRevisionsOf(doc: Y.Doc): string[] {
+  const marker = doc.getMap(SNAPSHOT_ADOPTION_MAP);
+  const out: string[] = [];
+  const rawList = marker.get(SNAPSHOT_ADOPTION_REFUSED_REVISIONS_KEY);
+  if (typeof rawList === "string") {
+    try {
+      const parsed: unknown = JSON.parse(rawList);
+      if (Array.isArray(parsed)) {
+        for (const entry of parsed) {
+          if (typeof entry === "string" && entry && !out.includes(entry)) {
+            out.push(entry);
+          }
+        }
+      }
+    } catch (error) {
+      // coercion-ok: malformed refusedRevisions metadata falls back to legacy key / empty list
+      console.warn(
+        "collab: ignoring malformed refusedRevisions metadata",
+        safeCollabErrorName(error),
+      );
+    }
+  }
+  const legacy = marker.get(SNAPSHOT_ADOPTION_REFUSED_KEY);
+  if (typeof legacy === "string" && legacy && !out.includes(legacy)) {
+    out.push(legacy);
+  }
+  return out.slice(-MAX_REFUSED_REVISIONS);
+}
+
+function writeRefusedRevisions(marker: Y.Map<unknown>, revisions: string[]) {
+  const unique: string[] = [];
+  for (const rev of revisions) {
+    if (rev && !unique.includes(rev)) unique.push(rev);
+  }
+  const trimmed = unique.slice(-MAX_REFUSED_REVISIONS);
+  marker.delete(SNAPSHOT_ADOPTION_REFUSED_KEY);
+  if (trimmed.length === 0) {
+    marker.delete(SNAPSHOT_ADOPTION_REFUSED_REVISIONS_KEY);
+  } else {
+    marker.set(
+      SNAPSHOT_ADOPTION_REFUSED_REVISIONS_KEY,
+      JSON.stringify(trimmed),
+    );
+  }
+}
+
+function everRefusedRevisionsOf(doc: Y.Doc): string[] {
+  const marker = doc.getMap(SNAPSHOT_ADOPTION_MAP);
+  const out: string[] = [];
+  const rawList = marker.get(SNAPSHOT_ADOPTION_EVER_REFUSED_KEY);
+  if (typeof rawList === "string") {
+    try {
+      const parsed: unknown = JSON.parse(rawList);
+      if (Array.isArray(parsed)) {
+        for (const entry of parsed) {
+          if (typeof entry === "string" && entry && !out.includes(entry)) {
+            out.push(entry);
+          }
+        }
+      }
+    } catch (error) {
+      // coercion-ok: malformed everRefusedRevisions metadata falls back to active refused list
+      console.warn(
+        "collab: ignoring malformed everRefusedRevisions metadata",
+        safeCollabErrorName(error),
+      );
+    }
+  }
+  for (const active of refusedRevisionsOf(doc)) {
+    if (!out.includes(active)) out.push(active);
+  }
+  return out.slice(-MAX_REFUSED_REVISIONS);
+}
+
+function writeEverRefusedRevisions(
+  marker: Y.Map<unknown>,
+  revisions: string[],
+) {
+  const unique: string[] = [];
+  for (const rev of revisions) {
+    if (rev && !unique.includes(rev)) unique.push(rev);
+  }
+  const trimmed = unique.slice(-MAX_REFUSED_REVISIONS);
+  if (trimmed.length === 0) {
+    marker.delete(SNAPSHOT_ADOPTION_EVER_REFUSED_KEY);
+  } else {
+    marker.set(SNAPSHOT_ADOPTION_EVER_REFUSED_KEY, JSON.stringify(trimmed));
+  }
+}
+
+export async function readSnapshotAdoptionState(
+  docId: string,
+  options?: { skipEnsureTable?: boolean },
+): Promise<{
+  adoptedRevision: string | null;
+  adoptedBody: string | null;
+  adoptedViaSnapshotAtMs: number | null;
+  refusedRevision: string | null;
+  refusedRevisions: string[];
+  everRefusedRevisions: string[];
+  state: Uint8Array;
+} | null> {
+  const stored = await loadYDocRecord(docId, options);
+  if (!stored?.state.length) return null;
+  const doc = new Y.Doc();
+  try {
+    try {
+      Y.applyUpdate(doc, stored.state);
+    } catch (error) {
+      throw new CollabStateMalformedError(
+        docId,
+        "yjs",
+        "Failed to decode stored collab state while reading adoption metadata",
+        { cause: error },
+      );
+    }
+    const refusedRevisions = refusedRevisionsOf(doc);
+    const everRefusedRevisions = everRefusedRevisionsOf(doc);
+    const latestRefused = refusedRevisions[refusedRevisions.length - 1] ?? null;
+    return {
+      adoptedRevision: adoptedRevisionOf(doc),
+      adoptedBody: adoptedBodyOf(doc),
+      adoptedViaSnapshotAtMs: adoptedViaSnapshotAtMsOf(doc),
+      refusedRevision: latestRefused,
+      refusedRevisions,
+      everRefusedRevisions,
+      state: stored.state,
+    };
+  } finally {
+    doc.destroy();
+  }
+}
+
+export async function markSnapshotAdoptedIfHeld(
+  docId: string,
+  revision: string,
+  body: string,
+  options: {
+    isCurrent?: () => Promise<boolean> | boolean;
+    requireNoExistingMarker?: boolean;
+    holdsBody: (
+      committed: Y.Doc,
+      existingMarker: { revision: string | null; body: string | null },
+    ) => boolean;
+    isNewerRevision?: (candidate: string, existing: string) => boolean;
+    requestSource?: string;
+  },
+): Promise<{ marked: boolean; adoptedRevision: string | null }> {
+  if (!revision) return { marked: false, adoptedRevision: null };
+  return withDocWriteLock(
+    docId,
+    async () => {
+      for (let attempt = 0; attempt < 5; attempt += 1) {
+        const stored = await loadYDocRecord(docId);
+        if (!stored?.state.length) {
+          return { marked: false, adoptedRevision: null };
+        }
+        const committed = new Y.Doc();
+        try {
+          Y.applyUpdate(committed, stored.state);
+          const fragment = committed.getXmlFragment("default");
+          if (isEmptyXmlSeedTarget(fragment)) {
+            return {
+              marked: false,
+              adoptedRevision: adoptedRevisionOf(committed),
+            };
+          }
+          const existingRevision = adoptedRevisionOf(committed);
+          const existingBody = adoptedBodyOf(committed);
+          if (options.requireNoExistingMarker && existingRevision !== null) {
+            return { marked: false, adoptedRevision: existingRevision };
+          }
+          if (existingRevision === revision) {
+            return { marked: false, adoptedRevision: existingRevision };
+          }
+          if (
+            existingRevision !== null &&
+            options.isNewerRevision &&
+            !options.isNewerRevision(revision, existingRevision)
+          ) {
+            return { marked: false, adoptedRevision: existingRevision };
+          }
+          if (
+            !options.holdsBody(committed, {
+              revision: existingRevision,
+              body: existingBody,
+            })
+          ) {
+            return { marked: false, adoptedRevision: existingRevision };
+          }
+          if (options.isCurrent && !(await options.isCurrent())) {
+            return { marked: false, adoptedRevision: existingRevision };
+          }
+          const beforeVector = Y.encodeStateVector(committed);
+          const nextEverRefused = everRefusedRevisionsOf(committed);
+          const remainingRefused = refusedRevisionsOf(committed).filter(
+            (entry) => entry !== revision,
+          );
+          committed.transact(() => {
+            const marker = committed.getMap(SNAPSHOT_ADOPTION_MAP);
+            markHeld(marker, { revision, body });
+            writeRefusedRevisions(marker, remainingRefused);
+            if (nextEverRefused.length > 0) {
+              writeEverRefusedRevisions(marker, nextEverRefused);
+            }
+          });
+          const state = Y.encodeStateAsUpdate(committed);
+          const committedUpdate = Y.encodeStateAsUpdate(
+            committed,
+            beforeVector,
+          );
+          const textSnapshot =
+            committed.getText(DEFAULT_FIELD).toString() ||
+            extractTextFromYXml(fragment);
+          const saved = await trySaveYDocState(
+            docId,
+            state,
+            textSnapshot,
+            stored.version,
+            { preserveUpdatedAt: true },
+          );
+          if (!saved) continue;
+          releaseDoc(docId);
+          emitCollabUpdate(
+            docId,
+            uint8ArrayToBase64(committedUpdate),
+            options.requestSource,
+          );
+          return { marked: true, adoptedRevision: revision };
+        } finally {
+          committed.destroy();
+        }
+      }
+      return { marked: false, adoptedRevision: null };
+    },
+    "markSnapshotAdoptedIfHeld",
+  );
+}
+
+type SnapshotMarker = { revision: string | null; body: string | null };
+
+function markHeld(
+  marker: Y.Map<unknown>,
+  held: { revision: string; body: string },
+) {
+  marker.set(SNAPSHOT_HELD_REVISION_KEY, held.revision);
+  marker.set(SNAPSHOT_HELD_BODY_KEY, held.body);
+  marker.set(SNAPSHOT_HELD_SINCE_KEY, marker.get("revision") ?? "");
+}
+
+function takenInMarkerOf(doc: Y.Doc): SnapshotMarker {
+  const marker = doc.getMap(SNAPSHOT_ADOPTION_MAP);
+  const revision = marker.get("revision");
+  const body = marker.get("body");
+  return {
+    revision: typeof revision === "string" ? revision : null,
+    body: typeof body === "string" ? body : null,
+  };
+}
+
+function heldMarkerOf(doc: Y.Doc): SnapshotMarker | null {
+  const marker = doc.getMap(SNAPSHOT_ADOPTION_MAP);
+  const revision = marker.get(SNAPSHOT_HELD_REVISION_KEY);
+  const body = marker.get(SNAPSHOT_HELD_BODY_KEY);
+  // The doc can have taken a newer body in since.
+  const since = marker.get(SNAPSHOT_HELD_SINCE_KEY);
+  return typeof revision === "string" &&
+    typeof body === "string" &&
+    since === (marker.get("revision") ?? "")
+    ? { revision, body }
+    : null;
+}
+
+function adoptedMarkerOf(doc: Y.Doc): SnapshotMarker {
+  return heldMarkerOf(doc) ?? takenInMarkerOf(doc);
+}
+
 function adoptedRevisionOf(doc: Y.Doc): string | null {
-  const revision = doc.getMap(SNAPSHOT_ADOPTION_MAP).get("revision");
-  return typeof revision === "string" ? revision : null;
+  return adoptedMarkerOf(doc).revision;
 }
 
 function adoptedBodyOf(doc: Y.Doc): string | null {
-  const body = doc.getMap(SNAPSHOT_ADOPTION_MAP).get("body");
-  return typeof body === "string" ? body : null;
+  return adoptedMarkerOf(doc).body;
+}
+
+function adoptedViaSnapshotAtMsOf(doc: Y.Doc): number | null {
+  if (heldMarkerOf(doc)) return null;
+  const value = doc
+    .getMap(SNAPSHOT_ADOPTION_MAP)
+    .get(SNAPSHOT_ADOPTION_AT_MS_KEY);
+  return typeof value === "number" && Number.isFinite(value) ? value : null;
 }
 
 /** Whether `whole` already holds every insert and deletion in `part`. */
@@ -1244,7 +1592,34 @@ export async function adoptSnapshotOnce(
   docId: string,
   adoptionUpdate: Uint8Array,
   revision: string,
-  options: SnapshotAdoptionOptions = {},
+  options: {
+    isCurrent?: () => Promise<boolean> | boolean;
+    /**
+     * Throws when the caller may no longer have the doc. Asked once the doc is
+     * read under the write lock, before anything is answered or taken in.
+     */
+    authorize?: () => Promise<void>;
+    body?: string;
+    requestSource?: string;
+    /** Goes by the body the doc took in last, not by one it was found to hold. */
+    ignoreHeldMark?: boolean;
+    /**
+     * Asks `beforeCommit` also about a proposal the doc has moved past. Only an
+     * `update` built on `committed` can go in then; anything else but "stale"
+     * and "already-adopted" answers "rebase".
+     */
+    mergeBehind?: boolean;
+    /**
+     * Asks `beforeCommit` also about a revision the doc was seeded with or found
+     * to hold, when the proposal was built on that doc: its text can have gone
+     * since, deleted by an editor that never saved that. One the doc took in is
+     * answered as before.
+     */
+    recheckHeld?: boolean;
+    beforeCommit?: (
+      context: SnapshotAdoptionBeforeCommitContext,
+    ) => Promise<SnapshotAdoptionDecision>;
+  } = {},
 ): Promise<{
   status: SnapshotAdoptionStatus;
   state: Uint8Array;
@@ -1277,14 +1652,42 @@ async function adoptProposal(
   proposal: Y.Doc,
   adoptionUpdate: Uint8Array,
   revision: string,
-  options: SnapshotAdoptionOptions,
+  options: {
+    isCurrent?: () => Promise<boolean> | boolean;
+    /**
+     * Throws when the caller may no longer have the doc. Asked once the doc is
+     * read under the write lock, before anything is answered or taken in.
+     */
+    authorize?: () => Promise<void>;
+    body?: string;
+    requestSource?: string;
+    /** Goes by the body the doc took in last, not by one it was found to hold. */
+    ignoreHeldMark?: boolean;
+    /**
+     * Asks `beforeCommit` also about a proposal the doc has moved past. Only an
+     * `update` built on `committed` can go in then; anything else but "stale"
+     * and "already-adopted" answers "rebase".
+     */
+    mergeBehind?: boolean;
+    /**
+     * Asks `beforeCommit` also about a revision the doc was seeded with or found
+     * to hold, when the proposal was built on that doc: its text can have gone
+     * since, deleted by an editor that never saved that. One the doc took in is
+     * answered as before.
+     */
+    recheckHeld?: boolean;
+    beforeCommit?: (
+      context: SnapshotAdoptionBeforeCommitContext,
+    ) => Promise<SnapshotAdoptionDecision>;
+  },
 ): Promise<{
   status: SnapshotAdoptionStatus;
   state: Uint8Array;
   adoptedRevision: string | null;
   adoptedBody: string | null;
 }> {
-  const baseRevision = adoptedRevisionOf(proposal);
+  const markerOf = options.ignoreHeldMark ? takenInMarkerOf : adoptedMarkerOf;
+  const baseRevision = markerOf(proposal).revision;
   return withDocWriteLock(
     docId,
     async () => {
@@ -1293,36 +1696,146 @@ async function adoptProposal(
         const committed = new Y.Doc();
         try {
           if (stored?.state.length) Y.applyUpdate(committed, stored.state);
-          const adoptedRevision = adoptedRevisionOf(committed);
+          await options.authorize?.();
+          const { revision: adoptedRevision, body: adoptedBody } =
+            markerOf(committed);
           const answer = (status: SnapshotAdoptionStatus) => ({
             status,
             state: Y.encodeStateAsUpdate(committed),
             adoptedRevision,
-            adoptedBody: adoptedBodyOf(committed),
+            adoptedBody,
           });
-          if (adoptedRevision === revision) return answer("already-adopted");
+          const again = adoptedRevision === revision;
           if (
-            adoptedRevision !== baseRevision ||
-            !holdsAll(proposal, committed)
+            again &&
+            !(
+              options.recheckHeld &&
+              options.beforeCommit &&
+              heldMarkerOf(committed) &&
+              baseRevision === revision
+            )
+          )
+            return answer("already-adopted");
+          const proposalBehind =
+            adoptedRevision !== baseRevision || !holdsAll(proposal, committed);
+          if (
+            proposalBehind &&
+            !(options.mergeBehind && options.beforeCommit)
           ) {
             return answer("rebase");
           }
           // The saved body can move on once this check passes; the newer
           // revision is then proposed against this one, which is in the doc.
           if (options.isCurrent && !(await options.isCurrent())) {
-            return answer("stale");
+            return answer(again ? "already-adopted" : "stale");
           }
-          if (stored && options.beforeCommit) {
-            await options.beforeCommit(stored.state);
+
+          let update = adoptionUpdate;
+          if (options.beforeCommit) {
+            const rawDecision = await options.beforeCommit({
+              committed,
+              proposal,
+              proposalBehind,
+              adoptedRevision,
+              adoptedBody,
+              isEmptyLiveDoc: isEmptyXmlSeedTarget(
+                committed.getXmlFragment("default"),
+              ),
+              hasPriorWrites:
+                stored !== null &&
+                (adoptedRevision !== null || holdsAnyWrite(committed)),
+            });
+            const decision =
+              typeof rawDecision === "string"
+                ? rawDecision
+                : rawDecision.decision;
+            if (typeof rawDecision !== "string" && "update" in rawDecision)
+              update = rawDecision.update;
+            const stampBase =
+              typeof rawDecision !== "string" && "stampBase" in rawDecision
+                ? (rawDecision.stampBase ?? null)
+                : null;
+            if (decision === "already-adopted") {
+              return answer("already-adopted");
+            }
+            if (decision === "stale") {
+              return answer("stale");
+            }
+            if (
+              proposalBehind &&
+              (typeof rawDecision === "string" || !("update" in rawDecision))
+            ) {
+              return answer("rebase");
+            }
+            if (decision === "refuse-and-mark") {
+              const existingRefused = refusedRevisionsOf(committed);
+              const existingEverRefused = everRefusedRevisionsOf(committed);
+              const needsRefusedMark = !existingRefused.includes(revision);
+              const needsEverMark = !existingEverRefused.includes(revision);
+              const needsBaseStamp =
+                adoptedRevision === null && stampBase !== null;
+              if (needsRefusedMark || needsEverMark || needsBaseStamp) {
+                const refusedBefore = Y.encodeStateVector(committed);
+                const nextRefused = needsRefusedMark
+                  ? [...existingRefused, revision]
+                  : existingRefused;
+                const nextEverRefused = needsEverMark
+                  ? [...existingEverRefused, revision]
+                  : existingEverRefused;
+                committed.transact(() => {
+                  const marker = committed.getMap(SNAPSHOT_ADOPTION_MAP);
+                  writeRefusedRevisions(marker, nextRefused);
+                  writeEverRefusedRevisions(marker, nextEverRefused);
+                  if (adoptedRevision === null && stampBase !== null) {
+                    markHeld(marker, stampBase);
+                  }
+                });
+                const refusedState = Y.encodeStateAsUpdate(committed);
+                const refusedUpdate = Y.encodeStateAsUpdate(
+                  committed,
+                  refusedBefore,
+                );
+                const refusedText =
+                  committed.getText(DEFAULT_FIELD).toString() ||
+                  extractTextFromYXml(committed.getXmlFragment("default"));
+                const savedRefusal = await trySaveYDocState(
+                  docId,
+                  refusedState,
+                  refusedText,
+                  stored?.version ?? null,
+                  { preserveUpdatedAt: true },
+                );
+                if (!savedRefusal) continue;
+                releaseDoc(docId);
+                emitCollabUpdate(
+                  docId,
+                  uint8ArrayToBase64(refusedUpdate),
+                  options.requestSource,
+                );
+              }
+              return answer("stale");
+            }
           }
 
           const beforeVector = Y.encodeStateVector(committed);
+          const nextEverRefused = everRefusedRevisionsOf(committed);
+          const remainingRefused = refusedRevisionsOf(committed).filter(
+            (entry) => entry !== revision,
+          );
           committed.transact(() => {
-            Y.applyUpdate(committed, adoptionUpdate);
+            Y.applyUpdate(committed, update);
             const marker = committed.getMap(SNAPSHOT_ADOPTION_MAP);
             marker.set("revision", revision);
             if (options.body === undefined) marker.delete("body");
             else marker.set("body", options.body);
+            marker.set(SNAPSHOT_ADOPTION_AT_MS_KEY, Date.now());
+            marker.delete(SNAPSHOT_HELD_REVISION_KEY);
+            marker.delete(SNAPSHOT_HELD_BODY_KEY);
+            marker.delete(SNAPSHOT_HELD_SINCE_KEY);
+            writeRefusedRevisions(marker, remainingRefused);
+            if (nextEverRefused.length > 0) {
+              writeEverRefusedRevisions(marker, nextEverRefused);
+            }
           });
           if (committed.store.pendingStructs || committed.store.pendingDs) {
             throw new Error(

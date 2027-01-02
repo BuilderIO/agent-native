@@ -71,6 +71,13 @@ const CATCH_UP_RETRY_MS = 2000;
 const ADOPTION_RETRY_MS = 1000;
 const ADOPTION_RETRY_MAX_MS = 30_000;
 const ADOPTION_WARN_AFTER_FAILURES = 3;
+// A refused snapshot is asked for again once soon, spread out over the open
+// editors, and once after the server's 10 s wait for a page still being typed
+// in. A newer snapshot starts over.
+const STALE_RECHECK_MIN_MS = 1_000;
+const STALE_RECHECK_SPREAD_MS = 2_000;
+const STALE_RECHECK_LAST_MS = 11_000;
+const SAVED_BODY_OFFERS = 3;
 // Each rebase follows a change another editor made first. Past a few in a
 // row, the doc is busy, so rebuilds back off like failures.
 const ADOPTION_REBASES_BEFORE_BACKOFF = 3;
@@ -78,13 +85,19 @@ const ADOPTION_REBASES_BEFORE_BACKOFF = 3;
 // took in, and its body; SNAPSHOT_ADOPTION_MAP in @agent-native/core/collab.
 export const SNAPSHOT_ADOPTION_MAP = "agentNativeSnapshotAdoption";
 
-function adoptedMarkerOf(doc: YDoc): {
+/** The newest saved body the live doc is known to have held. */
+export function adoptedMarkerOf(doc: YDoc): {
   revision: string | null;
   body: string | null;
 } {
   const marker = doc.getMap(SNAPSHOT_ADOPTION_MAP);
-  const revision = marker.get("revision");
-  const body = marker.get("body");
+  // The server also notes a body it found in the doc, until it takes in a
+  // newer one.
+  const held =
+    typeof marker.get("heldRevision") === "string" &&
+    marker.get("heldSince") === (marker.get("revision") ?? "");
+  const revision = marker.get(held ? "heldRevision" : "revision");
+  const body = marker.get(held ? "heldBody" : "body");
   return {
     revision: typeof revision === "string" ? revision : null,
     body: typeof body === "string" ? body : null,
@@ -195,6 +208,28 @@ export interface UseCollabReconcileOptions {
     adoptedBody?: string | null;
     state: Uint8Array;
   }>;
+  /**
+   * Asks the server to put the saved body at `revision` into the live doc
+   * itself, for a snapshot this editor can only take in part of. Nothing is
+   * proposed, so the server answers `stale` unless it can place every change.
+   * Asked once typing pauses. Leave it unset and such a snapshot waits for an
+   * edit that makes room for it.
+   */
+  requestServerMerge?: (request: { revision: string }) => Promise<{
+    status: "adopted" | "already-adopted" | "rebase" | "stale";
+    adoptedRevision?: string | null;
+    adoptedBody?: string | null;
+    state: Uint8Array;
+  }>;
+  /**
+   * The last request for a snapshot `requestServerMerge` still calls `stale`
+   * after the usual rechecks. `update` holds the whole saved body in place of
+   * the live doc's text, which the server keeps elsewhere first; it answers
+   * `stale` if anyone may still save that text. Asked only while
+   * `holdsNothingUnsaved` says so of the text shown.
+   */
+  requestSavedBody?: UseCollabReconcileOptions["requestSnapshotAdoption"];
+  holdsNothingUnsaved?: ((liveMarkdown: string) => boolean) | undefined;
   /**
    * Flipping editability around the initial seed emits `update` unless this is
    * set. Set it when `update` saves the document, so that the flip is not
@@ -308,6 +343,9 @@ export function useCollabReconcile({
   onRemoteSnapshotChange,
   requestInitialSeed,
   requestSnapshotAdoption,
+  requestServerMerge,
+  requestSavedBody,
+  holdsNothingUnsaved,
   quietSeedEditability = false,
   onInitialSeedError,
   overlapPolicy = "conflict",
@@ -361,6 +399,7 @@ export function useCollabReconcile({
     onBaseAwareMerge,
     serverHoldsLiveChanges,
     onRemoteSnapshotChange,
+    holdsNothingUnsaved,
   });
   reconcileCallbacksRef.current = {
     getMarkdown,
@@ -373,6 +412,7 @@ export function useCollabReconcile({
     onBaseAwareMerge,
     serverHoldsLiveChanges,
     onRemoteSnapshotChange,
+    holdsNothingUnsaved,
   };
   const acknowledgedLocalSnapshotRef = useRef<{
     value: string;
@@ -509,7 +549,22 @@ export function useCollabReconcile({
       return;
     }
     if (contentRevision) {
-      authoritativeBaseRef.current = { value, revision: contentRevision };
+      // The doc can still hold an older body than the saved one this editor
+      // opened with. Its marker names that body; taking the saved one for the
+      // base would read what the doc lacks as deleted here.
+      const marker = requestSnapshotAdoption ? adoptedMarkerOf(ydoc) : null;
+      const order =
+        marker?.revision && marker.body !== null
+          ? compareContentRevisions?.(marker.revision, contentRevision)
+          : null;
+      authoritativeBaseRef.current =
+        marker?.revision &&
+        marker.body !== null &&
+        order !== undefined &&
+        order !== null &&
+        order < 0
+          ? { value: marker.body, revision: marker.revision }
+          : { value, revision: contentRevision };
       reportedConflictRevisionRef.current = null;
     }
     if (!value.trim()) {
@@ -683,6 +738,16 @@ export function useCollabReconcile({
   // The adoption marker this editor last read from its doc. One that changes
   // under it came from another editor, and the doc holds that saved body.
   const seenAdoptionRef = useRef<string | null | undefined>(undefined);
+  const savedBodyOffersRef = useRef<{ revision: string | null; count: number }>(
+    {
+      revision: null,
+      count: 0,
+    },
+  );
+  const staleRechecksRef = useRef<{ revision: string | null; count: number }>({
+    revision: null,
+    count: 0,
+  });
   const peerReconcileWaitRef = useRef<{
     editor: Editor;
     ydoc: YDoc | null;
@@ -1078,7 +1143,12 @@ export function useCollabReconcile({
         // A live doc that moved on since the last snapshot holds typing the
         // snapshot predates (a peer's save lags the Yjs state); adopting it
         // would delete that text for every peer. SQL catches up on the next save.
-        if (!editorUnchangedSinceApply) {
+        // With a base, the server can merge the two instead, and the lead may
+        // be a tab that closed and is still listed.
+        if (
+          !editorUnchangedSinceApply &&
+          !(requestServerMerge && authoritativeBaseRef.current)
+        ) {
           peerWait.leadDeadline = null;
           return;
         }
@@ -1235,8 +1305,10 @@ export function useCollabReconcile({
           target: ProseMirrorNode,
           settle: () => void,
           onTaken?: () => void,
+          onRefused?: (stale: boolean) => void,
+          send = adoptSnapshot,
         ) => {
-          if (!adoptSnapshot || !ydoc || !contentRevision) return;
+          if (!send || !ydoc || !contentRevision) return;
           let update: Uint8Array;
           const scratch = new YDoc();
           try {
@@ -1254,6 +1326,67 @@ export function useCollabReconcile({
           } finally {
             scratch.destroy();
           }
+          askServer(() => send({ revision: contentRevision, update }), {
+            update,
+            settle,
+            onTaken,
+            ...(onRefused ? { onRefused } : {}),
+          });
+        };
+        // The server stayed `stale`, so the text shown and the saved body stay
+        // apart until someone saves. When this editor has nothing to save, the
+        // whole saved body is offered, again later if someone was still typing.
+        const offerSavedBody =
+          (savedDoc: ProseMirrorNode, settle: () => void) =>
+          (stale: boolean) => {
+            const callbacks = reconcileCallbacksRef.current;
+            if (
+              !stale ||
+              !requestSavedBody ||
+              Date.now() - lastTypedAtRef.current < 1500 ||
+              !callbacks.holdsNothingUnsaved?.(callbacks.getMarkdown(editor))
+            )
+              return;
+            const offers = savedBodyOffersRef.current;
+            if (offers.revision !== contentRevision) {
+              offers.revision = contentRevision ?? null;
+              offers.count = 0;
+            }
+            offers.count += 1;
+            const another = offers.count < SAVED_BODY_OFFERS;
+            adoptThroughServer(
+              savedDoc,
+              settle,
+              undefined,
+              (stillStale) => {
+                if (stillStale && another)
+                  retry = setTimeout(
+                    () => apply(deferred),
+                    STALE_RECHECK_LAST_MS,
+                  );
+              },
+              requestSavedBody,
+            );
+          };
+        // `onRefused` runs once the server won't take the snapshot in after the
+        // usual rechecks; `stale` when that is its answer and not an error.
+        const askServer = (
+          request: () => ReturnType<
+            NonNullable<typeof requestSnapshotAdoption>
+          >,
+          {
+            update,
+            settle,
+            onTaken,
+            onRefused,
+          }: {
+            update?: Uint8Array;
+            settle: () => void;
+            onTaken?: (() => void) | undefined;
+            onRefused?: (stale: boolean) => void;
+          },
+        ) => {
+          if (!ydoc || !contentRevision) return;
           const proposedMarker = adoptedMarkerOf(ydoc).revision;
           const proposedBase = authoritativeBaseRef.current;
           adoptionInFlightRef.current = true;
@@ -1292,6 +1425,7 @@ export function useCollabReconcile({
             ) {
               release();
               console.warn("The server refused a saved snapshot", error);
+              onRefused?.(false);
               return;
             }
             failures += 1;
@@ -1320,118 +1454,137 @@ export function useCollabReconcile({
               release();
               return;
             }
-            void adoptSnapshot({ revision: contentRevision, update }).then(
-              (result) => {
-                if (editor.isDestroyed) {
-                  release();
-                  return;
-                }
-                const held = reconcileCallbacksRef.current.getMarkdown(editor);
-                isSettingContentRef.current = true;
-                try {
-                  applyUpdate(ydoc, result.state, SNAPSHOT_ADOPTION_ORIGIN);
-                } catch (error) {
-                  isSettingContentRef.current = false;
-                  fail(error);
-                  return;
-                }
-                isSettingContentRef.current = false;
+            void request().then((result) => {
+              if (editor.isDestroyed) {
                 release();
-                // Applied silently, so a host left on the older text would
-                // save it back. `settle` reports the change itself when it
-                // runs and finds text other than `beforeMarkdown`.
-                const applied =
-                  reconcileCallbacksRef.current.getMarkdown(editor);
-                const settleReports =
-                  !cancelled &&
-                  result.status !== "stale" &&
-                  result.status !== "rebase" &&
-                  applied !== beforeMarkdown;
-                if (applied !== held && !settleReports) {
-                  reconcileCallbacksRef.current.onRemoteSnapshotChange?.(
-                    applied,
-                  );
-                }
-                const taken =
-                  result.status === "adopted" ||
-                  result.status === "already-adopted";
-                if (result.status === "adopted") onTaken?.();
-                // For `rebase`, a marker past the one this proposal held is
-                // another editor's adoption, whose body is the new base. With
-                // the marker unchanged, the server held live edits the
-                // proposal lacked, and the base stands.
-                const markerMoved =
-                  result.status === "rebase" &&
-                  result.adoptedRevision !== proposedMarker;
-                const adopted = taken
-                  ? { value, revision: contentRevision }
-                  : markerMoved &&
-                      typeof result.adoptedRevision === "string" &&
-                      typeof result.adoptedBody === "string"
-                    ? {
-                        value: result.adoptedBody,
-                        revision: result.adoptedRevision,
-                      }
-                    : null;
-                if (adopted) seenAdoptionRef.current = adopted.revision;
-                if (cancelled) {
-                  // The newer snapshot that cancelled this one is planned
-                  // against the revision the doc holds.
-                  if (
-                    adopted &&
-                    authoritativeBaseRef.current === proposedBase
-                  ) {
-                    authoritativeBaseRef.current = adopted;
-                  }
-                  return;
-                }
-                // A newer body was saved meanwhile; it arrives as its own
-                // snapshot, measured against the base this one would replace.
-                if (result.status === "stale") return;
-                if (result.status === "rebase") {
-                  if (
-                    (markerMoved && !adopted) ||
-                    stateHoldsAll(update, result.state)
-                  ) {
-                    console.warn(
-                      "The server sent a saved snapshot back to rebuild on a doc it did not send",
-                      result.adoptedRevision,
-                    );
-                    return;
-                  }
-                  const rebases = adoptionRebasesRef.current;
-                  if (rebases.revision !== contentRevision) {
-                    rebases.revision = contentRevision;
-                    rebases.count = 0;
-                  }
-                  rebases.count += 1;
-                  if (adopted) {
-                    authoritativeBaseRef.current = adopted;
-                    reportedConflictRevisionRef.current = null;
-                    const callbacks = reconcileCallbacksRef.current;
-                    const markdown = callbacks.getMarkdown(editor);
-                    // A doc that is exactly that revision holds no typing
-                    // this snapshot could overwrite.
-                    if (markdown === callbacks.normalizeValue(adopted.value)) {
-                      lastAppliedValueRef.current = adopted.value;
-                      lastAppliedSerializedRef.current = markdown;
+                return;
+              }
+              const held = reconcileCallbacksRef.current.getMarkdown(editor);
+              isSettingContentRef.current = true;
+              try {
+                applyUpdate(ydoc, result.state, SNAPSHOT_ADOPTION_ORIGIN);
+              } catch (error) {
+                isSettingContentRef.current = false;
+                fail(error);
+                return;
+              }
+              isSettingContentRef.current = false;
+              release();
+              // Applied silently, so a host left on the older text would
+              // save it back. `settle` reports the change itself when it
+              // runs and finds text other than `beforeMarkdown`.
+              const applied = reconcileCallbacksRef.current.getMarkdown(editor);
+              const settleReports =
+                !cancelled &&
+                result.status !== "stale" &&
+                result.status !== "rebase" &&
+                applied !== beforeMarkdown;
+              if (applied !== held && !settleReports) {
+                reconcileCallbacksRef.current.onRemoteSnapshotChange?.(applied);
+              }
+              const taken =
+                result.status === "adopted" ||
+                result.status === "already-adopted";
+              if (result.status === "adopted") onTaken?.();
+              // For `rebase`, a marker past the one this proposal held is
+              // another editor's adoption, whose body is the new base. With
+              // the marker unchanged, the server held live edits the
+              // proposal lacked, and the base stands.
+              const markerMoved =
+                result.status === "rebase" &&
+                result.adoptedRevision !== proposedMarker;
+              const adopted = taken
+                ? { value, revision: contentRevision }
+                : markerMoved &&
+                    typeof result.adoptedRevision === "string" &&
+                    typeof result.adoptedBody === "string"
+                  ? {
+                      value: result.adoptedBody,
+                      revision: result.adoptedRevision,
                     }
-                  }
-                  // Plan this snapshot again on the doc the server sent.
-                  retry = setTimeout(
-                    () => apply(deferred),
-                    rebases.count <= ADOPTION_REBASES_BEFORE_BACKOFF
-                      ? 0
-                      : backoff(
-                          rebases.count - ADOPTION_REBASES_BEFORE_BACKOFF,
-                        ),
+                  : null;
+              if (adopted) seenAdoptionRef.current = adopted.revision;
+              if (cancelled) {
+                // The newer snapshot that cancelled this one is planned
+                // against the revision the doc holds.
+                if (adopted && authoritativeBaseRef.current === proposedBase) {
+                  authoritativeBaseRef.current = adopted;
+                }
+                return;
+              }
+              // A newer body was saved meanwhile; it arrives as its own
+              // snapshot, measured against the base this one would replace.
+              // Otherwise the server's own doc was still being written in, so
+              // ask again rather than leave this editor behind the saved
+              // body until a reload.
+              if (result.status === "stale") {
+                const rechecks = staleRechecksRef.current;
+                if (rechecks.revision !== contentRevision) {
+                  rechecks.revision = contentRevision;
+                  rechecks.count = 0;
+                }
+                if (rechecks.count >= 2) {
+                  onRefused?.(true);
+                  return;
+                }
+                rechecks.count += 1;
+                const abandon = () => {
+                  backoffs.delete(abandon);
+                  clearTimeout(recheckTimer);
+                };
+                const recheckTimer = setTimeout(
+                  () => {
+                    backoffs.delete(abandon);
+                    if (!cancelled && !editor.isDestroyed) apply(deferred);
+                  },
+                  rechecks.count === 1
+                    ? STALE_RECHECK_MIN_MS +
+                        Math.random() * STALE_RECHECK_SPREAD_MS
+                    : STALE_RECHECK_LAST_MS,
+                );
+                backoffs.add(abandon);
+                return;
+              }
+              if (result.status === "rebase") {
+                if (
+                  (markerMoved && !adopted) ||
+                  (update && stateHoldsAll(update, result.state))
+                ) {
+                  console.warn(
+                    "The server sent a saved snapshot back to rebuild on a doc it did not send",
+                    result.adoptedRevision,
                   );
                   return;
                 }
-                settle();
-              },
-              fail,
-            );
+                const rebases = adoptionRebasesRef.current;
+                if (rebases.revision !== contentRevision) {
+                  rebases.revision = contentRevision;
+                  rebases.count = 0;
+                }
+                rebases.count += 1;
+                if (adopted) {
+                  authoritativeBaseRef.current = adopted;
+                  reportedConflictRevisionRef.current = null;
+                  const callbacks = reconcileCallbacksRef.current;
+                  const markdown = callbacks.getMarkdown(editor);
+                  // A doc that is exactly that revision holds no typing
+                  // this snapshot could overwrite.
+                  if (markdown === callbacks.normalizeValue(adopted.value)) {
+                    lastAppliedValueRef.current = adopted.value;
+                    lastAppliedSerializedRef.current = markdown;
+                  }
+                }
+                // Plan this snapshot again on the doc the server sent.
+                retry = setTimeout(
+                  () => apply(deferred),
+                  rebases.count <= ADOPTION_REBASES_BEFORE_BACKOFF
+                    ? 0
+                    : backoff(rebases.count - ADOPTION_REBASES_BEFORE_BACKOFF),
+                );
+                return;
+              }
+              settle();
+            }, fail);
           };
           propose();
         };
@@ -1641,12 +1794,20 @@ export function useCollabReconcile({
             }
             const target =
               plan.status === "noop" ? editor.state.doc : plan.mergedDoc;
-            adoptThroughServer(target, settleMerged, () => countMergeOnce(0));
+            adoptThroughServer(
+              target,
+              settleMerged,
+              () => countMergeOnce(0),
+              offerSavedBody(serverDoc, settleMerged),
+            );
             return;
           }
           if (serverHoldsLive()) {
-            adoptThroughServer(serverDoc, settleMerged, () =>
-              countMergeOnce(0),
+            adoptThroughServer(
+              serverDoc,
+              settleMerged,
+              () => countMergeOnce(0),
+              offerSavedBody(serverDoc, settleMerged),
             );
             return;
           }
@@ -1654,6 +1815,16 @@ export function useCollabReconcile({
           // whole, so taking in only the hunks beside the typing would leave
           // the rest no way to follow.
           countMergeOnce(plan.setAside);
+          if (requestServerMerge && !stillTyping()) {
+            askServer(() => requestServerMerge({ revision: contentRevision }), {
+              settle: settleMerged,
+              onRefused: (stale) => {
+                settleSetAside();
+                offerSavedBody(serverDoc, settleMerged)(stale);
+              },
+            });
+            return;
+          }
           settleSetAside();
           return;
         }
@@ -1712,6 +1883,8 @@ export function useCollabReconcile({
         adoptThroughServer(
           target === "failed" ? parsedDoc : target,
           settleApplied,
+          undefined,
+          offerSavedBody(parsedDoc, settleApplied),
         );
       }, 0);
       retry = applyTimer;
@@ -1742,6 +1915,8 @@ export function useCollabReconcile({
     pendingCollabSnapshot,
     requestCollabSync,
     requestSnapshotAdoption,
+    requestServerMerge,
+    requestSavedBody,
   ]);
 
   const shouldIgnoreUpdate = (transaction: Transaction): boolean => {

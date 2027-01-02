@@ -458,6 +458,36 @@ describe("collab local copies", () => {
     expect(displaced).toEqual([]);
   });
 
+  it.each([0, 1])(
+    "retains unsent typing only when a synchronized peer removes its paragraph (%i)",
+    async (removed) => {
+      paragraphs(server, ["First", "Second"]);
+      mount();
+      await advance(50);
+      expect(current().isSynced).toBe(true);
+      const doc = current().ydoc;
+      if (!doc) throw new Error("No document");
+      const first = doc.getXmlFragment("default").get(0);
+      if (!(first instanceof Y.XmlElement)) throw new Error("No paragraph");
+      act(() => {
+        (first.get(0) as Y.XmlText).insert(5, " unsent");
+      });
+      server.getXmlFragment("default").delete(removed, 1);
+      const adoption = Y.encodeStateAsUpdate(server);
+      act(() => {
+        Y.applyUpdate(doc, adoption, "remote");
+        Y.applyUpdate(doc, adoption, "remote");
+      });
+      await advance(200);
+      const expected = removed === 0 ? ["Second"] : ["First unsent"];
+      expect(paragraphsOf(server)).toEqual(expected);
+      expect(paragraphsOf(doc)).toEqual(expected);
+      expect(displaced.map((entry) => paragraphsIn(entry.state))).toEqual(
+        removed === 0 ? [["First unsent", "Second"]] : [],
+      );
+    },
+  );
+
   it("hands over typing that went into a block the server has deleted since, and keeps the deletion", async () => {
     paragraphs(server, ["First paragraph.", "Second paragraph."]);
     await visit();

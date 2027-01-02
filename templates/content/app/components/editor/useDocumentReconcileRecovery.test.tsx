@@ -526,7 +526,8 @@ describe("document reconcile recovery", () => {
     expect(await result).toBe(true);
     expect(save).toHaveBeenLastCalledWith(
       { localDraft: "my edits", localTitle: "" },
-      base,
+      // The person chose this text over the page they saw.
+      { ...base, reviewed: true },
     );
     expect(recovery.state).toBeNull();
   });
@@ -597,8 +598,8 @@ describe("document reconcile recovery", () => {
 
     expect(await result).toBe(true);
     expect(save.mock.calls).toEqual([
-      [expect.anything(), base],
-      [expect.anything(), { ...base, title: "Renamed here" }],
+      [expect.anything(), { ...base, reviewed: true }],
+      [expect.anything(), { ...base, reviewed: true, title: "Renamed here" }],
     ]);
   });
 
@@ -623,7 +624,10 @@ describe("document reconcile recovery", () => {
     expect(recovery.state?.localDraft).toBe(draft);
     expect(recovery.state?.saving).toBe(true);
     expect(save.mock.calls).toEqual([
-      [{ localDraft: "my edits", localTitle: "" }, base],
+      [
+        { localDraft: "my edits", localTitle: "" },
+        { ...base, reviewed: true },
+      ],
       [{ localDraft: draft, localTitle: "" }, undefined],
     ]);
     await act(async () => second.resolve(true));

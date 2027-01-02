@@ -342,11 +342,13 @@ describe("Page draft recovery on a page open", () => {
 
     await render();
 
-    await vi.waitFor(() => expect(server.mutate).toHaveBeenCalled());
-    expect(server.mutate).toHaveBeenCalledWith(
-      expect.objectContaining({ id: "page", content: "Unsaved words" }),
+    await vi.waitFor(() =>
+      expect(
+        container.querySelector("[data-document-reconcile-conflict]"),
+      ).not.toBeNull(),
     );
-    expect(container.querySelector("textarea")).toBeNull();
+    expect(server.mutate).not.toHaveBeenCalled();
+    expect(container.querySelector("textarea")).not.toBeNull();
     expect(draftReads()).toBe(2);
   });
 

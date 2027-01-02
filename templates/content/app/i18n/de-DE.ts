@@ -1563,6 +1563,8 @@ const rawLiterals = {
     previewDraftKeepMine: "Meine Version behalten",
     previewDraftUseSaved: "Gespeicherte Version verwenden",
     previewDraftSaveSeparately: "Meine Version als separate Seite speichern",
+    outsideChangeInHistory:
+      "Diese Stelle wurde auch anderswo geändert. Die Seite behält deinen Text, die andere Version steht im Versionsverlauf.",
     previewDraftSavedToHistory:
       "Deine Änderungen wurden im Versionsverlauf gespeichert",
     previewDraftSavedSeparately:

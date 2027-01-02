@@ -1126,6 +1126,8 @@ export const documentBodyIntents = table(
       .notNull()
       .default("[]"),
     canonicalChanged: boolean("canonical_changed").notNull().default(false),
+    /** The live copy held all of this save's edits when it was stored. */
+    liveSynced: boolean("live_synced").notNull().default(false),
     createdAt: text("created_at").notNull().default(now()),
   },
   (intent) => [

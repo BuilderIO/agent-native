@@ -845,6 +845,55 @@ describe("opening a page", () => {
     expectNoSave(opened);
   });
 
+  it.each([
+    ["fills the page once a tab that crashed is gone", 5, "Alpha paragraph."],
+    ["leaves the page empty while that tab is open", 6, ""],
+  ])(
+    "asks again about a page another tab emptied, and %s",
+    async (_name, seenLater, shown) => {
+      const live = (text: string) => {
+        const stored = new Y.Doc();
+        writeLiveCopy(stored, text);
+        const state = btoa(
+          String.fromCharCode(...Y.encodeStateAsUpdate(stored)),
+        );
+        stored.destroy();
+        return state;
+      };
+      const empty = live("");
+      const full = live("Alpha paragraph.");
+      let firstAsk: number | null = null;
+      // The page asks every 1.2 s, for as long as the answer stays the same.
+      const answer = () => {
+        firstAsk ??= Date.now();
+        const waited = Date.now() - firstAsk;
+        if (waited > 1_800) return { stateBase64: full };
+        return {
+          stateBase64: empty,
+          openEditorSeenAt: waited > 600 ? seenLater : 5,
+        };
+      };
+      vi.mocked(fetch).mockImplementation(
+        async (input) =>
+          new Response(
+            JSON.stringify(
+              String(input).includes("seed-document-collab") ? answer() : {},
+            ),
+            { headers: { "content-type": "application/json" } },
+          ),
+      );
+      const opened = mount({ ...livePage(""), content: "Alpha paragraph." });
+      await settle();
+      expect(opened.editor.isEditable).toBe(false);
+      await vi.waitFor(() => expect(opened.editor.isEditable).toBe(true), {
+        timeout: 8_000,
+      });
+      await settle(1_500);
+      expect(opened.editor.state.doc.textContent).toBe(shown);
+      expectNoSave(opened);
+    },
+  );
+
   it("does not save a restore that replaces an edit made before the seed check", async () => {
     let history: VisualEditorHistoryController | null = null;
     const opened = mount({

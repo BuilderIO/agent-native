@@ -32,6 +32,7 @@ import {
 } from "react";
 import { createRoot } from "react-dom/client";
 import { MemoryRouter } from "react-router";
+import { toast } from "sonner";
 import { Markdown } from "tiptap-markdown";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Awareness } from "y-protocols/awareness";
@@ -5907,6 +5908,465 @@ describe("VisualEditor markdown round-tripping", () => {
         { headers: { "content-type": "application/json" } },
       );
     });
+
+  it("5.2: suppresses late 503 toast after unmount, clears on terminal 403, and clears on revision supersession", async () => {
+    const container = document.createElement("div");
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    const ydoc = new Y.Doc();
+    const queryClient = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    });
+    const onChange = vi.fn();
+    let toastSeq = 0;
+    const errorSpy = vi
+      .spyOn(toast, "error")
+      .mockImplementation(() => `backup-toast-${++toastSeq}`);
+    const dismissSpy = vi
+      .spyOn(toast, "dismiss")
+      .mockImplementation((id) => id ?? "");
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+
+    const seedEditor = createMarkdownEditor("Live unsaved text");
+    const seeded = prosemirrorToYDoc(seedEditor.state.doc, "default");
+    Y.applyUpdate(ydoc, Y.encodeStateAsUpdate(seeded));
+    seeded.destroy();
+    seedEditor.destroy();
+
+    type PendingRes = { resolve: (res: Response) => void };
+    const pendingAdopts: PendingRes[] = [];
+    let nextResponses: Array<() => Response> = [];
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockImplementation(async (input) => {
+        if (!String(input).includes("adopt-document-snapshot")) {
+          return new Response(JSON.stringify({}), {
+            headers: { "content-type": "application/json" },
+          });
+        }
+        const canned = nextResponses.shift();
+        if (canned) return canned();
+        return await new Promise<Response>((resolve) => {
+          pendingAdopts.push({ resolve });
+        });
+      });
+
+    const renderDoc = (
+      docId: string,
+      rev: string,
+      body: string,
+      updatedAt: string,
+    ) =>
+      createElement(
+        MemoryRouter,
+        null,
+        createElement(
+          TooltipProviderWithoutChildren,
+          { delayDuration: 0 },
+          createElement(
+            QueryClientProvider,
+            { client: queryClient },
+            createElement(VisualEditor, {
+              key: docId,
+              documentId: docId,
+              content: body,
+              contentUpdatedAt: updatedAt,
+              contentRevision: rev,
+              onChange,
+              ydoc,
+              collabSynced: true,
+              editable: true,
+            }),
+          ),
+        ),
+      );
+
+    try {
+      // Case 1: 503 followed by terminal 403 clears the toast
+      nextResponses = [
+        () =>
+          new Response(
+            JSON.stringify({
+              error: "backup failed",
+              errorCode: "history_backup_failed",
+            }),
+            { status: 503, headers: { "content-type": "application/json" } },
+          ),
+        () =>
+          new Response(
+            JSON.stringify({ error: "Forbidden", errorCode: "forbidden" }),
+            { status: 403, headers: { "content-type": "application/json" } },
+          ),
+      ];
+      await act(async () => {
+        root.render(
+          renderDoc(
+            "doc-52-a",
+            "body:2:rev2",
+            "Server v2",
+            "2026-12-25T20:00:00.000Z",
+          ),
+        );
+      });
+      await vi.waitFor(() => expect(errorSpy).toHaveBeenCalledTimes(1), {
+        timeout: 4_000,
+      });
+      await vi.waitFor(
+        () => expect(dismissSpy).toHaveBeenCalledWith("backup-toast-1"),
+        { timeout: 5_000 },
+      );
+
+      // Case 2: Revision supersession during backoff clears old toast
+      errorSpy.mockClear();
+      dismissSpy.mockClear();
+      nextResponses = [
+        () =>
+          new Response(
+            JSON.stringify({
+              error: "backup failed",
+              errorCode: "history_backup_failed",
+            }),
+            { status: 503, headers: { "content-type": "application/json" } },
+          ),
+      ];
+      await act(async () => {
+        root.render(
+          renderDoc(
+            "doc-52-b",
+            "body:3:rev3",
+            "Server v3",
+            "2026-12-25T20:01:00.000Z",
+          ),
+        );
+      });
+      await vi.waitFor(() => expect(errorSpy).toHaveBeenCalledTimes(1), {
+        timeout: 4_000,
+      });
+      await act(async () => {
+        root.render(
+          renderDoc(
+            "doc-52-b",
+            "body:4:rev4",
+            "Server v4",
+            "2026-12-25T20:02:00.000Z",
+          ),
+        );
+      });
+      expect(dismissSpy).toHaveBeenCalledWith("backup-toast-2");
+
+      // Case 3: Late 503 resolving AFTER unmount must NOT create a new toast
+      errorSpy.mockClear();
+      dismissSpy.mockClear();
+      pendingAdopts.length = 0;
+      nextResponses = [];
+      await act(async () => {
+        root.render(
+          renderDoc(
+            "doc-52-c",
+            "body:5:rev5",
+            "Server v5",
+            "2026-12-25T20:03:00.000Z",
+          ),
+        );
+      });
+      await vi.waitFor(
+        () => expect(pendingAdopts.length).toBeGreaterThanOrEqual(1),
+        {
+          timeout: 4_000,
+        },
+      );
+      await act(async () => {
+        root.unmount();
+      });
+      await act(async () => {
+        pendingAdopts.shift()?.resolve(
+          new Response(
+            JSON.stringify({
+              error: "backup failed late",
+              errorCode: "history_backup_failed",
+            }),
+            { status: 503, headers: { "content-type": "application/json" } },
+          ),
+        );
+        await Promise.resolve();
+        await Promise.resolve();
+      });
+      expect(errorSpy).toHaveBeenCalledTimes(0);
+    } finally {
+      fetchSpy.mockRestore();
+      errorSpy.mockRestore();
+      dismissSpy.mockRestore();
+      warnSpy.mockRestore();
+      queryClient.clear();
+      ydoc.destroy();
+      container.remove();
+    }
+  });
+
+  it.each([
+    ["once it is sent", [true], false],
+    ["once a later try sends it", [false, true], false],
+    ["although it can't be sent anymore", [false], true],
+  ])(
+    "asks to take a saved body in after this tab's typing, %s",
+    async (_, flushes, refused) => {
+      const container = document.createElement("div");
+      document.body.appendChild(container);
+      const root = createRoot(container);
+      const ydoc = new Y.Doc();
+      const queryClient = new QueryClient({
+        defaultOptions: { queries: { retry: false } },
+      });
+      const seedEditor = createMarkdownEditor("Typed here");
+      const seeded = prosemirrorToYDoc(seedEditor.state.doc, "default");
+      Y.applyUpdate(ydoc, Y.encodeStateAsUpdate(seeded));
+      seeded.destroy();
+      seedEditor.destroy();
+      const vector = Buffer.from(Y.encodeStateVector(ydoc)).toString("base64");
+      const steps: string[] = [];
+      const answers = [...flushes];
+      const flushCollabUpdates = vi.fn(async () => {
+        const sent = answers.shift() ?? true;
+        steps.push(sent ? "sent" : "not sent");
+        return sent;
+      });
+      const requests: Array<Record<string, unknown>> = [];
+      const fetchSpy = vi
+        .spyOn(globalThis, "fetch")
+        .mockImplementation(async (input, init) => {
+          if (
+            String(input).includes("adopt-document-snapshot") &&
+            typeof init?.body === "string"
+          ) {
+            steps.push("asked");
+            const request = JSON.parse(init.body);
+            requests.push(request);
+            return new Response(
+              JSON.stringify({
+                status: "adopted",
+                stateBase64: request.adoptionUpdateBase64,
+              }),
+              { headers: { "content-type": "application/json" } },
+            );
+          }
+          return new Response("{}", {
+            headers: { "content-type": "application/json" },
+          });
+        });
+      try {
+        await act(async () => {
+          root.render(
+            createElement(
+              MemoryRouter,
+              null,
+              createElement(
+                TooltipProviderWithoutChildren,
+                { delayDuration: 0 },
+                createElement(
+                  QueryClientProvider,
+                  { client: queryClient },
+                  createElement(VisualEditor, {
+                    documentId: "typing-first",
+                    content: "Saved elsewhere",
+                    contentUpdatedAt: "2026-12-25T20:00:00.000Z",
+                    contentRevision: "body:2:rev2",
+                    onChange: vi.fn(),
+                    ydoc,
+                    collabSynced: true,
+                    editable: true,
+                    flushCollabUpdates,
+                    collabUpdatesRefused: refused,
+                  }),
+                ),
+              ),
+            ),
+          );
+        });
+        await vi.waitFor(() => expect(requests).toHaveLength(1), {
+          timeout: 6_000,
+        });
+        expect(steps).toEqual([
+          ...flushes.map((sent) => (sent ? "sent" : "not sent")),
+          "asked",
+        ]);
+        expect(requests[0]).toMatchObject({
+          revision: "body:2:rev2",
+          mergeOnServer: "first",
+        });
+        expect(requests[0]?.editorStateVectorBase64).toBe(
+          refused ? undefined : vector,
+        );
+      } finally {
+        await act(async () => root.unmount());
+        fetchSpy.mockRestore();
+        queryClient.clear();
+        ydoc.destroy();
+        container.remove();
+      }
+    },
+  );
+
+  it("shows history_backup_failed toast once across retries, dismisses on success, and stays silent for other 503s", async () => {
+    const container = document.createElement("div");
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    const ydoc = new Y.Doc();
+    const queryClient = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    });
+    const onChange = vi.fn();
+    const errorSpy = vi.spyOn(toast, "error").mockReturnValue("backup-toast-1");
+    const dismissSpy = vi
+      .spyOn(toast, "dismiss")
+      .mockImplementation((id) => id ?? "");
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+
+    const seedEditor = createMarkdownEditor("Live unsaved text");
+    const seeded = prosemirrorToYDoc(seedEditor.state.doc, "default");
+    Y.applyUpdate(ydoc, Y.encodeStateAsUpdate(seeded));
+    seeded.destroy();
+    seedEditor.destroy();
+
+    let adoptAttempts = 0;
+    let mode: "backup-fail" | "generic-503" = "backup-fail";
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockImplementation(async (input, init) => {
+        if (!String(input).includes("adopt-document-snapshot")) {
+          return new Response(JSON.stringify({}), {
+            headers: { "content-type": "application/json" },
+          });
+        }
+        adoptAttempts += 1;
+        if (mode === "backup-fail" && adoptAttempts <= 2) {
+          return new Response(
+            JSON.stringify({
+              error:
+                "We couldn't back up your latest text, so the newer version isn't shown yet. Your text is still here. We'll keep trying.",
+              errorCode: "history_backup_failed",
+            }),
+            { status: 503, headers: { "content-type": "application/json" } },
+          );
+        }
+        if (mode === "generic-503") {
+          return new Response(
+            JSON.stringify({
+              error: "Temporary upstream 503",
+              errorCode: "service_unavailable",
+            }),
+            { status: 503, headers: { "content-type": "application/json" } },
+          );
+        }
+        const proposal =
+          typeof init?.body === "string"
+            ? /"adoptionUpdateBase64":"([^"]+)"/.exec(init.body)?.[1]
+            : undefined;
+        return new Response(
+          JSON.stringify(
+            proposal ? { status: "adopted", stateBase64: proposal } : {},
+          ),
+          { headers: { "content-type": "application/json" } },
+        );
+      });
+
+    const renderWith = (rev: string, body: string, updatedAt: string) =>
+      createElement(
+        MemoryRouter,
+        null,
+        createElement(
+          TooltipProviderWithoutChildren,
+          { delayDuration: 0 },
+          createElement(
+            QueryClientProvider,
+            { client: queryClient },
+            createElement(VisualEditor, {
+              key: "doc-r1",
+              documentId: "doc-r1",
+              content: body,
+              contentUpdatedAt: updatedAt,
+              contentRevision: rev,
+              onChange,
+              ydoc,
+              collabSynced: true,
+              editable: true,
+            }),
+          ),
+        ),
+      );
+
+    try {
+      await act(async () => {
+        root.render(
+          renderWith(
+            "body:1:r1",
+            "Live unsaved text",
+            "2026-12-25T10:00:00.000Z",
+          ),
+        );
+      });
+      // Trigger snapshot adoption for a newer saved body -> attempts 1 & 2 fail with history_backup_failed, attempt 3 succeeds!
+      await act(async () => {
+        root.render(
+          renderWith(
+            "body:2:r2",
+            "Restored older text",
+            "2026-12-25T10:01:00.000Z",
+          ),
+        );
+      });
+      await vi.waitFor(
+        () => {
+          expect(adoptAttempts).toBeGreaterThanOrEqual(2);
+          expect(errorSpy).toHaveBeenCalledTimes(1);
+        },
+        { timeout: 10_000 },
+      );
+      expect(errorSpy).toHaveBeenCalledWith(
+        "We couldn't back up your latest text, so the newer version isn't shown yet. Your text is still here. We'll keep trying.",
+        { duration: Infinity },
+      );
+      // Wait for retry #3 to succeed and dismiss the toast.
+      await vi.waitFor(
+        () => {
+          expect(adoptAttempts).toBeGreaterThanOrEqual(3);
+          expect(dismissSpy).toHaveBeenCalledWith("backup-toast-1");
+        },
+        { timeout: 10_000 },
+      );
+
+      // Part 2: generic 503 (without history_backup_failed) must NOT show the toast, and live stays unchanged.
+      errorSpy.mockClear();
+      mode = "generic-503";
+      const attemptsBefore = adoptAttempts;
+      await act(async () => {
+        root.render(
+          renderWith(
+            "body:3:r3",
+            "Another newer text",
+            "2026-12-25T10:02:00.000Z",
+          ),
+        );
+      });
+      await vi.waitFor(
+        () => {
+          expect(adoptAttempts).toBeGreaterThan(attemptsBefore);
+        },
+        { timeout: 10_000 },
+      );
+      expect(errorSpy).toHaveBeenCalledTimes(0);
+    } finally {
+      await act(async () => {
+        root.unmount();
+      });
+      fetchSpy.mockRestore();
+      errorSpy.mockRestore();
+      dismissSpy.mockRestore();
+      warnSpy.mockRestore();
+      queryClient.clear();
+      ydoc.destroy();
+      container.remove();
+    }
+  });
 
   it("keeps exact A restored after a recent A-to-B edit with a trailing empty block", async () => {
     const container = document.createElement("div");

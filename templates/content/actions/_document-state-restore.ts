@@ -637,6 +637,8 @@ export async function restoreDocumentState(args: {
       documentId,
       before: { title: current.title, content: current.content },
       after: { title: restored.title, content: restored.content },
+      beforeBodyRevision: current.bodyRevision,
+      afterBodyRevision: restored.bodyRevision,
       cause: historyCause(cause),
       now,
     });

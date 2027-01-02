@@ -353,15 +353,19 @@ export type DocumentUpdateRequestWithCas = DocumentUpdateRequest & {
   baseUpdatedAt?: string;
   baseRevision?: string;
   baseTitle?: string;
-  editorSessionId?: string;
-  editorEditGeneration?: number;
-  browserSaveAttemptId?: string;
-  authoredBaseRevision?: string;
-  authoredBaseContent?: string;
-  authoredCandidateContent?: string;
-  editorSnapshotTitle?: string;
-  editorSnapshotTitleBase?: string;
-  editorSnapshotContent?: string;
+  editorSessionId?: string | undefined;
+  editorEditGeneration?: number | undefined;
+  browserSaveAttemptId?: string | undefined;
+  authoredBaseRevision?: string | undefined;
+  authoredBaseContent?: string | undefined;
+  authoredCandidateContent?: string | undefined;
+  authoredBaseObserved?: true | undefined;
+  authoredBaseReviewed?: true | undefined;
+  authoredLiveSnapshotBase64?: string;
+  liveCopyAware?: true;
+  editorSnapshotTitle?: string | undefined;
+  editorSnapshotTitleBase?: string | undefined;
+  editorSnapshotContent?: string | undefined;
   localSourceRevision?: string;
 };
 

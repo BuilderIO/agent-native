@@ -1469,6 +1469,8 @@ const rawLiterals = {
     previewDraftKeepMine: "मेरा वर्शन रखें",
     previewDraftUseSaved: "सहेजा गया वर्शन इस्तेमाल करें",
     previewDraftSaveSeparately: "मेरे वर्शन को अलग पेज के रूप में सहेजें",
+    outsideChangeInHistory:
+      "यह जगह कहीं और भी बदली गई। पेज पर आपका टेक्स्ट रहेगा और दूसरा वर्शन, वर्शन इतिहास में है।",
     previewDraftSavedToHistory: "आपके बदलाव वर्शन इतिहास में सहेजे गए",
     previewDraftSavedSeparately: "आपके बदलाव आपके स्पेस में निजी पेज के रूप में सहेजे गए",
     previewDraftOpenSavedPage: "पेज खोलें",

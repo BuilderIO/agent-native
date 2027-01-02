@@ -222,3 +222,21 @@ describe("authored content base", () => {
     expect(tracker.base(merged)).toEqual(authoredOn);
   });
 });
+
+it("waits for a merged answer to reach the editor before treating its removal as a deletion", () => {
+  const marker = { revision: "body:1:sha256:first", body: "Plan" };
+  const first = { revision: "body:1:sha256:first", content: "Plan" };
+  const saved = {
+    revision: "body:2:sha256:second",
+    content: "Plan today approved",
+  };
+  const tracker = createAuthoredContentBase();
+  tracker.edited("Plan today");
+  tracker.saved({ saved, sentContent: "Plan today", authoredOn: first });
+  expect(tracker.base(saved, marker)).toEqual({ ...first, observed: true });
+  tracker.observed(saved.content, saved);
+  tracker.edited("Plan today");
+  expect(tracker.base(saved, marker)).toEqual({ ...saved, observed: true });
+  tracker.reset();
+  expect(tracker.base(saved, marker)).toEqual({ ...first, observed: true });
+});

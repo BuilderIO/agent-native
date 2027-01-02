@@ -11,6 +11,8 @@ export interface ReconcileSaveBase {
   content: string;
   updatedAt: string | null;
   revision?: string;
+  /** The person saw this page beside their text and chose their text. */
+  reviewed?: true;
 }
 
 export interface DocumentReconcileRecoveryState {
@@ -173,7 +175,7 @@ export function useDocumentReconcileRecovery({
       inFlight.current = true;
       const started = generation.current;
       publish({ ...current.current, saving: true });
-      let saveBase: ReconcileSaveBase | undefined = base;
+      let saveBase: ReconcileSaveBase | undefined = { ...base, reviewed: true };
       let unsentSince: number | null = null;
       try {
         while (generation.current === started) {

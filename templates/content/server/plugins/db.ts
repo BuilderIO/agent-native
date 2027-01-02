@@ -2162,6 +2162,11 @@ const runContentSchemaMigrations = runMigrations(
       sql: {},
       run: () => stopDocumentCommentCopy(),
     },
+    {
+      version: 161,
+      name: "content-document-body-intent-live-synced",
+      sql: `ALTER TABLE document_body_intents ADD COLUMN IF NOT EXISTS live_synced BOOLEAN NOT NULL DEFAULT FALSE`,
+    },
   ],
   { table: "content_migrations" },
 );

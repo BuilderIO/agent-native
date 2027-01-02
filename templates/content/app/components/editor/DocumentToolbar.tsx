@@ -65,6 +65,7 @@ import {
   useRef,
   useState,
   type MouseEvent,
+  type MutableRefObject,
   type Ref,
   type ReactNode,
 } from "react";
@@ -902,6 +903,8 @@ interface DocumentToolbarProps {
   onRestoreEditorSelection?: () => void;
   onSuggestingChange?: (suggesting: boolean) => void;
   editorEscapeTargetRef?: Ref<HTMLButtonElement>;
+  /** Set while Version History can be opened from outside the toolbar. */
+  openHistoryRef?: MutableRefObject<(() => void) | null>;
   onImport?: () => void;
 }
 
@@ -1075,6 +1078,7 @@ export function DocumentToolbar({
   onRestoreEditorSelection,
   onSuggestingChange,
   editorEscapeTargetRef,
+  openHistoryRef,
   onImport,
 }: DocumentToolbarProps) {
   const sidebarTrigger = useSidebarTrigger();
@@ -1486,6 +1490,13 @@ export function DocumentToolbar({
     });
     setHistoryOpen(true);
   };
+  useEffect(() => {
+    if (!openHistoryRef) return;
+    openHistoryRef.current = historyAvailable ? openHistory : null;
+    return () => {
+      openHistoryRef.current = null;
+    };
+  });
 
   const { data: searchResults, isLoading: searchLoading } =
     useSearchNotionPages(debouncedQuery, open && isConnected && !isLinked);

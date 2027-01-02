@@ -14,6 +14,7 @@ export interface BrowserSaveAttemptConfirmation {
   softDeletedDatabaseIds?: string[];
   bodySave?: LiveCopyBodySave;
   displacedCheckpointId?: string;
+  setAsideCheckpointId?: string;
 }
 
 export interface BrowserSaveAttemptPreservation {
@@ -76,6 +77,7 @@ export function readBrowserSaveAttempt(
     reason?: unknown;
     checkpointId?: unknown;
     displacedCheckpointId?: unknown;
+    setAsideCheckpointId?: unknown;
     softDeletedDatabaseIds?: unknown;
     bodySave?: unknown;
   };
@@ -164,6 +166,9 @@ export function readBrowserSaveAttempt(
       | string[]
       | undefined,
     ...(result.bodySave ? { bodySave: result.bodySave } : {}),
+    ...(typeof result.setAsideCheckpointId === "string"
+      ? { setAsideCheckpointId: result.setAsideCheckpointId }
+      : {}),
   };
 }
 

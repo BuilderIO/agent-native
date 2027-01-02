@@ -117,6 +117,7 @@ import { Markdown } from "tiptap-markdown";
 import { Awareness } from "y-protocols/awareness";
 import {
   encodeStateAsUpdate,
+  encodeStateVector,
   type Doc as YDoc,
   type Transaction as YTransaction,
 } from "yjs";
@@ -154,6 +155,7 @@ import {
 } from "./block-links";
 import type { BlockAt } from "./block-menu-registry";
 import { BlockActionsMenu } from "./BlockActionsMenu";
+import { bytesToBase64 } from "./body-save-request";
 import { BubbleToolbar, ReadOnlyCommentBubble } from "./BubbleToolbar";
 import { announceClipCancel } from "./clip-embed/clip-upload-notices";
 import {
@@ -1992,6 +1994,8 @@ interface VisualEditorProps {
     status: "synced" | "failed" | "unavailable";
   }>;
   flushCollabUpdates?: (options?: { editsSoFar?: boolean }) => Promise<boolean>;
+  /** The server refused this tab's updates for good; it won't catch up. */
+  collabUpdatesRefused?: boolean;
   onBaseAwareReconcile?: (result: {
     status: "merged" | "conflict" | "failed";
     content: string;
@@ -2000,6 +2004,14 @@ interface VisualEditorProps {
     serverRevision: string;
   }) => void;
   onRemoteSnapshotChange?: (markdown: string) => void;
+  /** The editor's text as just read, before it is handed on to be saved. */
+  onContentRead?: ((markdown: string) => void) | undefined;
+  /** Whether this tab has saved every edit made in it. */
+  holdsNothingUnsaved?: ((liveMarkdown: string) => boolean) | undefined;
+  /** The saved body took the place of text only the live copy had. */
+  onTypingInHistory?: ((revision: string) => void) | undefined;
+  /** The text a live page shows once it has loaded, before any edit here. */
+  onLiveContentShown?: (markdown: string) => void;
   isEditorClean?: (liveMarkdown: string) => boolean;
   onChange: (markdown: string) => void;
   onSaveContent?: (
@@ -2724,6 +2736,10 @@ export function serializeEditorDraftForPersistence(
   editor: CoreEditor,
 ): string | null {
   if (shouldSkipMediaDraftPersistence(editor)) return null;
+  return bodyMarkdownOf(editor);
+}
+
+function bodyMarkdownOf(editor: CoreEditor): string {
   return docToNfm(editor.getJSON() as any);
 }
 
@@ -3758,6 +3774,9 @@ export function createVisualEditorExtensions({
 // Node views draw in the task that mounts the editor. The deadline is for one
 // that never draws, which would otherwise keep the editor hidden.
 const NODE_VIEW_DRAW_DEADLINE_MS = 1000;
+// Longer together than an editor that crashed stays listed as open.
+const EMPTIED_PAGE_ASKS = 14;
+const EMPTIED_PAGE_ASK_EVERY_MS = 1_200;
 
 let contentEditorSchema: Schema | undefined;
 
@@ -4069,8 +4088,13 @@ export function VisualEditor({
   collabContentRevision,
   requestCollabSync,
   flushCollabUpdates,
+  collabUpdatesRefused = false,
   onBaseAwareReconcile,
   onRemoteSnapshotChange,
+  onContentRead,
+  holdsNothingUnsaved,
+  onTypingInHistory,
+  onLiveContentShown,
   isEditorClean,
   onChange,
   onSaveContent,
@@ -4301,6 +4325,12 @@ export function VisualEditor({
   useEffect(() => () => clearTimeout(liveBodyParityTimerRef.current), []);
   const onSaveContentRef = useRef(onSaveContent);
   onSaveContentRef.current = onSaveContent;
+  const holdsNothingUnsavedRef = useRef(holdsNothingUnsaved);
+  holdsNothingUnsavedRef.current = holdsNothingUnsaved;
+  const onTypingInHistoryRef = useRef(onTypingInHistory);
+  onTypingInHistoryRef.current = onTypingInHistory;
+  const onContentReadRef = useRef(onContentRead);
+  onContentReadRef.current = onContentRead;
   const onBlockIdentityIdsRef = useRef(onBlockIdentityIds);
   onBlockIdentityIdsRef.current = onBlockIdentityIds;
   const onActivateThreadRef = useRef(onActivateThread);
@@ -4819,6 +4849,7 @@ export function VisualEditor({
             ? ("failed" as const)
             : ("unchanged" as const);
         scheduleLiveBodyParity(editorToPersist);
+        onContentReadRef.current?.(serialized);
         const normalized = options?.markdown ?? serialized;
         sentContentRef.current.set(editorToPersist.state.doc, normalized);
         onBlockIdentityIdsRef.current?.(
@@ -5889,10 +5920,33 @@ export function VisualEditor({
         const update = encodeStateAsUpdate(seedDoc);
         let binary = "";
         for (const byte of update) binary += String.fromCharCode(byte);
-        const result = await callAction<{ stateBase64: string }>(
-          "seed-document-collab",
-          { id: documentId, seedUpdateBase64: btoa(binary) },
-        );
+        const ask = () =>
+          callAction<{ stateBase64: string; openEditorSeenAt?: number }>(
+            "seed-document-collab",
+            {
+              id: documentId,
+              seedUpdateBase64: btoa(binary),
+              ...(ydoc ? { editorClientId: ydoc.clientID } : {}),
+            },
+          );
+        let result = await ask();
+        // Another editor emptied the page and hasn't saved that. An open one
+        // soon saves or shows it is there; one that crashed never does, and the
+        // server then fills the page again.
+        const seenAt = result.openEditorSeenAt;
+        for (
+          let asked = 1;
+          seenAt !== undefined &&
+          result.openEditorSeenAt !== undefined &&
+          result.openEditorSeenAt <= seenAt &&
+          asked < EMPTIED_PAGE_ASKS;
+          asked += 1
+        ) {
+          await new Promise((resolve) =>
+            setTimeout(resolve, EMPTIED_PAGE_ASK_EVERY_MS),
+          );
+          result = await ask();
+        }
         initialSeedErrorShownRef.current = false;
         return Uint8Array.from(atob(result.stateBase64), (char) =>
           char.charCodeAt(0),
@@ -5901,34 +5955,144 @@ export function VisualEditor({
         seedDoc.destroy();
       }
     },
-    [documentId],
+    [documentId, ydoc],
   );
-  const requestSnapshotAdoption = useCallback(
-    async ({ revision, update }: { revision: string; update: Uint8Array }) => {
+  const adoptBackupToastRef = useRef<{
+    key: string;
+    toastId: string | number;
+  } | null>(null);
+  const adoptMountedRef = useRef(true);
+  const adoptAttemptGenRef = useRef(0);
+  const dismissAdoptBackupToast = useCallback(() => {
+    if (adoptBackupToastRef.current) {
+      toast.dismiss(adoptBackupToastRef.current.toastId);
+      adoptBackupToastRef.current = null;
+    }
+  }, []);
+  useEffect(() => {
+    adoptMountedRef.current = true;
+    adoptAttemptGenRef.current += 1;
+    dismissAdoptBackupToast();
+    return () => {
+      adoptMountedRef.current = false;
+      adoptAttemptGenRef.current += 1;
+      dismissAdoptBackupToast();
+    };
+  }, [documentId, contentRevision, dismissAdoptBackupToast]);
+  const collabUpdatesRefusedRef = useRef(collabUpdatesRefused);
+  collabUpdatesRefusedRef.current = collabUpdatesRefused;
+  // The server places a saved change by the text it has, so this tab's typing
+  // goes there first. Answers what the server then has at least.
+  const sendTypingFirst = useCallback(async () => {
+    if (!ydoc || !flushCollabUpdates) return null;
+    const vector = encodeStateVector(ydoc);
+    if (await flushBeforeSave(() => flushCollabUpdates({ editsSoFar: true })))
+      return vector;
+    if (collabUpdatesRefusedRef.current) return null;
+    throw new Error("This tab's typing has not reached the server yet.");
+  }, [flushCollabUpdates, ydoc]);
+  const adoptSnapshot = useCallback(
+    async ({
+      revision,
+      update,
+      last = false,
+    }: {
+      revision: string;
+      /** Null asks the server to merge on its own or leave things be. */
+      update: Uint8Array | null;
+      /** `update` is the whole saved body, and the server's merge refused. */
+      last?: boolean;
+    }) => {
       if (!documentId)
         throw new Error("A document ID is required to adopt a snapshot.");
-      let binary = "";
-      for (const byte of update) binary += String.fromCharCode(byte);
-      const result = await callAction<{
-        status: "adopted" | "already-adopted" | "rebase" | "stale";
-        adoptedRevision: string | null;
-        adoptedBody: string | null;
-        stateBase64: string;
-      }>("adopt-document-snapshot", {
-        id: documentId,
-        revision,
-        adoptionUpdateBase64: btoa(binary),
-      });
-      return {
-        status: result.status,
-        adoptedRevision: result.adoptedRevision,
-        adoptedBody: result.adoptedBody,
-        state: Uint8Array.from(atob(result.stateBase64), (char) =>
-          char.charCodeAt(0),
-        ),
-      };
+      const vector = await sendTypingFirst();
+      const holdsUnsaved =
+        !editor.isDestroyed &&
+        holdsNothingUnsavedRef.current?.(bodyMarkdownOf(editor)) === false;
+      const toastKey = `${documentId}:${revision}`;
+      const attemptGen = ++adoptAttemptGenRef.current;
+      if (
+        adoptBackupToastRef.current &&
+        adoptBackupToastRef.current.key !== toastKey
+      ) {
+        dismissAdoptBackupToast();
+      }
+      try {
+        const result = await callAction<{
+          status: "adopted" | "already-adopted" | "rebase" | "stale";
+          adoptedRevision: string | null;
+          adoptedBody: string | null;
+          stateBase64: string;
+          typingInHistory?: true;
+        }>("adopt-document-snapshot", {
+          id: documentId,
+          revision,
+          ...(update
+            ? {
+                adoptionUpdateBase64: bytesToBase64(update),
+                mergeOnServer: last ? "last" : "first",
+              }
+            : { mergeOnServer: "only" }),
+          ...(vector ? { editorStateVectorBase64: bytesToBase64(vector) } : {}),
+          ...(ydoc ? { editorClientId: ydoc.clientID } : {}),
+          ...(holdsUnsaved ? { editorHoldsUnsaved: true } : {}),
+        });
+        if (
+          adoptMountedRef.current &&
+          adoptAttemptGenRef.current === attemptGen
+        ) {
+          dismissAdoptBackupToast();
+        }
+        if (result.typingInHistory) onTypingInHistoryRef.current?.(revision);
+        return {
+          status: result.status,
+          adoptedRevision: result.adoptedRevision,
+          adoptedBody: result.adoptedBody,
+          state: Uint8Array.from(atob(result.stateBase64), (char) =>
+            char.charCodeAt(0),
+          ),
+        };
+      } catch (error) {
+        if (
+          !adoptMountedRef.current ||
+          adoptAttemptGenRef.current !== attemptGen
+        ) {
+          throw error;
+        }
+        const errCode =
+          error && typeof error === "object"
+            ? "errorCode" in error && typeof error.errorCode === "string"
+              ? error.errorCode
+              : "code" in error && typeof error.code === "string"
+                ? error.code
+                : null
+            : null;
+        if (errCode === "history_backup_failed") {
+          if (adoptBackupToastRef.current?.key !== toastKey) {
+            dismissAdoptBackupToast();
+            const toastId = toast.error(
+              "We couldn't back up your latest text, so the newer version isn't shown yet. Your text is still here. We'll keep trying.",
+              { duration: Infinity },
+            );
+            adoptBackupToastRef.current = { key: toastKey, toastId };
+          }
+        } else {
+          dismissAdoptBackupToast();
+        }
+        throw error;
+      }
     },
-    [documentId],
+    [documentId, dismissAdoptBackupToast, editor, sendTypingFirst, ydoc],
+  );
+  const requestServerMerge = useCallback(
+    ({ revision }: { revision: string }) =>
+      adoptSnapshot({ revision, update: null }),
+    [adoptSnapshot],
+  );
+  const requestSavedBody = useCallback(
+    (request: { revision: string; update: Uint8Array }) =>
+      adoptSnapshot({ ...request, last: true }),
+    [adoptSnapshot],
   );
   const onInitialSeedError = useCallback(
     (error: unknown) => {
@@ -6018,7 +6182,12 @@ export function VisualEditor({
     requestInitialSeed:
       ydoc && editable && documentId ? requestInitialSeed : undefined,
     requestSnapshotAdoption:
-      ydoc && editable && documentId ? requestSnapshotAdoption : undefined,
+      ydoc && editable && documentId ? adoptSnapshot : undefined,
+    requestServerMerge:
+      ydoc && editable && documentId ? requestServerMerge : undefined,
+    requestSavedBody:
+      ydoc && editable && documentId ? requestSavedBody : undefined,
+    holdsNothingUnsaved,
     onInitialSeedError,
     overlapPolicy: "prefer-live",
     keepTrailingBlankLine: !suggesting,
@@ -6041,6 +6210,20 @@ export function VisualEditor({
     if (shouldSkipMediaDraftPersistence(editor)) return;
     void persistEditorContent(editor, { userInitiated: true });
   }, [collabState.initialSeedPending, editable, editor, persistEditorContent]);
+  const onLiveContentShownRef = useRef(onLiveContentShown);
+  onLiveContentShownRef.current = onLiveContentShown;
+  useEffect(() => {
+    if (editor.isDestroyed || !editable || !ydoc) return;
+    if (!collabSynced || collabState.initialSeedPending) return;
+    onLiveContentShownRef.current?.(getCollabMarkdown(editor));
+  }, [
+    collabState.initialSeedPending,
+    collabSynced,
+    editable,
+    editor,
+    getCollabMarkdown,
+    ydoc,
+  ]);
   // Another tab's change that deletes what this tab wrote replaces the typing.
   // A change elsewhere on the page merges with it, and the page saves both.
   useEffect(() => {
