@@ -1,7 +1,7 @@
 import { resolveCredential } from "./credentials";
 import { requireRequestCredentialContext } from "./credentials-context";
 
-const API_BASE = "https://api.twitterapi.io";
+const API_BASE = "https://api.xdataapi.io";
 export const X_POST_READ_USD = 0.00015;
 export const X_USER_READ_USD = 0.00018;
 export const X_TIMELINE_PAGE_SIZE = 20;
@@ -71,11 +71,11 @@ export function compareXIds(a: string, b: string): number {
 }
 
 export async function xBearerToken(): Promise<string> {
-  const ctx = requireRequestCredentialContext("TWITTER_BEARER_TOKEN");
-  const token = await resolveCredential("TWITTER_BEARER_TOKEN", ctx);
+  const ctx = requireRequestCredentialContext("XDATAAPI_API_KEY");
+  const token = await resolveCredential("XDATAAPI_API_KEY", ctx);
   if (!token) {
     throw xError(
-      "No TwitterAPI.io API key is saved. Add one under Data Sources → X / Twitter.",
+      "No xdataapi.io API key is saved. Add one under Data Sources → X / Twitter.",
       "x_bearer_token_missing",
       0,
       424,
@@ -101,17 +101,21 @@ function decode(text: string): { body: unknown } | null {
   }
 }
 
+function errorOf(body: Record<string, unknown> | null) {
+  return body && isRecord(body.error) ? body.error : null;
+}
+
 function refusalDetail(body: Record<string, unknown> | null, status: number) {
-  if (!body) return `HTTP ${status}`;
-  const detail = body.detail;
-  return (
-    textOf(body.message) ??
-    textOf(body.msg) ??
-    textOf(detail) ??
-    (detail === undefined ? undefined : JSON.stringify(detail)) ??
-    textOf(body.error) ??
-    `HTTP ${status}`
-  );
+  const error = errorOf(body);
+  return textOf(error?.message) ?? textOf(error?.code) ?? `HTTP ${status}`;
+}
+
+type XNotFound = XRequestError & { reason: string | null; detail: string };
+
+function notFound(error: unknown): XNotFound | null {
+  return (error as { errorCode?: unknown } | null)?.errorCode === "x_not_found"
+    ? (error as XNotFound)
+    : null;
 }
 
 async function send(
@@ -136,7 +140,7 @@ async function send(
   } catch (error) {
     if (!timeout.aborted) throw error;
     throw xError(
-      `TwitterAPI.io ${path} didn't answer within ${X_REQUEST_TIMEOUT_MS / 1000} seconds.`,
+      `xdataapi.io ${path} didn't answer within ${X_REQUEST_TIMEOUT_MS / 1000} seconds.`,
       "x_request_timed_out",
       null,
     );
@@ -146,7 +150,7 @@ async function send(
   if (res.ok) {
     if (!body) {
       throw xError(
-        `TwitterAPI.io ${path} answered with a body that is not a JSON object.`,
+        `xdataapi.io ${path} answered with a body that is not a JSON object.`,
         "x_unexpected_response",
         null,
         res.status,
@@ -157,133 +161,72 @@ async function send(
   const detail = refusalDetail(body, res.status);
   if (res.status === 402) {
     throw xError(
-      `TwitterAPI.io is out of credits, so it stopped serving reads. Top up in your TwitterAPI.io dashboard: ${detail}`,
+      `xdataapi.io is out of credits, so it stopped serving reads. Top up in your xdataapi.io dashboard: ${detail}`,
       "x_spending_limit_reached",
       0,
       res.status,
     );
   }
-  if (res.status === 401 || res.status === 403) {
+  if (res.status === 401) {
     throw xError(
-      `TwitterAPI.io refused the saved API key. Check it in your TwitterAPI.io dashboard: ${detail}`,
+      `xdataapi.io refused the saved API key. Check it in your xdataapi.io dashboard: ${detail}`,
       "x_token_rejected",
       0,
       res.status,
     );
   }
+  if (res.status === 404) {
+    throw Object.assign(
+      xError(
+        `xdataapi.io ${path} found nothing: ${detail}`,
+        "x_not_found",
+        0,
+        res.status,
+      ),
+      { reason: textOf(errorOf(body)?.reason) ?? null, detail },
+    );
+  }
   if (res.status === 429) {
     throw xError(
-      `TwitterAPI.io rate-limited the request: ${detail}`,
+      `xdataapi.io rate-limited the request: ${detail}`,
       "x_rate_limited",
       0,
       res.status,
     );
   }
   throw xError(
-    `TwitterAPI.io ${path} returned ${res.status}: ${detail}`,
+    `xdataapi.io ${path} returned ${res.status}: ${detail}`,
     "x_request_failed",
     null,
     res.status,
   );
 }
 
-function failedMessage(body: Record<string, unknown>): string | null {
-  return body.status === "error"
-    ? (textOf(body.msg) ?? textOf(body.message) ?? "no detail")
-    : null;
-}
-
-function requireSuccess(path: string, body: Record<string, unknown>): void {
-  const failed = failedMessage(body);
-  if (failed !== null) {
-    throw xError(
-      `TwitterAPI.io ${path} reported a problem: ${failed}`,
-      "x_request_failed",
-      null,
-    );
-  }
-  if (body.status !== "success") {
-    throw xError(
-      `TwitterAPI.io ${path} answered without a success or error status.`,
-      "x_unexpected_response",
-      null,
-    );
-  }
-}
-
-const MONTHS = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
-];
-
-const CREATED_AT =
-  /^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) ([A-Z][a-z]{2}) (\d{1,2}) (\d{2}):(\d{2}):(\d{2}) ([+-])(\d{2})(\d{2}) (\d{4})$/;
+const CREATED_AT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/;
 
 export function parseXCreatedAt(value: unknown): string | null {
-  const match = typeof value === "string" ? CREATED_AT.exec(value) : null;
-  if (!match) return null;
-  const [, monthName, day, hour, minute, second, sign, offH, offM, year] =
-    match;
-  const month = MONTHS.indexOf(String(monthName));
-  if (
-    month === -1 ||
-    Number(offM) >= 60 ||
-    Number(offH) * 60 + Number(offM) > 14 * 60
-  ) {
-    return null;
-  }
-  const local = Date.UTC(
-    Number(year),
-    month,
-    Number(day),
-    Number(hour),
-    Number(minute),
-    Number(second),
-  );
-  const check = new Date(local);
-  if (
-    check.getUTCDate() !== Number(day) ||
-    check.getUTCHours() !== Number(hour) ||
-    check.getUTCMinutes() !== Number(minute) ||
-    check.getUTCSeconds() !== Number(second)
-  ) {
-    return null;
-  }
-  const offset =
-    (sign === "-" ? -1 : 1) * (Number(offH) * 60 + Number(offM)) * 60_000;
-  return new Date(local - offset).toISOString();
+  if (typeof value !== "string" || !CREATED_AT.test(value)) return null;
+  const time = Date.parse(value);
+  if (!Number.isFinite(time)) return null;
+  const iso = new Date(time).toISOString();
+  return iso.slice(0, 19) === value.slice(0, 19) ? iso : null;
 }
-
-type RawUrlEntity = {
-  url?: string;
-  expanded_url?: string;
-  display_url?: string;
-};
 
 type RawPost = {
   id?: unknown;
   text?: unknown;
-  createdAt?: unknown;
-  isReply?: unknown;
-  isRetweet?: unknown;
-  entities?: { urls?: unknown };
+  created_at?: unknown;
+  is_reply?: unknown;
+  is_retweet?: unknown;
+  is_pinned?: unknown;
+  urls?: unknown;
   quoted_tweet?: unknown;
-  viewCount?: unknown;
-  likeCount?: unknown;
-  retweetCount?: unknown;
-  replyCount?: unknown;
-  quoteCount?: unknown;
-  bookmarkCount?: unknown;
+  views?: unknown;
+  likes?: unknown;
+  retweets?: unknown;
+  replies?: unknown;
+  quotes?: unknown;
+  bookmarks?: unknown;
 };
 
 function count(value: unknown): number | null {
@@ -292,19 +235,19 @@ function count(value: unknown): number | null {
     : null;
 }
 
-function link(entity: RawUrlEntity): XPostLink {
+function link(href: string): XPostLink {
   return {
-    url: textOf(entity.url) ?? null,
-    expandedUrl: textOf(entity.expanded_url) ?? null,
+    url: null,
+    expandedUrl: href,
     unwoundUrl: null,
-    displayUrl: textOf(entity.display_url) ?? null,
+    displayUrl: null,
   };
 }
 
 function quotedLink(raw: unknown): XPostLink[] {
   if (!isRecord(raw)) return [];
   const id = textOf(raw.id);
-  const author = isRecord(raw.author) ? textOf(raw.author.userName) : undefined;
+  const author = isRecord(raw.author) ? textOf(raw.author.handle) : undefined;
   if (!id || !/^\d+$/.test(id) || !author) return [];
   return [
     {
@@ -317,12 +260,12 @@ function quotedLink(raw: unknown): XPostLink[] {
 }
 
 function postMetrics(raw: RawPost): XPostMetrics | null {
-  const views = count(raw.viewCount);
-  const likes = count(raw.likeCount);
-  const reposts = count(raw.retweetCount);
-  const replies = count(raw.replyCount);
-  const quotes = count(raw.quoteCount);
-  const bookmarks = count(raw.bookmarkCount);
+  const views = count(raw.views);
+  const likes = count(raw.likes);
+  const reposts = count(raw.retweets);
+  const replies = count(raw.replies);
+  const quotes = count(raw.quotes);
+  const bookmarks = count(raw.bookmarks);
   if (
     views === null ||
     likes === null ||
@@ -342,11 +285,11 @@ function postId(raw: RawPost): string | null {
 
 export function parseXPost(raw: RawPost): XPost | null {
   const id = postId(raw);
-  const createdAt = parseXCreatedAt(raw.createdAt);
+  const createdAt = parseXCreatedAt(raw.created_at);
   const metrics = postMetrics(raw);
   if (!id || !createdAt || !metrics) return null;
-  const urls = Array.isArray(raw.entities?.urls)
-    ? (raw.entities.urls.filter(isRecord) as RawUrlEntity[])
+  const urls = Array.isArray(raw.urls)
+    ? raw.urls.filter((href): href is string => typeof href === "string")
     : [];
   return {
     id,
@@ -358,7 +301,7 @@ export function parseXPost(raw: RawPost): XPost | null {
 }
 
 const POST_FIELDS =
-  "id, createdAt, viewCount, likeCount, retweetCount, replyCount, quoteCount and bookmarkCount";
+  "id, created_at, views, likes, retweets, replies, quotes and bookmarks";
 
 function fieldsMissing(
   path: string,
@@ -367,28 +310,14 @@ function fieldsMissing(
   billed: number,
 ): XRequestError {
   return xError(
-    `TwitterAPI.io ${path} returned ${missing} of ${returned} posts without all of ${POST_FIELDS}. TwitterAPI.io may have renamed a field.`,
+    `xdataapi.io ${path} returned ${missing} of ${returned} posts without all of ${POST_FIELDS}. xdataapi.io may have renamed a field.`,
     "x_fields_missing",
     billed,
   );
 }
 
-function accountProblem(message: string): "missing" | "unavailable" | null {
-  if (
-    /\b(?:user|account|profile)\s+(?:(?:is|was|has been)\s+)?(?:not\s*found|does(?:n't| not) exist)\b/i.test(
-      message,
-    )
-  ) {
-    return "missing";
-  }
-  if (
-    /\b(?:user|account|profile)\s+(?:(?:is|was|has been)\s+)?(?:suspended|protected|private|unavailable)\b/i.test(
-      message,
-    )
-  ) {
-    return "unavailable";
-  }
-  return null;
+function isMissingAccount(error: XNotFound): boolean {
+  return error.reason === null || error.reason === "nonexistent";
 }
 
 export type XUserLookup =
@@ -400,35 +329,26 @@ export async function lookupXUser(
   username: string,
   signal?: AbortSignal,
 ): Promise<XUserLookup> {
-  const path = "/twitter/user/info";
-  const body = await send(token, path, { userName: username }, signal);
-  const failed = failedMessage(body);
-  if (failed !== null) {
-    const problem = accountProblem(failed);
-    if (!problem) requireSuccess(path, body);
+  const path = `/v1/users/${encodeURIComponent(username)}`;
+  let body: Record<string, unknown>;
+  try {
+    body = await send(token, path, {}, signal);
+  } catch (error) {
+    const absent = notFound(error);
+    if (!absent) throw error;
     return {
       user: null,
-      missing: problem === "missing",
-      reason: failed,
+      missing: isMissingAccount(absent),
+      reason: absent.reason ?? absent.detail,
       billed: 1,
     };
   }
-  requireSuccess(path, body);
   const data = isRecord(body.data) ? body.data : null;
-  if (data?.unavailable === true) {
-    return {
-      user: null,
-      missing: false,
-      reason:
-        textOf(data.unavailableReason) ?? textOf(data.message) ?? "unavailable",
-      billed: 1,
-    };
-  }
   const id = textOf(data?.id);
-  const name = textOf(data?.userName);
+  const name = textOf(data?.handle);
   if (!id || !/^\d+$/.test(id) || !name) {
     throw xError(
-      `TwitterAPI.io ${path} returned an account without an id or userName.`,
+      `xdataapi.io ${path} returned an account without an id or handle.`,
       "x_fields_missing",
       1,
     );
@@ -447,26 +367,18 @@ export type XTimelinePage = {
   billed: number;
 };
 
-function timelineFailure(path: string, message: string): XRequestError {
-  const problem = accountProblem(message);
-  if (problem === "missing") {
+function timelineFailure(error: XNotFound): XRequestError {
+  if (isMissingAccount(error)) {
     return xError(
-      `TwitterAPI.io has no account behind this id: ${message}`,
+      `xdataapi.io has no account behind this id: ${error.detail}`,
       "x_account_not_found",
-      null,
-    );
-  }
-  if (problem === "unavailable") {
-    return xError(
-      `TwitterAPI.io won't serve this account's posts: ${message}`,
-      "x_account_unavailable",
-      null,
+      0,
     );
   }
   return xError(
-    `TwitterAPI.io ${path} reported a problem: ${message}`,
-    "x_request_failed",
-    null,
+    `xdataapi.io won't serve this account's posts: ${error.reason}`,
+    "x_account_unavailable",
+    0,
   );
 }
 
@@ -476,44 +388,44 @@ export async function listXUserPostsPage(
   cursor: string,
   signal?: AbortSignal,
 ): Promise<XTimelinePage> {
-  const path = "/twitter/user/last_tweets";
-  const body = await send(
-    token,
-    path,
-    { userId, cursor, includeReplies: "false" },
-    signal,
-  );
-  const failed = failedMessage(body);
-  if (failed !== null) throw timelineFailure(path, failed);
-  requireSuccess(path, body);
-  const data = isRecord(body.data) ? body.data : null;
-  if (!data || !Array.isArray(data.tweets)) {
+  const path = `/v1/users/${encodeURIComponent(userId)}/tweets`;
+  let body: Record<string, unknown>;
+  try {
+    body = await send(
+      token,
+      path,
+      {
+        count: String(X_TIMELINE_PAGE_SIZE),
+        replies: "false",
+        ...(cursor ? { cursor } : {}),
+      },
+      signal,
+    );
+  } catch (error) {
+    const absent = notFound(error);
+    throw absent ? timelineFailure(absent) : error;
+  }
+  if (!Array.isArray(body.data)) {
     throw xError(
-      `TwitterAPI.io ${path} answered without a list of posts.`,
+      `xdataapi.io ${path} answered without a list of posts.`,
       "x_unexpected_response",
       null,
     );
   }
-  const raws: unknown[] = [...data.tweets];
-  const pin = isRecord(data.pin_tweet) ? (data.pin_tweet as RawPost) : null;
-  const pinnedId = pin ? postId(pin) : null;
-  if (
-    pin &&
-    !data.tweets.some((raw) => isRecord(raw) && raw.id === pin.id && pin.id)
-  ) {
-    raws.push(pin);
-  }
+  const raws: unknown[] = body.data;
+  const pin = raws.find((raw) => isRecord(raw) && raw.is_pinned === true);
+  const pinnedId = isRecord(pin) ? postId(pin as RawPost) : null;
   const billed = Math.max(1, raws.length);
   const entries: XTimelineEntry[] = [];
   for (const raw of raws) {
     if (!isRecord(raw)) continue;
     const post = raw as RawPost;
     const id = postId(post);
-    const createdAt = parseXCreatedAt(post.createdAt);
+    const createdAt = parseXCreatedAt(post.created_at);
     if (!id || !createdAt) continue;
-    if (post.isRetweet === true || post.isReply === true) {
+    if (post.is_retweet === true || post.is_reply === true) {
       entries.push({
-        kind: post.isRetweet === true ? "retweet" : "reply",
+        kind: post.is_retweet === true ? "retweet" : "reply",
         id,
         createdAt,
       });
@@ -530,27 +442,15 @@ export async function listXUserPostsPage(
       billed,
     );
   }
-  if (typeof body.has_next_page !== "boolean") {
+  const next = body.next_cursor;
+  if (next !== undefined && !textOf(next)) {
     throw xError(
-      `TwitterAPI.io ${path} didn't say whether more posts follow.`,
+      `xdataapi.io ${path} sent a next_cursor that is not a cursor.`,
       "x_unexpected_response",
       billed,
     );
   }
-  const nextCursor = textOf(body.next_cursor) ?? null;
-  if (body.has_next_page && !nextCursor) {
-    throw xError(
-      `TwitterAPI.io ${path} said more posts follow but sent no cursor for them.`,
-      "x_unexpected_response",
-      billed,
-    );
-  }
-  return {
-    entries,
-    pinnedId,
-    nextCursor: body.has_next_page ? nextCursor : null,
-    billed,
-  };
+  return { entries, pinnedId, nextCursor: textOf(next) ?? null, billed };
 }
 
 export async function lookupXPosts(
@@ -561,30 +461,26 @@ export async function lookupXPosts(
   if (ids.length === 0) return { posts: [], unavailable: [], billed: 0 };
   if (ids.length > X_LOOKUP_BATCH_SIZE) {
     throw xError(
-      `TwitterAPI.io looks up at most ${X_LOOKUP_BATCH_SIZE} posts at once.`,
+      `The X client looks up at most ${X_LOOKUP_BATCH_SIZE} posts at once.`,
       "x_too_many_posts",
       0,
     );
   }
-  const path = "/twitter/tweets";
-  const body = await send(token, path, { tweet_ids: ids.join(",") }, signal);
-  requireSuccess(path, body);
-  if (!Array.isArray(body.tweets)) {
+  const path = "/v1/tweets/batch";
+  const body = await send(token, path, { ids: ids.join(",") }, signal);
+  if (!Array.isArray(body.data)) {
     throw xError(
-      `TwitterAPI.io ${path} answered without a list of posts.`,
+      `xdataapi.io ${path} answered without a list of posts.`,
       "x_unexpected_response",
       null,
     );
   }
-  const billed = Math.max(1, ids.length, body.tweets.length);
+  const billed = Math.max(1, ids.length, body.data.length);
   const asked = new Set(ids);
-  const named = body.tweets.filter(
-    (raw) => !(isRecord(raw) && (raw.id === "" || raw.id === undefined)),
-  );
   const posts: XPost[] = [];
-  for (const raw of named) {
+  for (const raw of body.data) {
     const post = isRecord(raw) ? parseXPost(raw as RawPost) : null;
-    if (!post) throw fieldsMissing(path, 1, body.tweets.length, billed);
+    if (!post) throw fieldsMissing(path, 1, body.data.length, billed);
     if (asked.has(post.id)) posts.push(post);
   }
   const returned = new Set(posts.map((post) => post.id));
@@ -596,12 +492,12 @@ export async function lookupXPosts(
 }
 
 export async function testXApiKey(token: string): Promise<{ credits: number }> {
-  const path = "/oapi/my/info";
+  const path = "/v1/me";
   const body = await send(token, path, {});
-  const credits = body.recharge_credits;
+  const credits = body.balance;
   if (typeof credits !== "number" || !Number.isFinite(credits)) {
     throw xError(
-      `TwitterAPI.io ${path} answered without a number of recharge_credits.`,
+      `xdataapi.io ${path} answered without a number for balance.`,
       "x_unexpected_response",
       null,
     );

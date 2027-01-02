@@ -592,7 +592,7 @@ export const xStep: ContentStep = {
       }
       if (unavailable.length > 0) {
         notes.push(
-          `TwitterAPI.io didn't return ${unavailable.join(", ")}, so they were skipped.`,
+          `xdataapi.io didn't return ${unavailable.join(", ")}, so they were skipped.`,
         );
       }
       const accounts = config.accounts.flatMap((account) => {
@@ -712,7 +712,7 @@ export const xStep: ContentStep = {
             await saveAccount(entry, held, items, snapshots);
             if (page.nextCursor === pageCursor) {
               notes.push(
-                `TwitterAPI.io's next page of @${user.username}'s posts was the same page again, so the run stopped reading them; the next run reads them again from the newest.`,
+                `xdataapi.io's next page of @${user.username}'s posts was the same page again, so the run stopped reading them; the next run reads them again from the newest.`,
               );
               break;
             }
@@ -841,7 +841,7 @@ export const xStep: ContentStep = {
       }
       if (held > 0) {
         notes.push(
-          `TwitterAPI.io didn't return ${plural(held, "post", "posts")} due a re-read; ${held === 1 ? "it" : "they"} may have been deleted or made private. The next run tries again while the window is open.`,
+          `xdataapi.io didn't return ${plural(held, "post", "posts")} due a re-read; ${held === 1 ? "it" : "they"} may have been deleted or made private. The next run tries again while the window is open.`,
         );
       }
     } catch (error) {

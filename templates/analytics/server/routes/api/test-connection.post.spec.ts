@@ -108,11 +108,11 @@ describe("test-connection", () => {
     });
   });
 
-  it("tests the X source's TwitterAPI.io key against the account endpoint, which returns no posts", async () => {
+  it("tests the X source's xdataapi.io key against the account endpoint, which returns no posts", async () => {
     mocks.body = { source: "twitter" };
-    mocks.resolveCredential.mockResolvedValue("twitterapi-example-key");
+    mocks.resolveCredential.mockResolvedValue("xdataapi-example-key");
     vi.mocked(fetch).mockResolvedValueOnce(
-      new Response(JSON.stringify({ recharge_credits: 90_000 }), {
+      new Response(JSON.stringify({ balance: 90_000 }), {
         status: 200,
       }),
     );
@@ -122,13 +122,13 @@ describe("test-connection", () => {
       credits: 90_000,
     });
     expect(mocks.resolveCredential).toHaveBeenCalledWith(
-      "TWITTER_BEARER_TOKEN",
+      "XDATAAPI_API_KEY",
       mocks.ctx,
     );
     const [url, init] = vi.mocked(fetch).mock.calls[0] ?? [];
-    expect(String(url)).toBe("https://api.twitterapi.io/oapi/my/info");
+    expect(String(url)).toBe("https://api.xdataapi.io/v1/me");
     expect(new Headers(init?.headers).get("x-api-key")).toBe(
-      "twitterapi-example-key",
+      "xdataapi-example-key",
     );
 
     vi.mocked(fetch).mockResolvedValueOnce(
@@ -136,21 +136,20 @@ describe("test-connection", () => {
     );
     await expect(handler({} as never)).resolves.toEqual({
       ok: false,
-      error: expect.stringContaining("without a number of recharge_credits"),
+      error: expect.stringContaining("without a number for balance"),
     });
 
     vi.mocked(fetch).mockResolvedValueOnce(
       new Response(
         JSON.stringify({
-          error: "Unauthorized",
-          message: "API key is invalid",
+          error: { code: "invalid_key", message: "The key is wrong" },
         }),
         { status: 401 },
       ),
     );
     await expect(handler({} as never)).resolves.toEqual({
       ok: false,
-      error: expect.stringContaining("TwitterAPI.io refused the saved API key"),
+      error: expect.stringContaining("xdataapi.io refused the saved API key"),
     });
     expect(mocks.setResponseStatus).toHaveBeenCalledWith({}, 401);
   });
