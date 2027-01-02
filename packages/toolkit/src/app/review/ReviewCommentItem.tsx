@@ -11,6 +11,7 @@ import { CommentBody } from "./CommentBody.js";
 import { resolveReviewAgent } from "./review-agent.js";
 import { reviewCommentImages } from "./review-comment-images.js";
 import { ReviewAuthorAvatar } from "./ReviewAuthorAvatar.js";
+import { ReviewCommentRow } from "./ReviewCommentRow.js";
 import {
   ReviewReactionBar,
   type ReviewReactionBarProps,
@@ -95,35 +96,32 @@ export function ReviewCommentItem({
   }
 
   return (
-    <div
-      className={cn("flex min-w-0 flex-col gap-1 px-3 pt-3", className)}
+    <ReviewCommentRow
+      className={className}
       data-review-comment={comment.id}
       data-review-comment-variant={variant}
-    >
-      <div className="flex min-w-0 items-center gap-2">
+      avatar={
         <ReviewAuthorAvatar
           name={author}
           email={comment.authorEmail}
           agent={agent}
           size={24}
         />
-        <div className="flex min-w-0 flex-1 items-baseline gap-2">
-          <span className="flex min-w-0 items-center gap-0.5">
-            <span className="truncate text-sm font-semibold text-foreground">
-              {author}
-            </span>
-            {showAgentBadge ? (
-              <span className="inline-flex h-5 shrink-0 items-center rounded-md border border-border px-2 py-0.5 text-xs font-semibold text-muted-foreground">
-                {agentBadgeLabel}
-              </span>
-            ) : null}
+      }
+      name={author}
+      badge={
+        showAgentBadge ? (
+          <span className="inline-flex h-5 shrink-0 items-center rounded-md border border-border px-2 py-0.5 text-xs font-semibold text-muted-foreground">
+            {agentBadgeLabel}
           </span>
-          <time
-            className="shrink-0 text-sm text-muted-foreground"
-            dateTime={comment.createdAt}
-          >
-            {formatReviewCommentRelativeTime(comment.createdAt, formatters)}
-          </time>
+        ) : null
+      }
+      timestamp={{
+        label: formatReviewCommentRelativeTime(comment.createdAt, formatters),
+        dateTime: comment.createdAt,
+      }}
+      status={
+        <>
           {unread ? (
             <>
               <span
@@ -138,43 +136,44 @@ export function ReviewCommentItem({
               {resolvedLabel}
             </span>
           ) : null}
-        </div>
-        {menu}
-      </div>
-      <div className="min-w-0 ps-8">
-        {!bodyIsResolutionNote ? (
-          <CommentBody
-            body={comment.body}
-            mentions={comment.mentions}
-            className="text-sm leading-6 text-foreground"
+        </>
+      }
+      actions={menu}
+      footer={
+        showReactions ? (
+          <ReviewReactionBar
+            className="ps-[26px]"
+            reactions={reactions}
+            canReact={canReact}
+            choices={reactionChoices}
+            addReactionLabel={addReactionLabel}
+            reactionLabel={reactionLabel}
+            onReact={handleReact}
           />
-        ) : null}
-        {resolutionNote ? (
-          <div
-            className="mt-1.5 flex min-w-0 items-start gap-1.5 rounded-md bg-muted/60 px-2 py-1.5 text-muted-foreground"
-            aria-label={resolvedLabel}
-          >
-            <IconCircleCheck className="mt-0.5 size-3.5 shrink-0" />
-            <CommentBody
-              body={resolutionNote}
-              className="min-w-0 text-xs leading-4"
-            />
-          </div>
-        ) : null}
-        <ReviewCommentAttachmentStrip comment={comment} />
-      </div>
-      {showReactions ? (
-        <ReviewReactionBar
-          className="ps-[26px]"
-          reactions={reactions}
-          canReact={canReact}
-          choices={reactionChoices}
-          addReactionLabel={addReactionLabel}
-          reactionLabel={reactionLabel}
-          onReact={handleReact}
+        ) : null
+      }
+    >
+      {!bodyIsResolutionNote ? (
+        <CommentBody
+          body={comment.body}
+          mentions={comment.mentions}
+          className="text-sm leading-6 text-foreground"
         />
       ) : null}
-    </div>
+      {resolutionNote ? (
+        <div
+          className="mt-1.5 flex min-w-0 items-start gap-1.5 rounded-md bg-muted/60 px-2 py-1.5 text-muted-foreground"
+          aria-label={resolvedLabel}
+        >
+          <IconCircleCheck className="mt-0.5 size-3.5 shrink-0" />
+          <CommentBody
+            body={resolutionNote}
+            className="min-w-0 text-xs leading-4"
+          />
+        </div>
+      ) : null}
+      <ReviewCommentAttachmentStrip comment={comment} />
+    </ReviewCommentRow>
   );
 }
 

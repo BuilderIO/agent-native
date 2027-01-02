@@ -1,20 +1,28 @@
-import { useChatModels } from "@agent-native/core/client/agent-chat";
+import {
+  useChatModels,
+  type AgentComposerReference,
+} from "@agent-native/core/client/agent-chat";
 import { useAvatarUrl } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
+import type { ReviewMention } from "@agent-native/core/review/types";
 import {
   DEFAULT_REASONING_EFFORT,
   getReasoningEffortOptionsForModel,
 } from "@agent-native/core/shared";
 import {
+  ReviewCommentComposer,
+  type ReviewCommentComposerHandle,
+  type ReviewComposerMentionMenu,
+  ReviewCommentImagePicker,
   ReviewCommentImageStrip,
   useReviewCommentImageUpload,
 } from "@agent-native/toolkit/app/review";
 import {
-  PromptComposer,
+  MentionPopover,
+  mentionItemsForQuery,
   type MentionItem,
   type ComposerTextReference,
   type ComposerTextSelection,
-  type Reference,
   type TiptapComposerHandle,
 } from "@agent-native/toolkit/composer";
 import { useFocusWithinThroughPress } from "@agent-native/toolkit/hooks/use-focus-within-through-press";
@@ -37,11 +45,13 @@ import {
   IconPhoto,
 } from "@tabler/icons-react";
 import {
+  type ComponentRef,
   type DragEvent,
   forwardRef,
   useCallback,
   useEffect,
   useImperativeHandle,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -114,7 +124,7 @@ export function aiRecipientMention(
 }
 
 export function mentionLabel(member: MentionMember): string {
-  return member.name?.trim() || member.email.split("@")[0];
+  return member.name?.trim() || member.email.split("@")[0] || member.email;
 }
 
 export interface CommentAiSubmitPayload extends CommentAiSelection {
@@ -131,6 +141,7 @@ export interface CommentAiDraft {
 export type CommentDiscardKind = "comment" | "reply" | "edit";
 
 interface CommentComposerProps {
+  editing?: boolean;
   value: string;
   onChange: (value: string) => void;
   onSubmit: () => void;
@@ -147,6 +158,7 @@ interface CommentComposerProps {
   onAiDraftChange?: (draft: CommentAiDraft | null) => void;
   aiModelStorageKey?: string;
   t3Agents?: boolean;
+  t3TagOnly?: boolean;
   t3Discussion?: string;
   /**
    * The AI can reply or suggest changes but not apply them, as in a Blocks
@@ -210,6 +222,16 @@ function providerMedia(selection: CommentAiSelection) {
  */
 function sendableAiMode(mode: CommentAiMode, suggestOnly = false) {
   return suggestOnly && mode === "apply-resolve" ? "auto" : mode;
+}
+
+function reviewChip(reference: AgentComposerReference): ReviewMention {
+  if (reference.refType === MEMBER_REFERENCE_TYPE)
+    return { label: reference.label, email: reference.refId ?? null };
+  const agent = reference.metadata?.mention as CommentAgentMention | undefined;
+  return {
+    label: reference.label,
+    id: `agent:${reference.refType}:${reference.refId ?? ""}:${agent?.thread ?? ""}`,
+  };
 }
 
 function aiReference(draft: CommentAiDraft) {
@@ -389,6 +411,8 @@ export const CommentComposer = forwardRef<
     aiModelStorageKey,
     aiSuggestOnly,
     t3Agents: t3AgentsEnabled = true,
+    t3TagOnly = false,
+    editing = false,
     t3Discussion,
     onEscape,
     confirmEscape = false,
@@ -417,35 +441,45 @@ export const CommentComposer = forwardRef<
     {},
   );
   const wrapperRef = useRef<HTMLDivElement>(null);
-  const composerRef = useRef<TiptapComposerHandle>(null);
+  const reviewRef = useRef<ReviewCommentComposerHandle>(null);
+  const menuRef = useRef<ComponentRef<typeof MentionPopover>>(null);
+  const [activeOptionId, setActiveOptionId] = useState<string>();
+  const focusComposer = () => reviewRef.current?.focus("keep");
   const [composerReady, setComposerReady] = useState(false);
-  const bindComposer = useCallback((handle: TiptapComposerHandle | null) => {
-    composerRef.current = handle;
-    if (handle) setComposerReady(true);
+  const agents = useRef(new Map<string, AgentComposerReference>());
+  const remember = useCallback((reference: AgentComposerReference) => {
+    const chip = reviewChip(reference);
+    if (chip.id) agents.current.set(chip.id, reference);
+    return chip;
   }, []);
-  const [initialReferences] = useState(() =>
-    textReferences(value, mentions, aiDraft),
+  const references = useMemo(
+    () => textReferences(value, mentions, aiDraft),
+    [value, mentions, aiDraft],
   );
-  const aiReferenceSeen = useRef(false);
-  const hydratingControlledText = useRef(false);
-  const lastEditorValue = useRef(value);
+  useLayoutEffect(() => {
+    for (const { reference } of references) remember(reference);
+  }, [references, remember]);
+  const recipientId = useCallback(
+    (type: string) =>
+      reviewRef.current
+        ?.getMentionChips()
+        .find((chip) => chip.id?.startsWith(`agent:${type}:`))?.id ?? undefined,
+    [],
+  );
+  const replaceReference = useCallback(
+    (type: string, reference: AgentComposerReference | null) => {
+      const chip = reference && remember(reference);
+      const previous = recipientId(type) ?? chip?.id;
+      if (previous) reviewRef.current?.replaceMention(previous, chip);
+    },
+    [recipientId, remember],
+  );
   const aiEnabled = Boolean(onAiSubmit && onAiDraftChange && aiModelStorageKey);
   const models = useChatModels({
     enabled: aiEnabled,
     storageKey: aiModelStorageKey ?? null,
     unavailableSelectionPolicy: "require-explicit",
   });
-  const aiDraftRef = useRef(aiDraft);
-  const onAiDraftChangeRef = useRef(onAiDraftChange);
-  const mentionsRef = useRef(mentions);
-  const onMentionsChangeRef = useRef(onMentionsChange);
-  const onModelChangeRef = useRef(models.onModelChange);
-  aiDraftRef.current = aiDraft;
-  onAiDraftChangeRef.current = onAiDraftChange;
-  mentionsRef.current = mentions;
-  onMentionsChangeRef.current = onMentionsChange;
-  onModelChangeRef.current = models.onModelChange;
-
   // Escape cancels the draft, asking first while it holds unsent text.
   const [confirmingDiscard, setConfirmingDiscard] =
     useState<CommentDiscardKind | null>(null);
@@ -459,7 +493,7 @@ export const CommentComposer = forwardRef<
       onEscape?.();
       return;
     }
-    keptSelectionRef.current = composerRef.current?.getSelection() ?? null;
+    keptSelectionRef.current = reviewRef.current?.getSelection() ?? null;
     setConfirmingDiscard(confirmEscape);
   };
   const escape = useCallback(() => escapeRef.current(), []);
@@ -490,8 +524,6 @@ export const CommentComposer = forwardRef<
   const [storageMissing, setStorageMissing] = useState(false);
   const imageStorageOff = storageConfigured === false || storageMissing;
   const [imageNotice, setImageNotice] = useState<string | null>(null);
-  const imageInputRef = useRef<HTMLInputElement>(null);
-  const imageStripRef = useRef<HTMLDivElement>(null);
   const imageUpload = useReviewCommentImageUpload({
     images,
     onImagesChange: imagesOn ? onImagesChange : undefined,
@@ -552,25 +584,37 @@ export const CommentComposer = forwardRef<
     Boolean(aiDraft);
 
   useImperativeHandle(forwardedRef, () => ({
-    focus: (options) => composerRef.current?.focus(options),
-    insertText: (text) => composerRef.current?.insertText(text),
+    focus: focusComposer,
+    insertText: (text) => reviewRef.current?.typeText(text),
     insertTextAtCursor: (text) =>
-      composerRef.current?.insertTextAtCursor?.(text),
-    setText: (text) => composerRef.current?.setText(text),
+      text === "@"
+        ? reviewRef.current?.openMention()
+        : reviewRef.current?.typeText(text),
+    setText: (text, refs = []) => {
+      for (const { reference } of refs) remember(reference);
+      updateChips(refs.map(({ reference }) => reviewChip(reference)));
+      onChange(text);
+    },
     insertReference: (reference) =>
-      composerRef.current?.insertReference(reference),
-    replaceReference: (refType, reference) =>
-      composerRef.current?.replaceReference(refType, reference),
-    getSelection: () => composerRef.current?.getSelection() ?? null,
-    setSelection: (start, end, direction, options) =>
-      composerRef.current?.setSelection(start, end, direction, options),
-    dismissPopover: () => composerRef.current?.dismissPopover() ?? false,
-    submitWithText: (text) =>
-      composerRef.current?.submitWithText(text) ?? Promise.resolve(false),
-    addAttachment: (file) =>
-      composerRef.current?.addAttachment(file) ?? Promise.resolve(undefined),
+      replaceReference(reference.refType, reference),
+    replaceReference,
+    getSelection: () => reviewRef.current?.getSelection() ?? null,
+    setSelection: (start, end, direction) => {
+      reviewRef.current?.setSelection({
+        start,
+        end: end ?? start,
+        direction: direction ?? "none",
+      });
+    },
+    dismissPopover: () => reviewRef.current?.dismissMention() ?? false,
+    submitWithText: async (text) => {
+      if (!canSend || text !== value || (aiDraft && !aiRecipientReady))
+        return false;
+      submit();
+      return true;
+    },
+    addAttachment: async (file) => takeImageFiles([file]),
   }));
-
   const aiRecipientModel = aiDraft
     ? connectedCommentAiModel(models.configuredModels, aiDraft.selection)
     : null;
@@ -633,14 +677,17 @@ export const CommentComposer = forwardRef<
       };
     });
     const t3Items = t3Agents.map((agent) => {
-      const last =
-        discussionThread(t3Requests, agent.kind, t3Discussion) ??
-        lastAnsweredThread(t3Requests, agent.kind);
+      const last = t3TagOnly
+        ? undefined
+        : (discussionThread(t3Requests, agent.kind, t3Discussion) ??
+          lastAnsweredThread(t3Requests, agent.kind));
       const mention = t3Mention(agent, last?.threadId);
       return {
         ...t3Reference(mention),
         id: `t3:${agent.kind}`,
-        description: t("comments.t3AgentDescription"),
+        description: t3TagOnly
+          ? t("comments.agentTagOnly")
+          : t("comments.t3AgentDescription"),
         replaceExisting: true,
         section: t("comments.mentionYourAgents"),
       };
@@ -741,6 +788,7 @@ export const CommentComposer = forwardRef<
     connectedModels,
     members,
     t3Agents,
+    t3TagOnly,
     t3Discussion,
     t3Requests,
     models.availableModels,
@@ -755,140 +803,114 @@ export const CommentComposer = forwardRef<
   ]);
 
   useEffect(() => {
-    if (!composerReady || (!aiDraft && !aiReferenceSeen.current)) return;
-    const timer = setTimeout(() => {
-      composerRef.current?.replaceReference(
+    if (!composerReady || editing) return;
+    if (aiDraft || recipientId(AI_REFERENCE_TYPE)) {
+      replaceReference(
         AI_REFERENCE_TYPE,
         aiDraft ? aiReference(aiDraft) : null,
       );
-    }, 0);
-    return () => clearTimeout(timer);
-  }, [aiDraft, composerReady]);
-
-  useEffect(() => {
-    if (!composerReady || value === lastEditorValue.current) return;
-    lastEditorValue.current = value;
-    hydratingControlledText.current = true;
-    const currentAiDraft = aiDraftRef.current;
-    composerRef.current?.setText(
-      value,
-      textReferences(value, mentionsRef.current, currentAiDraft),
-      { preventScroll: true },
-    );
-    if (currentAiDraft) {
-      composerRef.current?.replaceReference(
-        AI_REFERENCE_TYPE,
-        aiReference(currentAiDraft),
-      );
     }
-    hydratingControlledText.current = false;
-  }, [composerReady, value]);
+  }, [aiDraft, composerReady, editing, recipientId, replaceReference, value]);
 
-  const handleReferencesChange = useCallback((references: Reference[]) => {
-    if (
-      references.some(
-        (reference) => reference.refType === AI_SIGN_IN_REFERENCE_TYPE,
-      )
-    ) {
-      setTimeout(() => {
-        flushSync(() =>
-          composerRef.current?.replaceReference(
-            AI_SIGN_IN_REFERENCE_TYPE,
-            null,
-          ),
-        );
-        window.dispatchEvent(
-          new CustomEvent("agent-panel:open-settings", {
-            detail: { section: "llm" },
-          }),
-        );
-      });
+  function updateChips(chips: ReviewMention[]) {
+    let recipient: CommentAiSelection | undefined;
+    const next = chips.flatMap((chip): MentionEntry[] => {
+      if (chip.email) return [{ name: chip.label, email: chip.email }];
+      const ref = chip.id ? agents.current.get(chip.id) : undefined;
+      if (ref?.refType === AI_REFERENCE_TYPE) {
+        recipient = ref.metadata?.selection as CommentAiSelection | undefined;
+        return recipient ? [aiRecipientMention(recipient)] : [];
+      }
+      const agent = ref?.metadata?.mention as CommentAgentMention | undefined;
+      return agent ? [agent] : [];
+    });
+    if (recipient) {
+      if (
+        !aiDraft ||
+        commentAiSelectionKey(recipient) !==
+          commentAiSelectionKey(aiDraft.selection) ||
+        recipient.provider !== aiDraft.selection.provider
+      ) {
+        models.onModelChange(recipient.model, recipient.engine);
+        onAiDraftChange?.({
+          selection: recipient,
+          mode: aiDraft?.mode ?? "auto",
+        });
+      }
+    } else if (aiDraft) onAiDraftChange?.(null);
+    if (!sameMentions(next, mentions)) onMentionsChange(next);
+  }
+
+  const pickItem = (
+    item: MentionItem,
+    select: Parameters<ReviewComposerMentionMenu["onKeyDown"]>[1],
+  ) => {
+    if (item.refType === AI_SIGN_IN_REFERENCE_TYPE) {
+      flushSync(() => select(null));
+      window.dispatchEvent(
+        new CustomEvent("agent-panel:open-settings", {
+          detail: { section: "llm" },
+        }),
+      );
       return;
     }
-    const currentAiDraft = aiDraftRef.current;
-    const aiReferences = references.filter(
-      (reference) => reference.refType === AI_REFERENCE_TYPE,
+    select(
+      remember(item),
+      item.replaceExisting ? recipientId(item.refType) : undefined,
     );
-    const selectionOf = (reference: Reference) =>
-      (reference.metadata as { selection?: CommentAiSelection } | undefined)
-        ?.selection;
-    // References arrive in document order; the newest pill is the one that
-    // differs from the current draft.
-    const ai =
-      aiReferences.find((reference) => {
-        const selection = selectionOf(reference);
-        return (
-          selection &&
-          currentAiDraft &&
-          commentAiSelectionKey(selection) !==
-            commentAiSelectionKey(currentAiDraft.selection)
-        );
-      }) ?? aiReferences[aiReferences.length - 1];
-    if (ai) aiReferenceSeen.current = true;
-    if (ai) {
-      const selection = selectionOf(ai);
-      const selectionChanged =
-        selection &&
-        (!currentAiDraft ||
-          selection.model !== currentAiDraft.selection.model ||
-          selection.engine !== currentAiDraft.selection.engine ||
-          selection.provider !== currentAiDraft.selection.provider);
-      if (selectionChanged) {
-        const nextDraft = {
-          selection,
-          mode: currentAiDraft?.mode ?? ("auto" as const),
-        };
-        aiDraftRef.current = nextDraft;
-        onModelChangeRef.current(selection.model, selection.engine);
-        onAiDraftChangeRef.current?.(nextDraft);
-      }
-      // A comment goes to one model. However a second model pill got in
-      // (typed, pasted, or restored), keep only the newest one.
-      const kept = aiDraftRef.current;
-      if (aiReferences.length > 1 && kept) {
-        setTimeout(() =>
-          composerRef.current?.replaceReference(
-            AI_REFERENCE_TYPE,
-            aiReference(kept),
-          ),
-        );
-      }
-    } else if (
-      !hydratingControlledText.current &&
-      currentAiDraft &&
-      aiReferenceSeen.current
-    ) {
-      aiReferenceSeen.current = false;
-      aiDraftRef.current = null;
-      onAiDraftChangeRef.current?.(null);
-    }
-    const mentions = references.flatMap((reference): MentionEntry[] => {
-      if (reference.refType === MEMBER_REFERENCE_TYPE && reference.refId)
-        return [{ email: reference.refId, name: reference.name }];
-      const selection = selectionOf(reference);
-      if (reference.refType === AI_REFERENCE_TYPE && selection)
-        return [aiRecipientMention(selection)];
-      const agent = (
-        reference.metadata as { mention?: CommentAgentMention } | undefined
-      )?.mention;
-      return (reference.refType === AGENT_REFERENCE_TYPE ||
-        reference.refType === T3_REFERENCE_TYPE) &&
-        agent
-        ? [agent]
-        : [];
-    });
-    if (!sameMentions(mentions, mentionsRef.current)) {
-      mentionsRef.current = mentions;
-      onMentionsChangeRef.current(mentions);
-    }
-  }, []);
-
+  };
+  const menu: ReviewComposerMentionMenu = {
+    activeOptionId,
+    onKeyDown(event, select) {
+      const picker = menuRef.current;
+      if (
+        !picker ||
+        event.shiftKey ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey
+      )
+        return false;
+      if (event.key === "ArrowDown") picker.moveDown();
+      else if (event.key === "ArrowUp") picker.moveUp();
+      else if (event.key === "Enter" || event.key === "Tab") {
+        if (picker.activateRetry()) return true;
+        const item = picker.getSelectedMention();
+        if (!item) return false;
+        pickItem(item, select);
+      } else return false;
+      return true;
+    },
+    render({ query, listboxId, select, close }) {
+      return (
+        <MentionPopover
+          ref={menuRef}
+          type="@"
+          density="stacked"
+          keepSectionOrder
+          position={wrapperRef.current?.getBoundingClientRect() ?? null}
+          query={query}
+          mentionItems={mentionItemsForQuery(mentionItems, query)}
+          skills={[]}
+          onSelectSkill={() => {}}
+          isLoading={membersQuery.isLoading}
+          {...(membersQuery.isError
+            ? { error: t("comments.mentionPeopleLoadFailed") }
+            : {})}
+          onRetry={() => void membersQuery.refetch()}
+          listboxId={listboxId}
+          onActiveOptionChange={setActiveOptionId}
+          onSelectMention={(item) => pickItem(item, select)}
+          onClose={close}
+        />
+      );
+    },
+  };
   const changeModel = (selection: CommentAiSelection) => {
     setModelMenuRect(null);
     if (!aiDraft) return;
-    models.onModelChange(selection.model, selection.engine);
-    onAiDraftChange?.({ ...aiDraft, selection });
-    requestAnimationFrame(() => composerRef.current?.focus());
+    replaceReference(AI_REFERENCE_TYPE, aiReference({ ...aiDraft, selection }));
+    requestAnimationFrame(focusComposer);
   };
 
   const taggedT3Agent = t3Agents.length
@@ -939,16 +961,16 @@ export const CommentComposer = forwardRef<
           className="w-80 p-0"
           onCloseAutoFocus={(event) => {
             event.preventDefault();
-            composerRef.current?.focus();
+            focusComposer();
           }}
         >
           <EmojiPickerPanel
             autoFocus={emojiOpen}
             onSelect={(emoji) => {
               setEmojiOpen(false);
-              requestAnimationFrame(() =>
-                composerRef.current?.insertTextAtCursor?.(emoji),
-              );
+              requestAnimationFrame(() => {
+                reviewRef.current?.typeText(emoji);
+              });
             }}
           />
         </PopoverContent>
@@ -956,53 +978,47 @@ export const CommentComposer = forwardRef<
       <ComposerToolButton
         label={t("comments.mentionSomeone")}
         disabled={disabled}
-        onClick={() => composerRef.current?.insertTextAtCursor?.("@")}
+        onClick={() => {
+          reviewRef.current?.openMention();
+        }}
       >
         <IconAt size={18} />
       </ComposerToolButton>
       {imagesOn ? (
-        <>
-          <ComposerToolButton
-            label={
-              imageStorageOff
-                ? t("comments.imagesNeedStorage")
-                : imageUpload.uploading
-                  ? t("comments.uploadingImage")
-                  : t("comments.attachImage")
-            }
-            data-comment-image-button
-            aria-disabled={imageStorageOff || undefined}
-            className={cn(imageStorageOff && "opacity-40 hover:bg-transparent")}
-            disabled={disabled || imageUpload.remaining === 0}
-            onClick={() => {
-              if (imageStorageOff) {
-                setImageNotice(t("comments.imagesNeedStorage"));
-                return;
+        <ReviewCommentImagePicker
+          accept={COMMENT_IMAGE_ACCEPT}
+          disabled={disabled || imageStorageOff || imageUpload.remaining === 0}
+          onFiles={takeImageFiles}
+        >
+          {(open) => (
+            <ComposerToolButton
+              label={
+                imageStorageOff
+                  ? t("comments.imagesNeedStorage")
+                  : imageUpload.uploading
+                    ? t("comments.uploadingImage")
+                    : t("comments.attachImage")
               }
-              imageInputRef.current?.click();
-            }}
-          >
-            {imageUpload.uploading ? (
-              <IconLoader2 size={18} className="animate-spin" />
-            ) : (
-              <IconPhoto size={18} />
-            )}
-          </ComposerToolButton>
-          <input
-            ref={imageInputRef}
-            type="file"
-            accept={COMMENT_IMAGE_ACCEPT}
-            multiple
-            data-comment-image-input
-            tabIndex={-1}
-            aria-hidden="true"
-            className="hidden"
-            onChange={(event) => {
-              takeImageFiles(Array.from(event.currentTarget.files ?? []));
-              event.currentTarget.value = "";
-            }}
-          />
-        </>
+              data-comment-image-button
+              aria-disabled={imageStorageOff || undefined}
+              className={cn(
+                imageStorageOff && "opacity-40 hover:bg-transparent",
+              )}
+              disabled={disabled || imageUpload.remaining === 0}
+              onClick={() => {
+                if (imageStorageOff)
+                  setImageNotice(t("comments.imagesNeedStorage"));
+                else open();
+              }}
+            >
+              {imageUpload.uploading ? (
+                <IconLoader2 size={18} className="animate-spin" />
+              ) : (
+                <IconPhoto size={18} />
+              )}
+            </ComposerToolButton>
+          )}
+        </ReviewCommentImagePicker>
       ) : null}
     </div>
   ) : null;
@@ -1010,7 +1026,6 @@ export const CommentComposer = forwardRef<
   const imageStrip =
     imagesOn && (images.length > 0 || imageUpload.uploading) ? (
       <div
-        ref={imageStripRef}
         className="flex flex-wrap items-center gap-1.5"
         data-comment-composer-images
       >
@@ -1019,17 +1034,10 @@ export const CommentComposer = forwardRef<
             ...image,
             url: imageDisplaySrc(image.url),
           }))}
-          onRemove={(index) => {
-            onImagesChange?.(images.filter((_, current) => current !== index));
-            requestAnimationFrame(() => {
-              const buttons = imageStripRef.current?.querySelectorAll(
-                "[data-review-composer-image] button",
-              );
-              const next = buttons?.[Math.min(index, buttons.length - 1)];
-              if (next instanceof HTMLElement) next.focus();
-              else composerRef.current?.focus();
-            });
-          }}
+          onRemove={(index) =>
+            onImagesChange?.(images.filter((_, current) => current !== index))
+          }
+          focusEditor={focusComposer}
           removeLabel={t("comments.removeImage")}
           disabled={disabled}
         />
@@ -1052,7 +1060,7 @@ export const CommentComposer = forwardRef<
       suggestOnly={aiSuggestOnly}
       onModeChange={(mode) => onAiDraftChange?.({ ...aiDraft, mode })}
       onSubmit={submitAi}
-      returnFocus={() => composerRef.current?.focus()}
+      returnFocus={focusComposer}
     />
   ) : (
     <Tooltip>
@@ -1073,6 +1081,22 @@ export const CommentComposer = forwardRef<
     </Tooltip>
   );
 
+  const actions = (
+    <div className="ms-auto flex shrink-0 items-center gap-1">
+      {onCancel && expanded ? (
+        <button
+          type="button"
+          onClick={onCancel}
+          disabled={disabled}
+          className="h-7 shrink-0 whitespace-nowrap rounded-full px-2.5 text-xs font-medium text-muted-foreground hover:bg-accent hover:text-foreground disabled:opacity-40"
+        >
+          {t("comments.cancel")}
+        </button>
+      ) : null}
+      {sendControl}
+    </div>
+  );
+
   return (
     <div
       ref={wrapperRef}
@@ -1081,6 +1105,17 @@ export const CommentComposer = forwardRef<
       data-model-switchable={modelSwitchable ? "" : undefined}
       className={cn("relative min-w-0", className)}
       {...focusWithinProps}
+      onFocus={(event) => {
+        if ((event.target as Element).matches(".ProseMirror")) onFocus?.();
+      }}
+      onBlur={(event) => {
+        if ((event.target as Element).matches(".ProseMirror")) onBlur?.();
+      }}
+      onPasteCapture={(event) => {
+        if (!imagesOn || !pasteImages(event.clipboardData)) return;
+        event.preventDefault();
+        event.stopPropagation();
+      }}
       onDragOverCapture={(event) => {
         if (!imagesOn || !isFileDrag(event)) return;
         event.preventDefault();
@@ -1102,7 +1137,7 @@ export const CommentComposer = forwardRef<
         setModelMenuRect(pill.getBoundingClientRect());
       }}
       onKeyDownCapture={(event) => {
-        if (event.key !== "Escape" || !event.defaultPrevented) return;
+        if (event.key !== "Escape") return;
         // The discard dialog's own Escape reaches here through its portal.
         if (!wrapperRef.current?.contains(event.target as Node)) return;
         if (
@@ -1112,75 +1147,103 @@ export const CommentComposer = forwardRef<
           event.stopPropagation();
           return;
         }
+        if (!event.defaultPrevented) return;
         // The model menu keeps focus in the editor and closes on this
         // Escape before it reaches here.
         if (event.nativeEvent === modelMenuEscapeRef.current) {
           event.stopPropagation();
           return;
         }
-        if (!composerRef.current?.dismissPopover()) escape();
+        if (!reviewRef.current?.dismissMention()) escape();
         event.stopPropagation();
       }}
     >
-      <PromptComposer
-        composerRef={bindComposer}
-        initialText={value}
-        initialTextKey="comment-composer-controlled"
-        initialReferences={initialReferences}
-        onTextChange={(text) => {
-          if (text === lastEditorValue.current) return;
-          lastEditorValue.current = text;
-          onChange(text);
-        }}
+      <ReviewCommentComposer
+        initialCaret="end"
+        composerRef={reviewRef}
+        value={value}
+        onChange={onChange}
         onSubmit={submit}
-        mentionItems={mentionItems}
-        mentionItemsError={
-          membersQuery.isError
-            ? t("comments.mentionPeopleLoadFailed")
-            : undefined
-        }
-        onRetryMentionItems={() => void membersQuery.refetch()}
-        mentionPopoverDensity="stacked"
-        includeDefaultMentionSearch={false}
-        onReferencesChange={handleReferencesChange}
-        onPasteContext={imagesOn ? pasteImages : undefined}
-        headerSlot={imageStrip}
         onEscape={onEscape ? escape : undefined}
-        onFocus={onFocus}
-        onBlur={onBlur}
         onSelectionChange={onSelectionChange}
-        placeholder={placeholder}
-        ariaLabel={ariaLabel}
         autoFocus={autoFocus}
         disabled={disabled}
-        submissionDisabled={imageUpload.uploading}
-        attachmentsEnabled={false}
-        plusMenuMode="hidden"
-        voiceEnabled={false}
-        showModelSelector={false}
-        modelStatusChecksEnabled={false}
-        showAutoModelOption={false}
-        layoutVariant="compact"
-        toolbarSlot={toolbar}
-        actionButton={
-          <div className="ms-auto flex shrink-0 items-center gap-1">
-            {onCancel && expanded ? (
-              <button
-                type="button"
-                onClick={onCancel}
-                disabled={disabled}
-                className="h-7 shrink-0 whitespace-nowrap rounded-full px-2.5 text-xs font-medium text-muted-foreground hover:bg-accent hover:text-foreground disabled:opacity-40"
-              >
-                {t("comments.cancel")}
-              </button>
-            ) : null}
-            {sendControl}
-          </div>
-        }
-        className="comment-composer-area"
-        rootClassName="comment-composer-root min-w-0"
+        submitDisabled={!canSend}
+        placeholder={placeholder ?? ariaLabel}
+        textareaProps={{ "aria-label": ariaLabel }}
+        commentLabel={sendLabel}
+        commentAction={actions}
+        commentToolsEnd={toolbar}
+        attachments={imageStrip}
+        mentionTracking="chips"
+        resolvePastedMention={(id) => {
+          const reference = agents.current.get(id);
+          return reference && reviewChip(reference);
+        }}
+        preserveMarkdown={editing}
+        mentionOptions={members.map((member) => ({
+          label: mentionLabel(member),
+          email: member.email,
+        }))}
+        mentionOptionsLoading={membersQuery.isLoading}
+        mentionOptionsFailed={membersQuery.isError}
+        mentionFailedLabel={t("comments.mentionPeopleLoadFailed")}
+        noMentionsLabel={t("comments.noMentionMatches")}
+        mentionLabel={t("comments.mentionSomeone")}
+        formatLabels={{
+          toolbar: t("comments.formatToolbar"),
+          bold: t("editor.bold"),
+          italic: t("editor.italic"),
+          strike: t("editor.strikethrough"),
+          code: t("editor.code"),
+          link: t("editor.link"),
+          linkField: t("comments.linkAddress"),
+          linkPlaceholder: t("editor.pasteLink"),
+          applyLink: t("comments.applyLink"),
+          removeLink: t("editor.removeLink"),
+        }}
+        mentions={references.map(({ start, reference }) => ({
+          ...reviewChip(reference),
+          at: start,
+        }))}
+        onMentionsChange={updateChips}
+        mentionAttributes={(chip) => {
+          if (chip.email)
+            return {
+              "data-mention-ref-type": MEMBER_REFERENCE_TYPE,
+              "data-mention-ref-id": chip.email,
+            };
+          return {
+            "data-mention-ref-type":
+              chip.id?.split(":")[1] ?? AGENT_REFERENCE_TYPE,
+            "data-mention-ref-id":
+              chip.id?.split(":").slice(2, -1).join(":") ?? "",
+          };
+        }}
+        mentionMenu={editing ? undefined : menu}
+        onReady={() => setComposerReady(true)}
+        variant={expanded ? "expanded" : "reply"}
       />
-      {taggedT3Agent ? (
+      {editing && membersQuery.isError ? (
+        <div role="alert" className="mt-1 text-xs text-muted-foreground">
+          {t("comments.mentionPeopleLoadFailed")}{" "}
+          <button
+            type="button"
+            className="underline"
+            onClick={() => void membersQuery.refetch()}
+          >
+            {t("comments.retry")}
+          </button>
+        </div>
+      ) : null}
+      {taggedT3Agent && t3TagOnly ? (
+        <span
+          role="status"
+          className="mt-1 block text-xs text-muted-foreground"
+        >
+          {t("comments.agentTagOnly")}
+        </span>
+      ) : taggedT3Agent ? (
         <div className="mt-1 flex min-w-0" data-t3-thread-choice>
           <T3ThreadPicker
             mention={taggedT3Agent}
@@ -1198,7 +1261,7 @@ export const CommentComposer = forwardRef<
                   [threadId]: title,
                 }));
               }
-              composerRef.current?.replaceReference(
+              replaceReference(
                 T3_REFERENCE_TYPE,
                 t3Reference(
                   t3Mention(
@@ -1208,7 +1271,7 @@ export const CommentComposer = forwardRef<
                 ),
               );
             }}
-            onClose={() => composerRef.current?.focus()}
+            onClose={focusComposer}
           />
         </div>
       ) : null}
@@ -1236,13 +1299,16 @@ export const CommentComposer = forwardRef<
           {imageNotice}
         </span>
       ) : null}
-      {members.slice(0, MEMBER_AVATAR_PROBE_LIMIT).map((member) => (
-        <MemberAvatarProbe
-          key={member.email}
-          email={member.email}
-          onUrl={reportAvatarUrl}
-        />
-      ))}
+      {!editing &&
+        members
+          .slice(0, MEMBER_AVATAR_PROBE_LIMIT)
+          .map((member) => (
+            <MemberAvatarProbe
+              key={member.email}
+              email={member.email}
+              onUrl={reportAvatarUrl}
+            />
+          ))}
       <Popover
         open={modelMenuRect !== null}
         onOpenChange={(open) => {
@@ -1299,14 +1365,10 @@ export const CommentComposer = forwardRef<
             return;
           }
           const selection = keptSelectionRef.current;
-          if (selection) {
-            composerRef.current?.setSelection(
-              selection.start,
-              selection.end,
-              selection.direction,
-            );
+          if (selection && reviewRef.current) {
+            reviewRef.current.setSelection(selection);
           } else {
-            composerRef.current?.focus();
+            focusComposer();
           }
         }}
       />

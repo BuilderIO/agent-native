@@ -29,7 +29,10 @@ vi.mock("@agent-native/core/client/i18n", () => ({
 vi.mock("@agent-native/core/client/hooks", () => ({
   useAvatarUrl: () => null,
 }));
-vi.mock("@agent-native/toolkit/app/review", () => ({
+vi.mock("@agent-native/toolkit/app/review", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("@agent-native/toolkit/app/review")
+  >()),
   CommentBody: ({ body }: { body: string }) => <>{body}</>,
 }));
 
@@ -101,6 +104,9 @@ describe("comment header in a 320px column", () => {
     );
 
     const identity = host.querySelector("[data-comment-row-identity]");
+    expect(
+      identity?.closest('[data-review-comment-row="margin"]'),
+    ).toBeTruthy();
     expect(identity?.className).toContain("flex-wrap");
     expect(identity?.className).toContain("flex-1");
     expect(identity?.textContent).toContain("Alexandra Featherstonehaugh");

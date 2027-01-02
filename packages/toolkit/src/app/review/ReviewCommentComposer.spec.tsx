@@ -2,12 +2,16 @@
 
 import type { ReviewMention } from "@agent-native/core/review/types";
 import type { Editor } from "@tiptap/core";
-import { act, useState, type ComponentProps } from "react";
+import { TextSelection } from "@tiptap/pm/state";
+import { act, createRef, useState, type ComponentProps } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { ReviewCommentImage } from "./review-comment-images.js";
-import { ReviewCommentComposer } from "./ReviewCommentComposer.js";
+import {
+  ReviewCommentComposer,
+  type ReviewCommentComposerHandle,
+} from "./ReviewCommentComposer.js";
 
 vi.mock("@agent-native/core/client/use-avatar", () => ({
   useAvatarUrl: () => null,
@@ -424,6 +428,73 @@ describe("ReviewCommentComposer", () => {
     ).toBeTruthy();
   });
 
+  it("restores a backward selection across a mention when a draft reopens", async () => {
+    const composer = createRef<ReviewCommentComposerHandle>();
+    const changed = vi.fn();
+    const draft = (
+      <Harness
+        initialValue="Hi @Alice, look"
+        initialMentions={[alice]}
+        composerRef={composer}
+        onSelectionChange={changed}
+      />
+    );
+    await render(draft);
+    const { state, view } = editorDom().editor;
+    expect(state.doc.firstChild?.childCount).toBe(3);
+    act(() => {
+      view.dispatch(
+        state.tr.setSelection(TextSelection.create(state.doc, 7, 3)),
+      );
+    });
+    const saved = composer.current?.getSelection();
+    expect(saved).toEqual({ start: 3, end: 7, direction: "backward" });
+    expect(changed).toHaveBeenLastCalledWith(saved);
+    if (!saved) throw new Error("Missing selection");
+    await render(null);
+    await render(draft);
+    await act(async () => {
+      composer.current?.setSelection(saved);
+    });
+    expect(document.activeElement).toBe(editorDom());
+    expect(editorDom().editor.state.selection.anchor).toBe(7);
+    expect(editorDom().editor.state.selection.head).toBe(3);
+  });
+
+  it("restores a caret inside a shortened draft without changing its text", async () => {
+    const composer = createRef<ReviewCommentComposerHandle>();
+    const onChange = vi.fn();
+    await render(
+      <Harness initialValue="Hi" composerRef={composer} onChange={onChange} />,
+    );
+    await act(async () => {
+      composer.current?.setSelection({ start: 20, end: 20, direction: "none" });
+    });
+    expect(composer.current?.getSelection()).toEqual({
+      start: 3,
+      end: 3,
+      direction: "none",
+    });
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it("does not focus a disabled reply or restore an invalid cursor position", async () => {
+    const composer = createRef<ReviewCommentComposerHandle>();
+    await render(<Harness composerRef={composer} disabled />);
+    expect(
+      composer.current?.setSelection({ start: 1, end: 1, direction: "none" }),
+    ).toBe(false);
+    await render(<Harness composerRef={composer} />);
+    expect(
+      composer.current?.setSelection({
+        start: NaN,
+        end: 2,
+        direction: "forward",
+      }),
+    ).toBe(false);
+    expect(document.activeElement).not.toBe(editorDom());
+  });
+
   describe("images", () => {
     function imageFile(name: string, type = "image/png") {
       return new File(["x"], name, { type });
@@ -710,8 +781,10 @@ describe("ReviewCommentComposer", () => {
 
       await act(async () => finishers.get("first.png")?.());
       expect(sendButton().disabled).toBe(true);
+      expect(shownImages()).toEqual([]);
       await act(async () => finishers.get("second.png")?.());
       expect(sendButton().disabled).toBe(false);
+      expect(shownImages()).toEqual(["second.png"]);
     });
 
     it("takes no more images than maxImages leaves room for", async () => {
@@ -761,6 +834,34 @@ describe("ReviewCommentComposer", () => {
       expect(onImages).toHaveBeenLastCalledWith([
         uploaded(imageFile("good.png")),
       ]);
+    });
+
+    it("keeps keyboard focus in the draft as images are removed", async () => {
+      await render(
+        <ImageHarness
+          initialImages={["one", "two", "three"].map((name) =>
+            uploaded(imageFile(name)),
+          )}
+        />,
+      );
+      function removeButton(name: string) {
+        const button = container.querySelector<HTMLButtonElement>(
+          `[aria-label="Remove image: ${name}"]`,
+        );
+        if (!button) throw new Error(`No remove button for ${name}`);
+        return button;
+      }
+      await act(async () => removeButton("two").focus());
+      await act(async () => removeButton("two").click());
+      await vi.waitFor(() =>
+        expect(document.activeElement).toBe(removeButton("three")),
+      );
+      await act(async () => removeButton("three").click());
+      await vi.waitFor(() =>
+        expect(document.activeElement).toBe(removeButton("one")),
+      );
+      await act(async () => removeButton("one").click());
+      await vi.waitFor(() => expect(document.activeElement).toBe(editorDom()));
     });
 
     it("names one image control, which opens a file input kept out of the tab order", async () => {
@@ -1648,6 +1749,277 @@ describe("ReviewCommentComposer", () => {
 
     expect((await atKeyAfter("Hi,")).defaultPrevented).toBe(true);
     expect(onChange).toHaveBeenCalledWith("Hi,@");
+  });
+
+  it("moves and extends a selection to either end of a multiline comment", async () => {
+    const onState = vi.fn();
+    await render(
+      <Harness
+        initialValue={"Intro\n\n- [x] done"}
+        preserveMarkdown
+        onState={onState}
+      />,
+    );
+    const { editor } = editorDom();
+    const end = editor.state.doc.content.size - 1;
+    focusEditor();
+    placeCaret(3);
+    expect(
+      keydown("Home", { ctrlKey: true, shiftKey: true }).defaultPrevented,
+    ).toBe(true);
+    expect(editor.state.selection).toMatchObject({ anchor: 3, head: 1 });
+    keydown("End", { ctrlKey: true, shiftKey: true });
+    expect(editor.state.selection).toMatchObject({ anchor: 3, head: end });
+    keydown("End", { ctrlKey: true });
+    expect(editor.state.selection).toMatchObject({ anchor: end, head: end });
+    keydown("Home", { ctrlKey: true, isComposing: true });
+    expect(editor.state.selection.head).toBe(end);
+    keydown("Home", { ctrlKey: true });
+    expect(editor.state.selection).toMatchObject({ anchor: 1, head: 1 });
+    typeText("New ");
+    expect(onState).toHaveBeenLastCalledWith({
+      value: "New Intro\n\n- [x] done",
+      mentions: [],
+    });
+  });
+
+  it("keeps a caret placed before automatic focus in a Markdown edit", async () => {
+    const onState = vi.fn();
+    const draft = (autoFocus: boolean) => (
+      <Harness
+        initialValue={"Intro\n\n- [x] done"}
+        onState={onState}
+        initialCaret="end"
+        preserveMarkdown
+        autoFocus={autoFocus}
+      />
+    );
+    await render(draft(false));
+    focusEditor();
+    placeCaret(1);
+    await render(draft(true));
+    typeText("New ");
+    expect(editorDom().editor.state.doc.firstChild?.textContent).toBe(
+      "New Intro",
+    );
+    expect(onState).toHaveBeenLastCalledWith({
+      value: "New Intro\n\n- [x] done",
+      mentions: [],
+    });
+  });
+
+  it("keeps a mail link out of the ordered recipients for a same-name tag", async () => {
+    const prefix = "@[Sam](mailto:first@example.com) and ";
+    const second = { label: "Sam", email: "second@example.com" };
+    const positioned = { ...second, at: prefix.length };
+    const onMentionsChange = vi.fn();
+    const onChange = vi.fn();
+    await render(
+      <Harness
+        initialValue={prefix + "@Sam"}
+        initialMentions={[positioned]}
+        mentionTracking="chips"
+        onChange={onChange}
+        onMentionsChange={onMentionsChange}
+      />,
+    );
+    placeCaret(editorDom().editor.state.doc.content.size - 1);
+    typeText("!");
+    expect(onChange).toHaveBeenLastCalledWith(prefix + "@Sam!");
+    expect(onMentionsChange).toHaveBeenLastCalledWith([second]);
+  });
+
+  it("separates adjacent chips for a person and a T3 agent after deleting the space", async () => {
+    const agent = { label: "Bob", id: "agent:t3:codex:thread", email: null };
+    const onChange = vi.fn();
+    const onMentionsChange = vi.fn();
+    await render(
+      <Harness
+        initialValue="@Alice @Bob"
+        initialMentions={[alice, agent]}
+        mentionTracking="chips"
+        onChange={onChange}
+        onMentionsChange={onMentionsChange}
+      />,
+    );
+    act(() => {
+      const { view, state } = editorDom().editor;
+      view.dispatch(state.tr.delete(2, 3));
+    });
+    expect(onChange).toHaveBeenLastCalledWith("@Alice @Bob");
+    expect(onMentionsChange).toHaveBeenLastCalledWith([alice, agent]);
+  });
+
+  it("pastes an unknown T3 agent as text alongside a working person chip", async () => {
+    const onState = vi.fn();
+    await render(<Harness mentionTracking="chips" onState={onState} />);
+    await act(async () => {
+      editorDom().editor.view.pasteHTML(
+        '<p><span data-review-mention label="Bob" id="agent:t3:codex:thread"></span> and <span data-review-mention label="Alice" email="alice@example.com"></span></p>',
+      );
+    });
+    expect(onState).toHaveBeenLastCalledWith({
+      value: "@Bob and @Alice",
+      mentions: [alice],
+    });
+    const chips = container.querySelectorAll("[data-review-mention-chip]");
+    expect(chips).toHaveLength(1);
+    expect(chips.item(0).textContent).toBe("@Alice");
+  });
+
+  it("keeps the second Sam when deleting the first chip with the same name", async () => {
+    const onMentionsChange = vi.fn();
+    const first = { label: "Sam", email: "first@example.com", at: 0 };
+    const second = { label: "Sam", email: "second@example.com", at: 5 };
+    await render(
+      <Harness
+        initialValue="@Sam @Sam"
+        initialMentions={[first, second]}
+        mentionTracking="chips"
+        onMentionsChange={onMentionsChange}
+      />,
+    );
+    expect(
+      container.querySelectorAll("[data-review-mention-chip]"),
+    ).toHaveLength(2);
+    act(() => {
+      const { view, state } = editorDom().editor;
+      view.dispatch(state.tr.delete(1, 3));
+    });
+    expect(onMentionsChange).toHaveBeenLastCalledWith([
+      { label: "Sam", email: second.email },
+    ]);
+  });
+
+  it("reports every chip in reading order when adding an agent before a namesake", async () => {
+    const onMentionsChange = vi.fn();
+    const person = { label: "Sam", email: "sam@example.com" };
+    const agent = { label: "Sam", id: "agent:sam", email: null };
+    await render(
+      <Harness
+        initialValue="see @Sam"
+        initialMentions={[person]}
+        mentionOptions={[agent]}
+        mentionTracking="chips"
+        onMentionsChange={onMentionsChange}
+      />,
+    );
+    placeCaret(1);
+    keydown("@");
+    await act(async () => {});
+    await act(async () => mentionOption("Sam").click());
+    expect(onMentionsChange).toHaveBeenLastCalledWith([agent, person]);
+  });
+
+  it("updates the same person's position when only the mention offset changes", async () => {
+    const draft = (at: number) => (
+      <Harness
+        initialValue="@Sam @Sam"
+        mentions={[{ label: "Sam", email: "sam@example.com", at }]}
+        mentionTracking="chips"
+      />
+    );
+    await render(draft(0));
+    expect(editorDom().editor.state.doc.firstChild?.firstChild?.type.name).toBe(
+      "reviewMention",
+    );
+    await render(draft(5));
+    const paragraph = editorDom().editor.state.doc.firstChild;
+    expect(paragraph?.firstChild?.text).toBe("@Sam ");
+    expect(paragraph?.lastChild?.type.name).toBe("reviewMention");
+  });
+
+  it("changes only the addressed agent and keeps the person with the same name", async () => {
+    const composer = createRef<ReviewCommentComposerHandle>();
+    const agent = { label: "Sam", id: "agent:recipient", at: 0 };
+    const person = { label: "Sam", email: "sam@example.com", at: 9 };
+    const onMentionsChange = vi.fn();
+    const onChange = vi.fn();
+    await render(
+      <Harness
+        composerRef={composer}
+        initialValue="@Sam ask @Sam"
+        initialMentions={[agent, person]}
+        mentionTracking="chips"
+        onMentionsChange={onMentionsChange}
+        onChange={onChange}
+      />,
+    );
+    placeCaret(4);
+    const recipient = { label: "Reviewer", id: "agent:recipient", email: null };
+    await act(async () => {
+      composer.current?.replaceMention("agent:recipient", recipient);
+    });
+    expect(onChange).toHaveBeenCalledWith("@Reviewer ask @Sam");
+    expect(onMentionsChange).toHaveBeenLastCalledWith([
+      recipient,
+      { label: "Sam", email: person.email },
+    ]);
+    expect(composer.current?.getSelection()?.start).toBe(4);
+    await act(async () => {
+      composer.current?.replaceMention("agent:recipient", null);
+    });
+    expect(onMentionsChange).toHaveBeenLastCalledWith([
+      { label: "Sam", email: person.email },
+    ]);
+  });
+
+  it("inserts one recipient into a draft and ignores identical updates", async () => {
+    const composer = createRef<ReviewCommentComposerHandle>();
+    const onChange = vi.fn();
+    function Draft() {
+      const [text, setText] = useState("Review this");
+      return (
+        <Harness
+          composerRef={composer}
+          value={text}
+          onChange={(next) => {
+            setText(next);
+            onChange(next);
+          }}
+          mentionTracking="chips"
+        />
+      );
+    }
+    await render(<Draft />);
+    const mention = { label: "Sam", id: "agent:recipient" };
+    await act(async () => {
+      composer.current?.replaceMention(mention.id, mention);
+    });
+    await act(async () => {
+      composer.current?.replaceMention(mention.id, mention);
+    });
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(onChange).toHaveBeenCalledWith("Review this @Sam");
+    expect(
+      container.querySelectorAll("[data-review-mention-chip]"),
+    ).toHaveLength(1);
+  });
+
+  it("keeps the new recipient out of a code block at the end of the comment", async () => {
+    const composer = createRef<ReviewCommentComposerHandle>();
+    const onState = vi.fn();
+    await render(
+      <Harness
+        composerRef={composer}
+        initialValue={"```\ncode\n```"}
+        onState={onState}
+        mentionTracking="chips"
+      />,
+    );
+    await act(async () => {
+      composer.current?.replaceMention("agent:recipient", {
+        label: "Reviewer",
+      });
+    });
+    expect(editorDom().querySelector("pre")?.textContent).toBe("code");
+    expect(
+      editorDom().querySelector("p [data-review-mention-chip]")?.textContent,
+    ).toContain("@Reviewer");
+    expect(onState).toHaveBeenLastCalledWith({
+      value: expect.stringContaining("@Reviewer"),
+      mentions: [{ label: "Reviewer", id: "agent:recipient", email: null }],
+    });
   });
 
   it("follows an external value and renders known mentions as chips", async () => {

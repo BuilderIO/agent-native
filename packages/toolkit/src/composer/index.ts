@@ -67,6 +67,7 @@ export {
   displayableComposerModeMessage,
   getComposerSubmitIntentForEnterKey,
   findExactMentionItem,
+  mentionItemsForQuery,
   handleComposerFileDrop,
   isLocalRuntimeEngine,
   getOversizedDocumentAttachmentError,
