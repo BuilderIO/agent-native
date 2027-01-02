@@ -22,7 +22,10 @@ import { getThread, updateThreadData } from "../chat-threads/store.js";
 import { resolveArtifactBaseUrl } from "../server/agent-chat/action-filters-a2a.js";
 import { withConfiguredAppBasePath } from "../server/app-base-path.js";
 import { FRAMEWORK_ROUTE_PREFIX } from "../server/core-routes-plugin.js";
-import { resolveSelfDispatchBaseUrl } from "../server/self-dispatch.js";
+import {
+  postToOwnDeployment,
+  resolveSelfDispatchBaseUrl,
+} from "../server/self-dispatch.js";
 import {
   claimA2AContinuation,
   claimA2AContinuationDelivery,
@@ -132,7 +135,7 @@ export async function dispatchA2AContinuation(
     }
   }
 
-  const dispatchPromise = fetch(url, {
+  const dispatchPromise = postToOwnDeployment(url, {
     method: "POST",
     headers,
     body: JSON.stringify({ continuationId }),

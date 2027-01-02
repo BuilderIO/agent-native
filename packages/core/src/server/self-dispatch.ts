@@ -11,6 +11,8 @@ import {
   getConfiguredAppBasePath,
   withConfiguredAppBasePath,
 } from "./app-base-path.js";
+import { isVercelPreviewDeployment, vercelDeploymentUrl } from "./app-url.js";
+import { resolveVercelDeploymentProtectionHeaders } from "./deployment-protection.js";
 import { publicFrameworkPath } from "./framework-route-prefix.js";
 import { getRequestContext } from "./request-context.js";
 
@@ -58,16 +60,23 @@ export function resolveSelfDispatchBaseUrl(event?: any): string {
  * minted by its function fleet to a different deploy that happens to serve the
  * same public hostname. Fall back to the inbound request headers, then the
  * origin the current request was served on, and finally localhost in dev.
+ * On Vercel, which sets none of the Netlify variables, a preview deployment
+ * uses its own deployment URL ahead of the configured app URL, so background
+ * work stays on that preview; a production deployment uses the platform
+ * metadata only after the configured app URL, so an `APP_URL` still wins.
  *
  * Throws in production / shared deployments when no env var is set — a silent
  * fallback to a bad host there would drop background work invisibly.
  */
 export function resolveDeploymentBaseUrl(event?: any): string {
+  const isVercelPreview = isVercelPreviewDeployment();
   const fromEnv =
     process.env.DEPLOY_PRIME_URL ||
     process.env.DEPLOY_URL ||
     process.env.URL ||
-    getAppConfig().app.url;
+    (isVercelPreview ? vercelDeploymentUrl() : undefined) ||
+    getAppConfig().app.url ||
+    vercelDeploymentUrl();
   if (fromEnv) return withConfiguredAppBasePath(String(fromEnv));
 
   if (process.env.NODE_ENV === "production" || !isLocalDatabase()) {
@@ -250,6 +259,48 @@ export class UnsignedHandoffRefusedError extends Error {
   }
 }
 
+const REPLAYED_REDIRECT_STATUSES = new Set([307, 308]);
+
+/**
+ * POST to this deployment's own URL. When the Vercel Deployment Protection
+ * bypass secret goes out, redirects are never followed blindly: one same-origin
+ * 307/308 is replayed with the same request, and a cross-origin 307/308 is
+ * followed the way fetch would follow it, without the bypass secret or the
+ * Authorization header, so neither leaves the trusted origin.
+ */
+export async function postToOwnDeployment(
+  url: string,
+  init: Omit<RequestInit, "headers"> & { headers: Record<string, string> },
+): Promise<Response> {
+  const protectionHeaders = resolveVercelDeploymentProtectionHeaders(url);
+  if (!protectionHeaders["x-vercel-protection-bypass"]) return fetch(url, init);
+  const protectedInit: RequestInit = {
+    ...init,
+    headers: { ...init.headers, ...protectionHeaders },
+    redirect: "manual",
+  };
+  const res = await fetch(url, protectedInit);
+  if (!REPLAYED_REDIRECT_STATUSES.has(res.status)) return res;
+  const location = res.headers.get("location");
+  if (!location || !URL.canParse(location, url)) return res;
+  const next = new URL(location, url);
+  if (next.protocol !== "http:" && next.protocol !== "https:") return res;
+  await res.body?.cancel();
+  if (next.origin === new URL(url).origin) {
+    return fetch(next.href, protectedInit);
+  }
+  const crossOriginHeaders = Object.fromEntries(
+    Object.entries(init.headers).filter(
+      ([name]) => name.toLowerCase() !== "authorization",
+    ),
+  );
+  return fetch(next.href, {
+    ...init,
+    headers: crossOriginHeaders,
+    redirect: "follow",
+  });
+}
+
 export async function fireInternalDispatch(
   options: FireInternalDispatchOptions,
 ): Promise<void> {
@@ -286,7 +337,7 @@ export async function fireInternalDispatch(
 
   const awaitResponse = options.awaitResponse === true;
   const target = URL.canParse(url) ? new URL(url).origin : "an unparseable URL";
-  const dispatchPromise = fetch(url, {
+  const dispatchPromise = postToOwnDeployment(url, {
     method: "POST",
     headers,
     body: JSON.stringify({ taskId: options.taskId, ...(options.body ?? {}) }),

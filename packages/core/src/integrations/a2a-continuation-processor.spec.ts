@@ -364,6 +364,45 @@ describe("A2A continuation processor", () => {
     );
   });
 
+  it("sends the Vercel bypass secret when waking the processor on a protected preview", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    for (const key of [
+      "WEBHOOK_BASE_URL",
+      "DEPLOY_PRIME_URL",
+      "DEPLOY_URL",
+      "URL",
+      "BETTER_AUTH_URL",
+      "AGENT_NATIVE_SELF_DISPATCH_URL",
+      "AGENT_NATIVE_DEPLOYMENT_ENVIRONMENT",
+      "APP_BASE_PATH",
+      "VITE_APP_BASE_PATH",
+      "VERCEL_BRANCH_URL",
+    ]) {
+      vi.stubEnv(key, "");
+    }
+    vi.stubEnv("APP_URL", "https://app.example.com");
+    vi.stubEnv("VERCEL_ENV", "preview");
+    vi.stubEnv("VERCEL_URL", "app-abc123.vercel.app");
+    vi.stubEnv("VERCEL_AUTOMATION_BYPASS_SECRET", "test-vercel-bypass");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response(null, { status: 202 })),
+    );
+    const { dispatchA2AContinuation } =
+      await import("./a2a-continuation-processor.js");
+
+    await dispatchA2AContinuation("cont-protected");
+
+    expect(fetch).toHaveBeenCalledWith(
+      "https://app-abc123.vercel.app/_agent-native/integrations/process-a2a-continuation",
+      expect.objectContaining({ method: "POST", redirect: "manual" }),
+    );
+    const init = vi.mocked(fetch).mock.calls[0]?.[1];
+    expect(new Headers(init?.headers).get("x-vercel-protection-bypass")).toBe(
+      "test-vercel-bypass",
+    );
+  });
+
   it("refuses to silently dispatch to localhost in production", async () => {
     vi.stubEnv("NODE_ENV", "production");
     vi.stubEnv("WEBHOOK_BASE_URL", "");
@@ -372,6 +411,17 @@ describe("A2A continuation processor", () => {
     vi.stubEnv("URL", "");
     vi.stubEnv("DEPLOY_URL", "");
     vi.stubEnv("BETTER_AUTH_URL", "");
+    for (const key of [
+      "VITE_APP_URL",
+      "VITE_BETTER_AUTH_URL",
+      "AGENT_NATIVE_SELF_DISPATCH_URL",
+      "VERCEL_ENV",
+      "VERCEL_URL",
+      "VERCEL_BRANCH_URL",
+      "VERCEL_PROJECT_PRODUCTION_URL",
+    ]) {
+      vi.stubEnv(key, "");
+    }
     const { dispatchA2AContinuation } =
       await import("./a2a-continuation-processor.js");
 
