@@ -355,7 +355,10 @@ import {
   markExplicitPersonalOrgScope,
   runWithRequestContext,
 } from "./request-context.js";
-import { getForwardedRequestOrigin } from "./request-origin.js";
+import {
+  getForwardedRequestOrigin,
+  isSameOriginRequest,
+} from "./request-origin.js";
 import {
   RUNNER_SESSION_PATH,
   createRunnerSessionHandler,
@@ -8034,6 +8037,10 @@ async function mountBetterAuthRoutes(
         setResponseStatus(event, 405);
         return { error: "Method not allowed" };
       }
+      if (!isSameOriginRequest(event)) {
+        setResponseStatus(event, 403);
+        return { error: "Cross-origin sign-in is not allowed." };
+      }
 
       const body = await readBody(event);
 
@@ -8507,6 +8514,10 @@ function mountAuthFallbackRoutes(app: H3App): void {
       if (getMethod(event) !== "POST") {
         setResponseStatus(event, 405);
         return { error: "Method not allowed" };
+      }
+      if (!isSameOriginRequest(event)) {
+        setResponseStatus(event, 403);
+        return { error: "Cross-origin sign-in is not allowed." };
       }
 
       const body = await readBody(event);
