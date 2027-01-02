@@ -31,6 +31,7 @@ export interface A2AToolResultSummary {
 export interface A2AArtifactResponseOptions {
   baseUrl?: string;
   includeReferencedArtifacts?: boolean;
+  includeArtifactTextBlock?: boolean;
   includePersistedArtifactMarker?: boolean;
   persistedArtifactSecret?: string;
   delegatedTaskId?: string;
@@ -61,6 +62,13 @@ export interface A2AArtifactIdentity {
   sourceAction: string;
   titleAtAction?: string;
   url?: string;
+}
+
+export interface A2AResponseArtifact {
+  kind: A2AArtifactIdentity["resourceType"];
+  id: string;
+  url?: string;
+  title?: string;
 }
 
 export interface A2APersistedMutationReceipt {
@@ -181,11 +189,10 @@ function persistedArtifactLedgerFromMarker(
   return null;
 }
 
-function persistedArtifactIdentitiesFromMarker(
-  result: string,
-  secrets: readonly string[] = a2aSecrets(),
+function validPersistedArtifactIdentities(
+  identities: readonly unknown[],
 ): A2AArtifactIdentity[] {
-  return (persistedArtifactLedgerFromMarker(result, secrets)?.identities ?? [])
+  return identities
     .slice(0, 12)
     .filter((identity): identity is A2AArtifactIdentity => {
       const item = asRecord(identity);
@@ -198,6 +205,24 @@ function persistedArtifactIdentitiesFromMarker(
         typeof item.sourceAction === "string"
       );
     });
+}
+
+function persistedArtifactIdentitiesFromMarker(
+  result: string,
+  secrets: readonly string[] = a2aSecrets(),
+): A2AArtifactIdentity[] {
+  return validPersistedArtifactIdentities(
+    persistedArtifactLedgerFromMarker(result, secrets)?.identities ?? [],
+  );
+}
+
+function artifactVerificationSecrets(
+  explicitSecret?: string,
+): readonly string[] {
+  return [explicitSecret, ...a2aSecrets()].filter(
+    (value, index, values): value is string =>
+      !!value && values.indexOf(value) === index,
+  );
 }
 
 function withPersistedArtifactMarker(
@@ -802,6 +827,7 @@ function addArtifactReceipt(
 function collectArtifacts(
   results: A2AToolResultSummary[],
   baseUrl?: string,
+  persistedArtifactSecrets: readonly string[] = a2aSecrets(),
 ): {
   documents: CreatedDocumentArtifact[];
   decks: CreatedDeckArtifact[];
@@ -849,7 +875,21 @@ function collectArtifacts(
       continue;
     }
     if (toolResult.tool === "call-agent") {
+      const markerLedger = persistedArtifactLedgerFromMarker(
+        toolResult.result,
+        persistedArtifactSecrets,
+      );
+      const signedKeys = markerLedger
+        ? new Set(
+            validPersistedArtifactIdentities(markerLedger.identities).map(
+              (identity) => `${identity.resourceType}:${identity.id}`,
+            ),
+          )
+        : null;
       for (const artifact of parseDownstreamArtifactBlock(toolResult.result)) {
+        if (signedKeys && !signedKeys.has(`${artifact.kind}:${artifact.id}`)) {
+          continue;
+        }
         if (artifact.kind === "deck") {
           decks.set(artifact.id, {
             id: artifact.id,
@@ -1185,7 +1225,11 @@ export function extractA2AArtifactIdentities(
     if (isGenericReadTool(result.tool)) continue;
     const trustedKinds = new Set(artifactKindsForTool(result.tool));
     if (trustedKinds.size === 0) continue;
-    const artifacts = collectArtifacts([result], options.baseUrl);
+    const artifacts = collectArtifacts(
+      [result],
+      options.baseUrl,
+      options.persistedArtifactSecrets ?? a2aSecrets(),
+    );
     for (const document of artifacts.documents) {
       if (!trustedKinds.has("document")) continue;
       remember({
@@ -1513,129 +1557,309 @@ export function appendA2APersistedMutationReceipts(
 }
 
 type DownstreamArtifact =
-  | { kind: "deck"; id: string; url: string }
+  | { kind: "deck"; id: string; url: string; title?: string }
   | { kind: "document"; id: string; url: string; title?: string }
   | { kind: "dashboard"; id: string; url: string; title?: string }
   | { kind: "analysis"; id: string; url: string; title?: string }
   | { kind: "image"; id: string; url: string; title?: string; runId?: string }
-  | { kind: "design"; id: string; url: string; fileCount: number };
+  | {
+      kind: "design";
+      id: string;
+      url: string;
+      fileCount: number;
+      title?: string;
+    }
+  | { kind: "monitor"; id: string; url: string; title?: string }
+  | { kind: "form"; id: string; url: string; title?: string };
+
+function isHttpArtifactUrl(rawUrl: string): boolean {
+  if (!URL.canParse(rawUrl)) return false;
+  const url = new URL(rawUrl);
+  return url.protocol === "http:" || url.protocol === "https:";
+}
+
+function parseDownstreamArtifactLine(line: string): DownstreamArtifact | null {
+  const deck = line.match(
+    /^- Deck(?:\s+"([^"]+)")?(?:\s+\([^)]*\))?:\s+(\S+)\s+\(ID:\s*([A-Za-z0-9_-]+)\)$/,
+  );
+  if (deck) {
+    const [, title, url, id] = deck;
+    if (!url || !id || !artifactUrlReferencesId(url, "deck", id)) return null;
+    return {
+      kind: "deck",
+      ...(title ? { title } : {}),
+      url,
+      id,
+    };
+  }
+
+  const document = line.match(
+    /^- Document(?:\s+"([^"]+)")?:\s+(\S+)\s+\(ID:\s*([A-Za-z0-9_-]+)\)$/,
+  );
+  if (document) {
+    const [, title, url, id] = document;
+    if (!url || !id || !artifactUrlReferencesId(url, "document", id)) {
+      return null;
+    }
+    return {
+      kind: "document",
+      ...(title ? { title } : {}),
+      url,
+      id,
+    };
+  }
+
+  const dashboard = line.match(
+    /^- Dashboard(?:\s+"([^"]+)")?:\s+(\S+)\s+\(ID:\s*([A-Za-z0-9_-]+)\)$/,
+  );
+  if (dashboard) {
+    const [, title, url, id] = dashboard;
+    if (!url || !id || !artifactUrlReferencesId(url, "dashboard", id)) {
+      return null;
+    }
+    return {
+      kind: "dashboard",
+      ...(title ? { title } : {}),
+      url,
+      id,
+    };
+  }
+
+  const analysis = line.match(
+    /^- (?:Analysis|Report)(?:\s+"([^"]+)")?:\s+(\S+)\s+\(ID:\s*([A-Za-z0-9_-]+)\)$/,
+  );
+  if (analysis) {
+    const [, title, url, id] = analysis;
+    if (!url || !id || !artifactUrlReferencesId(url, "analysis", id)) {
+      return null;
+    }
+    return {
+      kind: "analysis",
+      ...(title ? { title } : {}),
+      url,
+      id,
+    };
+  }
+
+  const image = line.match(
+    /^- Image(?:\s+"([^"]+)")?:\s+(\S+)\s+\(ID:\s*([A-Za-z0-9_-]+)(?:,\s*Run:\s*([A-Za-z0-9_-]+))?\)$/,
+  );
+  if (image) {
+    const [, title, url, id, runId] = image;
+    if (!url || !id || !artifactUrlReferencesId(url, "image", id)) {
+      return null;
+    }
+    return {
+      kind: "image",
+      ...(title ? { title } : {}),
+      url,
+      id,
+      ...(runId ? { runId } : {}),
+    };
+  }
+
+  const design = line.match(
+    /^- Design:\s+(\S+)\s+\(ID:\s*([A-Za-z0-9_-]+),\s*(\d+)\s+files?\)$/,
+  );
+  if (design) {
+    const [, url, id, fileCount] = design;
+    if (
+      !url ||
+      !id ||
+      !fileCount ||
+      !artifactUrlReferencesId(url, "design", id)
+    ) {
+      return null;
+    }
+    return {
+      kind: "design",
+      url,
+      id,
+      fileCount: Number(fileCount),
+    };
+  }
+
+  const monitor = line.match(
+    /^- Monitor(?:\s+"([^"]+)")?:\s+(\S+)\s+\(ID:\s*([A-Za-z0-9_-]+)\)$/,
+  );
+  if (monitor) {
+    const [, title, url, id] = monitor;
+    if (!url || !id || !isHttpArtifactUrl(url)) return null;
+    return {
+      kind: "monitor",
+      ...(title ? { title } : {}),
+      url,
+      id,
+    };
+  }
+
+  const form = line.match(
+    /^- (?:Public form|Anonymous form)(?:\s+"([^"]+)")?:\s+(\S+)\s+\(ID:\s*([A-Za-z0-9_-]+)\)$/,
+  );
+  if (form) {
+    const [, title, url, id] = form;
+    if (!url || !id || !isHttpArtifactUrl(url)) return null;
+    return {
+      kind: "form",
+      ...(title ? { title } : {}),
+      url,
+      id,
+    };
+  }
+
+  return null;
+}
 
 function parseDownstreamArtifactBlock(result: string): DownstreamArtifact[] {
   const artifacts: DownstreamArtifact[] = [];
   for (const line of downstreamArtifactLines(result)) {
-    const deck = line.match(
-      /^- Deck(?:\s+"[^"]+")?(?:\s+\([^)]*\))?:\s+(\S+)\s+\(ID:\s*([A-Za-z0-9_-]+)\)$/,
-    );
-    if (deck) {
-      const id = deck[2];
-      if (!artifactUrlReferencesId(deck[1], "deck", id)) continue;
-      artifacts.push({
-        kind: "deck",
-        url: deck[1],
-        id,
-      });
-      continue;
-    }
-
-    const document = line.match(
-      /^- Document(?:\s+"([^"]+)")?:\s+(\S+)\s+\(ID:\s*([A-Za-z0-9_-]+)\)$/,
-    );
-    if (document) {
-      const id = document[3];
-      if (!artifactUrlReferencesId(document[2], "document", id)) continue;
-      artifacts.push({
-        kind: "document",
-        title: document[1],
-        url: document[2],
-        id,
-      });
-      continue;
-    }
-
-    const dashboard = line.match(
-      /^- Dashboard(?:\s+"([^"]+)")?:\s+(\S+)\s+\(ID:\s*([A-Za-z0-9_-]+)\)$/,
-    );
-    if (dashboard) {
-      const id = dashboard[3];
-      if (!artifactUrlReferencesId(dashboard[2], "dashboard", id)) continue;
-      artifacts.push({
-        kind: "dashboard",
-        title: dashboard[1],
-        url: dashboard[2],
-        id,
-      });
-      continue;
-    }
-
-    const analysis = line.match(
-      /^- (?:Analysis|Report)(?:\s+"([^"]+)")?:\s+(\S+)\s+\(ID:\s*([A-Za-z0-9_-]+)\)$/,
-    );
-    if (analysis) {
-      const id = analysis[3];
-      if (!artifactUrlReferencesId(analysis[2], "analysis", id)) continue;
-      artifacts.push({
-        kind: "analysis",
-        title: analysis[1],
-        url: analysis[2],
-        id,
-      });
-      continue;
-    }
-
-    const image = line.match(
-      /^- Image(?:\s+"([^"]+)")?:\s+(\S+)\s+\(ID:\s*([A-Za-z0-9_-]+)(?:,\s*Run:\s*([A-Za-z0-9_-]+))?\)$/,
-    );
-    if (image) {
-      const id = image[3];
-      if (!artifactUrlReferencesId(image[2], "image", id)) continue;
-      artifacts.push({
-        kind: "image",
-        title: image[1],
-        url: image[2],
-        id,
-        runId: image[4],
-      });
-      continue;
-    }
-
-    const design = line.match(
-      /^- Design:\s+(\S+)\s+\(ID:\s*([A-Za-z0-9_-]+),\s*(\d+)\s+files?\)$/,
-    );
-    if (design) {
-      const id = design[2];
-      if (!artifactUrlReferencesId(design[1], "design", id)) continue;
-      artifacts.push({
-        kind: "design",
-        url: design[1],
-        id,
-        fileCount: Number(design[3]),
-      });
-    }
+    const artifact = parseDownstreamArtifactLine(line);
+    if (artifact) artifacts.push(artifact);
   }
   return artifacts;
 }
 
 function downstreamArtifactLines(result: string): string[] {
-  const lines = result.split(/\r?\n/);
-  const artifactLines: string[] = [];
+  const withoutMarkers = result.replace(PERSISTED_ARTIFACT_MARKER_PATTERN, "");
+  const lines = withoutMarkers.split(/\r?\n/);
 
-  for (let i = 0; i < lines.length; i += 1) {
-    if (lines[i].trim() !== "Artifacts:") continue;
-
-    let sawBlockLine = false;
-    for (let j = i + 1; j < lines.length; j += 1) {
-      const trimmed = lines[j].trim();
-      if (!trimmed) {
-        if (!sawBlockLine) continue;
-        break;
-      }
-      if (!trimmed.startsWith("- ")) break;
-      sawBlockLine = true;
-      artifactLines.push(trimmed);
+  let heading = -1;
+  for (let i = lines.length - 1; i >= 0; i -= 1) {
+    if (lines[i]?.trim() === "Artifacts:") {
+      heading = i;
+      break;
     }
   }
+  if (heading === -1) return [];
 
+  let start = heading + 1;
+  while (start < lines.length && !lines[start]?.trim()) start += 1;
+  if (start >= lines.length) return [];
+
+  const artifactLines: string[] = [];
+  for (let i = start; i < lines.length; i += 1) {
+    const trimmed = lines[i]?.trim();
+    if (!trimmed) break;
+    if (!trimmed.startsWith("- ")) return [];
+    artifactLines.push(trimmed);
+  }
   return artifactLines;
+}
+
+function responseArtifactUrl(
+  identity: A2AArtifactIdentity,
+  baseUrl: string | undefined,
+): string | undefined {
+  const rawUrl = identity.url?.trim();
+  if (rawUrl) {
+    return rawUrl.startsWith("/") ? artifactUrl(baseUrl, rawUrl) : rawUrl;
+  }
+  const path =
+    identity.resourceType === "document"
+      ? `/page/${identity.id}`
+      : identity.resourceType === "deck"
+        ? `/deck/${identity.id}`
+        : identity.resourceType === "dashboard"
+          ? `/adhoc/${identity.id}`
+          : identity.resourceType === "analysis"
+            ? `/analyses/${identity.id}`
+            : identity.resourceType === "image"
+              ? `/image/${identity.id}`
+              : identity.resourceType === "design"
+                ? `/design/${identity.id}`
+                : undefined;
+  return path ? artifactUrl(baseUrl, path) : undefined;
+}
+
+export function extractA2AResponseArtifacts(
+  responseText: string,
+  options: {
+    baseUrl?: string;
+    persistedArtifactSecrets?: readonly string[];
+  } = {},
+): A2AResponseArtifact[] {
+  const baseUrl = normalizeBaseUrl(options.baseUrl);
+  const secrets = [
+    ...(options.persistedArtifactSecrets ?? []),
+    ...a2aSecrets(),
+  ].filter(
+    (value, index, values): value is string =>
+      !!value && values.indexOf(value) === index,
+  );
+  const ledger = persistedArtifactLedgerFromMarker(responseText, secrets);
+  if (ledger) {
+    return validPersistedArtifactIdentities(ledger.identities).map(
+      (identity) => {
+        const url = responseArtifactUrl(identity, baseUrl);
+        return {
+          kind: identity.resourceType,
+          id: identity.id,
+          ...(url ? { url } : {}),
+          ...(identity.titleAtAction ? { title: identity.titleAtAction } : {}),
+        };
+      },
+    );
+  }
+
+  const artifacts = new Map<string, A2AResponseArtifact>();
+  for (const artifact of parseDownstreamArtifactBlock(responseText)) {
+    const url = artifact.url.startsWith("/")
+      ? artifactUrl(baseUrl, artifact.url)
+      : artifact.url;
+    artifacts.set(`${artifact.kind}:${artifact.id}`, {
+      kind: artifact.kind,
+      id: artifact.id,
+      url,
+      ...(artifact.title ? { title: artifact.title } : {}),
+    });
+  }
+  return [...artifacts.values()].slice(0, 12);
+}
+
+export function stripA2AArtifactTextBlock(text: string): string {
+  const withoutMarkers = text.replace(PERSISTED_ARTIFACT_MARKER_PATTERN, "");
+  const lines = withoutMarkers.split(/\r?\n/);
+  let heading = -1;
+  for (let i = lines.length - 1; i >= 0; i -= 1) {
+    if (lines[i]?.trim() === "Artifacts:") {
+      heading = i;
+      break;
+    }
+  }
+  if (heading === -1) return withoutMarkers.trim();
+
+  let end = heading + 1;
+  let sawBlockLine = false;
+  for (let i = heading + 1; i < lines.length; i += 1) {
+    const trimmed = lines[i]?.trim();
+    if (!trimmed) {
+      if (!sawBlockLine) continue;
+      break;
+    }
+    if (!trimmed.startsWith("- ")) break;
+    if (!parseDownstreamArtifactLine(trimmed)) {
+      if (!sawBlockLine) return withoutMarkers.trim();
+      break;
+    }
+    sawBlockLine = true;
+    end = i + 1;
+  }
+  if (!sawBlockLine) return withoutMarkers.trim();
+
+  const remainder = lines.slice(end).join("\n").trim();
+  if (remainder && !remainder.startsWith("Mutation receipts:")) {
+    return withoutMarkers.trim();
+  }
+  const beforeLines = lines.slice(0, heading);
+  while (
+    beforeLines.length > 0 &&
+    !beforeLines[beforeLines.length - 1]?.trim()
+  ) {
+    beforeLines.pop();
+  }
+  const before = beforeLines.join("\n").trimEnd();
+  if (!remainder) return before.trim();
+  return `${before}${before ? "\n\n" : ""}${remainder}`.trim();
 }
 
 function artifactUrlReferencesId(
@@ -1868,6 +2092,7 @@ function formatUnverifiedArtifactMessage(
   generatedDesigns: GeneratedDesignArtifact[],
   baseUrl: string | undefined,
   failedStepLines: string[],
+  includeArtifactTextBlock: boolean,
 ): string {
   const hasOnlyDesigns = refs.every((ref) => ref.kind === "design");
   const hasOnlyDocuments = refs.every((ref) => ref.kind === "document");
@@ -1903,7 +2128,7 @@ function formatUnverifiedArtifactMessage(
   if (failedStepLines.length > 0) {
     sections.push(`Steps that failed:\n${failedStepLines.join("\n")}`);
   }
-  if (verifiedLines.length > 0) {
+  if (includeArtifactTextBlock && verifiedLines.length > 0) {
     sections.push(`Artifacts:\n${verifiedLines.join("\n")}`);
   }
   return sections.join("\n\n");
@@ -1941,6 +2166,7 @@ function formatTruncatedArtifactMessage(
   tools: string[],
   refs: ReferencedArtifact[],
   verifiedLines: string[],
+  includeArtifactTextBlock: boolean,
 ): string {
   const toolLabel = tools.join(", ");
   const readActions = [
@@ -1948,7 +2174,7 @@ function formatTruncatedArtifactMessage(
   ];
   const reread = readActions.join(" or ");
   const message = `${toolLabel} completed, but its result was truncated before the artifact IDs could be read, so I cannot confirm these URLs. Re-read the artifact with ${reread} and answer again.`;
-  return verifiedLines.length > 0
+  return includeArtifactTextBlock && verifiedLines.length > 0
     ? `${message}\n\nArtifacts:\n${verifiedLines.join("\n")}`
     : message;
 }
@@ -1961,6 +2187,7 @@ export function guardA2AArtifactResponse(
   const baseUrl = normalizeBaseUrl(options.baseUrl);
   const includeReferencedArtifacts =
     options.includeReferencedArtifacts ?? false;
+  const includeArtifactTextBlock = options.includeArtifactTextBlock ?? true;
   const finalize = (value: string) => {
     const withReceipts = appendA2APersistedMutationReceipts(
       value,
@@ -1988,7 +2215,11 @@ export function guardA2AArtifactResponse(
     monitors,
     forms,
     truncatedTools,
-  } = collectArtifacts(toolResults, baseUrl);
+  } = collectArtifacts(
+    toolResults,
+    baseUrl,
+    artifactVerificationSecrets(options.persistedArtifactSecret),
+  );
   const generatedDesignIds = new Set(
     generatedDesigns.map((design) => design.id),
   );
@@ -2052,6 +2283,7 @@ export function guardA2AArtifactResponse(
               relevantTruncatedTools,
               unverifiedRefs,
               verifiedLines,
+              includeArtifactTextBlock,
             )
           : formatUnverifiedArtifactMessage(
               unverifiedRefs,
@@ -2063,6 +2295,7 @@ export function guardA2AArtifactResponse(
               generatedDesigns,
               baseUrl,
               formatFailedStepLines(toolResults, baseUrl),
+              includeArtifactTextBlock,
             ),
       ),
       rejectedUnverifiedArtifactReferences: true,
@@ -2135,7 +2368,7 @@ export function guardA2AArtifactResponse(
     }
   }
 
-  if (missingLines.length === 0) {
+  if (missingLines.length === 0 || !includeArtifactTextBlock) {
     return {
       text: finalize(text),
       rejectedUnverifiedArtifactReferences: false,
@@ -2171,7 +2404,11 @@ export function buildA2ARecoverableArtifactMessage(
     generatedDesigns,
     monitors,
     forms,
-  } = collectArtifacts(toolResults, baseUrl);
+  } = collectArtifacts(
+    toolResults,
+    baseUrl,
+    artifactVerificationSecrets(options.persistedArtifactSecret),
+  );
   const lines = [
     ...documents.map((document) => formatDocumentLine(document, baseUrl)),
     ...decks.map((deck) => formatDeckLine(deck, baseUrl)),

@@ -514,6 +514,29 @@ console.log(`Called ${result.target.name}: ${result.responseText}`);
 JWT ベアラー トークンとして署名されています。 `apiKeyEnv` は、
 静的なベアラー トークンが必要です。自分自身を呼び出す代わりに、ローカルの actions を使用してください。
 
+## アーティファクトのリンクと永続化アーティファクトのマーカー {#artifact-links}
+
+A2A の返信が成功したアクション結果から生成される場合、フレームワークは検証済みアーティファクトを機械可読にしつつ、プレーンテキストの回答でも見えるようにします。回答内で URL がまだ示されていない検証済みアーティファクトは、`responseText` の末尾に `Artifacts:` 見出しを付けて 1 件 1 行の箇条書きで追加されます。
+
+- `- Document "Title": https://.../page/<id> (ID: <id>)`
+- `- Deck: https://.../deck/<id> (ID: <id>)`
+- `- Dashboard "Title": https://.../adhoc/<id> (ID: <id>)`
+- `- Report "Title": https://.../analyses/<id> (ID: <id>)`
+- `- Image "Title": https://.../image/<id> (ID: <id>, Run: <runId>)`
+- `- Design: https://.../design/<id> (ID: <id>, <n> files)`
+- `- Monitor "Name": <url> (ID: <id>)`
+- `- Public form "Title": <url> (ID: <id>)` or `- Anonymous form ...`
+
+タイムアウトや復旧時のチェックポイントも同じ見出しを使います。変更レシートは別に `Mutation receipts:` の下へ追加されます。
+
+`A2A_SECRET` が設定されたレシーバーは、テキストの後ろに署名付き HTML コメントマーカーも追加します。
+
+`<!-- agent-native:persisted-artifacts=<base64url payload>.<hex hmac-sha256> -->`
+
+ペイロードは検証済みアーティファクトの識別子、変更レシート、委譲タスク ID を含むバージョン付き JSON レジャーで、レシーバーの A2A シークレットで署名されます。呼び出し側は不透明なデータとして扱い、レンダリング前に `stripA2APersistedArtifactMarkers()` で取り除いてください。有効なマーカーがある場合、下流の証明チェックは署名済みレジャーに種類と ID が含まれるアーティファクト行だけを受け入れます。
+
+`invokeAgent()`（および `agentNative.invoke()`）は `result.responseText` に加えて、検証済みアーティファクトをデータとして `result.artifacts` に返します。これは `{ kind, id, url, title? }` オブジェクトの配列です。`includeArtifactTextBlock: false` を渡すと、追加された `Artifacts:` ブロックやマーカーを含まないプレーンな回答を受け取りつつ、`result.artifacts` は保持されます。`guardA2AArtifactResponse()` / `appendA2AArtifactLinks()` のオプションもレシーバー側で同じ `includeArtifactTextBlock: false` フラグを受け付けます。
+
 ## CLI: agent-native invoke {#cli-invoke}
 
 `agent-native invoke` は、`agentNative.invoke()` と同じ解決・呼び出しプリミティブを薄くラップした CLI です。シェル スクリプト、CI ジョブ、cron エントリ、またはシェルアウトできる任意の外部システムからアプリのエージェントをトリガーするために使用します。手動で `/_agent-native/a2a` に POST するのと同等の CLI 版です。

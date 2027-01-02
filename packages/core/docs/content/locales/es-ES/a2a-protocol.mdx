@@ -549,6 +549,29 @@ entorno de la aplicación y pasar la identidad de la persona que llama (`userEma
 firmado como tokens al portador JWT. Utilice `apiKeyEnv` solo para pares externos heredados que
 espera un token de portador estático. Utilice actions local en lugar de invocarse a sí mismo.
 
+## Enlaces de artefactos y marcadores de artefactos persistidos {#artifact-links}
+
+Cuando una respuesta A2A proviene de resultados de acciones correctas, el framework hace que los artefactos verificados sean legibles por máquina y los mantiene visibles en la respuesta de texto. Cada artefacto verificado cuya URL no aparezca ya en la respuesta se añade al final de `responseText` bajo el encabezado `Artifacts:`, una viñeta por artefacto:
+
+- `- Document "Title": https://.../page/<id> (ID: <id>)`
+- `- Deck: https://.../deck/<id> (ID: <id>)`
+- `- Dashboard "Title": https://.../adhoc/<id> (ID: <id>)`
+- `- Report "Title": https://.../analyses/<id> (ID: <id>)`
+- `- Image "Title": https://.../image/<id> (ID: <id>, Run: <runId>)`
+- `- Design: https://.../design/<id> (ID: <id>, <n> files)`
+- `- Monitor "Name": <url> (ID: <id>)`
+- `- Public form "Title": <url> (ID: <id>)` or `- Anonymous form ...`
+
+Los puntos de control por tiempo agotado o recuperados usan el mismo encabezado. Los recibos de mutación se añaden por separado bajo `Mutation receipts:`.
+
+Los receptores con `A2A_SECRET` configurado también añaden un marcador de comentario HTML firmado después del texto:
+
+`<!-- agent-native:persisted-artifacts=<base64url payload>.<hex hmac-sha256> -->`
+
+La carga útil es un libro mayor JSON versionado con las identidades de artefactos verificadas, los recibos de mutación y el id de tarea delegada, firmado con el secreto A2A del receptor. Los llamadores deben tratarlo como opaco; elimínalo antes de renderizar con `stripA2APersistedArtifactMarkers()`. Cuando hay un marcador válido, las comprobaciones posteriores solo aceptan líneas de artefactos cuyo tipo e ID aparecen en el libro mayor firmado.
+
+`invokeAgent()` (y `agentNative.invoke()`) devuelve los artefactos verificados como datos en `result.artifacts`, un array de objetos `{ kind, id, url, title? }`, además de `result.responseText`. Pasa `includeArtifactTextBlock: false` para recibir la respuesta simple sin el bloque `Artifacts:` ni el marcador añadidos, manteniendo `result.artifacts`. Las opciones de `guardA2AArtifactResponse()` / `appendA2AArtifactLinks()` aceptan el mismo indicador `includeArtifactTextBlock: false` en el lado del receptor.
+
 ## CLI: agent-native invoke {#cli-invoke}
 
 `agent-native invoke` es un envoltorio de CLI ligero sobre la misma primitiva de resolución e invocación que `agentNative.invoke()`. Úselo para activar el agente de una aplicación desde un script de shell, un job de CI, una entrada de cron, o cualquier sistema externo que pueda ejecutar comandos — el equivalente en CLI de hacer un POST manual a `/_agent-native/a2a`.

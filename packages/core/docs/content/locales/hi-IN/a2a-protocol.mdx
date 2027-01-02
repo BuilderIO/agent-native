@@ -504,6 +504,29 @@ dataset, or workflow. In production agent-native apps, set `A2A_SECRET` in each
 JWT वाहक टोकन के रूप में हस्ताक्षरित। `apiKeyEnv` का उपयोग केवल विरासती बाहरी समकक्षों के लिए करें
 एक स्थिर वाहक टोकन की अपेक्षा करें। स्वयं का आह्वान करने के बजाय स्थानीय actions का उपयोग करें।
 
+## आर्टिफैक्ट लिंक और सहेजे गए आर्टिफैक्ट मार्कर {#artifact-links}
+
+जब कोई A2A उत्तर सफल एक्शन परिणामों से आता है, तो फ्रेमवर्क सत्यापित आर्टिफैक्ट्स को मशीन-पठनीय बनाता है और उन्हें सादे टेक्स्ट उत्तर में दिखाई देता रखता है। हर सत्यापित आर्टिफैक्ट, जिसकी URL उत्तर में पहले से नहीं है, `responseText` के अंत में `Artifacts:` शीर्षक के नीचे एक बुलेट के रूप में जोड़ा जाता है:
+
+- `- Document "Title": https://.../page/<id> (ID: <id>)`
+- `- Deck: https://.../deck/<id> (ID: <id>)`
+- `- Dashboard "Title": https://.../adhoc/<id> (ID: <id>)`
+- `- Report "Title": https://.../analyses/<id> (ID: <id>)`
+- `- Image "Title": https://.../image/<id> (ID: <id>, Run: <runId>)`
+- `- Design: https://.../design/<id> (ID: <id>, <n> files)`
+- `- Monitor "Name": <url> (ID: <id>)`
+- `- Public form "Title": <url> (ID: <id>)` or `- Anonymous form ...`
+
+समय समाप्त या पुनर्प्राप्त चेकपॉइंट वही शीर्षक इस्तेमाल करते हैं। म्यूटेशन रसीदें अलग से `Mutation receipts:` के नीचे जोड़ी जाती हैं।
+
+`A2A_SECRET` सेट वाले रिसीवर टेक्स्ट के बाद एक हस्ताक्षरित HTML कमेंट मार्कर भी जोड़ते हैं:
+
+`<!-- agent-native:persisted-artifacts=<base64url payload>.<hex hmac-sha256> -->`
+
+पेलोड एक संस्करणबद्ध JSON लेजर है जिसमें सत्यापित आर्टिफैक्ट पहचान, म्यूटेशन रसीदें और प्रत्यायोजित कार्य आईडी होती है, और इसे रिसीवर के A2A सीक्रेट से हस्ताक्षरित किया जाता है। कॉलर्स इसे अपारदर्शी मानें; रेंडर करने से पहले `stripA2APersistedArtifactMarkers()` से हटा दें। वैध मार्कर मौजूद होने पर डाउनस्ट्रीम प्रमाण जांच केवल उन आर्टिफैक्ट पंक्तियों को स्वीकार करती है जिनका प्रकार और आईडी हस्ताक्षरित लेजर में हैं।
+
+`invokeAgent()` (और `agentNative.invoke()`) `result.responseText` के अतिरिक्त सत्यापित आर्टिफैक्ट्स को `result.artifacts` में डेटा के रूप में लौटाता है, जो `{ kind, id, url, title? }` ऑब्जेक्ट्स की सरणी है। जोड़े गए `Artifacts:` ब्लॉक या मार्कर के बिना सादा उत्तर पाने के लिए `includeArtifactTextBlock: false` पास करें, जबकि `result.artifacts` बना रहता है। `guardA2AArtifactResponse()` / `appendA2AArtifactLinks()` विकल्प रिसीवर पक्ष पर वही `includeArtifactTextBlock: false` फ़्लैग स्वीकार करते हैं।
+
 ## सीएलआई: agent-native invoke {#cli-invoke}
 
 `agent-native invoke`, `agentNative.invoke()` के समान resolve-and-call primitive पर एक हल्का CLI wrapper है। इसका उपयोग किसी शेल स्क्रिप्ट, CI job, cron entry, या किसी भी बाहरी सिस्टम से किसी ऐप के एजेंट को ट्रिगर करने के लिए करें जो shell out कर सकता है — यह हाथ से `/_agent-native/a2a` पर पोस्ट करने के बराबर है।

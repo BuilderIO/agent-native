@@ -152,6 +152,7 @@ export type {
 export type {
   AgentInvocationErrorCode,
   AgentActionInvocationResult,
+  AgentInvocationArtifact,
   AgentInvocationResult,
   AgentInvocationRuntime,
   InvokeAgentActionOptions,
@@ -161,6 +162,11 @@ export type {
 } from "./invoke.js";
 export {
   extractA2APersistedMutationReceipts,
+  extractA2AResponseArtifacts,
   stripA2APersistedArtifactMarkers,
+  stripA2AArtifactTextBlock,
 } from "./artifact-response.js";
-export type { A2APersistedMutationReceipt } from "./artifact-response.js";
+export type {
+  A2APersistedMutationReceipt,
+  A2AResponseArtifact,
+} from "./artifact-response.js";

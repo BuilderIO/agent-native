@@ -506,6 +506,29 @@ console.log(`Called ${result.target.name}: ${result.responseText}`);
 JWT 전달자 토큰으로 서명되었습니다. 다음과 같은 레거시 외부 피어에만 `apiKeyEnv`를 사용하세요.
 정적 전달자 토큰이 필요합니다. 자신을 호출하는 대신 로컬 actions를 사용하세요.
 
+## 아티팩트 링크와 저장된 아티팩트 마커 {#artifact-links}
+
+A2A 응답이 성공한 액션 결과에서 나오면 프레임워크는 검증된 아티팩트를 기계 판독 가능하게 만들고 일반 텍스트 답변에서도 보이게 유지합니다. 응답에 URL이 이미 언급되지 않은 검증된 아티팩트는 `responseText` 끝에 `Artifacts:` 제목 아래 아티팩트당 하나의 글머리표로 추가됩니다:
+
+- `- Document "Title": https://.../page/<id> (ID: <id>)`
+- `- Deck: https://.../deck/<id> (ID: <id>)`
+- `- Dashboard "Title": https://.../adhoc/<id> (ID: <id>)`
+- `- Report "Title": https://.../analyses/<id> (ID: <id>)`
+- `- Image "Title": https://.../image/<id> (ID: <id>, Run: <runId>)`
+- `- Design: https://.../design/<id> (ID: <id>, <n> files)`
+- `- Monitor "Name": <url> (ID: <id>)`
+- `- Public form "Title": <url> (ID: <id>)` or `- Anonymous form ...`
+
+시간 초과 또는 복구 체크포인트도 같은 제목을 사용합니다. 변경 영수증은 별도로 `Mutation receipts:` 아래에 추가됩니다.
+
+`A2A_SECRET`이 설정된 수신자는 텍스트 뒤에 서명된 HTML 주석 마커도 추가합니다:
+
+`<!-- agent-native:persisted-artifacts=<base64url payload>.<hex hmac-sha256> -->`
+
+페이로드는 검증된 아티팩트 식별자, 변경 영수증, 위임된 작업 ID를 담은 버전 관리 JSON 원장이며 수신자의 A2A 비밀로 서명됩니다. 호출자는 이를 불투명한 값으로 취급하고 렌더링 전에 `stripA2APersistedArtifactMarkers()`로 제거해야 합니다. 유효한 마커가 있으면 다운스트림 증명 검사는 서명된 원장에 종류와 ID가 있는 아티팩트 줄만 허용합니다.
+
+`invokeAgent()`(및 `agentNative.invoke()`)는 `result.responseText` 외에도 검증된 아티팩트를 `result.artifacts`에 데이터로 반환합니다. `{ kind, id, url, title? }` 객체 배열입니다. `includeArtifactTextBlock: false`를 전달하면 추가된 `Artifacts:` 블록이나 마커 없이 일반 답변을 받으면서 `result.artifacts`는 유지됩니다. `guardA2AArtifactResponse()` / `appendA2AArtifactLinks()` 옵션도 수신자 측에서 같은 `includeArtifactTextBlock: false` 플래그를 받습니다.
+
 ## CLI: agent-native invoke {#cli-invoke}
 
 `agent-native invoke`는 `agentNative.invoke()`와 동일한 확인 후 호출(resolve-and-call) 기본 로직을 감싼 얇은 CLI 래퍼입니다. 셸 스크립트, CI 작업, cron 항목, 또는 셸 아웃이 가능한 다른 외부 시스템에서 앱의 에이전트를 트리거할 때 사용하세요 — `/_agent-native/a2a`에 직접 POST하는 것과 동일한 CLI 방식입니다.
