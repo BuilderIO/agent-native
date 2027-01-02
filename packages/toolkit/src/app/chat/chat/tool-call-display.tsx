@@ -842,6 +842,7 @@ function ToolCallDisplayGeneric({
   const [expanded, setExpanded] = useState(false);
   const [outputOpen, setOutputOpen] = useState(false);
   const contentId = useId();
+  const credentialLabel = useCredentialLabel();
   const agentName = toolName.startsWith("agent:")
     ? toolName.slice(6)
     : typeof args.agent === "string"
@@ -998,7 +999,6 @@ function ToolCallDisplayGeneric({
   const integration = resolveToolIntegration(toolName, args);
   const ToolIcon = resolveToolIcon(toolName);
   const outputTitle = t("agentChat.tool.rawOutput", { tool: toolName });
-  const credentialLabel = useCredentialLabel();
   const credentialSources = Array.isArray(structuredMeta?.credentialSources)
     ? (structuredMeta.credentialSources as CredentialLabelSource[])
     : [];
