@@ -423,6 +423,14 @@ jobs:
         if: needs.change-scope.outputs.has_reports == 'true'
         uses: ./.github/actions/allow-playwright-sandbox
 
+      - name: Set up Rust for DeckCraft feedback proofs
+        if: >-
+          needs.change-scope.outputs.has_reports == 'true' &&
+          contains(github.event.pull_request.body, 'mods/deckcraft/drag-autoscroll.test.ts')
+        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
+        with:
+          toolchain: stable
+
       - name: Set up Clips desktop proof dependencies
         if: >-
           needs.change-scope.outputs.has_reports == 'true' &&

@@ -1,0 +1,25 @@
+diff --git a/crates/ui-egui/src/panels/thumbs.rs b/crates/ui-egui/src/panels/thumbs.rs
+--- a/crates/ui-egui/src/panels/thumbs.rs
++++ b/crates/ui-egui/src/panels/thumbs.rs
+@@ -456,5 +456,21 @@ fn list(app: &mut SlideApp, ui: &mut Ui) {
+             ui.painter().line_segment([pos2(26.0, y), pos2(width, y)], Stroke::new(2.0, t.accent));
+         }
++        let (pointer, primary_down, dt) = ui.input(|i| (i.pointer.interact_pos(), i.pointer.primary_down(), i.stable_dt.min(0.05)));
++        let clip = ui.clip_rect();
++        let edge = 48.0;
++        if primary_down && let Some(pointer) = pointer && pointer.x >= clip.left() && pointer.x <= clip.right() && pointer.y >= clip.top() - edge && pointer.y <= clip.bottom() + edge {
++            let delta = if pointer.y < clip.top() + edge {
++                600.0 * ((clip.top() + edge - pointer.y) / edge).clamp(0.0, 1.0) * dt
++            } else if pointer.y > clip.bottom() - edge {
++                -600.0 * ((pointer.y - clip.bottom() + edge) / edge).clamp(0.0, 1.0) * dt
++            } else {
++                0.0
++            };
++            if delta != 0.0 {
++                ui.scroll_with_delta(vec2(0.0, delta));
++                ui.ctx().request_repaint_after(std::time::Duration::from_millis(16));
++            }
++        }
+         if ui.input(|i| i.pointer.any_released()) {
+             drop_slide_drag(app);
+         }

@@ -22,6 +22,7 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
   - `004-web-paste-guidance.patch`
   - `005-one-screen-slide-show.patch`
   - `006-leave-warning.patch`
+  - `006-slide-thumbnail-edge-autoscroll.patch`
   - `007-keep-unsaved.patch`
   - `008-scroll-while-dragging-slides.patch`
   - `009-paste-all-keeps-style.patch`
@@ -87,6 +88,11 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
 - In an ordinary browser, a started Save or Save As download now counts as
   saved, so the question stops after saving. Desktop still waits for the file.
 - Desktop, and a page that hosts the editor, keep their own question, as before.
+
+## What `006-slide-thumbnail-edge-autoscroll.patch` changes
+
+- While a slide is dragged near the top or bottom of the thumbnail list, scrolls the list at a speed based on pointer distance from that edge so drops can reach every slide.
+- Includes a test that drags the first of nine slides to the end and the last slide back to the beginning.
 
 ## What `007-keep-unsaved.patch` changes
 

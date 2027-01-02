@@ -1,0 +1,70 @@
+diff --git a/crates/ui-egui/src/panels/thumbs.rs b/crates/ui-egui/src/panels/thumbs.rs
+--- a/crates/ui-egui/src/panels/thumbs.rs
++++ b/crates/ui-egui/src/panels/thumbs.rs
+@@ -286,5 +286,66 @@ mod tests {
+         h.state().session.active().unwrap().doc.slides.iter().map(|s| s.id.0).collect()
+     }
+ 
++    #[test]
++    fn dragging_slides_to_both_edges_scrolls_to_each_end() {
++        let mut h = harness();
++        for _ in 0..8 {
++            h.state_mut().session.execute("slide.new", &json!({})).unwrap();
++        }
++        h.state_mut().session.execute("slide.go", &json!({"index": 0})).unwrap();
++        h.run_steps(3);
++        let ids = order(&h);
++        assert_eq!(ids.len(), 9);
++        assert_eq!(thumbs_scroll(&h), 0.0);
++
++        let first = h.get_by_label("Slide 1").rect();
++        let bottom = 800.0 - 8.0;
++        h.hover_at(first.center());
++        h.run_steps(1);
++        h.drag_at(first.center());
++        h.run_steps(1);
++        for _ in 0..240 {
++            h.hover_at(egui::pos2(first.center().x, bottom));
++            h.run_steps(1);
++        }
++
++        let scrolled = thumbs_scroll(&h);
++        assert!(scrolled > 100.0, "bottom-edge drag did not scroll: {scrolled}");
++        h.drop_at(egui::pos2(first.center().x, bottom));
++        h.run_steps(3);
++        let mut expected = ids[1..].to_vec();
++        expected.push(ids[0]);
++        assert_eq!(order(&h), expected);
++
++        let mut top = harness();
++        for _ in 0..8 {
++            top.state_mut().session.execute("slide.new", &json!({})).unwrap();
++        }
++        top.state_mut().session.execute("slide.go", &json!({"index": 0})).unwrap();
++        top.run_steps(120);
++        let top_edge = top.get_by_label("Slide 1").rect().top() + 8.0;
++        top.state_mut().session.execute("slide.go", &json!({"index": 8})).unwrap();
++        top.run_steps(120);
++        let top_ids = order(&top);
++        assert!(thumbs_scroll(&top) > 100.0);
++        let last = top.get_by_label("Slide 9").rect();
++        top.hover_at(last.center());
++        top.run_steps(1);
++        top.drag_at(last.center());
++        top.run_steps(1);
++        for _ in 0..240 {
++            top.hover_at(egui::pos2(last.center().x, top_edge));
++            top.run_steps(1);
++        }
++
++        let returned = thumbs_scroll(&top);
++        assert!(returned < 1.0, "top-edge drag did not scroll: {returned}");
++        top.drop_at(egui::pos2(last.center().x, top_edge));
++        top.run_steps(3);
++        let mut top_expected = vec![top_ids[8]];
++        top_expected.extend_from_slice(&top_ids[..8]);
++        assert_eq!(order(&top), top_expected);
++    }
++
+     #[test]
+     fn slides_move_dest_counts_without_the_moved_slides() {
