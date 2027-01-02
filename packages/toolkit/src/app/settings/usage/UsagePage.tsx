@@ -298,8 +298,22 @@ export function UsagePage({ context }: { context: SettingsPageContext }) {
     [format, formatUsd, t, unit],
   );
   const amountText = useCallback(
-    (entry: UsageAmounts) => formatMoney(usageAmount(entry, billing)),
-    [billing, formatMoney],
+    (entry: UsageAmounts & { calls?: number; costUnavailable?: boolean }) => {
+      const knownAmount = usageAmount(entry, billing);
+      const amount = formatMoney(knownAmount);
+      const unavailable = entry.costUnavailable
+        ? 1
+        : (entry.unavailableCalls ?? 0);
+      if (unavailable === 0) return amount;
+      if (
+        (entry.costUnavailable || unavailable >= (entry.calls ?? 0)) &&
+        knownAmount <= 0
+      ) {
+        return t("agentChat.observability.insights.costUnavailable");
+      }
+      return t("agentChat.usage.costAtLeast", { amount });
+    },
+    [billing, formatMoney, t],
   );
   const formatCount = useCallback(
     (value: number) => format.formatNumber(Math.round(value)),
@@ -548,6 +562,11 @@ export function UsagePage({ context }: { context: SettingsPageContext }) {
           : organizationView
             ? "agentChat.settings.usage.creditSpend"
             : "agentChat.settings.usage.yourCreditSpend";
+    const unpricedNote = data.totals.unavailableCalls ? (
+      <p className="text-xs text-muted-foreground">
+        {t("agentChat.usage.unpricedNote")}
+      </p>
+    ) : null;
     const tiles: Array<[string, string]> = [
       [t(spendKey), amountText(data.totals)],
       ...(billing.unit === "mixed"
@@ -661,10 +680,13 @@ export function UsagePage({ context }: { context: SettingsPageContext }) {
                   formatters={historyFormatters}
                   shares
                 />
+                {unpricedNote}
               </>
             ) : (
               <ChartEmpty icon={<IconChartBar />}>
-                {t("agentChat.settings.usage.noUsage")}
+                {data.totals.unavailableCalls
+                  ? t("agentChat.usage.unpricedNote")
+                  : t("agentChat.settings.usage.noUsage")}
               </ChartEmpty>
             )}
           </UsageChartCard>

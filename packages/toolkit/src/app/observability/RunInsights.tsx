@@ -34,6 +34,8 @@ interface CostBreakdown {
   totalCents: number;
   estimatedCents: number;
   noCacheCents: number;
+  splitKnown?: boolean;
+  costUnavailable?: boolean;
 }
 
 interface TokenTotals {
@@ -393,7 +395,19 @@ interface Insight {
   runIds: string[];
 }
 
+function costText(
+  t: T,
+  cost: CostBreakdown,
+  cents: number = cost.totalCents,
+): string {
+  if (!cost.costUnavailable) return formatUsd(cents);
+  return cents > 0
+    ? t("agentChat.usage.costAtLeast", { amount: formatUsd(cents) })
+    : t("agentChat.observability.insights.costUnavailable");
+}
+
 function buildInsights(t: T, runs: RunListItem[]): Insight[] {
+  const costKnown = runs.every((run) => !run.cost.costUnavailable);
   const total = runs.reduce((sum, run) => sum + run.cost.estimatedCents, 0);
   const insights: Insight[] = [];
 
@@ -466,7 +480,7 @@ function buildInsights(t: T, runs: RunListItem[]): Insight[] {
       (sum, run) => sum + run.restarts.byCause[cause].cents,
       0,
     );
-    if (cents >= Math.max(5, total * 0.1)) {
+    if (costKnown && cents >= Math.max(5, total * 0.1)) {
       insights.push({
         key: `restart-${cause}`,
         kind: "saving",
@@ -490,6 +504,7 @@ function buildInsights(t: T, runs: RunListItem[]): Insight[] {
     (a, b) => b.cost.totalCents - a.cost.totalCents,
   )[0];
   if (
+    costKnown &&
     runs.length >= 3 &&
     priciest &&
     spend >= 50 &&
@@ -655,7 +670,7 @@ function RunRow({ run, onOpen }: { run: RunListItem; onOpen: () => void }) {
       </div>
       <div className="shrink-0 text-right">
         <div className="text-sm font-medium tabular-nums text-foreground">
-          {formatUsd(run.cost.totalCents)}
+          {costText(t, run.cost)}
         </div>
         <div className="text-xs tabular-nums text-muted-foreground">
           {run.durationMs
@@ -705,48 +720,50 @@ function CostDetails({ run }: { run: RunDetail }) {
   const estimated = run.cost.estimatedCents;
   return (
     <div className="space-y-4 text-xs">
-      <div>
-        {formatUsd(run.cost.noCacheCents) !== formatUsd(estimated) ? (
-          <p className="text-muted-foreground">
-            {t("agentChat.observability.insights.noCacheCompare", {
-              noCache: formatUsd(run.cost.noCacheCents),
-              estimated: formatUsd(estimated),
-            })}
-          </p>
-        ) : null}
-        <div className="mt-2 flex h-2 w-full gap-[2px] overflow-hidden rounded-full">
-          {parts.map((part) =>
-            part.cents > 0 && estimated > 0 ? (
-              <div
-                key={part.label}
-                style={{
-                  width: `${(part.cents / estimated) * 100}%`,
-                  minWidth: 3,
-                  background: part.color,
-                }}
-              />
-            ) : null,
-          )}
+      {run.cost.splitKnown === false || run.cost.costUnavailable ? null : (
+        <div>
+          {formatUsd(run.cost.noCacheCents) !== formatUsd(estimated) ? (
+            <p className="text-muted-foreground">
+              {t("agentChat.observability.insights.noCacheCompare", {
+                noCache: formatUsd(run.cost.noCacheCents),
+                estimated: formatUsd(estimated),
+              })}
+            </p>
+          ) : null}
+          <div className="mt-2 flex h-2 w-full gap-[2px] overflow-hidden rounded-full">
+            {parts.map((part) =>
+              part.cents > 0 && estimated > 0 ? (
+                <div
+                  key={part.label}
+                  style={{
+                    width: `${(part.cents / estimated) * 100}%`,
+                    minWidth: 3,
+                    background: part.color,
+                  }}
+                />
+              ) : null,
+            )}
+          </div>
+          <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5">
+            {parts.map((part) => (
+              <div key={part.label} className="flex items-center gap-2">
+                <span
+                  aria-hidden
+                  className="size-2 shrink-0 rounded-[2px]"
+                  style={{ background: part.color }}
+                />
+                <span className="text-muted-foreground">{part.label}</span>
+                <span className="ml-auto tabular-nums text-foreground">
+                  {formatUsd(part.cents)}
+                </span>
+                <span className="w-12 text-right tabular-nums text-muted-foreground">
+                  {compactTokens(part.tokens)}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
-        <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5">
-          {parts.map((part) => (
-            <div key={part.label} className="flex items-center gap-2">
-              <span
-                aria-hidden
-                className="size-2 shrink-0 rounded-[2px]"
-                style={{ background: part.color }}
-              />
-              <span className="text-muted-foreground">{part.label}</span>
-              <span className="ml-auto tabular-nums text-foreground">
-                {formatUsd(part.cents)}
-              </span>
-              <span className="w-12 text-right tabular-nums text-muted-foreground">
-                {compactTokens(part.tokens)}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
+      )}
       <div>
         <div className="font-medium text-foreground">
           {t("agentChat.observability.insights.checksHeading")}
@@ -815,8 +832,8 @@ function StepList({ turns }: { turns: RunTurn[] }) {
               <span className="w-12 shrink-0 text-right tabular-nums text-muted-foreground">
                 {formatDuration(turn.durationMs)}
               </span>
-              <span className="w-10 shrink-0 text-right tabular-nums text-foreground">
-                {formatUsd(turn.cost.estimatedCents)}
+              <span className="min-w-10 shrink-0 text-right tabular-nums text-foreground">
+                {costText(t, turn.cost, turn.cost.estimatedCents)}
               </span>
             </button>
             {open ? (
@@ -988,7 +1005,7 @@ function RunPanel({
             {t("agentChat.observability.insights.stepsCount", {
               count: run.modelCalls,
             })}{" "}
-            · {formatUsd(run.cost.totalCents)}
+            · {costText(t, run.cost)}
           </SheetTitle>
         </div>
         <SheetDescription className="mt-1 text-xs">
@@ -1093,7 +1110,7 @@ function RunPanel({
                     count: run.restarts.count,
                     reason: restartReason(t, cause),
                     amount: formatUsd(run.restarts.cents),
-                    total: formatUsd(run.cost.estimatedCents),
+                    total: costText(t, run.cost, run.cost.estimatedCents),
                   })}
                 </p>
                 <p className="mt-1 text-muted-foreground">
@@ -1303,6 +1320,8 @@ export function RunInsightsOverview({
   const previousAvg = previous.runs
     ? previous.cost.totalCents / previous.runs
     : 0;
+  const costUnavailable =
+    current.cost.costUnavailable || previous.cost.costUnavailable;
   const known = runs.filter((run) => run.status !== "unknown");
   const completed = known.filter((run) => run.status === "success").length;
   const recovered = runs.reduce((sum, run) => sum + run.recoveredErrors, 0);
@@ -1345,11 +1364,17 @@ export function RunInsightsOverview({
           )}
         </div>
         <p className="mt-1 text-sm text-muted-foreground">
-          {t("agentChat.observability.insights.spentSummary", {
-            amount: formatUsd(current.cost.totalCents),
-            count: current.runs,
-            days,
-          })}
+          {current.cost.costUnavailable && current.cost.totalCents <= 0
+            ? t("agentChat.observability.insights.spentUnavailable", { days })
+            : t("agentChat.observability.insights.spentSummary", {
+                amount: current.cost.costUnavailable
+                  ? t("agentChat.usage.costAtLeast", {
+                      amount: formatUsd(current.cost.totalCents),
+                    })
+                  : formatUsd(current.cost.totalCents),
+                count: current.runs,
+                days,
+              })}
         </p>
         {handled.length > 0 ? (
           <p className="mt-2 flex items-start gap-1.5 text-xs leading-5 text-muted-foreground">
@@ -1373,8 +1398,10 @@ export function RunInsightsOverview({
         <div className="mt-4 grid grid-cols-2 gap-4 border-t border-border/60 pt-4 sm:grid-cols-3 lg:grid-cols-5">
           <Stat
             label={t("agentChat.observability.insights.avgPerPrompt")}
-            value={formatUsd(avgCents)}
-            detail={changeText(t, avgCents, previousAvg)}
+            value={costText(t, current.cost, avgCents)}
+            detail={
+              costUnavailable ? undefined : changeText(t, avgCents, previousAvg)
+            }
           />
           <Stat
             label={t("agentChat.observability.insights.completed")}

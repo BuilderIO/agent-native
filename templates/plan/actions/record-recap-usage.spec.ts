@@ -45,4 +45,20 @@ describe("record recap usage cost", () => {
       ),
     ).toEqual({ costCentsX100: 42, costSource: "estimated" });
   });
+
+  it("marks the cost unavailable when the estimator has no rate for the model", () => {
+    expect(
+      resolveRecapUsageCost(
+        {
+          agent: "claude",
+          model: "some-future-model",
+          inputTokens: 10,
+          outputTokens: 5,
+          cacheReadTokens: 0,
+          cacheWriteTokens: 0,
+        },
+        () => null,
+      ),
+    ).toEqual({ costCentsX100: null, costSource: "unavailable" });
+  });
 });

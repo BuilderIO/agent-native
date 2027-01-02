@@ -53,6 +53,7 @@ const TABLE_SQL = `CREATE TABLE IF NOT EXISTS token_usage (
   output_tokens BIGINT NOT NULL DEFAULT 0,
   cache_read_tokens BIGINT NOT NULL DEFAULT 0,
   cache_write_tokens BIGINT NOT NULL DEFAULT 0,
+  cache_write_1h_tokens BIGINT NOT NULL DEFAULT 0,
   cost_cents_x100 BIGINT NOT NULL DEFAULT 0,
   builder_credits_used NUMERIC,
   engine_name TEXT,
@@ -652,5 +653,80 @@ describe("listAppUsageMetrics self-scope classification", () => {
 
     expect(metrics.selectedUserEmail).toBeNull();
     expect(metrics.totals).toMatchObject({ calls: 2, inputTokens: 600 });
+  });
+});
+
+describe("listAppUsageMetrics unpriced usage", () => {
+  const ACCESS = { ownerEmail: "a@example.com", orgId: "org-1", app: "" };
+  const record = (model: string) =>
+    runWithRequestContext({ userEmail: "a@example.com", orgId: "org-1" }, () =>
+      recordUsage({
+        ownerEmail: "a@example.com",
+        inputTokens: 10_000,
+        outputTokens: 1_000,
+        engineName: "openai",
+        model,
+      }),
+    );
+  const metrics = () =>
+    listAppUsageMetrics({ sinceDays: 30, scope: "me" }, ACCESS);
+
+  it("reports no unavailable calls when every row is priced", async () => {
+    await record("claude-sonnet-4-5");
+
+    const result = await metrics();
+
+    expect(result.totals.unavailableCalls).toBe(0);
+    expect(result.totals.costCents).toBeGreaterThan(0);
+    expect(result.currentDay.unavailableCalls).toBe(0);
+    expect(result.daily.map((day) => day.unavailableCalls)).toEqual([0]);
+    expect(result.byModel.map((bucket) => bucket.unavailableCalls)).toEqual([
+      0,
+    ]);
+    expect(result.recent.map((row) => row.costUnavailable)).toEqual([false]);
+  });
+
+  it("keeps the priced spend and counts the unpriced calls beside it", async () => {
+    await record("claude-sonnet-4-5");
+    await record("unlisted-model");
+
+    const result = await metrics();
+
+    const priced = result.byModel.find((b) => b.key === "claude-sonnet-4-5");
+    const unpriced = result.byModel.find((b) => b.key === "unlisted-model");
+    expect(result.totals).toMatchObject({ calls: 2, unavailableCalls: 1 });
+    expect(result.totals.costCents).toBe(priced?.costCents);
+    expect(result.currentDay.unavailableCalls).toBe(1);
+    expect(result.daily.map((day) => day.unavailableCalls)).toEqual([1]);
+    expect(priced?.unavailableCalls).toBe(0);
+    expect(unpriced).toMatchObject({ calls: 1, unavailableCalls: 1 });
+    expect(
+      Object.fromEntries(
+        result.recent.map((r) => [r.model, r.costUnavailable]),
+      ),
+    ).toEqual({ "claude-sonnet-4-5": false, "unlisted-model": true });
+    expect(
+      result.dailyBy.feature.reduce(
+        (sum, row) => sum + row.unavailableCalls,
+        0,
+      ),
+    ).toBe(1);
+    expect(
+      result.topChats.reduce((sum, chat) => sum + chat.unavailableCalls, 0),
+    ).toBe(0);
+  });
+
+  it("marks every call unavailable when nothing could be priced", async () => {
+    await record("unlisted-model");
+
+    const result = await metrics();
+
+    expect(result.totals).toMatchObject({
+      calls: 1,
+      unavailableCalls: 1,
+      costCents: 0,
+    });
+    expect(result.currentDay).toMatchObject({ unavailableCalls: 1 });
+    expect(result.recent.map((row) => row.costUnavailable)).toEqual([true]);
   });
 });

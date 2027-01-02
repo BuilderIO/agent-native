@@ -35,6 +35,8 @@ export interface CompleteTextUsage {
   outputTokens?: number;
   cacheReadTokens?: number;
   cacheWriteTokens?: number;
+  /** The part of `cacheWriteTokens` written with the 1h TTL; the rest is 5m. */
+  cacheWrite1hTokens?: number;
   totalTokens?: number;
   reasoningTokens?: number;
 }
@@ -232,6 +234,7 @@ async function runCompleteText(
           outputTokens: event.outputTokens,
           cacheReadTokens: event.cacheReadTokens,
           cacheWriteTokens: event.cacheWriteTokens,
+          cacheWrite1hTokens: event.cacheWrite1hTokens,
           totalTokens: event.totalTokens,
           reasoningTokens: event.reasoningTokens,
         };

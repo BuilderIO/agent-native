@@ -128,6 +128,18 @@ describe("runAutomatedEvals deterministic scorers", () => {
     expect(r.error_recovery.score).toBe(1);
   });
 
+  it("scores no cost efficiency for a run with an unpriced model call", async () => {
+    store.getTraceSummary.mockResolvedValue(
+      summary({ totalCostCentsX100: 0, costUnavailable: true }),
+    );
+    runStore.getRunById.mockResolvedValue(null);
+
+    const r = byCriteria(await runAutomatedEvals("run-1"));
+
+    expect(r).not.toHaveProperty("cost_efficiency");
+    expect(r.error_recovery).toBeDefined();
+  });
+
   it("tool_success_rate is failedTools-aware and is 1.0 for a no-tool run", async () => {
     store.getTraceSummary.mockResolvedValue(
       summary({ toolCalls: 4, successfulTools: 1, failedTools: 3 }),

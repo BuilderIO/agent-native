@@ -17,9 +17,13 @@ vi.mock("../agent/engine/index.js", () => ({
   normalizeModelForEngine: normalizeModelForEngineMock,
 }));
 
-const recordUsageMock = vi.hoisted(() => vi.fn(async () => undefined));
+const usageCostMocks = vi.hoisted(() => ({
+  calculateCost: vi.fn(() => 321),
+  hasRequestSizePricing: vi.fn((model: string) => model === "claude-haiku-5-5"),
+  recordUsage: vi.fn(async () => undefined),
+}));
 
-vi.mock("../usage/store.js", () => ({ recordUsage: recordUsageMock }));
+vi.mock("../usage/store.js", () => usageCostMocks);
 
 const { __clearConditionCache, evaluateCondition } =
   await import("./condition-evaluator.js");
@@ -75,7 +79,9 @@ describe("evaluateCondition", () => {
     resolveEngineMock.mockReset();
     getStoredModelForEngineMock.mockClear();
     normalizeModelForEngineMock.mockClear();
-    recordUsageMock.mockClear();
+    usageCostMocks.calculateCost.mockClear();
+    usageCostMocks.hasRequestSizePricing.mockClear();
+    usageCostMocks.recordUsage.mockClear();
   });
 
   afterEach(() => {
@@ -340,8 +346,8 @@ describe("evaluateCondition", () => {
     // A cached answer costs nothing, so it records nothing.
     await expect(evaluate()).resolves.toBe(true);
 
-    expect(recordUsageMock).toHaveBeenCalledOnce();
-    expect(recordUsageMock).toHaveBeenCalledWith({
+    expect(usageCostMocks.recordUsage).toHaveBeenCalledOnce();
+    expect(usageCostMocks.recordUsage).toHaveBeenCalledWith({
       ownerEmail: "owner@example.com",
       orgId: "org-1",
       app: "mail",
@@ -354,6 +360,46 @@ describe("evaluateCondition", () => {
       engineName: "fake-engine",
       model: "automation-model",
     });
+  });
+
+  it("records the per-request Haiku 5.5 estimate for a condition check", async () => {
+    async function* meteredStream() {
+      yield {
+        type: "usage",
+        inputTokens: 100_001,
+        outputTokens: 10,
+        cacheReadTokens: 80_000,
+        cacheWriteTokens: 10_000,
+        cacheWrite1hTokens: 4_000,
+      } as { type: string; text?: string };
+      yield { type: "text-delta", text: "yes" };
+    }
+    const engine = fakeEngine(meteredStream);
+
+    await expect(
+      evaluateCondition(
+        "is this urgent?",
+        { messageId: "haiku-priced" },
+        IDENTITY,
+        { engine, resolvedModel: "claude-haiku-5-5" },
+      ),
+    ).resolves.toBe(true);
+
+    expect(usageCostMocks.calculateCost).toHaveBeenCalledWith(
+      100_001,
+      10,
+      "claude-haiku-5-5",
+      80_000,
+      10_000,
+      4_000,
+    );
+    expect(usageCostMocks.recordUsage).toHaveBeenCalledWith(
+      expect.objectContaining({
+        estimatedCostCentsX100: 321,
+        unpricedCalls: 0,
+        model: "claude-haiku-5-5",
+      }),
+    );
   });
 
   it("charges a personal check paid with its organization's key to that organization", async () => {
@@ -378,7 +424,7 @@ describe("evaluateCondition", () => {
       ),
     ).resolves.toBe(false);
 
-    expect(recordUsageMock).toHaveBeenCalledWith(
+    expect(usageCostMocks.recordUsage).toHaveBeenCalledWith(
       expect.objectContaining({
         ownerEmail: "owner@example.com",
         orgId: "org-paid",
@@ -409,8 +455,10 @@ describe("evaluateCondition", () => {
       ),
     ).resolves.toBe(false);
 
-    expect(recordUsageMock).toHaveBeenCalledOnce();
-    expect(recordUsageMock.mock.calls[0]?.[0]).not.toHaveProperty("orgId");
+    expect(usageCostMocks.recordUsage).toHaveBeenCalledOnce();
+    expect(usageCostMocks.recordUsage.mock.calls[0]?.[0]).not.toHaveProperty(
+      "orgId",
+    );
   });
 
   it("saves the usage of a check whose answer is unusable", async () => {
@@ -431,7 +479,7 @@ describe("evaluateCondition", () => {
       ),
     ).rejects.toThrow(/unexpected classifier response/);
 
-    expect(recordUsageMock).toHaveBeenCalledWith(
+    expect(usageCostMocks.recordUsage).toHaveBeenCalledWith(
       expect.objectContaining({
         ownerEmail: "owner@example.com",
         label: "automation-condition",
@@ -454,7 +502,7 @@ describe("evaluateCondition", () => {
     }
     const engine = fakeEngine(meteredStream);
     let finishWrite!: () => void;
-    recordUsageMock.mockReturnValueOnce(
+    usageCostMocks.recordUsage.mockReturnValueOnce(
       new Promise<undefined>((resolve) => {
         finishWrite = () => resolve(undefined);
       }),
@@ -487,7 +535,9 @@ describe("evaluateCondition", () => {
       };
       yield { type: "text-delta", text: "yes" };
     }
-    recordUsageMock.mockReturnValueOnce(new Promise<undefined>(() => {}));
+    usageCostMocks.recordUsage.mockReturnValueOnce(
+      new Promise<undefined>(() => {}),
+    );
 
     const evaluation = evaluateCondition(
       "is this urgent?",
@@ -513,7 +563,7 @@ describe("evaluateCondition", () => {
     }
     resolveEngineMock.mockResolvedValue(fakeEngine(meteredThenHanging));
     let finishWrite!: () => void;
-    recordUsageMock.mockReturnValueOnce(
+    usageCostMocks.recordUsage.mockReturnValueOnce(
       new Promise<undefined>((resolve) => {
         finishWrite = () => resolve(undefined);
       }),
@@ -532,7 +582,7 @@ describe("evaluateCondition", () => {
     );
     await vi.advanceTimersByTimeAsync(15_000);
     await vi.waitFor(() =>
-      expect(recordUsageMock).toHaveBeenCalledWith(
+      expect(usageCostMocks.recordUsage).toHaveBeenCalledWith(
         expect.objectContaining({ inputTokens: 30 }),
       ),
     );
@@ -557,6 +607,6 @@ describe("evaluateCondition", () => {
       ),
     ).resolves.toBe(true);
 
-    expect(recordUsageMock).not.toHaveBeenCalled();
+    expect(usageCostMocks.recordUsage).not.toHaveBeenCalled();
   });
 });

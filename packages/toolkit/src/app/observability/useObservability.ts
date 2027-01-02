@@ -26,6 +26,7 @@ function fetchJson<T>(url: string): Promise<T> {
 export interface ObservabilityOverview {
   totalRuns: number;
   totalCostCents: number;
+  costUnavailableRuns?: number;
   avgDurationMs: number;
   toolSuccessRate: number;
   avgFrustrationScore: number;
@@ -55,6 +56,7 @@ export interface TraceSummary {
   failedTools: number;
   totalDurationMs: number;
   totalCostCentsX100: number;
+  costUnavailable?: boolean;
   totalInputTokens: number;
   totalOutputTokens: number;
   model: string;
@@ -135,6 +137,7 @@ export interface TraceSpan {
   cacheReadTokens: number;
   cacheWriteTokens: number;
   costCentsX100: number;
+  costUnavailable?: boolean;
   durationMs: number;
   status: "success" | "error" | "paused";
   errorMessage: string | null;

@@ -38,6 +38,8 @@ export interface UsageMetricBucket {
   key: string;
   label: string;
   costCents: number;
+  /** Calls whose full cost could not be priced; `costCents` includes any known floor. */
+  unavailableCalls: number;
   calls: number;
   inputTokens: number;
   outputTokens: number;
@@ -53,6 +55,7 @@ export interface UsageMetricBucket {
 export interface UsageDailyMetric {
   date: string;
   costCents: number;
+  unavailableCalls: number;
   calls: number;
   tokens: number;
   builderCredits?: number;
@@ -73,6 +76,8 @@ export interface UsageRecentMetric {
   cacheReadTokens: number;
   cacheWriteTokens: number;
   costCents: number;
+  /** The full cost could not be priced; `costCents` is the known floor, or 0. */
+  costUnavailable: boolean;
   builderCredits?: number;
   estimatedBuilderCredits?: number;
   otherCostCents?: number;
@@ -104,6 +109,7 @@ export interface UsageDailyBreakdownRow {
   date: string;
   key: string;
   costCents: number;
+  unavailableCalls: number;
   calls: number;
   tokens: number;
   builderCredits?: number;
@@ -120,6 +126,7 @@ export interface UsageChatMetric {
   app: string;
   lastActiveAt: number;
   costCents: number;
+  unavailableCalls: number;
   calls: number;
   builderCredits?: number;
   estimatedBuilderCredits?: number;
@@ -178,6 +185,7 @@ export interface AppUsageMetrics {
   access: UsageMetricsAccess;
   totals: {
     costCents: number;
+    unavailableCalls: number;
     calls: number;
     inputTokens: number;
     outputTokens: number;
@@ -191,6 +199,7 @@ export interface AppUsageMetrics {
   };
   currentDay: {
     costCents: number;
+    unavailableCalls: number;
     /** Absent where commercial surfaces are hidden. */
     credits?: number;
     estimatedBuilderCredits?: number;
@@ -456,10 +465,14 @@ function usageEngineNameSql(): string {
   return "NULLIF(engine_name, '')";
 }
 
+const UNAVAILABLE_COST_SQL = `cost_source = 'unavailable' AND builder_credits_used IS NULL`;
+
 /** The spend sums every usage aggregate selects, split by how each row bills. */
 function usageAmountColumns(): string {
   const engineName = usageEngineNameSql();
+  // raw-sql-ok: interpolates fixed SQL constants only; no request values.
   return `COALESCE(SUM(cost_cents_x100), 0) AS cost_x100,
+        COUNT(*) FILTER (WHERE ${UNAVAILABLE_COST_SQL}) AS unavailable_calls,
         COALESCE(SUM(builder_credits_used), 0) AS builder_credits,
         COALESCE(SUM(CASE WHEN ${engineName} = 'builder' AND builder_credits_used IS NULL THEN cost_cents_x100 ELSE 0 END), 0) AS estimated_builder_cost_x100,
         COALESCE(SUM(CASE WHEN ${engineName} IS NOT NULL AND ${engineName} <> 'builder' AND builder_credits_used IS NULL THEN cost_cents_x100 ELSE 0 END), 0) AS other_cost_x100`;
@@ -486,10 +499,15 @@ function amountFieldsFromRow(
   builderCreditsEnabled: boolean,
 ): Pick<
   UsageMetricBucket,
-  "costCents" | "builderCredits" | "estimatedBuilderCredits" | "otherCostCents"
+  | "costCents"
+  | "unavailableCalls"
+  | "builderCredits"
+  | "estimatedBuilderCredits"
+  | "otherCostCents"
 > {
   return {
     costCents: buildUsageCost(row),
+    unavailableCalls: numberField(row, "unavailable_calls"),
     ...(builderCreditsEnabled
       ? {
           builderCredits: numberField(row, "builder_credits"),
@@ -512,6 +530,7 @@ function bucketFromRow(
     key,
     label: key || "Unattributed",
     costCents: amounts.costCents,
+    unavailableCalls: amounts.unavailableCalls,
     calls: numberField(row, "calls"),
     inputTokens: numberField(row, "input_tokens"),
     outputTokens: numberField(row, "output_tokens"),
@@ -591,6 +610,7 @@ function dayKey(dayIndex: number): string {
 
 interface BreakdownAccumulator {
   costX100: number;
+  unavailableCalls: number;
   builderCredits: number;
   estimatedBuilderCostX100: number;
   otherCostX100: number;
@@ -625,6 +645,7 @@ async function usageDailyBreakdown(
     key: stringField(row, "k"),
     value: {
       costX100: numberField(row, "cost_x100"),
+      unavailableCalls: numberField(row, "unavailable_calls"),
       builderCredits: numberField(row, "builder_credits"),
       estimatedBuilderCostX100: numberField(row, "estimated_builder_cost_x100"),
       otherCostX100: numberField(row, "other_cost_x100"),
@@ -677,6 +698,7 @@ async function usageDailyBreakdown(
       date: dayKey(day),
       key,
       costCents: value.costX100 / 100,
+      unavailableCalls: value.unavailableCalls,
       calls: value.calls,
       tokens: value.tokens,
       ...(builderCreditsEnabled
@@ -697,6 +719,7 @@ function addAccumulators(
 ): BreakdownAccumulator {
   return {
     costX100: a.costX100 + b.costX100,
+    unavailableCalls: a.unavailableCalls + b.unavailableCalls,
     builderCredits: a.builderCredits + b.builderCredits,
     estimatedBuilderCostX100:
       a.estimatedBuilderCostX100 + b.estimatedBuilderCostX100,
@@ -1184,6 +1207,8 @@ async function hydrateRecentPrompts(
         row.builder_credits_used != null
           ? numberField(row, "cost_cents_x100") / 100
           : 0,
+      costUnavailable:
+        row.cost_source === "unavailable" && row.builder_credits_used == null,
       ...(builderCreditsEnabled
         ? {
             ...(row.builder_credits_used != null
@@ -1267,6 +1292,7 @@ export async function listAppUsageMetrics(
     null,
     builderCreditsEnabled,
   );
+  // raw-sql-ok: interpolates fixed column fragments and the scope filter; values are bound args.
   const [
     totalsResult,
     byLabel,
@@ -1279,6 +1305,7 @@ export async function listAppUsageMetrics(
     getDbExec().execute({
       sql: `SELECT
             COALESCE(SUM(cost_cents_x100), 0) AS cost_x100,
+            COUNT(*) FILTER (WHERE ${UNAVAILABLE_COST_SQL}) AS unavailable_calls,
             COALESCE(SUM(builder_credits_used), 0) AS builder_credits,
             COALESCE(SUM(CASE WHEN ${engineNameSql} = 'builder' AND builder_credits_used IS NULL THEN cost_cents_x100 ELSE 0 END), 0) AS estimated_builder_cost_x100,
             COALESCE(SUM(CASE WHEN ${engineNameSql} IS NOT NULL AND ${engineNameSql} <> 'builder' AND builder_credits_used IS NULL THEN cost_cents_x100 ELSE 0 END), 0) AS other_cost_x100,
@@ -1320,7 +1347,7 @@ export async function listAppUsageMetrics(
         ),
     everyAppBuckets,
     getDbExec().execute({
-      sql: `SELECT created_at, cost_cents_x100, input_tokens, output_tokens,
+      sql: `SELECT created_at, cost_cents_x100, cost_source, input_tokens, output_tokens,
             cache_read_tokens, cache_write_tokens, builder_credits_used, engine_name FROM token_usage
           WHERE ${filter.where} AND created_at >= ?
           ORDER BY created_at ASC`,
@@ -1331,7 +1358,7 @@ export async function listAppUsageMetrics(
     getDbExec().execute({
       sql: `SELECT id, created_at, owner_email, app, label, model,
             input_tokens, output_tokens, cache_read_tokens, cache_write_tokens,
-            cost_cents_x100, builder_credits_used, engine_name, thread_id, task_id
+            cost_cents_x100, cost_source, builder_credits_used, engine_name, thread_id, task_id
           FROM token_usage
           WHERE ${filter.where} AND created_at >= ?
           ORDER BY created_at DESC, id DESC
@@ -1396,6 +1423,7 @@ export async function listAppUsageMetrics(
     string,
     {
       costX100: number;
+      unavailableCalls: number;
       calls: number;
       tokens: number;
       builderCredits: number;
@@ -1410,6 +1438,7 @@ export async function listAppUsageMetrics(
       .slice(0, 10);
     const current = dayMap.get(date) ?? {
       costX100: 0,
+      unavailableCalls: 0,
       calls: 0,
       tokens: 0,
       builderCredits: 0,
@@ -1419,6 +1448,9 @@ export async function listAppUsageMetrics(
     };
     const engineName = nullableStringField(row, "engine_name");
     current.costX100 += numberField(row, "cost_cents_x100");
+    if (row.cost_source === "unavailable" && row.builder_credits_used == null) {
+      current.unavailableCalls += 1;
+    }
     if (row.builder_credits_used != null) {
       current.builderCredits += numberField(row, "builder_credits_used");
     } else if (engineName === "builder") {
@@ -1439,6 +1471,7 @@ export async function listAppUsageMetrics(
     .map(([date, value]) => ({
       date,
       costCents: value.costX100 / 100,
+      unavailableCalls: value.unavailableCalls,
       calls: value.calls,
       tokens: value.tokens,
       ...(builderCreditsEnabled
@@ -1457,6 +1490,7 @@ export async function listAppUsageMetrics(
   const currentDay = daily.find((row) => row.date === today) ?? {
     date: today,
     costCents: 0,
+    unavailableCalls: 0,
     calls: 0,
     tokens: 0,
     ...(builderCreditsEnabled
@@ -1507,6 +1541,7 @@ export async function listAppUsageMetrics(
     access: resolved.access,
     totals: {
       costCents: buildUsageCost(totals),
+      unavailableCalls: numberField(totals, "unavailable_calls"),
       calls: numberField(totals, "calls"),
       inputTokens: numberField(totals, "input_tokens"),
       outputTokens: numberField(totals, "output_tokens"),
@@ -1526,6 +1561,7 @@ export async function listAppUsageMetrics(
     },
     currentDay: {
       costCents: currentDay.costCents,
+      unavailableCalls: currentDay.unavailableCalls,
       ...(commercialSurfacesHidden()
         ? {}
         : {

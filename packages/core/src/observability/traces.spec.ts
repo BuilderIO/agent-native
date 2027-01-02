@@ -317,6 +317,43 @@ function manualClock(startMs = 1_700_000_000_000) {
 
 let activeClock: { restore: () => void } | null = null;
 
+type LoopArgs = Parameters<typeof instrumentAgentLoop>[0];
+type LoopUsage = Parameters<
+  NonNullable<Parameters<LoopArgs["runAgentLoop"]>[0]["onUsage"]>
+>[0];
+
+async function runSingleModelCall(runId: string, usage: LoopUsage) {
+  const { spans, runtime } = createRecordingTracer();
+  __setAgentTraceRuntimeForTests(
+    runtime as unknown as Parameters<typeof __setAgentTraceRuntimeForTests>[0],
+  );
+  await instrumentAgentLoop({
+    runAgentLoop: async ({ send, onUsage }) => {
+      send({ type: "model_stream", status: "start" });
+      await Promise.resolve();
+      onUsage?.(usage);
+      send({ type: "model_stream", status: "end", reason: "end_turn" });
+      await Promise.resolve();
+      return { ...usage, usageReported: true, llmCalls: 1 };
+    },
+    loopOpts: {
+      engine: { name: "anthropic" },
+      model: usage.model,
+      systemPrompt: "",
+      tools: [],
+      messages: [],
+      actions: {},
+      send: () => {},
+      signal: new AbortController().signal,
+    } as unknown as LoopArgs["loopOpts"],
+    runId,
+    threadId: "thread-1",
+    userId: "user@example.com",
+    config: { ...DEFAULT_OBSERVABILITY_CONFIG, enabled: true },
+  });
+  return { spans };
+}
+
 describe("instrumentAgentLoop OpenTelemetry export", () => {
   afterEach(() => {
     activeClock?.restore();
@@ -676,7 +713,7 @@ describe("instrumentAgentLoop OpenTelemetry export", () => {
 
     const loopOpts: any = {
       engine: { name: "anthropic" },
-      model: "claude-test",
+      model: "claude-sonnet-4-5",
       systemPrompt: "",
       tools: [],
       messages: [],
@@ -694,7 +731,7 @@ describe("instrumentAgentLoop OpenTelemetry export", () => {
           outputTokens: 100_000,
           cacheReadTokens: 1_000,
           cacheWriteTokens: 0,
-          model: "claude-test",
+          model: "claude-sonnet-4-5",
           usageReported: true,
         };
       },
@@ -735,7 +772,7 @@ describe("instrumentAgentLoop OpenTelemetry export", () => {
       span_type: "llm_call",
       run_id: "run-ai-1",
       thread_id: "thread-ai-1",
-      model: "claude-test",
+      model: "claude-sonnet-4-5",
       provider: "anthropic",
       input_tokens: 1_000_000,
       output_tokens: 100_000,
@@ -764,7 +801,7 @@ describe("instrumentAgentLoop OpenTelemetry export", () => {
       experiment_variants: "no_questions,treatment,gpt-5-6-luna",
       $ai_trace_id: "run-ai-1",
       $ai_session_id: "thread-ai-1",
-      $ai_model: "claude-test",
+      $ai_model: "claude-sonnet-4-5",
       $ai_provider: "anthropic",
       $ai_input_tokens: 1_000_000,
       $ai_output_tokens: 100_000,
@@ -3550,7 +3587,7 @@ describe("instrumentAgentLoop OpenTelemetry export", () => {
           outputTokens: 4,
           cacheReadTokens: 2,
           cacheWriteTokens: 0,
-          model: "claude-test",
+          model: "claude-sonnet-4-5",
         } as any);
         send({
           type: "model_stream",
@@ -3563,14 +3600,14 @@ describe("instrumentAgentLoop OpenTelemetry export", () => {
           outputTokens: 4,
           cacheReadTokens: 2,
           cacheWriteTokens: 0,
-          model: "claude-test",
+          model: "claude-sonnet-4-5",
           usageReported: true,
           llmCalls: 1,
         };
       },
       loopOpts: {
         engine: { name: "anthropic" },
-        model: "claude-test",
+        model: "claude-sonnet-4-5",
         systemPrompt: "",
         tools: [],
         messages: [],
@@ -3589,7 +3626,7 @@ describe("instrumentAgentLoop OpenTelemetry export", () => {
     expect(modelSpanWasLive).toBe(true);
     expect(modelSpan?.parent).toBe(runSpan);
     expect(modelSpan?.attributes).toMatchObject({
-      "gen_ai.request.model": "claude-test",
+      "gen_ai.request.model": "claude-sonnet-4-5",
       "llm.call_index": 0,
       "gen_ai.response.finish_reasons": ["end_turn"],
       "gen_ai.usage.input_tokens": 12,
@@ -3600,6 +3637,61 @@ describe("instrumentAgentLoop OpenTelemetry export", () => {
     expect(modelSpan?.status?.code).toBe(SPAN_STATUS_OK);
     expect(modelSpan?.ended).toBe(true);
   });
+
+  it("prices a model call's 1h cache writes at the 1h rate on its span", async () => {
+    const { spans } = await runSingleModelCall("run-otel-1h-writes", {
+      inputTokens: 3_000,
+      outputTokens: 0,
+      cacheReadTokens: 0,
+      cacheWriteTokens: 3_000,
+      cacheWrite1hTokens: 2_000,
+      model: "claude-opus-5-5",
+    });
+
+    const modelSpan = spans.find((span) => span.name.startsWith("chat "));
+    expect(modelSpan?.attributes["llm.cost_cents_x100"]).toBe(50 + 160);
+  });
+
+  it.each([
+    ["claude-test", true],
+    ["claude-sonnet-4-5", false],
+  ])(
+    "persists %s with cost unavailable = %s on its span, run span and summary",
+    async (model, unavailable) => {
+      const persistedSpans: Parameters<typeof traceStore.insertTraceSpan>[0][] =
+        [];
+      vi.spyOn(traceStore, "insertTraceSpan").mockImplementation(
+        async (span) => {
+          persistedSpans.push(span);
+        },
+      );
+      const summaries: Parameters<typeof traceStore.upsertTraceSummary>[0][] =
+        [];
+      vi.spyOn(traceStore, "upsertTraceSummary").mockImplementation(
+        async (summary) => {
+          summaries.push(summary);
+        },
+      );
+
+      await runSingleModelCall(`run-cost-unavailable-${unavailable}`, {
+        inputTokens: 1_000,
+        outputTokens: 100,
+        cacheReadTokens: 0,
+        cacheWriteTokens: 0,
+        model,
+      });
+      await vi.waitFor(() => expect(summaries).toHaveLength(1));
+
+      const llmSpan = persistedSpans.find((s) => s.spanType === "llm_call");
+      const runSpan = persistedSpans.find((s) => s.spanType === "agent_run");
+      expect([
+        llmSpan?.costUnavailable === true,
+        runSpan?.costUnavailable === true,
+        summaries[0]?.costUnavailable === true,
+        (llmSpan?.costCentsX100 ?? 0) > 0,
+      ]).toEqual([unavailable, unavailable, unavailable, !unavailable]);
+    },
+  );
 
   it("ends an interrupted model attempt before a retry starts", async () => {
     const { spans, runtime } = createRecordingTracer();

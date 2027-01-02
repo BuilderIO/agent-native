@@ -32,11 +32,14 @@ vi.mock("@agent-native/core/agent/engine", () => ({
   registerBuiltinEngines: () => mocks.registerBuiltinEngines(),
 }));
 
-vi.mock("@agent-native/core/db", () => ({
-  getDbExec: () => ({
-    execute: (...args: any[]) => mocks.execute(...args),
-  }),
-}));
+vi.mock("@agent-native/core/db", async (importOriginal) => {
+  return {
+    ...(await importOriginal<typeof import("@agent-native/core/db")>()),
+    getDbExec: () => ({
+      execute: (...args: unknown[]) => mocks.execute(...args),
+    }),
+  };
+});
 
 vi.mock("@agent-native/core/settings", () => ({
   getSetting: (...args: any[]) => mocks.getSetting(...args),
@@ -70,7 +73,8 @@ vi.mock("@agent-native/core/server", () => ({
   },
 }));
 
-vi.mock("@agent-native/core/usage", () => ({
+vi.mock("@agent-native/core/usage", async () => ({
+  ...(await import("../../../../core/src/usage/org-scope.js")),
   builderCreditsFromCostCents: (cents: number) => cents / 4,
   deploymentUsageBilling: (billing: unknown) => billing,
   getUsageSummary: (...args: any[]) => mocks.getUsageSummary(...args),
@@ -99,21 +103,6 @@ vi.mock("@agent-native/core/usage", () => ({
     label: "Unknown billing unit",
     shortLabel: "Unknown",
     source: "unknown",
-  },
-  isSelfScopedUsageRead: (ownerEmails: string[], viewerEmail: string) => {
-    const viewer = viewerEmail.trim().toLowerCase();
-    if (!viewer || ownerEmails.length !== 1) return false;
-    return ownerEmails[0]!.trim().toLowerCase() === viewer;
-  },
-  usageOrgScope: (options: {
-    orgId: string | null | undefined;
-    selfScoped: boolean;
-  }) => {
-    const trimmed = options.orgId?.trim();
-    if (!trimmed) return { where: "", args: [] };
-    return options.selfScoped
-      ? { where: "(org_id = ? OR org_id IS NULL)", args: [trimmed] }
-      : { where: "org_id = ?", args: [trimmed] };
   },
 }));
 
@@ -1216,6 +1205,73 @@ describe("listDispatchUsageMetrics", () => {
         credits: 6,
       },
     ]);
+  });
+
+  it("keeps monthly Builder credits unknown when an unpriced row has a known floor", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-08-20T12:00:00Z"));
+    const usageAt = Date.UTC(2026, 6, 1, 12);
+
+    mocks.currentOrgId.mockReturnValue("org-a");
+    mocks.currentOwnerEmail.mockReturnValue("owner@example.test");
+    mocks.getUsageSummary.mockResolvedValue(null);
+    mocks.listWorkspaceApps.mockResolvedValue([]);
+    mocks.execute.mockImplementation(async ({ sql }: { sql: string }) => {
+      if (sql.includes("AS builder_calls")) {
+        return {
+          rows: [{ builder_calls: 1, provider_calls: 0, unknown_calls: 0 }],
+        };
+      }
+      if (sql.includes("SELECT role FROM org_members")) {
+        return { rows: [{ role: "owner" }] };
+      }
+      if (sql.includes("SELECT email, role, joined_at")) {
+        return {
+          rows: [
+            { email: "owner@example.test", role: "owner", joined_at: null },
+          ],
+        };
+      }
+      if (sql.includes("FROM token_usage") && sql.includes("day_bucket")) {
+        return {
+          rows: [
+            {
+              day_bucket: Math.floor(usageAt / 86_400_000),
+              owner_email: "owner@example.test",
+              cost_x100: 10_000,
+              builder_credits: 0,
+              builder_estimated_cost_x100: 10_000,
+              unclassified_calls: 0,
+              unpriced_builder_calls: 1,
+              calls: 1,
+              chat_calls: 1,
+              input_tokens: 100,
+              output_tokens: 10,
+              cache_read_tokens: 0,
+              cache_write_tokens: 0,
+            },
+          ],
+        };
+      }
+      return { rows: [] };
+    });
+
+    const metrics = await listDispatchUsageMetrics({ scope: "workspace" });
+
+    expect(metrics.monthlyByUser).toMatchObject([
+      {
+        month: "2026-07",
+        ownerEmail: "owner@example.test",
+        costCents: 100,
+        credits: null,
+        calls: 1,
+      },
+    ]);
+    const query = mocks.execute.mock.calls
+      .map(([input]) => (input as { sql: string }).sql)
+      .find((sql) => sql.includes("AS unpriced_builder_calls"));
+    expect(query).toContain("cost_source = 'unavailable'");
+    expect(query).not.toContain("cost_cents_x100 <= 0");
   });
 
   it("preserves daily usage when the optional WAU lookback is unavailable", async () => {
