@@ -365,6 +365,17 @@ export function stripInlineBytes<T>(value: T, policy: InlineBytesPolicy): T {
   return sanitize(value, policy, false, undefined) as T;
 }
 
+// Postgres jsonb rejects the \u0000 escape, so NUL characters cannot reach a
+// jsonb cast. Matches an escape introduced by an odd backslash run only.
+const NUL_ESCAPE = /(?<!\\)((?:\\\\)*)\\u0000/g;
+
+function replaceNullEscapes(json: string): string {
+  return json.replace(
+    NUL_ESCAPE,
+    (_match, slashes: string) => `${slashes}\\ufffd`,
+  );
+}
+
 /** `stripInlineBytes` for serialized JSON; skips the parse when no body can be present. */
 export function stripInlineBytesFromJson(
   json: string,
@@ -383,9 +394,11 @@ export function stripInlineBytesFromJson(
       "dataURL",
     ].some((key) => json.includes(`"${key}"`))
   ) {
-    return json;
+    return replaceNullEscapes(json);
   }
-  return JSON.stringify(stripInlineBytes(JSON.parse(json), policy));
+  return replaceNullEscapes(
+    JSON.stringify(stripInlineBytes(JSON.parse(json), policy)),
+  );
 }
 
 /**
