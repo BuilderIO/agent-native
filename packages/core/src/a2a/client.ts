@@ -791,7 +791,11 @@ export class A2AClient {
   }
 
   async sendAndWait(
-    message: Message,
+    message: Message & {
+      taskId?: string;
+      messageId?: string;
+      contextId?: string;
+    },
     opts?: {
       contextId?: string;
       metadata?: Record<string, unknown>;
@@ -805,17 +809,69 @@ export class A2AClient {
     const timeoutMs = opts?.timeoutMs ?? 5 * 60_000;
     const submissionDeadlineMs =
       Date.now() + (opts?.submissionTimeoutMs ?? timeoutMs);
-    const submitted = await this.send(message, {
-      contextId: opts?.contextId,
-      metadata: opts?.metadata,
-      idempotencyKey: opts?.idempotencyKey,
+    const { taskId } = message;
+    const requestTimeoutMs =
+      this.requestTimeoutMs ?? DEFAULT_A2A_POLL_REQUEST_TIMEOUT_MS;
+    const readTask = (id: string) =>
+      this.getTask(id, { requestTimeoutMs, deadlineMs: submissionDeadlineMs });
+    let contextId = opts?.contextId;
+    let submitted: Task | undefined;
+    if (taskId) {
+      const current = await readTask(taskId);
+      const messageId =
+        message.messageId ?? opts?.idempotencyKey ?? randomUUID();
+      if (hasReply(current, messageId)) submitted = current;
+      if (
+        current.id !== taskId ||
+        typeof current.contextId !== "string" ||
+        !current.contextId.trim() ||
+        (!submitted && !canAnswerTask(current))
+      ) {
+        throw new Error(
+          "Reply not sent: the requested A2A task is not waiting for text input in a known context.",
+        );
+      }
+      contextId = current.contextId;
+      message = { ...message, contextId, messageId };
+    }
+    submitted ??= await this.send(message, {
+      ...(contextId !== undefined ? { contextId } : {}),
+      ...(opts?.metadata ? { metadata: opts.metadata } : {}),
+      ...(opts?.idempotencyKey !== undefined
+        ? { idempotencyKey: opts.idempotencyKey }
+        : {}),
       async: true,
       requestTimeoutMs: Math.min(
-        this.requestTimeoutMs ?? DEFAULT_A2A_POLL_REQUEST_TIMEOUT_MS,
+        requestTimeoutMs,
         Math.max(1, submissionDeadlineMs - Date.now()),
       ),
       deadlineMs: submissionDeadlineMs,
+    }).catch(async (error: unknown) => {
+      // A second input-required state may be a new question, not a failed send.
+      const timedOut = error instanceof Error && error.name === "AbortError";
+      if (
+        !taskId ||
+        !message.messageId ||
+        (!timedOut && !isRetryableA2APollError(error)) ||
+        Date.now() >= submissionDeadlineMs
+      )
+        throw error;
+      const current = await readTask(taskId);
+      if (
+        (!timedOut || current.status.state === "input-required") &&
+        !hasReply(current, message.messageId)
+      )
+        throw error;
+      return current;
     });
+    if (
+      taskId &&
+      (submitted.id !== taskId || submitted.contextId !== contextId)
+    ) {
+      throw new A2AJsonRpcResponseError(
+        "A2A reply returned a different task or context",
+      );
+    }
     safelyNotifyA2AUpdate(opts?.onUpdate, submitted);
 
     const pollingDeadlineMs = opts?.submissionTimeoutMs
@@ -1426,6 +1482,18 @@ function a2aWireParams(
   tenant?: string,
 ): Record<string, unknown> {
   if (!protocolVersion?.startsWith("1.")) {
+    const message = params.message;
+    if (
+      method === "message/send" &&
+      isRecord(message) &&
+      message.taskId &&
+      Array.isArray(message.parts)
+    ) {
+      const parts = message.parts.map((part) =>
+        isRecord(part) ? { ...part, kind: part.type } : part,
+      );
+      return { ...params, message: { ...message, kind: "message", parts } };
+    }
     return params;
   }
   const { async: _async, contextId, message, ...rest } = params;
@@ -1660,6 +1728,34 @@ function normalizeA2ATaskResult(
   );
 }
 
+function hasReply(task: Task, messageId: string): boolean {
+  return (
+    task.history?.some(
+      (entry) =>
+        entry.role === "user" &&
+        (!("taskId" in entry) || entry.taskId === task.id) &&
+        "messageId" in entry &&
+        entry.messageId === messageId,
+    ) ?? false
+  );
+}
+
+export function canAnswerTask(task: unknown): boolean {
+  if (!isRecord(task) || !isRecord(task.status)) return false;
+  const { status, contextId } = task;
+  const metadata = isRecord(status.message)
+    ? status.message.metadata
+    : undefined;
+  return (
+    typeof contextId === "string" &&
+    !!contextId.trim() &&
+    status.state === "input-required" &&
+    !status.authRequired &&
+    (!isRecord(metadata) ||
+      (!metadata.agentNativeApproval && !metadata.agentNativeConnectionRequest))
+  );
+}
+
 function normalizeA2ATask(value: Record<string, unknown>): Task {
   const status = value.status as Record<string, unknown>;
   const state = normalizeA2ATaskState(status.state);
@@ -1673,7 +1769,10 @@ function normalizeA2ATask(value: Record<string, unknown>): Task {
       : {}),
     status: {
       ...(status as unknown as Task["status"]),
-      state,
+      // The public task state folds auth-required into input-required.
+      ...(state === "auth-required"
+        ? { state: "input-required" as const, authRequired: true }
+        : { state }),
       ...(isRecord(status.message)
         ? { message: normalizeA2AMessage(status.message) }
         : {}),
@@ -1756,7 +1855,9 @@ function normalizeA2APart(value: unknown): Part {
   return { type: "text" as const, text: "" };
 }
 
-function normalizeA2ATaskState(value: unknown): Task["status"]["state"] {
+function normalizeA2ATaskState(
+  value: unknown,
+): Task["status"]["state"] | "auth-required" {
   if (typeof value !== "string") {
     throw new A2AJsonRpcResponseError("A2A task status has no valid state");
   }
@@ -1774,7 +1875,7 @@ function normalizeA2ATaskState(value: unknown): Task["status"]["state"] {
     normalized === "input-required" ||
     normalized === "auth-required"
   ) {
-    return normalized === "auth-required" ? "input-required" : normalized;
+    return normalized;
   }
   if (normalized === "rejected") return "failed";
   throw new A2AJsonRpcResponseError(
@@ -1804,6 +1905,7 @@ function isRetrySafeA2ARpc(
   apiKey: string | undefined,
 ): boolean {
   if (method === "message/send") {
+    if (isRecord(params.message) && params.message.taskId) return false;
     return (
       params.async === true &&
       typeof params.idempotencyKey === "string" &&
@@ -2007,9 +2109,12 @@ export async function callAgent(
   Object.assign(metadata, sanitizeA2ACorrelationMetadata(opts?.correlation));
 
   const useAsync = opts?.async ?? true;
+  const replyTaskId = text.trim() ? opts?.taskId : undefined;
   const effectiveIdempotencyKey =
-    opts?.idempotencyKey ?? (opts?.taskId ? undefined : `auto:${randomUUID()}`);
+    opts?.idempotencyKey ??
+    (opts?.taskId && !replyTaskId ? undefined : `auto:${randomUUID()}`);
   const message: Message = {
+    ...(replyTaskId ? { taskId: replyTaskId } : {}),
     role: "user",
     parts: [
       { type: "text", text },
@@ -2036,21 +2141,31 @@ export async function callAgent(
       });
       let task: Task;
       if (useAsync) {
-        task = opts?.taskId
-          ? await client.waitForTask(opts.taskId, {
-              timeoutMs: opts.timeoutMs,
-              pollIntervalMs: opts.pollIntervalMs,
-              onUpdate: opts.onUpdate,
-            })
-          : await client.sendAndWait(message, {
-              contextId: opts?.contextId,
-              metadata,
-              idempotencyKey: effectiveIdempotencyKey,
-              timeoutMs: opts?.timeoutMs,
-              submissionTimeoutMs: opts?.submissionTimeoutMs,
-              pollIntervalMs: opts?.pollIntervalMs,
-              onUpdate: opts?.onUpdate,
-            });
+        const waitOptions = {
+          ...(opts?.timeoutMs !== undefined
+            ? { timeoutMs: opts.timeoutMs }
+            : {}),
+          ...(opts?.pollIntervalMs !== undefined
+            ? { pollIntervalMs: opts.pollIntervalMs }
+            : {}),
+          ...(opts?.onUpdate ? { onUpdate: opts.onUpdate } : {}),
+        };
+        task =
+          opts?.taskId && !replyTaskId
+            ? await client.waitForTask(opts.taskId, waitOptions)
+            : await client.sendAndWait(message, {
+                ...waitOptions,
+                ...(opts?.contextId !== undefined
+                  ? { contextId: opts.contextId }
+                  : {}),
+                metadata,
+                ...(effectiveIdempotencyKey !== undefined
+                  ? { idempotencyKey: effectiveIdempotencyKey }
+                  : {}),
+                ...(opts?.submissionTimeoutMs !== undefined
+                  ? { submissionTimeoutMs: opts.submissionTimeoutMs }
+                  : {}),
+              });
       } else {
         if (opts?.taskId) {
           throw new Error("Polling an existing A2A task requires async mode");

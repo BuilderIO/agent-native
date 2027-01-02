@@ -83,6 +83,13 @@ const TASK_EVENTS: Array<{
     to: "input-required",
     sqlTo: "'input-required'",
   },
+  {
+    event: "answerInput",
+    from: ["input-required"],
+    sqlList: "'input-required'",
+    to: "working",
+    sqlTo: "'working'",
+  },
   // resetStuckA2ATaskForRetry
   {
     event: "retryStuck",

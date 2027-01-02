@@ -69,9 +69,7 @@ vi.mock("../a2a/anthropic-managed-agents.js", () => ({
 }));
 
 vi.mock("../a2a/client.js", async (importOriginal) => ({
-  A2ATaskTerminalError: (
-    await importOriginal<typeof import("../a2a/client.js")>()
-  ).A2ATaskTerminalError,
+  ...(await importOriginal<typeof import("../a2a/client.js")>()),
   MAX_A2A_CALLER_RESPONSE_CHARS: 32_768,
   A2ATaskTimeoutError: class A2ATaskTimeoutError extends Error {
     taskId: string;
@@ -655,6 +653,28 @@ describe("call-agent action", () => {
     });
     expect(duplicateOptions.idempotencyKey).toBe(firstOptions.idempotencyKey);
     expect(changedOptions.idempotencyKey).not.toBe(firstOptions.idempotencyKey);
+  });
+
+  it("keeps a reply's key across turns but not across questions", async () => {
+    callAgentMock.mockResolvedValue("done");
+    const { run } = await import("./call-agent.js");
+    const answer = (questionId: string, turnId: string) =>
+      run(
+        { agent: "slides", taskId: "paused", questionId, message: "yes" },
+        { send: vi.fn(), threadId: "thread-qa", turnId },
+        "mail",
+      );
+
+    await answer("save", "turn-1");
+    await answer("save", "turn-2");
+    await answer("publish", "turn-2");
+
+    const [first, retry, next] = callAgentMock.mock.calls.map(
+      (call) => call[2]?.idempotencyKey,
+    );
+    expect(first).toMatch(/^v1:[a-f0-9]{64}$/);
+    expect(retry).toBe(first);
+    expect(next).not.toBe(first);
   });
 
   it("gives a same-turn retry that adds files its own message key", async () => {
@@ -1300,6 +1320,31 @@ describe("call-agent action", () => {
   });
 
   describe("input-required answers", () => {
+    it("asks for an answer and forwards it without the new-task hint", async () => {
+      const pending = terminalTaskError("input-required", "Which color?");
+      pending.task.contextId = "peer-context";
+      callAgentMock
+        .mockRejectedValueOnce(pending)
+        .mockResolvedValueOnce("saved");
+      const { run } = await import("./call-agent.js");
+      const prompt = await run({
+        agent: "analytics",
+        message: "Choose a color",
+      });
+      expect(prompt).toContain('taskId="task-child", questionId="');
+      await run({
+        agent: "analytics",
+        taskId: "task-child",
+        questionId: /questionId="(\w+)"/.exec(prompt)?.[1],
+        message: "blue",
+      });
+      expect(callAgentMock).toHaveBeenLastCalledWith(
+        expect.any(String),
+        "blue",
+        expect.objectContaining({ taskId: "task-child" }),
+      );
+    });
+
     const connectionRequired = () =>
       terminalTaskError(
         "input-required",
