@@ -4,6 +4,9 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+vi.mock("./design-canvas/local-runtime", () => ({}));
+vi.mock("./design-canvas/native-public-worker-preview", () => ({}));
+
 vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
 }));
@@ -143,5 +146,18 @@ describe("inspector Tab handling", () => {
 
     expect(event.defaultPrevented).toBe(false);
     expect(document.activeElement).toBe(field);
+  });
+});
+
+describe("inspector scroll region", () => {
+  it("is a named landmark that keyboard users can focus and scroll", () => {
+    renderPageInspector();
+    const scroll = inspectorScroll();
+
+    expect(scroll.getAttribute("aria-label")).toBe(
+      "designEditor.columnHead.inspector",
+    );
+    act(() => scroll.focus());
+    expect(document.activeElement).toBe(scroll);
   });
 });

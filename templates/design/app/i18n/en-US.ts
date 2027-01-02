@@ -1224,6 +1224,7 @@ export default {
       shareAndPeople: "Share and people",
       resizeLeftPanel: "Resize left panel",
       resizeInspector: "Resize inspector",
+      inspector: "Inspector",
       whatsNew: "What’s new",
       search: "Search",
       hideFilePanel: "Hide file panel",
