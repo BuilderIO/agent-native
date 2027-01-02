@@ -214,7 +214,7 @@ export function CommunityActions({ mod }: { mod: CommunityMod }) {
                     <IconCode size={19} aria-hidden />
                   </DialogTrigger>
                 </Hint>
-                <DialogContent className="builder-brand-tokens flex max-h-[88dvh] max-w-[860px]! flex-col rounded-2xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] p-4 text-[var(--b-text-primary)] shadow-xl sm:p-6">
+                <DialogContent className="builder-brand-tokens flex max-h-[max(88dvh,20rem)] max-w-[860px]! flex-col rounded-2xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] p-4 text-[var(--b-text-primary)] shadow-xl sm:p-6">
                   <header className="mb-4 flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <DialogTitle className="m-0 text-lg font-medium wrap-anywhere">
