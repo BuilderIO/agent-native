@@ -13,6 +13,7 @@ export type PostFinalizeJobKind =
   | "viewer-copy"
   | "media-ready"
   | "seekable"
+  | "audio-level"
   | "thumbnail"
   | "transcript"
   | "brain-export"
