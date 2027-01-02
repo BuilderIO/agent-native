@@ -6,6 +6,13 @@ import {
   getEventTypeById,
   getEventTypeBySlug,
 } from "../server/event-types-repo.js";
+import type { Location } from "../shared/index.js";
+
+function publicLocation(location: Location): Location {
+  const copy = { ...location };
+  delete copy.credentialId;
+  return copy;
+}
 
 export default defineAction({
   description: "Get a single event type by id or (owner+slug)",
@@ -21,12 +28,20 @@ export default defineAction({
       return { eventType: await getEventTypeById(args.id) };
     }
     if (args.slug) {
+      const eventType = await getEventTypeBySlug({
+        slug: args.slug,
+        ...(args.ownerEmail !== undefined
+          ? { ownerEmail: args.ownerEmail }
+          : {}),
+        ...(args.teamId !== undefined ? { teamId: args.teamId } : {}),
+      });
       return {
-        eventType: await getEventTypeBySlug({
-          slug: args.slug,
-          ownerEmail: args.ownerEmail,
-          teamId: args.teamId,
-        }),
+        eventType: eventType
+          ? {
+              ...eventType,
+              locations: eventType.locations.map(publicLocation),
+            }
+          : eventType,
       };
     }
     throw new Error("Provide id or slug");

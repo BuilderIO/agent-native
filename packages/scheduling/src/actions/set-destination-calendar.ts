@@ -4,7 +4,7 @@ import { nanoid } from "nanoid";
 import { z } from "zod";
 
 import { getSchedulingContext } from "../server/context.js";
-import { currentUserEmail } from "./_helpers.js";
+import { currentUserEmail, requireOwnedCredential } from "./_helpers.js";
 
 export default defineAction({
   description:
@@ -16,11 +16,7 @@ export default defineAction({
   }),
   run: async (args) => {
     const { getDb, schema } = getSchedulingContext();
-    const cred = await getDb()
-      .select()
-      .from(schema.schedulingCredentials)
-      .where(eq(schema.schedulingCredentials.id, args.credentialId));
-    if (!cred[0]) throw new Error("Credential not found");
+    const credential = await requireOwnedCredential(args.credentialId);
     await getDb()
       .delete(schema.destinationCalendars)
       .where(eq(schema.destinationCalendars.credentialId, args.credentialId));
@@ -30,7 +26,7 @@ export default defineAction({
         id: nanoid(),
         credentialId: args.credentialId,
         userEmail: currentUserEmail(),
-        integration: cred[0].type,
+        integration: credential.type,
         externalId: args.externalId,
         eventTypeId: args.eventTypeId ?? null,
         createdAt: new Date().toISOString(),

@@ -1,3 +1,4 @@
+import { fail } from "@agent-native/core/action";
 import { and, eq } from "drizzle-orm";
 
 import { getSchedulingContext } from "../server/context.js";
@@ -25,6 +26,33 @@ export function assertBookingHost(
 
 export function currentOrgId(): string | undefined {
   return getSchedulingContext().getCurrentOrgId?.();
+}
+
+export async function requireOwnedCredential(credentialId: string): Promise<{
+  id: string;
+  type: string;
+  userEmail: string | null;
+}> {
+  const { getDb, schema } = getSchedulingContext();
+  const rows = await getDb()
+    .select()
+    .from(schema.schedulingCredentials)
+    .where(eq(schema.schedulingCredentials.id, credentialId));
+  const credential = rows[0];
+  if (!credential) {
+    fail("Credential not found", {
+      errorCode: "not_found",
+      statusCode: 404,
+    });
+  }
+  const email = currentUserEmail().trim().toLowerCase();
+  if (credential.userEmail?.trim().toLowerCase() !== email) {
+    throw Object.assign(
+      new Error("Not authorized to access this calendar credential."),
+      { statusCode: 403 },
+    );
+  }
+  return credential;
 }
 
 export async function assertTeamAdmin(teamId: string): Promise<void> {

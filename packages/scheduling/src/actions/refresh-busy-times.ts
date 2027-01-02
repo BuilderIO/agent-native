@@ -11,7 +11,16 @@ export default defineAction({
   schema: z.object({ userEmail: z.string().optional() }),
   run: async (args) => {
     const { getDb, schema } = getSchedulingContext();
-    const email = args.userEmail ?? currentUserEmail();
+    const email = currentUserEmail();
+    if (
+      args.userEmail !== undefined &&
+      args.userEmail.trim().toLowerCase() !== email.trim().toLowerCase()
+    ) {
+      throw Object.assign(
+        new Error("You can only refresh your own calendar cache."),
+        { statusCode: 403 },
+      );
+    }
     const creds = await getDb()
       .select({ id: schema.schedulingCredentials.id })
       .from(schema.schedulingCredentials)

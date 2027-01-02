@@ -4,7 +4,7 @@ import { nanoid } from "nanoid";
 import { z } from "zod";
 
 import { getSchedulingContext } from "../server/context.js";
-import { currentUserEmail } from "./_helpers.js";
+import { currentUserEmail, requireOwnedCredential } from "./_helpers.js";
 
 export default defineAction({
   description: "Toggle whether a calendar is checked for conflicts",
@@ -15,18 +15,14 @@ export default defineAction({
   }),
   run: async (args) => {
     const { getDb, schema } = getSchedulingContext();
+    const credential = await requireOwnedCredential(args.credentialId);
     if (args.include) {
-      const cred = await getDb()
-        .select()
-        .from(schema.schedulingCredentials)
-        .where(eq(schema.schedulingCredentials.id, args.credentialId));
-      if (!cred[0]) throw new Error("Credential not found");
       await getDb().insert(schema.selectedCalendars).values({
         id: nanoid(),
         credentialId: args.credentialId,
         userEmail: currentUserEmail(),
         externalId: args.externalId,
-        integration: cred[0].type,
+        integration: credential.type,
         createdAt: new Date().toISOString(),
       });
     } else {
