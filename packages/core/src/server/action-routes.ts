@@ -82,6 +82,7 @@ import {
   agentNativeToolTitle,
 } from "../shared/agent-mcp-metadata.js";
 import {
+  EMBED_SESSION_INVALID_HEADER,
   EMBED_TARGET_HEADER,
   EMBED_TARGET_QUERY_PARAM,
   EMBED_TOKEN_QUERY_PARAM,
@@ -728,6 +729,7 @@ async function resolveRequestEmbedSession(
         "1",
       );
     }
+    setResponseHeader(event, EMBED_SESSION_INVALID_HEADER, "1");
     throw createError({ statusCode: 401, statusMessage: "Unauthorized" });
   }
   return session;
@@ -870,7 +872,7 @@ function mountActionRoutesInternal(
         setResponseHeader(
           event,
           "Access-Control-Expose-Headers",
-          `X-Agent-Native-Client-Mismatch,X-Agent-Native-Build-Id,X-Agent-Native-Client-Compatibility,X-Agent-Native-Request-Id,X-Agent-Native-Action-Message,Retry-After,${ACTION_BROWSER_PERSIST_HEADER},${ACTION_CHANGE_MARKER_HEADER},${MCP_DIRECTORY_WIDGET_SESSION_EXPIRED_HEADER}`,
+          `X-Agent-Native-Client-Mismatch,X-Agent-Native-Build-Id,X-Agent-Native-Client-Compatibility,X-Agent-Native-Request-Id,X-Agent-Native-Action-Message,Retry-After,${ACTION_BROWSER_PERSIST_HEADER},${ACTION_CHANGE_MARKER_HEADER},${MCP_DIRECTORY_WIDGET_SESSION_EXPIRED_HEADER},${EMBED_SESSION_INVALID_HEADER}`,
         );
 
         const isFrontendMutation =

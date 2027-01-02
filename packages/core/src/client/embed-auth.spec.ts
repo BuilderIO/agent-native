@@ -3,6 +3,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
+  EMBED_SESSION_INVALID_HEADER,
   EMBED_SESSION_RENEWAL_WINDOW_KEY,
   EMBED_TARGET_HEADER,
   EMBED_TARGET_QUERY_PARAM,
@@ -1389,5 +1390,199 @@ describe("embed auth client", () => {
     await expect(window.fetch("https://example.com/api")).rejects.toThrow(
       "window.__AGENT_NATIVE_CONFIG__.apiBaseUrl",
     );
+  });
+
+  it("drops an invalid embed token and retries once without it in a top-level tab", async () => {
+    window.history.replaceState(
+      null,
+      "",
+      `/tasks?${EMBED_TOKEN_QUERY_PARAM}=stale-token&${EMBED_TARGET_QUERY_PARAM}=%2Ftasks`,
+    );
+    const seenUrls: string[] = [];
+    const originalFetch = vi.fn(async (input: RequestInfo | URL) => {
+      const url = input instanceof Request ? input.url : String(input);
+      seenUrls.push(url);
+      if (seenUrls.length === 1) {
+        return new Response(JSON.stringify({ error: "Unauthorized" }), {
+          status: 401,
+          headers: { [EMBED_SESSION_INVALID_HEADER]: "1" },
+        });
+      }
+      return new Response(JSON.stringify({ ok: true }), { status: 200 });
+    });
+    Object.defineProperty(window, "fetch", {
+      configurable: true,
+      writable: true,
+      value: originalFetch,
+    });
+
+    const auth = await loadEmbedAuth();
+    auth.ensureEmbedAuthFetchInterceptor();
+
+    const response = await window.fetch("/_agent-native/actions/list-tasks");
+    expect(response.status).toBe(200);
+    expect(seenUrls).toHaveLength(2);
+    expect(seenUrls[0]).toContain(`${EMBED_TOKEN_QUERY_PARAM}=stale-token`);
+    expect(seenUrls[1]).not.toContain(EMBED_TOKEN_QUERY_PARAM);
+    expect(auth.getEmbedAuthToken()).toBeNull();
+    expect(sessionStorage.getItem(STORAGE_KEY)).toBeNull();
+    expect(window.location.search).not.toContain(EMBED_TOKEN_QUERY_PARAM);
+    expect(window.location.search).not.toContain(EMBED_TARGET_QUERY_PARAM);
+  });
+
+  it("scrubs embed params from the replay URL on an invalid-session 401", async () => {
+    window.history.replaceState(null, "", "/tasks");
+    sessionStorage.setItem(STORAGE_KEY, "stale-token");
+    const seenUrls: string[] = [];
+    const originalFetch = vi.fn(async (input: RequestInfo | URL) => {
+      const url = input instanceof Request ? input.url : String(input);
+      seenUrls.push(url);
+      if (seenUrls.length === 1) {
+        return new Response(JSON.stringify({ error: "Unauthorized" }), {
+          status: 401,
+          headers: { [EMBED_SESSION_INVALID_HEADER]: "1" },
+        });
+      }
+      return new Response(JSON.stringify({ ok: true }), { status: 200 });
+    });
+    Object.defineProperty(window, "fetch", {
+      configurable: true,
+      writable: true,
+      value: originalFetch,
+    });
+
+    const auth = await loadEmbedAuth();
+    auth.ensureEmbedAuthFetchInterceptor();
+
+    const response = await window.fetch(
+      `/_agent-native/actions/list-tasks?${EMBED_TOKEN_QUERY_PARAM}=stale-token&${EMBED_TARGET_QUERY_PARAM}=%2Ftasks&limit=5`,
+    );
+    expect(response.status).toBe(200);
+    expect(seenUrls).toHaveLength(2);
+    expect(seenUrls[1]).not.toContain(EMBED_TOKEN_QUERY_PARAM);
+    expect(seenUrls[1]).not.toContain(EMBED_TARGET_QUERY_PARAM);
+    expect(seenUrls[1]).toContain("limit=5");
+  });
+
+  it("retries with a replacement token instead of dropping auth when a stale 401 arrives late", async () => {
+    window.history.replaceState(null, "", "/tasks");
+    sessionStorage.setItem(STORAGE_KEY, "stale-token");
+    const seenUrls: string[] = [];
+    const originalFetch = vi.fn(async (input: RequestInfo | URL) => {
+      const url = input instanceof Request ? input.url : String(input);
+      seenUrls.push(url);
+      if (seenUrls.length === 1) {
+        sessionStorage.setItem(STORAGE_KEY, "fresh-token");
+        // Drop memory copy so getEmbedAuthToken reads the freshly stored token
+        window.history.replaceState(
+          null,
+          "",
+          `/tasks?${EMBED_TOKEN_QUERY_PARAM}=fresh-token`,
+        );
+        return new Response(JSON.stringify({ error: "Unauthorized" }), {
+          status: 401,
+          headers: { [EMBED_SESSION_INVALID_HEADER]: "1" },
+        });
+      }
+      return new Response(JSON.stringify({ ok: true }), { status: 200 });
+    });
+    Object.defineProperty(window, "fetch", {
+      configurable: true,
+      writable: true,
+      value: originalFetch,
+    });
+
+    const auth = await loadEmbedAuth();
+    auth.ensureEmbedAuthFetchInterceptor();
+
+    const response = await window.fetch("/_agent-native/actions/list-tasks");
+    expect(response.status).toBe(200);
+    expect(seenUrls).toHaveLength(2);
+    expect(seenUrls[0]).toContain(`${EMBED_TOKEN_QUERY_PARAM}=stale-token`);
+    expect(seenUrls[1]).toContain(`${EMBED_TOKEN_QUERY_PARAM}=fresh-token`);
+    expect(auth.getEmbedAuthToken()).toBe("fresh-token");
+  });
+
+  it("skips replay for ReadableStream init bodies while still clearing the stale token", async () => {
+    window.history.replaceState(null, "", "/tasks");
+    sessionStorage.setItem(STORAGE_KEY, "stale-token");
+    const originalFetch = vi.fn(
+      async () =>
+        new Response(JSON.stringify({ error: "Unauthorized" }), {
+          status: 401,
+          headers: { [EMBED_SESSION_INVALID_HEADER]: "1" },
+        }),
+    );
+    Object.defineProperty(window, "fetch", {
+      configurable: true,
+      writable: true,
+      value: originalFetch,
+    });
+
+    const auth = await loadEmbedAuth();
+    auth.ensureEmbedAuthFetchInterceptor();
+
+    const body = new ReadableStream({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode("{}"));
+        controller.close();
+      },
+    });
+    const response = await window.fetch("/_agent-native/actions/create-task", {
+      method: "POST",
+      body,
+    });
+    expect(response.status).toBe(401);
+    expect(originalFetch).toHaveBeenCalledTimes(1);
+    expect(auth.getEmbedAuthToken()).toBeNull();
+  });
+
+  it("keeps the embed token when a 401 does not carry the invalid-session header", async () => {
+    window.history.replaceState(null, "", "/tasks");
+    sessionStorage.setItem(STORAGE_KEY, "valid-capability-token");
+    const originalFetch = vi.fn(
+      async () =>
+        new Response(JSON.stringify({ error: "Unauthorized" }), {
+          status: 401,
+        }),
+    );
+    Object.defineProperty(window, "fetch", {
+      configurable: true,
+      writable: true,
+      value: originalFetch,
+    });
+
+    const auth = await loadEmbedAuth();
+    auth.ensureEmbedAuthFetchInterceptor();
+
+    const response = await window.fetch("/_agent-native/actions/list-tasks");
+    expect(response.status).toBe(401);
+    expect(originalFetch).toHaveBeenCalledTimes(1);
+    expect(auth.getEmbedAuthToken()).toBe("valid-capability-token");
+  });
+
+  it("does not drop an invalid embed token inside an embedded document", async () => {
+    window.history.replaceState(null, "", "/tasks?embedded=1");
+    sessionStorage.setItem(STORAGE_KEY, "stale-embed-token");
+    const originalFetch = vi.fn(
+      async () =>
+        new Response(JSON.stringify({ error: "Unauthorized" }), {
+          status: 401,
+          headers: { [EMBED_SESSION_INVALID_HEADER]: "1" },
+        }),
+    );
+    Object.defineProperty(window, "fetch", {
+      configurable: true,
+      writable: true,
+      value: originalFetch,
+    });
+
+    const auth = await loadEmbedAuth();
+    auth.ensureEmbedAuthFetchInterceptor();
+
+    const response = await window.fetch("/_agent-native/actions/list-tasks");
+    expect(response.status).toBe(401);
+    expect(originalFetch).toHaveBeenCalledTimes(1);
+    expect(auth.getEmbedAuthToken()).toBe("stale-embed-token");
   });
 });
