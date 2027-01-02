@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { defineAction } from "../../action.js";
+import { defineAction, fail } from "../../action.js";
 import { orgAdminAudit } from "../../audit/org-admin.js";
 import { getDbExec } from "../../db/client.js";
 import { requireOrgMember } from "../actions.js";
@@ -32,7 +32,11 @@ export default defineAction({
       sql: `SELECT id FROM workspace_apps WHERE id = ? AND org_id = ? LIMIT 1`,
       args: [appId, caller.orgId],
     });
-    if (!existing.rows[0]) throw new Error("Workspace app not found.");
+    if (!existing.rows[0])
+      fail("Workspace app not found.", {
+        errorCode: "workspace_app_not_found",
+        statusCode: 404,
+      });
     await db.execute({
       sql: `UPDATE workspace_apps
             SET visibility = ?, org_enabled = ?, updated_at = ?
