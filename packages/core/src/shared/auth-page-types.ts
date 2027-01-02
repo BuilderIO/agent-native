@@ -18,6 +18,11 @@ export interface AuthMarketingProps {
   learnMoreUrl?: string;
 }
 
+export interface AuthDestinationCopy {
+  title: string;
+  subtitle: string;
+}
+
 export interface AuthLocaleOption {
   value: string;
   label: string;
@@ -50,6 +55,8 @@ export interface AuthPageProps {
   localeOptions: AuthLocaleOption[];
   marketing?: AuthMarketingProps;
   marketingLocales: Record<string, AuthMarketingProps>;
+  /** By locale; replaces the welcome heading while the visitor signs in. */
+  destinationCopy?: Record<string, AuthDestinationCopy>;
   brandMarkSrc: string;
   brandMarkLightSrc?: string;
   githubUrl: string;

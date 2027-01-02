@@ -7,6 +7,7 @@ import {
   getBuilderIdentitySession,
   isBuilderIdentityEnabled,
 } from "../lib/builder-identity.js";
+import { signInCopyForDesignLink } from "../lib/sign-in-copy.js";
 
 registerAuthPublicPaths(["/api/session-replay-storyboard"]);
 
@@ -39,6 +40,7 @@ export default createToolkitAuthPlugin({
       "Export your work or share it with a link",
     ],
   },
+  signInDestinationCopy: signInCopyForDesignLink,
   publicPaths: [
     "/api/builder-identity/exchange",
     "/api/design-handoff",

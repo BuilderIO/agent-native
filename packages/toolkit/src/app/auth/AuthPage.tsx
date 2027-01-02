@@ -683,6 +683,7 @@ export function AuthPage(props: AuthPageProps) {
     localeOptions,
     marketing,
     marketingLocales,
+    destinationCopy,
     appName,
     showGoogle,
     showChatgpt = false,
@@ -2604,12 +2605,15 @@ export function AuthPage(props: AuthPageProps) {
     : undefined;
   const marketingAppName =
     marketingCopy?.appName.replace(/^Agent-Native\s+/i, "") ?? "";
-  const usesMarketingWelcome =
-    !!marketingCopy &&
-    (view === "signup" ||
-      view === "login" ||
-      view === "magicLink" ||
-      view === "googleOnly");
+  const isEntryView =
+    view === "signup" ||
+    view === "login" ||
+    view === "magicLink" ||
+    view === "googleOnly";
+  const destination = isEntryView
+    ? (destinationCopy?.[locale] ?? destinationCopy?.[defaultLocale])
+    : undefined;
+  const usesMarketingWelcome = !!marketingCopy && isEntryView && !destination;
   const cardClassName = [
     "hosted-sign-in-card",
     localDevAvailable ? "local-dev-available" : "",
@@ -2791,21 +2795,29 @@ export function AuthPage(props: AuthPageProps) {
       />
       <h1
         id="heading"
-        data-i18n={usesMarketingWelcome ? "welcomeToApp" : keys.heading}
+        data-i18n={
+          destination
+            ? undefined
+            : usesMarketingWelcome
+              ? "welcomeToApp"
+              : keys.heading
+        }
         data-auth-marketing-title={usesMarketingWelcome ? "true" : undefined}
       >
-        {usesMarketingWelcome
-          ? t("welcomeToApp").replace("{appName}", marketingAppName)
-          : t(keys.heading)}
+        {destination
+          ? destination.title
+          : usesMarketingWelcome
+            ? t("welcomeToApp").replace("{appName}", marketingAppName)
+            : t(keys.heading)}
       </h1>
       {usesMarketingWelcome ? null : (
         <p
           id="subtitle"
           className="subtitle"
-          data-i18n={keys.subtitle}
+          data-i18n={destination ? undefined : keys.subtitle}
           hidden={shouldHideAuthSubtitle(view, localDevAvailable)}
         >
-          {t(keys.subtitle)}
+          {destination?.subtitle ?? t(keys.subtitle)}
         </p>
       )}
     </header>

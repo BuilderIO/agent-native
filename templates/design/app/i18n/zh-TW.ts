@@ -1405,6 +1405,7 @@ export default {
     askAgent: "詢問代理",
     designNotFoundDescription: "此設計不存在，或已被刪除。",
     noAccessTitle: "你沒有存取此設計的權限",
+    requestAccessDescription: "向擁有者申請存取權。",
     designLoadFailed: "無法載入此設計。",
     accessCheckFailed: "無法檢查此設計的存取權限。",
     retryAccessCheck: "重試",

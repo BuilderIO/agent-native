@@ -1694,6 +1694,7 @@ export default {
     backToDesigns: "Volver a diseños",
     designNotFoundDescription: "Este diseño no existe o se ha eliminado.",
     noAccessTitle: "No tienes acceso a este diseño",
+    requestAccessDescription: "Solicita acceso al propietario.",
     designLoadFailed: "No se pudo cargar este diseño.",
     accessCheckFailed: "No se pudo comprobar el acceso a este diseño.",
     retryAccessCheck: "Reintentar",

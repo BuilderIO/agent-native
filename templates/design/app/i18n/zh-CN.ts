@@ -1624,6 +1624,7 @@ export default {
     backToDesigns: "返回设计",
     designNotFoundDescription: "此设计不存在，或已被删除。",
     noAccessTitle: "你没有访问此设计的权限",
+    requestAccessDescription: "向所有者申请访问权限。",
     designLoadFailed: "无法加载此设计。",
     accessCheckFailed: "无法检查此设计的访问权限。",
     retryAccessCheck: "重试",

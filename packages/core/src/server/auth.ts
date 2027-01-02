@@ -594,6 +594,11 @@ export interface AuthOptions {
   renderResetPasswordPage?: (
     props: ResetPasswordPageProps,
   ) => string | undefined;
+  /**
+   * Replaces the sign-in page's title and subtitle, by locale, for the page a
+   * signed-out visitor asked for.
+   */
+  signInDestinationCopy?: OnboardingHtmlOptions["signInDestinationCopy"];
   rootAuth?: boolean;
   googleOnly?: boolean;
   mountGoogleOAuthRoutes?: boolean;
@@ -1058,6 +1063,16 @@ function betterAuthCallbackURL(
   } catch {
     return "/";
   }
+}
+
+/**
+ * Better Auth's magic-link verify decodes its callback URLs once more than the
+ * query string needs. Without this a return nested in one, such as
+ * `?return=%2Fdesign%2Fx%3Fa%3D1%26b%3D2`, comes out unescaped and loses every
+ * parameter after its first `&`.
+ */
+function magicLinkCallbackURL(url: string): string {
+  return url.replaceAll("%", "%25");
 }
 
 export interface ConfiguredLoginPage {
@@ -2993,6 +3008,7 @@ function getOnboardingHtmlOptions(
     googleAuthMode: options.googleAuthMode,
     renderSignInPage: options.renderSignInPage,
     authHeadHtml: options.authHeadHtml,
+    signInDestinationCopy: options.signInDestinationCopy,
     requestHost: event ? getRequestHost(event) : undefined,
     requestPath: rawPath,
     requestOrigin: event ? getOrigin(event) : undefined,
@@ -8254,11 +8270,13 @@ async function mountBetterAuthRoutes(
             auth.api.signInMagicLink({
               body: {
                 email,
-                callbackURL,
-                newUserCallbackURL: betterAuthCallbackURL(
-                  `${newUserCallbackUrl.pathname}${newUserCallbackUrl.search}`,
-                  true,
-                  event,
+                callbackURL: magicLinkCallbackURL(callbackURL),
+                newUserCallbackURL: magicLinkCallbackURL(
+                  betterAuthCallbackURL(
+                    `${newUserCallbackUrl.pathname}${newUserCallbackUrl.search}`,
+                    true,
+                    event,
+                  ),
                 ),
               },
               headers: event.headers,

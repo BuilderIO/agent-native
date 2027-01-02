@@ -1,7 +1,12 @@
 import { defineEventHandler, getMethod, getQuery, setResponseStatus } from "h3";
 
-import { UI_RETURN_TARGET_PARAM } from "../shared/api-base-url.js";
+import {
+  UI_RETURN_PATH,
+  UI_RETURN_TARGET_PARAM,
+} from "../shared/api-base-url.js";
+import { stripPathPrefix } from "../shared/framework-route-prefix.js";
 import { shouldAllowMcpEmbedCredentials } from "../shared/mcp-embed-headers.js";
+import { canonicalFrameworkPathname } from "./framework-route-prefix.js";
 
 /**
  * The UI URL to send a freshly signed-in browser to, or `null` when the
@@ -15,6 +20,26 @@ export function trustedUiReturnUrl(raw: unknown): string | null {
   if (url.protocol !== "http:" && url.protocol !== "https:") return null;
   if (url.username || url.password) return null;
   return shouldAllowMcpEmbedCredentials(url.origin) ? url.href : null;
+}
+
+/**
+ * The page sign-in leads to, without the app's base path. A UI on another
+ * origin resumes through the UI-return route, so its page is that route's
+ * target, used only when the route would redirect there.
+ */
+export function signInDestinationPath(
+  resumeHref: string,
+  basePath: string,
+): string {
+  const appPath = (url: URL) =>
+    stripPathPrefix(url.pathname, basePath) ?? url.pathname;
+  const resume = new URL(resumeHref, "http://an.invalid");
+  const target =
+    canonicalFrameworkPathname(appPath(resume)) === UI_RETURN_PATH
+      ? trustedUiReturnUrl(resume.searchParams.get(UI_RETURN_TARGET_PARAM))
+      : null;
+  const page = target ? new URL(target) : resume;
+  return appPath(page) + page.search + page.hash;
 }
 
 export const uiReturnHandler = defineEventHandler((event) => {

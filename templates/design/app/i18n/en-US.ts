@@ -1601,6 +1601,7 @@ export default {
     designNotFoundDescription:
       "This design does not exist or has been deleted.",
     noAccessTitle: "You don't have access to this design",
+    requestAccessDescription: "Request access from the owner.",
     designLoadFailed: "Could not load this design.",
     accessCheckFailed: "Could not check access to this design.",
     retryAccessCheck: "Try again",

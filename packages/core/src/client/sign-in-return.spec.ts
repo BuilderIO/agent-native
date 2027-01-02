@@ -65,7 +65,18 @@ describe("sign-in return with a separate server", () => {
     expect(buildSignInReturnHref()).toBe("https://api.example.com/sign-in");
   });
 
-  it("falls back to the UI root when the location is too long to carry", () => {
+  it("drops the query and hash of a location too long to carry with them", () => {
+    stubUi(
+      "/inbox/1",
+      `?note=${"a".repeat(600)}#top`,
+      "https://api.example.com",
+    );
+    expect(uiReturnTarget(buildSignInReturnHref())).toBe(
+      "https://app.example.com/inbox/1",
+    );
+  });
+
+  it("falls back to the UI root when the path alone is too long to carry", () => {
     stubUi(`/inbox/${"a".repeat(600)}`, "", "https://api.example.com");
     expect(uiReturnTarget(resolveSignInReturnHref()!)).toBe(
       "https://app.example.com/",

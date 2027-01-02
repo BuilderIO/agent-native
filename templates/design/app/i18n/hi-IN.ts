@@ -1656,6 +1656,7 @@ export default {
     backToDesigns: "डिज़ाइन पर वापस जाएँ",
     designNotFoundDescription: "यह डिज़ाइन मौजूद नहीं है या हटा दिया गया है।",
     noAccessTitle: "आपके पास इस डिज़ाइन का ऐक्सेस नहीं है",
+    requestAccessDescription: "मालिक से ऐक्सेस का अनुरोध करें।",
     designLoadFailed: "यह डिज़ाइन लोड नहीं हो सका।",
     accessCheckFailed: "इस डिज़ाइन का ऐक्सेस जाँचा नहीं जा सका।",
     retryAccessCheck: "फिर कोशिश करें",

@@ -433,7 +433,7 @@ describe("server/auth", () => {
           email: "owner@example.com",
           callbackURL: "http://localhost/",
           newUserCallbackURL:
-            "http://localhost/_agent-native/auth/magic-link/new-user?return=%2F",
+            "http://localhost/_agent-native/auth/magic-link/new-user?return=%252F",
         },
         headers: event.headers,
       });
@@ -457,7 +457,7 @@ describe("server/auth", () => {
         "https://clips.agent-native.com/library?error=INVALID_TOKEN",
       );
       expect(reportRequest.body.newUserCallbackURL).toBe(
-        "https://clips.agent-native.com/_agent-native/auth/magic-link/new-user?return=%2Flibrary%3Ferror%3DINVALID_TOKEN",
+        "https://clips.agent-native.com/_agent-native/auth/magic-link/new-user?return=%252Flibrary%253Ferror%253DINVALID_TOKEN",
       );
 
       const legacyEvent = createMockEvent({
@@ -551,7 +551,9 @@ describe("server/auth", () => {
       );
 
       const request = signInMagicLink.mock.calls[0]?.[0];
-      const callback = new URL(request.body.newUserCallbackURL);
+      const callback = new URL(
+        decodeURIComponent(request.body.newUserCallbackURL),
+      );
       expect(callback.searchParams.get("return")).toBe("/welcome");
       const token = callback.searchParams.get("signup_attribution");
       expect(token).toBeTruthy();
@@ -729,7 +731,9 @@ describe("server/auth", () => {
       expect(callbackURL.hash).toBe("#signup");
 
       expect(request.body.newUserCallbackURL).toMatch(/^https?:\/\//);
-      const newUserCallbackURL = new URL(request.body.newUserCallbackURL);
+      const newUserCallbackURL = new URL(
+        decodeURIComponent(request.body.newUserCallbackURL),
+      );
       expect(newUserCallbackURL.pathname).toMatch(
         /\/_agent-native\/auth\/magic-link\/new-user$/,
       );

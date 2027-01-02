@@ -544,3 +544,73 @@ describe("AuthPage", () => {
     }
   });
 });
+
+describe("AuthPage destination copy", () => {
+  const destination = {
+    "en-US": {
+      title: "View this design",
+      subtitle: "Sign in or create an account to continue.",
+    },
+  };
+
+  function headingOf(html: string): string | null {
+    return html.match(/<h1 id="heading"[^>]*>([^<]*)<\/h1>/)?.[1] ?? null;
+  }
+
+  function subtitleOf(html: string): string | null {
+    return html.match(/<p id="subtitle"[^>]*>([^<]*)<\/p>/)?.[1] ?? null;
+  }
+
+  it.each(["login", "signup", "magicLink", "googleOnly"] as const)(
+    "replaces the welcome heading and sets the subtitle on the %s view",
+    (initialView) => {
+      const props = propsFromHtml(
+        getOnboardingHtml({ requestHost: "slides.agent-native.com" }),
+      );
+      const html = renderToString(
+        <AuthPage
+          {...props}
+          destinationCopy={destination}
+          initialView={initialView}
+        />,
+      );
+
+      expect(headingOf(html)).toBe("View this design");
+      expect(subtitleOf(html)).toBe(
+        "Sign in or create an account to continue.",
+      );
+    },
+  );
+
+  it.each(["forgot", "twoFactor", "verification", "magicLinkSent"] as const)(
+    "keeps the own heading of the %s view",
+    (initialView) => {
+      const props = propsFromHtml(
+        getOnboardingHtml({ requestHost: "slides.agent-native.com" }),
+      );
+      const own = renderToString(
+        <AuthPage {...props} initialView={initialView} />,
+      );
+      const withCopy = renderToString(
+        <AuthPage
+          {...props}
+          destinationCopy={destination}
+          initialView={initialView}
+        />,
+      );
+
+      expect(headingOf(own)).not.toBeNull();
+      expect(headingOf(withCopy)).toBe(headingOf(own));
+    },
+  );
+
+  it("shows the welcome heading and no subtitle without destination copy", () => {
+    const props = propsFromHtml(
+      getOnboardingHtml({ requestHost: "slides.agent-native.com" }),
+    );
+    const html = renderToString(<AuthPage {...props} initialView="login" />);
+
+    expect(headingOf(html)).toBe("Welcome to Slides");
+    expect(html).not.toContain('id="subtitle"');
+  });
+});

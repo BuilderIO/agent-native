@@ -241,17 +241,21 @@ export function ResourceAccessScreen({
   );
 }
 
-function RequestAccessDialog({
+export interface RequestAccessDialogProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  request: ResourceAccessScreenRequest;
+  /** Takes focus once the request is sent. */
+  sentFocusRef: RefObject<HTMLElement | null>;
+}
+
+/** The optional note and Send request step behind Request access. */
+export function RequestAccessDialog({
   open,
   onOpenChange,
   request,
   sentFocusRef,
-}: {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  request: ResourceAccessScreenRequest;
-  sentFocusRef: RefObject<HTMLElement | null>;
-}) {
+}: RequestAccessDialogProps) {
   const t = useT();
   const [note, setNote] = useState("");
   const [failed, setFailed] = useState(false);
