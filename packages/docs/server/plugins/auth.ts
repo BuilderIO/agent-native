@@ -48,6 +48,7 @@ export function isDocsWebMcpPath(
 
 export const docsAuthOptions: AuthOptions = {
   workspaceAppAudience: "public",
+  publicPaths: ["/.well-known", "/mcp/server-card", "/mcp/catalog"],
   getBrowserSession: async (event) => {
     if (isDocsWebMcpPath(getDocsRequestPathname(event))) return null;
     const sessionId = getCookie(event, "an_docs_session");

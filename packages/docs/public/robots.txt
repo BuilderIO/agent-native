@@ -40,5 +40,7 @@ Allow: /
 
 User-agent: *
 Allow: /
+Allow: /.well-known/
+Content-Signal: ai-train=no, search=yes, ai-input=yes
 
 Sitemap: https://www.agent-native.com/sitemap.xml

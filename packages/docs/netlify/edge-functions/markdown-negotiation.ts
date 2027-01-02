@@ -48,6 +48,8 @@ export const config = {
     "/.netlify/*",
     "/.well-known/*",
     "/_agent-native/*",
+    "/mcp",
+    "/mcp/*",
     "/__agent-native-markdown",
     "/__agent-native-markdown/*",
     "/api/*",

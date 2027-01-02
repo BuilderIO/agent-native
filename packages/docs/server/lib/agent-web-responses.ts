@@ -1,11 +1,20 @@
 const SITE_URL = "https://www.agent-native.com";
 
+export const DISCOVERY_LINK_HEADER = [
+  '</llms.txt>; rel="llms-txt"',
+  '</.well-known/api-catalog>; rel="api-catalog"',
+  '</.well-known/ai-catalog.json>; rel="ai-catalog"',
+  '</docs/external-agents/>; rel="service-doc"',
+].join(", ");
+
 const AGENT_WEB_ASSET_CONTENT_TYPES: Record<string, string> = {
   "/llms.txt": "text/plain; charset=utf-8",
   "/llms-full.txt": "text/plain; charset=utf-8",
   "/robots.txt": "text/plain; charset=utf-8",
   "/sitemap.xml": "application/xml; charset=utf-8",
   "/openapi.json": "application/json; charset=utf-8",
+  "/.well-known/agent-skills/search-registry/SKILL.md":
+    "text/markdown; charset=utf-8",
 };
 const CHILD_SITEMAP_PATH = /^\/sitemap-[a-z0-9][a-z0-9-]*\.xml$/;
 
