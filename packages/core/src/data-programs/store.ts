@@ -37,7 +37,10 @@ export const MIN_SCHEDULED_REFRESH_MS = 15 * 60_000;
 
 const DEFAULT_RUN_KEEP = 5;
 
-const getDb = createGetDb({ dataPrograms, dataProgramShares });
+const getDb = createGetDb(
+  { dataPrograms, dataProgramShares },
+  { frameworkStore: true },
+);
 
 export const dataProgramsStore = defineStore({
   id: "data_programs",

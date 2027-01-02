@@ -1,8 +1,10 @@
-import { createGetDb } from "./create-get-db.js";
+import { createGetDb as createDbHandle } from "./create-get-db.js";
 
-export type DrizzleDb = ReturnType<typeof createGetDb>;
+export type DrizzleDb = ReturnType<typeof createDbHandle>;
 
-export { createGetDb } from "./create-get-db.js";
+export function createGetDb<T extends Record<string, unknown>>(schema: T) {
+  return createDbHandle(schema);
+}
 export {
   deferMigration,
   MIGRATION_DEFERRED,
@@ -50,7 +52,27 @@ export {
   type Lease,
   type LeaseOptions,
 } from "./leases.js";
-export { table, text, integer, real, now } from "./schema.js";
+export {
+  assertValidAppDbSchemaName,
+  assertValidDbSchemaName,
+  DEFAULT_DB_SCHEMA,
+  defaultAppDbSchemaName,
+  defineAppSchema,
+  integer,
+  isAppDbSchema,
+  isDedicatedAppDbSchema,
+  isValidAppDbSchemaName,
+  isValidDbSchemaName,
+  now,
+  pgSchema,
+  quoteQualifiedTable,
+  real,
+  RESERVED_APP_DB_SCHEMAS,
+  table,
+  text,
+  type AppDbSchema,
+  type PgSchema,
+} from "./schema.js";
 export {
   sql,
   withSqlBudget,

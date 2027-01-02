@@ -1,3 +1,4 @@
+import { getAppConfig } from "./store.js";
 export {
   defineAppConfig,
   defineAppConfigSection,
@@ -26,8 +27,13 @@ export {
   type HostedStorageConfig,
   type ResolvedHostedStorageConfig,
 } from "./hosted-storage.js";
+export { type DatabaseConfig } from "./database.js";
 export {
   appConfigSchema,
   type AppConfig,
   type AppConfigInput,
 } from "./schema.js";
+
+export function getConfiguredAppDbSchema(): string {
+  return getAppConfig().database.schema;
+}

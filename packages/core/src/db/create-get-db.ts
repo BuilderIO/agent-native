@@ -1,10 +1,18 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 
 import { is, sql, Subquery, WithSubquery } from "drizzle-orm";
-import { PgDatabase, PgDialect, QueryBuilder } from "drizzle-orm/pg-core";
+import {
+  getTableConfig,
+  isPgEnum,
+  PgDatabase,
+  PgDialect,
+  PgTable,
+  QueryBuilder,
+} from "drizzle-orm/pg-core";
 import type { PgQueryResultHKT } from "drizzle-orm/pg-core";
 
 import { throwIfCurrentActionAborted } from "../action-frame.js";
+import { getAppConfig } from "../app-config/index.js";
 import {
   annotateMissingTable,
   dbExecQueryBudget,
@@ -41,6 +49,8 @@ import {
   runHoldingPoolConnection,
 } from "./pool-self-deadlock.js";
 import { getDbDependencies } from "./readiness.js";
+import { DEFAULT_DB_SCHEMA } from "./schema-name.js";
+import { isAppDbSchema, type AppDbSchema } from "./schema.js";
 import { getSqlFragmentParameterOffsets, isSqlFragment } from "./sql.js";
 
 let _pgDrizzle: Promise<{ drizzle: any; postgres: any }> | undefined;
@@ -1044,7 +1054,78 @@ const lazyQueryChains = new WeakMap<
 // Chain steps are shared by derived proxies and by offline and connected replay.
 const callbackResults = new WeakMap<object, Map<number, { value: unknown }>>();
 
-export function createGetDb<T extends Record<string, unknown>>(schema: T) {
+function assertAppSchemaConsistency(schemaObj: Record<string, unknown>): void {
+  let firstDeclared: AppDbSchema | undefined;
+  const uniqueNames = new Set<string>();
+  for (const value of Object.values(schemaObj)) {
+    if (!isAppDbSchema(value)) continue;
+    firstDeclared ??= value;
+    uniqueNames.add(value.schemaName);
+  }
+  const configured = getAppConfig().database.schema;
+  if (!firstDeclared) {
+    for (const [key, value] of Object.entries(schemaObj)) {
+      if (is(value, PgTable)) {
+        const config = getTableConfig(value);
+        const tableSchema = config.schema ?? DEFAULT_DB_SCHEMA;
+        if (tableSchema !== configured) {
+          throw new Error(
+            configured === DEFAULT_DB_SCHEMA
+              ? `App PostgreSQL schema mismatch: defineAppConfig({ database: { schema } }) defaults to "${DEFAULT_DB_SCHEMA}", but table "${key}" (${config.name}) targets PostgreSQL schema "${tableSchema}". Configure defineAppConfig({ database: { schema: "${tableSchema}" } }) or define the table in "${DEFAULT_DB_SCHEMA}".`
+              : `App PostgreSQL schema mismatch: defineAppConfig({ database: { schema: "${configured}" } }) is configured, but table "${key}" (${config.name}) targets PostgreSQL schema "${tableSchema}". Define app tables with defineAppSchema("${configured}").table(...).`,
+          );
+        }
+      } else if (isPgEnum(value)) {
+        const enumSchema = value.schema ?? DEFAULT_DB_SCHEMA;
+        if (enumSchema !== configured) {
+          throw new Error(
+            configured === DEFAULT_DB_SCHEMA
+              ? `App PostgreSQL schema mismatch: defineAppConfig({ database: { schema } }) defaults to "${DEFAULT_DB_SCHEMA}", but enum "${key}" (${value.enumName}) targets PostgreSQL schema "${enumSchema}". Configure defineAppConfig({ database: { schema: "${enumSchema}" } }) or define the enum in "${DEFAULT_DB_SCHEMA}".`
+              : `App PostgreSQL schema mismatch: defineAppConfig({ database: { schema: "${configured}" } }) is configured, but enum "${key}" (${value.enumName}) targets PostgreSQL schema "${enumSchema}". Define app enums with defineAppSchema("${configured}").enum(...).`,
+          );
+        }
+      }
+    }
+    return;
+  }
+
+  if (uniqueNames.size > 1) {
+    throw new Error(
+      `Multiple distinct app PostgreSQL schemas declared in one database schema module: ${[...uniqueNames].sort().join(", ")}. Export exactly one defineAppSchema(...) per app.`,
+    );
+  }
+
+  const expected = firstDeclared.schemaName;
+  for (const [key, value] of Object.entries(schemaObj)) {
+    if (is(value, PgTable)) {
+      const config = getTableConfig(value);
+      const tableSchema = config.schema ?? DEFAULT_DB_SCHEMA;
+      if (tableSchema !== expected) {
+        throw new Error(
+          `Table "${key}" (${config.name}) targets PostgreSQL schema "${tableSchema}", expected "${expected}". Define app tables with appSchema.table(...) or appSchema.createSharesTable(...) so all app tables stay in one schema.`,
+        );
+      }
+    } else if (isPgEnum(value)) {
+      const enumSchema = value.schema ?? DEFAULT_DB_SCHEMA;
+      if (enumSchema !== expected) {
+        throw new Error(
+          `Enum "${key}" (${value.enumName}) targets PostgreSQL schema "${enumSchema}", expected "${expected}". Define app enums with appSchema.enum(...) so all app types stay in one schema.`,
+        );
+      }
+    }
+  }
+
+  if (configured !== expected) {
+    throw new Error(
+      `App PostgreSQL schema mismatch: defineAppConfig({ database: { schema: "${configured}" } }) does not match defineAppSchema("${expected}").`,
+    );
+  }
+}
+
+export function createGetDb<T extends Record<string, unknown>>(
+  schema: T,
+  options?: { frameworkStore?: boolean },
+) {
   let _db: any;
   let _dbReady: Promise<any> | undefined;
   let _dbGeneration = 0;
@@ -1112,6 +1193,9 @@ export function createGetDb<T extends Record<string, unknown>>(schema: T) {
 
     try {
       assertHostedRuntimeDatabase();
+      if (!options?.frameworkStore) {
+        assertAppSchemaConsistency(schema);
+      }
     } catch (err) {
       return trackInit(() => Promise.reject(err));
     }

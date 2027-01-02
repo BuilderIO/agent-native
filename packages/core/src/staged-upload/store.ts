@@ -116,7 +116,10 @@ export const stagedUploadsStore = defineStore({
   ],
 });
 
-const getDb = createGetDb({ stagedUploads, stagedUploadChunks });
+const getDb = createGetDb(
+  { stagedUploads, stagedUploadChunks },
+  { frameworkStore: true },
+);
 
 type UploadRow = typeof stagedUploads.$inferSelect;
 type ChunkRow = typeof stagedUploadChunks.$inferSelect;

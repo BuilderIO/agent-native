@@ -23,12 +23,15 @@ import {
   EXTENSION_SLOT_INSTALLS_UNIQUE_INDEX_SQL,
 } from "./schema.js";
 
-const getDb = createGetDb({
-  extensions,
-  extensionShares,
-  extensionSlots,
-  extensionSlotInstalls,
-});
+const getDb = createGetDb(
+  {
+    extensions,
+    extensionShares,
+    extensionSlots,
+    extensionSlotInstalls,
+  },
+  { frameworkStore: true },
+);
 
 export const extensionSlotsStore = defineStore({
   id: "extension_slots",

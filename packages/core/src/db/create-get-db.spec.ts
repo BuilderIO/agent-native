@@ -5,6 +5,7 @@ import path from "node:path";
 import { eq, inArray, is, sql, Subquery, WithSubquery } from "drizzle-orm";
 import {
   PgDialect,
+  pgEnum,
   pgTable,
   QueryBuilder,
   text,
@@ -1974,6 +1975,198 @@ describe("createGetDb hosted-runtime local database guard", () => {
 
     await expect(getDb().select()).rejects.toThrow(
       HostedRuntimeLocalDatabaseError,
+    );
+  });
+});
+
+describe("createGetDb app schema consistency guard", () => {
+  afterEach(async () => {
+    const { closeDbExec } = await import("./client.js");
+    const { resetAppConfigForTests } = await import("../app-config/index.js");
+    await closeDbExec();
+    resetAppConfigForTests();
+    vi.unstubAllEnvs();
+    vi.resetModules();
+  });
+
+  it("allows legacy public schemas without defineAppSchema", async () => {
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+    const { createGetDb } = await import("./create-get-db.js");
+    const legacyItems = pgTable("legacy_items", {
+      id: text("id").primaryKey(),
+    });
+    const getDb = createGetDb({ legacyItems });
+    await getDb().execute(sql.raw("SELECT 1"));
+  });
+
+  it("rejects mixed public pgTable exports alongside defineAppSchema", async () => {
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+    const { defineAppConfig } = await import("../app-config/index.js");
+    const { createGetDb } = await import("./create-get-db.js");
+    const { defineAppSchema } = await import("./schema.js");
+    defineAppConfig({ database: { schema: "app_forms" } });
+    const appSchema = defineAppSchema("app_forms");
+    const forms = appSchema.table("forms", { id: text("id").primaryKey() });
+    const stray = pgTable("stray", { id: text("id").primaryKey() });
+    const getDb = createGetDb({ appSchema, forms, stray });
+
+    await expect(getDb().execute(sql.raw("SELECT 1"))).rejects.toThrow(
+      /stray.*public.*expected "app_forms"/i,
+    );
+  });
+
+  it("rejects a declared dedicated schema when config remains public", async () => {
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+    const { createGetDb } = await import("./create-get-db.js");
+    const { defineAppSchema } = await import("./schema.js");
+    const appSchema = defineAppSchema("app_forms");
+    const forms = appSchema.table("forms", { id: text("id").primaryKey() });
+    const getDb = createGetDb({ appSchema, forms });
+
+    await expect(getDb().execute(sql.raw("SELECT 1"))).rejects.toThrow(
+      /mismatch.*public.*app_forms/i,
+    );
+  });
+
+  it("rejects public pgTable exports when config specifies a dedicated schema", async () => {
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+    const { defineAppConfig } = await import("../app-config/index.js");
+    const { createGetDb } = await import("./create-get-db.js");
+    defineAppConfig({ database: { schema: "app_crm" } });
+    const contacts = pgTable("contacts", { id: text("id").primaryKey() });
+    const getDb = createGetDb({ contacts });
+
+    await expect(getDb().execute(sql.raw("SELECT 1"))).rejects.toThrow(
+      /mismatch.*app_crm.*public/i,
+    );
+  });
+
+  it("rejects mismatched defineAppConfig database.schema and defineAppSchema", async () => {
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+    const { defineAppConfig } = await import("../app-config/index.js");
+    const { createGetDb } = await import("./create-get-db.js");
+    const { defineAppSchema } = await import("./schema.js");
+    defineAppConfig({ database: { schema: "app_crm" } });
+    const appSchema = defineAppSchema("app_forms");
+    const forms = appSchema.table("forms", { id: text("id").primaryKey() });
+    const getDb = createGetDb({ appSchema, forms });
+
+    await expect(getDb().execute(sql.raw("SELECT 1"))).rejects.toThrow(
+      /mismatch.*app_crm.*app_forms/i,
+    );
+  });
+
+  it("rejects multiple distinct defineAppSchema exports in one module", async () => {
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+    const { createGetDb } = await import("./create-get-db.js");
+    const { defineAppSchema } = await import("./schema.js");
+    const crm = defineAppSchema("app_crm");
+    const forms = defineAppSchema("app_forms");
+    const getDb = createGetDb({ crm, forms });
+
+    await expect(getDb().execute(sql.raw("SELECT 1"))).rejects.toThrow(
+      /multiple distinct app postgresql schemas/i,
+    );
+  });
+
+  it("allows core framework public store handles when a dedicated schema is configured", async () => {
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+    const { defineAppConfig } = await import("../app-config/index.js");
+    const { createGetDb } = await import("./create-get-db.js");
+    defineAppConfig({ database: { schema: "app_forms" } });
+    const chatThreads = pgTable("chat_threads", {
+      id: text("id").primaryKey(),
+    });
+    const privateIconAssets = pgTable("private_icon_assets", {
+      id: text("id").primaryKey(),
+    });
+    const getDb = createGetDb(
+      { chatThreads, privateIconAssets },
+      { frameworkStore: true },
+    );
+
+    await getDb().execute(sql.raw("SELECT 1"));
+  });
+
+  it("rejects an app table colliding with a core public table name without frameworkStore", async () => {
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+    const { defineAppConfig } = await import("../app-config/index.js");
+    const { createGetDb } = await import("./create-get-db.js");
+    defineAppConfig({ database: { schema: "app_forms" } });
+    const appTools = pgTable("tools", {
+      id: text("id").primaryKey(),
+    });
+    const getDb = createGetDb({ appTools });
+
+    await expect(getDb().execute(sql.raw("SELECT 1"))).rejects.toThrow(
+      /mismatch.*app_forms.*appTools.*tools.*public/i,
+    );
+  });
+
+  it("rejects public pgEnum exports alongside defineAppSchema and accepts appSchema.enum", async () => {
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+    const { defineAppConfig } = await import("../app-config/index.js");
+    const { createGetDb } = await import("./create-get-db.js");
+    const { defineAppSchema } = await import("./schema.js");
+    defineAppConfig({ database: { schema: "app_forms" } });
+    const appSchema = defineAppSchema("app_forms");
+    const forms = appSchema.table("forms", { id: text("id").primaryKey() });
+    const badStatus = pgEnum("status", ["open", "closed"]);
+    const badDb = createGetDb({ appSchema, forms, badStatus });
+
+    await expect(badDb().execute(sql.raw("SELECT 1"))).rejects.toThrow(
+      /enum.*badStatus.*public.*expected "app_forms"/i,
+    );
+
+    const goodStatus = appSchema.enum("status", ["open", "closed"]);
+    const goodDb = createGetDb({ appSchema, forms, goodStatus });
+    await goodDb().execute(sql.raw("SELECT 1"));
+  });
+
+  it("rejects public pgEnum exports when config specifies a dedicated schema without defineAppSchema", async () => {
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+    const { defineAppConfig } = await import("../app-config/index.js");
+    const { createGetDb } = await import("./create-get-db.js");
+    defineAppConfig({ database: { schema: "app_crm" } });
+    const status = pgEnum("status", ["open", "closed"]);
+    const getDb = createGetDb({ status });
+
+    await expect(getDb().execute(sql.raw("SELECT 1"))).rejects.toThrow(
+      /mismatch.*app_crm.*enum.*status.*public/i,
+    );
+  });
+
+  it("rejects raw pgSchema tables and enums when config remains public", async () => {
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+    const { pgSchema } = await import("drizzle-orm/pg-core");
+    const { createGetDb } = await import("./create-get-db.js");
+    const rawSchema = pgSchema("app_forms");
+    const forms = rawSchema.table("forms", { id: text("id").primaryKey() });
+    const status = rawSchema.enum("status", ["open", "closed"]);
+
+    await expect(
+      createGetDb({ forms })().execute(sql.raw("SELECT 1")),
+    ).rejects.toThrow(/defaults to "public".*forms.*app_forms/i);
+    await expect(
+      createGetDb({ status })().execute(sql.raw("SELECT 1")),
+    ).rejects.toThrow(/defaults to "public".*enum.*status.*app_forms/i);
+  });
+
+  it("does not expose frameworkStore bypass on the public db/index createGetDb export", async () => {
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+    const { defineAppConfig } = await import("../app-config/index.js");
+    const { createGetDb: publicCreateGetDb } = await import("./index.js");
+    defineAppConfig({ database: { schema: "app_forms" } });
+    const stray = pgTable("stray", { id: text("id").primaryKey() });
+    const getDb = (
+      publicCreateGetDb as unknown as (
+        schema: Record<string, unknown>,
+        options?: { frameworkStore?: boolean },
+      ) => ReturnType<typeof publicCreateGetDb>
+    )({ stray }, { frameworkStore: true });
+
+    await expect(getDb().execute(sql.raw("SELECT 1"))).rejects.toThrow(
+      /mismatch.*app_forms.*stray.*public/i,
     );
   });
 });

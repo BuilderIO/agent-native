@@ -9,6 +9,7 @@ import { appConfig } from "./app.js";
 import { authConfig } from "./auth.js";
 import { cacheConfig } from "./cache.js";
 import { clipsConfig } from "./clips.js";
+import { databaseConfig } from "./database.js";
 import { decisionsConfig } from "./decisions.js";
 import { deployCacheConfig } from "./deploy-cache.js";
 import { dispatchConfig } from "./dispatch.js";
@@ -89,6 +90,7 @@ export const appConfigSchema = z.object({
   auth: authConfig.prefault({}),
   cache: cacheConfig.prefault({}),
   clips: clipsConfig.prefault({}),
+  database: databaseConfig.prefault({}),
   decisions: decisionsConfig.prefault({}),
   deployCache: deployCacheConfig.prefault({}),
   dispatch: dispatchConfig.prefault({}),

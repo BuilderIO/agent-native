@@ -65,12 +65,15 @@ import {
   EXTENSION_CONSENTS_VIEWER_INDEX_SQL,
 } from "./schema.js";
 
-const getDb = createGetDb({
-  extensions,
-  extensionShares,
-  extensionHides,
-  extensionHistory,
-});
+const getDb = createGetDb(
+  {
+    extensions,
+    extensionShares,
+    extensionHides,
+    extensionHistory,
+  },
+  { frameworkStore: true },
+);
 
 export const extensionsStore = defineStore({
   id: "extensions",

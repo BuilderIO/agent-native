@@ -79,7 +79,7 @@ const admissions = pgTable("mcp_chat_turn_admissions", {
   expiresAt: bigint("expires_at", { mode: "number" }).notNull(),
   signature: text("signature").notNull(),
 });
-const getDb = createGetDb({ admissions });
+const getDb = createGetDb({ admissions }, { frameworkStore: true });
 type Refusal = { status: "refused"; reason: string };
 
 type Claim = {

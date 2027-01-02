@@ -70,10 +70,13 @@ import {
   type ExtensionRow,
 } from "./store.js";
 
-const getExtensionsAccessDb = createGetDb({
-  extensions,
-  extensionShares,
-});
+const getExtensionsAccessDb = createGetDb(
+  {
+    extensions,
+    extensionShares,
+  },
+  { frameworkStore: true },
+);
 
 async function resolveExtensionAccessRoles(
   rows: Array<Pick<ExtensionRow, "id" | "ownerEmail" | "visibility" | "orgId">>,
