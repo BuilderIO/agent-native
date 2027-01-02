@@ -1,9 +1,13 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, type ActionRunContext } from "@agent-native/core/action";
 import { accessFilter } from "@agent-native/core/sharing";
 import { and, eq, inArray, isNull } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import {
+  crmScopeResolver,
+  recordsInCurrentScope,
+} from "../server/lib/crm-query.js";
 import { storageColumnFor } from "../shared/crm-attributes.js";
 import type { CrmValue } from "../shared/crm-contract.js";
 import {
@@ -58,28 +62,40 @@ export default defineAction({
       .describe("Include values of archived attributes."),
   }),
   readOnly: true,
-  run: async (args) => {
+  run: async (args, ctx?: ActionRunContext) => {
     const db = getDb();
-    const recordIds = [...new Set(args.recordIds)];
-    const records = await db
+    const requestedRecordIds = [...new Set(args.recordIds)];
+    const candidates = await db
       .select({
         id: schema.crmRecords.id,
         connectionId: schema.crmRecords.connectionId,
         objectType: schema.crmRecords.objectType,
         provider: schema.crmRecords.provider,
         remoteRevision: schema.crmRecords.remoteRevision,
+        accessScopeJson: schema.crmRecords.accessScopeJson,
+        workspaceConnectionId: schema.crmConnections.workspaceConnectionId,
       })
       .from(schema.crmRecords)
+      .innerJoin(
+        schema.crmConnections,
+        eq(schema.crmRecords.connectionId, schema.crmConnections.id),
+      )
       .where(
         and(
-          inArray(schema.crmRecords.id, recordIds),
+          inArray(schema.crmRecords.id, requestedRecordIds),
           eq(schema.crmRecords.tombstone, false),
           accessFilter(schema.crmRecords, schema.crmRecordShares),
+          accessFilter(schema.crmConnections, schema.crmConnectionShares),
         ),
       );
+    const records = await recordsInCurrentScope(
+      candidates,
+      crmScopeResolver(ctx),
+    );
     if (records.length === 0) {
       return { records: [], attributes: [] };
     }
+    const recordIds = records.map((row) => row.id);
 
     const objectTypes = [...new Set(records.map((row) => row.objectType))];
     const connectionIds = [...new Set(records.map((row) => row.connectionId))];

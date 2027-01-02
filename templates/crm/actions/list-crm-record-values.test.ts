@@ -16,6 +16,17 @@ const OTHER = "intruder@example.test";
 const CONNECTION_ID = "conn_values";
 const RECORD_ID = "rec_values_1";
 
+const NATIVE_SCOPE = {
+  key: "native",
+  actorId: OWNER,
+  mode: "native",
+  objectReadable: true,
+  objectCreateable: true,
+  objectUpdateable: true,
+  objectDeleteable: true,
+  recordVisibility: "actor",
+} as const;
+
 type Schema = typeof import("../server/db/schema.js");
 let getDb: () => any;
 let schema: Schema;
@@ -109,6 +120,21 @@ beforeAll(async () => {
       label: "Native SQL",
       mode: "native",
       accessScopeKey: "native",
+      accessScopeJson: JSON.stringify(NATIVE_SCOPE),
+      createdAt: now,
+      updatedAt: now,
+      ...ownership,
+    });
+  await getDb()
+    .insert(schema.crmObjects)
+    .values({
+      id: "obj_values_accounts",
+      connectionId: CONNECTION_ID,
+      provider: "native",
+      objectType: "accounts",
+      kind: "account",
+      label: "Account",
+      pluralLabel: "Accounts",
       createdAt: now,
       updatedAt: now,
       ...ownership,
@@ -125,6 +151,7 @@ beforeAll(async () => {
       displayName: "Acme",
       remoteRevision: "rev-7",
       accessScopeKey: "native",
+      accessScopeJson: JSON.stringify(NATIVE_SCOPE),
       createdAt: now,
       updatedAt: now,
       ...ownership,
@@ -268,5 +295,134 @@ describe("list-crm-record-values", () => {
     await getDb()
       .delete(schema.crmRecordFields)
       .where(eq(schema.crmRecordFields.id, "field_place"));
+  });
+
+  it("withholds values when the record is shared but its connection is not", async () => {
+    const SHARE_ORG = "org_values_share";
+    const recordId = "rec_values_connection_gated";
+    const attributeId = "attr_connection_gated_secret";
+    const now = new Date().toISOString();
+    await getDb()
+      .insert(schema.crmRecords)
+      .values({
+        id: recordId,
+        connectionId: CONNECTION_ID,
+        provider: "native",
+        objectType: "accounts",
+        kind: "account",
+        remoteId: "acct-connection-gated",
+        displayName: "Connection Gated",
+        remoteRevision: "rev-gated",
+        accessScopeKey: "native",
+        accessScopeJson: JSON.stringify(NATIVE_SCOPE),
+        ownerEmail: OWNER,
+        orgId: SHARE_ORG,
+        visibility: "private",
+        createdAt: now,
+        updatedAt: now,
+      });
+    await getDb().insert(schema.crmRecordShares).values({
+      id: "share_values_record",
+      resourceId: recordId,
+      principalType: "user",
+      principalId: OTHER,
+      role: "viewer",
+      createdBy: OWNER,
+      createdAt: now,
+    });
+    await getDb().insert(schema.crmFieldPolicies).values({
+      id: attributeId,
+      connectionId: CONNECTION_ID,
+      objectType: "accounts",
+      fieldName: "secret_note",
+      apiSlug: "secret_note",
+      label: "Secret note",
+      valueType: "string",
+      attributeType: "text",
+      target: "object",
+      targetId: "accounts",
+      authority: "local-authoritative",
+      storagePolicy: "local-authoritative",
+      updateable: true,
+      ownerEmail: OWNER,
+      orgId: SHARE_ORG,
+      visibility: "org",
+      createdAt: now,
+      updatedAt: now,
+    });
+    await getDb().insert(schema.crmRecordFields).values({
+      id: "field_values_secret_note",
+      recordId,
+      attributeId,
+      fieldPolicyId: attributeId,
+      fieldName: "secret_note",
+      valueType: "string",
+      storagePolicy: "local-authoritative",
+      stringValue: "confidential",
+      activeFrom: now,
+      actorType: "user",
+      actorId: OWNER,
+      ownerEmail: OWNER,
+      orgId: SHARE_ORG,
+      visibility: "org",
+      createdAt: now,
+      updatedAt: now,
+    });
+
+    const result = await runWithRequestContext(
+      { userEmail: OTHER, orgId: SHARE_ORG },
+      () =>
+        listValues.run(
+          { recordIds: [recordId] } as never,
+          { caller: "frontend", userEmail: OTHER, orgId: SHARE_ORG } as never,
+        ),
+    );
+    expect(result.records).toEqual([]);
+  });
+
+  it("withholds values when the record's stored scope is no longer granted", async () => {
+    const recordId = "rec_values_revoked_scope";
+    const now = new Date().toISOString();
+    await getDb()
+      .insert(schema.crmRecords)
+      .values({
+        id: recordId,
+        connectionId: CONNECTION_ID,
+        provider: "native",
+        objectType: "accounts",
+        kind: "account",
+        remoteId: "acct-revoked",
+        displayName: "Revoked Scope",
+        remoteRevision: "rev-revoked",
+        accessScopeKey: "native:previous-grant",
+        accessScopeJson: JSON.stringify({
+          ...NATIVE_SCOPE,
+          key: "native:previous-grant",
+        }),
+        createdAt: now,
+        updatedAt: now,
+        ...ownership,
+      });
+    await getDb()
+      .insert(schema.crmRecordFields)
+      .values({
+        id: "field_values_revoked_stage",
+        recordId,
+        attributeId: "attr_stage",
+        fieldPolicyId: "attr_stage",
+        fieldName: "stage",
+        valueType: "string",
+        storagePolicy: "local-authoritative",
+        stringValue: "revoked-secret",
+        activeFrom: now,
+        actorType: "user",
+        actorId: OWNER,
+        createdAt: now,
+        updatedAt: now,
+        ...ownership,
+      });
+
+    const result = await run<ValuesResult>({ recordIds: [recordId] });
+    expect(result.records).toEqual([]);
   });
 });
